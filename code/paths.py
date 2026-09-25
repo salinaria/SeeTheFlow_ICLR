@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 
-# This file lives in iclr_repo/code/.
+# This file lives in code/.
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATASET_ROOT = Path(os.environ.get("SEETHEFLOW_DATA", REPO_ROOT / "dataset"))
 OUTPUT_ROOT = Path(os.environ.get("SEETHEFLOW_OUT", REPO_ROOT / "runs"))

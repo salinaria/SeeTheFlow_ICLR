@@ -80,7 +80,7 @@ The optional CSV also records, per diagram:
 
 ## How to run
 
-From `iclr_repo`:
+From the repository root:
 
 ```bash
 python3 evaluation/score.py \
