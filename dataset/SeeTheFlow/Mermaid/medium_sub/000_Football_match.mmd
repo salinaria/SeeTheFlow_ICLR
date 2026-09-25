@@ -1,0 +1,99 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition1([ ])
+MatchArchive[(Match Database)]
+FanRecords[(Fan Database)]
+
+Start --> KickoffEvent
+KickoffEvent[Match day is triggered by league schedule] --> PreCheck
+
+subgraph PreMatch_Preparation [Pre-Match Preparation Phase]
+    PreCheck[Verify stadium readiness and safety systems]
+    SecurityScan[/Conduct security screening for all attendees/]
+    TicketValidation[[Validate digital and paper tickets]]
+    InvalidTicket{Is ticket valid?}
+    DenyEntry[Refuse entry and notify security staff]
+    GrantEntry[Allow fan to enter stadium]
+    StoreAttendance[(Attendance Records)]
+    TeamArrival[Teams arrive at stadium]
+    WarmUp[Players complete warm-up routines]
+    CoinToss[[Referee conducts coin toss]]
+    DecideSide{Home team wins toss?}
+    ChooseSide[Select preferred side of field]
+    ChooseKick[Choose to kick off]
+end
+
+KickoffEvent --> PreCheck
+PreCheck -->|Approved| SecurityScan
+SecurityScan --> TicketValidation
+TicketValidation --> InvalidTicket
+InvalidTicket -- No --> GrantEntry
+InvalidTicket -- Yes --> DenyEntry
+GrantEntry --> StoreAttendance
+DenyEntry --> StoreAttendance
+StoreAttendance --> FanRecords
+PreCheck -->|Ready| TeamArrival
+TeamArrival --> WarmUp
+WarmUp --> CoinToss
+CoinToss --> DecideSide
+DecideSide -- Yes --> ChooseSide
+DecideSide -- No --> ChooseKick
+ChooseSide --> Transition1
+ChooseKick --> Transition1
+
+subgraph FirstHalf_Play [First Half Gameplay]
+    KickOff[Referee signals kick-off]
+    InPlay{Ball in play?}
+    NormalPlay[Players pass, defend, and attack]
+    FoulEvent{Is a foul committed?}
+    IssueCard[Referee issues yellow or red card]
+    FreeKick[/Award free kick or penalty/]
+    GoalAttempt[Player attempts a shot on goal]
+    GoalCheck{Did the ball cross the line?}
+    AwardGoal[Goal is awarded]
+    UpdateScore[/Update scoreboard and time/]
+end
+
+Transition1 --> KickOff
+KickOff --> InPlay
+InPlay -- Yes --> NormalPlay
+NormalPlay --> FoulEvent
+FoulEvent -- Yes --> IssueCard
+IssueCard --> FreeKick
+FoulEvent -- No --> GoalAttempt
+GoalAttempt --> GoalCheck
+GoalCheck -- Yes --> AwardGoal
+GoalCheck -- No --> InPlay
+AwardGoal --> UpdateScore
+UpdateScore --> InPlay
+
+subgraph HalfTime_and_SecondHalf [Half Time and Second Half]
+    HalfTime[Referee ends first half]
+    BreakActivities[Teams rest and adjust tactics]
+    TacticalReview[[Coaches review performance data]]
+    SecondHalfKick[Second half kick-off]
+    ExtraTimeCheck{Is match tied after regular time?}
+    ExtraTime[Play extra time]
+    PenaltyCheck{Still tied after extra time?}
+    PenaltyShootout[Conduct penalty shootout]
+end
+
+InPlay -->|Time elapsed| HalfTime
+HalfTime --> BreakActivities
+BreakActivities --> TacticalReview
+TacticalReview --> SecondHalfKick
+SecondHalfKick --> ExtraTimeCheck
+ExtraTimeCheck -- No --> MatchEnd
+ExtraTimeCheck -- Yes --> ExtraTime
+ExtraTime --> PenaltyCheck
+PenaltyCheck -- Yes --> PenaltyShootout
+PenaltyCheck -- No --> MatchEnd
+PenaltyShootout --> MatchEnd
+
+MatchEnd[Referee blows final whistle]
+MatchEnd --> RecordResult
+RecordResult[/Publish final score and statistics/]
+RecordResult --> MatchArchive
+RecordResult --> End

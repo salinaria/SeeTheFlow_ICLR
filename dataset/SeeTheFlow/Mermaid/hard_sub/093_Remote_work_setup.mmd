@@ -1,0 +1,97 @@
+flowchart TD
+
+Start([Remote work need identified])
+PolicyDB[(HR Policy Database)]
+AssetDB[(IT Asset Inventory)]
+End([Remote work fully operational])
+EmptyEnd([ ])
+
+Start --> HRNotify[Notify HR about remote work request]
+HRNotify --> PolicyCheck{Is employee eligible under policy?}
+PolicyCheck -- No --> Reject[Inform employee of ineligibility]
+Reject --> EmptyEnd
+PolicyCheck -- Yes --> Approval[Manager approval required]
+Approval --> ManagerReview[Manager reviews role requirements]
+ManagerReview --> RoleFit{Role suitable for remote work?}
+RoleFit -- No --> AltPlan[Discuss alternative arrangements]
+AltPlan --> EmptyEnd
+RoleFit -- Yes --> ITTicket[Create IT setup ticket]
+ITTicket --> AssetDB
+
+subgraph HR_and_Compliance [HR and Compliance Preparation]
+
+ContractUpdate[Update employment contract terms]
+TaxReview[Assess tax and legal implications]
+DataAgreement[Sign data protection agreement]
+BenefitsAdjust[Adjust benefits if required]
+ComplianceCheck{All compliance documents completed?}
+HRComplete[[HR onboarding subroutine]]
+
+ContractUpdate --> TaxReview
+TaxReview --> DataAgreement
+DataAgreement --> BenefitsAdjust
+BenefitsAdjust --> ComplianceCheck
+ComplianceCheck -- Yes --> HRComplete
+ComplianceCheck -- No --> ContractUpdate
+
+end
+
+subgraph IT_Infrastructure_Setup [IT Infrastructure and Equipment]
+
+DeviceAssign[Assign laptop and accessories]
+DeviceConfig[Configure operating system and security tools]
+VPNSetup[Set up secure VPN access]
+AccountCreate[Provision email and collaboration accounts]
+MFAEnable[Enable multi factor authentication]
+SecurityTraining[[Security awareness training module]]
+AccessTest{Do all systems function correctly?}
+ShipEquipment[/Ship equipment to employee address/]
+ReceiveConfirm[/Employee confirms receipt/]
+ITReady[[IT readiness validation]]
+
+DeviceAssign --> DeviceConfig
+DeviceConfig --> VPNSetup
+VPNSetup --> AccountCreate
+AccountCreate --> MFAEnable
+MFAEnable --> SecurityTraining
+SecurityTraining --> AccessTest
+AccessTest -- Yes --> ShipEquipment
+AccessTest -- No --> DeviceConfig
+ShipEquipment --> ReceiveConfirm
+ReceiveConfirm --> ITReady
+
+end
+
+subgraph Workspace_and_Productivity [Workspace and Productivity Enablement]
+
+WorkspaceGuide[/Provide home office setup guidelines/]
+ErgoCheck[Review ergonomic requirements]
+InternetCheck{Is home internet sufficient?}
+UpgradeNet[Upgrade internet plan]
+ToolTraining[[Collaboration tools training]]
+SetGoals[Define performance expectations]
+SchedulePlan[Establish communication schedule]
+WorkspaceReady[[Workspace approval checkpoint]]
+
+WorkspaceGuide --> ErgoCheck
+ErgoCheck --> InternetCheck
+InternetCheck -- No --> UpgradeNet
+UpgradeNet --> ToolTraining
+InternetCheck -- Yes --> ToolTraining
+ToolTraining --> SetGoals
+SetGoals --> SchedulePlan
+SchedulePlan --> WorkspaceReady
+
+end
+
+HRComplete -- Completed --> DeviceAssign
+ITTicket -- Logged --> ContractUpdate
+ITReady -- Confirmed --> WorkspaceGuide
+WorkspaceReady -- Approved --> GoLive[Employee begins remote work]
+GoLive --> Monitor[Monitor performance and engagement]
+Monitor --> ReviewCycle{Quarterly review due?}
+ReviewCycle -- Yes --> ManagerReview
+ReviewCycle -- No --> ContinueWork[Continue regular operations]
+ContinueWork --> End
+ManagerReview -- Approved --> End
+ManagerReview -- Issues found --> AltPlan

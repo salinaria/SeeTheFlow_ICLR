@@ -1,0 +1,73 @@
+flowchart TD
+S1([Start Coffee Break]) --> D1{Do you need a coffee break?}
+D1 -- No --> E2([ ])
+D1 -- Yes --> A1[Wrap up the current task responsibly]
+
+A1 --> D2{Is there an urgent deadline?}
+D2 -- Yes --> A2[Notify team about short break]
+D2 -- No --> A3[Save all open documents]
+
+A2 --> IO1[/Update status message/]
+IO1 --> DB1[(Task log database)]
+DB1 --> A3
+
+A3 --> IO2[/Backup critical files/]
+IO2 --> DB2[(File storage)]
+DB2 --> A4[Lock workstation securely]
+
+A4 --> A5[Stand up and stretch briefly]
+A5 --> A6[Walk to the kitchen area]
+
+A6 --> D3{Are coffee supplies available?}
+D3 -- No --> A7[Refill water and restock supplies]
+D3 -- Yes --> A8[Select preferred mug]
+
+A7 --> A8
+A8 --> A9[Rinse the mug]
+
+A9 --> D4{Is the mug clean?}
+D4 -- No --> A10[Wash the mug thoroughly]
+D4 -- Yes --> A11[Dry the mug]
+
+A10 --> A11
+A11 --> A12[Prepare brewing setup]
+
+A12 --> SR1[[Operate coffee machine]]
+SR1 --> IO3[/Read machine indicators/]
+
+IO3 --> D5{Machine error detected?}
+D5 -- Yes --> A13[Troubleshoot the issue]
+D5 -- No --> A16[Wait for brewing cycle]
+
+A13 --> D6{Issue resolved?}
+D6 -- Yes --> A16
+D6 -- No --> A14[Switch to alternative method]
+
+A14 --> A15[Prepare instant coffee]
+A15 --> A17[Add sugar or milk as desired]
+
+A16 --> A17
+
+A17 --> IO4[/Collect snacks/]
+IO4 --> D7{Are snacks available?}
+
+D7 -- Yes --> A18[Choose a snack]
+D7 -- No --> A20[Return to desk]
+
+A18 --> A19[Pay for the snack]
+A19 --> IO5[/Process payment/]
+IO5 --> DB3[(Expense records)]
+DB3 --> A20
+
+A20 --> A21[Sit down comfortably]
+A21 --> A22[Enjoy coffee mindfully]
+
+A22 --> D8{Is there an interruption?}
+D8 -- Yes --> A23[Address the interruption briefly]
+D8 -- No --> A25[Dispose of waste properly]
+
+A23 --> A24[Resume the break calmly]
+A24 --> A25
+
+A25 --> A26[Clean the workspace]
+A26 --> E1([End Coffee Break])

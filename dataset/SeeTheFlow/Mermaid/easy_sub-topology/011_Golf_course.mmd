@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Start])
+Transition([Transition])
+End([End])
+DB[(DB)]
+
+Start -->|e| Arrival
+Arrival[/Arrival/]
+Arrival --> BookingCheck
+
+BookingCheck{BookingCheck}
+BookingCheck -->|e| Confirm
+BookingCheck -->|e| WalkInProcess
+
+Confirm[Confirm]
+WalkInProcess[WalkInProcess]
+
+Confirm --> Payment
+WalkInProcess -->|e| Payment
+WalkInProcess -->|e| End
+
+Payment[/Payment/]
+Payment -->|e| IssueCard
+Payment -->|e| Arrival
+
+IssueCard[IssueCard]
+IssueCard --> Transition
+
+Transition --> CourseStart
+
+subgraph Course Operations
+CourseStart[CourseStart]
+MarshalCheck{MarshalCheck}
+CourseStart --> MarshalCheck
+
+MarshalCheck -->|e| ContinuePlay
+MarshalCheck -->|e| PaceControl
+
+ContinuePlay[ContinuePlay]
+PaceControl[PaceControl]
+
+ContinuePlay --> HoleCompletion
+PaceControl --> HoleCompletion
+
+HoleCompletion{HoleCompletion}
+HoleCompletion -->|e| ContinuePlay
+HoleCompletion -->|e| ReturnArea
+end
+
+subgraph Maintenance and Grounds
+GroundsCheck[[GroundsCheck]]
+Irrigation[Irrigation]
+RepairBunkers[RepairBunkers]
+WeatherMonitor[/WeatherMonitor/]
+
+GroundsCheck --> Irrigation
+GroundsCheck --> RepairBunkers
+WeatherMonitor -->|e| CourseClosure
+CourseClosure[CourseClosure]
+CourseClosure --> End
+end
+
+subgraph Clubhouse Services
+ReturnArea[ReturnArea]
+ScoreSubmission[/ScoreSubmission/]
+UpdateHandicap[[UpdateHandicap]]
+ProShop[ProShop]
+
+ReturnArea --> ScoreSubmission
+ScoreSubmission -->|e| UpdateHandicap
+UpdateHandicap --> DB
+ScoreSubmission --> ProShop
+ProShop --> End
+end
+
+DB --> GroundsCheck
+ReturnArea --> DB

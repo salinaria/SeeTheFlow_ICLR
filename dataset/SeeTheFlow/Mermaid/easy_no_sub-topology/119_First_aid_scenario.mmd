@@ -1,0 +1,63 @@
+flowchart TD
+S([S])
+SceneSafe[SceneSafe]
+D1{D1}
+PPE[PPE]
+Approach[Approach]
+CheckResponse[CheckResponse]
+D2{D2}
+CallEMS[/CallEMS/]
+Airway[Airway]
+D3{D3}
+RecoveryPos[RecoveryPos]
+CheckBreathing[CheckBreathing]
+D4{D4}
+CPR[[CPR]]
+AED[AED]
+D5{D5}
+Shock[Shock]
+ContinueCPR[ContinueCPR]
+BleedingCheck[BleedingCheck]
+D6{D6}
+ControlBleed[ControlBleed]
+Monitor[Monitor]
+IO[/IO/]
+Sub[[Sub]]
+Record[(Record)]
+Handover[Handover]
+E0([E0])
+End([End])
+
+S --> SceneSafe
+SceneSafe --> D1
+D1 -- No --> PPE
+PPE --> SceneSafe
+D1 -- Yes --> Approach
+Approach --> CheckResponse
+CheckResponse --> D2
+D2 -- Yes --> BleedingCheck
+D2 -- No --> CallEMS
+CallEMS --> Airway
+Airway --> D3
+D3 -- Obstructed --> Airway
+D3 -- Clear --> CheckBreathing
+CheckBreathing --> D4
+D4 -- Yes --> RecoveryPos
+D4 -- No --> CPR
+CPR --> AED
+AED --> D5
+D5 -- Yes --> Shock
+D5 -- No --> ContinueCPR
+Shock --> ContinueCPR
+ContinueCPR -- After 2 minutes --> D5
+BleedingCheck --> D6
+D6 -- Yes --> ControlBleed
+D6 -- No --> Monitor
+ControlBleed --> Monitor
+RecoveryPos --> Monitor
+Monitor --> IO
+IO --> Sub
+Sub --> Record
+Record --> Handover
+Handover --> E0
+E0 --> End

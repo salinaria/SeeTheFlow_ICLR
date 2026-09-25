@@ -1,0 +1,112 @@
+flowchart TD
+    Start([Start])
+    GlobalReg[(GlobalReg)]
+    MedicalDB[(MedicalDB)]
+    Transition1([Transition1])
+    End([End])
+
+    Start -->|e| A1
+    GlobalReg -->|e| A2
+    MedicalDB -->|e| A2
+
+    subgraph Pre-Fight Operations
+        A1[/A1/]
+        A2[A2]
+        A3{A3}
+        A4[[A4]]
+        A5[/A5/]
+        A6{A6}
+        A7[A7]
+        A8[A8]
+    end
+
+    A1 --> A2
+    A2 --> A3
+    A3 -->|e| A4
+    A3 -->|e| A8
+    A4 --> A5
+    A5 --> A6
+    A6 -->|e| A7
+    A6 -->|e| A8
+    A7 -->|e| B1
+    A8 -->|e| A4
+
+    subgraph Ring Preparation
+        B1[B1]
+        B2[B2]
+        B3[/B3/]
+        B4{B4}
+        B5[B5]
+        B6[B6]
+        B7[[B7]]
+        B8[/B8/]
+    end
+
+    B1 --> B2
+    B2 --> B3
+    B3 --> B4
+    B4 -->|e| B5
+    B4 -->|e| B6
+    B6 -->|e| B1
+    B5 --> B7
+    B7 --> B8
+    B8 -->|e| Transition1
+
+    Transition1 --> C2
+
+    subgraph Live Bout Execution
+        C2[C2]
+        C3{C3}
+        C4[C4]
+        C5[C5]
+        C6{C6}
+        C7[C7]
+        C8{C8}
+        C9[C9]
+        C10[/C10/]
+        C11{C11}
+        C12[[C12]]
+        C13{C13}
+        C14[C14]
+        C15[C15]
+    end
+
+    C2 --> C3
+    C3 -->|e| C4
+    C3 -->|e| C2
+    C4 --> C5
+    C5 --> C6
+    C6 -->|e| C7
+    C6 -->|e| C10
+    C7 --> C8
+    C8 -->|e| C5
+    C8 -->|e| C9
+    C9 -->|e| D1
+    C10 --> C11
+    C11 -->|e| C12
+    C11 -->|e| C5
+    C12 --> C13
+    C13 -->|e| C14
+    C13 -->|e| C15
+    C14 --> C5
+    C15 --> D1
+
+    subgraph Post-Fight Review
+        D1[D1]
+        D2[[D2]]
+        D3{D3}
+        D4[/D4/]
+        D5[D5]
+        D6[(D6)]
+        D7[D7]
+    end
+
+    D1 --> D2
+    D2 --> D3
+    D3 -->|e| D4
+    D3 -->|e| D4
+    D4 --> D5
+    D5 -->|e| D6
+    D4 --> D7
+    D7 -->|e| MedicalDB
+    D6 --> End

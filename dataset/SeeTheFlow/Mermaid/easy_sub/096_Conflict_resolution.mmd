@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Conflict Identified])
+End([Conflict Resolved])
+Archive[(Conflict Records Database)]
+Trigger[/Complaint or Incident Report/]
+NeutralExit([ ])
+
+Start --> Trigger
+Trigger --> Assess
+
+subgraph Assessment Phase
+Assess[Review conflict details and context]
+Gather[/Collect statements and evidence/]
+Severity{Is the conflict severe or escalated?}
+LogCase[Document initial findings]
+end
+
+Assess --> Gather
+Gather --> Severity
+Severity -- No --> LogCase
+Severity -- Yes --> Escalate
+LogCase --> MediationPrep
+
+subgraph Escalation Path
+Escalate[Notify senior management]
+LegalReview[[Initiate formal investigation]]
+PolicyCheck{Policy violation confirmed?}
+DisciplinaryAction[Apply corrective measures]
+end
+
+Escalate --> LegalReview
+LegalReview --> PolicyCheck
+PolicyCheck -- Yes --> DisciplinaryAction
+PolicyCheck -- No --> MediationPrep
+
+subgraph Mediation and Dialogue
+MediationPrep[Prepare mediation session]
+SelectMediator[[Assign neutral mediator]]
+ConductSession[Facilitate structured discussion]
+AgreementReached{Was agreement achieved?}
+DraftAgreement[/Write resolution agreement/]
+end
+
+MediationPrep --> SelectMediator
+SelectMediator --> ConductSession
+ConductSession --> AgreementReached
+AgreementReached -- Yes --> DraftAgreement
+AgreementReached -- No --> Escalate
+
+DraftAgreement --> Approval
+
+subgraph Resolution Closure
+Approval{Do all parties approve terms?}
+Implement[Execute agreed actions]
+Monitor[Monitor compliance and behavior]
+CloseCase[Formally close the case]
+end
+
+Approval -- Approved --> Implement
+Approval -- Revisions Needed --> ConductSession
+Implement --> Monitor
+Monitor --> CloseCase
+CloseCase --> Archive
+Archive --> End
+DisciplinaryAction --> Archive
+End --> NeutralExit

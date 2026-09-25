@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+Trigger[Trigger]
+CheckPolicy[[CheckPolicy]]
+Eligible{Eligible}
+PayrollUpdate[PayrollUpdate]
+OTDatabase[(OTDatabase)]
+EndSuccess([EndSuccess])
+EndRejected([EndRejected])
+EmptyEnd([EmptyEnd])
+
+Start --> Trigger
+Trigger --> CheckPolicy
+CheckPolicy --> Eligible
+Eligible -- No --> EndRejected
+Eligible -- Yes --> PrepareForm
+
+subgraph Overtime Request Preparation
+    PrepareForm[PrepareForm]
+    FillDetails[/FillDetails/]
+    AttachDocs[/AttachDocs/]
+    SubmitRequest[SubmitRequest]
+end
+
+PrepareForm --> FillDetails
+FillDetails --> AttachDocs
+AttachDocs --> SubmitRequest
+SubmitRequest -- Submitted --> ManagerReview
+
+subgraph Approval Workflow
+    ManagerReview[ManagerReview]
+    Approved{Approved}
+    HRReview[[HRReview]]
+    HRApproved{HRApproved}
+    NotifyRejection[NotifyRejection]
+end
+
+ManagerReview --> Approved
+Approved -- Reject --> NotifyRejection
+NotifyRejection --> EndRejected
+Approved -- Approve --> HRReview
+HRReview --> HRApproved
+HRApproved -- Not approved --> NotifyRejection
+HRApproved -- Approved --> ScheduleOT
+
+subgraph Overtime Execution and Recording
+    ScheduleOT[ScheduleOT]
+    PerformWork[PerformWork]
+    LogHours[/LogHours/]
+    VerifyHours{VerifyHours}
+end
+
+ScheduleOT --> PerformWork
+PerformWork --> LogHours
+LogHours --> VerifyHours
+VerifyHours -- No --> ManagerReview
+VerifyHours -- Yes --> PayrollUpdate
+
+PayrollUpdate -- Update records --> OTDatabase
+OTDatabase --> EndSuccess
+EndSuccess --> EmptyEnd

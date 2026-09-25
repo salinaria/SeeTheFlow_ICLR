@@ -1,0 +1,74 @@
+flowchart TD
+
+%% Independent Nodes
+START([START])
+END([END])
+EMR[(EMR)]
+EXIT([EXIT])
+
+START -->|e| REG
+EMR -->|e| HIST
+PLAN --> END
+END --> EXIT
+
+subgraph Reception and Intake
+    REG[REG]
+    DEMO[/DEMO/]
+    HIST[HIST]
+    CONSENT{CONSENT}
+    UPDATE[UPDATE]
+end
+
+REG --> DEMO
+DEMO --> HIST
+HIST --> CONSENT
+CONSENT -- No --> UPDATE
+UPDATE --> CONSENT
+CONSENT -- Yes --> VITALS
+
+subgraph Preliminary Assessment
+    VITALS[/VITALS/]
+    AUTOREF[[AUTOREF]]
+    IOP[IOP]
+    DILATE{DILATE}
+    DROPS[DROPS]
+    WAIT[WAIT]
+end
+
+VITALS --> AUTOREF
+AUTOREF --> IOP
+IOP --> DILATE
+DILATE -- Yes --> DROPS
+DROPS --> WAIT
+WAIT --> EXAM
+DILATE -- No --> EXAM
+
+subgraph Clinical Examination
+    EXAM[[EXAM]]
+    SLIT[SLIT]
+    RETINA[RETINA]
+    FIND{FIND}
+    TESTS[[TESTS]]
+    DX[DX]
+end
+
+EXAM --> SLIT
+SLIT --> RETINA
+RETINA --> FIND
+FIND -- Yes --> TESTS
+TESTS --> DX
+FIND -- No --> DX
+
+subgraph Treatment and Counseling
+    PLAN[PLAN]
+    RX[/RX/]
+    EDUCATE[EDUCATE]
+    FOLLOW[FOLLOW]
+end
+
+DX --> PLAN
+PLAN --> RX
+PLAN -->|e| FOLLOW
+RX --> EDUCATE
+EDUCATE --> FOLLOW
+FOLLOW -->|e| EMR

@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start Social Media Process])
+End([End Process])
+EmptyEnd([ ])
+
+Scheduler[/Scheduled Campaign Trigger/]
+ContentDB[(Content Library Database)]
+AnalyticsDB[(Analytics Data Store)]
+ErrorLog[(Error Log Database)]
+
+Start --> Scheduler
+Scheduler -- Trigger received --> IdeaCapture
+Start --> IdeaCapture
+
+subgraph Planning Phase
+IdeaCapture[Capture content idea from team brainstorming]
+TrendResearch[Research current trends and hashtags]
+AudienceReview[Analyze target audience insights]
+ContentStrategy[Define content goal and key message]
+ApprovalDecision{Is strategy aligned with brand guidelines?}
+ReviseContent[Revise concept to meet brand standards]
+end
+
+subgraph Creation Phase
+DraftPost[Draft post caption and structure]
+MediaCreation[[Design graphics or edit media assets]]
+ComplianceCheck{Does content meet legal and policy rules?}
+FinalApproval{Manager approves final content?}
+SchedulePost[Schedule post in social media tool]
+PublishNow[Publish immediately]
+ArchiveAssets[Archive media and copy for reuse]
+end
+
+subgraph Publishing and Monitoring
+APIRequest[/Send post data to platform API/]
+PlatformResponse{Did platform return success status?}
+PostLive[Post is live on social platform]
+MonitorEngagement[Track likes, comments, shares, and reach]
+RespondComments[Engage with audience comments and messages]
+EscalateIssue{Is there a negative or sensitive comment?}
+PerformanceReport[[Generate performance analytics report]]
+OptimizeStrategy[Adjust future content based on insights]
+NotificationSent[/Send notification to stakeholders/]
+RetryPublish[Retry publishing process]
+end
+
+IdeaCapture --> TrendResearch
+TrendResearch --> AudienceReview
+AudienceReview --> ContentStrategy
+ContentStrategy --> ApprovalDecision
+ApprovalDecision -- No --> ReviseContent
+ReviseContent --> ContentStrategy
+ApprovalDecision -- Yes --> DraftPost
+
+DraftPost --> MediaCreation
+MediaCreation --> ComplianceCheck
+ComplianceCheck -- No --> DraftPost
+ComplianceCheck -- Yes --> FinalApproval
+FinalApproval -- Rejected --> DraftPost
+FinalApproval -- Approved --> SchedulePost
+SchedulePost --> APIRequest
+FinalApproval -- Urgent --> PublishNow
+PublishNow --> APIRequest
+
+APIRequest --> PlatformResponse
+PlatformResponse -- Success --> PostLive
+PlatformResponse -- Error --> RetryPublish
+RetryPublish --> APIRequest
+PlatformResponse -- Failed repeatedly --> ErrorLog
+ErrorLog --> EmptyEnd
+
+PostLive --> MonitorEngagement
+MonitorEngagement --> RespondComments
+RespondComments --> EscalateIssue
+EscalateIssue -- Yes --> NotificationSent
+EscalateIssue -- No --> PerformanceReport
+NotificationSent --> PerformanceReport
+PerformanceReport --> AnalyticsDB
+PerformanceReport --> OptimizeStrategy
+OptimizeStrategy --> ContentStrategy
+PostLive --> ArchiveAssets
+ArchiveAssets --> ContentDB
+OptimizeStrategy --> End

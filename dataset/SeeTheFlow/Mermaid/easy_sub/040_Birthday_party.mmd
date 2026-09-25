@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Birthday Celebration Idea])
+Trigger[/Birthday date approaching/]
+BudgetDB[(Party Budget Database)]
+End([Memorable Celebration Completed])
+Void([ ])
+
+Start --> Trigger
+Trigger -->|Check funds| BudgetDB
+BudgetDB -->|Budget confirmed| PlanTheme
+BudgetDB -->|Insufficient funds| AdjustBudget
+AdjustBudget --> BudgetDB
+
+subgraph Planning Phase
+PlanTheme[Select party theme and style]
+GuestList[Create guest list]
+SelectVenue[Choose venue location]
+BookVenue[[Reserve venue booking]]
+SetDate{Is preferred date available?}
+SendInvites[/Send invitations to guests/]
+TrackRSVP[(RSVP Tracking List)]
+AdjustBudget[Revise budget allocation]
+PlanTheme --> GuestList
+GuestList --> SelectVenue
+SelectVenue --> SetDate
+SetDate -- Yes --> BookVenue
+SetDate -- No --> SelectVenue
+BookVenue --> SendInvites
+SendInvites --> TrackRSVP
+end
+
+TrackRSVP -->|Monitor responses| ConfirmCount{Minimum guests confirmed?}
+
+subgraph Preparation Phase
+OrderCake[Order birthday cake]
+ArrangeCatering[[Coordinate catering service]]
+PlanGames[Plan entertainment activities]
+BuyDecor[Purchase decorations]
+SetupVenue[Decorate and set up venue]
+ConfirmCount -- Yes --> OrderCake
+ConfirmCount -- No --> SendInvites
+OrderCake --> ArrangeCatering
+ArrangeCatering --> PlanGames
+PlanGames --> BuyDecor
+BuyDecor --> SetupVenue
+end
+
+SetupVenue --> Void
+Void --> WelcomeGuests
+
+subgraph Event Execution
+WelcomeGuests[Welcome guests warmly]
+RunActivities[Host games and activities]
+ServeFood[Serve food and drinks]
+CakeMoment[Celebrate cake cutting moment]
+CaptureMemories[/Take photos and videos/]
+ThankGuests[Thank guests for attending]
+WelcomeGuests --> RunActivities
+RunActivities --> ServeFood
+ServeFood --> CakeMoment
+CakeMoment --> CaptureMemories
+CaptureMemories --> ThankGuests
+end
+
+ThankGuests -->|Event concluded| End

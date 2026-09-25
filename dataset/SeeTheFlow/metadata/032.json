@@ -1,0 +1,72 @@
+{
+  "index": 32,
+  "context": "Fixing a sink",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Repair Process])\n    B([ ])\n    C[/Observe the sink issue and collect initial details/]\n    D[Turn off water supply valves]\n    E{Is water leaking actively?}\n    F[Place bucket under sink]\n    G[Inspect supply lines]\n    H[/Document visible damage or corrosion/]\n    I{Clog or leak?}\n    J[[Clear Drain Assembly]]\n    K[[Repair Leak Point]]\n    L[Remove P-trap]\n    M[Check washers and seals]\n    N{Damaged components found?}\n    O[Replace faulty parts]\n    P[(Spare Parts Inventory)]\n    Q[Reassemble plumbing connections]\n    R[Turn water supply back on]\n    S{Any leaks after test?}\n    T[Dry and clean workspace]\n    U([Repair Completed])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> G\n    F --> G\n    G --> H\n    H --> I\n    I -- Clog --> J\n    I -- Leak --> K\n    J --> L\n    L --> M\n    K --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> Q\n    O -- Retrieve parts --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- Yes --> M\n    S -- No --> T\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start sink repair process])\nEnd([Sink functioning normally])\nTransition([ ])\nMaintenanceDB[(Maintenance Records)]\nFinalTest[/Run water flow test/]\n\nsubgraph Inspection Phase\nNoticeIssue[/Notice water pooling under sink/]\nShutOff[Shut off water supply valves]\nCheckWaterSupply{Is water supply fully off?}\nLeakVisible{Visible leak detected?}\nDrainSink[Drain remaining water from pipes]\nCaptureWater[/Place bucket to capture residual water/]\nend\n\nsubgraph Diagnosis and Repair\nInspectPipes[Inspect P-trap and connections]\nClogDecision{Is there a blockage?}\nTightenFittings[Secure loose fittings]\nReplaceGasket[[Replace worn gasket]]\nClearClog[[Remove debris from drain line]]\nCallPlumber[Escalate to professional plumber]\nend\n\nsubgraph Reassembly and Verification\nReassemble[Reassemble pipe components]\nTurnOnWater[Gradually restore water supply]\nCheckLeaksAgain{Any leaks after restoration?}\nCleanArea[Clean workspace and remove tools]\nDocumentWork[/Record repair details/]\nend\n\nStart -- Issue observed --> NoticeIssue\nNoticeIssue --> ShutOff\nShutOff -- Valves closed --> CheckWaterSupply\nCheckWaterSupply --> LeakVisible\nLeakVisible -- Yes --> DrainSink\nLeakVisible -- No --> ClogDecision\nDrainSink --> CaptureWater\nCaptureWater -- Area secured --> InspectPipes\nInspectPipes --> ClogDecision\nClogDecision -- Yes --> ClearClog\nClogDecision -- No --> TightenFittings\nTightenFittings --> ReplaceGasket\nReplaceGasket -- Components renewed --> Reassemble\nClearClog --> Reassemble\nReassemble --> TurnOnWater\nTurnOnWater -- Water restored --> CheckLeaksAgain\nCheckLeaksAgain -- No leaks --> CleanArea\nCheckLeaksAgain -- Leak persists --> CallPlumber\nCallPlumber --> End\nCleanArea --> DocumentWork\nDocumentWork -- Update log --> MaintenanceDB\nMaintenanceDB --> FinalTest\nFinalTest --> Transition\nTransition -- Repair completed --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Repair Process])\nB([ ])\nC[/Receive report of sink issue/]\nD[Inspect sink area carefully]\nE{Is water leaking?}\nF[Turn off water supply valves]\nG[Dry the cabinet and floor]\nH{Leak source identified?}\nI[Check faucet connections]\nJ[Check drain assembly]\nK[Check supply lines]\nL{Is component damaged?}\nM[Replace faulty component]\nN[[Install new faucet or pipe section]]\nO[Apply plumber tape to threads]\nP[Reconnect fittings securely]\nQ{Are connections tight?}\nR[Turn water supply back on]\nS{Is leak resolved?}\nT[Run water to test flow]\nU{Is drainage slow?}\nV[Remove and clean trap]\nW[Clear blockage from pipe]\nX[[Use drain snake tool]]\nY{Is clog cleared?}\nZ[Reassemble drain components]\nAA[/Test sink operation/]\nAB[(Maintenance Log Database)]\nAC[Record repair details]\nAD{Any unusual noise?}\nAE[Inspect mounting brackets]\nAF([Repair Completed])\nAG([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- Yes --> F\nE -- No --> U\nF --> G\nG --> H\nH -- Faucet area --> I\nH -- Drain area --> J\nH -- Supply line --> K\nI --> L\nJ --> L\nK --> L\nL -- Yes --> M\nL -- No --> Q\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- Yes --> R\nQ -- No --> P\nR --> S\nS -- No --> F\nS -- Yes --> T\nT --> AD\nAD -- Yes --> AE\nAD -- No --> U\nAE --> Q\nU -- Yes --> V\nU -- No --> AA\nV --> W\nW --> X\nX --> Y\nY -- Yes --> Z\nY -- No --> X\nZ --> AA\nAA --> AC\nAC --> AB\nAB --> AF\nAF --> AG",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Sink Repair])\nTrigger[/User reports sink problem/]\nLog[(Maintenance Log Database)]\nEmptyA([ ])\nEnd([Sink Fully Functional])\nAbort([Repair Aborted])\n\nStart --> Trigger\nTrigger -- Record issue --> Log\nLog --> EmptyA\nEmptyA --> Inspect\n\nsubgraph Diagnosis Phase\nInspect[Inspect sink and surrounding area]\nIdentifyLeak{Is there visible leakage?}\nCheckDrain{Is water draining slowly?}\nCheckPressure{Is water pressure low?}\nNoteFindings[/Document observed symptoms/]\nEndDiag([ ])\nInspect --> IdentifyLeak\nIdentifyLeak -- Yes --> NoteFindings\nIdentifyLeak -- No --> CheckDrain\nCheckDrain -- Yes --> NoteFindings\nCheckDrain -- No --> CheckPressure\nCheckPressure -- Yes --> NoteFindings\nCheckPressure -- No --> NoteFindings\nNoteFindings --> EndDiag\nend\n\nEmptyA --> Inspect\nEndDiag --> ShutOff\n\nsubgraph Preparation Phase\nShutOff[Turn off water supply valves]\nVerifyOff{Is water fully shut off?}\nDrainLines[Drain remaining water from pipes]\nGatherTools[/Collect wrench, plumber tape, bucket/]\nProtectArea[Place bucket and towels under sink]\nReady([ ])\nShutOff --> VerifyOff\nVerifyOff -- No --> ShutOff\nVerifyOff -- Yes --> DrainLines\nDrainLines --> GatherTools\nGatherTools --> ProtectArea\nProtectArea --> Ready\nend\n\nReady --> RepairType\n\nsubgraph Repair Phase\nRepairType{Determine primary fault}\nTightenConn[Tighten loose connections]\nReplaceWasher[[Replace worn washer]]\nClearClog[[Clear drain clog]]\nReplaceFaucet[[Install new faucet unit]]\nTestFlow[Turn water supply back on]\nCheckResult{Is issue resolved?}\nEscalate[/Recommend professional plumber/]\nRepairType -- Loose fitting --> TightenConn\nRepairType -- Worn washer --> ReplaceWasher\nRepairType -- Clogged drain --> ClearClog\nRepairType -- Damaged faucet --> ReplaceFaucet\nTightenConn --> TestFlow\nReplaceWasher --> TestFlow\nClearClog --> TestFlow\nReplaceFaucet --> TestFlow\nTestFlow --> CheckResult\nCheckResult -- Yes --> Success\nCheckResult -- No --> Escalate\nEscalate --> Abort\nend\n\nSuccess[Confirm sink operates without leaks]\nSuccess --> Log\nSuccess --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 35,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Sink Repair]) \nB([ ]) \nC[Notice water leaking or draining slowly]\nD{Is there active water leakage?}\nE[Turn off water supply valves]\nF[Continue using sink carefully]\nG[/Collect initial observations/]\nH[(Maintenance Log)]\nI[Document issue details in log]\nJ{Is drain clogged?}\nK[Clear visible debris from drain opening]\nL[[Use Plunger Procedure]]\nM{Did plunging restore flow?}\nN[Remove P-trap under sink]\nO[/Place bucket under trap/]\nP[Clean trap thoroughly]\nQ{Is blockage removed?}\nR[Reinstall P-trap securely]\nS{Is there still leakage?}\nT[Inspect faucet connections]\nU[Check supply lines]\nV{Are fittings loose?}\nW[Tighten fittings with wrench]\nX{Are washers worn out?}\nY[Replace worn washers]\nZ[[Apply Plumber Tape]]\nAA{Leak resolved?}\nAB[Inspect sink basin for cracks]\nAC{Is basin damaged?}\nAD[Seal minor cracks with epoxy]\nAE[Recommend sink replacement]\nAF[/Test water flow/]\nAG{Is drainage normal?}\nAH[Run water for several minutes]\nAI[(Tool Inventory)]\nAJ[/Verify required tools available/]\nAK{Are tools missing?}\nAL[Acquire necessary tools]\nAM([ ])\nAN[Clean work area thoroughly]\nAO[Update maintenance record]\nAP([Repair Completed])\n\nA --> B\nB --> C\nC -->|Issue identified| G\nG --> H\nH --> I\nI --> D\nD -->|Yes| E\nD -->|No| F\nE --> J\nF --> J\nJ -->|Yes| K\nJ -->|No| S\nK --> L\nL --> M\nM -->|Yes| AF\nM -->|No| N\nN --> O\nO --> P\nP --> Q\nQ -->|Yes| R\nQ -->|No| L\nR --> S\nS -->|Yes| T\nS -->|No| AF\nT --> U\nU --> V\nV -->|Yes| W\nV -->|No| X\nW --> X\nX -->|Yes| Y\nX -->|No| Z\nY --> Z\nZ --> AA\nAA -->|Yes| AF\nAA -->|No| AB\nAB --> AC\nAC -->|Yes| AD\nAC -->|No| AE\nAD --> AF\nAE --> AM\nAF --> AG\nAG -->|Yes| AH\nAG -->|No| J\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK -->|Yes| AL\nAK -->|No| AN\nAL --> AN\nAN --> AO\nAO --> AP\nAM --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 52,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start])\nEnd([Repair Completed])\nAbort([Repair Aborted])\nE1([ ])\nManualDB[(Plumbing Manual Database)]\nPartsInventory[(Parts Inventory)]\n\nStart --> E1\nE1 --> IntakeNote[/Record customer complaint/]\nIntakeNote --> ManualDB\nManualDB --> ReviewGuide[Review troubleshooting guide]\nReviewGuide --> DiagnoseStart{Water leaking or draining issue?}\n\nsubgraph Preparation Phase\n    A1[Inspect sink area visually]\n    A2[Clear cabinet space]\n    A3[/Gather required tools/]\n    A4[Adjustable wrench ready]\n    A5[Plumber tape and sealant]\n    A6[[Safety Check Routine]]\n    A7{Is water supply on?}\n    A8[Turn off water valves]\n    A9[Disconnect power if disposal exists]\n    A10[Place bucket under trap]\nend\n\nsubgraph Diagnosis Phase\n    B1[Run faucet briefly]\n    B2{Leak observed?}\n    B3[Check drain flow]\n    B4{Drain clogged?}\n    B5[Inspect P trap]\n    B6{Trap damaged?}\n    B7[Inspect supply lines]\n    B8{Connection loose?}\n    B9[/Document findings/]\nend\n\nsubgraph Repair and Validation Phase\n    C1[[Tighten Connections]]\n    C2[[Replace Washer]]\n    C3[[Clean P Trap]]\n    C4[[Replace P Trap]]\n    C5[[Apply Plumber Tape]]\n    C6[Reassemble components]\n    C7[Turn water supply on]\n    C8[Test for leaks]\n    C9{Leak persists?}\n    C10[Test drainage speed]\n    C11{Drain operating normally?}\n    C12[Clean work area]\n    C13[/Update service record/]\nend\n\nDiagnoseStart -- Yes --> A1\nDiagnoseStart -- No --> Abort\n\nA1 --> A2\nA2 --> A3\nA3 --> A6\nA6 --> A7\nA7 -- Yes --> A8\nA7 -- No --> A9\nA8 --> A9\nA9 --> A10\nA10 --> B1\n\nB1 --> B2\nB2 -- Yes --> B7\nB2 -- No --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB4 -- No --> B9\nB5 --> B6\nB6 -- Yes --> PartsInventory\nB6 -- No --> B9\nPartsInventory --> C4\n\nB7 --> B8\nB8 -- Yes --> C1\nB8 -- No --> B9\n\nB9 --> C5\n\nC1 --> C6\nC2 --> C6\nC3 --> C6\nC4 --> C6\nC5 --> C6\n\nB4 -- Clogged --> C3\nB6 -- Damaged --> C4\nB8 -- Loose --> C1\n\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 -- Yes --> B9\nC9 -- No --> C10\nC10 --> C11\nC11 -- No --> B9\nC11 -- Yes --> C12\nC12 --> C13\nC13 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 48,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

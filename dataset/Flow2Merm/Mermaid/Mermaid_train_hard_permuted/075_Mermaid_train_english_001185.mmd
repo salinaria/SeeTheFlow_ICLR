@@ -1,0 +1,34 @@
+flowchart TD
+    A(["End (Not eligible due to non-sterile tattoo/piercing)"]) --> B["End (Not in good health)"]
+    B --> C{"Donor pregnant or trying to become pregnant?"}
+    C -->|"No"| D["Check Pregnancy Status"]
+    C -->|"Yes"| Z1(["Check Tattoo/Piercing Criteria"])
+    D --> E{"End (Not eligible due to pregnancy)"}
+    E -->|"No"| F["Scheduled appointment for platelet donation"]
+    E -->|"Yes"| Z2(["Receiving treatment for condition?"])
+    F --> G{"Availability confirmed?"}
+    G -->|"Yes"| H["Check Age Requirement"]
+    G -->|"No"| I{"End (Prepared and scheduled for donation)"}
+    I -->|"No"| H
+    I -->|"Yes"| Z3(["Tattoo/Piercing in last 12 months?"])
+    H --> J{"End (Not eligible due to travel history)"}
+    J -->|"Yes"| K["Check Health Status"]
+    J -->|"No"| Z4(["End (Not eligible due to age)"])
+    K --> L{"Schedule Donation Appointment"}
+    L -->|"Yes"| M["Check Weight Requirement"]
+    L -->|"No"| Z5(["End (Untreated chronic conditions)"])
+    M --> N{"Start"}
+    N -->|"No"| O{"Instruct Donor to Hydrate"}
+    N -->|"Yes"| Z6(["Donor has chronic medical conditions?"])
+    O -->|"Yes"| P["Donor in good health?"]
+    O -->|"No"| Q{"Check Travel History"}
+    Q -->|"No"| P
+    Q -->|"Yes"| Z7(["Reschedule or Find Another Time"])
+    P --> R["Donor weighs at least 110 lbs?"]
+    R --> S["Traveled to malarial risk country?"]
+    S --> T["Donor at least 17 years old?"]
+    T --> U{"Dietary Preparation"}
+    U -->|"No"| V["Instruct Donor to Eat"]
+    U -->|"Yes"| W["Tattoo/Piercing in sterile environment?"]
+    V --> X(["End (Not eligible due to weight)"])
+    W --> X

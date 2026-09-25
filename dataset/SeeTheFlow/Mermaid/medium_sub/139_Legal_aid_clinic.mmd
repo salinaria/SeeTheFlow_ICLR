@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Client Seeks Legal Help])
+End([Case Closed])
+ExitEmpty([ ])
+
+ClientDB[(Client Database)]
+CaseDB[(Case Management Database)]
+PartnerDB[(Referral Partner Database)]
+
+Start --> IntakeForm
+Start -- Emergency walk-in --> ConflictCheck
+
+IntakeForm[/Client submits intake form/]
+Hotline[/Receive hotline inquiry/]
+IntakeForm --> ConflictCheck
+Hotline --> ConflictCheck
+
+ConflictCheck{Conflict of interest?}
+ConflictCheck -- Yes --> DeclineCase
+ConflictCheck -- No --> CreateRecord
+
+DeclineCase[Send non-engagement letter]
+DeclineCase --> ExitEmpty
+
+CreateRecord[Open client profile]
+CreateRecord --> ClientDB
+CreateRecord --> EligibilityReview
+
+subgraph Intake_and_Eligibility [Intake and Eligibility Assessment]
+EligibilityReview[Review financial eligibility]
+IncomeVerify[/Collect income documents/]
+ResidencyCheck[Confirm residency status]
+EligibilityDecision{Eligible for services?}
+PartialEligibility{Eligible for limited scope?}
+CreateCaseFile[Generate case file]
+CloseIneligible[Notify client of ineligibility]
+
+EligibilityReview --> IncomeVerify
+IncomeVerify --> ResidencyCheck
+ResidencyCheck --> EligibilityDecision
+EligibilityDecision -- No --> CloseIneligible
+EligibilityDecision -- Yes --> CreateCaseFile
+EligibilityDecision -- Partial --> PartialEligibility
+PartialEligibility -- Approved --> CreateCaseFile
+PartialEligibility -- Denied --> CloseIneligible
+end
+
+CloseIneligible --> ExitEmpty
+CreateCaseFile --> CaseDB
+CreateCaseFile --> AssignAttorney
+
+subgraph Case_Preparation [Case Preparation and Strategy]
+AssignAttorney[Assign staff attorney]
+AssignVolunteer[[Assign volunteer lawyer]]
+InitialConsult[[Conduct legal consultation]]
+DefineStrategy[Develop case strategy]
+UrgencyCheck{Urgent legal deadline?}
+PrepareDocs[Draft legal documents]
+RequestEvidence[/Request supporting evidence/]
+
+AssignAttorney --> InitialConsult
+AssignVolunteer --> InitialConsult
+InitialConsult --> DefineStrategy
+DefineStrategy --> UrgencyCheck
+UrgencyCheck -- Yes --> PrepareDocs
+UrgencyCheck -- No --> RequestEvidence
+RequestEvidence --> PrepareDocs
+end
+
+PrepareDocs --> FileDocuments
+FileDocuments[/File documents with court/]
+FileDocuments --> CourtDecision
+
+subgraph Representation_and_Followup [Representation and Follow Up]
+CourtDecision{Court decision received?}
+NegotiateSettlement[Negotiate settlement terms]
+Hearing[[Attend court hearing]]
+OutcomeReview[Review outcome with client]
+AppealDecision{Appeal required?}
+CloseCaseFile[Archive case file]
+
+CourtDecision -- Hearing scheduled --> Hearing
+CourtDecision -- Settlement option --> NegotiateSettlement
+Hearing --> OutcomeReview
+NegotiateSettlement --> OutcomeReview
+OutcomeReview --> AppealDecision
+AppealDecision -- Yes --> PrepareDocs
+AppealDecision -- No --> CloseCaseFile
+end
+
+CloseCaseFile --> CaseDB
+CloseCaseFile --> End
+
+DefineStrategy -- External support needed --> ReferPartner
+ReferPartner[Refer to external partner]
+ReferPartner --> PartnerDB
+ReferPartner --> ExitEmpty

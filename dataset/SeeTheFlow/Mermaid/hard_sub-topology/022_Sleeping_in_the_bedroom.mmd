@@ -1,0 +1,112 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+SleepLog[(SleepLog)]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Preparation Phase
+A1[A1]
+A2{A2}
+A3[A3]
+A4[A4]
+A5[/A5/]
+A6{A6}
+A7[A7]
+A8[A8]
+A9[A9]
+A10[[A10]]
+A11[A11]
+A12[/A12/]
+end
+
+subgraph Environment Optimization
+B1[B1]
+B2{B2}
+B3[B3]
+B4[B4]
+B5[B5]
+B6[B6]
+B7{B7}
+B8[B8]
+B9[[B9]]
+B10[B10]
+B11[/B11/]
+B12{B12}
+B13[B13]
+end
+
+subgraph Sleep Initiation
+C1[C1]
+C2[C2]
+C3{C3}
+C4[C4]
+C5[[C5]]
+C6[C6]
+C7{C7}
+C8[C8]
+C9[/C9/]
+C10{C10}
+C11[C11]
+C12[C12]
+C13[C13]
+C14[C14]
+C15[C15]
+end
+
+A1 --> A2
+A2 -- No --> A3
+A2 -- Yes --> A4
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A6 -- Yes --> A8
+A7 --> A8
+A8 --> A10
+A10 --> A9
+A9 --> A11
+A11 --> A12
+A12 --> B1
+
+B1 --> B2
+B2 -- No --> B3
+B2 -- Yes --> B4
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B9
+B8 --> B9
+B9 --> B10
+B10 --> B11
+B11 --> B12
+B12 -- No --> B13
+B12 -- Yes --> C1
+B13 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C7
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C4
+C7 -- Yes --> C8
+C8 --> C9
+C9 --> C10
+C10 -- Yes --> C11
+C10 -- No --> C12
+C11 --> C2
+C12 --> C13
+C13 --> C14
+C14 --> C15
+C15 -->|e| SleepLog
+SleepLog --> Transition2
+Transition2 --> End

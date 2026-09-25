@@ -1,0 +1,103 @@
+flowchart TD
+
+A([Patient Arrives at Clinic])
+B[/Collect patient intake form/]
+C[Verify personal and insurance information]
+D[(Patient Records Database)]
+E{Is patient new?}
+F[Create new patient profile]
+G[Retrieve existing patient file]
+H[[Insurance Verification Process]]
+I{Insurance valid?}
+J[Inform patient about coverage issue]
+K([ ])
+L[Escort patient to consultation room]
+M[Discuss chief complaint and goals]
+N[Document symptoms and history]
+O[[Comprehensive Health History Review]]
+P{Red flags detected?}
+Q[Refer patient to appropriate specialist]
+R([End Session])
+S[Perform posture assessment]
+T[Conduct range of motion tests]
+U[Palpate spine and surrounding tissues]
+V[Neurological screening]
+W{Further diagnostic imaging required?}
+X[/Order imaging studies/]
+Y[(Imaging Results Database)]
+Z[Review imaging findings]
+AA[Establish working diagnosis]
+AB{Chiropractic care appropriate?}
+AC[Explain findings and proposed care plan]
+AD{Patient consents to treatment?}
+AE[Obtain signed informed consent]
+AF([ ])
+AG[Prepare treatment table and equipment]
+AH[[Spinal Adjustment Procedure]]
+AI[Apply soft tissue therapy]
+AJ[Provide therapeutic exercises]
+AK[Deliver spinal manipulation]
+AL{Adverse reaction observed?}
+AM[Stabilize patient and reassess]
+AN[Modify treatment approach]
+AO[Provide post treatment advice]
+AP[/Schedule follow up appointment/]
+AQ[(Billing System)]
+AR[Process payment or co pay]
+AS{Payment successful?}
+AT[Provide receipt and documentation]
+AU([Session Complete])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- Yes --> F
+E -- No --> G
+F --> H
+G --> H
+H --> I
+I -- No --> J
+J --> K
+K --> R
+I -- Yes --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+Q --> R
+P -- No --> S
+S --> T
+T --> U
+U --> V
+V --> W
+W -- Yes --> X
+X --> Y
+Y --> Z
+Z --> AA
+W -- No --> AA
+AA --> AB
+AB -- No --> Q
+AB -- Yes --> AC
+AC --> AD
+AD -- No --> AF
+AF --> R
+AD -- Yes --> AE
+AE --> AG
+AG --> AH
+AH --> AK
+AK --> AI
+AI --> AJ
+AJ --> AL
+AL -- Yes --> AM
+AM --> AN
+AN --> AO
+AL -- No --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS -- No --> AQ
+AS -- Yes --> AT
+AT --> AU

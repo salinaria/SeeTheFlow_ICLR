@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize function multi_pop with parameters d, *args"]
+    B --> C["Initialize empty dictionary retval"]
+    C --> D{"For each key in args"}
+    D -->|Loop| E{"Check if key is in dictionary d"}
+    E -->|"Yes"| F["Assign d[key] to retval[key] and pop key from d"]
+    F --> G{"Is there another key in args?"}
+    G -->|"Yes"| E
+    G -->|"No"| H[/"Return dictionary retval"/]
+    E -->|"No"| G
+    H --> I(["End"])

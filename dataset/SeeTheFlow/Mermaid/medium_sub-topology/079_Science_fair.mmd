@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive([Archive])
+CentralDB[(CentralDB)]
+PublicPortal[/PublicPortal/]
+
+Start --> Announce
+Start --> BudgetReview
+
+subgraph Planning and Preparation
+Announce[Announce]
+BudgetReview[BudgetReview]
+FormCommittee[FormCommittee]
+AssignRoles[AssignRoles]
+SecureVenue[SecureVenue]
+InviteJudges[InviteJudges]
+OpenRegistration[OpenRegistration]
+ReviewBudget{ReviewBudget}
+SponsorOutreach[[SponsorOutreach]]
+RiskPlan[RiskPlan]
+end
+
+subgraph Registration and Project Management
+SubmitProposal[/SubmitProposal/]
+ProposalDB[(ProposalDB)]
+Screening[Screening]
+EligibilityCheck{EligibilityCheck}
+NotifyAcceptance[NotifyAcceptance]
+NotifyRejection[NotifyRejection]
+AssignBooth[AssignBooth]
+MentorSupport[[MentorSupport]]
+end
+
+subgraph Event Execution
+SetupBooths[SetupBooths]
+OpeningCeremony[OpeningCeremony]
+ProjectDisplay[ProjectDisplay]
+JudgeEvaluation[[JudgeEvaluation]]
+ScoreDB[(ScoreDB)]
+ScoreCheck{ScoreCheck}
+AwardCeremony[AwardCeremony]
+CollectFeedback[/CollectFeedback/]
+CloseCeremony[CloseCeremony]
+end
+
+Start --> Announce
+Announce --> FormCommittee
+FormCommittee --> AssignRoles
+AssignRoles --> BudgetReview
+BudgetReview --> ReviewBudget
+ReviewBudget -- Approved --> SecureVenue
+ReviewBudget -- Not Approved --> SponsorOutreach
+SponsorOutreach -- Funding Secured --> SecureVenue
+SponsorOutreach -- Insufficient Funds --> BudgetReview
+SecureVenue --> InviteJudges
+InviteJudges --> OpenRegistration
+OpenRegistration -- Registration Live --> PublicPortal
+PublicPortal --> SubmitProposal
+SubmitProposal --> ProposalDB
+ProposalDB --> Screening
+Screening --> EligibilityCheck
+EligibilityCheck -- Yes --> NotifyAcceptance
+EligibilityCheck -- No --> NotifyRejection
+NotifyAcceptance --> AssignBooth
+AssignBooth --> MentorSupport
+MentorSupport --> SetupBooths
+SetupBooths --> OpeningCeremony
+OpeningCeremony --> ProjectDisplay
+ProjectDisplay --> JudgeEvaluation
+JudgeEvaluation --> ScoreDB
+ScoreDB --> ScoreCheck
+ScoreCheck -- Complete --> AwardCeremony
+ScoreCheck -- Incomplete --> JudgeEvaluation
+AwardCeremony --> CollectFeedback
+CollectFeedback --> CloseCeremony
+CloseCeremony --> End
+CloseCeremony --> Archive

@@ -1,0 +1,57 @@
+graph LR
+    N0([start])
+    N1[Set Construction]
+    N2(Directing)
+    N3{Talent Negotiation}
+    N4[Makeup and Hair Design]
+    N5{Editing}
+    N6(Film Festival Submission)
+    N7[/Lighting Design/]
+    N8([end])
+    M0(( ))
+    subgraph Storyboarding
+        nest0_0[Legal Compliance]
+        nest0_1{Art Direction}
+        nest0_2[Visual Effects]
+        nest0_3[Post_production Audio]
+    end
+    N0 --> |yes| N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> |yes| N4
+    N4 -.-> N5
+    N5 -.-> |yes| N6
+    N6 --> |no| N7
+    N7 --> N8
+    nest0_0 --> |yes| nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 --> nest0_3
+    N7 --> nest0_0
+    nest0_3 -.-> N1
+    N0 --> M0
+    N1 --> |yes| M0
+    M0 -.-> N3
+    nest0_3 --> N2
+    N8 --> nest0_3
+    nest0_2 --> N2
+    style M0 fill:#E3F2FD,stroke:#64B5F6
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#64B5F6,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#64B5F6,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#64B5F6,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFE470,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFE470,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#64B5F6,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFE470,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFE470,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#FFE470,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FFE470,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#64B5F6,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;

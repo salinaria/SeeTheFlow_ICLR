@@ -1,0 +1,73 @@
+flowchart TD
+
+Start([Start Marathon Journey])
+End([Finish Line Crossed])
+Transition([ ])
+RaceDB[(Training Log Database)]
+
+Start --> A1
+
+subgraph Preparation Phase
+A1[Set marathon goal and target time]
+A2[/Register for marathon event/]
+A3[Create structured training plan]
+A4[[Consult coach or training app]]
+A5[Build weekly mileage gradually]
+A6{Injury or pain detected?}
+A7[Adjust training intensity]
+A8[Continue scheduled workouts]
+A9[(Store training metrics)]
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- Yes --> A7
+A6 -- No --> A8
+A7 --> A8
+A8 --> A9
+A9 --> RaceDB
+end
+
+A9 --> Transition
+
+subgraph Pre-Race Preparation
+B1[Follow carbohydrate loading strategy]
+B2[/Prepare race kit and bib number/]
+B3[Review race route and elevation]
+B4{Weather forecast acceptable?}
+B5[Adjust clothing and hydration plan]
+B6[Sleep early before race day]
+Transition --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B6
+end
+
+B6 --> C1
+
+subgraph Race Execution
+C1[Arrive at starting area early]
+C2[/Warm up and stretch lightly/]
+C3{Start signal given?}
+C4[Maintain planned pace]
+C5[Hydrate at aid stations]
+C6{Energy level critical?}
+C7[Reduce pace and refuel]
+C8[Push toward final kilometers]
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- Wait --> C3
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> C8
+end
+
+C8 -- Final sprint --> End
+End -- Record results --> RaceDB

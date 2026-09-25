@@ -1,0 +1,110 @@
+flowchart TD
+ST([Voting Day Begins])
+A1[Open polling station and prepare materials]
+A2[/Receive ballot boxes and supplies/]
+DB1[(Voter Registry Database)]
+A3[Initialize electronic systems]
+D1{All equipment functional?}
+A4[Report technical issue]
+SR1[[Technical Support Procedure]]
+A5[Confirm security seals]
+D2{Security seals intact?}
+A6[Document seal discrepancy]
+A7[Notify election authority]
+A8[Arrange voting booths]
+A9[Display voter instructions]
+ET1([ ])
+A10[Admit next voter]
+A11[/Request identification document/]
+D3{Valid ID presented?}
+A12[Reject voter and explain reason]
+A13[Search voter in registry]
+D4{Voter found?}
+A14[Escalate to supervisor]
+SR2[[Supervisor Review]]
+D5{Eligible to vote?}
+A15[Mark voter as checked in]
+DB2[(Ballot Inventory)]
+A16[Issue ballot paper]
+A17[Provide secrecy envelope]
+A18[Direct voter to booth]
+A19[Cast vote privately]
+A20[Insert ballot into box]
+A21[Update voter registry]
+A22[Thank voter and release]
+D6{More voters waiting?}
+A23[Monitor queue length]
+A24[Close entrance at official time]
+D7{Any voters still inside?}
+A25[Allow remaining voters to finish]
+A26[Seal ballot box]
+A27[Count unused ballots]
+A28[Reconcile issued ballots]
+D8{Counts balanced?}
+A29[Investigate discrepancy]
+SR3[[Discrepancy Resolution]]
+A30[Complete official tally sheet]
+A31[/Transmit preliminary results/]
+DB3[(Central Results Database)]
+A32[Secure physical ballots]
+A33[Archive documentation]
+END([Voting Process Completed])
+
+ST --> A1
+A1 --> A2
+A2 --> A3
+A3 --> D1
+D1 -- No --> A4
+A4 --> SR1
+SR1 -- Resolved --> D1
+D1 -- Yes --> A5
+A5 --> D2
+D2 -- No --> A6
+A6 --> A7
+A7 --> A8
+D2 -- Yes --> A8
+A8 --> A9
+A9 --> ET1
+ET1 -- Station Ready --> A10
+A10 --> A11
+A11 --> D3
+D3 -- No --> A12
+A12 -- Next Voter --> D6
+D3 -- Yes --> A13
+A13 --> DB1
+DB1 --> D4
+D4 -- No --> A14
+A14 --> SR2
+SR2 -- Decision Made --> D5
+D4 -- Yes --> D5
+D5 -- No --> A12
+D5 -- Yes --> A15
+A15 --> DB2
+DB2 --> A16
+A16 --> A17
+A17 --> A18
+A18 --> A19
+A19 --> A20
+A20 --> A21
+A21 --> DB1
+A21 --> A22
+A22 --> D6
+D6 -- Yes --> A23
+A23 -- Call Next --> A10
+D6 -- No --> A24
+A24 --> D7
+D7 -- Yes --> A25
+A25 --> A26
+D7 -- No --> A26
+A26 --> A27
+A27 --> A28
+A28 --> D8
+D8 -- No --> A29
+A29 --> SR3
+SR3 -- Resolved --> A30
+D8 -- Yes --> A30
+A30 --> A31
+A31 --> DB3
+A30 --> A32
+A32 --> A33
+A33 --> END

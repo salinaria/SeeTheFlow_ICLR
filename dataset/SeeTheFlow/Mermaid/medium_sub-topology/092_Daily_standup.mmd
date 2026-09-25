@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Start])
+Calendar[/Calendar/]
+TeamDB[(TeamDB)]
+BoardDB[(BoardDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> Calendar
+Calendar -->|e| StartCheck{StartCheck}
+StartCheck -- No --> Reschedule[Reschedule]
+Reschedule --> End
+StartCheck -- Yes --> LoadTeam[LoadTeam]
+LoadTeam --> TeamDB
+TeamDB --> ConfirmQuorum{ConfirmQuorum}
+ConfirmQuorum -- No --> NotifyAbsence[NotifyAbsence]
+NotifyAbsence --> ProceedPartial[ProceedPartial]
+ConfirmQuorum -- Yes --> ProceedPartial
+
+ProceedPartial --> OpenMeeting
+
+subgraph Preparation Phase
+OpenMeeting([OpenMeeting])
+SetTimer[SetTimer]
+ReviewBoard[[ReviewBoard]]
+FetchTasks[/FetchTasks/]
+SyncBoard[SyncBoard]
+CheckImpediments{CheckImpediments}
+LogStart[LogStart]
+end
+
+OpenMeeting --> SetTimer
+SetTimer --> ReviewBoard
+ReviewBoard --> FetchTasks
+FetchTasks --> BoardDB
+BoardDB --> SyncBoard
+SyncBoard --> CheckImpediments
+CheckImpediments -- Yes --> NoteExisting[NoteExisting]
+CheckImpediments -- No --> ContinueFlow[ContinueFlow]
+NoteExisting --> LogStart
+ContinueFlow --> LogStart
+
+subgraph Team Updates
+MemberQueue[MemberQueue]
+MemberUpdate[[MemberUpdate]]
+Yesterday[Yesterday]
+Today[Today]
+Blockers{Blockers}
+CaptureBlocker[/CaptureBlocker/]
+UpdateBoard[UpdateBoard]
+TimeCheck{TimeCheck}
+end
+
+LogStart --> MemberQueue
+MemberQueue --> MemberUpdate
+MemberUpdate --> Yesterday
+Yesterday --> Today
+Today --> Blockers
+Blockers -- Yes --> CaptureBlocker
+Blockers -- No --> UpdateBoard
+CaptureBlocker --> UpdateBoard
+UpdateBoard --> TimeCheck
+TimeCheck -- Yes --> MemberQueue
+TimeCheck -- No --> Escalate[Escalate]
+
+subgraph Wrap Up
+Summarize[Summarize]
+AssignFollowup[[AssignFollowup]]
+ConfirmNext[ConfirmNext]
+CloseMeeting([CloseMeeting])
+end
+
+Escalate --> Summarize
+TimeCheck -->|e| Summarize
+Summarize --> AssignFollowup
+AssignFollowup --> ConfirmNext
+ConfirmNext --> CloseMeeting
+CloseMeeting --> End
+End --> EmptyEnd

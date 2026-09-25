@@ -1,0 +1,133 @@
+flowchart TD
+
+Start([Start])
+CrisisTrigger{CrisisTrigger}
+SelfReferral[SelfReferral]
+ExternalReferral[ExternalReferral]
+IntakeForm[/IntakeForm/]
+IntakeDB[(IntakeDB)]
+InsuranceCheck[InsuranceCheck]
+CoverageDecision{CoverageDecision}
+Waitlist[Waitlist]
+AssignTherapist[AssignTherapist]
+EmptyNode([EmptyNode])
+End([End])
+AlumniProgram[AlumniProgram]
+FeedbackForm[/FeedbackForm/]
+OutcomesDB[(OutcomesDB)]
+
+Start --> CrisisTrigger
+CrisisTrigger -- Yes --> EmergencyProtocol
+CrisisTrigger -- No --> SelfReferral
+SelfReferral --> IntakeForm
+ExternalReferral --> IntakeForm
+IntakeForm --> IntakeDB
+IntakeDB --> InsuranceCheck
+InsuranceCheck --> CoverageDecision
+CoverageDecision -- No --> Waitlist
+CoverageDecision -- Yes --> AssignTherapist
+Waitlist --> AssignTherapist
+AssignTherapist --> ScheduleIntake
+AssignTherapist --> EmptyNode
+
+subgraph Assessment Phase
+ScheduleIntake[ScheduleIntake]
+ConductIntake[ConductIntake]
+RiskAssessment[RiskAssessment]
+RiskDecision{RiskDecision}
+EmergencyProtocol[[EmergencyProtocol]]
+DiagnosticEval[DiagnosticEval]
+DiagnosisDecision{DiagnosisDecision}
+CaseConceptualization[CaseConceptualization]
+AssessmentComplete[AssessmentComplete]
+
+ScheduleIntake --> ConductIntake
+ConductIntake --> RiskAssessment
+RiskAssessment --> RiskDecision
+RiskDecision -- Yes --> EmergencyProtocol
+RiskDecision -- No --> DiagnosticEval
+DiagnosticEval --> DiagnosisDecision
+DiagnosisDecision -- No --> CaseConceptualization
+DiagnosisDecision -- Yes --> CaseConceptualization
+CaseConceptualization --> AssessmentComplete
+end
+
+subgraph Treatment Planning
+SetGoals[SetGoals]
+TreatmentPlanDoc[/TreatmentPlanDoc/]
+ClientConsent[ClientConsent]
+ConsentDecision{ConsentDecision}
+AdjustPlan[AdjustPlan]
+PlanApproved[PlanApproved]
+ModalitySelection{ModalitySelection}
+SessionSchedule[SessionSchedule]
+
+AssessmentComplete --> SetGoals
+SetGoals --> TreatmentPlanDoc
+TreatmentPlanDoc --> ClientConsent
+ClientConsent --> ConsentDecision
+ConsentDecision -- No --> AdjustPlan
+AdjustPlan --> ClientConsent
+ConsentDecision -- Yes --> PlanApproved
+PlanApproved --> ModalitySelection
+ModalitySelection --> SessionSchedule
+end
+
+subgraph Therapeutic Intervention
+BeginTherapy([BeginTherapy])
+CBTSession[CBTSession]
+PsychodynamicSession[PsychodynamicSession]
+MedicationReferral[[MedicationReferral]]
+SkillsTraining[SkillsTraining]
+HomeworkAssign[/HomeworkAssign/]
+CrisisSession[CrisisSession]
+FamilySession[FamilySession]
+GroupTherapy[GroupTherapy]
+ReviewProgress[ReviewProgress]
+PlateauDecision{PlateauDecision}
+ModifyIntervention[ModifyIntervention]
+
+SessionSchedule --> BeginTherapy
+BeginTherapy --> CBTSession
+BeginTherapy --> PsychodynamicSession
+BeginTherapy --> SkillsTraining
+BeginTherapy --> FamilySession
+BeginTherapy --> GroupTherapy
+BeginTherapy --> MedicationReferral
+CBTSession --> HomeworkAssign
+PsychodynamicSession --> ReviewProgress
+SkillsTraining --> ReviewProgress
+HomeworkAssign --> ReviewProgress
+ReviewProgress --> PlateauDecision
+PlateauDecision -- Yes --> ModifyIntervention
+ModifyIntervention --> BeginTherapy
+PlateauDecision -- No --> ProgressMeasure
+RiskDecision -- Yes --> CrisisSession
+CrisisSession --> ReviewProgress
+end
+
+subgraph Monitoring and Evaluation
+ProgressMeasure[/ProgressMeasure/]
+SymptomScale[SymptomScale]
+DataEntry[/DataEntry/]
+ProgressDecision{ProgressDecision}
+ContinueTherapy[ContinueTherapy]
+PrepareDischarge[PrepareDischarge]
+RelapsePlan[RelapsePlan]
+FollowUpSchedule[FollowUpSchedule]
+
+ProgressMeasure --> SymptomScale
+SymptomScale --> DataEntry
+DataEntry --> ProgressDecision
+ProgressDecision -- No --> ContinueTherapy
+ContinueTherapy --> BeginTherapy
+ProgressDecision -- Yes --> PrepareDischarge
+PrepareDischarge --> RelapsePlan
+RelapsePlan --> FollowUpSchedule
+FollowUpSchedule --> FeedbackForm
+end
+
+FeedbackForm --> OutcomesDB
+OutcomesDB --> AlumniProgram
+AlumniProgram --> End
+PrepareDischarge --> End

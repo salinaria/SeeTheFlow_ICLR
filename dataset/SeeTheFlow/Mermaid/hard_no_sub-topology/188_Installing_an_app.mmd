@@ -1,0 +1,93 @@
+flowchart TD
+
+A([A])
+B[B]
+C{C}
+D[/D/]
+E[E]
+F{F}
+G[/G/]
+H[[H]]
+I[(I)]
+J[J]
+K[/K/]
+L{L}
+M[M]
+N{N}
+O{O}
+P[/P/]
+Q[Q]
+R[[R]]
+S[(S)]
+T{T}
+U[U]
+V[[V]]
+W{W}
+X[X]
+Y[[Y]]
+Z{Z}
+AA[/AA/]
+AB{AB}
+AC[AC]
+AD[AD]
+AE[(AE)]
+AF[AF]
+AG[AG]
+AH[[AH]]
+AI{AI}
+AJ[AJ]
+AK[AK]
+AL([AL])
+AM([AM])
+AN([AN])
+
+A --> B
+B --> C
+C -- No --> D
+C -- Yes --> E
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> J
+G --> H
+H -- Validate --> I
+I -- Auth Success --> J
+J --> K
+K --> L
+L -- Not Found --> AM
+L -- Found --> M
+M --> N
+N -- Incompatible --> AM
+N -- Compatible --> O
+O -- No --> P
+O -- Yes --> Q
+P --> Q
+Q --> R
+R -- Request Package --> S
+S -- Send Data --> R
+R --> T
+T -- No --> U
+T -- Yes --> V
+U --> R
+V --> W
+W -- Invalid --> X
+W -- Valid --> Y
+X --> AN
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AD
+AA --> AB
+AB -- Deny --> AC
+AB -- Allow --> AD
+AC --> AN
+AD -- Write Files --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI -- No --> AJ
+AI -- Yes --> AK
+AJ --> AN
+AK --> AL
+AL --> AN
+AM --> AN

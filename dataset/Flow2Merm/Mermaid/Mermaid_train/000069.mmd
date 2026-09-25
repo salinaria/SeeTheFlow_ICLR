@@ -1,0 +1,36 @@
+flowchart TD
+  A(["Start"]) --> B["Gather Materials"]
+  B -->|Required materials| C1["64 LEDs, Arduino Demulionove, Wire"]
+  B -->|Optional materials| C2["Male pin strip, PCB board, Sandpaper"]
+  B -->|Choice-based materials| C3["64 or 16 Resistors"]
+  B -->|Tools| C4["Computer, Soldering Iron, Solder, Pliers"]
+  C1 --> D["Store Materials"]
+  C2 --> D
+  C3 --> D
+  C4 --> D
+  D --> E["Calculate Resistor Value"]
+  E --> F{"Skipping Wire Mapping?"}
+  
+  F -->|"Yes"| G["Diffuse LEDs"]
+  F -->|"No"| H["Map Wires"]
+  H --> I["Plan Wiring Layout"]
+  I --> J["Use Different Color Wires"]
+  J --> K["Wire Mapping Completed"]
+  K --> L{"Skipping LED Diffusion?"}
+  
+  L -->|"Yes"| M["Connect LEDs"]
+  L -->|"No"| G
+  G --> N["Sand LEDs for Diffusion"]
+  N --> M
+  M --> O["Connect LED Layers and Resistors"]
+  O --> P{"Soldering Individual Resistors?"}
+  
+  P -->|"Yes"| Q["Solder Resistors to Each LED"]
+  Q --> R["Solder Resistors to Ethernet Wire"]
+  R --> S["Individual Resistors Connected"]
+  S --> T["Upload Code to Arduino"]
+  T --> U["Modify Binary Code in Program"]
+  U --> V["Program Uploaded and LEDs Controlled"]
+  
+  P -->|"No"| V
+  V --> W(["End"])

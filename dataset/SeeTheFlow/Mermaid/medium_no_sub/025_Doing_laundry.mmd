@@ -1,0 +1,89 @@
+flowchart TD
+    A([Start Laundry Process])
+    B([ ])
+    C[Gather all dirty clothes from rooms]
+    D[/Collect laundry baskets/]
+    E[Check care labels on garments]
+    F{Sort by color and fabric?}
+    G[Separate whites]
+    H[Separate colors]
+    I[Separate delicates]
+    J[Load sorted items into basket]
+    K[/Measure required detergent amount/]
+    L[(Detergent Inventory)]
+    M{Enough detergent available?}
+    N[Add detergent to dispenser]
+    O[[Purchase Detergent]]
+    P[Select wash program]
+    Q{Choose appropriate temperature?}
+    R[Set cold wash]
+    S[Set warm wash]
+    T[Set hot wash]
+    U[Load clothes into washing machine]
+    V[Close machine door securely]
+    W[Power on machine]
+    X[[Start Wash Cycle]]
+    Y[Monitor cycle progress]
+    Z{Cycle complete?}
+    AA[Unload washing machine]
+    AB[Inspect clothes for stains]
+    AC{Stains remain?}
+    AD[[Apply stain treatment]]
+    AE{Machine dry suitable?}
+    AF[Transfer clothes to dryer]
+    AG[Hang clothes to air dry]
+    AH[Clean lint filter]
+    AI[Fold dry clothes neatly]
+    AJ[/Update laundry log/]
+    AK[(Household Storage)]
+    AL[Store clothes in closets and drawers]
+    AM([ ])
+    AN([End Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- Yes --> G
+    F -- Yes --> H
+    F -- Yes --> I
+    G --> J
+    H --> J
+    I --> J
+    J --> K
+    K --> M
+    L --> M
+    M -- No --> O
+    O --> L
+    M -- Yes --> N
+    N --> P
+    P --> Q
+    Q -- Cold --> R
+    Q -- Warm --> S
+    Q -- Hot --> T
+    R --> U
+    S --> U
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X --> Y
+    Y --> Z
+    Z -- No --> Y
+    Z -- Yes --> AA
+    AA --> AB
+    AB --> AC
+    AC -- Yes --> AD
+    AD --> U
+    AC -- No --> AE
+    AE -- Yes --> AF
+    AE -- No --> AG
+    AF --> AH
+    AH --> AI
+    AG --> AI
+    AI --> AJ
+    AJ --> AL
+    AL --> AK
+    AK --> AM
+    AM --> AN

@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Stadium Gates Open])
+WeatherDB[(Weather Data Service)]
+ResultsDB[(Official Results Database)]
+Transition1([ ])
+
+Start --> Transition1
+Transition1 --> CheckWeather
+
+CheckWeather[/Retrieve latest weather forecast/]
+CheckWeather --> WeatherDB
+CheckWeather -- Forecast received --> WeatherDecision{Safe skiing conditions?}
+
+WeatherDecision -- No --> DelayEvent[Delay or reschedule event]
+DelayEvent --> End([Event Closed])
+
+WeatherDecision -- Yes --> RegistrationOpen
+
+subgraph Registration and Preparation
+    RegistrationOpen[Open athlete registration desk]
+    VerifyDocs{Valid license and medical clearance?}
+    CollectFees[/Process entry fees/]
+    AssignBib[Assign bib numbers]
+    UpdateRoster[[Update participant roster]]
+    EquipmentCheck[Inspect skis and safety gear]
+    GearDecision{Equipment compliant?}
+end
+
+RegistrationOpen --> VerifyDocs
+VerifyDocs -- Approved --> CollectFees
+VerifyDocs -- Rejected --> DenyEntry[Reject registration]
+DenyEntry --> RegistrationOpen
+CollectFees --> AssignBib
+AssignBib --> UpdateRoster
+UpdateRoster --> EquipmentCheck
+EquipmentCheck --> GearDecision
+GearDecision -- No --> FixGear[Request equipment correction]
+FixGear --> EquipmentCheck
+GearDecision -- Yes --> ReadyQueue[Move athlete to start queue]
+
+subgraph Competition Phase
+    CoursePrep[Prepare and secure ski course]
+    SafetyBrief[[Conduct mandatory safety briefing]]
+    StartRun([ ])
+    RaceRun[Athlete completes timed run]
+    RecordTime[/Capture finish time/]
+    TimeValid{Time recorded successfully?}
+end
+
+RegistrationOpen --> CoursePrep
+CoursePrep --> SafetyBrief
+SafetyBrief --> StartRun
+ReadyQueue --> StartRun
+StartRun --> RaceRun
+RaceRun --> RecordTime
+RecordTime -- Data captured --> TimeValid
+TimeValid -- No --> ManualReview[Initiate manual time review]
+ManualReview --> RecordTime
+TimeValid -- Yes --> StoreResults
+
+StoreResults[Store official time]
+StoreResults --> ResultsDB
+StoreResults --> RankAthletes[Rank competitors by time]
+
+subgraph Closing and Awards
+    VerifyResults[[Validate final rankings]]
+    AwardCeremony[Host medal ceremony]
+    PublishResults[/Publish results to media/]
+end
+
+RankAthletes --> VerifyResults
+VerifyResults -- Confirmed --> AwardCeremony
+VerifyResults -- Dispute --> ManualReview
+AwardCeremony --> PublishResults
+PublishResults --> End

@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+CRM[(CRM)]
+ProposalDB[(ProposalDB)]
+
+Start --> LeadCapture
+
+LeadCapture[/LeadCapture/]
+LeadCapture --> CRM
+CRM --> Qualify
+
+subgraph Preparation Phase
+    Qualify{Qualify}
+    Research[Research]
+    StakeholderMap[StakeholderMap]
+    DiscoveryCall[[DiscoveryCall]]
+    NeedsDoc[/NeedsDoc/]
+end
+
+Qualify -- Yes --> Research
+Qualify -- No --> Exit
+Research --> StakeholderMap
+StakeholderMap --> DiscoveryCall
+DiscoveryCall --> NeedsDoc
+
+subgraph Pitch Development
+    ValueProp[ValueProp]
+    BuildDeck[BuildDeck]
+    ProposalDraft[[ProposalDraft]]
+    PricingModel[PricingModel]
+    ProposalReview{ProposalReview}
+end
+
+NeedsDoc --> ValueProp
+ValueProp --> BuildDeck
+BuildDeck --> ProposalDraft
+ProposalDraft --> PricingModel
+PricingModel --> ProposalReview
+ProposalReview -- Approved --> ProposalDB
+ProposalReview -- Rework --> ProposalDraft
+
+subgraph Delivery and Negotiation
+    ScheduleMeeting[ScheduleMeeting]
+    DeliverPitch[DeliverPitch]
+    HandleObjections{HandleObjections}
+    ClarifyConcerns[ClarifyConcerns]
+    NegotiateTerms[[NegotiateTerms]]
+    VerbalCommitment[/VerbalCommitment/]
+end
+
+ProposalDB --> ScheduleMeeting
+ScheduleMeeting --> DeliverPitch
+DeliverPitch --> HandleObjections
+HandleObjections -- Yes --> ClarifyConcerns
+HandleObjections -- No --> NegotiateTerms
+ClarifyConcerns --> NegotiateTerms
+NegotiateTerms --> VerbalCommitment
+VerbalCommitment -- Confirmed --> End
+VerbalCommitment -- Delayed --> CRM

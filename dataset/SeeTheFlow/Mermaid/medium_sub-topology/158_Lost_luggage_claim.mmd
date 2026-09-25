@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Start])
+GlobalDB[(GlobalDB)]
+PolicyDB[(PolicyDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> CheckInDesk
+
+subgraph Reporting Phase
+CheckInDesk[CheckInDesk]
+CollectDetails[/CollectDetails/]
+IssueRef[IssueRef]
+ProvideAck[/ProvideAck/]
+VerifyDocs{VerifyDocs}
+RequestDocs[RequestDocs]
+EscalateDesk[[EscalateDesk]]
+end
+
+CheckInDesk --> CollectDetails
+CollectDetails --> VerifyDocs
+VerifyDocs -- Yes --> IssueRef
+VerifyDocs -- No --> RequestDocs
+RequestDocs --> VerifyDocs
+IssueRef --> ProvideAck
+ProvideAck --> EscalateDesk
+
+subgraph Investigation Phase
+OpenCase[OpenCase]
+LogSystem[/LogSystem/]
+SearchInternal[SearchInternal]
+MatchFound{MatchFound}
+NotifyRecovery[/NotifyRecovery/]
+ArrangeDelivery[ArrangeDelivery]
+UpdateStatus[UpdateStatus]
+NoMatch[NoMatch]
+EscalateSearch[[EscalateSearch]]
+end
+
+EscalateDesk --> OpenCase
+OpenCase --> LogSystem
+LogSystem --> GlobalDB
+LogSystem --> SearchInternal
+SearchInternal --> MatchFound
+MatchFound -- Yes --> NotifyRecovery
+NotifyRecovery --> ArrangeDelivery
+ArrangeDelivery --> UpdateStatus
+UpdateStatus --> End
+MatchFound -- No --> NoMatch
+NoMatch --> EscalateSearch
+EscalateSearch --> GlobalDB
+
+subgraph Compensation Phase
+TimeCheck{TimeCheck}
+OfferComp[OfferComp]
+PolicyCheck[/PolicyCheck/]
+ApprovePay{ApprovePay}
+ProcessPayment[ProcessPayment]
+NotifyDenial[/NotifyDenial/]
+CloseCase[CloseCase]
+end
+
+EscalateSearch --> TimeCheck
+TimeCheck -- No --> SearchInternal
+TimeCheck -- Yes --> OfferComp
+OfferComp --> PolicyCheck
+PolicyCheck --> PolicyDB
+PolicyCheck --> ApprovePay
+ApprovePay -- Approved --> ProcessPayment
+ApprovePay -- Rejected --> NotifyDenial
+ProcessPayment --> CloseCase
+NotifyDenial --> CloseCase
+CloseCase --> End
+
+End --> EmptyEnd

@@ -1,0 +1,16 @@
+flowchart TD
+    A(["Start"]) --> B[/"INPUT x (first integer)"/]
+    B --> C[/"INPUT y (second integer)"/]
+    C --> D["Define a function named 'multiply_int' taking two parameters 'x' and 'y'."]
+    D --> E{"Is 'y' less than 0?"}
+    E -->|Yes| F["Return the negative result of 'multiply_int(x, -y)'"]
+    F --> L(["End"])
+    E -->|No| G{"Is 'y' equal to 0?"}
+    G -->|Yes| H[/"Return 0"/]
+    H --> L
+    G -->|No| I{"Is 'y' equal to 1?"}
+    I -->|Yes| J[/"Return 'x'"/]
+    J --> L
+    I -->|No| K["Call 'multiply_int(x, y - 1)' and add 'x' to the result"]
+    K --> M[/"Return the result from step 11"/]
+    M --> L

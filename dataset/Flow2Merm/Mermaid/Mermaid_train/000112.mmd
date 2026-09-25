@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B["Begin the function get_odd_occurence with parameters arr and arr_size"]
+    B --> C[/"Iterate through each element in the array using index 'i'"/]
+    C --> D{"Initialize count to 0"}
+    D -->|"For each 'i'"| E[/"Iterate through the array using index 'j'"/]
+    E --> F{"Check if element at 'i' equals element at 'j'"}
+    F -->|"Yes"| G["Increment count by 1"]
+    G --> H{"Check if 'i' iteration is done"}
+    H -->|"No"| E
+    H -->|"Yes"| I{"Check if count is odd (count % 2 != 0)"}
+    I -->|"Yes"| J[/"Return the element at index 'i'"/]
+    J --> K(["End"])
+    I -->|"No"| L{"Check if 'i' iteration is done"}
+    L -->|"No"| C
+    L -->|"Yes"| M[/"Return -1"/]
+    M --> K
+    F -->|"No"| H

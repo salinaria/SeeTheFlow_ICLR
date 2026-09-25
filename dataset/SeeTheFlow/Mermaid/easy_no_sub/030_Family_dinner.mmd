@@ -1,0 +1,48 @@
+flowchart TD
+    A([Family Dinner Begins])
+    B([ ])
+    C[Discuss menu preferences and expectations]
+    D{Any dietary restrictions?}
+    E[Adjust recipes to meet dietary needs]
+    F[Menu finalized]
+    G[/Create shopping list/]
+    H[(Pantry Inventory)]
+    I[Check pantry stock levels]
+    J{Enough supplies available?}
+    K[Purchase missing groceries]
+    L[Store groceries properly]
+    M[[Prepare ingredients subroutine]] 
+    N[Cook the planned dishes]
+    O[Set the dining table]
+    P{All guests arrived?}
+    Q[Serve dinner to everyone]
+    R[/Collect feedback and reactions/]
+    S[(Family Feedback Log)]
+    T[Clean kitchen and dining area]
+    U([ ])
+    V([Dinner Concludes])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> F
+    F --> G
+    G --> I
+    I --> H
+    H --> J
+    J -- No --> K
+    J -- Yes --> M
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    P -- Waiting --> P
+    Q --> R
+    R --> S
+    S --> T
+    T --> U
+    U --> V

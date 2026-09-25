@@ -1,0 +1,72 @@
+{
+  "index": 69,
+  "context": "Tutoring session",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Tutoring Session Begins])\nB([ ])\nC[Schedule session with student]\nD[/Collect learning objectives and materials/]\nE{Objectives clearly defined?}\nF[Clarify expectations with student]\nG[(Student Records Database)]\nH[Review prior performance data]\nI[[Prepare customized lesson plan]] \nJ[Conduct live tutoring session]\nK[/Share examples and practice tasks/]\nL{Student demonstrates understanding?}\nM[Provide additional explanations]\nN[[Assign targeted practice work]]\nO[/Gather feedback from student/]\nP{Further sessions required?}\nQ[Update progress notes]\nR([Session Closed])\n\nA --> B\nB --> C\nC -- Confirmation received --> D\nD --> E\nE -- No --> F\nE -- Yes --> H\nF --> D\nH --> G\nG --> I\nI -- Plan ready --> J\nJ --> K\nK --> L\nL -- No --> M\nL -- Yes --> N\nM --> K\nN --> O\nO --> P\nP -- Yes --> C\nP -- No --> Q\nQ --> R",
+      "validation": {
+        "ok": true,
+        "nodes": 18,
+        "edges": 20,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Session Request Received])\nB[(Student Database)]\nC[(Learning Materials Repository)]\nZ([Session Closed])\nT([ ])\n\nA -->|New booking| D\nZ --> T\n\n%% Phase 1: Preparation\nsubgraph Preparation Phase\nD[/Collect student goals and availability/]\nE[Review prior performance records]\nF{Is tutor available?}\nG[Assign tutor]\nH[[Reschedule Session]]\nI[/Send confirmation email to student/]\nend\n\nD --> E\nE --> F\nF -- Yes --> G\nF -- No --> H\nH -->|Notify student| I\nG --> I\nI -->|Confirmed| J\n\nE -->|Fetch history| B\n\n%% Phase 2: Session Execution\nsubgraph Live Tutoring Session\nJ([Start Tutoring Session])\nK[Establish learning objectives]\nL[/Share materials and resources/]\nM{Does student understand topic?}\nN[Provide explanation and examples]\nO[[Interactive Practice Activity]]\nP[/Collect student responses/]\nend\n\nJ --> K\nK --> L\nL -->|Access content| C\nL --> M\nM -- No --> N\nN --> O\nO --> P\nP --> M\nM -- Yes --> Q\n\n%% Phase 3: Evaluation and Follow-up\nsubgraph Evaluation and Follow-up\nQ[Summarize key concepts]\nR[/Assign homework tasks/]\nS{Is additional support required?}\nU[Schedule follow-up session]\nV[/Send session summary report/]\nW[Update student progress record]\nend\n\nQ --> R\nR --> S\nS -- Yes --> U\nS -- No --> V\nU -->|Book next date| V\nV --> W\nW -->|Save updates| B\nW --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Tutoring Session Begins])\n    B[Receive tutoring request from student]\n    C[/Student submits goals and subject area/]\n    D[(Student Database)]\n    E{Is student registered?}\n    F[Create new student profile]\n    G[Verify contact information]\n    H[[Schedule Session Subroutine]]\n    I[/Propose available time slots/]\n    J{Time slot confirmed?}\n    K[Send session confirmation email]\n    L[(Session Records)]\n    M([ ])\n    N[Prepare customized lesson plan]\n    O[(Learning Materials Repository)]\n    P[Review previous session notes]\n    Q{Are prerequisite concepts mastered?}\n    R[Provide foundational review]\n    S[Deliver core lesson content]\n    T[/Share practice exercises/]\n    U{Does student understand topic?}\n    V[Clarify doubts with examples]\n    W[Assign homework tasks]\n    X[/Collect feedback from student/]\n    Y{Follow-up session needed?}\n    Z[[Progress Evaluation]]\n    AA[(Performance Metrics)]\n    AB[Update student progress record]\n    AC([Tutoring Session Ends])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    E -- Yes --> H\n    F --> G\n    G -- Verified --> H\n    H --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> I\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    N --> P\n    P --> Q\n    Q -- No --> R\n    Q -- Yes --> S\n    R --> S\n    S --> T\n    T --> U\n    U -- No --> V\n    U -- Yes --> W\n    V --> S\n    W --> X\n    X --> Y\n    Y -- Yes --> H\n    Y -- No --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 33,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Tutoring Session Requested])\nEnd([Session Closed])\nTransition([ ])\nStudentDB[(Student Records Database)]\nSessionLog[(Session Logs Database)]\n\nStart --> Transition\nTransition --> IntakeForm[/Student submits tutoring request form/]\nIntakeForm -->|Data saved| StudentDB\nStudentDB --> CheckAvailability{Tutor available?}\n\nsubgraph Pre-Session Preparation\nA1[Review student profile and goals]\nA2[Define learning objectives]\nA3[[Prepare customized lesson plan]]\nA4[/Send session confirmation email/]\nA5{Materials ready?}\nA6[Upload learning resources]\nA7[Schedule session time]\nend\n\nCheckAvailability -->|Yes| A1\nCheckAvailability -->|No| Reschedule[Offer alternative time slots]\nReschedule -->|Confirmed| A7\nReschedule -->|Declined| End\n\nA1 --> A2\nA2 --> A3\nA3 --> A5\nA5 -->|No| A6\nA6 --> A4\nA5 -->|Yes| A4\nA4 --> A7\nA7 --> SessionStart([Session Begins])\n\nsubgraph Live Tutoring Session\nB1[Welcome student and build rapport]\nB2[Review previous assignments]\nB3{Homework completed?}\nB4[Discuss challenges]\nB5[Provide corrective feedback]\nB6[[Deliver core lesson content]]\nB7[/Share examples and exercises/]\nB8{Student understanding clear?}\nB9[Clarify concepts with examples]\nB10[Assign practice problems]\nB11[Summarize key takeaways]\nend\n\nSessionStart --> B1\nB1 --> B2\nB2 --> B3\nB3 -->|Yes| B6\nB3 -->|No| B4\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -->|No| B9\nB9 --> B8\nB8 -->|Yes| B10\nB10 --> B11\nB11 --> SessionWrap([ ])\n\nsubgraph Post-Session Follow-Up\nC1[/Collect student feedback form/]\nC2{Feedback positive?}\nC3[Adjust teaching strategy]\nC4[[Update progress notes]]\nC5[/Send session summary email/]\nC6[Recommend next session]\nend\n\nSessionWrap --> C1\nC1 --> C2\nC2 -->|No| C3\nC2 -->|Yes| C4\nC3 --> C4\nC4 -->|Log update| SessionLog\nSessionLog --> C5\nC5 --> C6\nC6 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Tutoring Session]) \nB([ ]) \nC[/Student submits tutoring request/]\nD[Capture basic request details]\nE{Is the student registered?}\nF[Prompt student to create an account]\nG[/Collect registration information/]\nH[Validate registration data]\nI[(Student Database)]\nJ[Store new student record]\nK[[Authenticate User]]\nL{Authentication successful?}\nM[Grant platform access]\nN[Notify login failure]\nO([ ])\nP[Review subject and topic needs]\nQ{Is tutor already assigned?}\nR[Search tutor database]\nS[(Tutor Database)]\nT[Match tutor based on expertise]\nU{Tutor available at requested time?}\nV[Propose alternative schedule]\nW[/Send schedule options to student/]\nX{Student accepts proposed time?}\nY[Confirm session schedule]\nZ[(Session Schedule Database)]\nAA[Send session confirmation]\nAB[Prepare learning materials]\nAC[[Generate Session Plan]]\nAD[/Upload materials to platform/]\nAE{Session time reached?}\nAF([ ])\nAG[Start virtual meeting room]\nAH[/Log session start time/]\nAI[Deliver lesson content]\nAJ[Engage student with exercises]\nAK{Does student understand the topic?}\nAL[Provide additional explanation]\nAM[Assign practice problems]\nAN[Review student responses]\nAO{Are answers correct?}\nAP[Provide corrective feedback]\nAQ[Reinforce key concepts]\nAR[Summarize session outcomes]\nAS[/Record session notes/]\nAT[(Session Records Database)]\nAU{Assign homework?}\nAV[/Send homework assignment/]\nAW[Schedule next session]\nAX{Student requests follow-up?}\nAY[Update future session plan]\nAZ[Process payment]\nBA[(Payment Database)]\nBB{Payment successful?}\nBC[Send payment receipt]\nBD[Notify payment issue]\nBE([End Tutoring Session])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nG --> H\nH --> J\nJ --> I\nI --> K\nE -- Yes --> K\nK --> L\nL -- Yes --> M\nL -- No --> N\nN --> O\nM --> O\nO --> P\nP --> Q\nQ -- No --> R\nR --> S\nS --> T\nT --> U\nQ -- Yes --> U\nU -- No --> V\nV --> W\nW --> X\nX -- Yes --> Y\nX -- No --> V\nU -- Yes --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- Yes --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK -- No --> AL\nAL --> AM\nAK -- Yes --> AM\nAM --> AN\nAN --> AO\nAO -- No --> AP\nAP --> AQ\nAO -- Yes --> AQ\nAQ --> AR\nAR --> AS\nAS --> AT\nAT --> AU\nAU -- Yes --> AV\nAU -- No --> AW\nAV --> AW\nAW --> AX\nAX -- Yes --> AY\nAX -- No --> AZ\nAY --> AZ\nAZ --> BA\nBA --> BB\nBB -- Success --> BC\nBB -- Failure --> BD\nBC --> BE\nBD --> BE",
+      "validation": {
+        "ok": true,
+        "nodes": 57,
+        "edges": 66,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Tutoring Session Requested])\nTrigger[/Student submits tutoring request form/]\nDB[(Student Records Database)]\nMatchEngine[[Tutor Matching Subroutine]]\nPrepTransition([ ])\nEnd([Session Closed])\n\nStart --> Trigger\nTrigger -- Store request --> DB\nDB --> MatchEngine\nMatchEngine -- Find available tutor --> PrepTransition\n\nsubgraph PreSessionPreparation [Pre-Session Preparation]\nA1[Review student profile and learning history]\nA2[/Collect learning objectives from student/]\nA3{Are objectives clearly defined?}\nA4[Clarify goals with student]\nA5[Confirm session schedule]\nA6[/Send calendar invitation/]\nA7{Did student accept invite?}\nA8[Reschedule session]\nA9[Prepare customized lesson plan]\nA10[[Generate practice materials]]\nA11[(Learning Materials Repository)]\nA12[Share pre-session resources]\nend\n\nPrepTransition --> A1\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA3 -- Yes --> A5\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 -- No --> A8\nA7 -- Yes --> A9\nA8 --> A5\nA9 --> A10\nA10 -- Fetch content --> A11\nA11 --> A12\n\nsubgraph LiveSessionExecution [Live Tutoring Session]\nB1([Session Start])\nB2[Welcome student and set agenda]\nB3[/Confirm technical setup and audio quality/]\nB4{Any technical issues?}\nB5[Resolve connection problems]\nB6[Deliver concept explanation]\nB7[Demonstrate worked examples]\nB8[/Ask diagnostic questions/]\nB9{Does student understand concept?}\nB10[Provide additional clarification]\nB11[Assign guided practice]\nB12[[Assess student responses]]\nB13{Are answers correct?}\nB14[Give corrective feedback]\nB15[Reinforce key takeaways]\nB16[Summarize session outcomes]\nB17([Session End])\nend\n\nA12 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB4 -- No --> B6\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 --> B9\nB9 -- No --> B10\nB9 -- Yes --> B11\nB10 --> B11\nB11 --> B12\nB12 --> B13\nB13 -- No --> B14\nB13 -- Yes --> B15\nB14 --> B15\nB15 --> B16\nB16 --> B17\n\nsubgraph PostSessionFollowUp [Post-Session Follow-up]\nC1[Document session notes]\nC2[/Update student progress record/]\nC3[(Progress Tracking Database)]\nC4[Send summary email to student]\nC5[/Provide homework assignment/]\nC6{Is follow-up session required?}\nC7[Schedule next tutoring session]\nC8[[Request student feedback]]\nC9[/Collect satisfaction survey/]\nC10{Feedback positive?}\nC11[Address concerns and adjust plan]\nC12([ ])\nend\n\nB17 --> C1\nC1 --> C2\nC2 -- Save data --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nC6 -- Yes --> C7\nC6 -- No --> C8\nC7 --> C8\nC8 --> C9\nC9 --> C10\nC10 -- No --> C11\nC10 -- Yes --> C12\nC11 --> C12\nC12 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 53,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

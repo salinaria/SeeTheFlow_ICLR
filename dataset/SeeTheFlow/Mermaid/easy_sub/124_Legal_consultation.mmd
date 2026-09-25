@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Client initiates legal consultation])
+End([Consultation closed])
+EmptyEnd([ ])
+
+ClientDB[(Client Records Database)]
+CaseDB[(Case Management Database)]
+
+Start --> IntakeForm
+
+subgraph Intake and Scheduling
+    IntakeForm[/Client submits inquiry form/]
+    ConflictCheck[Run conflict of interest check]
+    ConflictDecision{Conflict detected?}
+    ScheduleConsult[Schedule consultation meeting]
+    DeclineCase[Politely decline representation]
+end
+
+IntakeForm --> ConflictCheck
+ConflictCheck --> ConflictDecision
+ConflictDecision -- Yes --> DeclineCase
+ConflictDecision -- No --> ScheduleConsult
+DeclineCase --> End
+
+ScheduleConsult --> ConfirmMeeting
+
+subgraph Consultation Session
+    ConfirmMeeting[/Send confirmation and request documents/]
+    ReceiveDocs[/Client provides relevant documents/]
+    ReviewDocs[Review documents and background]
+    ConsultationMeeting[[Conduct legal consultation session]]
+    ClarifyFacts[Clarify facts and objectives]
+    PreliminaryAdvice[Provide preliminary legal advice]
+end
+
+ConfirmMeeting --> ReceiveDocs
+ReceiveDocs --> ReviewDocs
+ReviewDocs --> ConsultationMeeting
+ConsultationMeeting --> ClarifyFacts
+ClarifyFacts --> PreliminaryAdvice
+
+PreliminaryAdvice --> RepresentationDecision
+
+subgraph Post Consultation Actions
+    RepresentationDecision{Proceed with representation?}
+    PrepareEngagement[Draft engagement agreement]
+    SendAgreement[/Send agreement to client/]
+    ReceiveSigned[/Receive signed agreement and retainer/]
+    OpenCaseFile[Open formal case file]
+    ProvideSummary[Send written consultation summary]
+end
+
+RepresentationDecision -- Yes --> PrepareEngagement
+RepresentationDecision -- No --> ProvideSummary
+PrepareEngagement --> SendAgreement
+SendAgreement --> ReceiveSigned
+ReceiveSigned -- Payment received --> OpenCaseFile
+OpenCaseFile --> CaseDB
+ProvideSummary --> End
+
+OpenCaseFile --> ClientDB
+OpenCaseFile --> End
+ReceiveSigned -- Missing information --> EmptyEnd

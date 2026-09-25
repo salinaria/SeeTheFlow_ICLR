@@ -1,0 +1,101 @@
+flowchart TD
+
+START([Evening begins])
+MOOD{Want to watch TV?}
+ALT([Choose another activity])
+END([Session ends])
+
+START --> MOOD
+MOOD -- No --> ALT
+ALT --> END
+MOOD -- Yes --> ENTRY([ ])
+
+subgraph Preparation Phase
+    A1[Enter the living room]
+    A2[Assess lighting and comfort]
+    A3{Room comfortable?}
+    A4[Adjust lighting]
+    A5[Arrange pillows and seating]
+    A6[/Pick up remote control/]
+    A7{Remote available?}
+    A8[Search common locations]
+    A9{Remote found?}
+    A10[[Replace remote batteries]]
+    A11[/Power outlet status/]
+    A12{TV plugged in?}
+    A13[Connect power cable]
+end
+
+ENTRY --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A5
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A9
+A9 -- No --> A10
+A10 --> A7
+A9 -- Yes --> A11
+A7 -- Yes --> A11
+A11 --> A12
+A12 -- No --> A13
+A13 --> POWER([ ])
+A12 -- Yes --> POWER
+
+subgraph Device Activation
+    B1[Press power button]
+    B2{TV turns on?}
+    B3[Check standby indicator]
+    B4[[Troubleshoot power issue]]
+    B5[(Streaming Service Database)]
+    B6[/Select input source/]
+    B7{Correct input?}
+    B8[Switch HDMI source]
+end
+
+POWER --> B1
+B1 --> B2
+B2 -- No --> B3
+B3 --> B4
+B4 --> B2
+B2 -- Yes --> B6
+B6 --> B7
+B7 -- No --> B8
+B8 --> B6
+B7 -- Yes --> B5
+
+subgraph Content Selection
+    C1[/Browse channel guide/]
+    C2[/Open streaming app/]
+    C3{Live TV or Streaming?}
+    C4[Scroll through options]
+    C5{Interesting program found?}
+    C6[View program details]
+    C7{Start playback?}
+    C8[Adjust volume]
+    C9[Enable subtitles]
+    C10[[Buffering process]]
+end
+
+B5 --> C3
+C3 -- Live TV --> C1
+C3 -- Streaming --> C2
+C1 --> C4
+C2 --> C4
+C4 --> C5
+C5 -- No --> C4
+C5 -- Yes --> C6
+C6 --> C7
+C7 -- No --> C4
+C7 -- Yes --> C10
+C10 --> C8
+C8 --> C9
+C9 --> WATCH([Enjoy the program])
+
+WATCH --> FINISH{Continue watching?}
+FINISH -- Yes --> C4
+FINISH -- No --> SHUTDOWN[Turn off TV]
+SHUTDOWN --> END

@@ -1,0 +1,72 @@
+{
+  "index": 153,
+  "context": "Tourist sightseeing",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Journey]) --> B[Research potential destinations online]\nB --> C{Destination selected?}\nC -- No --> B\nC -- Yes --> D[/Browse travel guides and reviews/]\nD --> E[(Travel Information Database)]\nE --> F[[Book transportation tickets]]\nF -- Confirmed --> G[[Reserve accommodation]]\nG -- Booked --> H[/Receive booking confirmations/]\nH --> I[Prepare luggage and essentials]\nI --> J[Arrive at destination]\nJ --> K[/Visit local information center/]\nK --> L[Plan daily itinerary]\nL --> M{Weather suitable for outdoor activities?}\nM -- Yes --> O[Explore landmarks and attractions]\nM -- No --> N[Visit museums and indoor venues]\nO --> P[Capture photos and memories]\nN --> P\nP --> Q[(Expense Records)]\nQ --> R{Within planned budget?}\nR -- No --> S[Adjust spending and modify plans]\nR -- Yes --> T([End Journey])\nS --> L\nT --> U([ ])",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Trip Planning])\nTourismDB[(Tourism Information Database)]\nFeedbackDB[(Experience Records)]\nGlobalWeather[/Weather Updates/]\nEnd([End of Sightseeing])\n\nsubgraph Planning Phase\nResearch[/Research destinations online/]\nCompare[Compare attractions and reviews]\nBudget{Is budget sufficient?}\nAdjust[Adjust itinerary or budget]\nBookTransport[[Book transportation tickets]]\nReserveStay[[Reserve accommodation]]\nItinerary[Create detailed itinerary]\nend\n\nsubgraph On Site Exploration\nArrive([Arrive at destination])\nCheckIn[Hotel check-in process]\nVisitSpot[Visit selected attraction]\nGuidedTour{Join guided tour?}\nSelfExplore[Explore independently]\nTakePhotos[Capture photos and memories]\nLocalFood[Try local cuisine]\nend\n\nsubgraph Post Visit Activities\nReturnHome([Return home])\nReviewExperience[Write travel review]\nSharePhotos[/Upload photos to social media/]\nArchiveDocs[Store tickets and receipts]\nend\n\nStart -- Begin planning --> Research\nResearch --> Compare\nCompare --> Budget\nBudget -- No --> Adjust\nAdjust --> Budget\nBudget -- Yes --> BookTransport\nBookTransport --> ReserveStay\nReserveStay --> Itinerary\nItinerary -- Save plan --> TourismDB\nTourismDB -- Confirm bookings --> Arrive\nArrive --> CheckIn\nCheckIn --> VisitSpot\nVisitSpot --> GuidedTour\nGuidedTour -- Yes --> TakePhotos\nGuidedTour -- No --> SelfExplore\nSelfExplore --> TakePhotos\nTakePhotos --> LocalFood\nLocalFood -- Check conditions --> GlobalWeather\nGlobalWeather -- Update plans --> VisitSpot\nLocalFood -- Trip completed --> ReturnHome\nReturnHome -- After return --> ReviewExperience\nReviewExperience --> SharePhotos\nSharePhotos -- Store feedback --> FeedbackDB\nFeedbackDB --> ArchiveDocs\nArchiveDocs -- Trip closed --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start sightseeing journey])\nResearch[Research destination highlights and local culture]\nBudgetCheck[/Estimate travel budget and expenses/]\nBudgetDecision{Is the budget sufficient?}\nAdjustPlan[Revise travel scope or timeline]\nBookTransport[Book transportation]\nTransportDB[(Transport reservations database)]\nBookStay[Reserve accommodation]\nHotelDB[(Hotel booking system)]\nCreateItinerary[Design daily sightseeing itinerary]\nWeatherCheck[/Check weather forecast/]\nWeatherDecision{Weather suitable for outdoor plans?}\nModifyItinerary[Adjust activities for weather conditions]\nPackBags[Pack essentials and travel documents]\nTravelToDestination[Travel to destination]\nArrival([ ])\nCheckInHotel[Hotel check-in]\nStoreLuggage[Secure luggage]\nVisitAttraction[Visit planned attraction]\nAttractionDB[(Attraction information database)]\nBuyTickets[/Purchase entry tickets/]\nTicketDecision{Tickets available?}\nExploreSite[Explore the site and exhibits]\nTakePhotos[Capture photos and videos]\nEatLocalFood[Enjoy local cuisine]\nReviewBudget[Review daily expenses]\nBudgetExceededDecision{Budget exceeded?}\nAdjustSpending[Control discretionary spending]\nEveningActivity[Attend evening event]\nReturnHotel[Return to hotel]\nReflectDay[Reflect on experiences]\nShareExperience[[Share updates with friends]]\nFeedbackForm[/Complete feedback form/]\nSaveMemoriesDB[(Travel memories archive)]\nEmergencyIssue{Any emergency issue?}\nHandleEmergency[[Execute emergency response procedure]]\nContactSupport[/Contact local support services/]\nEnd([End of sightseeing trip])\n\nStart --> Research\nResearch --> BudgetCheck\nBudgetCheck --> BudgetDecision\nBudgetDecision -- No --> AdjustPlan\nBudgetDecision -- Yes --> BookTransport\nAdjustPlan --> BookTransport\nBookTransport --> TransportDB\nTransportDB --> BookStay\nBookStay --> HotelDB\nHotelDB --> CreateItinerary\nCreateItinerary --> WeatherCheck\nWeatherCheck --> WeatherDecision\nWeatherDecision -- No --> ModifyItinerary\nWeatherDecision -- Yes --> PackBags\nModifyItinerary --> PackBags\nPackBags --> TravelToDestination\nTravelToDestination --> Arrival\nArrival --> CheckInHotel\nCheckInHotel --> StoreLuggage\nStoreLuggage --> EmergencyIssue\nEmergencyIssue -- Yes --> HandleEmergency\nHandleEmergency --> ContactSupport\nContactSupport --> VisitAttraction\nEmergencyIssue -- No --> VisitAttraction\nVisitAttraction --> AttractionDB\nAttractionDB --> BuyTickets\nBuyTickets --> TicketDecision\nTicketDecision -- No --> ModifyItinerary\nTicketDecision -- Yes --> ExploreSite\nExploreSite --> TakePhotos\nTakePhotos --> EatLocalFood\nEatLocalFood --> ReviewBudget\nReviewBudget --> BudgetExceededDecision\nBudgetExceededDecision -- Yes --> AdjustSpending\nBudgetExceededDecision -- No --> EveningActivity\nAdjustSpending --> EveningActivity\nEveningActivity --> ReturnHotel\nReturnHotel --> ReflectDay\nReflectDay --> ShareExperience\nShareExperience --> FeedbackForm\nFeedbackForm --> SaveMemoriesDB\nSaveMemoriesDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Start Sightseeing Trip])\nB[(Tourism Information Database)]\nC([Trip Completed])\nD([ ])\nE[[Emergency Assistance Service]]\n\nA -->|Initiate plan| F\nC --> D\n\n%% Planning Phase\nsubgraph Planning Phase\nF[Define travel goals and interests]\nG[/Search attractions and landmarks/]\nH[Review destination options]\nI{Select destination?}\nJ[Create travel itinerary]\nK[/Estimate budget and duration/]\nL{Budget sufficient?}\nM[Adjust plans to fit budget]\nN[[Book transportation and lodging]]\nO[(Booking Records Database)]\nend\n\nF --> G\nG --> H\nH --> I\nI -- Yes --> J\nI -- No --> G\nJ --> K\nK --> L\nL -- Yes --> N\nL -- No --> M\nM --> K\nN --> O\nO -->|Confirmation received| P\n\n%% Preparation Phase\nsubgraph Preparation Phase\nP[Prepare travel documents]\nQ{Documents valid?}\nR[Renew or update documents]\nS[/Pack luggage and essentials/]\nT[Arrange local transportation]\nU[[Download travel apps]]\nV[Check weather forecast]\nend\n\nP --> Q\nQ -- Valid --> S\nQ -- Invalid --> R\nR --> P\nS --> T\nT --> U\nU --> V\nV -->|Ready to depart| W\n\n%% Sightseeing Experience\nsubgraph Sightseeing Experience\nW([Arrive at destination])\nX[/Visit planned attractions/]\nY{Attraction open?}\nZ[Explore site and take photos]\nAA[Attend guided tour]\nAB[/Purchase tickets or passes/]\nAC{Need assistance?}\nAD[Contact local support]\nAE[Enjoy local cuisine]\nAF[Shop for souvenirs]\nAG[Capture memories and notes]\nAH{Continue exploring?}\nend\n\nW --> X\nX --> Y\nY -- Yes --> AB\nY -- No --> AE\nAB --> Z\nZ --> AA\nAA --> AC\nAC -- Yes --> AD\nAC -- No --> AE\nAD --> E\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- Yes --> X\nAH -- No --> AI\n\n%% Post-Trip Phase\nsubgraph Post-Trip Activities\nAI[Return home]\nAJ[/Upload photos and share experiences/]\nAK[Write travel review]\nAL[(Customer Feedback Database)]\nAM[[Archive itinerary and expenses]]\nend\n\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM -->|Closure| C",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 42,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Sightseeing Journey])\nB[Define travel goals and expectations]\nC{Select destination city?}\nD[/Research destinations online/]\nE[(Travel Information Database)]\nF[Choose destination]\nG[Check visa requirements]\nH{Visa required?}\nI[Apply for visa]\nJ[[Visa Processing Procedure]]\nK{Visa approved?}\nL([ ])\nM[Book transportation tickets]\nN[/Compare flight or train options/]\nO[(Booking System)]\nP[Reserve accommodation]\nQ[/Browse hotel platforms/]\nR[(Hotel Database)]\nS{Accommodation confirmed?}\nT[Create sightseeing itinerary]\nU[[Plan Daily Routes]]\nV[/Download city maps/]\nW[(Local Attractions Database)]\nX[Pack luggage appropriately]\nY{Weather suitable?}\nZ[Adjust clothing and gear]\nAA[Depart to destination]\nAB([Arrival at destination])\nAC[Check in at accommodation]\nAD[Store luggage securely]\nAE[Visit first attraction]\nAF{Attraction open?}\nAG[Purchase entry tickets]\nAH[/Process payment/]\nAI[(Payment Gateway)]\nAJ[Explore attraction and take photos]\nAK[Enjoy local cuisine]\nAL[Use public transportation]\nAM[/Validate transport ticket/]\nAN[(Transit System)]\nAO[Return to accommodation]\nAP[Share experiences on social media]\nAQ([End Sightseeing Journey])\n\nA --> B\nB --> C\nC -- No --> D\nD --> E\nE --> F\nC -- Yes --> F\nF --> G\nG --> H\nH -- Yes --> I\nI --> J\nJ --> K\nK -- No --> L\nK -- Yes --> M\nH -- No --> M\nM --> N\nN --> O\nO -- Tickets confirmed --> P\nP --> Q\nQ --> R\nR --> S\nS -- No availability --> Q\nS -- Confirmed --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY -- No --> Z\nZ --> AA\nY -- Yes --> AA\nAA --> AB\nAB --> AC\nAC -- Checked in --> AD\nAD --> AE\nAE --> AF\nAF -- No --> T\nAF -- Yes --> AG\nAG --> AH\nAH --> AI\nAI -- Payment success --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN -- Valid ticket --> AO\nAO --> AP\nAP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Start Sightseeing Journey])\nEND([End of Trip])\nWeatherDB[(Weather Database)]\nBookingDB[(Reservation Database)]\nMapsAPI[[Navigation Service]]\nEmergency([ ])\nFeedbackDB[(Feedback Repository)]\n\nSTART --> A1\nA20 --> END\n\n%% Planning Phase\nsubgraph Planning Phase\nA1[Define travel goals and interests]\nA2[/Research destination information/]\nA3[Create shortlist]\nA4{Budget sufficient?}\nA5[Adjust budget or expectations]\nA6[Confirm destination]\nA7[/Check travel documents/]\nA8{Documents valid?}\nA9[Renew passport or visa]\nA10[[Book transportation]]\nA11[[Reserve accommodation]]\nA12[(Store itinerary details)]\nA13[Purchase travel insurance]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A3\nA4 -- Yes --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA9 --> A7\nA8 -- Yes --> A10\nA10 -- Confirmed --> BookingDB\nA10 --> A11\nA11 -- Confirmation --> BookingDB\nA11 --> A12\nA12 --> A13\nA13 --> B1\n\n%% Preparation Phase\nsubgraph Travel Preparation\nB1[Pack luggage according to climate]\nB2[/Check weather forecast/]\nB3{Weather suitable?}\nB4[Adjust packing items]\nB5[Arrange local transportation]\nB6[[Download offline maps]]\nB7[Notify bank of travel]\nB8[Exchange currency]\nB9[Charge devices]\nB10[Prepare emergency contacts]\nend\n\nB1 --> B2\nB2 --> WeatherDB\nB2 --> B3\nB3 -- No --> B4\nB4 --> B1\nB3 -- Yes --> B5\nB5 --> B6\nB6 --> MapsAPI\nB6 --> B7\nB7 --> B8\nB8 --> B9\nB9 --> B10\nB10 --> C1\n\n%% Sightseeing Execution\nsubgraph On-site Sightseeing\nC1([Arrive at destination])\nC2[Check in to accommodation]\nC3[/Review daily itinerary/]\nC4[Visit landmark]\nC5{Attraction open?}\nC6[Select alternative attraction]\nC7[Take photos and notes]\nC8[Experience local cuisine]\nC9[Interact with locals]\nC10[/Purchase souvenirs/]\nC11{Emergency situation?}\nC12[Contact local authorities]\nC13[[Navigate to next site]]\nC14[Update travel log]\nC15[Return to accommodation]\nC16([Daily closure])\nend\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 -- No --> C6\nC6 --> C13\nC5 -- Yes --> C7\nC7 --> C8\nC8 --> C9\nC9 --> C10\nC10 --> C11\nC11 -- Yes --> C12\nC12 --> Emergency\nC11 -- No --> C13\nC13 --> MapsAPI\nC13 --> C14\nC14 --> C15\nC15 --> C16\nC16 --> C3\n\nC16 -- Trip completed --> A20\n\n%% Post Trip\nA20[Share experiences and feedback]\nA20 --> FeedbackDB\nA20 --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 54,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

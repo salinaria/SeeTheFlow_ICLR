@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Customer initiates checkout])
+End([Order completed successfully])
+Abort([ ])
+OrderDB[(Order Database)]
+InventoryDB[(Inventory Database)]
+PaymentGateway[(Payment Gateway)]
+EmailService[(Email Service)]
+
+Start --> CartReview
+
+subgraph Shopping_Review_Phase
+CartReview[Review cart items]
+UpdateQty[Modify quantities]
+RemoveItem[Remove unwanted items]
+ProceedCheckout[Proceed to checkout]
+StockCheck[[Validate inventory availability]]
+CartReview --> UpdateQty
+CartReview --> RemoveItem
+CartReview --> ProceedCheckout
+ProceedCheckout --> StockCheck
+StockCheck -- Check stock --> InventoryDB
+end
+
+StockCheck -- Out of stock --> Abort
+StockCheck -- In stock --> LoginChoice
+
+subgraph Customer_Identification
+LoginChoice{Returning customer?}
+Login[/Enter login credentials/]
+Guest[/Continue as guest/]
+AuthProcess[[Authenticate user]]
+LoginChoice -- Yes --> Login
+LoginChoice -- No --> Guest
+Login --> AuthProcess
+AuthProcess -- Valid --> AddressEntry
+AuthProcess -- Invalid --> Abort
+Guest --> AddressEntry
+end
+
+subgraph Payment_and_Confirmation
+AddressEntry[/Provide shipping and billing address/]
+ShippingMethod[Select shipping method]
+OrderSummary[Display order summary]
+ConfirmOrder{Confirm order details?}
+PaymentDetails[/Enter payment information/]
+ProcessPayment[[Process payment transaction]]
+GenerateInvoice[Generate invoice record]
+SendEmail[Send confirmation email]
+AddressEntry --> ShippingMethod
+ShippingMethod --> OrderSummary
+OrderSummary --> ConfirmOrder
+ConfirmOrder -- No --> AddressEntry
+ConfirmOrder -- Yes --> PaymentDetails
+PaymentDetails --> ProcessPayment
+ProcessPayment -- Authorize --> PaymentGateway
+ProcessPayment -- Success --> GenerateInvoice
+ProcessPayment -- Failure --> Abort
+GenerateInvoice --> OrderDB
+GenerateInvoice --> SendEmail
+SendEmail -- Notify --> EmailService
+end
+
+SendEmail --> End
+Abort --> End

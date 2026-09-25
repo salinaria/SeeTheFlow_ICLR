@@ -1,0 +1,27 @@
+flowchart TD
+    A(["Start"]) --> B{"Type of phone?"}
+    B -->|Physical button?| C{"Physical Button for Contacts?"}
+    C -->|"Yes"| D["Open Contacts with Button"]
+    D --> E[/"Contacts Displayed"/] --> F["Find Contact"]
+    C -->|"No"| G{"Scroll for Contacts?"}
+    G -->|"Yes"| H["Scroll Through Menu"]
+    H --> I[/"Contacts Found"/] --> F
+    G -->|"No"| J["Access Contacts on Smartphone"]
+    J --> K[/"Contacts Displayed"/] --> F
+
+    F --> L{"Phone is Smartphone?"}
+    L -->|"Yes"| M["Search or Scroll on Smartphone"]
+    M --> N[/"Contact Found"/] --> O["Select Contact on Smartphone"]
+    L -->|"No"| P["Search or Scroll on Non-Smartphone"]
+    P --> Q[/"Contact Found"/] --> R["Select Contact on Non-Smartphone"]
+
+    O --> S["Tap Name to Open"]
+    R --> T["Press 'Okay' or 'Select'"]
+    S --> U["Send Message Option"]
+    T --> U
+
+    U --> V{"Option to Send Message?"}
+    V -->|"Yes"| W["Compose Message"]
+    V -->|"No"| X(["End Unable to Send Message"])
+    W --> Y["Type Message"] --> Z["Send Message"]
+    Z --> AA[/"Message Sent"/] --> AB(["End Message Sent"])

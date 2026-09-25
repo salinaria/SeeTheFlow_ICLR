@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Impulse([Impulse])
+CustomerDB[(CustomerDB)]
+StoreDB[(StoreDB)]
+
+Start --> A1
+Start -- Casual interest --> A2
+
+A1[A1]
+A2[A2]
+A2 --> A3
+A3{A3}
+
+A3 -- Yes --> B1
+A3 -- No --> A4
+A4[A4]
+A4 --> A5{A5}
+A5 -- Yes --> B1
+A5 -- No --> End
+
+subgraph Pre_Visit_Context
+P1[P1]
+P2[/P2/]
+P3[P3]
+P4{P4}
+P5[P5]
+P6[P6]
+end
+
+A1 --> P1
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 -- Yes --> P5
+P4 -- No --> P6
+P6 --> End
+P5 --> B1
+
+subgraph Store_Entry_and_Exploration
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[B6]
+B7[B7]
+B8[/B8/]
+B9{B9}
+B10[B10]
+B11[B11]
+B12[[B12]]
+B13[/B13/]
+B14{B14}
+B15[B15]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B5
+B5 --> A4
+B4 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 -- Too high --> B10
+B9 -- Reasonable --> B11
+B10 --> B7
+B11 --> B12
+B12 --> B13
+B13 --> B14
+B14 -- No --> B15
+B15 --> B7
+
+subgraph Evaluation_and_Decision
+C1[C1]
+C2{C2}
+C3[C3]
+C4[C4]
+C5[/C5/]
+C6[[C6]]
+C7{C7}
+C8[C8]
+C9[C9]
+end
+
+B14 -- Yes --> C1
+C1 --> C2
+C2 -- No --> C4
+C2 -- Yes --> C6
+C4 --> C5
+C5 --> C9
+C6 --> C7
+C7 -- Positive --> C8
+C7 -- Negative --> C3
+C3 --> C9
+C8 --> C9
+
+B2 --> StoreDB
+C5 --> CustomerDB
+C9 --> Impulse
+Impulse -- Continue browsing --> A4
+Impulse -- End visit --> End

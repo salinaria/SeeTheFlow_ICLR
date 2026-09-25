@@ -1,0 +1,87 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+EmptyExit([EmptyExit])
+
+CRM[(CRM)]
+DocStore[(DocStore)]
+AuditDB[(AuditDB)]
+
+Start --> IntakeForm
+Start -- Trigger --> CRM
+
+subgraph Initial_Engagement [Initial_Engagement]
+    IntakeForm[/IntakeForm/]
+    CaptureLead[CaptureLead]
+    AssignRep[AssignRep]
+    IntroCall[IntroCall]
+    NeedsAssessment[NeedsAssessment]
+    Qualified{Qualified}
+    RejectNotice[RejectNotice]
+    ArchiveLead[ArchiveLead]
+end
+
+IntakeForm --> CaptureLead
+CaptureLead --> AssignRep
+AssignRep -- Scheduled --> IntroCall
+IntroCall --> NeedsAssessment
+NeedsAssessment --> Qualified
+Qualified -- No --> RejectNotice
+RejectNotice --> ArchiveLead
+ArchiveLead --> Abort
+Qualified -- Yes --> KYCStart
+
+subgraph Compliance_and_Verification [Compliance_and_Verification]
+    KYCStart[KYCStart]
+    CollectDocs[/CollectDocs/]
+    UploadDocs[UploadDocs]
+    VerifyIdentity[[VerifyIdentity]] 
+    SanctionsCheck[[SanctionsCheck]]
+    RiskAssessment[RiskAssessment]
+    RiskLevel{RiskLevel}
+    EscalateReview[EscalateReview]
+    ComplianceApproval{ComplianceApproval}
+end
+
+KYCStart --> CollectDocs
+CollectDocs --> UploadDocs
+UploadDocs --> DocStore
+UploadDocs --> VerifyIdentity
+VerifyIdentity -- Passed --> SanctionsCheck
+VerifyIdentity -- Failed --> EscalateReview
+SanctionsCheck --> RiskAssessment
+RiskAssessment --> RiskLevel
+RiskLevel -- Low or Medium --> ComplianceApproval
+RiskLevel -- High --> EscalateReview
+EscalateReview --> ComplianceApproval
+ComplianceApproval -- Rejected --> Abort
+ComplianceApproval -- Approved --> AgreementPrep
+
+subgraph Agreement_and_Setup [Agreement_and_Setup]
+    AgreementPrep[AgreementPrep]
+    SendContract[/SendContract/]
+    Signed{Signed}
+    Reminder[Reminder]
+    CreateAccount[CreateAccount]
+    ConfigureServices[ConfigureServices]
+    InternalNotify[InternalNotify]
+    WelcomePack[/WelcomePack/]
+end
+
+AgreementPrep --> SendContract
+SendContract --> Signed
+Signed -- No --> Reminder
+Reminder --> SendContract
+Signed -- Yes --> CreateAccount
+CreateAccount --> CRM
+CreateAccount --> ConfigureServices
+ConfigureServices --> InternalNotify
+InternalNotify --> WelcomePack
+WelcomePack --> End
+
+CRM --> AuditDB
+ComplianceApproval -- Log decision --> AuditDB
+End --> EmptyExit
+Abort --> EmptyExit

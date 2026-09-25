@@ -1,0 +1,73 @@
+flowchart TD
+
+Start([Arrive at Departure Airport])
+End([Boarded and Seated])
+Empty([ ])
+
+PassengerDB[(Passenger Reservation Database)]
+
+Start --> CheckInDecision
+
+subgraph Check_In_Phase [Check-In and Baggage Processing]
+    CheckInDecision{Checked in online?}
+    OnlineCheck[/Mobile boarding pass displayed/]
+    CounterCheck[Verify identity at check-in counter]
+    IssuePass[[Generate boarding pass]]
+    BagDecision{Checked baggage?}
+    BagDrop[Drop off baggage at counter]
+    BaggageTag[/Print and attach bag tag/]
+end
+
+subgraph Security_Phase [Security Screening]
+    SecurityQueue[Join security queue]
+    IDCheck[/Present ID and boarding pass/]
+    SecurityScan[Place items in screening bins]
+    ScanDecision{Alarm triggered?}
+    SecondaryScreen[[Conduct secondary inspection]]
+    ClearedSecurity[Proceed to secure area]
+end
+
+subgraph Boarding_Phase [Gate and Aircraft Boarding]
+    LocateGate[Walk to assigned gate]
+    GateInfo[/Review boarding information display/]
+    BoardingCall{Group number announced?}
+    LineUp[Form boarding line]
+    GateScan[[Scan boarding pass at gate]]
+    FinalApproval{Boarding pass valid?}
+    JetBridge[Walk through jet bridge]
+    FindSeat[Locate assigned seat]
+    StowLuggage[Store carry-on baggage]
+    Seatbelt[Fasten seatbelt and prepare for departure]
+end
+
+Start --> CheckInDecision
+CheckInDecision -- Yes --> OnlineCheck
+CheckInDecision -- No --> CounterCheck
+OnlineCheck --> BagDecision
+CounterCheck --> IssuePass
+IssuePass --> PassengerDB
+PassengerDB --> BagDecision
+BagDecision -- Yes --> BagDrop
+BagDecision -- No --> SecurityQueue
+BagDrop --> BaggageTag
+BaggageTag --> SecurityQueue
+SecurityQueue --> IDCheck
+IDCheck --> SecurityScan
+SecurityScan --> ScanDecision
+ScanDecision -- Yes --> SecondaryScreen
+ScanDecision -- No --> ClearedSecurity
+SecondaryScreen --> ClearedSecurity
+ClearedSecurity --> LocateGate
+LocateGate --> GateInfo
+GateInfo --> BoardingCall
+BoardingCall -- Yes --> LineUp
+BoardingCall -- Wait --> GateInfo
+LineUp --> GateScan
+GateScan --> FinalApproval
+FinalApproval -- Approved --> JetBridge
+FinalApproval -- Denied --> CounterCheck
+JetBridge --> FindSeat
+FindSeat --> StowLuggage
+StowLuggage --> Seatbelt
+Seatbelt --> End
+End --> Empty

@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+Idea[Idea]
+Transition([Transition])
+BudgetDB[(BudgetDB)]
+WeatherAPI[(WeatherAPI)]
+SharedAlbum[(SharedAlbum)]
+End([End])
+
+Start --> Idea
+Idea --> Transition
+Transition --> PlanningKickoff
+Idea -- Log initial budget --> BudgetDB
+
+subgraph Planning Phase
+PlanningKickoff[PlanningKickoff]
+CreateGroup[/CreateGroup/]
+SelectDate{SelectDate}
+AdjustDate[AdjustDate]
+ConfirmDate[ConfirmDate]
+ChooseLocation[ChooseLocation]
+CheckWeather[/CheckWeather/]
+WeatherDecision{WeatherDecision}
+BackupPlan[BackupPlan]
+FinalizeLocation[FinalizeLocation]
+AssignRoles[[AssignRoles]]
+CreateChecklist[CreateChecklist]
+end
+
+Transition --> PlanningKickoff
+PlanningKickoff --> CreateGroup
+CreateGroup --> SelectDate
+SelectDate -- No --> AdjustDate
+AdjustDate --> SelectDate
+SelectDate -- Yes --> ConfirmDate
+ConfirmDate --> ChooseLocation
+ChooseLocation --> CheckWeather
+CheckWeather --> WeatherDecision
+WeatherDecision -- No --> BackupPlan
+BackupPlan --> FinalizeLocation
+WeatherDecision -- Yes --> FinalizeLocation
+FinalizeLocation --> AssignRoles
+AssignRoles --> CreateChecklist
+CheckWeather -- Fetch forecast data --> WeatherAPI
+
+subgraph Preparation and Logistics
+ShopGroceries[ShopGroceries]
+PrepareFood[PrepareFood]
+PackSupplies[PackSupplies]
+ChargeDevices[ChargeDevices]
+ConfirmAttendance[/ConfirmAttendance/]
+CollectContributions[/CollectContributions/]
+UpdateBudget[UpdateBudget]
+ArrangeTransport{ArrangeTransport}
+OrganizeCarpool[OrganizeCarpool]
+end
+
+CreateChecklist --> ShopGroceries
+CreateChecklist --> PackSupplies
+AssignRoles --> PrepareFood
+PrepareFood --> PackSupplies
+ShopGroceries --> UpdateBudget
+UpdateBudget --> BudgetDB
+PackSupplies --> ChargeDevices
+ChargeDevices --> ConfirmAttendance
+ConfirmAttendance --> ArrangeTransport
+ArrangeTransport -- Yes --> OrganizeCarpool
+ArrangeTransport -- No --> PicnicArrival
+OrganizeCarpool --> PicnicArrival
+CollectContributions --> UpdateBudget
+
+subgraph Picnic Day Execution
+PicnicArrival([PicnicArrival])
+SetUpArea[SetUpArea]
+WelcomeFriends[WelcomeFriends]
+ServeFood[ServeFood]
+PlayGames[PlayGames]
+RelaxChat[RelaxChat]
+CaptureMoments[/CaptureMoments/]
+CleanUp[CleanUp]
+FeedbackDiscuss{FeedbackDiscuss}
+PlanNextEvent[PlanNextEvent]
+end
+
+ConfirmAttendance -- Final reminder sent --> PicnicArrival
+PicnicArrival --> SetUpArea
+SetUpArea --> WelcomeFriends
+WelcomeFriends --> ServeFood
+ServeFood --> PlayGames
+PlayGames --> RelaxChat
+RelaxChat --> CaptureMoments
+CaptureMoments --> SharedAlbum
+CaptureMoments --> CleanUp
+CleanUp --> FeedbackDiscuss
+FeedbackDiscuss -- Yes --> PlanNextEvent
+FeedbackDiscuss -- No --> PlanNextEvent
+PlanNextEvent --> End

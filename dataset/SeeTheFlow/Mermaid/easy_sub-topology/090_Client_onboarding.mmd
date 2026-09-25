@@ -1,0 +1,78 @@
+flowchart TD
+
+    Start([Start])
+    End([End])
+    Exit([Exit])
+    CRM[(CRM)]
+    DocStore[(DocStore)]
+
+    Start --> IntakeForm
+
+    IntakeForm[/IntakeForm/]
+    IntakeForm -->|e| CreateRecord
+
+    CreateRecord[CreateRecord]
+    CreateRecord --> CRM
+
+    CRM --> AssignRM
+
+    AssignRM[AssignRM]
+    AssignRM --> KYCStart
+
+    subgraph Initial Assessment
+        KYCStart[[KYCStart]]
+        CollectDocs[/CollectDocs/]
+        VerifyDocs[VerifyDocs]
+        Completeness{Completeness}
+        RequestMore[/RequestMore/]
+
+        KYCStart --> CollectDocs
+        CollectDocs --> VerifyDocs
+        VerifyDocs --> Completeness
+        Completeness -- No --> RequestMore
+        RequestMore --> CollectDocs
+    end
+
+    Completeness -- Yes --> RiskAssessment
+
+    subgraph Risk and Compliance Review
+        RiskAssessment[RiskAssessment]
+        SanctionsCheck[[SanctionsCheck]]
+        RiskLevel{RiskLevel}
+        ComplianceApproval[ComplianceApproval]
+        RejectClient[RejectClient]
+
+        RiskAssessment --> SanctionsCheck
+        SanctionsCheck --> RiskLevel
+        RiskLevel -- High --> RejectClient
+        RiskLevel -- Low or Medium --> ComplianceApproval
+    end
+
+    RejectClient -->|e| Exit
+
+    ComplianceApproval -->|e| ContractPrep
+
+    subgraph Agreement and Setup
+        ContractPrep[ContractPrep]
+        SendContract[/SendContract/]
+        ContractSigned{ContractSigned}
+        Reminder[/Reminder/]
+        AccountSetup[[AccountSetup]]
+        StoreDocs[StoreDocs]
+
+        ContractPrep --> SendContract
+        SendContract --> ContractSigned
+        ContractSigned -- No --> Reminder
+        Reminder --> SendContract
+        ContractSigned -- Yes --> AccountSetup
+        AccountSetup --> StoreDocs
+    end
+
+    StoreDocs --> DocStore
+    AccountSetup --> ActivateServices
+
+    ActivateServices[ActivateServices]
+    ActivateServices -->|e| WelcomeCall
+
+    WelcomeCall[WelcomeCall]
+    WelcomeCall --> End

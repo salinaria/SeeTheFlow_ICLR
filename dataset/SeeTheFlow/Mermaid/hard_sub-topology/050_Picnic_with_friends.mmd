@@ -1,0 +1,124 @@
+flowchart TD
+
+Start([Start])
+Idea[/Idea/]
+Interest{Interest}
+AltPlan[AltPlan]
+EndCancel([EndCancel])
+Empty1([Empty1])
+
+WeatherAPI[(WeatherAPI)]
+CheckWeather[/CheckWeather/]
+WeatherGood{WeatherGood}
+Reschedule[Reschedule]
+ConfirmDate[ConfirmDate]
+Empty2([Empty2])
+
+BudgetDB[(BudgetDB)]
+DiscussBudget[/DiscussBudget/]
+BudgetOK{BudgetOK}
+AdjustPlan[AdjustPlan]
+
+subgraph Planning and Coordination
+    GuestList[GuestList]
+    SendInvites[/SendInvites/]
+    RSVP{RSVP}
+    Reminder[Reminder]
+    FinalHeadcount[FinalHeadcount]
+    ChooseLocation[ChooseLocation]
+    PermitCheck{PermitCheck}
+    ApplyPermit[[ApplyPermit]]
+    PermitApproved{PermitApproved}
+    ChooseBackup[ChooseBackup]
+    ActivityPlan[ActivityPlan]
+    AssignRoles[AssignRoles]
+    TaskBoard[(TaskBoard)]
+end
+
+subgraph Preparation and Packing
+    ShoppingList[ShoppingList]
+    BuyFood[/BuyFood/]
+    DietaryCheck{DietaryCheck}
+    SpecialItems[SpecialItems]
+    PackFood[PackFood]
+    PackGear[PackGear]
+    CoolerPrep[[CoolerPrep]]
+    TransportPlan[TransportPlan]
+    Carpool{Carpool}
+    FuelCheck[/FuelCheck/]
+end
+
+subgraph Picnic Day Execution
+    ArrivePark[ArrivePark]
+    SetupArea[SetupArea]
+    FoodSafety{FoodSafety}
+    ServeFood[ServeFood]
+    PlayGames[PlayGames]
+    FreeTime[FreeTime]
+    CleanUp[CleanUp]
+    WasteSort[/WasteSort/]
+    LeaveSite[LeaveSite]
+end
+
+Feedback[/Feedback/]
+PhotoShare[/PhotoShare/]
+End([End])
+
+Start --> Idea
+Idea --> Interest
+Interest -- No --> AltPlan
+AltPlan --> EndCancel
+Interest -- Yes --> CheckWeather
+CheckWeather --> WeatherAPI
+WeatherAPI --> WeatherGood
+WeatherGood -- No --> Reschedule
+Reschedule --> ConfirmDate
+WeatherGood -- Yes --> ConfirmDate
+ConfirmDate --> Empty1
+Empty1 --> DiscussBudget
+DiscussBudget --> BudgetDB
+BudgetDB --> BudgetOK
+BudgetOK -- No --> AdjustPlan
+AdjustPlan --> DiscussBudget
+BudgetOK -- Yes --> GuestList
+GuestList --> SendInvites
+SendInvites --> RSVP
+RSVP -- No --> Reminder
+Reminder --> RSVP
+RSVP -- Yes --> FinalHeadcount
+FinalHeadcount --> ChooseLocation
+ChooseLocation --> PermitCheck
+PermitCheck -- Yes --> ApplyPermit
+ApplyPermit --> PermitApproved
+PermitApproved -- No --> ChooseBackup
+PermitApproved -- Yes --> ActivityPlan
+ChooseBackup --> ActivityPlan
+PermitCheck -- No --> ActivityPlan
+ActivityPlan --> AssignRoles
+AssignRoles --> TaskBoard
+TaskBoard --> ShoppingList
+ShoppingList --> DietaryCheck
+DietaryCheck -- Yes --> SpecialItems
+SpecialItems --> BuyFood
+DietaryCheck -- No --> BuyFood
+BuyFood --> PackFood
+PackFood --> CoolerPrep
+CoolerPrep --> PackGear
+PackGear --> TransportPlan
+TransportPlan --> Carpool
+Carpool -- No --> FuelCheck
+FuelCheck --> ArrivePark
+Carpool -- Yes --> ArrivePark
+ArrivePark --> SetupArea
+SetupArea --> FoodSafety
+FoodSafety -- No --> CoolerPrep
+FoodSafety -- Yes --> ServeFood
+ServeFood --> PlayGames
+PlayGames --> FreeTime
+FreeTime --> CleanUp
+CleanUp --> WasteSort
+WasteSort --> LeaveSite
+LeaveSite --> Empty2
+Empty2 --> PhotoShare
+PhotoShare --> Feedback
+Feedback --> End

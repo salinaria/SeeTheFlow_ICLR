@@ -1,0 +1,95 @@
+flowchart TD
+A([Cybersecurity Incident Detected]) 
+B[/Security alert received from monitoring system/]
+C[Log initial incident details]
+D{Is alert credible?}
+E[Escalate to security operations]
+F[Close as false positive]
+G([ ])
+H[Assemble incident response team]
+I[[Activate Incident Response Plan]]
+J[Classify incident severity]
+K{Is sensitive data involved?}
+L[Notify executive leadership]
+M[Continue technical investigation]
+N[/Collect system and network logs/]
+O[Preserve forensic evidence]
+P[(Security Information and Event Management Database)]
+Q[Analyze indicators of compromise]
+R{Is threat contained?}
+S[Isolate affected systems]
+T[Disable compromised accounts]
+U[Block malicious IP addresses]
+V[Apply temporary containment controls]
+W{Is business impact critical?}
+X[Activate business continuity plan]
+Y[Communicate with stakeholders]
+Z[/Regulatory notification required?/]
+AA{Report to authorities?}
+AB[Submit regulatory breach report]
+AC[Engage legal counsel]
+AD[[Engage external forensic experts]]
+AE[Eradicate malware and persistence]
+AF[Patch vulnerabilities]
+AG[Reset credentials enterprise-wide]
+AH{Systems clean?}
+AI[Restore systems from backups]
+AJ[(Backup Repository)]
+AK[Validate system integrity]
+AL{Recovery successful?}
+AM[Resume normal operations]
+AN[Conduct post-incident review]
+AO[Update security controls and policies]
+AP[Provide employee awareness training]
+AQ[Document lessons learned]
+AR([Incident Closed])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+F --> G
+E --> H
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> Y
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> W
+S --> T
+T --> U
+U --> V
+V --> W
+W -- Yes --> X
+W -- No --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA -- Yes --> AB
+AA -- No --> AC
+AB --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AE
+AH -- Yes --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- No --> AI
+AL -- Yes --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR

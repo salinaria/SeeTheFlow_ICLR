@@ -1,0 +1,139 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+CitizenDB[(CitizenDB)]
+CourtDB[(CourtDB)]
+
+Notice[/Notice/]
+Response[/Response/]
+
+Start --> Notice
+Notice -- Review details --> Response
+Response --> CitizenDB
+
+subgraph Eligibility_and_Qualification [Eligibility_and_Qualification]
+
+A1[A1]
+A2{A2}
+A3[A3]
+A4[A4]
+A5{A5}
+A6[A6]
+A7[A7]
+A8[/A8/]
+A9[[A9]]
+A10{A10}
+A11[A11]
+A12[A12]
+
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A6
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A6
+A5 -- No --> A7
+A6 --> A11
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- Approved --> A11
+A10 -- Denied --> A7
+A11 --> A12
+
+end
+
+Response --> A1
+
+subgraph Jury_Selection_Process [Jury_Selection_Process]
+
+B1[B1]
+B2[(B2)]
+B3[B3]
+B4[/B4/]
+B5[B5]
+B6[[B6]]
+B7{B7}
+B8[B8]
+B9[B9]
+B10[B10]
+B11{B11}
+B12[B12]
+B13{B13}
+B14[B14]
+B15{B15}
+
+B1 --> B2
+B2 --> B3
+B3 -- Appear --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B9
+B9 --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> B13
+B13 -- Yes --> B12
+B13 -- No --> B14
+B14 --> B15
+B12 --> B15
+
+end
+
+A12 --> B1
+
+subgraph Trial_and_Deliberation [Trial_and_Deliberation]
+
+C1[C1]
+C2[C2]
+C3[C3]
+C4[/C4/]
+C5[C5]
+C6{C6}
+C7[C7]
+C8[C8]
+C9[C9]
+C10[[C10]]
+C11[C11]
+C12{C12}
+C13[C13]
+C14{C14}
+C15[C15]
+C16[/C16/]
+C17[C17]
+C18[C18]
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 --> C12
+C12 -- Yes --> C13
+C12 -- No --> C13
+C13 --> C14
+C14 -- No --> C15
+C14 -- Yes --> C16
+C16 --> C17
+C17 --> C18
+
+end
+
+B15 -- Panel selected --> C1
+B15 -- Not selected --> B8
+
+C15 --> CourtDB
+C18 --> CourtDB
+CourtDB --> End
+End --> Void

@@ -1,0 +1,7 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input self"/]
+    B --> C["Yield the current object 'self'"]
+    C --> D{"Check if 'self' has a parent"}
+    D -->|"Yes"| E["For each node in the path of 'self's parent, yield the node"]
+    E --> D
+    D -->|"No"| F(["End"])

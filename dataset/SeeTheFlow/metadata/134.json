@@ -1,0 +1,72 @@
+{
+  "index": 134,
+  "context": "Bail setting",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nStart([Bail process initiated])\nArrest[Defendant is taken into custody]\nChargeFiled[/Formal charges are submitted to the court/]\nDB[(Case record database)]\nScheduleHearing[Schedule bail hearing]\nRiskAssessment[[Conduct risk assessment]]\nRiskReport[/Risk assessment report/]\nProsecutorArg[/Prosecutor presents arguments/]\nDefenseArg[/Defense presents arguments/]\nJudgeReview[Judge reviews case file and arguments]\nFlightRisk{Risk of flight?}\nDangerRisk{Danger to community?}\nBailDecision{Bail determination}\nSetAmount[Determine bail amount]\nConditions[Set release conditions]\nReleaseOrder[Issue release order]\nDetainOrder[Order pretrial detention]\nNotifyParties[/Notify parties of decision/]\nRecordDB[(Update court records)]\nEnd([ ])\n\nStart --> Arrest\nArrest --> ChargeFiled\nChargeFiled -- Submitted --> DB\nDB --> ScheduleHearing\nScheduleHearing -- On hearing date --> RiskAssessment\nRiskAssessment --> RiskReport\nRiskReport -- Delivered --> JudgeReview\nJudgeReview --> ProsecutorArg\nJudgeReview --> DefenseArg\nProsecutorArg --> FlightRisk\nDefenseArg --> FlightRisk\nFlightRisk -- High --> DangerRisk\nFlightRisk -- Low --> DangerRisk\nDangerRisk -- Significant threat --> BailDecision\nDangerRisk -- Minimal threat --> BailDecision\nBailDecision -- Grant bail --> SetAmount\nBailDecision -- Deny bail --> DetainOrder\nSetAmount -- Amount determined --> Conditions\nConditions --> ReleaseOrder\nReleaseOrder -- Order issued --> NotifyParties\nDetainOrder -- Remand ordered --> NotifyParties\nNotifyParties --> RecordDB\nRecordDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Arrest Occurs])\nB[(Criminal Records Database)]\nC[(Risk Assessment Database)]\nZ([Bail Decision Finalized])\n\nA --> D\n\nsubgraph Initial_Processing [\"Initial Case Processing\"]\nD[Book defendant into custody] --> E[/Collect defendant identification information/]\nE --> F[Enter charges into system]\nF --> G[(Case Management Database)]\nG --> H{Is offense bailable?}\nend\n\nH -- No --> I[Order preventive detention]\nI --> Z\n\nH -- Yes --> J\n\nsubgraph Risk_and_Background_Assessment [\"Risk and Background Assessment\"]\nJ[Schedule bail hearing] --> K[/Notify prosecution and defense/]\nK --> L[Retrieve criminal history]\nL --> B\nB --> M[Analyze prior convictions and failures to appear]\nM --> N[/Conduct risk assessment interview/]\nN --> C\nC --> O[Generate risk score]\nO --> P{Public safety risk acceptable?}\nend\n\nP -- No --> Q[Recommend high bail or denial]\nQ --> R[[Judicial Bail Review]]\nP -- Yes --> S[Recommend conditional release]\nS --> R\n\nsubgraph Judicial_Determination [\"Judicial Determination\"]\nR --> T[Judge reviews charges and risk report]\nT --> U{Set bail conditions?}\nU -- Monetary bail --> V[Determine bail amount]\nU -- Non-monetary conditions --> W[Impose supervision requirements]\nU -- Deny bail --> I\nV --> X[/Record bail amount in system/]\nW --> X\nend\n\nX --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Bail Setting]) \nB[/Arrest report and booking details received/]\nC[Create case file and docket entry]\nD[Charges filed]\nE[Schedule initial appearance]\nF[/Notify prosecutor, defense, and victim/]\nG[[Collect prosecutor recommendation]]\nH[[Collect defense argument for release]]\nI[[Receive victim impact statement]]\nJ[(Criminal History Database)]\nK[Run prior record check]\nL[Assess flight risk factors]\nM[Risk score calculated]\nN[/Financial disclosure submitted/]\nO[(Bail Guidelines Database)]\nP[Evaluate statutory factors and guidelines]\nQ{Is defendant eligible for release?}\nR{Does risk threaten public safety?}\nS[Set non-monetary conditions]\nT{Is monetary bail required?}\nU[Determine preliminary bail amount]\nV{Can defendant reasonably pay?}\nW[Adjust amount to ability to pay]\nX[Finalize bail amount]\nY[Issue release order with conditions]\nZ[Order pretrial detention]\nAA[Document judicial findings on record]\nAB[(Court Records System)]\nAC[/Transmit decision to jail/]\nAD([End of Hearing])\nAE([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nF --> H\nF --> I\nG -- Recommendation received --> P\nH -- Defense argument considered --> P\nI -- Victim input logged --> P\nC -- Query prior record --> J\nJ -- Record found --> K\nK --> L\nL --> M\nN --> P\nO -- Guidelines retrieved --> P\nP --> Q\nQ -- No --> Z\nQ -- Yes --> R\nR -- High risk --> Z\nR -- Manageable risk --> S\nS --> T\nT -- No monetary bail --> Y\nT -- Monetary bail needed --> U\nU --> V\nV -- Cannot pay --> W\nV -- Can pay --> X\nW --> X\nX --> Y\nY --> AA\nZ --> AA\nAA --> AB\nAB -- Record stored --> AC\nAC --> AD\nAD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Bail Hearing Triggered])\nEND([Bail Decision Finalized])\nEMPTY([ ])\nDB[(Case Records Database)]\nNOTIFY[/Notification Sent to Parties/]\n\nSTART --> ARREST\nARREST[Defendant arrested and booked]\nARREST --> DB\nDB --> REVIEW\n\n%% Phase 1: Case Intake and Preparation\nsubgraph Intake and Preparation\n    REVIEW[Review charges and arrest report]\n    VERIFY_ID[Confirm defendant identity]\n    CHECK_HISTORY[Retrieve criminal history]\n    RISK_TOOL[[Run risk assessment tool]]\n    UPDATE_DB[Update preliminary findings]\n    DEF_INPUT[/Collect defense submission/]\n    PROS_INPUT[/Collect prosecution submission/]\n    SCHEDULE[Schedule bail hearing]\n\n    REVIEW --> VERIFY_ID\n    VERIFY_ID --> CHECK_HISTORY\n    CHECK_HISTORY --> RISK_TOOL\n    RISK_TOOL --> UPDATE_DB\n    UPDATE_DB --> DEF_INPUT\n    DEF_INPUT --> PROS_INPUT\n    PROS_INPUT --> SCHEDULE\nend\n\nSCHEDULE --> HEARING\n\n%% Phase 2: Bail Hearing Evaluation\nsubgraph Bail Hearing Evaluation\n    HEARING[Conduct bail hearing]\n    PRESENT_CASE[Parties present arguments]\n    FLIGHT_RISK{Is there significant flight risk?}\n    DANGER_RISK{Is defendant a danger to community?}\n    COMMUNITY_TIES[Assess community ties]\n    FIN_STATUS[Review financial capacity]\n    STAT_GUIDE[[Apply statutory bail guidelines]]\n    MITIGATING[Consider mitigating factors]\n    AGGRAVATING[Consider aggravating factors]\n\n    HEARING --> PRESENT_CASE\n    PRESENT_CASE --> FLIGHT_RISK\n    FLIGHT_RISK -- Yes --> DANGER_RISK\n    FLIGHT_RISK -- No --> COMMUNITY_TIES\n    COMMUNITY_TIES --> FIN_STATUS\n    FIN_STATUS --> STAT_GUIDE\n    DANGER_RISK -- Yes --> AGGRAVATING\n    DANGER_RISK -- No --> MITIGATING\n    MITIGATING --> STAT_GUIDE\n    AGGRAVATING --> STAT_GUIDE\nend\n\nSTAT_GUIDE --> DECISION\n\n%% Phase 3: Bail Determination\nsubgraph Bail Determination\n    DECISION{Grant bail?}\n    SET_AMOUNT[Determine bail amount]\n    NON_MONETARY[Impose non-monetary conditions]\n    DENY[Order pretrial detention]\n    CONDITIONS[[Define release conditions]]\n    RECORD[Document judicial reasoning]\n    UPDATE_CASE[Update case management system]\n\n    DECISION -- Yes --> SET_AMOUNT\n    DECISION -- No --> DENY\n    SET_AMOUNT --> NON_MONETARY\n    NON_MONETARY --> CONDITIONS\n    CONDITIONS --> RECORD\n    DENY --> RECORD\n    RECORD --> UPDATE_CASE\nend\n\nUPDATE_CASE --> DB\nUPDATE_CASE --> NOTIFY\nNOTIFY --> END\n\nDENY -- Custody continues --> EMPTY\nEMPTY --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Bail Process Initiated])\nB([ ])\nC[Arrest recorded by law enforcement]\nD[/Booking information collected/]\nE[(Criminal Records Database)]\nF[Verify defendant identity]\nG{Is charge bailable?}\nH[Statutory review]\nI[Prepare detention report]\nJ[[Schedule bail hearing]]\nK[Notify prosecution and defense]\nL[/Risk assessment report/]\nM[(Risk Assessment Database)]\nN[Evaluate flight risk]\nO{Flight risk high?}\nP[Evaluate danger to community]\nQ{Public safety concern?}\nR[Review prior convictions]\nS[Check pending cases]\nT[/Victim impact statement/]\nU[Assess financial capacity]\nV{Eligible for release?}\nW[Set monetary bail amount]\nX[Define non-monetary conditions]\nY[Impose travel restrictions]\nZ[Order electronic monitoring]\nAA[Require periodic reporting]\nAB[Document judicial findings]\nAC[(Court Case Management System)]\nAD[Issue bail order]\nAE{Defendant accepts conditions?}\nAF[Process bail payment]\nAG[(Financial Transactions Database)]\nAH{Payment confirmed?}\nAI[Release authorization sent]\nAJ[Detain in custody]\nAK[Schedule compliance review]\nAL{Violation reported?}\nAM[Initiate revocation hearing]\nAN[Reassess bail terms]\nAO[Modify conditions]\nAP[Revoke bail]\nAQ[Continue monitoring]\nAR([Bail Process Concluded])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- No --> I\nG -- Yes --> H\nH --> J\nI --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO -- Yes --> P\nO -- No --> R\nP --> Q\nQ -- Yes --> R\nQ -- No --> U\nR --> S\nS --> T\nT --> U\nU --> V\nV -- No --> AJ\nV -- Yes --> W\nW --> X\nX --> Y\nX --> Z\nX --> AA\nY --> AB\nZ --> AB\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AJ\nAE -- Yes --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AJ\nAH -- Yes --> AI\nAI --> AK\nAJ --> AR\nAK --> AL\nAL -- Yes --> AM\nAL -- No --> AQ\nAM --> AN\nAN --> AO\nAN --> AP\nAO --> AQ\nAP --> AJ\nAQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 53,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Bail Hearing Triggered])\nEnd([Bail Decision Finalized])\nEmptyEnd([ ])\n\nArrestReport[/Arrest report submitted/]\nChargesFiled[/Charges formally filed/]\nCriminalDB[(Criminal Records Database)]\nCourtCalendar[(Court Scheduling System)]\n\nStart --> ArrestReport\nArrestReport --> ChargesFiled\nChargesFiled --> CourtCalendar\nChargesFiled --> CriminalDB\nCourtCalendar --> HearingScheduled\nCriminalDB --> PriorHistoryCheck\n\nHearingScheduled[Hearing scheduled]\nPriorHistoryCheck[Retrieve prior convictions]\n\nsubgraph Pre-Hearing Review\n    CaseFileReview[Review complete case file]\n    VerifyIdentity[Verify defendant identity]\n    RiskAssessmentInit[Initiate risk assessment]\n    ValidateCharges{Are charges valid?}\n    EvidenceSummary[/Summarize prosecution evidence/]\n    DefenseInputRequest[Request preliminary defense input]\n    VictimImpactCheck[/Check victim impact statements/]\n    CommunityTiesReview[Assess community ties]\n    EmploymentStatus[/Verify employment status/]\n    ImmigrationStatus[/Check immigration status/]\nend\n\nHearingScheduled --> CaseFileReview\nCaseFileReview --> VerifyIdentity\nVerifyIdentity --> RiskAssessmentInit\nRiskAssessmentInit --> ValidateCharges\nValidateCharges -- Yes --> EvidenceSummary\nValidateCharges -- No --> ReleaseNoBail\nEvidenceSummary --> DefenseInputRequest\nDefenseInputRequest --> VictimImpactCheck\nVictimImpactCheck --> CommunityTiesReview\nCommunityTiesReview --> EmploymentStatus\nEmploymentStatus --> ImmigrationStatus\nImmigrationStatus --> PriorHistoryCheck\n\nsubgraph Bail Hearing Proceedings\n    OpenHearing([Court hearing opened])\n    ProsecutionArgument[Prosecution presents arguments]\n    DefenseArgument[Defense presents arguments]\n    FlightRiskEval{Flight risk?}\n    DangerAssessment{Danger to community?}\n    FinancialAssessment[/Assess financial capacity/]\n    BailGuidelines[[Apply statutory bail guidelines]]\n    ConsiderAlternatives[Consider non-monetary conditions]\n    PublicSafetyReview[Evaluate public safety factors]\n    JudicialQuestions[Judge asks clarifying questions]\nend\n\nPriorHistoryCheck --> OpenHearing\nOpenHearing --> ProsecutionArgument\nProsecutionArgument --> DefenseArgument\nDefenseArgument --> JudicialQuestions\nJudicialQuestions --> FlightRiskEval\nFlightRiskEval -- High --> DangerAssessment\nFlightRiskEval -- Low --> FinancialAssessment\nDangerAssessment -- Significant --> PublicSafetyReview\nDangerAssessment -- Minimal --> FinancialAssessment\nPublicSafetyReview --> BailGuidelines\nFinancialAssessment --> BailGuidelines\nBailGuidelines --> ConsiderAlternatives\n\nsubgraph Decision and Conditions\n    ReleaseNoBail[Release on recognizance]\n    SetMonetaryBail[Set monetary bail amount]\n    DenyBail[Deny bail]\n    SetConditions[Impose release conditions]\n    ElectronicMonitoring[[Order electronic monitoring]]\n    TravelRestrictions[Impose travel restrictions]\n    ReportingRequirements[Require periodic reporting]\n    WrittenOrder[/Issue written bail order/]\n    NotifyParties[Notify all parties]\nend\n\nConsiderAlternatives --> ReleaseNoBail\nConsiderAlternatives --> SetMonetaryBail\nPublicSafetyReview -- Extreme risk --> DenyBail\nSetMonetaryBail --> SetConditions\nReleaseNoBail --> SetConditions\nSetConditions --> ElectronicMonitoring\nSetConditions --> TravelRestrictions\nSetConditions --> ReportingRequirements\nElectronicMonitoring --> WrittenOrder\nTravelRestrictions --> WrittenOrder\nReportingRequirements --> WrittenOrder\nDenyBail --> WrittenOrder\nWrittenOrder --> NotifyParties\nNotifyParties --> End\nReleaseNoBail --> End\nDenyBail --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 47,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

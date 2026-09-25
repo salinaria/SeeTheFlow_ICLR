@@ -1,0 +1,98 @@
+flowchart TD
+A([Start Small Claims Process])
+B[/Claimant prepares claim details/]
+C[Collect evidence and supporting documents]
+D[/Calculate damages and court fees/]
+E[Complete claim form]
+F{Is claim within monetary limit?}
+G[Adjust claim amount]
+H([ ])
+I[/File claim with court clerk/]
+J[(Court Case Database)]
+K[Pay filing fee]
+L{Fee payment successful?}
+M[Resolve payment issue]
+N[[Clerk reviews submission]]
+O{Is claim form complete?}
+P[Request missing information]
+Q[/Serve defendant with notice/]
+R{Was service successful?}
+S[Arrange alternative service method]
+T([ ])
+U[Defendant files response]
+V{Did defendant respond on time?}
+W[Request default judgment]
+X[[Schedule mediation session]]
+Y{Is settlement reached?}
+Z[Draft settlement agreement]
+AA([End with Settlement])
+AB[[Schedule court hearing]]
+AC[/Notify parties of hearing date/]
+AD[Prepare witness statements and exhibits]
+AE[Conduct small claims hearing]
+AF{Did claimant prove the case?}
+AG[Judge issues judgment for claimant]
+AH[Judge dismisses claim]
+AI[/Record judgment in system/]
+AJ[(Judgment Records Database)]
+AK{Is payment made voluntarily?}
+AL[Close case after payment]
+AM[[Initiate enforcement procedures]]
+AN[/File writ of execution/]
+AO[Seize assets or garnish wages]
+AP{Was enforcement successful?}
+AQ[Record partial recovery]
+AR[Close case as uncollectible]
+AS([End Case])
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+G --> E
+F -- Yes --> I
+I --> J
+I --> K
+K --> L
+L -- No --> M
+M --> K
+L -- Yes --> N
+N --> O
+O -- Incomplete --> P
+P --> E
+O -- Complete --> Q
+Q --> R
+R -- No --> S
+S --> Q
+R -- Yes --> T
+T --> U
+U --> V
+V -- No response --> W
+W --> AI
+V -- Response filed --> X
+X --> Y
+Y -- Yes --> Z
+Z --> AA
+Y -- No --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AG --> AI
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AL --> AS
+AK -- No --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP -- Yes --> AQ
+AQ --> AS
+AP -- No --> AR
+AR --> AS
+AA --> AS

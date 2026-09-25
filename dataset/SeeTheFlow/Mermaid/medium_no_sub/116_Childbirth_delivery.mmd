@@ -1,0 +1,83 @@
+flowchart TD
+
+A([Labor Begins]) 
+B[/Mother reports contractions/]
+C[Initial triage assessment]
+D{Active labor confirmed?}
+E[Provide early labor guidance]
+F([ ])
+G[Admit to labor unit]
+H[/Record vital signs/]
+I[(Electronic Health Record)]
+J[Establish IV access]
+K[Continuous fetal monitoring]
+L{Fetal distress detected?}
+M[Initiate intrauterine resuscitation]
+N{Condition improves?}
+O[Prepare for emergency cesarean]
+P[[Surgical team activation]]
+Q[Transfer to operating room]
+R([Birth via Cesarean])
+S[Support vaginal delivery]
+T{Full cervical dilation?}
+U[Encourage maternal pushing]
+V{Delivery imminent?}
+W[Perform controlled delivery of head]
+X[Check for cord around neck]
+Y{Cord complication present?}
+Z[Resolve nuchal cord]
+AA[Deliver shoulders and body]
+AB([Baby Delivered])
+AC[Immediate newborn assessment]
+AD[/APGAR scoring/]
+AE[(Neonatal Record)]
+AF[Placenta delivery]
+AG[Inspect placenta and membranes]
+AH{Postpartum bleeding excessive?}
+AI[Administer uterotonics]
+AJ[[Activate hemorrhage protocol]]
+AK([Mother stabilized])
+AL([End of Delivery Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> B
+D -- Yes --> G
+G --> H
+H --> I
+G --> J
+J --> K
+K --> L
+L -- Yes --> M
+M --> N
+N -- No --> O
+O --> P
+P --> Q
+Q --> R
+R --> AC
+L -- No --> S
+S --> T
+T -- No --> K
+T -- Yes --> U
+U --> V
+V -- Yes --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> AA
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AB --> AF
+AF --> AG
+AG --> AH
+AH -- Yes --> AI
+AI --> AJ
+AJ --> AK
+AH -- No --> AK
+AK --> AL

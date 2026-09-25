@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Funeral Planning Initiated])
+End([Ceremony Completed])
+Transition1([ ])
+RecordsDB[(Funeral Records Database)]
+
+Start --> IntakeForm
+Start -- Notification received --> RecordsDB
+
+IntakeForm[/Collect family and deceased information/]
+VerifyDeath{Is legal death certificate available?}
+RequestDocs[Request official documentation]
+StoreRecord[Save case file]
+AssignDirector[[Assign funeral director]]
+
+IntakeForm --> VerifyDeath
+VerifyDeath -- No --> RequestDocs
+VerifyDeath -- Yes --> StoreRecord
+RequestDocs --> StoreRecord
+StoreRecord --> AssignDirector
+AssignDirector -- Case opened --> Transition1
+
+subgraph Preparation Phase
+CremationChoice{Burial or cremation?}
+SelectCasket[Select casket or urn]
+PrepareBody[[Embalming and body preparation]]
+ScheduleService[Schedule date and venue]
+ObituaryNotice[/Publish obituary notice/]
+End subgraph
+
+Transition1 --> CremationChoice
+CremationChoice -- Burial --> SelectCasket
+CremationChoice -- Cremation --> SelectCasket
+SelectCasket --> PrepareBody
+PrepareBody -- Completed --> ScheduleService
+ScheduleService --> ObituaryNotice
+
+subgraph Ceremony Arrangements
+ArrangeTransport[Arrange hearse and transport]
+SetupVenue[Prepare venue seating and decor]
+AudioVisual[/Coordinate music and media/]
+ReligiousRites[[Coordinate clergy or celebrant]]
+GuestArrival{Have key participants arrived?}
+End subgraph
+
+ObituaryNotice --> ArrangeTransport
+ArrangeTransport --> SetupVenue
+SetupVenue --> AudioVisual
+AudioVisual --> ReligiousRites
+ReligiousRites --> GuestArrival
+
+subgraph Ceremony Execution
+Procession[Lead procession]
+DeliverEulogy[Family and friends deliver eulogies]
+MomentSilence[Observe moment of silence]
+CommittalService[[Perform burial or cremation rite]]
+End subgraph
+
+GuestArrival -- Yes --> Procession
+GuestArrival -- Delay --> ArrangeTransport
+Procession --> DeliverEulogy
+DeliverEulogy --> MomentSilence
+MomentSilence --> CommittalService
+
+CommittalService --> CloseRecords
+CloseRecords[Finalize documentation]
+CloseRecords --> RecordsDB
+CloseRecords -- Archive complete --> End

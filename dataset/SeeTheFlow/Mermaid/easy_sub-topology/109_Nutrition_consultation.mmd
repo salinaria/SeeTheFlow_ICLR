@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+DB[(DB)]
+
+Start --> IntakeForm
+Start -- Existing client --> RetrieveData
+
+RetrieveData[/RetrieveData/] --> DB
+DB --> PreReview
+
+subgraph Initial Assessment
+IntakeForm[/IntakeForm/]
+Schedule[Schedule]
+PreReview[PreReview]
+Consult[Consult]
+GoalCheck{GoalCheck}
+Clarify[Clarify]
+EndAssess([EndAssess])
+end
+
+IntakeForm --> Schedule
+Schedule --> Consult
+PreReview --> Consult
+Consult --> GoalCheck
+GoalCheck -- No --> Clarify
+Clarify --> Consult
+GoalCheck -- Yes --> EndAssess
+
+subgraph Analysis and Planning
+Analyze[Analyze]
+RiskEval{RiskEval}
+Refer[[Refer]]
+PlanDesign[PlanDesign]
+MacroCalc[MacroCalc]
+PlanDraft[/PlanDraft/]
+Approval{Approval}
+end
+
+EndAssess --> Analyze
+Analyze --> RiskEval
+RiskEval -- Yes --> Refer
+RiskEval -- No --> PlanDesign
+Refer --> PlanDesign
+PlanDesign --> MacroCalc
+MacroCalc --> PlanDraft
+PlanDraft --> Approval
+
+subgraph Implementation and Monitoring
+Education[Education]
+DeliverPlan[/DeliverPlan/]
+FollowUp[FollowUp]
+TrackProgress[TrackProgress]
+Adjust{Adjust}
+Revise[[Revise]]
+CloseCase([CloseCase])
+end
+
+Approval -- No --> PlanDesign
+Approval -- Yes --> Education
+Education --> DeliverPlan
+DeliverPlan --> FollowUp
+FollowUp --> TrackProgress
+TrackProgress --> Adjust
+Adjust -- No --> Revise
+Revise --> TrackProgress
+Adjust -- Yes --> CloseCase
+
+CloseCase --> End
+End --> Exit

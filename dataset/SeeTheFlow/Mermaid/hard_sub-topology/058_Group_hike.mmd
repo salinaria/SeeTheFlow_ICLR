@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+Archive[(Archive)]
+
+Start --> Transition
+Transition --> IdeaCapture[/IdeaCapture/]
+
+IdeaCapture --> PlanDecision{PlanDecision}
+PlanDecision -- No --> CancelHike[CancelHike]
+CancelHike --> End
+PlanDecision -- Yes --> DefineScope[DefineScope]
+
+DefineScope --> Archive
+
+subgraph Planning Phase
+    SelectTrail[SelectTrail]
+    CheckSeason[/CheckSeason/]
+    RiskAssessment[RiskAssessment]
+    PermitCheck{PermitCheck}
+    ApplyPermit[[ApplyPermit]]
+    ConfirmPermit[/ConfirmPermit/]
+    SetDate[SetDate]
+    BudgetPlan[BudgetPlan]
+    ArrangeTransport[ArrangeTransport]
+    BookGuide[[BookGuide]]
+    CreateItinerary[CreateItinerary]
+    EquipmentList[EquipmentList]
+end
+
+DefineScope --> SelectTrail
+SelectTrail --> CheckSeason
+CheckSeason --> RiskAssessment
+RiskAssessment --> PermitCheck
+PermitCheck -- Yes --> ApplyPermit
+ApplyPermit --> ConfirmPermit
+ConfirmPermit --> SetDate
+PermitCheck -- No --> SetDate
+SetDate --> BudgetPlan
+BudgetPlan --> ArrangeTransport
+ArrangeTransport --> BookGuide
+BookGuide --> CreateItinerary
+CreateItinerary --> EquipmentList
+
+subgraph Participant Coordination
+    AnnounceEvent[/AnnounceEvent/]
+    RegistrationDB[(RegistrationDB)]
+    CollectRSVP[/CollectRSVP/]
+    CapacityCheck{CapacityCheck}
+    ConfirmSpots[ConfirmSpots]
+    Waitlist[Waitlist]
+    MedicalInfo[/MedicalInfo/]
+    FitnessCheck{FitnessCheck}
+    ProvideGuidelines[ProvideGuidelines]
+    CollectFees[/CollectFees/]
+end
+
+EquipmentList --> AnnounceEvent
+AnnounceEvent --> CollectRSVP
+CollectRSVP --> RegistrationDB
+RegistrationDB --> CapacityCheck
+CapacityCheck -- Yes --> Waitlist
+CapacityCheck -- No --> ConfirmSpots
+ConfirmSpots --> MedicalInfo
+MedicalInfo --> FitnessCheck
+FitnessCheck -- No --> ProvideGuidelines
+FitnessCheck -- Yes --> CollectFees
+Waitlist --> End
+
+subgraph Pre Hike Preparation
+    WeatherCheck[/WeatherCheck/]
+    WeatherDecision{WeatherDecision}
+    EmergencyPlan[[EmergencyPlan]]
+    SafetyBrief[SafetyBrief]
+    PackGear[PackGear]
+    FinalHeadcount[FinalHeadcount]
+end
+
+CollectFees --> WeatherCheck
+WeatherCheck --> WeatherDecision
+WeatherDecision -- Unsafe --> CancelHike
+WeatherDecision -- Safe --> EmergencyPlan
+EmergencyPlan --> SafetyBrief
+SafetyBrief --> PackGear
+PackGear --> FinalHeadcount
+
+subgraph Hike Execution
+    MeetPoint[MeetPoint]
+    TravelTrail[TravelTrail]
+    StartHike([StartHike])
+    PaceControl[PaceControl]
+    RestStops[RestStops]
+    IncidentCheck{IncidentCheck}
+    FirstAid[[FirstAid]]
+    AdjustRoute[AdjustRoute]
+    ReachSummit([ReachSummit])
+    ReturnTrip[ReturnTrip]
+end
+
+FinalHeadcount --> MeetPoint
+MeetPoint --> TravelTrail
+TravelTrail --> StartHike
+StartHike --> PaceControl
+PaceControl --> RestStops
+RestStops --> IncidentCheck
+IncidentCheck -- Yes --> FirstAid
+FirstAid --> AdjustRoute
+AdjustRoute --> ReturnTrip
+IncidentCheck -- No --> ReachSummit
+ReachSummit --> ReturnTrip
+
+ReturnTrip --> Debrief[/Debrief/]
+Debrief --> FeedbackCollect[/FeedbackCollect/]
+FeedbackCollect --> Archive
+Archive --> End

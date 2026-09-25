@@ -1,0 +1,85 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+AccountDB[(AccountDB)]
+GameDB[(GameDB)]
+
+Start --> CheckSpace
+Start --> AccountDB
+
+CheckSpace{CheckSpace}
+CheckSpace -- No --> ClearArea
+CheckSpace -- Yes --> PowerOn
+
+ClearArea[ClearArea]
+ClearArea --> PowerOn
+
+PowerOn[PowerOn]
+PowerOn --> ConnectDevices
+
+ConnectDevices{ConnectDevices}
+ConnectDevices -- No --> Troubleshoot
+ConnectDevices -- Yes --> LaunchPlatform
+
+Troubleshoot[[Troubleshoot]]
+Troubleshoot --> ConnectDevices
+
+subgraph Setup Phase
+LaunchPlatform[LaunchPlatform]
+Login[/Login/]
+Validate{Validate}
+LoadProfile[LoadProfile]
+SyncCloud[[SyncCloud]]
+Calibrate[Calibrate]
+end
+
+LaunchPlatform --> Login
+Login --> Validate
+Validate -- No --> Login
+Validate -- Yes --> LoadProfile
+LoadProfile --> SyncCloud
+SyncCloud --> Calibrate
+Calibrate --> GameSelection
+
+subgraph Game Selection
+GameSelection[GameSelection]
+FilterOptions[/FilterOptions/]
+SelectGame{SelectGame}
+CheckInstall{CheckInstall}
+DownloadGame[DownloadGame]
+end
+
+GameSelection --> FilterOptions
+FilterOptions --> SelectGame
+SelectGame -- No --> GameSelection
+SelectGame -- Yes --> CheckInstall
+CheckInstall -- No --> DownloadGame
+CheckInstall -- Yes --> LaunchGame
+DownloadGame --> GameDB
+DownloadGame --> LaunchGame
+
+subgraph Gameplay Phase
+LaunchGame[LaunchGame]
+AdjustSettings[/AdjustSettings/]
+TutorialPrompt{TutorialPrompt}
+RunTutorial[[RunTutorial]]
+PlayGame[PlayGame]
+MonitorStatus{MonitorStatus}
+SaveProgress[/SaveProgress/]
+end
+
+LaunchGame --> AdjustSettings
+AdjustSettings --> TutorialPrompt
+TutorialPrompt -- Yes --> RunTutorial
+TutorialPrompt -- No --> PlayGame
+RunTutorial --> PlayGame
+PlayGame --> MonitorStatus
+MonitorStatus -- Yes --> PlayGame
+MonitorStatus -- No --> SaveProgress
+SaveProgress --> AccountDB
+SaveProgress --> End
+
+End --> Empty

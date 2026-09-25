@@ -1,0 +1,49 @@
+flowchart TD
+
+Start([User launches gaming platform])
+Empty1([ ])
+End([Chat session closed])
+SessionDB[(Session Database)]
+RoomDB[(Room Database)]
+StoreMessageDB[(Message Store)]
+
+Start -- Initialize session --> Empty1
+Empty1 -- Open platform --> LoginPage[/Display login interface/]
+
+subgraph Authentication Phase
+LoginPage -->|User submits credentials| EnterCredentials[Capture username and password]
+EnterCredentials --> AuthService[[Authentication Service]]
+AuthService -- Validate credentials --> AuthDecision{Are credentials valid?}
+AuthDecision -- Valid --> Lobby[Access game lobby]
+AuthDecision -- Invalid --> ErrorMsg[Show authentication error]
+ErrorMsg --> LoginPage
+end
+
+AuthService --> SessionDB
+
+subgraph Room Management
+Lobby --> SelectRoom[Select existing room]
+Lobby --> CreateRoom[Create new chat room]
+CreateRoom --> RoomDB
+SelectRoom --> ConnectChatServer[Connect to chat server]
+CreateRoom -- Room created --> ConnectChatServer
+ConnectChatServer --> ConnectionDecision{Connection successful?}
+ConnectionDecision -- Connected --> ChatInterface[Open chat interface]
+ConnectionDecision -- Failed --> Lobby
+end
+
+subgraph Messaging and Moderation
+ChatInterface -- User starts typing --> TypeMessage[Compose message]
+TypeMessage --> SendMessage[Send message to server]
+SendMessage --> ModerationService[[Content Moderation Engine]]
+ModerationService -- Scan content --> ModerationDecision{Is content appropriate?}
+ModerationDecision -- Approved --> StoreMessageDB
+ModerationDecision -- Rejected --> ChatInterface
+StoreMessageDB --> BroadcastMessage[Broadcast to room members]
+BroadcastMessage -- Deliver to participants --> ReceiveMessage[/Incoming message displayed/]
+ReceiveMessage --> ChatInterface
+ChatInterface --> ReportUser[Report inappropriate behavior]
+ReportUser -- Submit report --> ModerationService
+end
+
+ChatInterface --> End

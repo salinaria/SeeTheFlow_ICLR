@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+ResultsDB[(ResultsDB)]
+PolicyDB[(PolicyDB)]
+
+Start --> CheckSchedule
+CheckSchedule[/CheckSchedule/]
+CheckSchedule -->|e| PrepareMaterials
+CheckSchedule -->|e| ContactOffice
+ContactOffice[[ContactOffice]]
+ContactOffice --> CheckSchedule
+
+PrepareMaterials[PrepareMaterials]
+PrepareMaterials --> ReviewPolicies
+ReviewPolicies[/ReviewPolicies/]
+ReviewPolicies --> PolicyDB
+PolicyDB -->|e| TravelCenter
+TravelCenter[TravelCenter]
+TravelCenter --> ArriveCenter
+ArriveCenter[ArriveCenter]
+ArriveCenter --> Transition
+
+subgraph Pre-Exam Procedures
+CheckIn[CheckIn]
+VerifyID{VerifyID}
+StoreItems[StoreItems]
+SeatAssignment[SeatAssignment]
+ReadInstructions[/ReadInstructions/]
+ClarifyDoubts[[ClarifyDoubts]]
+ReadyState[ReadyState]
+end
+
+Transition --> CheckIn
+CheckIn --> VerifyID
+VerifyID -->|e| StoreItems
+VerifyID -->|e| ResolveIssue
+ResolveIssue[[ResolveIssue]]
+ResolveIssue --> VerifyID
+StoreItems --> SeatAssignment
+SeatAssignment --> ReadInstructions
+ReadInstructions -->|e| ClarifyDoubts
+ReadInstructions -->|e| ReadyState
+ClarifyDoubts --> ReadyState
+
+subgraph During the Exam
+DistributePaper[DistributePaper]
+StartTimer[StartTimer]
+ReadQuestions[/ReadQuestions/]
+PlanAnswers[PlanAnswers]
+AnswerQuestions[AnswerQuestions]
+TimeCheck{TimeCheck}
+ReviewAnswers[ReviewAnswers]
+HandleIssue[[HandleIssue]]
+SubmitExam[SubmitExam]
+end
+
+ReadyState --> DistributePaper
+DistributePaper --> StartTimer
+StartTimer --> ReadQuestions
+ReadQuestions --> PlanAnswers
+PlanAnswers --> AnswerQuestions
+AnswerQuestions --> TimeCheck
+TimeCheck -->|e| ContinueAnswering
+TimeCheck -->|e| ReviewAnswers
+ContinueAnswering[ContinueAnswering]
+ContinueAnswering --> AnswerQuestions
+AnswerQuestions -->|e| HandleIssue
+HandleIssue --> AnswerQuestions
+ReviewAnswers --> SubmitExam
+
+subgraph Post-Exam Activities
+CollectPapers[CollectPapers]
+ConfirmSubmission[/ConfirmSubmission/]
+ExitHall[ExitHall]
+Processing[[Processing]]
+PublishResults[PublishResults]
+end
+
+SubmitExam --> CollectPapers
+CollectPapers --> ConfirmSubmission
+ConfirmSubmission --> ExitHall
+ExitHall --> Processing
+Processing --> ResultsDB
+ResultsDB --> PublishResults
+PublishResults -->|e| End

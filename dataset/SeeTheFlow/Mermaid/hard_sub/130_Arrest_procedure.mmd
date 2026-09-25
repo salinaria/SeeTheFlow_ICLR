@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Arrest Triggered])
+End([Case Closed])
+Void([ ])
+
+WarrantDB[(Warrant Database)]
+RecordsDB[(Criminal Records)]
+EvidenceDB[(Evidence Repository)]
+
+Tip[/Complaint or Observation/]
+Dispatch[/Dispatch Information/]
+
+Start --> Tip
+Tip --> Dispatch
+Dispatch -- Check records --> WarrantDB
+Dispatch -- Query history --> RecordsDB
+
+subgraph Pre-Arrest Assessment
+    A1[Receive incident details from dispatch]
+    A2[Verify jurisdiction]
+    A3{Is there a valid warrant?}
+    A4[Confirm suspect identity]
+    A5{Is probable cause established?}
+    A6[Request backup if risk identified]
+    A7[Plan safe approach]
+    A8[[Risk Assessment Procedure]]
+    A9[/Officer notes/]
+end
+
+Dispatch --> A1
+A1 --> A2
+A2 --> A3
+WarrantDB -- Match found --> A3
+A3 -- Yes --> A4
+A3 -- No warrant --> A5
+A4 --> A6
+A5 -- Yes --> A6
+A5 -- No --> End
+A6 --> A8
+A8 --> A7
+A7 --> A9
+
+subgraph Field Engagement
+    B1[Arrive at location]
+    B2{Is suspect present?}
+    B3[Identify as law enforcement]
+    B4[Issue lawful commands]
+    B5{Is suspect compliant?}
+    B6[Apply restraint techniques]
+    B7[Use reasonable force if required]
+    B8{Is force escalating?}
+    B9[[Use of Force Review]]
+    B10[Secure suspect in handcuffs]
+    B11[Conduct safety pat-down]
+    B12[/Seized items inventory/]
+end
+
+A9 --> B1
+B1 --> B2
+B2 -- No --> End
+B2 -- Yes --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B10
+B5 -- No --> B6
+B6 --> B8
+B8 -- Yes --> B7
+B8 -- No --> B10
+B7 --> B9
+B9 --> B10
+B10 --> B11
+B11 --> B12
+B12 --> EvidenceDB
+
+subgraph Custody Processing
+    C1[Transport suspect to station]
+    C2[Log arrival time]
+    C3[[Booking Procedure]]
+    C4[Photograph and fingerprint suspect]
+    C5[/Personal information form/]
+    C6{Any outstanding warrants?}
+    C7[Medical screening]
+    C8{Medical emergency?}
+    C9[Provide medical attention]
+    C10[Place in holding cell]
+    C11[Prepare arrest report]
+    C12[[Supervisor Review]]
+end
+
+B11 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+RecordsDB --> C6
+C6 -- Yes --> C11
+C6 -- No --> C7
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C10
+C9 --> C10
+C10 --> C11
+C11 --> C12
+
+subgraph Judicial Outcome
+    D1[Notify prosecutor]
+    D2{Eligible for bail?}
+    D3[Set bail conditions]
+    D4[Schedule court appearance]
+    D5[Release on bail]
+    D6[Transfer to detention facility]
+end
+
+C12 --> D1
+D1 --> D2
+D2 -- Yes --> D3
+D2 -- No --> D6
+D3 --> D4
+D4 --> D5
+D5 --> End
+D6 --> End
+
+End --> Void

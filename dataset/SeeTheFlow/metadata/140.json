@@ -1,0 +1,72 @@
+{
+  "index": 140,
+  "context": "Airport security check",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Passenger arrives at security checkpoint])\n    B[/Present boarding pass and ID/]\n    C[Document verification]\n    D{Are documents valid?}\n    E[Resolve documentation issue with airline]\n    F([ ])\n    G[Place carry-on items in trays]\n    H[/X-ray scan of baggage/]\n    I[Walk through body scanner]\n    J{Alarm triggered?}\n    K[Secondary screening required]\n    L[[Conduct manual pat-down procedure]]\n    M[/Explosive trace detection test/]\n    N[(Security incident database)]\n    O{Prohibited item detected?}\n    P[Confiscate item and document case]\n    Q[Clear passenger for departure area]\n    R([Passenger proceeds to gate])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    D -- Yes --> G\n    G --> H\n    G --> I\n    H --> O\n    I --> J\n    J -- Yes --> K\n    K --> L\n    L --> M\n    M --> O\n    J -- No --> Q\n    O -- Yes --> P\n    P --> N\n    N --> Q\n    O -- No --> Q\n    Q --> R",
+      "validation": {
+        "ok": true,
+        "nodes": 18,
+        "edges": 20,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    Start([Passenger arrives at security checkpoint])\n    End([Passenger proceeds to departure gate])\n    EmptyEnd([ ])\n    SecurityDB[(Security Watchlist Database)]\n    IncidentLog[(Incident Log Database)]\n\n    Start --> C1\n\n    subgraph Document_and_Access_Control\n        C1[Present boarding pass and identification]\n        C2[/Scan boarding pass/]\n        C3{Is boarding pass valid?}\n        C4[/Verify ID against ticket/]\n        C5{Identity match confirmed?}\n        C6[[Manual document inspection]]\n    end\n\n    C1 --> C2\n    C2 --> C3\n    C3 -- No --> C6\n    C3 -- Yes --> C4\n    C4 --> C5\n    C5 -- No --> C6\n    C5 -- Yes --> B1\n\n    C6 -- Escalate --> IncidentLog\n    C6 --> EmptyEnd\n\n    subgraph Baggage_and_Item_Screening\n        B1[Place carry-on items on conveyor belt]\n        B2[/X-ray carry-on baggage/]\n        B3{Prohibited item detected?}\n        B4[[Secondary bag inspection]]\n        B5[Confiscate restricted items]\n    end\n\n    B1 --> B2\n    B2 --> B3\n    B3 -- Yes --> B4\n    B3 -- No --> P1\n    B4 --> B5\n    B5 --> IncidentLog\n    B4 -- Cleared --> P1\n\n    subgraph Passenger_Screening\n        P1[Proceed through body scanner]\n        P2[/Full body scan/]\n        P3{Alarm triggered?}\n        P4[[Pat-down procedure]]\n        P5{Security concern confirmed?}\n    end\n\n    P1 --> P2\n    P2 --> P3\n    P3 -- No --> D1\n    P3 -- Yes --> P4\n    P4 --> P5\n    P5 -- Yes --> IncidentLog\n    P5 -- No --> D1\n\n    D1[/Cross-check passenger with watchlist/]\n    D2{Match found in database?}\n\n    D1 --> SecurityDB\n    SecurityDB --> D2\n    D2 -- Yes --> IncidentLog\n    D2 -- No --> End\n\n    IncidentLog --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Passenger arrives at security checkpoint])\nB[Join security queue]\nC{Is the checkpoint open?}\nD[Wait until lane opens]\nE[/Present boarding pass and ID/]\nF{Are documents valid?}\nG[Resolve documentation issue with airline]\nH([ ])\nI[Place carry-on items on conveyor belt]\nJ[Remove electronics and liquids]\nK[Remove shoes, belt, and metal items]\nL[/Walk through body scanner/]\nM{Did scanner detect anomaly?}\nN[Proceed to collect belongings]\nO[Perform secondary pat-down screening]\nP{Is prohibited item suspected?}\nQ[Conduct manual bag inspection]\nR[(Security incident database)]\nS[Confiscate prohibited item]\nT[[Notify airport security supervisor]]\nU{Is passenger cleared after inspection?}\nV[Return items to passenger]\nW[Escort passenger to holding area]\nX([Passenger cleared for departure])\nY([Passenger denied clearance])\nZ[[Log screening result]]\nAA[(Flight manifest database)]\nAB[/Update passenger status/]\nAC[Repack belongings and prepare to leave]\n\nA --> B\nB --> C\nC -- No --> D\nD --> C\nC -- Yes --> E\nE --> F\nF -- No --> G\nG --> H\nF -- Yes --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM -- No --> N\nM -- Yes --> O\nO --> P\nP -- Yes --> Q\nP -- No --> U\nQ --> R\nQ --> S\nS --> T\nT --> U\nU -- Yes --> V\nU -- No --> W\nV --> Z\nW --> Z\nZ --> AB\nAB --> AA\nV --> AC\nAC --> X\nW --> Y\nN --> V\nR --> T\nS --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Passenger arrives at airport])\nEND([Cleared for departure])\nEXIT([ ])\nSECDB[(Security Watchlist Database)]\nBAGDB[(Baggage Tracking System)]\nALERTDB[(Incident Log Database)]\n\nSTART --> CHECKIN\n\n%% Check-in and Document Validation\nsubgraph Check-in and Document Validation\nCHECKIN[Passenger proceeds to airline check-in counter]\nDOCS[/Provide passport and ticket/]\nVERIFYID[[Identity verification subroutine]]\nSCANPASS[/Scan boarding pass/]\nVALIDDOC{Are travel documents valid?}\nISSUEBP[Issue boarding pass]\nDENYBOARD[Access denied due to invalid documents]\nENDCHK([End of check-in phase])\nend\n\nCHECKIN --> DOCS\nDOCS --> VERIFYID\nVERIFYID --> SCANPASS\nSCANPASS --> VALIDDOC\nVALIDDOC -- Yes --> ISSUEBP\nVALIDDOC -- No --> DENYBOARD\nISSUEBP --> ENDCHK\nDENYBOARD --> ALERTDB\nDENYBOARD --> EXIT\n\n%% Baggage Processing\nsubgraph Baggage Screening and Handling\nBAGDROP[Passenger drops checked baggage]\nTAGBAG[Attach baggage tag]\nSCANBAG[/X-ray checked baggage/]\nBAGCLEAR{Is baggage clear of prohibited items?}\nLOADBAG[Transfer baggage to sorting area]\nMANUALBAG[[Manual baggage inspection]]\nCONFISCATE[Remove prohibited items]\nBAGLOG[/Update baggage status/]\nend\n\nENDCHK --> BAGDROP\nBAGDROP --> TAGBAG\nTAGBAG --> SCANBAG\nSCANBAG --> BAGCLEAR\nBAGCLEAR -- Clear --> LOADBAG\nBAGCLEAR -- Suspicious --> MANUALBAG\nMANUALBAG --> CONFISCATE\nCONFISCATE --> BAGLOG\nLOADBAG --> BAGLOG\nBAGLOG --> BAGDB\n\n%% Passenger Security Screening\nsubgraph Passenger Security Screening\nQUEUE[Passenger enters security queue]\nIDCHECK[Security officer checks boarding pass]\nBODYSCAN[/Walk through metal detector/]\nXRAYCABIN[/Cabin baggage X-ray scan/]\nALARM{Did alarm trigger?}\nPATDOWN[[Secondary body inspection]]\nCABINSEARCH[[Manual cabin bag search]]\nTHREAT{Is threat confirmed?}\nCLEARPASS[Passenger cleared after screening]\nDETAIN[Detain passenger for investigation]\nLOGEVENT[/Record security incident/]\nend\n\nBAGLOG --> QUEUE\nQUEUE --> IDCHECK\nIDCHECK --> BODYSCAN\nBODYSCAN --> XRAYCABIN\nXRAYCABIN --> ALARM\nALARM -- No --> CLEARPASS\nALARM -- Yes --> PATDOWN\nPATDOWN --> CABINSEARCH\nCABINSEARCH --> THREAT\nTHREAT -- No threat --> CLEARPASS\nTHREAT -- Threat detected --> DETAIN\nDETAIN --> LOGEVENT\nLOGEVENT --> ALERTDB\nCLEARPASS --> FINALAUTH\n\n%% Final Authorization\nFINALAUTH{Is passenger on watchlist?}\nCLEARPASS --> SECDB\nSECDB --> FINALAUTH\nFINALAUTH -- No --> END\nFINALAUTH -- Yes --> DETAIN\nDETAIN --> EXIT",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Passenger Arrives at Security]) \nB[Enter security queue]\nC[/Boarding pass and ID presented/]\nD[Scan travel document]\nE{Valid documents?}\nF[Redirect to airline service desk]\nG([ ])\nH[Proceed to divest area]\nI[Place belongings in bins]\nJ[/Carry-on items prepared/]\nK[Remove electronics and liquids]\nL{Liquids compliant?}\nM[Dispose prohibited liquids]\nN[Return to divest area]\nO[Walk to body scanner]\nP[/Passenger enters scanner/]\nQ[Perform body scan]\nR{Alarm triggered?}\nS[Secondary screening required]\nT[[Conduct pat-down procedure]]\nU{Threat detected?}\nV[Escalate to security supervisor]\nW[[Notify airport security control]]\nX[(Incident Log Database)]\nY[Clear passenger]\nZ[Collect belongings]\nAA{Baggage alarm?}\nAB[Manual bag inspection]\nAC{Prohibited item found?}\nAD[Confiscate item]\nAE[Issue warning or citation]\nAF[(Security Records Database)]\nAG[Repack belongings]\nAH[Exit security checkpoint]\nAI([Passenger Cleared to Depart])\nAJ([End of Process])\nAK[[Calibrate scanning equipment]]\nAL[Daily equipment check]\nAM{Equipment functional?}\nAN[Call maintenance team]\nAO[(Maintenance Log Database)]\nAP[Resume screening operations]\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nG --> AJ\nE -- Yes --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- No --> M\nM --> N\nN --> I\nL -- Yes --> O\nO --> P\nP --> Q\nQ --> R\nR -- Yes --> S\nS --> T\nT --> U\nU -- Yes --> V\nV --> W\nW --> X\nX --> AJ\nU -- No --> Y\nR -- No --> Y\nY --> Z\nZ --> AA\nAA -- Yes --> AB\nAB --> AC\nAC -- Yes --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAC -- No --> AG\nAA -- No --> AG\nAG --> AH\nAH --> AI\nAI --> AJ\nAL --> AK\nAK --> AM\nAM -- No --> AN\nAN --> AO\nAO --> AK\nAM -- Yes --> AP\nAP --> A",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 48,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Passenger arrives at security area])\nEnd([Passenger proceeds to departure gate])\nAbort([ ])\nSecurityDB[(Security Watchlist Database)]\nIncidentDB[(Incident Reporting Database)]\n\nStart --> A1\nStart --> SecurityDB\n\nsubgraph Document Verification Phase\nA1[Enter security queue]\nA2[/Present boarding pass and ID/]\nA3[Scan boarding pass barcode]\nA4{Is document valid?}\nA5[Manual ID inspection]\nA6{Name matches boarding pass?}\nA7[[Verify passenger record]]\nA8[Access control granted]\nA9[Access denied]\nA10[/Capture ID data/]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- Yes --> A7\nA4 -- No --> A5\nA5 --> A6\nA6 -- Yes --> A7\nA6 -- No --> A9\nA7 --> A10\nA10 --> SecurityDB\nA7 -- Verified --> A8\nA9 -- Escalate --> IncidentDB\nA9 --> Abort\n\nsubgraph Preparation and Divestment\nB1[Enter divestment area]\nB2[Place carry on items in trays]\nB3[/Remove electronics and liquids/]\nB4[Remove shoes and belt]\nB5{Any restricted item declared?}\nB6[Secondary bag tag applied]\nB7[Proceed to screening lane]\nB8[[Assist passenger preparation]]\nend\n\nA8 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 -- Yes --> B6\nB5 -- No --> B7\nB6 --> B7\nB3 -- Needs help --> B8\nB8 --> B4\n\nsubgraph Screening and Inspection\nC1[Walk through metal detector]\nC2{Alarm triggered?}\nC3[Advanced imaging scan]\nC4{Imaging anomaly detected?}\nC5[Perform pat down inspection]\nC6[/X ray carry on baggage/]\nC7{Suspicious object detected?}\nC8[Manual bag inspection]\nC9[Confiscate prohibited item]\nC10[Clear passenger]\nC11[[Call security supervisor]]\nC12[Document incident report]\nend\n\nB7 --> C1\nC1 --> C2\nC2 -- No --> C6\nC2 -- Yes --> C3\nC3 --> C4\nC4 -- No --> C6\nC4 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 -- No --> C10\nC7 -- Yes --> C8\nC8 --> C9\nC9 --> C11\nC11 --> C12\nC12 --> IncidentDB\nC9 -- Item retained --> C10\n\nC10 -- Cleared --> End\nC12 -- Severe threat --> Abort\nSecurityDB -- Watchlist match --> C11\nIncidentDB --> Abort",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 45,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

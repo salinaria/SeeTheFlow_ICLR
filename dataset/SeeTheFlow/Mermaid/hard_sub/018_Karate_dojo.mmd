@@ -1,0 +1,138 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Student Interested in Karate])
+End([Membership Terminated])
+Transition1([ ])
+MainDB[(Dojo Management Database)]
+PaymentGateway[(Payment Gateway)]
+NotificationSystem[[Notification Service]]
+ArchiveDB[(Student Records Archive)]
+
+Start --> InquiryForm
+Transition1 --> End
+
+%% -------------------- Enrollment Phase --------------------
+subgraph Enrollment Phase
+    InquiryForm[/Submit inquiry form/]
+    ProvideInfo[Provide program details and schedule]
+    TrialOffer{Is trial class requested?}
+    ScheduleTrial[Schedule trial session]
+    AttendTrial[Attend trial class]
+    TrialFeedback[/Collect trial feedback/]
+    EnrollmentDecision{Proceed with enrollment?}
+    RegistrationForm[/Complete registration form/]
+    MedicalCheck{Medical clearance provided?}
+    CreateProfile[Create student profile]
+    AssignID[Generate membership ID]
+    StoreData[Store student data]
+end
+
+InquiryForm --> ProvideInfo
+ProvideInfo --> TrialOffer
+TrialOffer -- Yes --> ScheduleTrial
+TrialOffer -- No --> RegistrationForm
+ScheduleTrial --> AttendTrial
+AttendTrial --> TrialFeedback
+TrialFeedback --> EnrollmentDecision
+EnrollmentDecision -- Yes --> RegistrationForm
+EnrollmentDecision -- No --> End
+RegistrationForm --> MedicalCheck
+MedicalCheck -- Approved --> CreateProfile
+MedicalCheck -- Missing --> RegistrationForm
+CreateProfile --> AssignID
+AssignID --> StoreData
+StoreData --> MainDB
+
+%% -------------------- Training Operations --------------------
+subgraph Training Operations
+    OrientationSession[Conduct orientation session]
+    ExplainEtiquette[Explain dojo rules and etiquette]
+    AssignClass{Assign to appropriate belt level?}
+    BeginnerClass[Beginner class]
+    IntermediateClass[Intermediate class]
+    AdvancedClass[Advanced class]
+    AttendanceCheck[/Record attendance/]
+    WarmUp[Lead warm up exercises]
+    TechnicalPractice[Practice techniques and katas]
+    SparringSession{Is sparring scheduled?}
+    ConductSparring[Supervise sparring session]
+    CoolDown[Cool down and reflection]
+    UpdateProgress[Update progress notes]
+end
+
+StoreData --> OrientationSession
+OrientationSession --> ExplainEtiquette
+ExplainEtiquette --> AssignClass
+AssignClass -- Beginner --> BeginnerClass
+AssignClass -- Intermediate --> IntermediateClass
+AssignClass -- Advanced --> AdvancedClass
+BeginnerClass --> AttendanceCheck
+IntermediateClass --> AttendanceCheck
+AdvancedClass --> AttendanceCheck
+AttendanceCheck --> WarmUp
+WarmUp --> TechnicalPractice
+TechnicalPractice --> SparringSession
+SparringSession -- Yes --> ConductSparring
+SparringSession -- No --> CoolDown
+ConductSparring --> CoolDown
+CoolDown --> UpdateProgress
+UpdateProgress --> MainDB
+
+%% -------------------- Evaluation and Advancement --------------------
+subgraph Evaluation and Advancement
+    EligibilityCheck{Eligible for belt test?}
+    ScheduleExam[Schedule belt examination]
+    CollectFees[/Collect examination fee/]
+    ProcessPayment[[Process payment]]
+    ConductExam[Conduct belt test]
+    EvaluatePerformance{Did student pass?}
+    AwardBelt[Award new belt rank]
+    ProvideFeedback[Provide detailed feedback]
+    UpdateRank[Update rank in system]
+end
+
+UpdateProgress --> EligibilityCheck
+EligibilityCheck -- Yes --> ScheduleExam
+EligibilityCheck -- No --> AttendanceCheck
+ScheduleExam --> CollectFees
+CollectFees --> ProcessPayment
+ProcessPayment --> PaymentGateway
+PaymentGateway -- Success --> ConductExam
+PaymentGateway -- Failure --> CollectFees
+ConductExam --> EvaluatePerformance
+EvaluatePerformance -- Pass --> AwardBelt
+EvaluatePerformance -- Fail --> ProvideFeedback
+AwardBelt --> UpdateRank
+ProvideFeedback --> AttendanceCheck
+UpdateRank --> MainDB
+
+%% -------------------- Administration and Retention --------------------
+subgraph Administration and Retention
+    MonthlyBilling[/Generate monthly invoice/]
+    SendInvoice[[Send invoice notification]]
+    ReceivePayment[/Receive membership payment/]
+    PaymentStatus{Payment successful?}
+    IssueReceipt[Issue digital receipt]
+    FollowUp[Send payment reminder]
+    SuspensionDecision{Membership suspended?}
+    Reactivate[Reactivate membership]
+    ExitProcess[Process cancellation request]
+    ArchiveRecords[Archive former student records]
+end
+
+MainDB --> MonthlyBilling
+MonthlyBilling --> SendInvoice
+SendInvoice --> NotificationSystem
+NotificationSystem --> ReceivePayment
+ReceivePayment --> PaymentStatus
+PaymentStatus -- Yes --> IssueReceipt
+PaymentStatus -- No --> FollowUp
+FollowUp --> SuspensionDecision
+SuspensionDecision -- Yes --> ExitProcess
+SuspensionDecision -- No --> ReceivePayment
+IssueReceipt --> EligibilityCheck
+ExitProcess --> ArchiveRecords
+ArchiveRecords --> ArchiveDB
+ArchiveRecords --> End
+Reactivate --> AttendanceCheck

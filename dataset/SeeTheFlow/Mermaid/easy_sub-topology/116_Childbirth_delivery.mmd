@@ -1,0 +1,85 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B{B}
+C[/C/]
+D[(D)]
+E([E])
+F([F])
+
+A --> C
+C --> D
+A --> B
+B -- Yes --> ER
+B -- No --> ADM
+
+%% Subgraph 1: Admission and Assessment
+subgraph Admission_and_Assessment [Admission_and_Assessment]
+ADM[ADM]
+IDCHECK[IDCHECK]
+HIST[/HIST/]
+EXAM[EXAM]
+MONITOR[[MONITOR]]
+RISK{RISK}
+
+ADM --> IDCHECK
+IDCHECK --> HIST
+HIST --> EXAM
+EXAM --> MONITOR
+MONITOR --> RISK
+RISK -- Yes --> PLAN
+RISK -- No --> LAB1
+end
+
+PLAN[[PLAN]]
+RISK -- Escalate --> PLAN
+
+%% Subgraph 2: Labor Progression
+subgraph Labor_Progression [Labor_Progression]
+LAB1[LAB1]
+DILATE[DILATE]
+PAIN[/PAIN/]
+LAB2[LAB2]
+DELIV[DELIV]
+ASSIST{ASSIST}
+
+LAB1 --> DILATE
+DILATE --> PAIN
+PAIN --> LAB2
+LAB2 --> ASSIST
+ASSIST -- No --> DELIV
+ASSIST -- Yes --> VAC
+end
+
+VAC[[VAC]]
+ASSIST -- Intervention --> VAC
+
+%% Subgraph 3: Delivery and Postpartum Care
+subgraph Delivery_and_Postpartum [Delivery_and_Postpartum]
+ER[[ER]]
+CSEC[[CSEC]]
+PLAC[PLAC]
+BLEED{BLEED}
+STAB[STAB]
+NEWBORN[/NEWBORN/]
+BOND[BOND]
+DOC[DOC]
+
+DELIV --> PLAC
+VAC --> PLAC
+ER --> CSEC
+CSEC --> PLAC
+PLAC --> BLEED
+BLEED -- Yes --> STAB
+BLEED -- No --> NEWBORN
+STAB --> NEWBORN
+NEWBORN --> BOND
+BOND --> DOC
+DOC --> D
+end
+
+PLAN --> ER
+LAB2 --> ER
+DOC --> E
+E --> F

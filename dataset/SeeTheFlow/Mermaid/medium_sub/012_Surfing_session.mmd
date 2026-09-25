@@ -1,0 +1,115 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Surfing Session Begins])
+End([Session Completed])
+WeatherDB[(Weather and Tide Database)]
+SurfLog[(Surf Session Log)]
+Transition([ ])
+
+Start --> CheckForecast
+Start --> PackGear
+
+CheckForecast[/Review weather and tide forecast/]
+CheckForecast -->|Fetch data| WeatherDB
+WeatherDB --> AnalyzeConditions
+
+AnalyzeConditions[Assess swell, wind, and tide conditions]
+AnalyzeConditions --> GoDecision
+
+GoDecision{Are conditions safe and suitable?}
+GoDecision -->|No| End
+GoDecision -->|Yes| DriveToBeach
+
+PackGear[Prepare surfboard and equipment]
+PackGear --> InspectBoard
+
+InspectBoard{Board in good condition?}
+InspectBoard -->|No| RepairBoard
+InspectBoard -->|Yes| LoadVehicle
+
+RepairBoard[[Perform minor board repair]]
+RepairBoard --> LoadVehicle
+
+LoadVehicle[Load gear into vehicle]
+LoadVehicle --> DriveToBeach
+
+DriveToBeach[Travel to selected surf spot]
+DriveToBeach --> ArriveBeach
+
+ArriveBeach([ ])
+
+subgraph Pre-Surf Preparation
+ArriveBeach --> ObserveOcean
+ObserveOcean[Observe waves and identify peak]
+ObserveOcean --> ChooseEntry
+
+ChooseEntry{Safe entry point available?}
+ChooseEntry -->|No| Reposition
+ChooseEntry -->|Yes| WarmUp
+
+Reposition[Walk to a safer entry area]
+Reposition --> WarmUp
+
+WarmUp[Perform dynamic stretching routine]
+WarmUp --> SuitUp
+
+SuitUp[Put on wetsuit and leash]
+SuitUp --> EnterWater
+end
+
+subgraph Active Surfing Phase
+EnterWater[Enter the water carefully]
+EnterWater --> PaddleOut
+
+PaddleOut[Begin paddling toward lineup]
+PaddleOut --> OutsideBreak
+
+OutsideBreak{Reached outside break?}
+OutsideBreak -->|No| PaddleOut
+OutsideBreak -->|Yes| WaitWave
+
+WaitWave[Wait and monitor incoming sets]
+WaitWave --> CatchDecision
+
+CatchDecision{Good wave approaching?}
+CatchDecision -->|No| WaitWave
+CatchDecision -->|Yes| PaddleHard
+
+PaddleHard[Accelerate paddling to catch wave]
+PaddleHard --> PopUp
+
+PopUp[[Execute pop-up maneuver]]
+PopUp --> RideWave
+
+RideWave[Ride wave along open face]
+RideWave --> RideOutcome
+
+RideOutcome{Ride completed successfully?}
+RideOutcome -->|Wipeout| Recover
+RideOutcome -->|Clean ride| KickOut
+
+Recover[Resurface and secure board]
+Recover --> PaddleOut
+
+KickOut[Exit wave safely over shoulder]
+KickOut --> PaddleOut
+end
+
+subgraph Post-Surf Wrap-Up
+SessionEndDecision{Energy or time depleted?}
+PaddleOut -->|Yes condition met| SessionEndDecision
+SessionEndDecision -->|Yes| ExitWater
+SessionEndDecision -->|No| WaitWave
+
+ExitWater[Return to shore]
+ExitWater --> RinseGear
+
+RinseGear[/Rinse board and wetsuit/]
+RinseGear --> LogSession
+
+LogSession[Record conditions and performance notes]
+LogSession -->|Save entry| SurfLog
+SurfLog --> Transition
+Transition --> End
+end

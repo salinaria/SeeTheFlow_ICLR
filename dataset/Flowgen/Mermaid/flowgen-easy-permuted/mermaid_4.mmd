@@ -1,0 +1,40 @@
+graph RL
+    N0([Pharmacy Order])
+    N1[/end/]
+    N2(Vaccination)
+    N3[/Telemedicine Consultation/]
+    N4[[Medication Dispensing]]
+    N5(Patient Education)
+    N6[start]
+    N7[(Case Review)]
+    N8{Physical Examination}
+    N9[/Clinical Trial/]
+    N10([Device Implantation])
+    N11([Symptom Monitoring])
+    N0 --> N1
+    N1 -.-> N2
+    N2 --> |no| N3
+    N3 -.-> |no| N4
+    N4 --> |yes| N5
+    N5 --> N6
+    N6 --> N7
+    N7 --> |yes| N8
+    N8 --> N9
+    N9 -.-> |no| N10
+    N10 --> |yes| N11
+    N1 --> |yes| N10
+    N9 --> N1
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#E57373,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#E57373,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#E57373,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#E57373,stroke-width:2px,fill:none;

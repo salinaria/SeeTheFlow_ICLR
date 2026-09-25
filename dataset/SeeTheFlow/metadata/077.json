@@ -1,0 +1,72 @@
+{
+  "index": 77,
+  "context": "Music rehearsal",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Rehearsal Begins])\n    B[Confirm rehearsal objectives and agenda]\n    C[/Distribute sheet music and setlists/]\n    D[(Music Library Database)]\n    E[Set up instruments and sound equipment]\n    F{Is all equipment functioning properly?}\n    G[Resolve technical issues]\n    H[[Soundcheck Procedure]]\n    I[/Capture initial sound levels/]\n    J[Warm-up session]\n    K{Are musicians prepared?}\n    L[Sectional practice]\n    M[Full ensemble run-through]\n    N[/Record rehearsal audio/]\n    O[(Recording Archive)]\n    P{Performance meets quality standards?}\n    Q[Provide constructive feedback]\n    R[Adjust tempo and dynamics]\n    S([ ])\n    T[Document rehearsal notes]\n    U([Rehearsal Concludes])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> H\n    F -- Yes --> H\n    H --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    K -- Yes --> M\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> Q\n    Q --> R\n    R --> M\n    P -- Yes --> S\n    S --> T\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    Start([Rehearsal Begins])\n    End([Rehearsal Complete])\n    Transition([ ])\n    MusicDB[(Music Library)]\n    NotesDB[(Rehearsal Notes Archive)]\n\n    Start -->|Schedule confirmed| CheckSchedule\n    CheckSchedule[/Review rehearsal schedule and set list/]\n    CheckSchedule --> MusicDB\n    MusicDB -->|Scores retrieved| PrepareRoom\n\n    subgraph Preparation Phase\n        PrepareRoom[Set up instruments and sound equipment]\n        SoundCheck[[Run full sound check procedure]]\n        TuneInstruments[Instrument tuning]\n        TechIssues{Any technical issues detected?}\n        FixIssues[Resolve audio or equipment problems]\n        ReadyToPlay[All systems ready]\n        \n        PrepareRoom --> SoundCheck\n        SoundCheck --> TuneInstruments\n        TuneInstruments --> TechIssues\n        TechIssues -- Yes --> FixIssues\n        FixIssues --> SoundCheck\n        TechIssues -- No --> ReadyToPlay\n    end\n\n    ReadyToPlay -->|Setup approved| Transition\n    Transition --> WarmUpStart\n\n    subgraph Warm-Up Phase\n        WarmUpStart[Begin group warm-up]\n        VocalRoutine[[Vocal warm-up routine]]\n        RhythmDrills[Rhythm drills]\n        TempoCheck{Tempo consistent?}\n        AdjustTempo[Adjust tempo and timing]\n        WarmUpComplete[Warm-up complete]\n\n        WarmUpStart --> VocalRoutine\n        VocalRoutine --> RhythmDrills\n        RhythmDrills --> TempoCheck\n        TempoCheck -- No --> AdjustTempo\n        AdjustTempo --> RhythmDrills\n        TempoCheck -- Yes --> WarmUpComplete\n    end\n\n    WarmUpComplete -->|Band aligned| RehearseSongs\n\n    subgraph Song Rehearsal Phase\n        RehearseSongs[Practice selected pieces]\n        SectionFocus[Section focus]\n        PerformanceRun[Full performance run-through]\n        MistakesFound{Critical mistakes observed?}\n        IsolateProblem[Isolate and correct difficult passages]\n        ArtisticReview[/Document artistic notes and feedback/]\n\n        RehearseSongs --> SectionFocus\n        SectionFocus --> PerformanceRun\n        PerformanceRun --> MistakesFound\n        MistakesFound -- Yes --> IsolateProblem\n        IsolateProblem --> SectionFocus\n        MistakesFound -- No --> ArtisticReview\n    end\n\n    ArtisticReview -->|Save feedback| NotesDB\n    NotesDB --> FinalDecision\n    FinalDecision{Additional rehearsal needed?}\n    FinalDecision -- Yes --> RehearseSongs\n    FinalDecision -- No --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Rehearsal Begins]) --> B[Review rehearsal agenda and goals]\nB --> C[/Collect sheet music and digital files/]\nC --> D[(Music Library Database)]\nD --> E[Distribute parts to musicians]\nE --> F{Are all members present?}\nF -- No --> G[Contact missing members immediately]\nG --> H{Can they join soon?}\nH -- Yes --> I[Adjust start time slightly]\nH -- No --> J[Reassign critical parts]\nF -- Yes --> K([ ])\nI --> K\nJ --> K\nK --> L[Tune instruments]\nL --> M{Is tuning stable?}\nM -- No --> N[Retune problematic instruments]\nN --> L\nM -- Yes --> O[Warm-up session]\nO --> P[[Run technical sound check]]\nP --> Q[/Capture sound levels and balance/]\nQ --> R{Is balance acceptable?}\nR -- No --> S[Adjust mixer and amplifier settings]\nS --> P\nR -- Yes --> T[Begin full piece run-through]\nT --> U[Observe timing and dynamics closely]\nU --> V{Major mistakes detected?}\nV -- Yes --> W[Stop and isolate difficult section]\nW --> X[[Sectional rehearsal routine]]\nX --> Y[Repeat challenging passages slowly]\nY --> Z{Improvement achieved?}\nZ -- No --> Y\nZ -- Yes --> AA[Reintegrate section into full ensemble]\nAA --> AB([ ])\nV -- No --> AB\nAB --> AC[Continue complete performance]\nAC --> AD[/Record rehearsal audio/]\nAD --> AE[(Rehearsal Archive)]\nAE --> AF[Playback key excerpts for review]\nAF --> AG{Feedback required?}\nAG -- Yes --> AH[Provide constructive critique]\nAH --> AI[Document action items clearly]\nAI --> AJ[/Update rehearsal notes/]\nAG -- No --> AK([ ])\nAJ --> AK\nAK --> AL{Time remaining?}\nAL -- Yes --> AM[Refine expression and stage presence]\nAM --> AN[Confirm next rehearsal schedule]\nAN --> AO([Rehearsal Ends])\nAL -- No --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 48,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Rehearsal Initiated])\nEnd([Rehearsal Closed])\nTransition([ ])\nArchive[(Repertoire Database)]\nNotesDB[(Session Notes Archive)]\n\nStart --> Transition\nTransition --> CheckSchedule\nArchive -->|Load setlist| ReviewSetlist\nNotesDB -->|Retrieve past notes| ReviewSetlist\n\nsubgraph Preparation Phase\n    CheckSchedule{Is rehearsal scheduled?}\n    ConfirmAttendance[Confirm musician availability]\n    ReviewSetlist[Review planned repertoire]\n    DistributeCharts[/Send charts and audio demos/]\n    SetupSpace[Prepare rehearsal room]\n    ArrangeEquipment[Set up instruments and amplifiers]\n    SoundCheck[[Run Soundcheck Routine]]\n    Warmup[[Vocal and Instrument Warmup]]\nend\n\nCheckSchedule -->|Yes| ConfirmAttendance\nCheckSchedule -->|No| End\nConfirmAttendance --> ReviewSetlist\nReviewSetlist --> DistributeCharts\nDistributeCharts --> SetupSpace\nSetupSpace --> ArrangeEquipment\nArrangeEquipment --> SoundCheck\nSoundCheck -->|Levels balanced| Warmup\nSoundCheck -->|Issues found| ArrangeEquipment\nWarmup --> SessionReady{Band ready to begin?}\n\nsubgraph Practice Phase\n    SessionReady\n    PlayThrough[Perform full song run]\n    TimingCheck{Timing tight?}\n    SectionPractice[Isolate challenging sections]\n    TechniqueAdjust[Refine dynamics and articulation]\n    CreativeInput[/Collect artistic suggestions/]\n    UpdateArrangement[Modify arrangement details]\n    RecordRun[/Record rehearsal take/]\n    PlaybackReview[Listen to recording critically]\nend\n\nSessionReady -->|Ready| PlayThrough\nSessionReady -->|Not ready| Warmup\nPlayThrough --> TimingCheck\nTimingCheck -->|No| SectionPractice\nTimingCheck -->|Yes| RecordRun\nSectionPractice --> TechniqueAdjust\nTechniqueAdjust --> PlayThrough\nRecordRun --> PlaybackReview\nPlaybackReview --> CreativeInput\nCreativeInput --> UpdateArrangement\nUpdateArrangement -->|Changes applied| PlayThrough\n\nsubgraph Evaluation Phase\n    PerformanceAssessment{Performance satisfactory?}\n    DocumentNotes[Write detailed session notes]\n    AssignPractice[Assign individual practice goals]\n    ScheduleNext[Confirm next rehearsal date]\n    BackupFiles[/Save recordings and charts/]\nend\n\nPlaybackReview --> PerformanceAssessment\nPerformanceAssessment -->|No| SectionPractice\nPerformanceAssessment -->|Yes| DocumentNotes\nDocumentNotes --> AssignPractice\nAssignPractice --> ScheduleNext\nScheduleNext --> BackupFiles\nBackupFiles -->|Store data| NotesDB\nBackupFiles --> Archive\nBackupFiles --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA1([Rehearsal Begins])\nA2[Confirm rehearsal objectives and expected outcomes]\nA3[/Collect setlist and sheet music/]\nA4[(Music Library Database)]\nA5{Is repertoire finalized?}\nA6[Revise and approve final setlist]\nA7[Distribute charts to performers]\nA8[[Prepare rehearsal space]]\nA9[Arrange chairs, stands, and cables]\nA10[/Sound equipment checklist/]\nA11{All equipment functional?}\nA12[Repair or replace faulty gear]\nA13([ ])\nA14[Warm-up session begins]\nA15[Lead vocal exercises]\nA16[Instrument tuning]\nA17{Tuning stable?}\nA18[Adjust tuning and recheck pitch]\nA19[Full ensemble run-through]\nA20[/Record rehearsal audio/]\nA21[(Recording Archive)]\nA22{Major timing issues detected?}\nA23[Sectional practice for rhythm group]\nA24[Sectional practice for vocals]\nA25[[Integrate feedback session]]\nA26[Discuss dynamics and expression]\nA27{Creative changes proposed?}\nA28[Update arrangement notes]\nA29[/Share revised notation/]\nA30[Second full run-through]\nA31{Performance meets standard?}\nA32[Target difficult passages]\nA33[Repeat critical segments]\nA34([ ])\nA35[Cooldown and instrument care]\nA36[/Collect feedback forms/]\nA37[(Feedback Repository)]\nA38[Summarize action items for next rehearsal]\nA39([Rehearsal Concludes])\n\nA1 --> A2\nA2 -- Objectives confirmed --> A3\nA3 --> A4\nA4 -- Retrieve scores --> A5\nA5 -- No --> A6\nA6 --> A3\nA5 -- Yes --> A7\nA7 --> A8\nA8 -- Space ready --> A9\nA9 --> A10\nA10 --> A11\nA11 -- No --> A12\nA12 --> A10\nA11 -- Yes --> A13\nA13 --> A14\nA14 --> A15\nA15 --> A16\nA16 --> A17\nA17 -- No --> A18\nA18 --> A16\nA17 -- Yes --> A19\nA19 --> A20\nA20 --> A21\nA21 --> A22\nA22 -- Yes --> A23\nA23 --> A24\nA24 --> A25\nA22 -- No --> A25\nA25 --> A26\nA26 --> A27\nA27 -- Yes --> A28\nA28 --> A29\nA29 --> A30\nA27 -- No --> A30\nA30 --> A31\nA31 -- No --> A32\nA32 --> A33\nA33 --> A30\nA31 -- Yes --> A34\nA34 --> A35\nA35 --> A36\nA36 --> A37\nA37 --> A38\nA38 --> A39",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 44,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nSTART([Rehearsal Scheduled])\nEND([Rehearsal Closed])\nTRANS1([ ])\nTRANS2([ ])\nDB1[(Music Library)]\nDB2[(Rehearsal Log Database)]\n\nSTART --> TRANS1\nTRANS1 --> A1\n\nsubgraph Preparation Phase\nA1[Confirm rehearsal objectives with the ensemble]\nA2[Set rehearsal goals]\nA3[/Distribute sheet music and charts/]\nA4[Check equipment availability]\nA5{All musicians confirmed?}\nA6[Send reminder notifications]\nA7[Update attendance list]\nA8[[Arrange room layout]]\nA9[Prepare instruments and stands]\nA10[/Collect special requirements/]\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A6\nA6 --> A7\nA7 --> A5\nA5 -- Yes --> A8\nA8 --> A9\nA9 --> A10\nend\n\nA10 --> TRANS2\nTRANS2 --> B1\n\nsubgraph Setup and Soundcheck\nB1[Musicians arrive and unpack instruments]\nB2[Warm up individually]\nB3[Power on audio equipment]\nB4[Soundcheck]\nB5{Sound balanced?}\nB6[Adjust levels and monitor mix]\nB7[Resolve technical issues]\nB8[[Tune instruments together]]\nB9[/Record initial sound sample/]\nB10[Log setup status]\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 -- No --> B6\nB6 --> B7\nB7 --> B4\nB5 -- Yes --> B8\nB8 --> B9\nB9 --> B10\nend\n\nB10 --> DB2\nDB2 --> C1\n\nsubgraph Practice and Refinement\nC1[Select first piece]\nC2[Play through entire piece]\nC3{Major mistakes detected?}\nC4[Mark problem sections]\nC5[Section rehearsal]\nC6[[Isolate difficult passages]]\nC7[Slow tempo practice]\nC8[Gradually increase tempo]\nC9{Tempo stable?}\nC10[Full ensemble run]\nC11[/Capture rehearsal recording/]\nC12[Provide constructive feedback]\nC13{Artistic goals achieved?}\nC14[Refine dynamics and expression]\nC15[Document improvement notes]\n\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 -- No --> C7\nC9 -- Yes --> C10\nC3 -- No --> C10\nC10 --> C11\nC11 --> DB1\nDB1 --> C12\nC12 --> C13\nC13 -- No --> C14\nC14 --> C10\nC13 -- Yes --> C15\nend\n\nC15 --> D1\nD1[Summarize rehearsal outcomes]\nD2[/Share recordings with musicians/]\nD3[Assign individual practice tasks]\nD4[Schedule next rehearsal]\nD5{Next date confirmed?}\nD6[Send follow-up email]\nD7[Archive session data]\n\nC15 --> D1\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 --> D5\nD5 -- No --> D4\nD5 -- Yes --> D6\nD6 --> D7\nD7 --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 54,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

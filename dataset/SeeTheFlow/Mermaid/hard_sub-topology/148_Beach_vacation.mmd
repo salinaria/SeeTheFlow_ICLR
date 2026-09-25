@@ -1,0 +1,120 @@
+flowchart TD
+
+Start([Start])
+Inspiration[/Inspiration/]
+BudgetDB[(BudgetDB)]
+MemoryDB[(MemoryDB)]
+End([End])
+Empty([Empty])
+
+Start --> Inspiration
+Inspiration -- Ideas saved --> MemoryDB
+MemoryDB --> DecideDestination
+Start -- Begin planning --> DecideDestination
+
+DecideDestination{DecideDestination}
+
+subgraph Planning and Preparation
+Research[Research]
+CompareCosts[CompareCosts]
+CheckWeather[/CheckWeather/]
+SetBudget[SetBudget]
+CreateChecklist[CreateChecklist]
+BookFlight[[BookFlight]]
+ReserveHotel[[ReserveHotel]]
+ArrangeTransport[ArrangeTransport]
+TravelInsurance[TravelInsurance]
+ConfirmBookings[/ConfirmBookings/]
+PackLuggage[PackLuggage]
+SecureHome[SecureHome]
+PrintDocs[PrintDocs]
+end
+
+DecideDestination -- Yes --> Research
+DecideDestination -- No --> Inspiration
+Research --> CompareCosts
+CompareCosts --> CheckWeather
+CheckWeather --> SetBudget
+SetBudget --> BudgetDB
+SetBudget --> CreateChecklist
+CreateChecklist --> BookFlight
+BookFlight -- Payment approved --> ReserveHotel
+ReserveHotel --> ArrangeTransport
+ArrangeTransport --> TravelInsurance
+TravelInsurance --> ConfirmBookings
+ConfirmBookings --> PrintDocs
+PrintDocs --> PackLuggage
+PackLuggage --> SecureHome
+
+subgraph Travel and Arrival
+GoAirport[GoAirport]
+CheckIn[/CheckIn/]
+Security[Security]
+BoardFlight[BoardFlight]
+Fly[Fly]
+Arrive[Arrive]
+Immigration[/Immigration/]
+CollectBags[CollectBags]
+MeetTransfer[MeetTransfer]
+CheckInHotel[CheckInHotel]
+end
+
+SecureHome --> GoAirport
+GoAirport --> CheckIn
+CheckIn -- Boarding pass issued --> Security
+Security --> BoardFlight
+BoardFlight --> Fly
+Fly --> Arrive
+Arrive --> Immigration
+Immigration -- Cleared --> CollectBags
+CollectBags --> MeetTransfer
+MeetTransfer --> CheckInHotel
+
+subgraph Beach Activities and Leisure
+Unpack[Unpack]
+ExploreBeach[ExploreBeach]
+Swim[Swim]
+Sunbathe[Sunbathe]
+WaterSports[[WaterSports]]
+LocalCuisine[LocalCuisine]
+Sightseeing[Sightseeing]
+EveningWalk[EveningWalk]
+CapturePhotos[/CapturePhotos/]
+RelaxSpa[RelaxSpa]
+end
+
+CheckInHotel --> Unpack
+Unpack --> ExploreBeach
+ExploreBeach --> Swim
+Swim --> Sunbathe
+Sunbathe --> WaterSports
+WaterSports -- Adventure complete --> LocalCuisine
+LocalCuisine --> Sightseeing
+Sightseeing --> EveningWalk
+EveningWalk --> CapturePhotos
+CapturePhotos --> RelaxSpa
+RelaxSpa --> MemoryDB
+
+subgraph Return and Closure
+PackReturn[PackReturn]
+CheckOut[CheckOut]
+TravelAirport[TravelAirport]
+ReturnFlight[ReturnFlight]
+ArriveHome[ArriveHome]
+UnpackHome[UnpackHome]
+ShareStories[ShareStories]
+Feedback[/Feedback/]
+FeedbackDB[(FeedbackDB)]
+end
+
+RelaxSpa --> PackReturn
+PackReturn --> CheckOut
+CheckOut -- Bill settled --> TravelAirport
+TravelAirport --> ReturnFlight
+ReturnFlight --> ArriveHome
+ArriveHome --> UnpackHome
+UnpackHome --> ShareStories
+ShareStories --> Feedback
+Feedback --> FeedbackDB
+FeedbackDB --> End
+End --> Empty

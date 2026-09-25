@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+CentralDatabase[(CentralDatabase)]
+BroadcastSystem[(BroadcastSystem)]
+
+Start --> TicketScan
+TicketScan[/TicketScan/]
+TicketScan -->|e| SecurityCheck
+SecurityCheck[SecurityCheck]
+SecurityCheck -->|e| LockerPrep
+LockerPrep[LockerPrep]
+LockerPrep --> EquipmentCheck
+EquipmentCheck[EquipmentCheck]
+EquipmentCheck --> WarmUp
+WarmUp[WarmUp]
+WarmUp --> CoinToss
+CoinToss{CoinToss}
+CoinToss -->|e| Transition1
+CoinToss -->|e| Transition1
+
+WeatherCheck{WeatherCheck}
+Transition1 --> WeatherCheck
+WeatherCheck -->|e| DelayMatch
+WeatherCheck -->|e| SetStart
+DelayMatch[DelayMatch]
+DelayMatch -->|e| SetStart
+
+subgraph Pre-Match Preparation
+    TicketScan
+    SecurityCheck
+    LockerPrep
+    EquipmentCheck
+    WarmUp
+    CoinToss
+end
+
+subgraph Match Play
+    SetStart[SetStart]
+    ServeGame[ServeGame]
+    FaultDecision{FaultDecision}
+    SecondServe[SecondServe]
+    DoubleFault[DoubleFault]
+    Rally[Rally]
+    PointWon[PointWon]
+    ScoreUpdate[/ScoreUpdate/]
+    GamePointDecision{GamePointDecision}
+    GameWon[GameWon]
+    SetPointDecision{SetPointDecision}
+    SetWon[SetWon]
+    Tiebreak[[Tiebreak]]
+    MedicalTimeout[[MedicalTimeout]]
+    ChallengeReview{ChallengeReview}
+    HawkEyeSystem[[HawkEyeSystem]]
+    MatchPointDecision{MatchPointDecision}
+    MatchWon[MatchWon]
+end
+
+subgraph Post-Match Activities
+    PostHandshake[PostHandshake]
+    StatsUpload[/StatsUpload/]
+    PressConference[PressConference]
+end
+
+SetStart --> ServeGame
+ServeGame --> FaultDecision
+FaultDecision -->|e| SecondServe
+FaultDecision -->|e| Rally
+SecondServe -->|e| DoubleFault
+SecondServe -->|e| Rally
+DoubleFault --> ScoreUpdate
+Rally --> PointWon
+PointWon --> ScoreUpdate
+ScoreUpdate --> GamePointDecision
+GamePointDecision -->|e| ServeGame
+GamePointDecision -->|e| GameWon
+GameWon --> SetPointDecision
+SetPointDecision -->|e| ServeGame
+SetPointDecision -->|e| SetWon
+SetWon -->|e| Tiebreak
+SetWon -->|e| SetStart
+Tiebreak --> MatchPointDecision
+ServeGame --> ChallengeReview
+ChallengeReview -->|e| HawkEyeSystem
+ChallengeReview -->|e| Rally
+HawkEyeSystem -->|e| Rally
+HawkEyeSystem -->|e| ScoreUpdate
+ServeGame --> MedicalTimeout
+MedicalTimeout -->|e| ServeGame
+MatchPointDecision -->|e| ServeGame
+MatchPointDecision -->|e| MatchWon
+MatchWon --> Transition2
+
+Transition2 --> PostHandshake
+PostHandshake --> StatsUpload
+StatsUpload --> CentralDatabase
+StatsUpload --> BroadcastSystem
+StatsUpload --> PressConference
+PressConference --> End

@@ -1,0 +1,103 @@
+flowchart TD
+
+%% مستقل nodes
+Start([Start Cleaning Routine])
+Trigger[/Cleaning request received/]
+SuppliesDB[(Cleaning Supplies Inventory)]
+ChecklistDB[(Cleaning Checklist Database)]
+End([House is Clean and Organized])
+Pause([ ])
+Review{Is the entire house clean?}
+Log[/Update cleaning log/]
+
+Start --> Trigger
+Trigger --> Pause
+Pause --> Plan
+SuppliesDB -->|Check stock| Gather
+ChecklistDB -->|Load tasks| Plan
+Review -- Yes --> End
+Review -- No --> Plan
+End --> Log
+
+%% Planning Phase
+subgraph Planning Phase
+Plan[Create a structured cleaning plan]
+Assess[Walk through the house and assess condition]
+Priority{High priority areas?}
+Gather[Gather cleaning tools and supplies]
+Restock[Purchase or restock supplies]
+Schedule[Define cleaning schedule]
+Delegate{Are helpers available?}
+Assign[Assign tasks to household members]
+Prepare[[Prepare cleaning equipment]]
+Ready([ ])
+end
+
+Pause --> Plan
+Plan --> Assess
+Assess --> Priority
+Priority -- Yes --> Schedule
+Priority -- No --> Schedule
+Schedule --> Delegate
+Delegate -- Yes --> Assign
+Delegate -- No --> Gather
+Assign --> Gather
+Gather -->|Missing items| Restock
+Restock --> Prepare
+Gather -->|All items ready| Prepare
+Prepare --> Ready
+
+%% Room Cleaning Phase
+subgraph Room Cleaning Phase
+RoomSelect{Select next room}
+Declutter[Remove visible clutter]
+Trash[/Dispose of trash/]
+Dust[Perform dusting of surfaces]
+Wipe[Wipe surfaces with cleaner]
+Vacuum[Vacuum carpets and rugs]
+Mop[Mop hard floors thoroughly]
+Windows[Clean windows and mirrors]
+Disinfect[Disinfect high touch areas]
+Inspect{Room clean?}
+CompleteRoom([ ])
+end
+
+Ready --> RoomSelect
+RoomSelect --> Declutter
+Declutter --> Trash
+Trash --> Dust
+Dust --> Wipe
+Wipe --> Vacuum
+Vacuum --> Mop
+Mop --> Windows
+Windows --> Disinfect
+Disinfect --> Inspect
+Inspect -- Yes --> CompleteRoom
+Inspect -- No --> Dust
+CompleteRoom -->|Next room| RoomSelect
+CompleteRoom -->|All rooms done| Finalize
+
+%% Finishing Phase
+subgraph Finishing Phase
+Finalize[Return supplies to storage]
+Laundry[[Run and fold laundry]]
+Refresh[/Replace linens and towels/]
+Air[Ventilate rooms for freshness]
+Dispose[Take out garbage bins]
+FinalCheck[Perform final walkthrough]
+Satisfaction{Meets quality standard?}
+TouchUp[Handle remaining touch ups]
+CloseOut([ ])
+end
+
+RoomSelect -- No rooms left --> Finalize
+Finalize --> Laundry
+Laundry --> Refresh
+Refresh --> Air
+Air --> Dispose
+Dispose --> FinalCheck
+FinalCheck --> Satisfaction
+Satisfaction -- Yes --> CloseOut
+Satisfaction -- No --> TouchUp
+TouchUp --> FinalCheck
+CloseOut --> Review

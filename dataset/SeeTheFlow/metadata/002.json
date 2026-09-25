@@ -1,0 +1,72 @@
+{
+  "index": 2,
+  "context": "Volleyball tournament",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB[Define tournament objectives and scope]\nC[/Collect team registrations/]\nD[(Teams Database)]\nE{Registration complete?}\nF[Validate player eligibility]\nG{Eligibility approved?}\nH[[Resolve eligibility issues]]\nI[Create match schedule]\nJ[/Publish schedule to teams and media/]\nK{Any scheduling conflicts?}\nL[Adjust fixtures and venues]\nM([ ])\nN[Prepare courts and equipment]\nO[Assign referees and officials]\nP[Conduct opening ceremony]\nQ[Play scheduled matches]\nR{Knockout stage reached?}\nS[Update standings and statistics]\nT[(Results Database)]\nU[Organize final match event]\nV[Present awards and close tournament]\nW([Stadiums])\n\nA -- Initiate --> B\nB --> C\nC -- Store data --> D\nD --> E\nE -- No --> C\nE -- Yes --> F\nF --> G\nG -- No --> H\nH -- Resubmitted --> F\nG -- Yes --> I\nI --> J\nJ --> K\nK -- Yes --> L\nL --> I\nK -- No --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- Evaluate --> R\nR -- No --> S\nS -- Update --> T\nT --> Q\nR -- Yes --> U\nU --> V\nV --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nTransition1([ ])\nEnd([Stadiums])\nCentralDB[(Tournament Database)]\nPublicPortal[/Public Registration Portal/]\n\nStart --> Transition1\nTransition1 --> PlanKickoff\nEnd --> CentralDB\n\nsubgraph Planning Phase\n    PlanKickoff[Organizing committee defines objectives and scope]\n    BudgetApproval{Budget approved?}\n    SecureVenue[Reserve courts and confirm event dates]\n    SponsorDeals[[Negotiate sponsorship agreements]]\n    SetupSystems[Configure scoring and scheduling systems]\nend\n\nPlanKickoff --> BudgetApproval\nBudgetApproval -- Yes --> SecureVenue\nBudgetApproval -- No --> PlanKickoff\nSecureVenue --> SponsorDeals\nSponsorDeals --> SetupSystems\nSetupSystems --> CentralDB\n\nsubgraph Registration Phase\n    OpenRegistration[Open team registration]\n    CollectForms[/Teams submit player rosters/]\n    VerifyEligibility{Players eligible?}\n    ConfirmTeams[Confirm participating teams]\n    RejectNotice[Notify teams of rejection]\nend\n\nSetupSystems --> OpenRegistration\nOpenRegistration -- Online --> PublicPortal\nPublicPortal --> CollectForms\nCollectForms --> VerifyEligibility\nVerifyEligibility -- Yes --> ConfirmTeams\nVerifyEligibility -- No --> RejectNotice\nConfirmTeams --> CentralDB\nRejectNotice --> PublicPortal\n\nsubgraph Competition Phase\n    GenerateSchedule[[Auto-generate match fixtures]]\n    PublishSchedule[/Publish match schedule/]\n    ConductMatch[Teams compete on assigned court]\n    RecordScores[/Referees submit match results/]\n    UpdateStandings[Update rankings table]\n    KnockoutCheck{Knockout stage reached?}\nend\n\nCentralDB --> GenerateSchedule\nGenerateSchedule --> PublishSchedule\nPublishSchedule --> ConductMatch\nConductMatch --> RecordScores\nRecordScores --> UpdateStandings\nUpdateStandings --> KnockoutCheck\nKnockoutCheck -- No --> ConductMatch\nKnockoutCheck -- Yes --> FinalMatch[Conduct championship match]\n\nFinalMatch --> AwardCeremony[[Host awards ceremony]]\nAwardCeremony --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Stadiums])\n    B([ ])\n    C[Define tournament objectives and scope]\n    D[Set Budget]\n    E[/Collect team registrations/]\n    F{Registration complete?}\n    G[Extend registration deadline]\n    H[(Team Database)]\n    I[Verify player eligibility and documents]\n    J{Eligibility valid?}\n    K[Notify teams about rejection]\n    L[Approve Teams]\n    M[[Generate Match Schedule]]\n    N[/Publish match fixtures/]\n    O[Assign referees and officials]\n    P[(Officials Database)]\n    Q[Prepare courts and equipment]\n    R{Facilities ready?}\n    S[Resolve facility issues]\n    T[Conduct captains meeting]\n    U([ ])\n    V[Start Matches]\n    W[/Record match results/]\n    X[(Results Database)]\n    Y{All matches completed?}\n    Z[[Calculate Standings]]\n    AA[Resolve tie breakers if required]\n    AB{Tie detected?}\n    AC[Update Rankings]\n    AD[/Announce finalists/]\n    AE[Organize final match event]\n    AF[Distribute awards and certificates]\n    AG[Collect feedback from teams]\n    AH[(Feedback Repository)]\n    AI[Evaluate tournament performance]\n    AJ([Stadiums])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> E\n    F -- Yes --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> E\n    J -- Yes --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> S\n    S --> Q\n    R -- Yes --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y -- No --> V\n    Y -- Yes --> Z\n    Z --> AB\n    AB -- Yes --> AA\n    AA --> AC\n    AB -- No --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 40,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Stadiums])\nB([ ])\nC([ ])\nDB[(Tournament Database)]\nEND([Stadiums])\n\nA --> B\nB --> REG1\n\n%% Registration Phase\nsubgraph Registration Phase\nREG1[Open team registration portal]\nREG2[/Collect team applications/]\nREG3{Are documents complete?}\nREG4[Request missing documents]\nREG5[Approve team entry]\nREG6[(Teams Database)]\nREG7[Confirm registration via email]\nREG8[[Validate player eligibility]]\nend\n\nREG1 --> REG2\nREG2 --> REG3\nREG3 -- No --> REG4\nREG4 --> REG2\nREG3 -- Yes --> REG8\nREG8 -- Valid --> REG5\nREG8 -- Invalid --> REG4\nREG5 --> REG6\nREG6 --> REG7\nREG7 --> DB\n\n%% Planning and Scheduling\nsubgraph Planning and Scheduling\nPLAN1[Define tournament format]\nPLAN2{Round robin or knockout?}\nPLAN3[Create group stage structure]\nPLAN4[Design knockout bracket]\nPLAN5[/Generate match schedule/]\nPLAN6[Assign referees and officials]\nPLAN7[[Reserve courts and equipment]]\nPLAN8[Publish official schedule]\nend\n\nDB --> PLAN1\nPLAN1 --> PLAN2\nPLAN2 -- Round Robin --> PLAN3\nPLAN2 -- Knockout --> PLAN4\nPLAN3 --> PLAN5\nPLAN4 --> PLAN5\nPLAN5 --> PLAN6\nPLAN6 --> PLAN7\nPLAN7 --> PLAN8\nPLAN8 --> C\n\n%% Match Execution\nsubgraph Match Execution\nMATCH1[Prepare court before match]\nMATCH2[/Check team attendance/]\nMATCH3{Is any team absent?}\nMATCH4[Declare walkover result]\nMATCH5[Start match play]\nMATCH6[[Referee manages game flow]]\nMATCH7[/Record match score/]\nMATCH8{Is match completed?}\nMATCH9[Handle injury or disruption]\nMATCH10[Validate final score]\nMATCH11[(Results Database)]\nend\n\nC --> MATCH1\nMATCH1 --> MATCH2\nMATCH2 --> MATCH3\nMATCH3 -- Yes --> MATCH4\nMATCH3 -- No --> MATCH5\nMATCH5 --> MATCH6\nMATCH6 --> MATCH7\nMATCH7 --> MATCH8\nMATCH8 -- No --> MATCH9\nMATCH9 --> MATCH6\nMATCH8 -- Yes --> MATCH10\nMATCH10 --> MATCH11\nMATCH4 --> MATCH11\nMATCH11 --> DB\n\n%% Finals and Closure\nsubgraph Finals and Closure\nFIN1{Are all rounds completed?}\nFIN2[Calculate team rankings]\nFIN3[Organize final match]\nFIN4[Conduct championship game]\nFIN5[/Announce winners publicly/]\nFIN6[Arrange award ceremony]\nFIN7[[Distribute trophies and medals]]\nFIN8[Collect event feedback]\nend\n\nDB --> FIN1\nFIN1 -- No --> MATCH1\nFIN1 -- Yes --> FIN2\nFIN2 --> FIN3\nFIN3 --> FIN4\nFIN4 --> FIN5\nFIN5 --> FIN6\nFIN6 --> FIN7\nFIN7 --> FIN8\nFIN8 --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 46,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nS1([Stadiums])\nE1([ ])\nR1[Define tournament objectives and success metrics]\nR2[Budget Planning]\nD1{Is budget approved?}\nR3[Revise financial plan with updated projections]\nDB1[(Finance Records)]\nR4[Secure sponsorship agreements and partners]\nIO1[/Collect team registrations online/]\nDB2[(Team Database)]\nD2{Are minimum teams registered?}\nR5[Extend registration deadline and promote event]\nR6[Confirm participating teams]\nR7[Create match schedule and brackets]\nIO2[/Publish schedule to teams and media/]\nR8[Assign referees and officials]\nDB3[(Officials Database)]\nR9[Book stadiums and training courts]\nR10[Arrange medical and safety services]\nR11[Prepare equipment and volleyball nets]\nR12[Coordinate volunteer recruitment]\nD3{Are enough volunteers assigned?}\nR13[Request additional volunteers from partners]\nR14[Conduct technical meeting with team managers]\nR15[Verify player eligibility documents]\nD4{Eligibility compliant?}\nR16[Resolve roster discrepancies]\nR17[Launch opening ceremony with sponsors]\nE2([ ])\nR18[Start group stage matches]\nR19[Record match scores and statistics]\nDB4[(Results Database)]\nIO3[/Update live scoreboard and website/]\nD5{Any match protests filed?}\nR20[Review protest with referees committee]\nR21[Adjust results if decision requires]\nR22[Advance top teams to playoffs]\nR23[Organize semifinal matches]\nR24[Organize championship final]\nR25[Conduct award ceremony and distribute prizes]\nIO4[/Publish final standings and media release/]\nR26[Collect feedback from teams and officials]\nDB5[(Feedback Archive)]\nR27[Analyze performance metrics and financial outcomes]\nR28[[Post-Tournament Evaluation]]\nD6{Is tournament considered successful?}\nR29[Document lessons learned for next season]\nR30[Plan improvements for future tournaments]\nSEnd([Stadiums])\n\nS1 --> E1\nE1 --> R1\nR1 --> R2\nR2 --> D1\nD1 -- No --> R3\nR3 --> DB1\nDB1 --> R2\nD1 -- Yes --> R4\nR4 --> IO1\nIO1 --> DB2\nDB2 --> D2\nD2 -- No --> R5\nR5 --> IO1\nD2 -- Yes --> R6\nR6 --> R7\nR7 --> IO2\nIO2 --> R8\nR8 --> DB3\nDB3 --> R9\nR9 --> R10\nR10 --> R11\nR11 --> R12\nR12 --> D3\nD3 -- No --> R13\nR13 --> R12\nD3 -- Yes --> R14\nR14 --> R15\nR15 --> D4\nD4 -- No --> R16\nR16 --> R15\nD4 -- Yes --> R17\nR17 --> E2\nE2 --> R18\nR18 --> R19\nR19 --> DB4\nDB4 --> IO3\nIO3 --> D5\nD5 -- Yes --> R20\nR20 --> R21\nR21 --> DB4\nD5 -- No --> R22\nR22 --> R23\nR23 --> R24\nR24 --> R25\nR25 --> IO4\nIO4 --> R26\nR26 --> DB5\nDB5 --> R27\nR27 --> R28\nR28 --> D6\nD6 -- Yes --> R29\nD6 -- No --> R30\nR29 --> SEnd\nR30 --> SEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Stadiums])\nB([ ])\nC([Tournament Closed])\nDB1[(Registration Database)]\nDB2[(Match Results Database)]\nDB3[(Finance Records)]\nSYS[[Central Management System]]\n\nA -->|Season Announced| B\nB --> SYS\nC -->|Archive Data| DB2\n\nsubgraph Planning Phase\nP1[Define tournament objectives and scope]\nP2[Select host cities]\nP3[Confirm stadium availability]\nP4{Are venues approved?}\nP5[Adjust venue contracts]\nP6[Create tournament schedule]\nP7[/Publish event announcement/]\nP8[[Coordinate with city authorities]]\nP9[Recruit organizing committee]\nP10{Budget approved?}\nP11[Revise financial plan]\nP12[/Open team registration portal/]\nend\n\nA --> P1\nP1 --> P2\nP2 --> P3\nP3 --> P4\nP4 -- No --> P5\nP5 --> P3\nP4 -- Yes --> P6\nP6 --> P7\nP7 --> P8\nP8 --> P9\nP9 --> P10\nP10 -- No --> P11\nP11 --> P10\nP10 -- Yes --> P12\nP12 -->|Store applications| DB1\n\nsubgraph Team Registration\nR1[/Receive team applications/]\nR2[Verify player eligibility]\nR3{Documents complete?}\nR4[Request missing documents]\nR5[Approve team entry]\nR6[/Collect registration fees/]\nR7{Payment confirmed?}\nR8[Send payment reminder]\nR9[Generate team ID]\nR10[[Update registration database]]\nend\n\nDB1 --> R1\nR1 --> R2\nR2 --> R3\nR3 -- No --> R4\nR4 --> R2\nR3 -- Yes --> R5\nR5 --> R6\nR6 --> R7\nR7 -- No --> R8\nR8 --> R6\nR7 -- Yes --> R9\nR9 --> R10\nR10 -->|Write record| DB1\n\nsubgraph Match Operations\nM1[Create match fixtures]\nM2[/Notify teams of schedule/]\nM3[Prepare referees and officials]\nM4[Inspect equipment and court]\nM5{Court ready?}\nM6[Resolve technical issues]\nM7([ ])\nM8[Start match]\nM9[Record live scores]\nM10{Match completed?}\nM11[Handle interruption]\nM12[/Submit final score report/]\nM13[[Update results database]]\nM14[Update rankings table]\nM15{Knockout stage?}\nM16[Advance winning teams]\nM17[Eliminate losing teams]\nM18[Organize award ceremony]\nend\n\nDB1 -->|Approved teams| M1\nM1 --> M2\nM2 --> M3\nM3 --> M4\nM4 --> M5\nM5 -- No --> M6\nM6 --> M4\nM5 -- Yes --> M7\nM7 --> M8\nM8 --> M9\nM9 --> M10\nM10 -- No --> M11\nM11 --> M9\nM10 -- Yes --> M12\nM12 --> M13\nM13 -->|Store results| DB2\nDB2 --> M14\nM14 --> M15\nM15 -- Yes --> M16\nM15 -- No --> M18\nM16 --> M1\nM17 --> M18\nM18 -->|Finalize event| C\n\nR6 -->|Transfer funds| DB3\nP11 -->|Update budget| DB3\nSYS -->|System oversight| P1\nSYS -->|System oversight| M1",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 58,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

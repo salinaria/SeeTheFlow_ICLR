@@ -1,0 +1,68 @@
+flowchart TD
+    Start([Stadiums])
+    End([Stadiums])
+    Transition([ ])
+    LogDB[(Climb Log Database)]
+
+    Start -->|Initiate session| A1
+    A3 -->|Conditions unsafe| End
+    C5 -->|Route completed| D1
+    D3 -->|Stored| End
+
+    subgraph Preparation Phase
+        A1[Assess climbing objectives and personal readiness]
+        A2[/Check weather and route conditions/]
+        A3{Safe to proceed?}
+        A4[Select climbing gear]
+        A5[[Inspect and fit equipment properly]]
+    end
+
+    subgraph Approach and Setup
+        B1[Travel to climbing site]
+        B2[Approach route base]
+        B3{Lead or Top-rope?}
+        B4[Build anchor system]
+        B5[[Tie-in and safety check]]
+    end
+
+    subgraph Climbing Execution
+        C1[Begin ascent]
+        C2[/Monitor grip and footholds/]
+        C3{Fatigue or risk detected?}
+        C4[Execute controlled descent]
+        C5[Reach summit or anchor]
+        C6[Communicate with belayer]
+    end
+
+    subgraph Post-Climb Review
+        D1[Descend and clear route]
+        D2[/Record climb details/]
+        D3[[Analyze performance and lessons learned]]
+    end
+
+    A1 --> A2
+    A2 --> A3
+    A3 -->|Yes| A4
+    A4 --> A5
+    A5 -->|Gear secured| B1
+
+    B1 --> B2
+    B2 --> B3
+    B3 -->|Lead| B4
+    B3 -->|Top-rope| B5
+    B4 --> B5
+    B5 -->|Safety confirmed| C1
+
+    C1 --> C2
+    C2 --> C3
+    C3 -->|Yes| C4
+    C3 -->|No| C5
+    C4 --> Transition
+    Transition --> D1
+    C5 -->|Stable stance| C6
+    C6 --> D1
+
+    D1 --> D2
+    D2 --> LogDB
+    LogDB --> D3
+    D3 --> End

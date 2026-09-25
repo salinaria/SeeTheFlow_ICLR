@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition1([ ])
+Transition2([ ])
+
+DBPlayers[(Player Database)]
+DBResults[(Match Results Database)]
+DBRankings[(Ranking Database)]
+
+Start --> Transition1
+Transition1 --> RegOpen
+DBResults --> End
+
+subgraph Registration and Eligibility
+RegOpen[Open tournament registration portal]
+PlayerApply[/Submit player application form/]
+UploadDocs[/Upload identification and ranking proof/]
+FeePayment[/Process entry fee payment/]
+CheckEligibility{Is player eligible?}
+ApprovePlayer[Confirm player participation]
+RejectPlayer[Send rejection notice]
+UpdateDB[Update player records]
+CloseReg[Close registration window]
+GenerateList[[Generate official player list]]
+EndReg([ ])
+
+RegOpen --> PlayerApply
+PlayerApply --> UploadDocs
+UploadDocs --> FeePayment
+FeePayment -- Payment success --> CheckEligibility
+FeePayment -- Payment failure --> RejectPlayer
+CheckEligibility -- Yes --> ApprovePlayer
+CheckEligibility -- No --> RejectPlayer
+ApprovePlayer --> UpdateDB
+RejectPlayer --> EndReg
+UpdateDB --> DBPlayers
+DBPlayers --> CloseReg
+CloseReg --> GenerateList
+GenerateList --> EndReg
+end
+
+EndReg --> Transition2
+
+subgraph Tournament Planning
+CreateDraw[[Create tournament draw]]
+SeedPlayers[Seed top-ranked players]
+ScheduleMatches[Develop match schedule]
+AssignCourts[Allocate courts and time slots]
+PublishSchedule[/Publish official schedule/]
+NotifyPlayers[/Send match notifications/]
+PrepareVenue[Prepare courts and equipment]
+UmpireAssign[Assign umpires and referees]
+ReadyCheck{Is venue ready?}
+FixIssues[Resolve logistical issues]
+PlanningComplete([ ])
+
+Transition2 --> CreateDraw
+CreateDraw --> SeedPlayers
+SeedPlayers --> ScheduleMatches
+ScheduleMatches --> AssignCourts
+AssignCourts --> PublishSchedule
+PublishSchedule --> NotifyPlayers
+NotifyPlayers --> PrepareVenue
+PrepareVenue --> UmpireAssign
+UmpireAssign --> ReadyCheck
+ReadyCheck -- Yes --> PlanningComplete
+ReadyCheck -- No --> FixIssues
+FixIssues --> PrepareVenue
+end
+
+PlanningComplete --> MatchStart
+
+subgraph Match Execution
+MatchStart[Start scheduled match]
+PlayerCheckIn[/Players check in at court/]
+VerifyIdentity{Identity verified?}
+WarmUp[Allow pre-match warm-up]
+CoinToss[Conduct coin toss]
+PlayGame[Players compete in rally scoring games]
+RecordScore[/Record points and sets/]
+InjuryCheck{Any injury?}
+MedicalTimeout[Provide medical assistance]
+ResumeMatch[Resume match play]
+DetermineWinner{Match completed?}
+AnnounceWinner[Announce match winner]
+UpdateResults[Enter results into system]
+AdvancePlayer[Advance winner to next round]
+EliminatePlayer[Eliminate losing player]
+MatchEnd([ ])
+
+MatchStart --> PlayerCheckIn
+PlayerCheckIn --> VerifyIdentity
+VerifyIdentity -- Yes --> WarmUp
+VerifyIdentity -- No --> EliminatePlayer
+WarmUp --> CoinToss
+CoinToss --> PlayGame
+PlayGame --> RecordScore
+RecordScore --> InjuryCheck
+InjuryCheck -- Yes --> MedicalTimeout
+InjuryCheck -- No --> DetermineWinner
+MedicalTimeout --> ResumeMatch
+ResumeMatch --> PlayGame
+DetermineWinner -- No --> PlayGame
+DetermineWinner -- Yes --> AnnounceWinner
+AnnounceWinner --> UpdateResults
+UpdateResults --> DBResults
+UpdateResults --> AdvancePlayer
+UpdateResults --> EliminatePlayer
+AdvancePlayer --> MatchEnd
+EliminatePlayer --> MatchEnd
+end
+
+MatchEnd --> RankingUpdate
+
+RankingUpdate[[Update player rankings]]
+RankingUpdate --> DBRankings
+DBRankings --> PublishFinal[/Publish final standings/]
+PublishFinal --> AwardCeremony[Conduct award ceremony]
+AwardCeremony --> End

@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+Consider[Consider]
+ADRDecision{ADRDecision}
+EndNoFile([EndNoFile])
+EmptyEnd([EmptyEnd])
+
+CaseDB[(CaseDB)]
+EvidenceDB[(EvidenceDB)]
+DocketDB[(DocketDB)]
+ArchiveDB[(ArchiveDB)]
+
+subgraph PreFiling[PreFiling]
+HireAttorney[HireAttorney]
+SelfRep[SelfRep]
+FeeAgreement[/FeeAgreement/]
+LegalResearch[LegalResearch]
+GatherFacts[GatherFacts]
+DraftComplaint[DraftComplaint]
+ReviewComplaint[ReviewComplaint]
+ClaimsValid{ClaimsValid}
+ReviseComplaint[ReviseComplaint]
+CalculateDamages[CalculateDamages]
+JurisdictionDecision{JurisdictionDecision}
+VenueDecision{VenueDecision}
+end
+
+subgraph FilingPhase[FilingPhase]
+PrepareSummons[PrepareSummons]
+FilingFee[/FilingFee/]
+FeeWaiverDecision{FeeWaiverDecision}
+FeeWaiverApp[FeeWaiverApp]
+ClerkReview[ClerkReview]
+FilingAccepted{FilingAccepted}
+CorrectErrors[CorrectErrors]
+CaseNumber[/CaseNumber/]
+end
+
+subgraph PostFiling[PostFiling]
+ServiceProcess[[ServiceProcess]]
+ServeDefendant[ServeDefendant]
+ServiceProof[/ServiceProof/]
+ServiceValid{ServiceValid}
+ReServe[ReServe]
+WaitResponse[WaitResponse]
+ResponseReceived{ResponseReceived}
+DefaultRequest[DefaultRequest]
+ScheduleConference[ScheduleConference]
+LitigationTrack{LitigationTrack}
+Mediation[Mediation]
+DiscoveryPlan[DiscoveryPlan]
+DiscoveryProcess[[DiscoveryProcess]]
+PretrialMotions[PretrialMotions]
+SettlementDecision{SettlementDecision}
+SettlementAgreement[SettlementAgreement]
+TrialPrep[TrialPrep]
+Trial[Trial]
+Judgment[Judgment]
+CloseCase[CloseCase]
+end
+
+End([End])
+
+Start --> Consider
+Consider --> ADRDecision
+ADRDecision -- Yes --> EndNoFile
+ADRDecision -- No --> HireAttorney
+EndNoFile --> EmptyEnd
+HireAttorney --> FeeAgreement
+HireAttorney --> CaseDB
+SelfRep --> LegalResearch
+FeeAgreement --> LegalResearch
+LegalResearch --> GatherFacts
+GatherFacts --> EvidenceDB
+GatherFacts --> DraftComplaint
+DraftComplaint --> ReviewComplaint
+ReviewComplaint --> ClaimsValid
+ClaimsValid -- No --> ReviseComplaint
+ReviseComplaint --> DraftComplaint
+ClaimsValid -- Yes --> CalculateDamages
+CalculateDamages --> JurisdictionDecision
+JurisdictionDecision -- No --> ReviseComplaint
+JurisdictionDecision -- Yes --> VenueDecision
+VenueDecision -- No --> ReviseComplaint
+VenueDecision -- Yes --> PrepareSummons
+PrepareSummons --> FilingFee
+FilingFee --> FeeWaiverDecision
+FeeWaiverDecision -- Yes --> FeeWaiverApp
+FeeWaiverDecision -- No --> ClerkReview
+FeeWaiverApp --> ClerkReview
+ClerkReview --> FilingAccepted
+FilingAccepted -- No --> CorrectErrors
+CorrectErrors --> ClerkReview
+FilingAccepted -- Yes --> CaseNumber
+CaseNumber --> DocketDB
+CaseNumber --> ServiceProcess
+ServiceProcess --> ServeDefendant
+ServeDefendant --> ServiceProof
+ServiceProof --> ServiceValid
+ServiceValid -- No --> ReServe
+ReServe --> ServeDefendant
+ServiceValid -- Yes --> WaitResponse
+WaitResponse --> ResponseReceived
+ResponseReceived -- No --> DefaultRequest
+ResponseReceived -- Yes --> ScheduleConference
+DefaultRequest --> Judgment
+ScheduleConference --> LitigationTrack
+LitigationTrack -- Standard --> DiscoveryPlan
+LitigationTrack -- Expedited --> Mediation
+Mediation --> SettlementDecision
+DiscoveryPlan --> DiscoveryProcess
+DiscoveryProcess --> PretrialMotions
+PretrialMotions --> SettlementDecision
+SettlementDecision -- Yes --> SettlementAgreement
+SettlementDecision -- No --> TrialPrep
+SettlementAgreement --> CloseCase
+TrialPrep --> Trial
+Trial --> Judgment
+Judgment --> CloseCase
+CloseCase --> ArchiveDB
+ArchiveDB --> End

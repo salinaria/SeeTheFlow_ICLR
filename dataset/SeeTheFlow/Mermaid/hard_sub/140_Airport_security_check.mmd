@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Passenger arrives at security area])
+End([Passenger proceeds to departure gate])
+Abort([ ])
+SecurityDB[(Security Watchlist Database)]
+IncidentDB[(Incident Reporting Database)]
+
+Start --> A1
+Start --> SecurityDB
+
+subgraph Document Verification Phase
+A1[Enter security queue]
+A2[/Present boarding pass and ID/]
+A3[Scan boarding pass barcode]
+A4{Is document valid?}
+A5[Manual ID inspection]
+A6{Name matches boarding pass?}
+A7[[Verify passenger record]]
+A8[Access control granted]
+A9[Access denied]
+A10[/Capture ID data/]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- Yes --> A7
+A4 -- No --> A5
+A5 --> A6
+A6 -- Yes --> A7
+A6 -- No --> A9
+A7 --> A10
+A10 --> SecurityDB
+A7 -- Verified --> A8
+A9 -- Escalate --> IncidentDB
+A9 --> Abort
+
+subgraph Preparation and Divestment
+B1[Enter divestment area]
+B2[Place carry on items in trays]
+B3[/Remove electronics and liquids/]
+B4[Remove shoes and belt]
+B5{Any restricted item declared?}
+B6[Secondary bag tag applied]
+B7[Proceed to screening lane]
+B8[[Assist passenger preparation]]
+end
+
+A8 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B6
+B5 -- No --> B7
+B6 --> B7
+B3 -- Needs help --> B8
+B8 --> B4
+
+subgraph Screening and Inspection
+C1[Walk through metal detector]
+C2{Alarm triggered?}
+C3[Advanced imaging scan]
+C4{Imaging anomaly detected?}
+C5[Perform pat down inspection]
+C6[/X ray carry on baggage/]
+C7{Suspicious object detected?}
+C8[Manual bag inspection]
+C9[Confiscate prohibited item]
+C10[Clear passenger]
+C11[[Call security supervisor]]
+C12[Document incident report]
+end
+
+B7 --> C1
+C1 --> C2
+C2 -- No --> C6
+C2 -- Yes --> C3
+C3 --> C4
+C4 -- No --> C6
+C4 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C10
+C7 -- Yes --> C8
+C8 --> C9
+C9 --> C11
+C11 --> C12
+C12 --> IncidentDB
+C9 -- Item retained --> C10
+
+C10 -- Cleared --> End
+C12 -- Severe threat --> Abort
+SecurityDB -- Watchlist match --> C11
+IncidentDB --> Abort

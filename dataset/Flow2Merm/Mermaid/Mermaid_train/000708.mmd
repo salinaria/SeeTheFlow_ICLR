@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive input number `N`"/]
+    B --> C["Initialize `SumOfPrimeDivisors` array with 0"]
+    C --> D{"Loop `i` from 2 to `N`"}
+    D -->|"For each `i`"| E{"Check if `SumOfPrimeDivisors[i]` is 0"}
+    E -->|"Yes"| F["Loop `j` from `i` to `N` with step `i`"]
+    F --> G["Add `i` to `SumOfPrimeDivisors[j]`"]
+    G --> H{"End of `j` loop"}
+    H --> F
+    H --> D
+    E -->|"No"| I{"End of `i` loop"}
+    I --> D
+    I --> J[/"Retrieve `SumOfPrimeDivisors[N]`"/]
+    J --> K(["End"])

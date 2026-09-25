@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+WeatherDB[(WeatherDB)]
+CareLog[(CareLog)]
+
+Start --> TriggerCheck
+TriggerCheck{TriggerCheck}
+TriggerCheck -- No --> End
+TriggerCheck -- Yes --> Pause
+Pause --> WeatherReview
+
+subgraph Assessment Phase
+    WeatherReview[/WeatherReview/]
+    SoilCheck[/SoilCheck/]
+    PlantType[PlantType]
+    GrowthStage[GrowthStage]
+    SunExposure[SunExposure]
+    DrainageCheck{DrainageCheck}
+    MoistureDecision{MoistureDecision}
+end
+
+WeatherReview --> SoilCheck
+SoilCheck --> MoistureDecision
+MoistureDecision -- Yes --> LogSkip
+MoistureDecision -- No --> PlantType
+PlantType --> GrowthStage
+GrowthStage --> SunExposure
+SunExposure --> DrainageCheck
+DrainageCheck -- No --> ImproveDrainage
+DrainageCheck -- Yes --> WaterPlanning
+
+ImproveDrainage[ImproveDrainage]
+ImproveDrainage --> WaterPlanning
+
+subgraph Planning Phase
+    WaterPlanning[WaterPlanning]
+    MethodSelect{MethodSelect}
+    CanOption[CanOption]
+    HoseOption[HoseOption]
+    DripOption[DripOption]
+    ScheduleAdjust[ScheduleAdjust]
+end
+
+WaterPlanning --> MethodSelect
+MethodSelect -- Manual --> CanOption
+MethodSelect -- Hose --> HoseOption
+MethodSelect -- Automated --> DripOption
+CanOption --> ScheduleAdjust
+HoseOption --> ScheduleAdjust
+DripOption --> ScheduleAdjust
+ScheduleAdjust --> ExecutionReady
+
+ExecutionReady[[ExecutionReady]]
+
+subgraph Execution Phase
+    PositionPlant[PositionPlant]
+    ApplyWater[ApplyWater]
+    AvoidLeaves[AvoidLeaves]
+    MonitorAbsorption{MonitorAbsorption}
+    ReduceFlow[ReduceFlow]
+    StopFlow[StopFlow]
+    CleanTools[CleanTools]
+end
+
+ExecutionReady --> PositionPlant
+PositionPlant --> ApplyWater
+ApplyWater --> AvoidLeaves
+AvoidLeaves --> MonitorAbsorption
+MonitorAbsorption -- No --> ReduceFlow
+ReduceFlow --> ApplyWater
+MonitorAbsorption -- Yes --> StopFlow
+StopFlow --> CleanTools
+
+LogSkip[LogSkip]
+CleanTools --> RecordCare
+RecordCare[/RecordCare/]
+
+RecordCare -- Save --> CareLog
+WeatherReview -- Store data --> WeatherDB
+LogSkip -- Update log --> CareLog
+
+RecordCare --> FinalCheck
+FinalCheck{FinalCheck}
+FinalCheck -- Yes --> ExtraCare
+FinalCheck -- No --> End
+
+ExtraCare[[ExtraCare]]
+ExtraCare --> End

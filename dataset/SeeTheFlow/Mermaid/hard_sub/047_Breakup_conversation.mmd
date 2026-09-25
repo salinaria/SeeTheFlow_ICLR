@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Conversation need identified])
+EmotionalState[(Emotional State Log)]
+PastAttempts[(Relationship History)]
+EndProcess([Emotional Closure Reached])
+Abort([Conversation Postponed])
+PauseNode([ ])
+
+Start --> EmotionalState
+Start --> PastAttempts
+EmotionalState -- Review feelings --> SelfReflect[Reflect on personal reasons]
+PastAttempts --> SelfReflect
+SelfReflect --> DecideIntent{Is breakup decision firm?}
+DecideIntent -- No --> Abort
+DecideIntent -- Yes --> PrepareTalk[Prepare key points]
+
+subgraph Preparation Phase
+    PrepareTalk --> ChooseSetting[Select private location]
+    ChooseSetting --> TimingCheck{Is timing appropriate?}
+    TimingCheck -- No --> Reschedule[Adjust timing respectfully]
+    TimingCheck -- Yes --> PlanMessage[Clarify main message]
+    Reschedule --> PlanMessage
+    PlanMessage --> AnticipateReaction[Anticipate possible reactions]
+    AnticipateReaction --> SafetyAssess{Any safety concerns?}
+    SafetyAssess -- Yes --> SafetyPlan[[Create safety plan]]
+    SafetyAssess -- No --> EmotionalPrep[Regulate emotions before meeting]
+    SafetyPlan --> EmotionalPrep
+    EmotionalPrep --> ConfirmMeeting[/Confirm meeting time/]
+end
+
+ConfirmMeeting --> PauseNode
+PauseNode --> BeginConversation([Conversation begins])
+
+subgraph Opening Dialogue
+    BeginConversation --> StateIntent[State intention clearly]
+    StateIntent --> UseILanguage[Use I statements]
+    UseILanguage --> ObserveReaction{Partner reaction type?}
+    ObserveReaction -- Calm --> ContinueExplain[Explain reasons calmly]
+    ObserveReaction -- Angry --> Deescalate[De-escalate tone]
+    ObserveReaction -- Sad --> OfferEmpathy[Show empathy]
+    Deescalate --> ContinueExplain
+    OfferEmpathy --> ContinueExplain
+    ContinueExplain --> AvoidBlame[Avoid blame language]
+    AvoidBlame --> CheckUnderstanding{Do they understand message?}
+    CheckUnderstanding -- No --> ClarifyMessage[Clarify without contradiction]
+    CheckUnderstanding -- Yes --> AcknowledgeFeelings[Validate emotions]
+    ClarifyMessage --> AcknowledgeFeelings
+end
+
+AcknowledgeFeelings --> DecisionPoint{Is reconciliation requested?}
+
+subgraph Boundary Setting
+    DecisionPoint -- Yes --> ReaffirmDecision[Reaffirm final decision]
+    DecisionPoint -- No --> DiscussLogistics[Discuss separation logistics]
+    ReaffirmDecision --> SetBoundaries[Define future contact rules]
+    DiscussLogistics --> SetBoundaries
+    SetBoundaries --> PropertyReturn[Arrange exchange of belongings]
+    PropertyReturn --> SocialCircle[Inform mutual friends plan]
+    SocialCircle --> DigitalUpdate[/Update relationship status/]
+    DigitalUpdate --> SupportSuggest[Suggest support resources]
+end
+
+SupportSuggest --> EmotionalState
+SupportSuggest --> ClosingWords[Offer respectful closing words]
+ClosingWords --> EndConversation([Conversation ends])
+
+EndConversation --> SelfCare[[Initiate self care routine]]
+SelfCare --> ReflectLearn[Document lessons learned]
+ReflectLearn --> EndProcess

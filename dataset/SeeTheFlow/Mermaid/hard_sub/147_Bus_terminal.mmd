@@ -1,0 +1,126 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Bus Terminal Operations Begin])
+End([Operations Closed for the Day])
+Emergency([ ])
+CityTransportSystem[(City Transport Database)]
+PaymentGateway[(Payment Gateway)]
+MaintenanceSystem[(Maintenance Records)]
+SecurityAlert[[Emergency Response Procedure]]
+
+Start --> A1
+A12 --> CityTransportSystem
+B7 --> PaymentGateway
+C6 --> MaintenanceSystem
+D5 -- Critical --> SecurityAlert
+SecurityAlert --> Emergency
+Emergency --> End
+
+%% Passenger Entry & Ticketing
+subgraph Passenger Entry and Ticketing
+A1[Passengers arrive at the terminal entrance]
+A2[/Display schedules and route information/]
+A3{Ticket already purchased?}
+A4[Purchase ticket at counter]
+A5[Use self-service ticket machine]
+A6[/Collect passenger details and payment/]
+A7[Issue printed or digital ticket]
+A8{Payment successful?}
+A9[Provide receipt]
+A10[Direct passenger to waiting area]
+A11[Handle payment failure]
+A12[[Validate ticket QR code]]
+A13{Valid ticket?}
+A14[Grant access to boarding zone]
+A15[Redirect to ticketing support desk]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A12
+A3 -- No --> A4
+A4 --> A6
+A5 --> A6
+A6 --> A8
+A8 -- Success --> A7
+A8 -- Failure --> A11
+A7 --> A9
+A9 --> A10
+A12 --> A13
+A13 -- Valid --> A14
+A13 -- Invalid --> A15
+A11 --> A4
+A10 --> B1
+A14 --> B1
+
+%% Bus Operations & Boarding
+subgraph Bus Operations and Boarding
+B1[Monitor platform assignments]
+B2[/Announce departures and arrivals/]
+B3{Bus arrived at platform?}
+B4[Coordinate bus parking]
+B5[Open luggage compartment]
+B6[Assist passengers with boarding]
+B7[/Scan tickets at boarding gate/]
+B8{All passengers boarded?}
+B9[Close bus doors]
+B10[Update departure time in system]
+B11[Dispatch bus from terminal]
+B12[Log departure record]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B1
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B6
+B9 --> B10
+B10 --> B11
+B11 --> B12
+B12 --> CityTransportSystem
+
+%% Facility Management & Support
+subgraph Facility Management and Support
+C1[Maintain cleanliness of terminal]
+C2[Inspect restrooms and waiting halls]
+C3[Monitor security cameras]
+C4{Security issue detected?}
+C5[Notify on-site security team]
+C6[Log maintenance activity]
+C7{Equipment malfunction?}
+C8[Dispatch technician]
+C9[[Repair equipment]]
+C10[Confirm operational status]
+D1[Manage lost and found desk]
+D2[/Record lost item details/]
+D3{Item claimed?}
+D4[Verify claimant identity]
+D5[Escalate unresolved issue]
+end
+
+B11 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C7
+C5 --> D5
+C7 -- Yes --> C8
+C7 -- No --> D1
+C8 --> C9
+C9 --> C10
+C10 --> C6
+D1 --> D2
+D2 --> D3
+D3 -- Yes --> D4
+D3 -- No --> D5
+D4 --> C6
+C6 --> MaintenanceSystem
+
+B12 --> End

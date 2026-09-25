@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Begin Reading Routine])
+End([Sleep or Finish])
+Pause([ ])
+LibraryDB[(Personal Library)]
+SleepTrigger([Feeling Sleepy or Session Complete])
+
+Start --> PrepDecision
+
+PrepDecision{Is the bedroom environment comfortable?}
+
+PrepDecision -- No --> AdjustEnv
+PrepDecision -- Yes --> SelectBook
+
+AdjustEnv[Adjust lighting, pillows, and room temperature]
+AdjustEnv --> Pause
+Pause --> SelectBook
+
+SelectBook[/Choose a book or digital device/]
+SelectBook --> LibraryDB
+LibraryDB -- Retrieve title --> PositionBed
+
+subgraph Preparation Phase
+PositionBed[Get into a comfortable reading position]
+CheckLighting{Is lighting adequate?}
+TuneLighting[Optimize bedside lamp brightness]
+PositionBed --> CheckLighting
+CheckLighting -- No --> TuneLighting
+CheckLighting -- Yes --> ReadyToRead
+TuneLighting --> ReadyToRead
+ReadyToRead[[Confirm readiness to begin reading]]
+end
+
+ReadyToRead --> OpenBook
+
+subgraph Reading Session
+OpenBook[Open the book to the desired page]
+ReadContent[Engage with the written content attentively]
+ComprehensionCheck{Understand the material?}
+RereadSection[Re-read unclear paragraph]
+Annotate[/Highlight or take brief notes/]
+OpenBook --> ReadContent
+ReadContent --> ComprehensionCheck
+ComprehensionCheck -- No --> RereadSection
+ComprehensionCheck -- Yes --> Annotate
+RereadSection --> ReadContent
+Annotate --> ContinueDecision
+ContinueDecision{Continue reading?}
+ContinueDecision -- Yes --> ReadContent
+end
+
+ContinueDecision -- No --> SleepTrigger
+
+subgraph Closure
+BookmarkPage[Place bookmark or save digital progress]
+TurnOffLight[Switch off bedside lamp]
+StoreBook[Place book on nightstand]
+BookmarkPage --> TurnOffLight
+TurnOffLight --> StoreBook
+end
+
+SleepTrigger -- Triggered --> BookmarkPage
+StoreBook --> End

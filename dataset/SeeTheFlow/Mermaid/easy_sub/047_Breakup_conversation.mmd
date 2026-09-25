@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([ ])
+HistoryDB[(Shared Memories Archive)]
+SupportDB[(Support Network List)]
+
+Start --> PrepareIntent
+PrepareIntent[Clarify reasons for ending the relationship]
+PrepareIntent --> ChooseSetting
+
+subgraph Preparation Phase
+ChooseSetting[Select private and respectful location]
+ChooseSetting --> TimingCheck{Is this an appropriate time?}
+
+TimingCheck -- No --> Reschedule[/Propose alternative time/]
+Reschedule --> Pause
+Pause --> ChooseSetting
+
+TimingCheck -- Yes --> EmotionalReadiness[Assess emotional readiness]
+EmotionalReadiness --> ReadyDecision{Ready to proceed?}
+
+ReadyDecision -- No --> SeekSupport[[Consult trusted friend or counselor]]
+SeekSupport --> EmotionalReadiness
+ReadyDecision -- Yes --> OpenConversation
+end
+
+OpenConversation[State intention to talk honestly]
+OpenConversation --> subgraph Dialogue Phase
+
+subgraph Dialogue Phase
+ExpressFeelings[Explain feelings clearly and calmly]
+ExpressFeelings --> AvoidBlame[Use respectful language]
+
+AvoidBlame --> PartnerReaction{Partner reaction type?}
+
+PartnerReaction -- Calm --> DiscussLogistics[Discuss next practical steps]
+PartnerReaction -- Angry --> Deescalate[[Apply de-escalation techniques]]
+Deescalate --> DiscussLogistics
+PartnerReaction -- Emotional --> ProvideSpace[Allow time for emotions]
+ProvideSpace --> DiscussLogistics
+
+DiscussLogistics --> ClosureCheck{Is mutual closure achieved?}
+ClosureCheck -- No --> ClarifyPoints[Clarify misunderstandings]
+ClarifyPoints --> ClosureCheck
+ClosureCheck -- Yes --> EndTalk[/Acknowledge relationship ending/]
+end
+
+EndTalk --> PostConversation
+PostConversation[Separate belongings and accounts]
+PostConversation --> UpdateRecords[/Update shared commitments/]
+UpdateRecords --> HistoryDB
+PostConversation --> InformNetwork[Notify close contacts if necessary]
+InformNetwork --> SupportDB
+
+HistoryDB --> Reflection[[Personal reflection process]]
+SupportDB --> Reflection
+Reflection --> HealingPlan[Create personal recovery plan]
+HealingPlan --> End

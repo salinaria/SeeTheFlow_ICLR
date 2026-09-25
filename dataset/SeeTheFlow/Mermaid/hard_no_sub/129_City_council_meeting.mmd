@@ -1,0 +1,102 @@
+flowchart TD
+A([City Council Meeting Begins])
+B([ ])
+C[Publish meeting agenda to public portal]
+D[/Receive citizen registration requests/]
+E{Quorum present?}
+F[Call meeting to order]
+G[Reschedule session]
+H[[Verify attendance and roles]] 
+I[(Council Member Database)]
+J[Approve previous meeting minutes]
+K{Minutes approved?}
+L[Revise minutes based on feedback]
+M[Adopt meeting agenda]
+N{Agenda amendments proposed?}
+O[Vote on agenda amendments]
+P[Confirm final agenda]
+Q[/Public comments intake/]
+R{Public comment time exceeded?}
+S[Close public comment period]
+T[Department reports presentation]
+U[[Financial review process]]
+V[(Budget Records)]
+W{Budget adjustments required?}
+X[Draft budget amendment proposal]
+Y[Legal compliance review]
+Z{Legal issues identified?}
+AA[Revise proposal per legal guidance]
+AB[Submit proposal for council vote]
+AC{Proposal approved?}
+AD[Implement approved policy]
+AE[Notify relevant departments]
+AF[/Publish decisions to city website/]
+AG[(Archival Records)]
+AH[Schedule follow-up actions]
+AI{Emergency motion raised?}
+AJ[Discuss emergency motion]
+AK{Emergency approved?}
+AL[Execute emergency action]
+AM[Record meeting minutes]
+AN[[Audit and compliance logging]]
+AO[(Audit Log Database)]
+AP[Prepare summary report]
+AQ[/Distribute summary to stakeholders/]
+AR{Meeting adjourned?}
+AS[Close meeting formally]
+AT([Meeting Ends])
+
+A --> B
+B --> C
+C --> D
+D --> H
+H --> I
+H --> E
+E -- Yes --> F
+E -- No --> G
+G --> AT
+F --> J
+J --> K
+K -- No --> L
+L --> J
+K -- Yes --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> P
+P --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> Q
+S --> T
+T --> U
+U --> V
+U --> W
+W -- Yes --> X
+W -- No --> Y
+X --> Y
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AB
+AA --> AB
+AB --> AC
+AC -- Approved --> AD
+AC -- Rejected --> AH
+AD --> AE
+AE --> AF
+AF --> AG
+AD --> AI
+AI -- Yes --> AJ
+AI -- No --> AM
+AJ --> AK
+AK -- Approved --> AL
+AK -- Denied --> AM
+AL --> AM
+AM --> AN
+AN --> AO
+AN --> AP
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AI
+AS --> AT

@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Graduation Ceremony Begins])
+End([Ceremony Concludes])
+Transition([ ])
+Records[(Graduate Records Database)]
+
+Start --> CheckWeather
+Start -- Event day arrives --> GuestArrival
+
+CheckWeather{Is weather suitable?}
+CheckWeather -- No --> ActivateIndoorPlan
+CheckWeather -- Yes --> VenueSetup
+
+ActivateIndoorPlan[[Execute Indoor Contingency Plan]]
+ActivateIndoorPlan --> VenueSetup
+
+subgraph Pre-Ceremony Preparation
+    VenueSetup[Prepare stage, seating, and audio systems]
+    TechCheck[[Run full technical rehearsal]]
+    ConfirmGraduates[/Verify final graduate list/]
+    PrintPrograms[Print event programs]
+    ArrangeSecurity[Coordinate security and crowd control]
+end
+
+VenueSetup --> TechCheck
+TechCheck -- Systems ready --> ConfirmGraduates
+TechCheck -- Issues found --> TechFix
+TechFix[Resolve technical issues]
+TechFix --> TechCheck
+ConfirmGraduates --> Records
+ConfirmGraduates -- Verified --> PrintPrograms
+PrintPrograms --> ArrangeSecurity
+ArrangeSecurity --> Transition
+
+Transition --> GuestArrival
+
+subgraph Guest Management
+    GuestArrival[Guests arrive and proceed to registration]
+    RegistrationDesk[/Check in graduates and guests/]
+    ProvideGowns[Distribute gowns and caps]
+    SeatingGuidance[Guide attendees to designated seats]
+end
+
+GuestArrival --> RegistrationDesk
+RegistrationDesk -- Confirmed --> ProvideGowns
+RegistrationDesk -- Not found --> HelpDesk
+HelpDesk[Resolve registration issues]
+HelpDesk --> RegistrationDesk
+ProvideGowns --> SeatingGuidance
+SeatingGuidance --> OpeningProcession
+
+subgraph Main Ceremony
+    OpeningProcession[Academic procession enters the venue]
+    WelcomeSpeech[Deliver welcome address]
+    AwardDegrees[[Award degrees to graduates]]
+    NameAnnouncement[/Announce each graduate name/]
+    DegreeConfirmation{Degree requirements completed?}
+    ClosingSpeech[Deliver closing remarks]
+end
+
+OpeningProcession --> WelcomeSpeech
+WelcomeSpeech --> AwardDegrees
+AwardDegrees --> NameAnnouncement
+NameAnnouncement --> DegreeConfirmation
+DegreeConfirmation -- Yes --> HandoverDiploma
+DegreeConfirmation -- No --> HoldDiploma
+HandoverDiploma[Present diploma on stage]
+HoldDiploma[Mark diploma for follow-up]
+HandoverDiploma --> NextGraduate
+HoldDiploma --> NextGraduate
+NextGraduate{More graduates remaining?}
+NextGraduate -- Yes --> NameAnnouncement
+NextGraduate -- No --> ClosingSpeech
+ClosingSpeech --> End

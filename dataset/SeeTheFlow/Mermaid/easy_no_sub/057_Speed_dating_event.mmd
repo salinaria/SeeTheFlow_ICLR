@@ -1,0 +1,42 @@
+flowchart TD
+    A([Event Planning Begins])
+    B[Define event concept and target audience]
+    C[/Collect participant registrations/]
+    D[(Participant Database)]
+    E{Is registration complete?}
+    F[Send confirmation emails]
+    G[[Arrange venue and logistics]]
+    H[/Generate matching schedule/]
+    I[(Match Records)]
+    J{Are participants balanced by preference?}
+    K[Adjust pairings manually]
+    L([ ])
+    M[Host welcome briefing]
+    N[Conduct timed dating rounds]
+    O{Mutual interest expressed?}
+    P[/Collect match cards/]
+    Q[(Final Matches)]
+    R[Notify matched participants]
+    S([Event Closed])
+
+    A --> B
+    B --> C
+    C -- Store data --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> C
+    F --> G
+    G --> H
+    H -- Save schedule --> I
+    I --> J
+    J -- No --> K
+    J -- Yes --> L
+    K --> H
+    L --> M
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> N
+    P -- Record results --> Q
+    Q --> R
+    R --> S

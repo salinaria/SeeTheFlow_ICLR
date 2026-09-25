@@ -1,0 +1,94 @@
+flowchart TD
+
+A([Client initiates legal consultation])
+B[/Client submits inquiry form/]
+C[Capture basic client information]
+D[(Client Database)]
+E{Is the matter within firm scope?}
+F[Send polite decline message]
+G([End consultation process])
+H[Schedule initial consultation]
+I[/Send appointment confirmation/]
+J[Prepare conflict check request]
+K[(Conflict Database)]
+L{Conflict of interest found?}
+M[Notify client about conflict]
+N([ ])
+O[Open preliminary case file]
+P[(Case Management System)]
+Q[Conduct initial consultation meeting]
+R[/Collect supporting documents/]
+S[(Document Repository)]
+T{Are documents sufficient?}
+U[Request additional information]
+V[Clarify client objectives and expectations]
+W{Is urgent action required?}
+X[Initiate emergency legal measures]
+Y[Perform detailed legal research]
+Z[[Legal Research Module]]
+AA[Analyze risks and potential outcomes]
+AB[Develop strategic options]
+AC[/Present strategy to client/]
+AD{Client approves strategy?}
+AE[Revise proposed strategy]
+AF[Prepare engagement agreement]
+AG[/Send engagement letter for signature/]
+AH{Agreement signed?}
+AI[Archive consultation notes]
+AJ[(Billing System)]
+AK[Generate initial invoice]
+AL[/Receive payment confirmation/]
+AM{Payment received?}
+AN[Activate full legal representation]
+AO[[Litigation or Advisory Process]]
+AP([Formal representation begins])
+AQ([Consultation closed without engagement])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+E -- Yes --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L -- Yes --> M
+M --> N
+N --> G
+L -- No --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- No --> U
+U --> R
+T -- Yes --> V
+V --> W
+W -- Yes --> X
+W -- No --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AB
+AD -- Yes --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AQ
+AH -- Yes --> AK
+AK --> AJ
+AJ --> AL
+AL --> AM
+AM -- No --> AQ
+AM -- Yes --> AN
+AN --> AO
+AO --> AP
+AI --> AQ
+Q -- Notes recorded --> AI

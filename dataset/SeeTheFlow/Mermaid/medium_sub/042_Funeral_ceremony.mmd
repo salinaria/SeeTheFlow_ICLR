@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Funeral Need Identified])
+End([Ceremony Completed])
+Transition([ ])
+Records[(Funeral Records Database)]
+
+Start -->|Notification received| A1
+A1 --> A2
+A2 -->|Verify details| A3
+A3 -->|Yes| B1
+A3 -->|No| A4
+A4 -->|Update information| A3
+B4 --> Records
+F6 -->|Archive file| Records
+F8 --> End
+
+subgraph Initial Arrangements
+A1[Receive death notification and family contact]
+A2[Collect vital information]
+A3{Is documentation complete?}
+A4[Request missing certificates]
+A5[/Gather legal documents/]
+A6[[Register death with authorities]]
+end
+
+A2 --> A5
+A5 --> A6
+A6 -->|Registration confirmed| B1
+
+subgraph Planning and Coordination
+B1[Meet with family to discuss wishes]
+B2[Select burial or cremation]
+B3{Burial or cremation?}
+B4[/Reserve cemetery plot or crematorium/]
+B5[Choose date and venue]
+B6[Coordinate clergy or officiant]
+B7[[Prepare obituary notice]]
+B8[/Publish obituary/]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -->|Burial| B4
+B3 -->|Cremation| B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -->|Announcement published| C1
+
+subgraph Ceremony Preparation
+C1[Prepare the body respectfully]
+C2[[Embalming and dressing]]
+C3{Open casket requested?}
+C4[Arrange viewing schedule]
+C5[Design floral arrangements]
+C6[/Order flowers and memorial items/]
+C7[Prepare music and readings]
+C8[[Print service programs]]
+end
+
+C1 --> C2
+C2 --> C3
+C3 -->|Yes| C4
+C3 -->|No| C5
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -->|Materials ready| D1
+
+subgraph Ceremony and Closure
+D1[Welcome attendees]
+D2[Conduct religious or secular service]
+D3[Deliver eulogy and tributes]
+D4{Procession to final resting place?}
+D5[Graveside or committal service]
+D6[Perform cremation procedure]
+D7[Offer condolences to family]
+D8[/Collect payments and signatures/]
+D9[[Provide grief support resources]]
+end
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -->|Yes| D5
+D4 -->|No| D6
+D5 --> D7
+D6 --> D7
+D7 --> D8
+D8 -->|Documents finalized| D9
+D9 --> Transition
+Transition --> F6
+
+F6[Close administrative tasks]
+F8([Family departs with support])

@@ -1,0 +1,92 @@
+graph BT
+    N0([Mission Planning])
+    N1(Rocket Stage Separation)
+    N2([Data Transmission])
+    N3[Component Recovery]
+    N4(Aircraft Manufacturing)
+    N5([Payload Integration])
+    N6[Engine Overhaul]
+    N7(Structural Analysis)
+    N8[[Flight Crew Training]]
+    N9[(Spacecraft Telemetry Analysis)]
+    N10[(Launch Execution)]
+    N11[Propulsion Testing]
+    N12[(Re_entry Vehicle Design)]
+    N13([Flight Simulation])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Thermal Shield Testing
+        nest0_0[(Airframe Assembly)]
+        nest0_1[[Ground Station Coordination]]
+    end
+    N0 -.-> |forecasts| N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 -.-> |optimizes| N4
+    N4 -.-> |communicates| N5
+    N5 --> N6
+    N6 --> N7
+    N7 --> N8
+    N8 -.-> N9
+    N9 -.-> N10
+    N10 -.-> N11
+    N11 --> N12
+    N12 --> N13
+    nest0_0 --> nest0_1
+    N4 --> nest0_0
+    nest0_1 --> N8
+    N8 -.-> S0
+    S0 --> |tests| N10
+    S0 -.-> N12
+    N5 --> |operates| M0
+    N6 --> M0
+    M0 --> N12
+    N2 -.-> |tracks| M1
+    N5 -.-> |repairs| M1
+    M1 --> N8
+    style N0 fill:#D7CCC8,stroke:#795548
+    style N1 fill:#D7CCC8,stroke:#795548
+    style N2 fill:#D7CCC8,stroke:#795548
+    style N3 fill:#E0F7FA,stroke:#00BCD4
+    style N4 fill:#E8EAF6,stroke:#7986CB
+    style N5 fill:#E8EAF6,stroke:#7986CB
+    style N6 fill:#D7CCC8,stroke:#795548
+    style N7 fill:#E0F7FA,stroke:#00BCD4
+    style N8 fill:#E8EAF6,stroke:#7986CB
+    style N9 fill:#D7CCC8,stroke:#795548
+    style N10 fill:#D7CCC8,stroke:#795548
+    style N11 fill:#E8EAF6,stroke:#7986CB
+    style N12 fill:#E0F7FA,stroke:#00BCD4
+    style N13 fill:#E8EAF6,stroke:#7986CB
+    style S0 fill:#D7CCC8,stroke:#795548
+    style M0 fill:#D7CCC8,stroke:#795548
+    style M1 fill:#E8EAF6,stroke:#7986CB
+    style nest0_0 fill:#D7CCC8,stroke:#795548
+    style nest0_1 fill:#E8EAF6,stroke:#7986CB
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#795548,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#795548,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#795548,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#795548,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#795548,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#7986CB,stroke-width:2px,fill:none;

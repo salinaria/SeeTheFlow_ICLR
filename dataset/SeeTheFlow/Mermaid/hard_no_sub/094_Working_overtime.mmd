@@ -1,0 +1,102 @@
+flowchart TD
+A([Overtime Need Identified])
+B[Employee recognizes workload exceeds schedule]
+C{Is overtime necessary?}
+D[Adjust task priorities]
+E([End Without Overtime])
+F[Notify direct supervisor]
+G{Supervisor available?}
+H[Schedule discussion meeting]
+I[Send overtime request email]
+J[/Submit overtime justification form/]
+K[Review workload details]
+L{Budget available?}
+M[Check department overtime budget]
+N[(Budget Database)]
+O{Policy compliance confirmed?}
+P[Review company overtime policy]
+Q[[HR Policy Guidance]]
+R{Health and safety risk?}
+S[Assess employee fatigue level]
+T[Reject overtime request]
+U[Approve overtime request]
+V[/Record approval in HR system/]
+W[(HR System Database)]
+X[Update project timeline]
+Y[Notify payroll department]
+Z[(Payroll Database)]
+AA[Employee performs overtime work]
+AB[Track actual hours worked]
+AC[/Submit timesheet entry/]
+AD{Timesheet accurate?}
+AE[Correct timesheet errors]
+AF[[Payroll Processing]]
+AG{Payroll processed successfully?}
+AH[Issue overtime payment]
+AI[/Generate payslip/]
+AJ([Overtime Completed])
+AK([ ])
+AL[Manager documents decision rationale]
+AM[Archive approval records]
+AN[(Document Repository)]
+AO{Employee exceeds legal hour limits?}
+AP[Escalate to compliance officer]
+AQ[[Compliance Review]]
+AR{Compliance approved?}
+AS[Adjust overtime hours]
+AT[Confirm final payment details]
+
+A --> B
+B --> C
+C -- No --> D
+D --> E
+C -- Yes --> F
+F --> G
+G -- Yes --> H
+G -- No --> I
+H --> J
+I --> J
+J --> K
+K --> L
+L -- Check records --> M
+M --> N
+N --> L
+L -- No --> T
+L -- Yes --> O
+O -- Review policy --> P
+P --> Q
+Q --> O
+O -- Non-compliant --> T
+O -- Compliant --> R
+R -- Risk identified --> S
+S --> AO
+AO -- Exceeds limit --> AP
+AP --> AQ
+AQ --> AR
+AR -- Rejected --> T
+AR -- Approved --> U
+AO -- Within limit --> U
+R -- No risk --> U
+T --> AL
+AL --> AM
+AM --> AN
+AN --> E
+U --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AC
+AD -- Yes --> AF
+AF --> AG
+AG -- Error --> AT
+AT --> AF
+AG -- Success --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK

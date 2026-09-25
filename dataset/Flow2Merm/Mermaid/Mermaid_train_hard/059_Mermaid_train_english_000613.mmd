@@ -1,0 +1,37 @@
+flowchart TD
+    A(["Start"]) --> B["Identify the type of donation"]
+    B --> C{"Donation to candidate's campaign?"}
+    C -->|"Yes"| D["Direct donation to campaign"]
+    D --> E[/"Contribution limit $2,700"/]
+    E --> F["Record donation for election"]
+    F --> G(["End Direct Donation"])
+    C -->|"No"| H{"Donation to candidate's PAC?"}
+    H -->|"Yes"| I["Donating to candidate's PAC"]
+    I --> J[/"Contribution limit $5,000"/]
+    J --> K["Record donation for year"]
+    K --> L(["End PAC Donation"])
+    H -->|"No"| M{"Donation to party?"}
+    M -->|"Yes"| N["Donating to a party"]
+    N --> O[/"Contribution limits to parties"/]
+    O --> P["Record donation for year"]
+    P --> Q(["End Party Donation"])
+    M -->|"No"| R{"Donation to super-PAC?"}
+    R -->|"Yes"| S["Donating to super-PAC"]
+    S --> T[/"No contribution limits"/]
+    T --> U["Record unlimited donation"]
+    U --> V(["End Super-PAC Donation"])
+    R -->|"No"| W(["End No Other Options"])
+    C --> X{"Primary election close?"}
+    X -->|"Yes"| Y["Time donation for primary"]
+    Y --> Z[/"Maximize primary donation"/]
+    Z --> AA(["End Timing Primary Donation"])
+    X -->|"No"| AB{"General election close?"}
+    AB -->|"Yes"| AC["Time donation for general"]
+    AC --> AD[/"Maximize general donation"/]
+    AD --> AE(["End Timing General Donation"])
+    AB -->|"No"| AF(["End No Specific Timing"])
+    B --> AG["Choose method of donation"]
+    AG --> AH["Disclosure of donor information"]
+    AH --> AI[/"Disclose address & profession"/]
+    AI --> AJ["Record donor's personal info"]
+    AJ --> AK(["End Disclosure Process"])

@@ -1,0 +1,116 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Customer Enters Store or Website])
+End([Sale Completed Successfully])
+ExitEmpty([ ])
+CustomerDB[(Customer Database)]
+InventoryDB[(Inventory Database)]
+SalesDB[(Sales Records Database)]
+SupplierDB[(Supplier Database)]
+
+Start --> BrowseStore
+
+%% In-Store Operations
+subgraph InStoreOperations [In-Store Shopping Experience]
+
+BrowseStore[Browse toy aisles and displays]
+AssistCustomer[[Provide product assistance]]
+ProductInquiry[/Ask about product availability/]
+CheckStock{Item available in store?}
+OfferAlternatives[Suggest similar toys]
+AddToCart[Add item to physical cart]
+ProceedToCheckout[Go to checkout counter]
+ApplyDiscount[/Scan loyalty card or coupon/]
+DiscountValid{Is discount valid?}
+ProcessPayment[[Process in-store payment]]
+PaymentMethod{Select payment method}
+PrintReceipt[Print physical receipt]
+GiftWrapOption{Gift wrapping requested?}
+WrapGift[Wrap the toy as a gift]
+
+BrowseStore --> ProductInquiry
+ProductInquiry --> AssistCustomer
+AssistCustomer --> CheckStock
+CheckStock -- No --> OfferAlternatives
+OfferAlternatives --> BrowseStore
+CheckStock -- Yes --> AddToCart
+AddToCart --> ProceedToCheckout
+ProceedToCheckout --> ApplyDiscount
+ApplyDiscount --> DiscountValid
+DiscountValid -- Invalid --> ProcessPayment
+DiscountValid -- Valid --> ProcessPayment
+ProcessPayment --> PaymentMethod
+PaymentMethod -- Card --> PrintReceipt
+PaymentMethod -- Cash --> PrintReceipt
+PrintReceipt --> GiftWrapOption
+GiftWrapOption -- Yes --> WrapGift
+GiftWrapOption -- No --> UpdateSales
+WrapGift --> UpdateSales
+
+end
+
+%% Online Sales Channel
+subgraph OnlineStore [Online Shopping Process]
+
+BrowseOnline[Browse online catalog]
+SearchToy[/Search for specific toy/]
+ViewDetails[View product details and reviews]
+AddToOnlineCart[Add item to online cart]
+ReviewCart[Review shopping cart]
+ProceedOnlineCheckout[Proceed to secure checkout]
+EnterShipping[/Enter shipping information/]
+OnlinePayment[[Process online payment]]
+PaymentApproved{Payment approved?}
+SendConfirmation[Send order confirmation email]
+
+BrowseOnline --> SearchToy
+SearchToy --> ViewDetails
+ViewDetails --> AddToOnlineCart
+AddToOnlineCart --> ReviewCart
+ReviewCart --> ProceedOnlineCheckout
+ProceedOnlineCheckout --> EnterShipping
+EnterShipping --> OnlinePayment
+OnlinePayment --> PaymentApproved
+PaymentApproved -- No --> ReviewCart
+PaymentApproved -- Yes --> SendConfirmation
+SendConfirmation --> UpdateSales
+
+end
+
+%% Inventory and Procurement
+subgraph InventoryProcurement [Inventory and Supplier Management]
+
+UpdateSales[Record transaction in system]
+UpdateInventory[Update stock levels]
+LowStockCheck{Is stock below threshold?}
+CreatePurchaseOrder[Create purchase order]
+ApproveOrder[[Manager approves purchase order]]
+SendToSupplier[/Send order to supplier/]
+ReceiveShipment[Receive toy shipment]
+InspectGoods[Inspect delivered toys]
+RestockShelves[Restock store shelves]
+UpdateInventorySystem[Sync inventory database]
+
+UpdateSales --> UpdateInventory
+UpdateInventory --> LowStockCheck
+LowStockCheck -- Yes --> CreatePurchaseOrder
+LowStockCheck -- No --> End
+CreatePurchaseOrder --> ApproveOrder
+ApproveOrder -- Approved --> SendToSupplier
+ApproveOrder -- Rejected --> ExitEmpty
+SendToSupplier --> SupplierDB
+SendToSupplier --> ReceiveShipment
+ReceiveShipment --> InspectGoods
+InspectGoods -- Accepted --> RestockShelves
+InspectGoods -- Damaged --> SendToSupplier
+RestockShelves --> UpdateInventorySystem
+UpdateInventorySystem --> InventoryDB
+UpdateInventory --> InventoryDB
+UpdateSales --> SalesDB
+
+end
+
+WrapGift --> End
+SendConfirmation --> End
+CustomerDB --> ApplyDiscount

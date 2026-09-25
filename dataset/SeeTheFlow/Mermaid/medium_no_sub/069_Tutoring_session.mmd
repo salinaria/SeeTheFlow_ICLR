@@ -1,0 +1,64 @@
+flowchart TD
+    A([Tutoring Session Begins])
+    B[Receive tutoring request from student]
+    C[/Student submits goals and subject area/]
+    D[(Student Database)]
+    E{Is student registered?}
+    F[Create new student profile]
+    G[Verify contact information]
+    H[[Schedule Session Subroutine]]
+    I[/Propose available time slots/]
+    J{Time slot confirmed?}
+    K[Send session confirmation email]
+    L[(Session Records)]
+    M([ ])
+    N[Prepare customized lesson plan]
+    O[(Learning Materials Repository)]
+    P[Review previous session notes]
+    Q{Are prerequisite concepts mastered?}
+    R[Provide foundational review]
+    S[Deliver core lesson content]
+    T[/Share practice exercises/]
+    U{Does student understand topic?}
+    V[Clarify doubts with examples]
+    W[Assign homework tasks]
+    X[/Collect feedback from student/]
+    Y{Follow-up session needed?}
+    Z[[Progress Evaluation]]
+    AA[(Performance Metrics)]
+    AB[Update student progress record]
+    AC([Tutoring Session Ends])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    E -- Yes --> H
+    F --> G
+    G -- Verified --> H
+    H --> I
+    I --> J
+    J -- Yes --> K
+    J -- No --> I
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    N --> P
+    P --> Q
+    Q -- No --> R
+    Q -- Yes --> S
+    R --> S
+    S --> T
+    T --> U
+    U -- No --> V
+    U -- Yes --> W
+    V --> S
+    W --> X
+    X --> Y
+    Y -- Yes --> H
+    Y -- No --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC

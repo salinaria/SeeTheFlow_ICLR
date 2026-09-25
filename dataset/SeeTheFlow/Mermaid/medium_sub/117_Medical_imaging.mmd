@@ -1,0 +1,108 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start Imaging Journey])
+REFERRAL[/Receive imaging referral form/]
+ORDERCHK{Valid clinical indication?}
+ENDPROC([End of Imaging Process])
+ARCHIVE[(Enterprise Imaging Archive)]
+QCDB[(Quality Control Database)]
+EMPTY([ ])
+
+START --> REFERRAL
+REFERRAL --> ORDERCHK
+ORDERCHK -- No --> ENDPROC
+ORDERCHK -- Yes --> SCHED
+
+%% Scheduling and Preparation
+subgraph Scheduling and Preparation
+SCHED[Schedule imaging appointment]
+VERIFYID{Patient identity confirmed?}
+CONSENT[/Obtain informed consent/]
+PREP[Provide preparation instructions]
+FASTCHK{Fasting required?}
+FASTING[Confirm fasting status]
+ALLERGY{Contrast allergy history?}
+LABS[/Collect renal function labs/]
+CLEARANCE{Cleared for contrast?}
+READY[[Pre-procedure checklist]]
+end
+
+ORDERCHK -- Approved --> SCHED
+SCHED --> VERIFYID
+VERIFYID -- No --> SCHED
+VERIFYID -- Yes --> CONSENT
+CONSENT --> PREP
+PREP --> FASTCHK
+FASTCHK -- Yes --> FASTING
+FASTCHK -- No --> ALLERGY
+FASTING --> ALLERGY
+ALLERGY -- Yes --> LABS
+ALLERGY -- No --> READY
+LABS --> CLEARANCE
+CLEARANCE -- Not cleared --> ENDPROC
+CLEARANCE -- Cleared --> READY
+READY --> MODSELECT
+
+%% Modality Selection and Acquisition
+subgraph Modality Selection and Acquisition
+MODSELECT{Select imaging modality}
+XRAY[Perform X-ray acquisition]
+CT[Conduct CT scan]
+MRI[Run MRI protocol]
+US[Perform ultrasound exam]
+POSITION[Position patient accurately]
+PARAMS[Set technical parameters]
+ACQUIRE[[Image acquisition routine]]
+CONTRAST[/Administer contrast media/]
+MONITOR[Monitor patient during scan]
+COMPLICATION{Adverse reaction?}
+end
+
+READY --> MODSELECT
+MODSELECT -- X-ray --> XRAY
+MODSELECT -- CT --> CT
+MODSELECT -- MRI --> MRI
+MODSELECT -- Ultrasound --> US
+XRAY --> POSITION
+CT --> POSITION
+MRI --> POSITION
+US --> POSITION
+POSITION --> PARAMS
+PARAMS --> ACQUIRE
+CT -- With contrast --> CONTRAST
+MRI -- With contrast --> CONTRAST
+CONTRAST --> MONITOR
+MONITOR --> COMPLICATION
+COMPLICATION -- Yes --> ENDPROC
+COMPLICATION -- No --> ACQUIRE
+ACQUIRE --> QC
+
+%% Image Processing and Interpretation
+subgraph Image Processing and Interpretation
+QC{Images meet quality standards?}
+REPEAT[Repeat acquisition]
+POSTPROC[Post-processing and reconstruction]
+AI[[AI-assisted analysis]]
+RAD[Radiologist interprets images]
+REPORT[/Generate diagnostic report/]
+CRITICAL{Critical findings detected?}
+NOTIFY[/Immediate clinician notification/]
+SIGNOFF[Finalize and sign report]
+end
+
+ACQUIRE --> QC
+QC -- No --> REPEAT
+REPEAT --> ACQUIRE
+QC -- Yes --> POSTPROC
+POSTPROC --> AI
+AI --> RAD
+RAD --> REPORT
+REPORT --> CRITICAL
+CRITICAL -- Yes --> NOTIFY
+CRITICAL -- No --> SIGNOFF
+NOTIFY --> SIGNOFF
+SIGNOFF --> ARCHIVE
+POSTPROC --> QCDB
+ARCHIVE --> ENDPROC
+ENDPROC --> EMPTY

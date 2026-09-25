@@ -1,0 +1,56 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyA([EmptyA])
+EmptyB([EmptyB])
+RecipeDB[(RecipeDB)]
+InventoryDB[(InventoryDB)]
+
+Start --> EmptyA
+EmptyA --> MenuPlan[MenuPlan]
+MenuPlan -- Retrieve recipe --> RecipeDB
+MenuPlan --> CheckInventory[CheckInventory]
+CheckInventory -- Query stock --> InventoryDB
+CheckInventory --> IngredientsAvailable{IngredientsAvailable}
+
+IngredientsAvailable -- No --> CreateShoppingList[CreateShoppingList]
+CreateShoppingList --> GoShopping[[GoShopping]]
+GoShopping -- Items purchased --> UpdateInventory[UpdateInventory]
+UpdateInventory --> InventoryDB
+IngredientsAvailable -- Yes --> WashHands[WashHands]
+UpdateInventory --> WashHands
+
+subgraph Preparation Phase
+WashHands --> PreheatOven[PreheatOven]
+PreheatOven --> PrepareIngredients[PrepareIngredients]
+PrepareIngredients --> ChopVegetables[ChopVegetables]
+PrepareIngredients --> MarinateProtein[MarinateProtein]
+PrepareIngredients --> MeasureSpices[MeasureSpices]
+ChopVegetables --> CleanAsYouGo[CleanAsYouGo]
+MarinateProtein --> CleanAsYouGo
+MeasureSpices --> CleanAsYouGo
+end
+
+subgraph Cooking Phase
+CleanAsYouGo --> HeatPan[HeatPan]
+HeatPan --> CookProtein[CookProtein]
+CookProtein --> StirIngredients[StirIngredients]
+StirIngredients --> TasteDish{TasteDish}
+TasteDish -- No --> AdjustSeasoning[AdjustSeasoning]
+AdjustSeasoning --> StirIngredients
+TasteDish -- Yes --> PlateDish[PlateDish]
+end
+
+subgraph Post Cooking and Cleanup
+PlateDish --> ServeMeal[ServeMeal]
+ServeMeal --> StoreLeftovers{StoreLeftovers}
+StoreLeftovers -- Yes --> StoreFood[StoreFood]
+StoreLeftovers -- No --> DiscardWaste[DiscardWaste]
+StoreFood --> TurnOffAppliances[TurnOffAppliances]
+DiscardWaste --> TurnOffAppliances
+TurnOffAppliances --> FinalClean[FinalClean]
+FinalClean --> EmptyB
+end
+
+EmptyB --> End

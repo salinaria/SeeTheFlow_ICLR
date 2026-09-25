@@ -1,0 +1,92 @@
+flowchart TD
+
+Start([Meeting Request Initiated])
+End([Meeting Closed])
+Transition1([ ])
+
+StudentDB[(Student Records Database)]
+ScheduleDB[(School Calendar Database)]
+NotesDB[(Meeting Notes Repository)]
+
+Start --> RequestForm[/Parent submits meeting request form/]
+RequestForm --> ScheduleDB
+ScheduleDB --> CheckAvailability{Time slot available?}
+
+CheckAvailability -- Yes --> ConfirmSlot[Reserve proposed time]
+CheckAvailability -- No --> ProposeNewTime[Suggest alternative slots]
+
+ProposeNewTime --> ParentDecision{Parent accepts new time?}
+ParentDecision -- Yes --> ConfirmSlot
+ParentDecision -- No --> End
+
+ConfirmSlot --> SendConfirmation[/Send confirmation email to parent/]
+SendConfirmation --> Transition1
+Transition1 --> PreparationStart([ ])
+
+subgraph PreMeeting Preparation
+PrepReview[Review student academic performance]
+PrepBehavior[Assess behavior and participation records]
+PrepCollect[/Collect assignments and assessment samples/]
+PrepNotes[Draft discussion agenda]
+PrepConsult[[Consult subject teachers if required]]
+PrepNeedSupport{Additional support staff needed?}
+PrepInviteSupport[Invite counselor or coordinator]
+PrepFinalize[Finalize meeting materials]
+end
+
+PreparationStart --> PrepReview
+PrepReview --> StudentDB
+StudentDB --> PrepBehavior
+PrepBehavior --> PrepCollect
+PrepCollect --> PrepNotes
+PrepNotes --> PrepConsult
+PrepConsult --> PrepNeedSupport
+PrepNeedSupport -- Yes --> PrepInviteSupport
+PrepNeedSupport -- No --> PrepFinalize
+PrepInviteSupport --> PrepFinalize
+PrepFinalize --> MeetingStart([ ])
+
+subgraph Meeting Discussion
+GreetParent[Welcome parent and set objectives]
+ExplainProgress[Explain academic progress clearly]
+ShareBehavior[Discuss behavior and social development]
+ParentInput[/Invite parent feedback and concerns/]
+ClarifyQuestions{Are there concerns raised?}
+AddressConcerns[Address specific concerns collaboratively]
+ActionPlan[[Define joint action plan]]
+AgreeGoals[Agree on measurable goals]
+DocumentNotes[/Record key discussion points/]
+end
+
+MeetingStart --> GreetParent
+GreetParent --> ExplainProgress
+ExplainProgress --> ShareBehavior
+ShareBehavior --> ParentInput
+ParentInput --> ClarifyQuestions
+ClarifyQuestions -- Yes --> AddressConcerns
+ClarifyQuestions -- No --> ActionPlan
+AddressConcerns --> ActionPlan
+ActionPlan --> AgreeGoals
+AgreeGoals --> DocumentNotes
+DocumentNotes --> NotesDB
+NotesDB --> FollowUpStart([ ])
+
+subgraph PostMeeting Follow Up
+SendSummary[/Email meeting summary to parent/]
+ImplementPlan[Implement classroom support strategies]
+MonitorProgress[Monitor student progress regularly]
+FollowUpCheck{Progress satisfactory?}
+AdjustPlan[Revise intervention strategies]
+ScheduleNext[[Schedule follow up meeting if required]]
+CloseProcess[Confirm completion of agreed actions]
+end
+
+FollowUpStart --> SendSummary
+SendSummary --> ImplementPlan
+ImplementPlan --> MonitorProgress
+MonitorProgress --> FollowUpCheck
+FollowUpCheck -- Yes --> CloseProcess
+FollowUpCheck -- No --> AdjustPlan
+AdjustPlan --> ScheduleNext
+ScheduleNext --> End
+CloseProcess --> End

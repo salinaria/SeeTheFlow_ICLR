@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Start"]) --> B[/"Obtain Materials and Tools"/]
+    B --> C["Print and Prepare Template"]
+    C --> D["Align Template"]
+    D --> E["Draw Cutout"]
+    E --> F["Gather Tools"]
+    F --> G["Drill Initial Hole"]
+    G --> H{"Is there a pre-existing hole?"}
+    H -->|Yes| I["Cut Lines"]
+    H -->|No| J["Cut Lines"]
+    I --> K["Cut Notches"]
+    J --> K
+    K --> L["Drill End Hole"]
+    L --> M["Drill Corner Holes"]
+    M --> N["Remove Cutout"]
+    N --> O["File Edges"]
+    O --> P["Test Fit Baseplate"]
+    P --> Q{"Does the Baseplate Fit Perfectly?"}
+    Q -->|Yes| R["Mount Baseplate"]
+    Q -->|No| O
+    R --> S{"Is the other side done?"}
+    S -->|Yes| T(["End"])
+    S -->|No| B

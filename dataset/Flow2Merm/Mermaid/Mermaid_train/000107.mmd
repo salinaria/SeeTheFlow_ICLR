@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B["Process the incoming token against the existing JWTs"]
+    B --> C{"Token found in 'self.jwts'?"}
+    C -->|"Yes"| D[/"Return 'True'"/]
+    D --> E(["End"])
+    C -->|"No"| F["Get the current time using 'time.time()'"]
+    F --> G["Assign the current time to the token in 'self.jwts' dictionary"]
+    G --> H[/"Return 'False'"/]
+    H --> E

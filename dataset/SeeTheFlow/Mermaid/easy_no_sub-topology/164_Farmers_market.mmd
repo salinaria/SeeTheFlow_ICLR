@@ -1,0 +1,56 @@
+flowchart TD
+    Start([Start])
+    End([End])
+    Empty([Empty])
+
+    VendorArrival[VendorArrival]
+    AssignStall[AssignStall]
+    StallMapDB[(StallMapDB)]
+    InspectGoods[InspectGoods]
+    QualityOK{QualityOK}
+    RejectGoods[RejectGoods]
+    SetupBooth[SetupBooth]
+    OpenMarket[OpenMarket]
+    CustomerArrive[CustomerArrive]
+    BrowseProducts[BrowseProducts]
+    NeedAssistance{NeedAssistance}
+    ProvideInfo[ProvideInfo]
+    SelectItems[SelectItems]
+    ProcessPayment[ProcessPayment]
+    PaymentGateway[(PaymentGateway)]
+    PaymentSuccess{PaymentSuccess}
+    IssueReceipt[/IssueReceipt/]
+    UpdateInventory[UpdateInventory]
+    InventoryDB[(InventoryDB)]
+    CloseMarket[CloseMarket]
+    Cleanup[Cleanup]
+    DailyReport[[DailyReport]]
+    FeedbackIO[/FeedbackIO/]
+
+    Start --> VendorArrival
+    VendorArrival -- Check-in complete --> AssignStall
+    AssignStall --> StallMapDB
+    StallMapDB -- Stall confirmed --> InspectGoods
+    InspectGoods --> QualityOK
+    QualityOK -- No --> RejectGoods
+    QualityOK -- Yes --> SetupBooth
+    RejectGoods --> Empty
+    SetupBooth --> OpenMarket
+    OpenMarket -- Market open --> CustomerArrive
+    CustomerArrive --> BrowseProducts
+    BrowseProducts --> NeedAssistance
+    NeedAssistance -- Yes --> ProvideInfo
+    NeedAssistance -- No --> SelectItems
+    ProvideInfo --> SelectItems
+    SelectItems --> ProcessPayment
+    ProcessPayment --> PaymentGateway
+    PaymentGateway --> PaymentSuccess
+    PaymentSuccess -- Approved --> IssueReceipt
+    PaymentSuccess -- Declined --> ProcessPayment
+    IssueReceipt --> UpdateInventory
+    UpdateInventory --> InventoryDB
+    InventoryDB --> FeedbackIO
+    FeedbackIO --> CloseMarket
+    CloseMarket -- End of day --> Cleanup
+    Cleanup --> DailyReport
+    DailyReport --> End

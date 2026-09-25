@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+TravelDB[(TravelDB)]
+UserProfile[(UserProfile)]
+
+Start --> CollectRequirements
+CollectRequirements --> CheckFlexibility
+CheckFlexibility -- Flexible --> ExploreOptions
+CheckFlexibility -- Fixed dates --> LockDates
+
+subgraph Research and Preparation
+CollectRequirements[/CollectRequirements/]
+CheckFlexibility{CheckFlexibility}
+ExploreOptions[ExploreOptions]
+LockDates[LockDates]
+ReviewAdvisories[ReviewAdvisories]
+EstimateBudget[EstimateBudget]
+ReviewAdvisories --> EstimateBudget
+EstimateBudget --> CompareBudget
+end
+
+CompareBudget{CompareBudget}
+CompareBudget -- No --> AdjustPlan
+CompareBudget -- Yes --> SelectTransport
+
+AdjustPlan[AdjustPlan]
+AdjustPlan --> ExploreOptions
+
+subgraph Booking and Reservations
+SelectTransport[SelectTransport]
+BookTransport[[BookTransport]]
+ReserveStay[ReserveStay]
+BookStay[[BookStay]]
+AddExtras[AddExtras]
+IssueTickets[/IssueTickets/]
+SelectTransport --> BookTransport
+BookTransport -- Success --> ReserveStay
+ReserveStay --> BookStay
+BookStay -- Confirmed --> AddExtras
+AddExtras --> IssueTickets
+end
+
+IssueTickets --> ValidateDocuments
+BookTransport -- Failure --> AdjustPlan
+BookStay -- Failure --> AdjustPlan
+
+subgraph Finalization and Documentation
+ValidateDocuments{ValidateDocuments}
+PrepareItinerary[PrepareItinerary]
+ShareItinerary[/ShareItinerary/]
+ArrangeInsurance[[ArrangeInsurance]]
+ValidateDocuments -- Missing documents --> ArrangeInsurance
+ArrangeInsurance --> PrepareItinerary
+ValidateDocuments -- Complete --> PrepareItinerary
+PrepareItinerary --> ShareItinerary
+end
+
+ShareItinerary --> UpdateRecords
+UpdateRecords[UpdateRecords]
+UpdateRecords --> TravelDB
+TravelDB --> End
+UserProfile --> CollectRequirements
+ShareItinerary --> Abort

@@ -1,0 +1,72 @@
+{
+  "index": 82,
+  "context": "Business presentation",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Business Presentation Initiated])\n    B[Define the core purpose and objectives]\n    C[Audience Analysis]\n    D[/Collect market and internal data/]\n    E[(Market Research Database)]\n    F[Analyze insights and trends]\n    G[Key Findings]\n    H[Develop strategic narrative]\n    I{Is budget aligned with objectives?}\n    J[Approve Budget]\n    K[Revise financial plan]\n    L[Create presentation slides]\n    M[/Financial projections and KPIs/]\n    N[Design visual elements and charts]\n    O[Rehearse delivery with stakeholders]\n    P[[Quality Assurance Review]]\n    Q{Ready for executive delivery?}\n    R[Deliver presentation to stakeholders]\n    S[/Gather audience feedback/]\n    T[(Presentation Archive)]\n    U([Presentation Closed])\n    V([ ])\n\n    A --> B\n    B --> C\n    C -- Insights gathered --> D\n    D --> E\n    E --> F\n    F -- Key trends identified --> G\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> K\n    K -- Adjusted --> H\n    J --> L\n    L --> M\n    M --> N\n    N -- Visuals completed --> O\n    O --> P\n    P -- Approved --> Q\n    Q -- Yes --> R\n    Q -- No --> O\n    R --> S\n    S -- Feedback logged --> T\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Presentation Request Received])\nEnd([Presentation Closed])\nEmpty([ ])\n\nArchive[(Presentation Repository)]\nFeedbackDB[(Feedback Database)]\n\nStart --> A1\n\nsubgraph Preparation Phase\n    A1[Clarify presentation objectives with stakeholders]\n    A2[/Collect audience and context information/]\n    A3{Objectives clearly defined?}\n    A4[Refine scope and success criteria]\n    A5[[Develop presentation outline]] \nend\n\nsubgraph Content Development\n    B1[Create compelling slide content]\n    B2[/Gather data, visuals, and references/]\n    B3[(Research Data Sources)]\n    B4{Content aligned with objectives?}\n    B5[Revise messaging and visuals]\n    B6[[Design visual slide deck]]\nend\n\nsubgraph Delivery and Follow Up\n    C1[Rehearse delivery and timing]\n    C2{Ready for live delivery?}\n    C3[Deliver business presentation]\n    C4[/Collect audience questions and feedback/]\n    C5{Follow up required?}\n    C6[Send summary and action items]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A5\nA3 -- Yes --> A5\nA5 --> B1\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB5 --> B6\nB4 -- Yes --> B6\n\nB6 --> C1\nC1 --> C2\nC2 -- Not Yet --> C1\nC2 -- Yes --> C3\nC3 --> C4\nC4 --> C5\nC5 -- Yes --> C6\nC5 -- No --> End\nC6 --> FeedbackDB\nC4 --> Archive\nArchive --> End\nFeedbackDB --> Empty\nEmpty --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Business Presentation Initiated])\n    DefineObjectives[Define strategic objectives for the presentation]\n    IdentifyAudience[Audience Analysis]\n    MarketResearch[Conduct thorough market research]\n    MarketData[/Market data inputs/]\n    AnalyzeInsights[Analyze insights and trends]\n    ValueProp[Value Proposition]\n    MessagingFramework[Craft compelling messaging framework]\n    DraftSlides[Slide Development]\n    FinancialData[/Financial assumptions and inputs/]\n    FinancialModel[[Build financial model]]\n    DesignVisuals[Design visual assets and charts]\n    ReviewContent[Internal Content Review]\n    ContentApproval{Is the content approved?}\n    ReviseContent[Revise and refine presentation materials]\n    ExecSummary[Executive Summary]\n    RiskAssessment[Perform risk assessment]\n    RiskDecision{Are risks acceptable?}\n    MitigationPlan[Develop mitigation strategies]\n    RehearsePresentation[Presentation Rehearsal]\n    FeedbackDecision{Is delivery effective?}\n    ImproveDelivery[Enhance storytelling and delivery]\n    LogisticsPlan[Event Logistics Planning]\n    TechSetup[Technical Setup]\n    FinalApproval{Final stakeholder approval?}\n    StakeholderDB[(Stakeholder Repository)]\n    ArchiveMaterials[Archive final materials and documents]\n    End([Presentation Delivered Successfully])\n    EmptyEnd([ ])\n\n    Start -- Initiate --> DefineObjectives\n    DefineObjectives -- Alignment --> IdentifyAudience\n    IdentifyAudience -- Research need --> MarketResearch\n    MarketResearch -- Collect data --> MarketData\n    MarketData --> AnalyzeInsights\n    AnalyzeInsights -- Insights validated --> ValueProp\n    ValueProp --> MessagingFramework\n    MessagingFramework -- Structure narrative --> DraftSlides\n    DraftSlides --> DesignVisuals\n    FinancialData --> FinancialModel\n    FinancialModel -- Projections ready --> DraftSlides\n    DraftSlides -- Submit draft --> ReviewContent\n    ReviewContent --> ContentApproval\n    ContentApproval -- Approved --> ExecSummary\n    ContentApproval -- Rework --> ReviseContent\n    ReviseContent --> DraftSlides\n    ExecSummary --> RiskAssessment\n    RiskAssessment --> RiskDecision\n    RiskDecision -- High risk --> MitigationPlan\n    MitigationPlan --> RehearsePresentation\n    RiskDecision -- Acceptable --> RehearsePresentation\n    RehearsePresentation --> FeedbackDecision\n    FeedbackDecision -- Improve --> ImproveDelivery\n    ImproveDelivery --> RehearsePresentation\n    FeedbackDecision -- Ready --> LogisticsPlan\n    LogisticsPlan --> TechSetup\n    TechSetup -- Systems verified --> FinalApproval\n    FinalApproval -- Go --> StakeholderDB\n    StakeholderDB --> ArchiveMaterials\n    ArchiveMaterials --> End\n    End --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 31,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Business Presentation Request Received])\nEnd([Presentation Closed Successfully])\nAbort([ ])\n\nCRM[(Client CRM Database)]\nTemplates[(Presentation Template Library)]\n\nStart --> Intake\nStart -- Log request --> CRM\n\nIntake[/Collect client requirements and objectives/]\nIntake --> ScopeReview\n\nScopeReview{Is the scope clearly defined?}\nScopeReview -- No --> Clarify\nScopeReview -- Yes --> ApproveScope\n\nClarify[Schedule clarification meeting with client]\nClarify --> Intake\n\nApproveScope[Confirm presentation scope and timeline]\nApproveScope --> AudienceAnalysis\n\nsubgraph Preparation Phase\nAudienceAnalysis[Analyze target audience and stakeholders]\nDefineGoals[Define measurable presentation goals]\nResearchMarket[/Gather market and competitive insights/]\nOutlineStructure[Create structured presentation outline]\nSelectTemplate[[Select appropriate template]]\nDraftSlides[Develop slide content and key messages]\nReviewContent{Is the content aligned with goals?}\nRefineContent[Refine messaging and visuals]\nDataIntegration[/Integrate financial and performance data/]\nComplianceCheck{Does content meet compliance standards?}\nEndPreparation([ ])\nend\n\nAudienceAnalysis --> DefineGoals\nDefineGoals --> ResearchMarket\nResearchMarket --> OutlineStructure\nOutlineStructure --> SelectTemplate\nSelectTemplate -- Load --> Templates\nSelectTemplate --> DraftSlides\nDraftSlides --> ReviewContent\nReviewContent -- No --> RefineContent\nRefineContent --> DraftSlides\nReviewContent -- Yes --> DataIntegration\nDataIntegration --> ComplianceCheck\nComplianceCheck -- No --> RefineContent\nComplianceCheck -- Yes --> EndPreparation\n\nEndPreparation --> Rehearsal\n\nsubgraph Delivery Phase\nRehearsal[Conduct internal rehearsal session]\nTimingCheck{Within allocated time?}\nAdjustTiming[Adjust slides to fit timing]\nFinalizeDeck[[Finalize presentation deck]]\nDeliverPresentation[Present to client stakeholders]\nEngagementCheck{Is audience engaged?}\nHandleQuestions[Address questions and objections]\nCaptureFeedback[/Capture live feedback and notes/]\nEndDelivery([ ])\nend\n\nRehearsal --> TimingCheck\nTimingCheck -- No --> AdjustTiming\nAdjustTiming --> Rehearsal\nTimingCheck -- Yes --> FinalizeDeck\nFinalizeDeck --> DeliverPresentation\nDeliverPresentation --> EngagementCheck\nEngagementCheck -- No --> HandleQuestions\nEngagementCheck -- Yes --> CaptureFeedback\nHandleQuestions --> CaptureFeedback\nCaptureFeedback --> EndDelivery\n\nEndDelivery --> StoreMaterials\n\nStoreMaterials[Archive final materials and notes]\nStoreMaterials -- Save --> CRM\nStoreMaterials --> FollowUp\n\nFollowUp[Send follow-up email and action items]\nFollowUp --> SatisfactionCheck\n\nSatisfactionCheck{Client satisfied with presentation?}\nSatisfactionCheck -- No --> ImprovementPlan\nSatisfactionCheck -- Yes --> End\n\nImprovementPlan[Develop improvement plan for next session]\nImprovementPlan --> Abort",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 38,
+        "subgraphs": 2,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Presentation Process Start])\nB[Define presentation objective and desired outcome]\nC[Identify Target Audience]\nD[/Collect audience insights/]\nE[(Audience Data Repository)]\nF{Is audience clearly segmented?}\nG[Refine audience profiles]\nH[Confirm key stakeholders]\nI[Clarify Core Message]\nJ[Draft value proposition statement]\nK{Does the message align with strategy?}\nL[Adjust messaging framework]\nM[Outline Presentation Structure]\nN[Create Storyboard]\nO[/Gather supporting data and visuals/]\nP[(Content Library)]\nQ{Is data credible and recent?}\nR[Validate sources and references]\nS[Design Slide Deck]\nT[Apply brand guidelines consistently]\nU[[Review Content Quality]]\nV{Is the narrative compelling?}\nW[Enhance storytelling elements]\nX[Prepare Speaker Notes]\nY[Rehearse delivery with timing]\nZ{Is timing within limits?}\nAA[Trim or expand content]\nAB[Conduct Technical Check]\nAC{Are tools functioning properly?}\nAD[Resolve technical issues]\nAE[Deliver Business Presentation]\nAF[/Capture audience feedback/]\nAG[(Feedback Database)]\nAH{Were objectives achieved?}\nAI[Document lessons learned]\nAJ[[Update Best Practices]]\nAK([Presentation Process End])\nAL([ ])\nAM[Distribute presentation materials]\nAN{Is follow-up required?}\nAO[Schedule follow-up meeting]\nAP[Send thank you communication]\nAQ[/Collect performance metrics/]\nAR[(Metrics Archive)]\nAS{Do metrics meet expectations?}\nAT[Refine future presentation strategy]\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI --> J\nJ --> K\nK -- No --> L\nK -- Yes --> M\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- No --> R\nQ -- Yes --> S\nR --> S\nS --> T\nT --> U\nU --> V\nV -- No --> W\nV -- Yes --> X\nW --> X\nX --> Y\nY --> Z\nZ -- No --> AA\nZ -- Yes --> AB\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAC -- Yes --> AE\nAD --> AB\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AI\nAH -- Yes --> AM\nAI --> AJ\nAJ --> AT\nAM --> AN\nAN -- Yes --> AO\nAN -- No --> AP\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS -- No --> AT\nAS -- Yes --> AK\nAT --> AK\nAK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Business Presentation])\nTrigger[/Presentation request received/]\nArchive[(Presentation Archive Database)]\nEnd([Presentation Completed])\nExit([ ])\nFeedbackStore[(Feedback Repository)]\n\nStart --> Trigger\nTrigger -- Logged --> Archive\nTrigger --> A1\n\nsubgraph Planning Phase\nA1[Clarify presentation objectives]\nA2[Identify target audience]\nA3{Is audience profile clear?}\nA4[Conduct audience research]\nA5[Define key message and value proposition]\nA6[Outline core sections]\nA7[[Review objectives with sponsor]]\nA8{Scope approved?}\nA9[Refine scope and expectations]\nA10[/Collect background materials/]\nA11[(Market Data Database)]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A2\nA3 -- Yes --> A5\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA9 --> A7\nA8 -- Yes --> A10\nA10 -- Retrieve data --> A11\nA11 --> A6\n\nsubgraph Content Development\nB1[Develop storyline]\nB2[Create slide structure]\nB3[Design visual elements]\nB4[/Insert charts and visuals/]\nB5{Are visuals aligned with brand?}\nB6[Adjust design to brand guidelines]\nB7[[Incorporate leadership feedback]]\nB8{Content approved?}\nB9[Revise slides based on feedback]\nB10[Prepare speaker notes]\nB11[(Brand Asset Library)]\nend\n\nA10 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 -- No --> B6\nB6 --> B3\nB5 -- Yes --> B7\nB7 --> B8\nB8 -- No --> B9\nB9 --> B2\nB8 -- Yes --> B10\nB3 -- Use assets --> B11\nB11 --> B3\n\nsubgraph Rehearsal and Delivery\nC1[Schedule rehearsal session]\nC2[Conduct dry run with team]\nC3{Timing within limits?}\nC4[Adjust pacing and content depth]\nC5[Refine messaging clarity]\nC6[[Executive rehearsal]]\nC7{Executive sign-off?}\nC8[Finalize presentation deck]\nC9[/Deliver presentation to audience/]\nC10{Audience questions?}\nC11[Provide clear responses]\nC12[/Collect feedback forms/]\nend\n\nB10 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C2\nC3 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 -- No --> C5\nC7 -- Yes --> C8\nC8 --> C9\nC9 -- Live session --> C10\nC10 -- Yes --> C11\nC10 -- No --> C12\nC11 --> C12\nC12 -- Store feedback --> FeedbackStore\n\nC12 --> End\nEnd --> Exit",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 48,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

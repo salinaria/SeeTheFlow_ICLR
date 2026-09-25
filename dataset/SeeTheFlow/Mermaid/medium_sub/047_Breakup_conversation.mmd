@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start])
+End([End of relationship conversation])
+Pause([ ])
+SupportDB[(Support Resources)]
+ReflectionLog[(Personal Reflection Log)]
+
+Start --> PrepCheck
+Start -- Triggered by ongoing conflict --> ReflectionLog
+
+subgraph Preparation Phase
+PrepCheck{Are feelings clear and consistent?}
+SelfReflect[Clarify reasons for ending the relationship]
+JournalFeelings[/Write key points to express/]
+SeekCounsel[[Consult trusted advisor]]
+ChooseSetting[Select private and safe location]
+ScheduleTalk[/Schedule time to talk/]
+EmotionalReady{Emotionally regulated?}
+Grounding[Practice calming techniques]
+PrepComplete([Preparation complete])
+end
+
+PrepCheck -- No --> SelfReflect
+SelfReflect --> JournalFeelings
+JournalFeelings --> SeekCounsel
+SeekCounsel --> PrepCheck
+PrepCheck -- Yes --> EmotionalReady
+EmotionalReady -- No --> Grounding
+Grounding --> EmotionalReady
+EmotionalReady -- Yes --> ChooseSetting
+ChooseSetting --> ScheduleTalk
+ScheduleTalk --> PrepComplete
+
+PrepComplete --> Pause
+Pause --> OpenConversation
+
+subgraph Conversation Phase
+OpenConversation[State intention to talk seriously]
+ExpressDecision[Clearly say the relationship is ending]
+UseITone[/Use respectful and direct language/]
+PartnerReaction{Partner reaction type?}
+CalmResponse[Listen actively and acknowledge feelings]
+AngerResponse[Maintain boundaries during anger]
+BargainingResponse[Restate decision without debate]
+SafetyRisk{Is there escalation or threat?}
+Deescalate[Suggest pause or safer environment]
+ConfirmFinal[Confirm decision is final]
+DiscussLogistics[Discuss living, finances, belongings]
+end
+
+OpenConversation --> ExpressDecision
+ExpressDecision --> UseITone
+UseITone --> PartnerReaction
+
+PartnerReaction -- Calm or sad --> CalmResponse
+PartnerReaction -- Angry --> AngerResponse
+PartnerReaction -- Bargaining --> BargainingResponse
+
+CalmResponse --> ConfirmFinal
+AngerResponse --> SafetyRisk
+BargainingResponse --> ConfirmFinal
+
+SafetyRisk -- Yes --> Deescalate
+SafetyRisk -- No --> ConfirmFinal
+Deescalate --> ConfirmFinal
+
+ConfirmFinal --> DiscussLogistics
+
+subgraph Closure Phase
+SetBoundaries[Define post breakup boundaries]
+NoContactPlan[/Agree on communication limits/]
+CollectItems[Arrange exchange of belongings]
+InformOthers[Notify close contacts if needed]
+SelfCare[[Initiate recovery plan]]
+EmotionalAftermath{Intense emotional distress?}
+AccessSupport[Contact friends, therapist, hotline]
+PersonalGrowth[Reflect on lessons learned]
+ClosureComplete([Closure reached])
+end
+
+DiscussLogistics --> SetBoundaries
+SetBoundaries --> NoContactPlan
+NoContactPlan --> CollectItems
+CollectItems --> InformOthers
+InformOthers --> SelfCare
+SelfCare --> EmotionalAftermath
+
+EmotionalAftermath -- Yes --> AccessSupport
+EmotionalAftermath -- No --> PersonalGrowth
+AccessSupport --> SupportDB
+SupportDB --> PersonalGrowth
+PersonalGrowth --> ClosureComplete
+
+ClosureComplete --> ReflectionLog
+ReflectionLog --> End

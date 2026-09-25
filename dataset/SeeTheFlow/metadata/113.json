@@ -1,0 +1,72 @@
+{
+  "index": 113,
+  "context": "Blood donation",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Blood Donation Process Begins])\n    B[/Donor arrives at donation center/]\n    C[Registration]\n    D[/Provide identification and personal information/]\n    E[(Donor Database)]\n    F[Complete health questionnaire]\n    G{Eligibility Check}\n    H[Medical screening]\n    I[/Measure hemoglobin level and vital signs/]\n    J{Fit to Donate?}\n    K[[Prepare Donation Station]]\n    L[Collect blood unit]\n    M[(Blood Inventory)]\n    N[/Label and barcode blood bag/]\n    O[[Laboratory Testing]]\n    P{Test Results Acceptable?}\n    Q[Store blood for distribution]\n    R[Notify donor of deferral]\n    S([Donation Completed])\n    T([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -->|Store data| E\n    E --> F\n    F --> G\n    G -- Eligible --> H\n    G -- Not eligible --> R\n    H --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> R\n    K --> L\n    L --> N\n    N -->|Update inventory| M\n    M --> O\n    O --> P\n    P -- Approved --> Q\n    P -- Rejected --> R\n    Q --> S\n    R --> T\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Donor Arrives at Blood Center])\nEnd([Donation Process Completed])\nExitEmpty([ ])\nCentralDB[(Central Blood Bank Database)]\n\nStart --> CheckIn\n\nsubgraph Registration and Screening\n    CheckIn[Register donor identity]\n    DonorForm[/Complete donor questionnaire/]\n    VerifyID[Verify identification documents]\n    Eligibility{Eligible to donate?}\n    Defer[Provide deferral explanation]\n    RecordDeferral[(Deferral Records Database)]\nend\n\nsubgraph Medical Assessment\n    VitalsCheck[Measure vital signs]\n    HbTest[/Hemoglobin test sample/]\n    MedicalReview[[Medical history review]]\n    FitToDonate{Medically fit?}\n    TemporaryHold[Advise temporary hold]\nend\n\nsubgraph Collection and Processing\n    PrepArm[Prepare venipuncture site]\n    CollectBlood[[Perform blood collection procedure]]\n    MonitorDonor[Monitor donor during donation]\n    AdverseEvent{Adverse reaction?}\n    ManageReaction[Provide medical assistance]\n    LabelUnit[Label and barcode blood unit]\n    StoreBlood[(Blood Inventory Database)]\n    Refreshments[Provide post-donation refreshments]\nend\n\nCheckIn --> DonorForm\nDonorForm --> VerifyID\nVerifyID --> Eligibility\nEligibility -- No --> Defer\nDefer --> RecordDeferral\nRecordDeferral --> ExitEmpty\nEligibility -- Yes --> VitalsCheck\n\nVitalsCheck --> HbTest\nHbTest --> MedicalReview\nMedicalReview --> FitToDonate\nFitToDonate -- No --> TemporaryHold\nTemporaryHold --> CentralDB\nFitToDonate -- Yes --> PrepArm\n\nPrepArm --> CollectBlood\nCollectBlood --> MonitorDonor\nMonitorDonor --> AdverseEvent\nAdverseEvent -- Yes --> ManageReaction\nManageReaction --> MonitorDonor\nAdverseEvent -- No --> LabelUnit\nLabelUnit --> StoreBlood\nStoreBlood --> CentralDB\nMonitorDonor --> Refreshments\nRefreshments --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Donor Arrives at Blood Donation Center])\n    B[Reception verifies donor appointment and identity]\n    C[/Provide registration form to donor/]\n    D[Donor completes personal and medical history form]\n    E[(Donor Records Database)]\n    F[Enter donor data into system]\n    G{Is donor eligible by age and weight?}\n    H[Inform donor about ineligibility]\n    I([ ])\n    J[Measure vital signs]\n    K[/Collect small blood sample for hemoglobin test/]\n    L[[Laboratory Hemoglobin Screening]]\n    M{Hemoglobin within acceptable range?}\n    N[Explain temporary deferral to donor]\n    O{Any risk factors identified in questionnaire?}\n    P[Medical staff reviews questionnaire responses]\n    Q{Medically cleared to donate?}\n    R[Escort donor to donation chair]\n    S[Disinfect venipuncture site]\n    T[Insert sterile needle and begin collection]\n    U[(Blood Inventory System)]\n    V[/Collect required blood volume/]\n    W{Target volume reached?}\n    X[Remove needle and apply bandage]\n    Y[Monitor donor during recovery period]\n    Z[/Provide refreshments and hydration guidance/]\n    AA{Adverse reaction observed?}\n    AB[[Initiate medical response protocol]]\n    AC[Label and seal blood bag]\n    AD[[Transport blood unit to testing laboratory]]\n    AE([Donation Process Completed])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> F\n    F --> E\n    E --> G\n    G -- No --> H\n    H --> I\n    G -- Yes --> J\n    J --> K\n    K --> L\n    L --> M\n    M -- No --> N\n    N --> I\n    M -- Yes --> P\n    P --> O\n    O -- Yes --> Q\n    O -- No --> Q\n    Q -- Not Cleared --> N\n    Q -- Cleared --> R\n    R --> S\n    S --> T\n    T --> V\n    V --> W\n    W -- No --> V\n    W -- Yes --> X\n    X --> AC\n    AC --> U\n    U --> AD\n    AD --> Y\n    Y --> AA\n    AA -- Yes --> AB\n    AB --> Y\n    AA -- No --> Z\n    Z --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Nodes\nA([Donor Arrives])\nZ([Donation Process Completed])\nDB[(Central Blood Bank Database)]\nE([ ])\n\nA --> B\nZ --> E\n\n%% Registration Phase\nsubgraph Registration Phase\n    B[/Provide identification and contact details/]\n    C[Create or retrieve donor record]\n    D{Existing donor?}\n    F[Verify donor eligibility history]\n    G[Create new donor profile]\n    H[(Donor Records Database)]\n    I[[Update donor registry system]]\nend\n\nB --> C\nC --> D\nD -- Yes --> F\nD -- No --> G\nF --> I\nG --> I\nI --> H\nH --> J\n\n%% Health Screening Phase\nsubgraph Health Screening\n    J[Complete health questionnaire]\n    K[/Capture vital signs/]\n    L[Assess medical history]\n    M{Meets eligibility criteria?}\n    N[Defer donor temporarily]\n    O[Approve donor for donation]\n    P[/Inform donor about deferral reason/]\nend\n\nJ --> K\nK --> L\nL --> M\nM -- No --> N\nN --> P\nP --> Z\nM -- Yes --> O\n\n%% Collection Phase\nsubgraph Blood Collection\n    Q[Prepare donation area]\n    R[Sanitize venipuncture site]\n    S[[Perform venipuncture procedure]]\n    T[/Collect blood unit/]\n    U{Adverse reaction?}\n    V[Provide immediate care]\n    W[Complete donation successfully]\n    X[/Label blood bag with barcode/]\n    Y[(Blood Inventory Database)]\nend\n\nO --> Q\nQ --> R\nR --> S\nS --> T\nT --> U\nU -- Yes --> V\nV --> W\nU -- No --> W\nW --> X\nX --> Y\nY --> DB\n\n%% Post-Donation Phase\nsubgraph Post-Donation Care\n    AA[Monitor donor recovery]\n    AB[/Provide refreshments/]\n    AC[Give post-donation instructions]\n    AD{Stable condition?}\n    AE[Extend observation period]\n    AF[Release donor]\nend\n\nW --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAE --> AF\nAD -- Yes --> AF\nAF --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 36,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Blood Donation Process Begins])\nB([ ])\nC[Donor arrives at donation center]\nD[/Provide identification and basic details/]\nE[Create or retrieve donor record]\nF[(Donor Database)]\nG{Existing donor record found?}\nH[Register new donor profile]\nI[/Collect contact information/]\nJ[Verify donor identity]\nK{Identity verified?}\nL[Explain donation procedure and rights]\nM[/Obtain informed consent/]\nN{Consent signed?}\nO[Measure vital signs]\nP[/Record blood pressure, pulse, temperature/]\nQ{Vitals within acceptable range?}\nR[Conduct health history interview]\nS[/Complete medical questionnaire/]\nT{Risk factors identified?}\nU[Perform hemoglobin test]\nV[/Collect small blood sample/]\nW{Hemoglobin adequate?}\nX[Determine eligibility status]\nY{Eligible to donate?}\nZ[[Prepare donation station]]\nAA[Disinfect venipuncture site]\nAB[Insert sterile needle]\nAC[/Collect blood into bag/]\nAD[(Blood Inventory System)]\nAE[Monitor donor during collection]\nAF{Adverse reaction observed?}\nAG[Stop donation procedure]\nAH[Provide immediate care]\nAI[Complete collection process]\nAJ[Remove needle and apply bandage]\nAK[Ensure donor rests and hydrates]\nAL[/Provide post-donation instructions/]\nAM[Label and seal blood unit]\nAN[/Transport blood to laboratory/]\nAO[[Test blood for infectious diseases]]\nAP{Test results acceptable?}\nAQ[Approve blood for storage]\nAR[(Blood Storage Database)]\nAS[Notify donor of deferral]\nAT([Blood Donation Process Ends])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nE --> G\nG -- Yes --> J\nG -- No --> H\nH --> I\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> AT\nL --> M\nM --> N\nN -- Signed --> O\nN -- Refused --> AT\nO --> P\nP --> Q\nQ -- Normal --> R\nQ -- Abnormal --> AT\nR --> S\nS --> T\nT -- No risk --> U\nT -- Risk identified --> AT\nU --> V\nV --> W\nW -- Adequate --> X\nW -- Low level --> AT\nX --> Y\nY -- Eligible --> Z\nY -- Not eligible --> AS\nAS --> AT\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAC --> AE\nAE --> AF\nAF -- Yes --> AG\nAG --> AH\nAH --> AT\nAF -- No --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP -- Acceptable --> AQ\nAP -- Positive result --> AS\nAQ --> AR\nAR --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Donor decides to give blood])\nEnd([Donation process completed])\nExitEmpty([ ])\nCentralDB[(National Blood Bank Database)]\nInventoryDB[(Hospital Inventory Database)]\n\nStart --> CampaignCheck{Is there an active blood drive?}\nCampaignCheck -- Yes --> CampaignInfo[/Provide campaign details/]\nCampaignCheck -- No --> ScheduleVisit[/Schedule appointment online/]\nCampaignInfo --> CreateIntent[Confirm intention to donate]\nScheduleVisit --> CreateIntent\nCreateIntent --> CentralDB\n\nsubgraph Donor_Recruitment_and_Appointment [Donor Recruitment and Appointment]\nDR1[Publish awareness campaign]\nDR2[/Receive donor inquiry/]\nDR3{Eligible age and weight?}\nDR4[Provide eligibility guidance]\nDR5[Create donor profile]\nDR6[(Donor Records Database)]\nDR7[[Verify identity documents]]\nDR8[Send appointment confirmation]\nDR9[/Send reminder notification/]\nend\n\nCreateIntent --> DR1\nDR1 --> DR2\nDR2 --> DR3\nDR3 -- No --> DR4\nDR3 -- Yes --> DR5\nDR5 --> DR6\nDR6 --> DR7\nDR7 -- Verified --> DR8\nDR8 --> DR9\nDR9 --> CheckIn\n\nsubgraph Registration_and_Screening [Registration and Screening]\nCheckIn[Donor arrives at center]\nRS1[/Collect ID and consent form/]\nRS2[[Register donor in system]]\nRS3[Measure vital signs]\nRS4{Hemoglobin within range?}\nRS5{Recent illness or travel?}\nRS6[Temporarily defer donor]\nRS7[Approve for donation]\nRS8[(Screening Results Database)]\nRS9[/Provide pre-donation instructions/]\nend\n\nCheckIn --> RS1\nRS1 --> RS2\nRS2 --> RS3\nRS3 --> RS4\nRS4 -- No --> RS6\nRS4 -- Yes --> RS5\nRS5 -- Yes --> RS6\nRS5 -- No --> RS7\nRS7 --> RS8\nRS6 --> RS8\nRS7 --> RS9\nRS9 --> CollectionPrep\n\nsubgraph Blood_Collection [Blood Collection]\nCollectionPrep[Prepare donation chair and kit]\nBC1[[Perform venipuncture procedure]]\nBC2[/Collect blood into sterile bag/]\nBC3{Adverse reaction observed?}\nBC4[Stop collection and provide care]\nBC5[Complete collection cycle]\nBC6[/Label blood unit with barcode/]\nBC7[(Blood Unit Database)]\nBC8[Monitor donor recovery]\nBC9[Provide refreshments]\nend\n\nCollectionPrep --> BC1\nBC1 --> BC2\nBC2 --> BC3\nBC3 -- Yes --> BC4\nBC3 -- No --> BC5\nBC4 --> BC8\nBC5 --> BC6\nBC6 --> BC7\nBC7 --> CentralDB\nBC5 --> BC8\nBC8 --> BC9\nBC9 --> LabTransport\n\nsubgraph Testing_and_Processing [Testing and Processing]\nLabTransport[/Transport blood to laboratory/]\nTP1[[Perform infectious disease testing]]\nTP2{Test results negative?}\nTP3[Discard contaminated unit]\nTP4[Separate into components]\nTP5[/Store red cells, plasma, platelets/]\nTP6[(Component Inventory Database)]\nTP7[Update availability status]\nend\n\nLabTransport --> TP1\nTP1 --> TP2\nTP2 -- No --> TP3\nTP2 -- Yes --> TP4\nTP3 --> TP6\nTP4 --> TP5\nTP5 --> TP6\nTP6 --> InventoryDB\nTP6 --> TP7\nTP7 --> End\n\nRS6 -- Deferred --> ExitEmpty\nBC4 -- Critical --> ExitEmpty",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 52,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

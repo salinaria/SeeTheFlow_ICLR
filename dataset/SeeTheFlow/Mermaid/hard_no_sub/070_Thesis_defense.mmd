@@ -1,0 +1,110 @@
+flowchart TD
+
+A([Thesis Defense Process Begins])
+B([ ])
+C[Confirm eligibility for defense submission]
+D{All academic requirements completed?}
+E[Resolve outstanding academic issues]
+F[Submit formal defense request]
+G[/Upload thesis manuscript to portal/]
+H[(University Academic Records Database)]
+I[Administrative compliance review]
+J{Submission complete and formatted correctly?}
+K[Return thesis for corrections]
+L[Approve thesis for examination]
+M[[Appoint examination committee]] 
+N[(Committee Assignment Database)]
+O[Schedule defense date and venue]
+P[/Send defense invitations to committee and candidate/]
+Q{All committee members confirm availability?}
+R[Adjust schedule and resend invitations]
+S[Publish defense announcement]
+T[Prepare presentation slides and materials]
+U[[Conduct pre-defense rehearsal]]
+V{Rehearsal satisfactory?}
+W[Refine presentation based on feedback]
+X([ ])
+Y[Defense session opens]
+Z[Candidate presents research findings]
+AA[/Display slides and supporting data/]
+AB[Committee questions candidate]
+AC[Candidate responds to questions]
+AD{Committee satisfied with responses?}
+AE[Extended questioning session]
+AF[Close public session]
+AG[[Private committee deliberation]]
+AH{Decision reached?}
+AI[Continue deliberation]
+AJ[Record final decision]
+AK[(Defense Outcome Repository)]
+AL{Outcome type?}
+AM[Approve without revisions]
+AN[Approve with minor revisions]
+AO[Major revisions required]
+AP[Fail defense]
+AQ[/Communicate results to candidate/]
+AR[Submit revised thesis document]
+AS{Revisions approved by supervisor?}
+AT[Request additional corrections]
+AU[(Final Thesis Archive)]
+AV[Issue official graduation clearance]
+AW([Thesis Defense Process Ends])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> C
+D -- Yes --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+K --> G
+J -- Yes --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- No --> R
+R --> P
+Q -- Yes --> S
+S --> T
+T --> U
+U --> V
+V -- No --> W
+W --> U
+V -- Yes --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AC
+AD -- Yes --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AI
+AI --> AG
+AH -- Yes --> AJ
+AJ --> AK
+AK --> AL
+AL -- Approved without revisions --> AM
+AL -- Minor revisions --> AN
+AL -- Major revisions --> AO
+AL -- Fail --> AP
+AM --> AQ
+AN --> AQ
+AO --> AQ
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS -- No --> AT
+AT --> AR
+AS -- Yes --> AU
+AU --> AV
+AV --> AW

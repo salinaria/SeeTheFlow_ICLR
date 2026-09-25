@@ -1,0 +1,103 @@
+flowchart TD
+
+Start([Sales Opportunity Identified])
+End([Deal Closed])
+Exit([ ])
+CRM[(CRM Database)]
+ContentDB[(Content Library)]
+Notify[/Send Confirmation Email/]
+
+Start -->|Trigger| LeadCapture[/Capture inbound or outbound lead/]
+LeadCapture --> CRM
+CRM --> QualifyLead{Is the lead qualified?}
+QualifyLead -- No --> Disqualify[Politely decline and archive lead]
+Disqualify --> Exit
+QualifyLead -- Yes --> DiscoverySchedule[Schedule discovery meeting]
+
+subgraph Preparation Phase
+    Research[Research prospect company and market]
+    IdentifyStakeholders[Map key decision makers]
+    DefineObjectives[Clarify meeting objectives]
+    TailorValueProp[Craft tailored value proposition]
+    PrepareDeck[[Build customized pitch deck]]
+    GatherCaseStudies[Select relevant case studies]
+    ReviewPricing[Review pricing strategy]
+    RehearsePitch[Rehearse delivery and timing]
+end
+
+DiscoverySchedule -->|Meeting booked| Research
+Research --> IdentifyStakeholders
+IdentifyStakeholders --> DefineObjectives
+DefineObjectives --> TailorValueProp
+TailorValueProp --> PrepareDeck
+PrepareDeck --> GatherCaseStudies
+GatherCaseStudies --> ReviewPricing
+ReviewPricing --> RehearsePitch
+
+subgraph Discovery Phase
+    ConductMeeting[Conduct discovery conversation]
+    AskQuestions[Ask open-ended questions]
+    CapturePainPoints[/Document challenges and goals/]
+    AssessBudget{Budget confirmed?}
+    AssessAuthority{Decision maker present?}
+    AssessTimeline{Defined purchase timeline?}
+    UpdateCRM[/Update opportunity details/]
+end
+
+RehearsePitch --> ConductMeeting
+ConductMeeting --> AskQuestions
+AskQuestions --> CapturePainPoints
+CapturePainPoints --> AssessBudget
+AssessBudget -- No --> HandleBudget[Explore alternative funding options]
+AssessBudget -- Yes --> AssessAuthority
+HandleBudget --> AssessAuthority
+AssessAuthority -- No --> ScheduleWithDecisionMaker[Arrange follow-up with decision maker]
+AssessAuthority -- Yes --> AssessTimeline
+ScheduleWithDecisionMaker --> AssessTimeline
+AssessTimeline --> UpdateCRM
+UpdateCRM --> CRM
+
+subgraph Pitch Delivery Phase
+    PresentSolution[Present tailored solution]
+    DemoProduct[[Deliver live product demonstration]]
+    ShareCaseStudies[Share proof and testimonials]
+    HandleObjections{Objections raised?}
+    ClarifyConcerns[Address concerns clearly]
+    ConfirmValue{Prospect sees value?}
+    DiscussPricing[Explain pricing and packages]
+    ProposalSent[/Send formal proposal document/]
+end
+
+CRM -->|Opportunity active| PresentSolution
+PresentSolution --> DemoProduct
+DemoProduct --> ShareCaseStudies
+ShareCaseStudies --> HandleObjections
+HandleObjections -- Yes --> ClarifyConcerns
+ClarifyConcerns --> ConfirmValue
+HandleObjections -- No --> ConfirmValue
+ConfirmValue -- No --> NurtureSequence[Enter long-term nurture sequence]
+ConfirmValue -- Yes --> DiscussPricing
+DiscussPricing --> ProposalSent
+ProposalSent --> ContentDB
+
+subgraph Closing Phase
+    FollowUpCall[Conduct proposal follow-up call]
+    NegotiateTerms{Negotiation required?}
+    AdjustProposal[Revise scope or pricing]
+    FinalApproval{Final approval received?}
+    SendContract[/Send contract for signature/]
+    ReceiveSignature[/Receive signed agreement/]
+    OnboardClient[[Initiate onboarding process]]
+end
+
+ProposalSent --> FollowUpCall
+FollowUpCall --> NegotiateTerms
+NegotiateTerms -- Yes --> AdjustProposal
+AdjustProposal -->|Revised| FollowUpCall
+NegotiateTerms -- No --> FinalApproval
+FinalApproval -- No --> FollowUpCall
+FinalApproval -- Yes --> SendContract
+SendContract --> ReceiveSignature
+ReceiveSignature -->|Signed| OnboardClient
+OnboardClient --> Notify
+Notify --> End

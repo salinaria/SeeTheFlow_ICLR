@@ -1,0 +1,40 @@
+flowchart TD
+A([Tutoring Session Begins])
+B([ ])
+C[Schedule session with student]
+D[/Collect learning objectives and materials/]
+E{Objectives clearly defined?}
+F[Clarify expectations with student]
+G[(Student Records Database)]
+H[Review prior performance data]
+I[[Prepare customized lesson plan]] 
+J[Conduct live tutoring session]
+K[/Share examples and practice tasks/]
+L{Student demonstrates understanding?}
+M[Provide additional explanations]
+N[[Assign targeted practice work]]
+O[/Gather feedback from student/]
+P{Further sessions required?}
+Q[Update progress notes]
+R([Session Closed])
+
+A --> B
+B --> C
+C -- Confirmation received --> D
+D --> E
+E -- No --> F
+E -- Yes --> H
+F --> D
+H --> G
+G --> I
+I -- Plan ready --> J
+J --> K
+K --> L
+L -- No --> M
+L -- Yes --> N
+M --> K
+N --> O
+O --> P
+P -- Yes --> C
+P -- No --> Q
+Q --> R

@@ -1,0 +1,79 @@
+graph TD
+    N0([start])
+    N1([Supply Chain Synchronization])
+    N2{Inspection}
+    N3{Factory Layout Planning}
+    N4[(Design Review)]
+    N5(Tool Path Generation)
+    N6[(Safety Audit)]
+    N7[(Painting)]
+    N8(Environmental Compliance)
+    N9(Bills of Material Generation)
+    N10(Assembly)
+    N11{Final Testing}
+    N12([end])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Welding
+        nest0_0[/Defect Analysis/]
+        nest0_1[[Predictive Maintenance]]
+        nest0_2[(Product Design)]
+        nest0_3[(Inventory Check)]
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 -.-> N5
+    N5 -.-> |yes| N6
+    N6 --> N7
+    N7 -.-> N8
+    N8 --> |yes| N9
+    N9 -.-> N10
+    N10 --> N11
+    N11 -.-> N12
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 --> |no| nest0_3
+    N1 -.-> nest0_0
+    nest0_3 --> |yes| N8
+    N8 --> S0
+    S0 -.-> N11
+    S0 --> N12
+    N0 -.-> |yes| M0
+    N2 --> |no| M0
+    M0 -.-> N4
+    N1 --> M1
+    N0 -.-> M1
+    M1 --> N3
+    style S0 fill:#EDE7F6,stroke:#9575CD
+    style M0 fill:#FFF9C4,stroke:#FFEB3B
+    style M1 fill:#EDE7F6,stroke:#9575CD
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#9575CD,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#9575CD,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#9575CD,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#9575CD,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#00BCD4,stroke-width:2px,fill:none;

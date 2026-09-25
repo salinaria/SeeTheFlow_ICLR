@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+
+UserDB[(UserDB)]
+VideoDB[(VideoDB)]
+AdDB[(AdDB)]
+
+Start --> HomeLoad
+HomeLoad --> LoginCheck
+LoginCheck -- Not Logged In --> ShowLogin
+LoginCheck -- Logged In --> LoadHomeFeed
+ShowLogin --> SubmitCreds
+SubmitCreds --> AuthProcess
+AuthProcess -- Success --> LoadHomeFeed
+AuthProcess -- Failure --> ShowError
+ShowError --> LoginCheck
+
+subgraph Access and Authentication
+HomeLoad[HomeLoad]
+LoginCheck{LoginCheck}
+ShowLogin[/ShowLogin/]
+SubmitCreds[/SubmitCreds/]
+AuthProcess[[AuthProcess]]
+ShowError[ShowError]
+end
+
+SubmitCreds --> UserDB
+AuthProcess --> UserDB
+LoadHomeFeed --> RecommendationEngine
+
+subgraph Browsing and Discovery
+LoadHomeFeed[LoadHomeFeed]
+RecommendationEngine[[RecommendationEngine]]
+SearchAction[/SearchAction/]
+SearchResults[SearchResults]
+SelectVideo{SelectVideo}
+end
+
+RecommendationEngine --> VideoDB
+RecommendationEngine --> LoadHomeFeed
+LoadHomeFeed --> SearchAction
+SearchAction -- Query Submitted --> SearchResults
+SearchResults --> VideoDB
+SearchResults --> SelectVideo
+LoadHomeFeed --> SelectVideo
+
+subgraph Playback and Interaction
+OpenVideo[OpenVideo]
+LoadPlayer[[LoadPlayer]]
+PlayVideo[PlayVideo]
+AdCheck{AdCheck}
+PlayAd[PlayAd]
+UserInteract[/UserInteract/]
+SaveHistory[[SaveHistory]]
+end
+
+SelectVideo -- Yes --> OpenVideo
+SelectVideo -- No --> SearchAction
+OpenVideo --> LoadPlayer
+LoadPlayer --> AdCheck
+AdCheck -- Yes --> PlayAd
+AdCheck -- No --> PlayVideo
+PlayAd --> AdDB
+PlayAd --> PlayVideo
+PlayVideo --> VideoDB
+PlayVideo --> UserInteract
+UserInteract --> SaveHistory
+SaveHistory --> UserDB
+PlayVideo --> ExitDecision
+UserInteract --> ExitDecision
+
+ExitDecision{ExitDecision}
+ExitDecision -- Watch Next --> LoadHomeFeed
+ExitDecision -- Close App --> End
+End --> Idle

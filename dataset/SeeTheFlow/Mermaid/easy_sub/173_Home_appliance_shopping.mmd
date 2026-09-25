@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start Shopping Journey])
+End([Purchase Completed])
+Exit([ ])
+ProductDB[(Product Catalog Database)]
+OrderDB[(Order Management Database)]
+
+Start --> NeedIdentify
+
+subgraph Research and Planning
+    NeedIdentify[Identify household appliance need]
+    BudgetSet[Define budget range]
+    SearchOnline[/Browse online stores and reviews/]
+    VisitStore[/Visit physical showroom/]
+    CompareOptions[Compare features and energy ratings]
+    CheckReviews[[Analyze customer feedback trends]]
+    DecisionModel{Preferred model selected?}
+end
+
+subgraph Evaluation and Selection
+    VerifyStock[/Check stock availability/]
+    StockDecision{Item in stock?}
+    ReviewWarranty[Review warranty and return policy]
+    EvaluateEnergy[Assess long term energy consumption]
+    FinalDecision{Proceed with this appliance?}
+end
+
+subgraph Purchase and Fulfillment
+    AddToCart[Add item to cart]
+    CheckoutProcess[[Execute checkout process]]
+    PaymentInput[/Enter payment and delivery details/]
+    PaymentDecision{Payment approved?}
+    GenerateOrder[Generate sales order]
+    ArrangeDelivery[Schedule delivery or pickup]
+end
+
+Start --> NeedIdentify
+NeedIdentify --> BudgetSet
+BudgetSet --> SearchOnline
+SearchOnline --> CompareOptions
+SearchOnline -->|Prefer in person| VisitStore
+VisitStore --> CompareOptions
+CompareOptions --> CheckReviews
+CheckReviews --> DecisionModel
+DecisionModel -- No --> SearchOnline
+DecisionModel -- Yes --> VerifyStock
+
+VerifyStock --> ProductDB
+ProductDB --> StockDecision
+StockDecision -- No --> SearchOnline
+StockDecision -- Yes --> ReviewWarranty
+ReviewWarranty --> EvaluateEnergy
+EvaluateEnergy --> FinalDecision
+FinalDecision -- No --> CompareOptions
+FinalDecision -- Yes --> AddToCart
+
+AddToCart --> CheckoutProcess
+CheckoutProcess --> PaymentInput
+PaymentInput --> PaymentDecision
+PaymentDecision -- Failed --> PaymentInput
+PaymentDecision -- Approved --> GenerateOrder
+GenerateOrder --> OrderDB
+GenerateOrder --> ArrangeDelivery
+ArrangeDelivery --> End
+End --> Exit

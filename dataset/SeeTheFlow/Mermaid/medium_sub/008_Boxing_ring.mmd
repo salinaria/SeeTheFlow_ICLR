@@ -1,0 +1,112 @@
+flowchart TD
+    Start([Stadiums])
+    GlobalReg[(Athletic Commission Database)]
+    MedicalDB[(Medical Records)]
+    Transition1([ ])
+    End([Stadiums])
+
+    Start -->|Event scheduled| A1
+    GlobalReg -->|License data| A2
+    MedicalDB -->|Medical clearance| A2
+
+    subgraph Pre-Fight Operations
+        A1[/Fighter registration forms/]
+        A2[Verify licenses and rankings]
+        A3{Are documents valid?}
+        A4[[Conduct official weigh-in]]
+        A5[/Record official weight/]
+        A6{Weight within limit?}
+        A7[Approve fight contract]
+        A8[Request corrective action]
+    end
+
+    A1 --> A2
+    A2 --> A3
+    A3 -->|Yes| A4
+    A3 -->|No| A8
+    A4 --> A5
+    A5 --> A6
+    A6 -->|Yes| A7
+    A6 -->|No| A8
+    A7 -->|Cleared| B1
+    A8 -->|Resolved| A4
+
+    subgraph Ring Preparation
+        B1[Inspect ring structure]
+        B2[Check ropes and turnbuckles]
+        B3[/Lighting and sound check/]
+        B4{Safety compliance met?}
+        B5[Authorize event setup]
+        B6[Repair deficiencies]
+        B7[[Assign referee and judges]]
+        B8[/Distribute scorecards/]
+    end
+
+    B1 --> B2
+    B2 --> B3
+    B3 --> B4
+    B4 -->|Yes| B5
+    B4 -->|No| B6
+    B6 -->|Fixed| B1
+    B5 --> B7
+    B7 --> B8
+    B8 -->|Ready| Transition1
+
+    Transition1 --> C2
+
+    subgraph Live Bout Execution
+        C2[Call fighters to center ring]
+        C3{Final rule briefing complete?}
+        C4[Signal opening bell]
+        C5[Monitor active rounds]
+        C6{Knockdown occurred?}
+        C7[Initiate count procedure]
+        C8{Fighter rises before ten?}
+        C9[Declare knockout]
+        C10[/Update live scoring/]
+        C11{Injury or foul detected?}
+        C12[[Pause and consult ringside physician]]
+        C13{Fight can continue?}
+        C14[Resume match]
+        C15[Stop contest and go to judges]
+    end
+
+    C2 --> C3
+    C3 -->|Yes| C4
+    C3 -->|No| C2
+    C4 --> C5
+    C5 --> C6
+    C6 -->|Yes| C7
+    C6 -->|No| C10
+    C7 --> C8
+    C8 -->|Yes| C5
+    C8 -->|No| C9
+    C9 -->|Fight ended| D1
+    C10 --> C11
+    C11 -->|Yes| C12
+    C11 -->|No| C5
+    C12 --> C13
+    C13 -->|Yes| C14
+    C13 -->|No| C15
+    C14 --> C5
+    C15 --> D1
+
+    subgraph Post-Fight Review
+        D1[Collect judges scorecards]
+        D2[[Calculate final decision]]
+        D3{Is there a winner?}
+        D4[/Announce official result/]
+        D5[Submit results to commission]
+        D6[(Event Archive Database)]
+        D7[Process medical suspensions]
+    end
+
+    D1 --> D2
+    D2 --> D3
+    D3 -->|Yes| D4
+    D3 -->|Draw| D4
+    D4 --> D5
+    D5 -->|Official record| D6
+    D4 --> D7
+    D7 -->|Medical updates| MedicalDB
+    D6 --> End

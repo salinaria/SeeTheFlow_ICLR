@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+Archive[(Archive)]
+
+Start --> CheckMaterials
+Start -- Attendance confirmed --> GreetStudents
+
+CheckMaterials{CheckMaterials}
+CheckMaterials -- No --> RequestSupplies
+CheckMaterials -- Yes --> PrepareStudio
+
+RequestSupplies[/RequestSupplies/]
+RequestSupplies --> Pause
+Pause --> PrepareStudio
+
+PrepareStudio[PrepareStudio]
+GreetStudents[GreetStudents]
+GreetStudents --> IntroduceTheme
+PrepareStudio --> IntroduceTheme
+
+IntroduceTheme[IntroduceTheme]
+IntroduceTheme --> ShowExamples
+ShowExamples[/ShowExamples/]
+ShowExamples --> ExplainTechniques
+
+ExplainTechniques[ExplainTechniques]
+ExplainTechniques --> SafetyBrief
+SafetyBrief[SafetyBrief]
+SafetyBrief --> Questions
+
+Questions{Questions}
+Questions -- Yes --> ClarifyConcepts
+Questions -- No --> DistributeMaterials
+
+ClarifyConcepts[ClarifyConcepts]
+ClarifyConcepts --> DistributeMaterials
+
+DistributeMaterials[/DistributeMaterials/]
+DistributeMaterials --> CreativePhase
+
+subgraph Creative Development Phase
+Brainstorm[Brainstorm]
+Drafting[Drafting]
+InstructorFeedback[[InstructorFeedback]]
+PeerReview[PeerReview]
+ReviseWork[ReviseWork]
+TechniqueSupport[[TechniqueSupport]]
+MaterialRefill[/MaterialRefill/]
+ProgressCheck{ProgressCheck}
+end
+
+CreativePhase([CreativePhase])
+CreativePhase --> Brainstorm
+Brainstorm --> Drafting
+Drafting --> ProgressCheck
+ProgressCheck -- No --> InstructorFeedback
+ProgressCheck -- Yes --> PeerReview
+InstructorFeedback --> TechniqueSupport
+TechniqueSupport --> ReviseWork
+PeerReview --> ReviseWork
+ReviseWork --> MaterialRefill
+MaterialRefill --> Drafting
+
+subgraph Assessment and Reflection
+FinalizeArtwork[FinalizeArtwork]
+SelfAssessment[/SelfAssessment/]
+GroupCritique[GroupCritique]
+EvaluateCriteria[[EvaluateCriteria]]
+RecordGrades[/RecordGrades/]
+end
+
+ReviseWork --> FinalizeArtwork
+FinalizeArtwork --> SelfAssessment
+SelfAssessment --> GroupCritique
+GroupCritique --> EvaluateCriteria
+EvaluateCriteria --> RecordGrades
+RecordGrades --> Archive
+Archive --> Cleanup
+
+Cleanup[Cleanup]
+Cleanup --> ClosingDiscussion
+ClosingDiscussion[ClosingDiscussion]
+ClosingDiscussion --> End

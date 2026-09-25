@@ -1,0 +1,110 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Stadiums])
+B([ ])
+C([ ])
+DB[(Tournament Database)]
+END([Stadiums])
+
+A --> B
+B --> REG1
+
+%% Registration Phase
+subgraph Registration Phase
+REG1[Open team registration portal]
+REG2[/Collect team applications/]
+REG3{Are documents complete?}
+REG4[Request missing documents]
+REG5[Approve team entry]
+REG6[(Teams Database)]
+REG7[Confirm registration via email]
+REG8[[Validate player eligibility]]
+end
+
+REG1 --> REG2
+REG2 --> REG3
+REG3 -- No --> REG4
+REG4 --> REG2
+REG3 -- Yes --> REG8
+REG8 -- Valid --> REG5
+REG8 -- Invalid --> REG4
+REG5 --> REG6
+REG6 --> REG7
+REG7 --> DB
+
+%% Planning and Scheduling
+subgraph Planning and Scheduling
+PLAN1[Define tournament format]
+PLAN2{Round robin or knockout?}
+PLAN3[Create group stage structure]
+PLAN4[Design knockout bracket]
+PLAN5[/Generate match schedule/]
+PLAN6[Assign referees and officials]
+PLAN7[[Reserve courts and equipment]]
+PLAN8[Publish official schedule]
+end
+
+DB --> PLAN1
+PLAN1 --> PLAN2
+PLAN2 -- Round Robin --> PLAN3
+PLAN2 -- Knockout --> PLAN4
+PLAN3 --> PLAN5
+PLAN4 --> PLAN5
+PLAN5 --> PLAN6
+PLAN6 --> PLAN7
+PLAN7 --> PLAN8
+PLAN8 --> C
+
+%% Match Execution
+subgraph Match Execution
+MATCH1[Prepare court before match]
+MATCH2[/Check team attendance/]
+MATCH3{Is any team absent?}
+MATCH4[Declare walkover result]
+MATCH5[Start match play]
+MATCH6[[Referee manages game flow]]
+MATCH7[/Record match score/]
+MATCH8{Is match completed?}
+MATCH9[Handle injury or disruption]
+MATCH10[Validate final score]
+MATCH11[(Results Database)]
+end
+
+C --> MATCH1
+MATCH1 --> MATCH2
+MATCH2 --> MATCH3
+MATCH3 -- Yes --> MATCH4
+MATCH3 -- No --> MATCH5
+MATCH5 --> MATCH6
+MATCH6 --> MATCH7
+MATCH7 --> MATCH8
+MATCH8 -- No --> MATCH9
+MATCH9 --> MATCH6
+MATCH8 -- Yes --> MATCH10
+MATCH10 --> MATCH11
+MATCH4 --> MATCH11
+MATCH11 --> DB
+
+%% Finals and Closure
+subgraph Finals and Closure
+FIN1{Are all rounds completed?}
+FIN2[Calculate team rankings]
+FIN3[Organize final match]
+FIN4[Conduct championship game]
+FIN5[/Announce winners publicly/]
+FIN6[Arrange award ceremony]
+FIN7[[Distribute trophies and medals]]
+FIN8[Collect event feedback]
+end
+
+DB --> FIN1
+FIN1 -- No --> MATCH1
+FIN1 -- Yes --> FIN2
+FIN2 --> FIN3
+FIN3 --> FIN4
+FIN4 --> FIN5
+FIN5 --> FIN6
+FIN6 --> FIN7
+FIN7 --> FIN8
+FIN8 --> END

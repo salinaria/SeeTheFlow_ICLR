@@ -1,0 +1,93 @@
+flowchart TD
+
+%% Global Terminals and External Systems
+A([User decides to host or join a Zoom meeting])
+B([Meeting session concluded])
+C[(User Account Database)]
+D[(Meeting Cloud Storage)]
+E([ ])
+
+A --> F
+
+%% Authentication Phase
+subgraph Authentication and Access
+F[Open Zoom application or web portal]
+G[/Enter login credentials/]
+H{Are credentials valid?}
+I[Display authentication error message]
+J[Load user dashboard]
+K[[Two-Factor Authentication]]
+L[/Enter verification code/]
+end
+
+F --> G
+G --> H
+H -- No --> I
+I --> G
+H -- Yes --> K
+K --> L
+L -- Verified --> J
+J --> C
+
+%% Meeting Setup Phase
+subgraph Meeting Scheduling and Configuration
+M{Host or Participant?}
+N[Schedule a new meeting session]
+O[/Enter meeting details and preferences/]
+P[Generate meeting ID and passcode]
+Q[(Meeting Metadata Database)]
+R[Send invitations to participants]
+S[[Sync with calendar integration]]
+T[Join existing meeting]
+U[/Enter meeting ID and passcode/]
+V{Is meeting ID valid?}
+W[Display invalid meeting notification]
+end
+
+J --> M
+M -- Host --> N
+N --> O
+O --> P
+P --> Q
+P --> R
+R --> S
+S --> E
+M -- Participant --> T
+T --> U
+U --> V
+V -- No --> W
+W --> U
+V -- Yes --> X
+
+%% Live Meeting Phase
+subgraph Live Meeting Session
+X[Connect to Zoom meeting server]
+Y{Connection successful?}
+Z[Display connection error]
+AA[Enter meeting waiting room]
+AB{Host admits participant?}
+AC[Join live meeting room]
+AD[Enable audio and video devices]
+AE[/Share screen or presentation/]
+AF{Record meeting?}
+AG[[Start cloud recording]]
+AH[Monitor chat and participant interactions]
+AI{End meeting for all?}
+end
+
+X --> Y
+Y -- No --> Z
+Z --> X
+Y -- Yes --> AA
+AA --> AB
+AB -- Approved --> AC
+AB -- Denied --> E
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AG --> D
+AH --> AI
+AI -- Yes --> B
+AI -- No --> AH

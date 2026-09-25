@@ -1,0 +1,62 @@
+flowchart TD
+Start1([Start1])
+Empty1([Empty1])
+Arrive[Arrive]
+Queue[Queue]
+DirectToBooth[DirectToBooth]
+Wait[Wait]
+OfficerGreet[OfficerGreet]
+RequestPassport[RequestPassport]
+ReceivePassportData[/ReceivePassportData/]
+ScanPassport[ScanPassport]
+ReadChip[ReadChip]
+CaptureImage[CaptureImage]
+BiometricDB[(BiometricDB)]
+CheckWatchlist[CheckWatchlist]
+ImmigrationDB[(ImmigrationDB)]
+CompareBiometrics{CompareBiometrics}
+AuthenticDoc{AuthenticDoc}
+ValidVisa{ValidVisa}
+OverstayCheck[OverstayCheck]
+PurposeInterview[PurposeInterview]
+AllowEntry{AllowEntry}
+SecondaryReferral[SecondaryReferral]
+SecondaryProcess[[SecondaryProcess]]
+Detain{Detain}
+StampPassport[StampPassport]
+UpdateSystem[UpdateSystem]
+ReturnPassport[ReturnPassport]
+End1([End1])
+End2([End2])
+
+Start1 -- Traveler arrives --> Arrive
+Arrive --> Queue
+Queue -- When called --> DirectToBooth
+DirectToBooth -- Proceed --> Wait
+Wait --> OfficerGreet
+OfficerGreet --> RequestPassport
+RequestPassport --> ReceivePassportData
+ReceivePassportData -- Data captured --> ScanPassport
+ScanPassport --> ReadChip
+ReadChip --> CaptureImage
+CaptureImage --> CompareBiometrics
+CompareBiometrics -- Match --> CheckWatchlist
+CompareBiometrics -- No match --> SecondaryReferral
+CheckWatchlist -- Query --> ImmigrationDB
+ImmigrationDB --> AuthenticDoc
+AuthenticDoc -- Genuine --> ValidVisa
+AuthenticDoc -- Fraud suspected --> SecondaryReferral
+ValidVisa -- Valid --> OverstayCheck
+ValidVisa -- Expired --> SecondaryReferral
+OverstayCheck --> PurposeInterview
+PurposeInterview --> AllowEntry
+AllowEntry -- Approved --> StampPassport
+AllowEntry -- Denied --> SecondaryReferral
+SecondaryReferral --> SecondaryProcess
+SecondaryProcess --> Detain
+Detain -- Release --> StampPassport
+Detain -- Hold for removal --> End2
+StampPassport -- Entry recorded --> UpdateSystem
+UpdateSystem --> ReturnPassport
+ReturnPassport --> End1
+End1 --> Empty1

@@ -1,0 +1,92 @@
+flowchart TD
+A([Passenger Arrives at Security]) 
+B[Enter security queue]
+C[/Boarding pass and ID presented/]
+D[Scan travel document]
+E{Valid documents?}
+F[Redirect to airline service desk]
+G([ ])
+H[Proceed to divest area]
+I[Place belongings in bins]
+J[/Carry-on items prepared/]
+K[Remove electronics and liquids]
+L{Liquids compliant?}
+M[Dispose prohibited liquids]
+N[Return to divest area]
+O[Walk to body scanner]
+P[/Passenger enters scanner/]
+Q[Perform body scan]
+R{Alarm triggered?}
+S[Secondary screening required]
+T[[Conduct pat-down procedure]]
+U{Threat detected?}
+V[Escalate to security supervisor]
+W[[Notify airport security control]]
+X[(Incident Log Database)]
+Y[Clear passenger]
+Z[Collect belongings]
+AA{Baggage alarm?}
+AB[Manual bag inspection]
+AC{Prohibited item found?}
+AD[Confiscate item]
+AE[Issue warning or citation]
+AF[(Security Records Database)]
+AG[Repack belongings]
+AH[Exit security checkpoint]
+AI([Passenger Cleared to Depart])
+AJ([End of Process])
+AK[[Calibrate scanning equipment]]
+AL[Daily equipment check]
+AM{Equipment functional?}
+AN[Call maintenance team]
+AO[(Maintenance Log Database)]
+AP[Resume screening operations]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+G --> AJ
+E -- Yes --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L -- No --> M
+M --> N
+N --> I
+L -- Yes --> O
+O --> P
+P --> Q
+Q --> R
+R -- Yes --> S
+S --> T
+T --> U
+U -- Yes --> V
+V --> W
+W --> X
+X --> AJ
+U -- No --> Y
+R -- No --> Y
+Y --> Z
+Z --> AA
+AA -- Yes --> AB
+AB --> AC
+AC -- Yes --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AC -- No --> AG
+AA -- No --> AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AL --> AK
+AK --> AM
+AM -- No --> AN
+AN --> AO
+AO --> AK
+AM -- Yes --> AP
+AP --> A

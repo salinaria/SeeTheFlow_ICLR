@@ -1,0 +1,45 @@
+flowchart TD
+    A([Patient needs medical consultation])
+    B[Search for available doctors]
+    C[/Enter symptoms and preferred date/]
+    D[(Doctor Schedule Database)]
+    E{Is preferred slot available?}
+    F[Select alternative time slot]
+    G[/Confirm appointment details/]
+    H[[Verify insurance coverage]]
+    I{Insurance valid?}
+    J[Update appointment calendar]
+    K[(Patient Records Database)]
+    L[Send confirmation notification]
+    M([Appointment confirmed])
+    N[Arrive at clinic]
+    O[/Check in at reception/]
+    P{New patient?}
+    Q[Complete registration form]
+    R[[Retrieve patient medical history]]
+    S[Consult with doctor]
+    T([Visit completed])
+    U([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> G
+    E -- Yes --> G
+    G --> H
+    H --> I
+    I -- No --> U
+    I -- Yes --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    Q --> R
+    P -- No --> R
+    R --> S
+    S --> T

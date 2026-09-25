@@ -1,0 +1,102 @@
+flowchart TD
+A([Start Browsing]) 
+B[Open Reddit website or app] 
+C{User logged in?} 
+D[/Enter username and password/] 
+E[Submit login form] 
+F{Credentials valid?} 
+G[Display login error message] 
+H[Access personalized home feed] 
+I[View public home feed] 
+J[(User Database)] 
+K[(Post Database)] 
+L[(Comment Database)] 
+M[Load subreddit list] 
+N{Search or browse?} 
+O[/Enter search keywords/] 
+P[Execute search query] 
+Q[Display search results] 
+R[Select a subreddit] 
+S[Load subreddit feed] 
+T{Apply sorting option?} 
+U[/Choose Hot, New, Top, Rising/] 
+V[Refresh feed based on sorting] 
+W[Scroll through posts] 
+X{Select a post?} 
+Y[Open post details page] 
+Z[Render post content and media] 
+AA[Load comments section] 
+AB{Add a comment?} 
+AC[/Write comment text/] 
+AD[Submit comment] 
+AE{Comment submission successful?} 
+AF[Show submission error] 
+AG[Comment published] 
+AH{Upvote or downvote?} 
+AI[Register vote action] 
+AJ{Save or share post?} 
+AK[Save post to profile] 
+AL[/Share link externally/] 
+AM[[Content Moderation Check]] 
+AN{Content violates policy?} 
+AO[Display content warning] 
+AP[Continue browsing feed] 
+AQ([End Session]) 
+AR([ ]) 
+
+A --> B
+B --> C
+C -- Yes --> H
+C -- No --> I
+C -- No account --> D
+D --> E
+E --> F
+F -- Valid --> H
+F -- Invalid --> G
+G --> D
+H --> M
+I --> M
+M --> N
+N -- Search --> O
+N -- Browse --> R
+O --> P
+P --> Q
+Q --> X
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> W
+U --> V
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> AP
+Y --> Z
+Z --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- No --> AA
+AO --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AH
+AC --> AD
+AD --> AE
+AE -- Success --> AG
+AE -- Error --> AF
+AF --> AC
+AG --> AH
+AH -- Vote --> AI
+AH -- Skip --> AJ
+AI --> AJ
+AJ -- Save --> AK
+AJ -- Share --> AL
+AJ -- Skip --> AP
+AK --> AP
+AL --> AP
+AP --> W
+W -- Exit --> AQ
+AQ --> AR
+H --> K
+AA --> L
+E --> J

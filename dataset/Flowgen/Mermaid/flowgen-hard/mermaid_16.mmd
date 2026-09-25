@@ -1,0 +1,144 @@
+graph TD
+    N0([start])
+    N1[Passenger Feedback]
+    N2([Luggage Handling])
+    N3([Electric Vehicle Charging])
+    N4(Passenger Boarding Pass Issuance)
+    N5(Vehicle Assignment)
+    N6(Maintenance Check)
+    N7(Arrival)
+    N8(Air Traffic Control)
+    N9[Parking Management]
+    N10[/Route Optimization/]
+    N11[(Navigation Update)]
+    N12[Fare Calculation]
+    N13(Public Transport Ticketing)
+    N14[Ride_sharing Request]
+    N15(Route Diversion)
+    N16(Bridge Inspection)
+    N17([end])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    M1(( ))
+    M2(( ))
+    subgraph Train Dispatch
+        nest0_0[[Vehicle Tracking]]
+        nest0_1(Delay Alert)
+    end
+    subgraph Driver Allocation
+        nest1_0([Bus Stop Management])
+        nest1_1[Customs Clearance]
+        nest1_2[Accident Reconstruction]
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 --> N4
+    N4 --> |diversifies| N5
+    N5 --> N6
+    N6 --> N7
+    N7 --> N8
+    N8 --> N9
+    N9 -.-> N10
+    N10 -.-> N11
+    N11 -.-> N12
+    N12 -.-> N13
+    N13 --> |assesses| N14
+    N14 -.-> N15
+    N15 --> N16
+    N16 --> N17
+    nest0_0 -.-> nest0_1
+    N11 -.-> nest0_0
+    nest0_1 --> N4
+    nest1_0 -.-> nest1_1
+    nest1_1 --> nest1_2
+    N9 -.-> nest1_0
+    nest1_2 --> |updates| N9
+    N12 -.-> S0
+    S0 -.-> N17
+    S0 --> N16
+    S0 -.-> N14
+    N7 -.-> S1
+    S1 --> |assigns| N13
+    S1 -.-> N9
+    N1 -.-> |unloads| M0
+    N0 -.-> M0
+    M0 --> N3
+    N4 -.-> M1
+    N3 --> M1
+    M1 --> N7
+    N4 -.-> M2
+    N14 --> M2
+    N2 -.-> M2
+    M2 -.-> N16
+    style N0 fill:#F3E5F5,stroke:#AB47BC
+    style N1 fill:#E1BEE7,stroke:#9C27B0
+    style N2 fill:#E1BEE7,stroke:#9C27B0
+    style N3 fill:#F3E5F5,stroke:#AB47BC
+    style N4 fill:#FFF9C4,stroke:#FFEB3B
+    style N5 fill:#FFF9C4,stroke:#FFEB3B
+    style N6 fill:#F3E5F5,stroke:#AB47BC
+    style N7 fill:#E1BEE7,stroke:#9C27B0
+    style N8 fill:#E1BEE7,stroke:#9C27B0
+    style N9 fill:#FFF9C4,stroke:#FFEB3B
+    style N10 fill:#E1BEE7,stroke:#9C27B0
+    style N11 fill:#FFF9C4,stroke:#FFEB3B
+    style N12 fill:#F3E5F5,stroke:#AB47BC
+    style N13 fill:#F3E5F5,stroke:#AB47BC
+    style N14 fill:#E1BEE7,stroke:#9C27B0
+    style N15 fill:#FFF9C4,stroke:#FFEB3B
+    style N16 fill:#E1BEE7,stroke:#9C27B0
+    style N17 fill:#FFF9C4,stroke:#FFEB3B
+    style S0 fill:#E1BEE7,stroke:#9C27B0
+    style S1 fill:#E1BEE7,stroke:#9C27B0
+    style M0 fill:#F3E5F5,stroke:#AB47BC
+    style M1 fill:#F3E5F5,stroke:#AB47BC
+    style M2 fill:#FFF9C4,stroke:#FFEB3B
+    style nest0_0 fill:#E1BEE7,stroke:#9C27B0
+    style nest0_1 fill:#E1BEE7,stroke:#9C27B0
+    style nest1_0 fill:#F3E5F5,stroke:#AB47BC
+    style nest1_1 fill:#F3E5F5,stroke:#AB47BC
+    style nest1_2 fill:#E1BEE7,stroke:#9C27B0
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#FFEB3B,stroke-width:2px,fill:none;
+    linkStyle 38 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 39 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 40 stroke:#000000,stroke-width:2px,fill:none;

@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+ClientDB[(ClientDB)]
+CaseDB[(CaseDB)]
+
+Start --> IntakeForm
+
+subgraph Intake and Scheduling
+    IntakeForm[/IntakeForm/]
+    ConflictCheck[ConflictCheck]
+    ConflictDecision{ConflictDecision}
+    ScheduleConsult[ScheduleConsult]
+    DeclineCase[DeclineCase]
+end
+
+IntakeForm --> ConflictCheck
+ConflictCheck --> ConflictDecision
+ConflictDecision -- Yes --> DeclineCase
+ConflictDecision -- No --> ScheduleConsult
+DeclineCase --> End
+
+ScheduleConsult --> ConfirmMeeting
+
+subgraph Consultation Session
+    ConfirmMeeting[/ConfirmMeeting/]
+    ReceiveDocs[/ReceiveDocs/]
+    ReviewDocs[ReviewDocs]
+    ConsultationMeeting[[ConsultationMeeting]]
+    ClarifyFacts[ClarifyFacts]
+    PreliminaryAdvice[PreliminaryAdvice]
+end
+
+ConfirmMeeting --> ReceiveDocs
+ReceiveDocs --> ReviewDocs
+ReviewDocs --> ConsultationMeeting
+ConsultationMeeting --> ClarifyFacts
+ClarifyFacts --> PreliminaryAdvice
+
+PreliminaryAdvice --> RepresentationDecision
+
+subgraph Post Consultation Actions
+    RepresentationDecision{RepresentationDecision}
+    PrepareEngagement[PrepareEngagement]
+    SendAgreement[/SendAgreement/]
+    ReceiveSigned[/ReceiveSigned/]
+    OpenCaseFile[OpenCaseFile]
+    ProvideSummary[ProvideSummary]
+end
+
+RepresentationDecision -- Yes --> PrepareEngagement
+RepresentationDecision -- No --> ProvideSummary
+PrepareEngagement --> SendAgreement
+SendAgreement --> ReceiveSigned
+ReceiveSigned -- Payment received --> OpenCaseFile
+OpenCaseFile --> CaseDB
+ProvideSummary --> End
+
+OpenCaseFile --> ClientDB
+OpenCaseFile --> End
+ReceiveSigned -- Missing information --> EmptyEnd

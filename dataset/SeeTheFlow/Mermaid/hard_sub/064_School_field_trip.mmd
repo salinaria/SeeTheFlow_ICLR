@@ -1,0 +1,126 @@
+flowchart TD
+
+Start([Field Trip Idea Proposed])
+End([Trip Closed and Archived])
+Empty1([ ])
+ArchiveDB[(School Records Database)]
+
+Start --> ProposalForm
+ProposalForm[/Submit trip proposal form/]
+ProposalForm --> AdminReview
+
+AdminReview{Is the proposal aligned with curriculum?}
+AdminReview -- No --> RevisePlan
+AdminReview -- Yes --> BudgetDraft
+
+RevisePlan[Revise trip objectives and details]
+RevisePlan --> ProposalForm
+
+subgraph Planning Phase
+PrincipalApproval{Principal approval granted?}
+BudgetDraft[Prepare preliminary budget]
+CostEstimate[/Request cost estimates from vendors/]
+FundingCheck{Is funding available?}
+FundingRequest[Submit funding request]
+SponsorSearch[Seek external sponsors]
+VendorSelection[Select transportation and venue vendors]
+ContractSign[[Execute vendor contracts]]
+RiskAssessment[[Conduct risk assessment]]
+ItineraryDesign[Design detailed itinerary]
+StaffAssign[Assign teachers and chaperones]
+PrincipalApproval
+end
+
+BudgetDraft --> CostEstimate
+CostEstimate --> FundingCheck
+FundingCheck -- No --> FundingRequest
+FundingRequest --> SponsorSearch
+SponsorSearch --> FundingCheck
+FundingCheck -- Yes --> VendorSelection
+VendorSelection --> ContractSign
+ContractSign --> RiskAssessment
+RiskAssessment --> ItineraryDesign
+ItineraryDesign --> StaffAssign
+StaffAssign --> PrincipalApproval
+PrincipalApproval -- Approved --> ParentNotification
+PrincipalApproval -- Rejected --> RevisePlan
+
+subgraph Parent and Student Coordination
+ParentNotification[/Send trip information to parents/]
+ConsentCollect[/Collect signed consent forms/]
+MedicalInfo[/Gather medical information/]
+PaymentCollection[/Collect student payments/]
+PaymentCheck{All payments received?}
+ReminderNotice[Send payment reminders]
+StudentList[Finalize student participant list]
+PermissionVerify{All consents received?}
+end
+
+ParentNotification --> ConsentCollect
+ConsentCollect --> PermissionVerify
+PermissionVerify -- No --> ReminderNotice
+ReminderNotice --> ConsentCollect
+PermissionVerify -- Yes --> MedicalInfo
+MedicalInfo --> PaymentCollection
+PaymentCollection --> PaymentCheck
+PaymentCheck -- No --> ReminderNotice
+PaymentCheck -- Yes --> StudentList
+
+subgraph Pre-Trip Logistics
+TransportConfirm[Confirm transportation booking]
+VenueConfirm[Confirm venue reservation]
+EmergencyPlan[[Prepare emergency response plan]]
+SupplyCheck[Check first aid and supplies]
+BriefingSession[Conduct pre-trip briefing]
+AttendanceSheet[/Print attendance sheets/]
+WeatherCheck{Weather conditions acceptable?}
+RescheduleDecision[Decide on rescheduling]
+end
+
+StudentList --> TransportConfirm
+TransportConfirm --> VenueConfirm
+VenueConfirm --> EmergencyPlan
+EmergencyPlan --> SupplyCheck
+SupplyCheck --> BriefingSession
+BriefingSession --> AttendanceSheet
+AttendanceSheet --> WeatherCheck
+WeatherCheck -- No --> RescheduleDecision
+RescheduleDecision --> ParentNotification
+WeatherCheck -- Yes --> Empty1
+
+Empty1 --> Departure
+
+Departure([Depart from school])
+Arrival([Arrive at destination])
+ReturnSchool([Return to school])
+
+Departure --> Arrival
+Arrival --> RollCall
+RollCall[Take attendance upon arrival]
+RollCall --> ActivityStart
+ActivityStart[Begin scheduled activities]
+ActivityStart --> MonitorStudents
+MonitorStudents[Supervise students throughout visit]
+MonitorStudents --> IncidentCheck
+IncidentCheck{Any incidents reported?}
+IncidentCheck -- Yes --> IncidentReport
+IncidentCheck -- No --> LunchBreak
+IncidentReport[/Document incident details/]
+IncidentReport --> EmergencyPlan
+LunchBreak[Organize lunch break]
+LunchBreak --> ActivityResume
+ActivityResume[Resume activities]
+ActivityResume --> FinalRollCall
+FinalRollCall[Conduct final headcount]
+FinalRollCall --> DepartureBack
+DepartureBack([Depart destination])
+DepartureBack --> ReturnSchool
+
+ReturnSchool --> CloseOut
+CloseOut[Ensure all students are picked up]
+CloseOut --> FeedbackCollect
+FeedbackCollect[/Collect feedback from students and staff/]
+FeedbackCollect --> ExpenseReconcile
+ExpenseReconcile[Reconcile actual expenses]
+ExpenseReconcile --> ArchiveDB
+ArchiveDB --> End

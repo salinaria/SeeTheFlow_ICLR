@@ -1,0 +1,118 @@
+flowchart TD
+
+Start([Start Home Appliance Shopping])
+End([Purchase Completed])
+Abort([ ])
+CustomerDB[(Customer Database)]
+ProductDB[(Product Catalog Database)]
+PaymentGateway[(Payment Gateway)]
+WarrantyDB[(Warranty Records)]
+
+Start --> NeedIdentify
+NeedIdentify[Identify household appliance need]
+
+NeedIdentify -->|Upgrade| BudgetCheck
+NeedIdentify -->|Replacement| BudgetCheck
+NeedIdentify -->|Impulse| BudgetCheck
+
+subgraph Planning and Research
+BudgetCheck[Set realistic budget range]
+ResearchOnline[Browse online stores and reviews]
+VisitStore[Visit physical appliance showroom]
+CompareModels[Compare models and specifications]
+EnergyRatingCheck[Check energy efficiency ratings]
+FeatureMatch{Does model meet requirements?}
+Shortlist[Create shortlist of preferred models]
+ReadReviews[/Read customer reviews and ratings/]
+AskAdvice[Consult friends or sales advisor]
+AvailabilityCheck[/Check product availability/]
+StockDecision{Item in stock?}
+end
+
+BudgetCheck --> ResearchOnline
+BudgetCheck --> VisitStore
+ResearchOnline --> CompareModels
+VisitStore --> CompareModels
+CompareModels --> EnergyRatingCheck
+EnergyRatingCheck --> FeatureMatch
+FeatureMatch -->|Yes| Shortlist
+FeatureMatch -->|No| CompareModels
+Shortlist --> ReadReviews
+ReadReviews --> AskAdvice
+AskAdvice --> AvailabilityCheck
+AvailabilityCheck --> StockDecision
+StockDecision -->|Yes| PricingPhase
+StockDecision -->|No| ResearchOnline
+
+subgraph Pricing and Evaluation
+PricingPhase[Evaluate pricing options]
+DiscountCheck{Any promotions available?}
+ApplyCoupon[Apply discount coupon]
+PriceMatchRequest[Request price match]
+FinancingOption{Need installment plan?}
+CalculateInstallment[Calculate monthly installment]
+TotalCostReview[Review total cost of ownership]
+AddAccessories[Consider additional accessories]
+ProtectionPlan[[Offer extended protection plan]]
+DecisionBuy{Proceed to purchase?}
+end
+
+PricingPhase --> DiscountCheck
+DiscountCheck -->|Yes| ApplyCoupon
+DiscountCheck -->|No| PriceMatchRequest
+ApplyCoupon --> TotalCostReview
+PriceMatchRequest --> TotalCostReview
+TotalCostReview --> FinancingOption
+FinancingOption -->|Yes| CalculateInstallment
+FinancingOption -->|No| AddAccessories
+CalculateInstallment --> AddAccessories
+AddAccessories --> ProtectionPlan
+ProtectionPlan --> DecisionBuy
+DecisionBuy -->|No| ResearchOnline
+DecisionBuy -->|Yes| CheckoutStart
+
+subgraph Checkout and Fulfillment
+CheckoutStart[Initiate checkout process]
+LoginAccount{Existing customer account?}
+CreateAccount[Create new customer profile]
+RetrieveCustomer[/Retrieve customer details/]
+EnterShipping[/Enter delivery address/]
+SelectDelivery[Select delivery date]
+InstallService{Need installation service?}
+ScheduleInstall[Schedule installation appointment]
+ReviewOrder[Review final order summary]
+ConfirmOrder{Confirm order details?}
+ProcessPayment[[Process secure payment]]
+PaymentStatus{Payment approved?}
+GenerateInvoice[/Generate digital invoice/]
+ArrangeDelivery[Arrange product shipment]
+DeliveryComplete([Delivery confirmed])
+RegisterWarranty[[Register product warranty]]
+end
+
+CheckoutStart --> LoginAccount
+LoginAccount -->|Yes| RetrieveCustomer
+LoginAccount -->|No| CreateAccount
+CreateAccount --> CustomerDB
+RetrieveCustomer --> EnterShipping
+EnterShipping --> SelectDelivery
+SelectDelivery --> InstallService
+InstallService -->|Yes| ScheduleInstall
+InstallService -->|No| ReviewOrder
+ScheduleInstall --> ReviewOrder
+ReviewOrder --> ConfirmOrder
+ConfirmOrder -->|No| CheckoutStart
+ConfirmOrder -->|Yes| ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentStatus
+PaymentStatus -->|Approved| GenerateInvoice
+PaymentStatus -->|Declined| ProcessPayment
+GenerateInvoice --> ArrangeDelivery
+ArrangeDelivery --> DeliveryComplete
+DeliveryComplete --> RegisterWarranty
+RegisterWarranty --> WarrantyDB
+RegisterWarranty --> End
+
+ResearchOnline --> ProductDB
+CompareModels --> ProductDB
+CreateAccount --> CustomerDB

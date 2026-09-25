@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+FanDB[(FanDB)]
+StatsDB[(StatsDB)]
+
+Start --> Ticketing
+Start --> BroadcastPrep
+Transition --> End
+
+subgraph Pre-Match Preparation
+Ticketing[/Ticketing/]
+SecurityCheck[SecurityCheck]
+TeamArrival[TeamArrival]
+WarmUp[WarmUp]
+LineupSubmit[[LineupSubmit]]
+WeatherCheck{WeatherCheck}
+DelayMatch[DelayMatch]
+
+Ticketing --> FanDB
+SecurityCheck --> WarmUp
+TeamArrival --> WarmUp
+WarmUp --> LineupSubmit
+LineupSubmit --> WeatherCheck
+WeatherCheck -- No --> DelayMatch
+DelayMatch --> WeatherCheck
+WeatherCheck -- Yes --> Kickoff
+end
+
+subgraph First Half
+Kickoff[Kickoff]
+Possession[Possession]
+FoulCheck{FoulCheck}
+AwardSetPiece[AwardSetPiece]
+GoalAttempt[GoalAttempt]
+GoalCheck{GoalCheck}
+UpdateScore[/UpdateScore/]
+
+Kickoff --> Possession
+Possession --> FoulCheck
+FoulCheck -- Yes --> AwardSetPiece
+FoulCheck -- No --> GoalAttempt
+AwardSetPiece --> GoalAttempt
+GoalAttempt --> GoalCheck
+GoalCheck -- Yes --> UpdateScore
+GoalCheck -- No --> Possession
+UpdateScore --> StatsDB
+UpdateScore --> Possession
+end
+
+subgraph Second Half and Closure
+Halftime[[Halftime]]
+SecondHalf[SecondHalf]
+Substitution{Substitution}
+PlayerChange[PlayerChange]
+FullTime[FullTime]
+RecordStats[/RecordStats/]
+PublishReport[PublishReport]
+
+Possession -- Halftime --> Halftime
+Halftime --> SecondHalf
+SecondHalf --> Substitution
+Substitution -- Yes --> PlayerChange
+Substitution -- No --> FullTime
+PlayerChange --> SecondHalf
+FullTime --> RecordStats
+RecordStats --> StatsDB
+RecordStats --> PublishReport
+PublishReport --> Transition
+end
+
+BroadcastPrep[BroadcastPrep]
+BroadcastPrep --> Kickoff
+FullTime -- Match ends --> End

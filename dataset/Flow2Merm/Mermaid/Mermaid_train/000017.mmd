@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept integers L and R"/]
+    B --> C["Initialize count to 0"]
+    C --> D{"For each i from L to R"}
+    D -->|"i = L"| E
+    E --> F{"Is i between 10 and 15?"}
+    F -->|"Yes"| G["Increment count by 1"]
+    G --> H
+    F -->|"No"| I{"Is i greater than 15?"}
+    I -->|"Yes"| J["Set k to i"]
+    J --> K{"While k is not 0"}
+    K -->|"k != 0"| L{"Is k % 16 >= 10?"}
+    L -->|"Yes"| M["Increment count by 1"]
+    M --> N["Divide k by 16"]
+    N --> K
+    L -->|"No"| N
+    K -->|"k = 0"| H
+    I -->|"No"| H
+    H --> O{"Is i = R?"}
+    O -->|"No"| P["Increment i"]
+    P --> D
+    O -->|"Yes"| Q[/"Output final count value"/]
+    Q --> R(["End"])

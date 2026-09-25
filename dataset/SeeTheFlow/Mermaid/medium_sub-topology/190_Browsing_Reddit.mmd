@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+RedditDB[(RedditDB)]
+AdServer[(AdServer)]
+
+Start --> HomeLoad
+Start --> Idle
+
+HomeLoad[HomeLoad]
+HomeLoad --> CheckAuth{CheckAuth}
+
+CheckAuth -- Yes --> PersonalFeed
+CheckAuth -- No --> PublicFeed
+
+subgraph Account_Access [Account_Access]
+LoginPage[/LoginPage/]
+ValidateCreds[[ValidateCreds]]
+AuthSuccess{AuthSuccess}
+CreateAccount[CreateAccount]
+SaveUser[(SaveUser)]
+SessionInit[SessionInit]
+ErrorMsg[/ErrorMsg/]
+
+LoginPage --> ValidateCreds
+ValidateCreds --> AuthSuccess
+AuthSuccess -- Yes --> SessionInit
+AuthSuccess -- No --> ErrorMsg
+CreateAccount --> SaveUser
+SaveUser --> SessionInit
+end
+
+CheckAuth -- Needs login --> LoginPage
+AuthSuccess -- Retry --> LoginPage
+SessionInit --> PersonalFeed
+
+subgraph Feed_Browsing [Feed_Browsing]
+PublicFeed[PublicFeed]
+PersonalFeed[PersonalFeed]
+FetchPosts[[FetchPosts]]
+RenderFeed[RenderFeed]
+ScrollAction[ScrollAction]
+LoadMore{LoadMore}
+FetchMore[[FetchMore]]
+ViewPost[ViewPost]
+TrackView[/TrackView/]
+
+PublicFeed --> FetchPosts
+PersonalFeed --> FetchPosts
+FetchPosts --> RedditDB
+FetchPosts --> RenderFeed
+RenderFeed --> ScrollAction
+ScrollAction --> LoadMore
+LoadMore -- Yes --> FetchMore
+FetchMore --> RedditDB
+FetchMore --> RenderFeed
+LoadMore -- No --> Idle
+RenderFeed -- Select post --> ViewPost
+ViewPost --> TrackView
+TrackView --> RedditDB
+end
+
+subgraph Post_Interaction [Post_Interaction]
+DisplayPost[DisplayPost]
+Vote{Vote}
+SavePost[SavePost]
+SharePost[/SharePost/]
+AddComment[/AddComment/]
+SubmitComment[[SubmitComment]]
+UpdateKarma[UpdateKarma]
+ConfirmAction[/ConfirmAction/]
+
+ViewPost --> DisplayPost
+DisplayPost --> Vote
+Vote -- Upvote --> UpdateKarma
+Vote -- Downvote --> UpdateKarma
+UpdateKarma --> RedditDB
+DisplayPost -- Save --> SavePost
+SavePost --> ConfirmAction
+DisplayPost -- Comment --> AddComment
+AddComment --> SubmitComment
+SubmitComment --> RedditDB
+SubmitComment -- Success --> ConfirmAction
+DisplayPost -- Share --> SharePost
+end
+
+RenderFeed --> AdRequest
+AdRequest[/AdRequest/]
+AdRequest --> AdServer
+AdServer -- Return ads --> RenderFeed
+
+DisplayPost -- Back to feed --> RenderFeed
+Idle --> End
+RenderFeed -- User exits --> End

@@ -1,0 +1,80 @@
+flowchart TD
+    A([Black Friday Campaign Initiation])
+    B[Define sales objectives and revenue targets]
+    C[Set KPIs]
+    D[Analyze last year performance data]
+    E[(Sales Data Warehouse)]
+    F[Identify high demand products]
+    G{Is inventory sufficient?}
+    H[Replenish stock with suppliers]
+    I[Approve product list]
+    J[/Upload promotional pricing sheet/]
+    K[Update pricing engine]
+    L[(Product Catalog DB)]
+    M[[Configure discount rules engine]]
+    N[Design marketing creatives and banners]
+    O[/Publish campaign assets to website/]
+    P[Schedule email campaigns]
+    Q[Launch paid ads]
+    R{Are systems load tested?}
+    S[[Execute performance testing suite]]
+    T{Test results acceptable?}
+    U[Optimize infrastructure scaling]
+    V[(Server Monitoring Logs)]
+    W([ ])
+    X[Open sale to customers]
+    Y{Customer places order?}
+    Z[/Capture order details/]
+    AA[(Order Management DB)]
+    AB{Payment authorized?}
+    AC[/Send payment request to gateway/]
+    AD[Confirm order and generate invoice]
+    AE[Notify warehouse for fulfillment]
+    AF[[Pack and ship process]]
+    AG[/Send shipping confirmation email/]
+    AH{Return or refund requested?}
+    AI[Process refund transaction]
+    AJ[Update financial records]
+    AK([Black Friday Sale Closed])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G -- No --> H
+    G -- Yes --> I
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    R -- Yes --> X
+    S --> T
+    T -- Fail --> U
+    T -- Pass --> X
+    U --> V
+    V --> R
+    X --> Y
+    Y -- Yes --> Z
+    Y -- No --> W
+    Z --> AA
+    AA --> AC
+    AC --> AB
+    AB -- Authorized --> AD
+    AB -- Declined --> Y
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AH
+    AH -- Yes --> AI
+    AH -- No --> AJ
+    AI --> AJ
+    AJ --> AK

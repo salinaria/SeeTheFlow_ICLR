@@ -1,0 +1,69 @@
+flowchart TD
+A1([Market Day Begins])
+A2([ ])
+A3[Farmers arrive and unload fresh produce]
+A4[Assign Stall Locations]
+A5{Stall reserved?}
+A6[Register Walk-in Vendor]
+A7[/Vendor Registration Form/]
+A8[(Vendor Database)]
+A9[Issue Stall Permit]
+A10[Set Up Stall Display]
+A11[Arrange products attractively for customers]
+A12[[Quality Inspection Procedure]]
+A13{Quality approved?}
+A14[Reject Substandard Goods]
+A15[Authorize Sales]
+A16[Customers enter the market area]
+A17[Browse Stalls]
+A18[/Product Information Request/]
+A19[Provide Product Details]
+A20{Purchase decision?}
+A21[Process Payment]
+A22[/Payment Confirmation/]
+A23[(Sales Records)]
+A24[Update Inventory Levels]
+A25[[Restocking Routine]]
+A26{Stock sufficient?}
+A27[Notify Low Stock]
+A28[Collect Customer Feedback]
+A29[(Feedback Database)]
+A30[Clean Stall Area]
+A31[Close Market Operations]
+A32([Market Day Ends])
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A9
+A5 -- No --> A6
+A6 --> A7
+A7 -- Submit --> A8
+A8 -- Record Created --> A9
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 --> A13
+A13 -- No --> A14
+A13 -- Yes --> A15
+A15 --> A16
+A16 --> A17
+A17 --> A18
+A18 -- Inquiry --> A19
+A19 --> A20
+A20 -- Yes --> A21
+A20 -- No --> A17
+A21 --> A22
+A22 -- Confirmed --> A23
+A23 --> A24
+A24 --> A26
+A26 -- No --> A27
+A26 -- Yes --> A17
+A27 --> A25
+A25 -- Restocked --> A17
+A17 --> A28
+A28 --> A29
+A29 --> A30
+A30 --> A31
+A31 --> A32

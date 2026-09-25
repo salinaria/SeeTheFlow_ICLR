@@ -1,0 +1,91 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Brainstorming Triggered])
+End([Action Plan Approved])
+Archive[(Idea Repository Database)]
+FeedbackDB[(Feedback Archive)]
+Exit([ ])
+
+Start --> A1
+A24 --> End
+End --> Archive
+End --> FeedbackDB
+FeedbackDB --> Exit
+
+subgraph Preparation Phase
+A1[Clarify the challenge statement]
+A2[/Collect background information/]
+A3[Identify stakeholders]
+A4[Select diverse participants]
+A5[[Send calendar invitations]]
+A6[Define brainstorming rules]
+A7{Are objectives clear?}
+A8[Refine scope and constraints]
+A9[Confirm session agenda]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A1
+A7 -- Yes --> A9
+A9 --> B1
+
+subgraph Idea Generation Phase
+B1([Kickoff Meeting])
+B2[Present challenge to team]
+B3[/Capture ideas visibly/]
+B4[Encourage wild ideas]
+B5[Build on others contributions]
+B6{Energy level high?}
+B7[Facilitator energizes group]
+B8[[Silent brainstorming round]]
+B9[Share and cluster ideas]
+B10[(Temporary Idea Storage)]
+end
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- No --> B7
+B7 --> B4
+B6 -- Yes --> B8
+B8 --> B9
+B9 --> B10
+B10 --> C1
+
+subgraph Evaluation and Prioritization
+C1[Review all captured ideas]
+C2{Duplicate ideas found?}
+C3[Merge similar concepts]
+C4[Define evaluation criteria]
+C5[/Score ideas against criteria/]
+C6{High potential ideas?}
+C7[Shortlist top concepts]
+C8[[Risk assessment workshop]]
+C9[Refine selected solutions]
+C10([Consensus Reached])
+end
+
+C1 --> C2
+C2 -- Yes --> C3
+C3 --> C1
+C2 -- No --> C4
+C4 --> C5
+C5 --> C6
+C6 -- No --> B1
+C6 -- Yes --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- Approved --> A24
+
+A24[Document action plan and owners]
+A24 --> Archive

@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start Desert Safari Journey])
+End([Desert Safari Completed])
+Void([ ])
+CRM[(Customer Database)]
+Inventory[(Vehicle and Equipment DB)]
+
+Start -->|Inquiry received| Inquiry[/Receive booking request/]
+Inquiry --> CheckAvailability
+CheckAvailability{Availability confirmed?}
+CheckAvailability -- No --> OfferAltDates[/Propose alternative dates/]
+OfferAltDates -->|Customer agrees| ConfirmBooking
+OfferAltDates -->|Customer declines| Void
+CheckAvailability -- Yes --> ConfirmBooking[Confirm reservation details]
+ConfirmBooking -->|Store record| CRM
+ConfirmBooking --> PaymentProcess[/Process payment/]
+PaymentProcess -->|Approved| IssueVoucher[Send confirmation voucher]
+PaymentProcess -->|Declined| PaymentRetry{Retry payment?}
+PaymentRetry -- Yes --> PaymentProcess
+PaymentRetry -- No --> Void
+
+subgraph Pre-Tour Preparation
+GuideAssign[Assign professional guide]
+VehicleAssign[Allocate 4x4 vehicle]
+EquipmentCheck[Inspect safety equipment thoroughly]
+InventoryUpdate[[Update inventory status]]
+PickupPlan[Plan optimal pickup route]
+CustomerBrief[/Send pre-trip instructions/]
+SafetyChecklist[[Run safety checklist]]
+end
+
+IssueVoucher --> GuideAssign
+GuideAssign --> VehicleAssign
+VehicleAssign --> EquipmentCheck
+EquipmentCheck --> SafetyChecklist
+SafetyChecklist -->|Validated| InventoryUpdate
+InventoryUpdate --> Inventory
+InventoryUpdate --> PickupPlan
+PickupPlan --> CustomerBrief
+
+subgraph Desert Experience
+Pickup[/Pick up guests from location/]
+ArrivalCamp[Arrive at desert base camp]
+SafetyBrief[Explain safety rules clearly]
+DuneBash[Perform dune bashing session]
+PhotoStop[وقف for scenic photography]
+CamelRide[Offer camel riding experience]
+Sandboard[Provide sandboarding activity]
+CampActivities[[Evening camp entertainment]]
+DinnerService[Serve traditional BBQ dinner]
+FeedbackAsk[/Collect guest feedback/]
+end
+
+CustomerBrief -->|Departure time reached| Pickup
+Pickup --> ArrivalCamp
+ArrivalCamp --> SafetyBrief
+SafetyBrief -->|Guests ready| DuneBash
+DuneBash --> PhotoStop
+PhotoStop --> CamelRide
+CamelRide --> Sandboard
+Sandboard --> CampActivities
+CampActivities --> DinnerService
+DinnerService --> FeedbackAsk
+
+subgraph Post-Tour Closure
+DropOff[Return guests to hotel]
+DataArchive[[Archive trip details]]
+PerformanceReview[Evaluate operational performance]
+end
+
+FeedbackAsk --> DropOff
+DropOff -->|Trip completed| DataArchive
+DataArchive --> CRM
+DataArchive --> PerformanceReview
+PerformanceReview --> End
+End --> Void

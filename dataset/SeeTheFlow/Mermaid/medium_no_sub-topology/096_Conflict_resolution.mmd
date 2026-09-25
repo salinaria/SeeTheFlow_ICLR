@@ -1,0 +1,71 @@
+flowchart TD
+    Start([Start])
+    Intake[/Intake/]
+    LogDB[(LogDB)]
+    Assess[Assess]
+    Urgent{Urgent}
+    Escalate[[Escalate]]
+    AssignMediator[AssignMediator]
+    NotifyParties[/NotifyParties/]
+    ScheduleMeeting[ScheduleMeeting]
+    Availability{Availability}
+    Reschedule[Reschedule]
+    PrepareDocs[PrepareDocs]
+    CollectStatements[/CollectStatements/]
+    StoreStatementsDB[(StoreStatementsDB)]
+    AnalyzeIssues[AnalyzeIssues]
+    IdentifyInterests[IdentifyInterests]
+    JointSession{JointSession}
+    ConductJointSession[ConductJointSession]
+    SeparateSessions[SeparateSessions]
+    GenerateOptions[GenerateOptions]
+    OptionsViable{OptionsViable}
+    DraftAgreement[DraftAgreement]
+    ReviewAgreement[[ReviewAgreement]]
+    AgreementAccepted{AgreementAccepted}
+    FinalizeAgreement[FinalizeAgreement]
+    ArchiveCase[(ArchiveCase)]
+    MonitorCompliance[MonitorCompliance]
+    Compliance{Compliance}
+    CloseCase[CloseCase]
+    FollowUpAction[FollowUpAction]
+    End([End])
+    EmptyTerm([EmptyTerm])
+
+    Start --> Intake
+    Intake --> LogDB
+    LogDB --> Assess
+    Assess --> Urgent
+    Urgent -- Yes --> Escalate
+    Urgent -- No --> AssignMediator
+    Escalate --> AssignMediator
+    AssignMediator --> NotifyParties
+    NotifyParties --> ScheduleMeeting
+    ScheduleMeeting --> Availability
+    Availability -- No --> Reschedule
+    Reschedule --> ScheduleMeeting
+    Availability -- Yes --> PrepareDocs
+    PrepareDocs --> CollectStatements
+    CollectStatements --> StoreStatementsDB
+    StoreStatementsDB --> AnalyzeIssues
+    AnalyzeIssues --> IdentifyInterests
+    IdentifyInterests --> JointSession
+    JointSession -- Yes --> ConductJointSession
+    JointSession -- No --> SeparateSessions
+    ConductJointSession --> GenerateOptions
+    SeparateSessions --> GenerateOptions
+    GenerateOptions --> OptionsViable
+    OptionsViable -- No --> AnalyzeIssues
+    OptionsViable -- Yes --> DraftAgreement
+    DraftAgreement --> ReviewAgreement
+    ReviewAgreement --> AgreementAccepted
+    AgreementAccepted -- No --> GenerateOptions
+    AgreementAccepted -- Yes --> FinalizeAgreement
+    FinalizeAgreement --> ArchiveCase
+    ArchiveCase --> MonitorCompliance
+    MonitorCompliance --> Compliance
+    Compliance -- Yes --> CloseCase
+    Compliance -- No --> FollowUpAction
+    FollowUpAction --> MonitorCompliance
+    CloseCase --> End
+    End --> EmptyTerm

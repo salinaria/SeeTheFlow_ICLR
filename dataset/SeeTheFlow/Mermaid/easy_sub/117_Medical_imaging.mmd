@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Imaging Request Initiated])
+B[/Physician Order Entry/]
+C{Is clinical indication appropriate?}
+D([ ])
+DB[(PACS Archive)]
+END([Diagnostic Process Completed])
+
+A --> B
+B --> C
+C -- No --> D
+C -- Yes --> P1
+
+%% Patient Preparation Phase
+subgraph Patient_Preparation_Phase [Patient Preparation Phase]
+P1[Schedule imaging appointment]
+P2[/Collect patient history and consent/]
+P3{Allergy or risk factors present?}
+P4[Administer contrast precautions]
+P5[Prepare patient positioning]
+P6[[Verify patient identity protocol]]
+end
+
+P1 --> P2
+P2 --> P3
+P3 -- Yes --> P4
+P3 -- No --> P5
+P4 --> P5
+P5 --> P6
+P6 -- Verified --> M1
+
+%% Image Acquisition Phase
+subgraph Image_Acquisition_Phase [Image Acquisition Phase]
+M1[Select imaging modality]
+M2{Modality type?}
+M3[Perform MRI scan]
+M4[Perform CT scan]
+M5[Perform Ultrasound exam]
+M6[/Raw image data generated/]
+M7[[Quality assurance check]]
+end
+
+M1 --> M2
+M2 -- MRI --> M3
+M2 -- CT --> M4
+M2 -- Ultrasound --> M5
+M3 --> M6
+M4 --> M6
+M5 --> M6
+M6 --> M7
+M7 -- Acceptable --> R1
+M7 -- Repeat required --> M1
+
+%% Interpretation and Reporting Phase
+subgraph Interpretation_and_Reporting [Interpretation and Reporting]
+R1[Transfer images to workstation]
+R2[[Radiologist image analysis]]
+R3{Critical findings detected?}
+R4[Generate diagnostic report]
+R5[/Notify referring physician/]
+R6[Recommend follow-up imaging if needed]
+end
+
+R1 --> R2
+R2 --> R3
+R3 -- Yes --> R5
+R3 -- No --> R4
+R5 --> R4
+R4 --> R6
+R6 --> DB
+DB --> END

@@ -1,0 +1,69 @@
+flowchart TD
+    A([Passenger arrives at departure airport])
+    B[Enter terminal building]
+    C[/Provide travel documents/]
+    D{Valid ID and ticket?}
+    E[[Resolve documentation issue]]
+    F[Proceed to check-in area]
+    G{Checked baggage?}
+    H[/Place baggage on scale/]
+    I{Baggage within allowance?}
+    J[Collect excess baggage fee]
+    K[(Airline reservation system)]
+    L[[Issue boarding pass]]
+    M[/Receive boarding pass and baggage tag/]
+    N[Move to security checkpoint]
+    O[/Place items in screening bins/]
+    P{Security clearance granted?}
+    Q[[Secondary screening procedure]]
+    R[Repack personal belongings]
+    S[Walk to departure gate]
+    T{Boarding started?}
+    U[Wait in seating area]
+    V[/Listen for boarding announcement/]
+    W[/Present boarding pass for scanning/]
+    X{Boarding pass valid?}
+    Y[[Resolve boarding issue at counter]]
+    Z[Walk through jet bridge]
+    AA[Locate assigned seat]
+    AB[/Store carry-on luggage/]
+    AC[Fasten seatbelt and prepare for departure]
+    AD([Aircraft boarding completed])
+    AE([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> C
+    D -- Yes --> F
+    F --> G
+    G -- Yes --> H
+    G -- No --> K
+    H --> I
+    I -- No --> J
+    J --> K
+    I -- Yes --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P -- No --> Q
+    Q --> P
+    P -- Yes --> R
+    R --> S
+    S --> T
+    T -- No --> U
+    U --> V
+    V --> T
+    T -- Yes --> W
+    W --> X
+    X -- No --> Y
+    Y --> W
+    X -- Yes --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD --> AE

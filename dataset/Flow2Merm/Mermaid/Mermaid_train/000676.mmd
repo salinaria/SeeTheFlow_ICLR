@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept two arrays `a` and `b` and their size `n`"/]
+    B --> C["Sort array `a`"]
+    C --> D["Sort array `b`"]
+    D --> E["Initialize `sum` to 0"]
+    F{"For `i` from 0 to `n-1`"} --> |"Yes"| G["Calculate absolute difference between `a[i]` and `b[i]`"]
+    G --> H["Add absolute difference to `sum`"]
+    H --> I{"i < n-1"}
+    I --> |"Yes"| F
+    I --> |"No"| J[/"Return the value of `sum`"/]
+    J --> K(["End"])
+    E --> F

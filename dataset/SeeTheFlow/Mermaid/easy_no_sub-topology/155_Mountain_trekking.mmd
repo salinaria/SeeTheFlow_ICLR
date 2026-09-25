@@ -1,0 +1,56 @@
+flowchart TD
+    Start([Start])
+    ResearchRoutes[ResearchRoutes]
+    WeatherCheck[/WeatherCheck/]
+    WeatherOK{WeatherOK}
+    Permits[Permits]
+    PermitApproved{PermitApproved}
+    GearPrep[GearPrep]
+    GearListDB[(GearListDB)]
+    FitnessAssess[FitnessAssess]
+    Fit{Fit}
+    BookGuide[BookGuide]
+    EmergencyPlan[[EmergencyPlan]]
+    TravelToTrail[TravelToTrail]
+    RegisterCheckpoint[/RegisterCheckpoint/]
+    ClimbTrail[ClimbTrail]
+    AltitudeIssue{AltitudeIssue}
+    HandleAltitude[[HandleAltitude]]
+    ReachSummit([ReachSummit])
+    CapturePhotos[/CapturePhotos/]
+    DescendTrail[DescendTrail]
+    Injury{Injury}
+    FirstAid[[FirstAid]]
+    CompleteTrek[CompleteTrek]
+    Pause([Pause])
+    End([End])
+
+    Start -- Begin planning --> ResearchRoutes
+    ResearchRoutes -- Gather route data --> WeatherCheck
+    WeatherCheck --> WeatherOK
+    WeatherOK -- Clear --> Permits
+    WeatherOK -- Severe conditions --> ResearchRoutes
+    Permits --> PermitApproved
+    PermitApproved -- Approved --> GearPrep
+    PermitApproved -- Denied --> ResearchRoutes
+    GearPrep --> GearListDB
+    GearListDB --> FitnessAssess
+    FitnessAssess --> Fit
+    Fit -- Ready --> BookGuide
+    Fit -- Not ready --> FitnessAssess
+    BookGuide --> EmergencyPlan
+    EmergencyPlan --> TravelToTrail
+    TravelToTrail -- Arrive at basecamp --> RegisterCheckpoint
+    RegisterCheckpoint --> ClimbTrail
+    ClimbTrail --> AltitudeIssue
+    AltitudeIssue -- Symptoms present --> HandleAltitude
+    AltitudeIssue -- Stable --> ReachSummit
+    HandleAltitude -- Recovered --> ReachSummit
+    ReachSummit --> CapturePhotos
+    CapturePhotos --> DescendTrail
+    DescendTrail --> Injury
+    Injury -- Minor --> FirstAid
+    Injury -- None --> CompleteTrek
+    FirstAid -- Stabilized --> CompleteTrek
+    CompleteTrek --> Pause
+    Pause --> End

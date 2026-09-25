@@ -1,0 +1,102 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([User Opens Chat Interface])
+End([Conversation Closed])
+Abort([ ])
+KnowledgeDB[(Knowledge Base Database)]
+UserProfileDB[(User Profile Store)]
+ModelAPI[[LLM Inference Service]]
+LoggingService[[Conversation Logging Service]]
+
+Start --> UIReady
+Abort --> End
+
+%% User Interaction Phase
+subgraph User Interaction Phase
+UIReady[Display chat window and input box]
+UserInput[/User submits message/]
+InputCheck{Is input empty or invalid?}
+PromptRetry[Ask user to rephrase message]
+CaptureMeta[Capture timestamp and session ID]
+StoreRaw[Store raw message payload]
+end
+
+UIReady --> UserInput
+UserInput --> InputCheck
+InputCheck -- Yes --> PromptRetry
+PromptRetry --> UserInput
+InputCheck -- No --> CaptureMeta
+CaptureMeta --> StoreRaw
+
+%% Preprocessing and Context Management
+subgraph Preprocessing and Context Management
+NormalizeText[Clean and normalize text]
+DetectLanguage{Language supported?}
+TranslateText[[Translation Service]]
+FetchProfile[Retrieve user profile]
+LoadHistory[Load recent conversation history]
+ContextBuild[Construct contextual prompt]
+SafetyCheck{Content violates policy?}
+FlagContent[Flag and mask unsafe segments]
+end
+
+StoreRaw --> NormalizeText
+NormalizeText --> DetectLanguage
+DetectLanguage -- No --> TranslateText
+TranslateText --> FetchProfile
+DetectLanguage -- Yes --> FetchProfile
+FetchProfile --> LoadHistory
+UserProfileDB --> FetchProfile
+LoadHistory --> ContextBuild
+ContextBuild --> SafetyCheck
+SafetyCheck -- Yes --> FlagContent
+SafetyCheck -- No --> IntentDetect
+FlagContent --> IntentDetect
+
+%% Intent Recognition and Knowledge Retrieval
+subgraph Intent Recognition and Knowledge Retrieval
+IntentDetect[Detect user intent]
+ComplexQuery{Requires external knowledge?}
+QueryKB[Query knowledge base]
+RetrieveDocs[Fetch relevant documents]
+AugmentPrompt[Augment prompt with retrieved data]
+end
+
+IntentDetect --> ComplexQuery
+ComplexQuery -- Yes --> QueryKB
+QueryKB --> KnowledgeDB
+KnowledgeDB --> RetrieveDocs
+RetrieveDocs --> AugmentPrompt
+ComplexQuery -- No --> AugmentPrompt
+
+%% Response Generation and Delivery
+subgraph Response Generation and Delivery
+GenerateResponse[Generate response using model]
+ModelCall[/Send prompt to LLM API/]
+ValidateOutput{Output passes validation?}
+RefineOutput[Apply post processing rules]
+FormatResponse[Format message for display]
+SendToUser[/Deliver response to user/]
+CollectFeedback{User provides feedback?}
+StoreFeedback[Store rating and comments]
+end
+
+AugmentPrompt --> ModelCall
+ModelCall --> ModelAPI
+ModelAPI --> GenerateResponse
+GenerateResponse --> ValidateOutput
+ValidateOutput -- No --> RefineOutput
+RefineOutput --> GenerateResponse
+ValidateOutput -- Yes --> FormatResponse
+FormatResponse --> SendToUser
+SendToUser --> CollectFeedback
+CollectFeedback -- Yes --> StoreFeedback
+CollectFeedback -- No --> LogConversation
+StoreFeedback --> LogConversation
+
+%% Logging and Monitoring
+LogConversation[Record conversation analytics]
+LogConversation --> LoggingService
+LoggingService --> End
+SendToUser -- Session timeout --> Abort

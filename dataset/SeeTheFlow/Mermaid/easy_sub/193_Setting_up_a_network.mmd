@@ -1,0 +1,59 @@
+flowchart TD
+
+Start([Initiate Network Setup])
+End([Network Operational])
+Abort([ ])
+ConfigDB[(Configuration Repository)]
+LogsDB[(Network Logs Database)]
+
+Start --> ReqGather
+
+subgraph Planning Phase
+    ReqGather[Gather business and technical requirements]
+    ScopeDefine[Define scope and network objectives]
+    BudgetCheck{Budget approved?}
+    RiskAssess[Perform risk assessment]
+    DesignApprove{Design approved by stakeholders?}
+end
+
+subgraph Design and Procurement
+    TopologyDesign[Create logical and physical topology]
+    IPPlan[IP addressing scheme]
+    HardwareSelect[Select routers, switches, firewalls]
+    VendorQuote[/Request vendor quotations/]
+    PurchaseOrder[[Issue purchase order]]
+    InventoryUpdate[Update asset inventory]
+end
+
+subgraph Implementation and Validation
+    InstallHardware[Install and rack equipment]
+    ConfigureDevices[[Configure network devices]]
+    ApplySecurity[Apply security policies and ACLs]
+    ConnectivityTest{Connectivity verified?}
+    PerformanceTest[Run performance and load tests]
+    UserAcceptance[/Collect user acceptance feedback/]
+end
+
+ReqGather --> ScopeDefine
+ScopeDefine --> BudgetCheck
+BudgetCheck -- No --> Abort
+BudgetCheck -- Yes --> RiskAssess
+RiskAssess --> TopologyDesign
+TopologyDesign --> IPPlan
+IPPlan --> DesignApprove
+DesignApprove -- Rejected --> TopologyDesign
+DesignApprove -- Approved --> HardwareSelect
+HardwareSelect --> VendorQuote
+VendorQuote --> PurchaseOrder
+PurchaseOrder -- Confirmed --> InventoryUpdate
+InventoryUpdate --> InstallHardware
+InstallHardware --> ConfigureDevices
+ConfigureDevices -- Save configs --> ConfigDB
+ConfigureDevices --> ApplySecurity
+ApplySecurity --> ConnectivityTest
+ConnectivityTest -- No --> ConfigureDevices
+ConnectivityTest -- Yes --> PerformanceTest
+PerformanceTest --> UserAcceptance
+UserAcceptance -- Issues found --> ApplySecurity
+UserAcceptance -- Accepted --> LogsDB
+LogsDB --> End

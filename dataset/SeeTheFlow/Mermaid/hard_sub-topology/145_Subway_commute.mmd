@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Start])
+Weather[/Weather/]
+TransitDB[(TransitDB)]
+End([End])
+Abort([Abort])
+Feedback[/Feedback/]
+
+Start --> Weather
+Weather -- Severe weather --> Abort
+Weather -- Clear conditions --> PlanRoute
+Abort --> End
+
+subgraph Pre-Trip Preparation
+PlanRoute[PlanRoute]
+CheckBalance[/CheckBalance/]
+BalanceOK{BalanceOK}
+ReloadCard[ReloadCard]
+PackItems[PackItems]
+LockHome[LockHome]
+WalkToStation[WalkToStation]
+BikeToStation[BikeToStation]
+ChooseMode{ChooseMode}
+TravelTime[/TravelTime/]
+TransitApp[[TransitApp]]
+ServiceAlert[/ServiceAlert/]
+end
+
+PlanRoute --> TransitApp
+TransitApp --> ServiceAlert
+ServiceAlert -- Disruption found --> PlanRoute
+ServiceAlert -- No issues --> CheckBalance
+CheckBalance --> BalanceOK
+BalanceOK -- No --> ReloadCard
+ReloadCard --> BalanceOK
+BalanceOK -- Yes --> PackItems
+PackItems --> LockHome
+LockHome --> ChooseMode
+ChooseMode -- Walk --> WalkToStation
+ChooseMode -- Bike --> BikeToStation
+WalkToStation --> TravelTime
+BikeToStation --> TravelTime
+TravelTime --> StationEntry
+
+subgraph Station Entry and Boarding
+StationEntry[StationEntry]
+SecurityCheck{SecurityCheck}
+PassSecurity[PassSecurity]
+TapIn[/TapIn/]
+GateAccess{GateAccess}
+SeekHelp[SeekHelp]
+PlatformSignage[PlatformSignage]
+WaitTrain[WaitTrain]
+CrowdLevel{CrowdLevel}
+AdjustPosition[AdjustPosition]
+TrainArrives([TrainArrives])
+BoardTrain[BoardTrain]
+FindSeat{FindSeat}
+StandRide[StandRide]
+SitRide[SitRide]
+end
+
+StationEntry --> SecurityCheck
+SecurityCheck -- Yes --> PassSecurity
+SecurityCheck -- No --> TapIn
+PassSecurity --> TapIn
+TapIn --> GateAccess
+GateAccess -- Error --> SeekHelp
+SeekHelp --> TapIn
+GateAccess -- Success --> PlatformSignage
+PlatformSignage --> WaitTrain
+WaitTrain --> CrowdLevel
+CrowdLevel -- Yes --> AdjustPosition
+CrowdLevel -- No --> TrainArrives
+AdjustPosition --> TrainArrives
+TrainArrives --> BoardTrain
+BoardTrain --> FindSeat
+FindSeat -- No --> StandRide
+FindSeat -- Yes --> SitRide
+
+subgraph In-Transit and Arrival
+MonitorStops[[MonitorStops]]
+ArrivalAlert[/ArrivalAlert/]
+PrepareExit[PrepareExit]
+ExitTrain[ExitTrain]
+FollowExitSigns[FollowExitSigns]
+TapOut[/TapOut/]
+FareCheck{FareCheck}
+ReportIssue[ReportIssue]
+LeaveStation[LeaveStation]
+WalkToWork[WalkToWork]
+end
+
+StandRide --> MonitorStops
+SitRide --> MonitorStops
+MonitorStops --> ArrivalAlert
+ArrivalAlert --> PrepareExit
+PrepareExit --> ExitTrain
+ExitTrain --> FollowExitSigns
+FollowExitSigns --> TapOut
+TapOut --> FareCheck
+FareCheck -- No --> ReportIssue
+ReportIssue --> TransitDB
+FareCheck -- Yes --> LeaveStation
+LeaveStation --> WalkToWork
+WalkToWork --> End
+End --> Feedback

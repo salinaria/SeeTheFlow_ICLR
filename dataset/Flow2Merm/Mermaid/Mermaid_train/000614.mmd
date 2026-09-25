@@ -1,0 +1,27 @@
+flowchart TD
+    A(["Start"]) --> B[/"Obtain mints"/]
+    B --> C[/"Identify horse's health conditions"/]
+    C --> D{"Mints Wrapped?"}
+    D -->|Yes| E["Remove wrapper"]
+    E --> F{"Is mint sugar-free?"}
+    D -->|No| F
+    F -->|Yes| G[/"Mint ready for horses without health restrictions"/]
+    F -->|No| H{"Horse has sugary mints condition?"}
+    G --> I[/"Choose the Right Horse"/]
+    H -->|Yes| Z(["End"])
+    H -->|No| G
+    I --> J[/"Observe horse's behavior and breed"/]
+    J --> K{"Horse calm and gentle?"}
+    K -->|Yes| L[/"Horse is a good candidate for hand-feeding"/]
+    K -->|No| M{"Horse chews on clothing or bites?"}
+    M -->|Yes| Z
+    M -->|No| L
+    L --> N{"Horse in open pasture?"}
+    N -->|Yes| O["Use verbal signal or sounds"]
+    N -->|No| P["Approach horse in stall/confined space"]
+    O --> Q{"Horse approaches calmly?"}
+    P --> Q
+    Q -->|Yes| R["Proceed to feed the mint"]
+    Q -->|No| Z
+    R --> S[/"Successfully feed the mint to the horse"/]
+    S --> T(["End"])

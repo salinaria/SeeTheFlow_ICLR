@@ -1,0 +1,72 @@
+{
+  "index": 19,
+  "context": "Fencing match",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Fencing Match Begins])\n    B([ ])\n    C[/Register fencers and verify equipment/]\n    D[Initialize scoring apparatus]\n    E[(Athlete Database)]\n    F{Are both fencers compliant?}\n    G[Resolve equipment or uniform issues]\n    H[Referee calls athletes to en garde position]\n    I{Ready to start bout?}\n    J[Start timer and allow engagement]\n    K[Exchange of attacks and defenses]\n    L{Valid touch detected?}\n    M[Update score display]\n    N[(Score Database)]\n    O{Reached target score or time expired?}\n    P[[Video Review Procedure]]\n    Q{Is there a challenge from a fencer?}\n    R[Announce bout result]\n    S[/Record final score and statistics/]\n    T([Fencing Match Ends])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    F -- Yes --> H\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> H\n    J --> K\n    K --> L\n    L -- Yes --> M\n    L -- No --> K\n    M --> N\n    N --> Q\n    Q -- Challenge --> P\n    Q -- No Challenge --> O\n    P --> O\n    O -- No --> J\n    O -- Yes --> R\n    R --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Match Day Begins])\nSchedule[(Official Score Database)]\nStart --> Schedule\n\nsubgraph Pre_Bout_Preparation [Pre-Bout Preparation]\n    Arrival[Players arrive at piste and report to referee]\n    EquipmentCheck[Inspect weapons and protective gear]\n    ReadyDecision{All equipment valid?}\n    FixIssues[Correct or replace faulty equipment]\n    Warmup[Short warm-up and test touches]\nend\n\nSchedule --> Arrival\nArrival --> EquipmentCheck\nEquipmentCheck --> ReadyDecision\nReadyDecision -- No --> FixIssues\nFixIssues --> EquipmentCheck\nReadyDecision -- Yes --> Warmup\n\nsubgraph Bout_Execution [Bout Execution]\n    EnGarde[Referee calls en garde]\n    StartCommand[Issue fence command]\n    Exchange[Active fencing exchange]\n    TouchDecision{Valid touch scored?}\n    RecordTouch[/Referee records touch/]\n    ScoreUpdate[Update scoreboard]\n    TimeCheck{Time expired or max score reached?}\nend\n\nWarmup --> EnGarde\nEnGarde --> StartCommand\nStartCommand --> Exchange\nExchange --> TouchDecision\nTouchDecision -- Yes --> RecordTouch\nRecordTouch --> ScoreUpdate\nScoreUpdate --> TimeCheck\nTouchDecision -- No --> Exchange\nTimeCheck -- No --> EnGarde\n\nsubgraph Review_and_Control [Review and Control]\n    Appeal{Coach requests video review?}\n    VideoReview[[Video Review Procedure]]\n    ConfirmDecision[Confirm or overturn touch]\nend\n\nScoreUpdate --> Appeal\nAppeal -- Yes --> VideoReview\nVideoReview --> ConfirmDecision\nConfirmDecision --> ScoreUpdate\nAppeal -- No --> TimeCheck\n\nEndBout([Bout Concludes])\nResults[/Publish final score/]\nArchive[(Official Score Database)]\nTransition([ ])\n\nTimeCheck -- Yes --> EndBout\nEndBout --> Results\nResults --> Archive\nArchive --> Transition\nTransition --> ([ ])",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Referee inspects the fencing strip and safety area]\nD[/Equipment checklist/]\nE{All gear compliant?}\nF[Resolve equipment issues before match]\nG[[Armor and weapon verification routine]]\nH[(Athlete Registry)]\nI[Confirm fencers are registered and eligible]\nJ{Both athletes present?}\nK[Announce competitors to audience]\nL[Salute protocol]\nM[En garde position assumed]\nN{Ready to fence?}\nO[Start bout timer]\nP[(Score Database)]\nQ[Engage in active fencing exchange]\nR{Valid touch detected?}\nS[Score Update]\nT[/Display current score/]\nU{Reached target score?}\nV[Declare bout winner with formal announcement]\nW[Initiate next period after break]\nX{Time expired?}\nY[Priority minute procedure]\nZ{Tie resolved?}\nAA[Medical check if injury occurs]\nAB{Injury serious?}\nAC[End match due to medical withdrawal]\nAD[[Video review procedure]]\nAE{Challenge requested?}\nAF[Referee final decision recorded]\nAG([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nG --> D\nE -- Yes --> H\nH --> I\nI --> J\nJ -- No --> B\nJ -- Yes --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> M\nO --> Q\nQ --> R\nR -- Yes --> S\nR -- No --> X\nS --> T\nT --> U\nU -- No --> Q\nU -- Yes --> V\nV --> AG\nX -- Yes --> Y\nX -- No --> Q\nY --> Z\nZ -- Yes --> V\nZ -- No --> Q\nQ -- Injury --> AA\nAA --> AB\nAB -- Yes --> AC\nAC --> AG\nAB -- No --> Q\nR -- Disputed --> AE\nAE -- Yes --> AD\nAD --> AF\nAF --> S\nAE -- No --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Fencing Match Begins])\nEnd([Match Concluded])\nTransition([ ])\nScoreDB[(Official Scoring System)]\nVideoDB[(Video Replay Archive)]\nMedical([Medical Assistance Required])\n\nStart --> CheckIn\n\nsubgraph Pre_Bout_Preparation [Pre-Bout Preparation]\nCheckIn[Verify fencers registration and equipment]\nGearInspect{Equipment compliant?}\nFixGear[Resolve equipment issues]\nWeaponTest[Conduct weapon and body cord test]\nAssignRef[Assign referee and judges]\nReadyCall[Call athletes to en garde lines]\nSalute[Respectful salute between opponents]\nRuleBrief[[Review rules and scoring protocol]]\nCheckIn --> GearInspect\nGearInspect -- No --> FixGear\nFixGear --> GearInspect\nGearInspect -- Yes --> WeaponTest\nWeaponTest --> AssignRef\nAssignRef --> RuleBrief\nRuleBrief --> ReadyCall\nReadyCall --> Salute\nend\n\nSalute --> Transition\nTransition --> StartBout\n\nsubgraph Bout_Execution [Bout Execution]\nStartBout[Referee signals start of fencing]\nTimerStart[Activate match timer]\nExchange[Engage in tactical exchange]\nTouchScored{Valid touch registered?}\nAwardPoint[Referee awards point]\nUpdateScore[/Update scoreboard display/]\nScoreCheck{Reached target score?}\nPeriodEnd{Time expired?}\nInjuryCheck{Injury or incident?}\nVideoReview[[Initiate video replay review]]\nPenalty[Issue penalty card]\nPriorityCheck{Priority required?}\nSuddenDeath[Conduct priority minute]\nStartBout --> TimerStart\nTimerStart --> Exchange\nExchange --> TouchScored\nTouchScored -- Yes --> AwardPoint\nTouchScored -- No --> Exchange\nAwardPoint --> UpdateScore\nUpdateScore --> ScoreCheck\nScoreCheck -- No --> Exchange\nScoreCheck -- Yes --> PeriodEnd\nExchange -- Foul detected --> Penalty\nPenalty --> UpdateScore\nExchange -- Injury observed --> InjuryCheck\nInjuryCheck -- Yes --> Medical\nInjuryCheck -- No --> Exchange\nAwardPoint -- Disputed --> VideoReview\nVideoReview --> AwardPoint\nPeriodEnd -- Time remaining --> Exchange\nPeriodEnd -- Final period over --> PriorityCheck\nPriorityCheck -- Tie --> SuddenDeath\nSuddenDeath --> UpdateScore\nend\n\nScoreCheck -- Victory --> ConfirmWinner\nPriorityCheck -- Winner decided --> ConfirmWinner\n\nsubgraph Post_Bout_Processing [Post-Bout Processing]\nConfirmWinner[Referee confirms winner]\nRecordResult[/Record official result sheet/]\nUploadData[Store match data digitally]\nSportsmanship[Final salute and handshake]\nAnnounce[Publicly announce match result]\nArchiveVideo[Archive bout footage]\nConfirmWinner --> Sportsmanship\nSportsmanship --> RecordResult\nRecordResult --> UploadData\nUploadData --> ArchiveVideo\nArchiveVideo --> Announce\nend\n\nUpdateScore --> ScoreDB\nArchiveVideo --> VideoDB\nMedical --> End\nAnnounce --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Match])\n    B([ ])\n    C[/Register fencers and verify licenses/]\n    D[Check equipment integrity]\n    E{All safety standards met?}\n    F[Resolve equipment issues]\n    G[/Record approved gear/]\n    H[(Competition Database)]\n    I[[Assign referee and judges]]\n    J[Referee briefing]\n    K[Salute protocol]\n    L{Weapon type?}\n    M[Foil rules applied]\n    N[Epee rules applied]\n    O[Saber rules applied]\n    P[Set scoring system]\n    Q[Initialize scoreboard]\n    R[(Score Database)]\n    S[En garde command]\n    T[Engagement begins]\n    U{Valid touch detected?}\n    V[Award point]\n    W[No score action]\n    X[/Update scoreboard display/]\n    Y{Score limit reached?}\n    Z[End period]\n    AA{Final period completed?}\n    AB[Declare winner]\n    AC[/Announce result publicly/]\n    AD[(Match Record Archive)]\n    AE[[Video review process]]\n    AF{Appeal requested?}\n    AG[Review footage]\n    AH{Decision overturned?}\n    AI[Adjust score]\n    AJ[Confirm original decision]\n    AK[Penalty assessment]\n    AL{Rule violation?}\n    AM[Issue warning card]\n    AN[Disqualify fencer]\n    AO([End Match])\n\n    A --> B\n    B --> C\n    C -- Data captured --> H\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> D\n    E -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- Foil --> M\n    L -- Epee --> N\n    L -- Saber --> O\n    M --> P\n    N --> P\n    O --> P\n    P --> Q\n    Q -- Initialize data --> R\n    Q --> S\n    S --> T\n    T --> U\n    U -- Yes --> V\n    U -- No --> W\n    V --> X\n    W --> X\n    X -- Sync score --> R\n    X --> AF\n    AF -- Yes --> AE\n    AF -- No --> AL\n    AE --> AG\n    AG --> AH\n    AH -- Yes --> AI\n    AH -- No --> AJ\n    AI --> X\n    AJ --> AL\n    AL -- Yes --> AM\n    AL -- Severe --> AN\n    AL -- No violation --> Y\n    AM --> Y\n    AN --> AB\n    Y -- No --> T\n    Y -- Yes --> Z\n    Z --> AA\n    AA -- No --> S\n    AA -- Yes --> AB\n    AB --> AC\n    AC -- Archive result --> AD\n    AD --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Match Day Begins])\nEnd([Match Concluded])\nTransition1([ ])\nTransition2([ ])\n\nScheduleDB[(Tournament Schedule Database)]\nScoreDB[(Official Scoring Database)]\nVideoArchive[(Video Review Archive)]\n\nStart --> CheckSchedule\nCheckSchedule[/Retrieve scheduled bout details/]\nCheckSchedule --> ScheduleDB\nScheduleDB --> VerifyFencers\n\nVerifyFencers[Confirm fencer identities and rankings]\nVerifyFencers --> EquipmentCheck\nEquipmentCheck[Inspect weapons, body cords, and uniforms]\nEquipmentCheck --> SafetyDecision\n\nSafetyDecision{All equipment safe and compliant?}\nSafetyDecision -- No --> ResolveEquipment\nSafetyDecision -- Yes --> AssignReferee\n\nResolveEquipment[Resolve equipment issues]\nResolveEquipment --> Reinspect\nReinspect[[Reinspection Procedure]]\nReinspect --> SafetyDecision\n\nAssignReferee[Assign referee and judges]\nAssignReferee --> Transition1\nTransition1 --> OnGuardCall\n\nsubgraph Pre-Bout Procedures\nOnGuardCall[Referee calls fencers to piste]\nSalute[Players salute opponent and referee]\nConnectScoring[Connect body cords to scoring system]\nTestLights[/Test scoring lights and signals/]\nReadyCheck{Both fencers ready?}\nStartCommand[Referee announces \"Fence\"]\nOnGuardCall --> Salute\nSalute --> ConnectScoring\nConnectScoring --> TestLights\nTestLights --> ReadyCheck\nReadyCheck -- No --> DelayStart\nReadyCheck -- Yes --> StartCommand\nDelayStart[Allow brief preparation time]\nDelayStart --> ReadyCheck\nend\n\nStartCommand --> BoutTimer\nBoutTimer[[Start Bout Timer]]\nBoutTimer --> Exchange\n\nsubgraph Active Bout Phase\nExchange[Engage in fencing exchange]\nDetectTouch{Was a valid touch scored?}\nAwardPoint[Assign point to scoring fencer]\nNoTouch[No point awarded]\nSimultaneous{Simultaneous action?}\nReviewPriority[[Apply right-of-way analysis]]\nUpdateScore[/Update scoreboard display/]\nCheckVictory{Has a fencer reached target score?}\nCheckTime{Has regulation time expired?}\nExchange --> DetectTouch\nDetectTouch -- Yes --> Simultaneous\nDetectTouch -- No --> NoTouch\nSimultaneous -- Yes --> ReviewPriority\nSimultaneous -- No --> AwardPoint\nReviewPriority --> AwardPoint\nAwardPoint --> UpdateScore\nNoTouch --> Exchange\nUpdateScore --> ScoreDB\nScoreDB --> CheckVictory\nCheckVictory -- No --> CheckTime\nCheckVictory -- Yes --> DeclareWinner\nCheckTime -- No --> Exchange\nCheckTime -- Yes --> PriorityMinute\nend\n\nsubgraph Special Situations\nPriorityMinute[Conduct priority minute if tied]\nAssignPriority[/Randomly assign priority/]\nSuddenDeath{Touch scored in priority minute?}\nVideoAppeal{Coach requests video review?}\nVideoReview[[Video Review Process]]\nOverturnDecision[Modify or confirm call]\nPriorityMinute --> AssignPriority\nAssignPriority --> SuddenDeath\nSuddenDeath -- Yes --> AwardPoint\nSuddenDeath -- No --> DeclareWinner\nAwardPoint --> VideoAppeal\nVideoAppeal -- Yes --> VideoReview\nVideoAppeal -- No --> CheckVictory\nVideoReview --> VideoArchive\nVideoReview --> OverturnDecision\nOverturnDecision --> UpdateScore\nend\n\nDeclareWinner[Referee declares winner]\nDeclareWinner --> RecordResult\nRecordResult[/Record final result officially/]\nRecordResult --> ScoreDB\nRecordResult --> Transition2\nTransition2 --> SaluteEnd\n\nSaluteEnd[Final salute between fencers]\nSaluteEnd --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 49,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

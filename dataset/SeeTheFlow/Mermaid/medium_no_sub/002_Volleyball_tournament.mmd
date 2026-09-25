@@ -1,0 +1,78 @@
+flowchart TD
+    A([Stadiums])
+    B([ ])
+    C[Define tournament objectives and scope]
+    D[Set Budget]
+    E[/Collect team registrations/]
+    F{Registration complete?}
+    G[Extend registration deadline]
+    H[(Team Database)]
+    I[Verify player eligibility and documents]
+    J{Eligibility valid?}
+    K[Notify teams about rejection]
+    L[Approve Teams]
+    M[[Generate Match Schedule]]
+    N[/Publish match fixtures/]
+    O[Assign referees and officials]
+    P[(Officials Database)]
+    Q[Prepare courts and equipment]
+    R{Facilities ready?}
+    S[Resolve facility issues]
+    T[Conduct captains meeting]
+    U([ ])
+    V[Start Matches]
+    W[/Record match results/]
+    X[(Results Database)]
+    Y{All matches completed?}
+    Z[[Calculate Standings]]
+    AA[Resolve tie breakers if required]
+    AB{Tie detected?}
+    AC[Update Rankings]
+    AD[/Announce finalists/]
+    AE[Organize final match event]
+    AF[Distribute awards and certificates]
+    AG[Collect feedback from teams]
+    AH[(Feedback Repository)]
+    AI[Evaluate tournament performance]
+    AJ([Stadiums])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    G --> E
+    F -- Yes --> H
+    H --> I
+    I --> J
+    J -- No --> K
+    K --> E
+    J -- Yes --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    S --> Q
+    R -- Yes --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X --> Y
+    Y -- No --> V
+    Y -- Yes --> Z
+    Z --> AB
+    AB -- Yes --> AA
+    AA --> AC
+    AB -- No --> AC
+    AC --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AH
+    AH --> AI
+    AI --> AJ

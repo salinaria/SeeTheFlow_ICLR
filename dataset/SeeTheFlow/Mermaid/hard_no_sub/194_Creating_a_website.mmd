@@ -1,0 +1,117 @@
+flowchart TD
+Start([Project Initiated])
+
+A1[Define project vision and goals]
+A2[Identify target audience]
+A3[Conduct market research]
+A4[Analyze competitors]
+D1{Is there a clear value proposition?}
+A5[Refine unique selling points]
+A6[Approve project scope]
+DB1[(Requirements Repository)]
+A7[Create sitemap structure]
+A8[Outline user journeys]
+D2{Are user flows complete?}
+A9[Revise user flows]
+A10[Design wireframes]
+A11[Review layout with stakeholders]
+D3{Wireframes approved?}
+A12[Update wireframes]
+A13[Create visual design mockups]
+A14[Define design system]
+DB2[(Asset Library)]
+A15[Prepare media assets]
+D4{Design approved?}
+A16[Revise visual design]
+A17[Set up development environment]
+A18[Configure version control]
+A19[Develop frontend components]
+A20[Develop backend services]
+DB3[(Application Database)]
+A21[Integrate APIs]
+D5{Integration successful?}
+A22[Fix integration issues]
+A23[Implement CMS]
+A24[Enter website content]
+D6{Content complete?}
+A25[Request missing content]
+A26[Perform functional testing]
+A27[Conduct usability testing]
+D7{Critical issues found?}
+A28[Resolve defects]
+A29[Optimize performance]
+A30[Ensure security compliance]
+D8{Security checks passed?}
+A31[Patch vulnerabilities]
+A32[Prepare deployment plan]
+A33[Deploy to production server]
+A34[Configure domain and DNS]
+A35[Monitor live environment]
+D9{Post-launch issues?}
+A36[Apply hotfixes]
+A37[Collect user feedback]
+A38[Plan continuous improvements]
+End([Website Live and Maintained])
+Empty([ ])
+
+Start --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> D1
+D1 -- No --> A5
+A5 --> A6
+D1 -- Yes --> A6
+A6 --> DB1
+DB1 --> A7
+A7 --> A8
+A8 --> D2
+D2 -- No --> A9
+A9 --> A8
+D2 -- Yes --> A10
+A10 --> A11
+A11 --> D3
+D3 -- No --> A12
+A12 --> A10
+D3 -- Yes --> A13
+A13 --> A14
+A14 --> DB2
+DB2 --> A15
+A15 --> D4
+D4 -- No --> A16
+A16 --> A13
+D4 -- Yes --> A17
+A17 --> A18
+A18 --> A19
+A19 --> A20
+A20 --> DB3
+DB3 --> A21
+A21 --> D5
+D5 -- Error --> A22
+A22 --> A21
+D5 -- Success --> A23
+A23 --> A24
+A24 --> D6
+D6 -- No --> A25
+A25 --> A24
+D6 -- Yes --> A26
+A26 --> A27
+A27 --> D7
+D7 -- Yes --> A28
+A28 --> A26
+D7 -- No --> A29
+A29 --> A30
+A30 --> D8
+D8 -- No --> A31
+A31 --> A30
+D8 -- Yes --> A32
+A32 --> A33
+A33 --> A34
+A34 --> A35
+A35 --> D9
+D9 -- Yes --> A36
+A36 --> A35
+D9 -- No --> A37
+A37 --> A38
+A38 --> End
+End --> Empty

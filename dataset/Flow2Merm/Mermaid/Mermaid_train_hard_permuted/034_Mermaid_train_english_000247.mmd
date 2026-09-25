@@ -1,0 +1,46 @@
+flowchart TD
+    A(["Absentee Ballot Successfully Returned"]) --> B["Proceed with absentee voting"]
+    B --> I["Understand requirements for absentee voting in your state"]
+    I --> J["Return Ballot by Mail?"]
+    J --> K["Voter ID Required?"]
+    
+    K --> C{"Ineligible for absentee voting"}
+    C -->|"No"| D["Mail completed form to the board"]
+    D --> L["Check Absentee Voting Deadlines"]
+    L --> M["Absentee ballot not returned"]
+    M --> N["Request absentee ballot online"]
+    
+    C -->|"Yes"| O["Return Ballot in Person?"]
+    O --> P["Absentee ballot not returned"]
+    P --> N
+
+    N --> Q["Locate Absentee Ballot Request Method"]
+    Q --> R["Look for absentee ballot request options"]
+    R --> S{"Obtain or receive absentee ballot"}
+    S -->|"No"| T["Receive absentee ballot via selected delivery method"]
+    S -->|"Yes"| U{"Print out absentee ballot request form"}
+    U -->|"No"| T
+    U -->|"Yes"| V["End: Absentee Voting Process Completed"]
+    V --> W(["Online Request Available?"])
+
+    T --> X["Complete the absentee ballot request form"]
+    X --> Y["Start Absentee Voting Request Process"]
+    Y --> Z{"Have a Valid Excuse?"}
+    Z -->|"No"| AA["Eligible for Absentee Voting Without Excuse?"]
+    Z -->|"Yes"| AB["Know the deadline for submitting an absentee ballot"]
+    AB --> AC["End: Voting process incomplete"]
+    AA --> AC
+
+    AC --> AD["Deliver absentee ballot in person to board"]
+    AD --> AE["Mail absentee ballot to board"]
+    AE --> AF["Complete the absentee ballot"]
+    AF --> AG["Refer to state laws for deadlines"]
+    AG --> AH{"Check eligibility for absentee voting without an excuse"}
+    AH -->|"No"| AI["Check State-Specific Voting Rules"]
+    AH -->|"Yes"| AJ{"Prepare necessary identification"}
+    AJ -->|"No"| AK["Find contact information for county registrar"]
+    AJ -->|"Yes"| AL["Visit Secretary of State's website"]
+    AL --> AM(["Voter ID not required"])
+    AI --> AN["End: Cannot proceed with absentee voting"]
+    AK --> AN
+    AN --> AO(["Determine state of residence"])

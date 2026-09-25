@@ -1,0 +1,92 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+DB_Reservations[(DB_Reservations)]
+DB_Vehicles[(DB_Vehicles)]
+DB_Payments[(DB_Payments)]
+DB_Contracts[(DB_Contracts)]
+
+Start --> Checkin
+Checkin[Checkin]
+
+Checkin -->|e| DB_Reservations
+DB_Reservations --> VerifyRes
+
+VerifyRes{VerifyRes}
+VerifyRes -- No --> WalkIn
+VerifyRes -- Yes --> ConfirmDetails
+
+WalkIn[WalkIn]
+WalkIn -->|e| DB_Reservations
+WalkIn --> ConfirmDetails
+
+subgraph Identity_and_Eligibility [Identity_and_Eligibility]
+IDRequest[/IDRequest/]
+IDScan[[IDScan]]
+AgeCheck{AgeCheck}
+PolicyCheck[[PolicyCheck]]
+ApprovalNote[ApprovalNote]
+end
+
+ConfirmDetails[ConfirmDetails]
+ConfirmDetails --> IDRequest
+IDRequest --> IDScan
+IDScan --> AgeCheck
+AgeCheck -- No --> DenyRental
+AgeCheck -- Yes --> PolicyCheck
+PolicyCheck -->|e| ApprovalNote
+PolicyCheck -->|e| DenyRental
+
+DenyRental[DenyRental]
+DenyRental --> End
+
+subgraph Vehicle_Assignment [Vehicle_Assignment]
+SelectVehicle[SelectVehicle]
+CheckAvailability{CheckAvailability}
+UpgradeOffer[UpgradeOffer]
+FetchVehicle[[FetchVehicle]]
+InspectVehicle[InspectVehicle]
+FuelCheck[/FuelCheck/]
+CleanConfirm[CleanConfirm]
+end
+
+ApprovalNote --> SelectVehicle
+SelectVehicle -->|e| DB_Vehicles
+DB_Vehicles --> CheckAvailability
+CheckAvailability -- No --> UpgradeOffer
+UpgradeOffer --> SelectVehicle
+CheckAvailability -- Yes --> FetchVehicle
+FetchVehicle --> InspectVehicle
+InspectVehicle --> FuelCheck
+FuelCheck --> CleanConfirm
+
+subgraph Payment_and_Contract [Payment_and_Contract]
+ExplainCharges[ExplainCharges]
+PaymentMethod[/PaymentMethod/]
+PreAuth[[PreAuth]]
+PaymentApproved{PaymentApproved}
+GenerateContract[[GenerateContract]]
+SignContract[/SignContract/]
+StoreContract[StoreContract]
+end
+
+CleanConfirm --> ExplainCharges
+ExplainCharges --> PaymentMethod
+PaymentMethod -->|e| DB_Payments
+DB_Payments --> PreAuth
+PreAuth --> PaymentApproved
+PaymentApproved -- No --> PaymentMethod
+PaymentApproved -- Yes --> GenerateContract
+GenerateContract --> SignContract
+SignContract --> StoreContract
+StoreContract -->|e| DB_Contracts
+
+StoreContract --> HandoverKeys
+HandoverKeys[HandoverKeys]
+HandoverKeys --> ProvideDirections
+ProvideDirections[ProvideDirections]
+ProvideDirections --> End
+End --> Void

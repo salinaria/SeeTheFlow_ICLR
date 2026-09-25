@@ -1,0 +1,82 @@
+flowchart TD
+Start([Start])
+Empty1([Empty1])
+ReviewCalendar[ReviewCalendar]
+DateAvailable{DateAvailable}
+ProposeDates[/ProposeDates/]
+AwaitResponse[/AwaitResponse/]
+ConfirmDate[ConfirmDate]
+TimeConflict{TimeConflict}
+AdjustTime[AdjustTime]
+SelectMenu[SelectMenu]
+DietaryRestrictions{DietaryRestrictions}
+CollectRestrictions[/CollectRestrictions/]
+UpdateMenu[UpdateMenu]
+ChooseVenue[ChooseVenue]
+AtHome{AtHome}
+PrepareHouse[PrepareHouse]
+BookRestaurant[BookRestaurant]
+ReservationConfirmed{ReservationConfirmed}
+AdjustReservation[AdjustReservation]
+PlanConversationTopics[[PlanConversationTopics]]
+PurchaseGifts[/PurchaseGifts/]
+WrapGifts[WrapGifts]
+DayArrives[DayArrives]
+TravelToVenue[TravelToVenue]
+ArrivedOnTime{ArrivedOnTime}
+GreetInLaws[GreetInLaws]
+ServeDinner[ServeDinner]
+ConversationFlowing{ConversationFlowing}
+FacilitateDiscussion[FacilitateDiscussion]
+HandleConflict[[HandleConflict]]
+PresentGifts[PresentGifts]
+FeedbackPositive{FeedbackPositive}
+NoteImprovements[(NoteImprovements)]
+SendThankYou[/SendThankYou/]
+Empty2([Empty2])
+End([End])
+
+Start -- Start planning --> Empty1
+Empty1 -- Begin planning --> ReviewCalendar
+ReviewCalendar -- Availability checked --> DateAvailable
+DateAvailable -- No --> ProposeDates
+ProposeDates -- Options sent --> AwaitResponse
+AwaitResponse -- Accepted --> ConfirmDate
+AwaitResponse -- Rejected --> ProposeDates
+DateAvailable -- Yes --> ConfirmDate
+ConfirmDate -- Time reviewed --> TimeConflict
+TimeConflict -- Yes --> AdjustTime
+AdjustTime -- Time updated --> ConfirmDate
+TimeConflict -- No --> SelectMenu
+SelectMenu -- Menu drafted --> DietaryRestrictions
+DietaryRestrictions -- Yes --> CollectRestrictions
+CollectRestrictions -- Details gathered --> UpdateMenu
+UpdateMenu --> ChooseVenue
+DietaryRestrictions -- No --> ChooseVenue
+ChooseVenue -- Venue evaluated --> AtHome
+AtHome -- Yes --> PrepareHouse
+AtHome -- No --> BookRestaurant
+BookRestaurant -- Reservation requested --> ReservationConfirmed
+ReservationConfirmed -- No --> AdjustReservation
+AdjustReservation -- Retry booking --> BookRestaurant
+ReservationConfirmed -- Yes --> PlanConversationTopics
+PrepareHouse -- Home ready --> PlanConversationTopics
+PlanConversationTopics --> PurchaseGifts
+PurchaseGifts --> WrapGifts
+WrapGifts --> DayArrives
+DayArrives -- Depart --> TravelToVenue
+TravelToVenue --> ArrivedOnTime
+ArrivedOnTime -- No --> GreetInLaws
+ArrivedOnTime -- Yes --> GreetInLaws
+GreetInLaws --> ServeDinner
+ServeDinner --> ConversationFlowing
+ConversationFlowing -- No --> FacilitateDiscussion
+FacilitateDiscussion --> HandleConflict
+HandleConflict -- Resolved --> PresentGifts
+ConversationFlowing -- Yes --> PresentGifts
+PresentGifts --> FeedbackPositive
+FeedbackPositive -- No --> NoteImprovements
+NoteImprovements --> SendThankYou
+FeedbackPositive -- Yes --> SendThankYou
+SendThankYou --> Empty2
+Empty2 -- Close --> End

@@ -1,0 +1,103 @@
+flowchart TD
+
+Start([Polling Day Begins])
+End([Polling Station Closed])
+Void([ ])
+
+NationalDB[(National Voter Database)]
+BallotDB[(Ballot Inventory Database)]
+IncidentLog[(Incident Log Repository)]
+
+Start --> SetupNotice[Prepare station environment and materials]
+SetupNotice --> OpenDoors[Open polling station to public]
+OpenDoors -- Station ready --> VoterArrival[/Voter arrives at station/]
+
+subgraph PreVoting_Preparation
+    A1[Inspect ballot boxes]
+    A2{Boxes empty and sealed?}
+    A3[Seal ballot boxes in view of observers]
+    A4[/Record seal numbers/]
+    A5[[Initialize voter registry system]]
+    A6[Arrange voting booths]
+    A7[Brief polling staff on procedures]
+    A8{All materials available?}
+    A9[Request missing materials]
+    A10[/Confirm readiness to authorities/]
+end
+
+SetupNotice --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A1
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A8 -- Yes --> A10
+A9 --> A8
+
+subgraph Voter_Processing
+    B1[/Request voter identification/]
+    B2{Valid ID presented?}
+    B3[Verify voter in registry]
+    B4{Voter found in database?}
+    B5{Already voted?}
+    B6[Mark voter as issued ballot]
+    B7[/Issue stamped ballot paper/]
+    B8[Provide voting instructions]
+    B9[[Assist voter if required]]
+    B10{Assistance requested?}
+    B11[Direct voter to private booth]
+end
+
+VoterArrival --> B1
+B1 --> B2
+B2 -- No --> IncidentEntry[Log identification issue]
+B2 -- Yes --> B3
+B3 --> NationalDB
+NationalDB --> B4
+B4 -- No --> IncidentEntry
+B4 -- Yes --> B5
+B5 -- Yes --> IncidentEntry
+B5 -- No --> B6
+B6 --> BallotDB
+B6 --> B7
+B7 --> B8
+B8 --> B10
+B10 -- Yes --> B9
+B10 -- No --> B11
+B9 --> B11
+
+subgraph Ballot_Casting
+    C1[Mark ballot in secrecy]
+    C2{Ballot damaged?}
+    C3[Request replacement ballot]
+    C4[Cancel spoiled ballot]
+    C5[/Insert ballot into box/]
+    C6[Apply indelible ink to finger]
+    C7[Thank voter and guide exit]
+end
+
+B11 --> C1
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C5
+C3 --> C4
+C4 --> C1
+C5 --> C6
+C6 --> C7
+C7 --> Void
+
+IncidentEntry --> IncidentLog
+IncidentEntry[Record incident details]
+IncidentEntry --> VoterArrival
+
+OpenDoors --> CloseCheck{Closing time reached?}
+CloseCheck -- No --> VoterArrival
+CloseCheck -- Yes --> CloseStation[Announce station closure]
+CloseStation --> SealBox[Seal ballot box slot]
+SealBox --> FinalCountPrep[Prepare materials for transport]
+FinalCountPrep --> A4
+FinalCountPrep --> End

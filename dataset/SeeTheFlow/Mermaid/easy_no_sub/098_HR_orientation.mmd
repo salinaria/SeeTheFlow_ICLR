@@ -1,0 +1,49 @@
+flowchart TD
+    Start([Start Orientation Process])
+    Receive[Receive signed offer letter and confirm acceptance]
+    Create[Create employee profile]
+    EmployeeDB[(Employee Records Database)]
+    Prepare[Prepare welcome package and onboarding agenda]
+    Send[Send welcome email to new hire]
+    BackgroundDecision{Is background check required?}
+    Conduct[[Conduct background verification]]
+    VendorDB[(Background Check Vendor System)]
+    BackgroundCleared{Did the candidate pass verification?}
+    ITRequest[/Submit IT setup request form/]
+    Provision[Provision user accounts]
+    SystemsDB[(IT Systems Directory)]
+    Equipment[Allocate equipment]
+    Workspace[Set up workstation and facility access]
+    Schedule[Schedule orientation session]
+    TrainerDecision{Is trainer assigned?}
+    ConductOrientation[Facilitate orientation session and introductions]
+    CollectPolicies[/Collect signed policy documents/]
+    StoreDocs[(Document Management System)]
+    Probation[Schedule probation review meeting]
+    End([End of orientation process])
+    EmptyEnd([ ])
+
+    Start -- Trigger --> Receive
+    Receive -- Accepted --> Create
+    Create --> EmployeeDB
+    Create --> Prepare
+    Prepare -- Completed --> Send
+    Send --> BackgroundDecision
+    BackgroundDecision -- Required --> Conduct
+    BackgroundDecision -- Not Required --> ITRequest
+    Conduct --> VendorDB
+    Conduct --> BackgroundCleared
+    BackgroundCleared -- Pass --> ITRequest
+    BackgroundCleared -- Fail --> EmptyEnd
+    ITRequest --> Provision
+    Provision --> SystemsDB
+    Provision -- Assets ready --> Equipment
+    Equipment --> Workspace
+    Workspace --> Schedule
+    Schedule --> TrainerDecision
+    TrainerDecision -- Assigned --> ConductOrientation
+    TrainerDecision -- Unavailable --> Schedule
+    ConductOrientation --> CollectPolicies
+    CollectPolicies --> StoreDocs
+    StoreDocs -- Archived --> Probation
+    Probation -- Completed --> End

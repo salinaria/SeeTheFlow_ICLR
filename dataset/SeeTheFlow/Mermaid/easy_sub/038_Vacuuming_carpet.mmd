@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start Vacuuming Process])
+End([Cleaning Complete])
+Transition([ ])
+
+HomeDB[(Cleaning Schedule Log)]
+
+Start --> CheckSchedule
+CheckSchedule[/Review cleaning schedule and room priority/]
+CheckSchedule -- Logged --> HomeDB
+CheckSchedule --> Transition
+
+subgraph Preparation Phase
+    InspectArea[Inspect carpet for large debris and obstacles]
+    ClearItems[Remove furniture and loose objects]
+    CheckBag{Is dust bag or bin full?}
+    EmptyBag[Empty or replace dust bag]
+    CheckFilter{Is filter clean?}
+    CleanFilter[Clean or replace filter]
+    PlugIn[/Connect vacuum to power outlet/]
+end
+
+Transition --> InspectArea
+InspectArea --> ClearItems
+ClearItems --> CheckBag
+CheckBag -- Yes --> EmptyBag
+CheckBag -- No --> CheckFilter
+EmptyBag --> CheckFilter
+CheckFilter -- Dirty --> CleanFilter
+CheckFilter -- Clean --> PlugIn
+CleanFilter --> PlugIn
+
+subgraph Vacuuming Operation
+    PowerOn[Turn on vacuum cleaner]
+    AdjustHeight[Set correct carpet height level]
+    StartPass[[Execute vacuum pass routine]]
+    Overlap{Is coverage consistent?}
+    RepeatPass[Perform overlapping strokes]
+    MoveSection[Move to next carpet section]
+end
+
+PlugIn --> PowerOn
+PowerOn --> AdjustHeight
+AdjustHeight --> StartPass
+StartPass --> Overlap
+Overlap -- No --> RepeatPass
+Overlap -- Yes --> MoveSection
+RepeatPass --> MoveSection
+
+subgraph Completion Phase
+    MoreAreas{Any remaining areas?}
+    PowerOff[Switch off vacuum]
+    Unplug[/Disconnect from outlet/]
+    StoreUnit[Store vacuum properly]
+    UpdateLog[/Record completion status/]
+end
+
+MoveSection --> MoreAreas
+MoreAreas -- Yes --> StartPass
+MoreAreas -- No --> PowerOff
+PowerOff --> Unplug
+Unplug --> StoreUnit
+StoreUnit --> UpdateLog
+UpdateLog -- Saved --> HomeDB
+UpdateLog --> End

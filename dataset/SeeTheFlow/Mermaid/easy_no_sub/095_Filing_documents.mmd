@@ -1,0 +1,43 @@
+flowchart TD
+A([Start Filing Process])
+B[/Receive documents from requester/]
+C[Log submission in tracking sheet]
+D{Are documents complete?}
+E[Notify requester about missing items]
+F([ ])
+G[Assign reference ID]
+H[[Validate document authenticity]]
+I{Authentic and legible?}
+J[Reject submission and record reason]
+K[/Scan physical documents into PDF/]
+L[(Document Repository Database)]
+M[Upload files to repository]
+N[Update metadata fields]
+O{Approval required?}
+P[[Manager review procedure]]
+Q{Approved?}
+R[Archive physical copies]
+S([End Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> B
+D -- Yes --> G
+G --> H
+H --> I
+I -- No --> J
+J --> S
+I -- Yes --> K
+K --> M
+M --> L
+L --> N
+N --> O
+O -- Yes --> P
+P --> Q
+Q -- Approved --> R
+Q -- Rejected --> J
+O -- No --> R
+R --> S

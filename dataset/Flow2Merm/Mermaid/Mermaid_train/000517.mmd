@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept input argument `x`"/]
+    B --> C{"Check if `x` is an instance of `dict_class`"}
+    C -->|"Yes"| D["Access the `_d` attribute of `x`"]
+    D --> E["Use `json.dumps` to convert `x._d` to a JSON string"]
+    E --> F[/"Return the JSON string"/]
+    F --> G(["End"])
+    C -->|"No"| H["Use `json.dumps` to convert `x` to a JSON string"]
+    H --> I[/"Return the JSON string"/]
+    I --> G

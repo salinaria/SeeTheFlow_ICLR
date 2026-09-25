@@ -1,0 +1,80 @@
+flowchart TD
+A([Start Refill Request]) 
+B[/Receive refill request from patient/]
+C[Capture patient identifiers]
+D{Is patient identity verified?}
+E[Request additional verification details]
+F([ ])
+G[Open patient profile]
+H[(Patient Records Database)]
+I[Retrieve active prescriptions]
+J{Is prescription on file?}
+K[Notify patient prescription not found]
+L[Check refill eligibility rules]
+M{Refills remaining?}
+N{Within refill time window?}
+O[Check prescriber authorization status]
+P{Authorization valid?}
+Q[Send renewal request to prescriber]
+R[[Process electronic renewal workflow]]
+S{Prescriber approved?}
+T[Update prescription record]
+U[(Pharmacy Inventory Database)]
+V[Check medication stock]
+W{In stock?}
+X[Initiate stock replenishment]
+Y[Generate refill order]
+Z[[Process insurance claim]]
+AA{Insurance approved?}
+AB[Notify patient of insurance issue]
+AC[Calculate patient copay]
+AD[/Send payment request to patient/]
+AE{Payment received?}
+AF[Prepare medication for pickup or delivery]
+AG[/Send pickup or delivery notification/]
+AH[Dispense medication]
+AI[Update refill count and logs]
+AJ([End Refill Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> D
+D -- Yes --> G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+K --> F
+J -- Yes --> L
+L --> M
+M -- No --> K
+M -- Yes --> N
+N -- No --> K
+N -- Yes --> O
+O --> P
+P -- No --> Q
+Q --> R
+R --> S
+S -- Rejected --> K
+S -- Approved --> T
+P -- Yes --> T
+T --> U
+U --> V
+V -- No --> X
+X --> Y
+V -- Yes --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> F
+AA -- Yes --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AB
+AE -- Yes --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI --> AJ

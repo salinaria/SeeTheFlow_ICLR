@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start Visa Application])
+End([Visa Process Completed])
+Exit([ ])
+VisaDB[(Visa Application Database)]
+PaymentGateway[(Payment Gateway)]
+NotificationService[[Send Notification Service]]
+
+Start --> ApplicantIntent
+
+ApplicantIntent[/Applicant submits visa request online/]
+ApplicantIntent --> AccountCheck{Existing account?}
+
+AccountCheck -- No --> CreateAccount[Create user profile]
+AccountCheck -- Yes --> Login[User login]
+
+CreateAccount --> Login
+Login --> FillForm[Complete visa application form]
+
+subgraph Document_Preparation ["Document Preparation Phase"]
+UploadDocs[/Upload required documents/]
+DocChecklist[Review document checklist]
+BiometricSchedule[Schedule biometric appointment]
+UploadDocs --> DocChecklist
+DocChecklist -- Complete --> BiometricSchedule
+DocChecklist -- Missing files --> UploadDocs
+end
+
+FillForm --> UploadDocs
+
+subgraph Fee_and_Submission ["Fee and Submission Phase"]
+FeeCalculation[Calculate visa fee]
+PaymentProcess[/Process payment/]
+PaymentConfirm{Payment successful?}
+SubmitApp[Submit application]
+FeeCalculation --> PaymentProcess
+PaymentProcess --> PaymentConfirm
+PaymentConfirm -- Yes --> SubmitApp
+PaymentConfirm -- No --> PaymentProcess
+end
+
+BiometricSchedule --> FeeCalculation
+
+SubmitApp --> SaveRecord
+SaveRecord[Store application data]
+SaveRecord --> VisaDB
+
+subgraph Review_and_Decision ["Review and Decision Phase"]
+InitialReview[Initial completeness check]
+EligibilityCheck{Meets eligibility criteria?}
+BackgroundCheck[[Conduct background verification]]
+FinalDecision{Approved?}
+InitialReview --> EligibilityCheck
+EligibilityCheck -- Yes --> BackgroundCheck
+EligibilityCheck -- No --> FinalDecision
+BackgroundCheck --> FinalDecision
+end
+
+VisaDB --> InitialReview
+
+FinalDecision -- Approved --> IssueVisa[Issue visa stamp]
+FinalDecision -- Rejected --> RejectNotice[Prepare refusal notice]
+
+IssueVisa --> NotificationService
+RejectNotice --> NotificationService
+
+NotificationService --> End
+NotificationService --> Exit

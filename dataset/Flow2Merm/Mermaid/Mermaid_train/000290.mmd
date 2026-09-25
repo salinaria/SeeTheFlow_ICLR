@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B["Define the function find_Rotations with parameter 'str'"]
+    B --> C["Create a new string 'tmp' which is 'str' + 'str'"]
+    C --> D["Determine the length of 'str' and store it in 'n'"]
+    D --> E["Start a loop from 1 to 'n'"]
+    E --> F{"Check if 'tmp'.substring(i, i+n) == 'str'?"}
+    F -->|Yes| G[/"Return 'i' as the minimum number of rotations required"/]
+    G --> H(["End"])
+    F -->|No| I["Move to the next iteration"]
+    I --> E
+    E --> J["Assume the string requires 'n' rotations to match itself"]
+    J --> K[/"Return 'n' as the minimum number of rotations required"/]
+    K --> H

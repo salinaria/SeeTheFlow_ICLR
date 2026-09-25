@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Mall Opens for the Day])
+End([Mall Closes and Reports Generated])
+Void([ ])
+CentralDB[(Central POS Database)]
+SecurityOffice[[Security Coordination]]
+UtilityGrid[(Utility Monitoring System)]
+
+Start --> EntranceCheck
+Start --> VendorPrep
+
+subgraph Customer_Journey["Customer Journey"]
+EntranceCheck[Customers enter through main gates]
+FootTraffic[/Foot Traffic Data/]
+BrowseOptions[Browse food court options]
+MenuDisplay[/Digital Menu Boards/]
+SelectVendor{Choose a vendor?}
+QueueLine[Wait in queue]
+MobileOrder[Place order via mobile app]
+CounterOrder[Order at counter]
+PaymentProcess[Process payment]
+PaymentMethod{Payment approved?}
+IssueReceipt[/Issue receipt/]
+PickupNotify[Notify kitchen for preparation]
+FindSeating[Search for available seating]
+SeatAvailable{Seats available?}
+ShareTable[Share table with others]
+EnjoyMeal[Customers enjoy their meals]
+WasteDisposal[Dispose of trash properly]
+Feedback[/Collect customer feedback/]
+ExitGate[Leave food court area]
+end
+
+subgraph Vendor_Operations["Vendor Operations"]
+VendorPrep[Open stall and prepare ingredients]
+InventoryCheck{Inventory sufficient?}
+Restock[[Request restock from storage]]
+FoodPrep[Prepare ordered meals]
+QualityCheck{Meets quality standards?}
+Reprepare[Reprepare meal]
+OrderReady[/Order ready notification/]
+SalesLog[/Record transaction data/]
+VendorClean[Clean counters and equipment]
+CloseRegister[Close cash register]
+end
+
+subgraph Facilities_Support["Facilities and Support"]
+CleanSeating[Clean dining tables]
+WasteCollect[Collect and sort waste]
+MaintenanceCheck[Inspect equipment and utilities]
+IssueFound{Technical issue detected?}
+RepairProcess[[Dispatch maintenance team]]
+SecurityPatrol[Monitor crowd and safety]
+PeakMonitor[/Monitor peak hours/]
+end
+
+EntranceCheck --> FootTraffic
+FootTraffic --> BrowseOptions
+BrowseOptions --> MenuDisplay
+MenuDisplay --> SelectVendor
+SelectVendor -- Yes --> QueueLine
+SelectVendor -- Mobile App --> MobileOrder
+SelectVendor -- No --> ExitGate
+QueueLine --> CounterOrder
+MobileOrder --> PaymentProcess
+CounterOrder --> PaymentProcess
+PaymentProcess --> PaymentMethod
+PaymentMethod -- Approved --> IssueReceipt
+PaymentMethod -- Declined --> CounterOrder
+IssueReceipt --> PickupNotify
+PickupNotify --> FoodPrep
+FoodPrep --> QualityCheck
+QualityCheck -- Yes --> OrderReady
+QualityCheck -- No --> Reprepare
+Reprepare --> FoodPrep
+OrderReady --> FindSeating
+FindSeating --> SeatAvailable
+SeatAvailable -- Yes --> EnjoyMeal
+SeatAvailable -- No --> ShareTable
+ShareTable --> EnjoyMeal
+EnjoyMeal --> WasteDisposal
+WasteDisposal --> CleanSeating
+WasteDisposal --> WasteCollect
+EnjoyMeal --> Feedback
+Feedback --> ExitGate
+ExitGate --> Void
+
+VendorPrep --> InventoryCheck
+InventoryCheck -- No --> Restock
+InventoryCheck -- Yes --> FoodPrep
+Restock --> InventoryCheck
+IssueReceipt --> SalesLog
+SalesLog --> CentralDB
+CloseRegister --> CentralDB
+
+CleanSeating --> SecurityPatrol
+WasteCollect --> MaintenanceCheck
+MaintenanceCheck --> IssueFound
+IssueFound -- Yes --> RepairProcess
+IssueFound -- No --> UtilityGrid
+RepairProcess --> UtilityGrid
+SecurityPatrol --> SecurityOffice
+PeakMonitor --> SecurityPatrol
+
+ExitGate --> End
+CentralDB --> End
+UtilityGrid --> End
+SecurityOffice --> End

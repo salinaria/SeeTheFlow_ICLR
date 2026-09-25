@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start Watering Process])
+Trigger[/Scheduled time or manual trigger/]
+WeatherDB[(Weather Data Log)]
+End([Watering Complete])
+Pause([ ])
+
+Start --> Trigger
+Trigger -- Log event --> WeatherDB
+Trigger --> CheckRain
+
+CheckRain{Rain expected soon?}
+
+subgraph Assessment Phase
+    CheckSoil[/Measure soil moisture level/]
+    InspectPlants[Inspect plant health and soil surface]
+    MoistureOK{Moisture adequate?}
+    IdentifyType[Identify plant type]
+    CheckRain
+end
+
+CheckRain -- Yes --> SkipWatering
+CheckRain -- No --> CheckSoil
+CheckSoil --> MoistureOK
+MoistureOK -- Yes --> SkipWatering
+MoistureOK -- No --> IdentifyType
+
+SkipWatering[Record no watering needed]
+SkipWatering --> End
+
+subgraph Preparation Phase
+    SelectTool[Select watering tool]
+    FillCan[Fill watering can or connect hose]
+    AdjustFlow[Adjust water pressure]
+    PrepareFertilizer[[Mix fertilizer solution]]
+end
+
+IdentifyType --> SelectTool
+SelectTool --> FillCan
+FillCan --> AdjustFlow
+AdjustFlow -- If required --> PrepareFertilizer
+AdjustFlow -- If plain water --> BeginWatering
+
+subgraph Watering Execution
+    BeginWatering[Water base of each plant]
+    AvoidLeaves[Avoid wetting leaves]
+    MonitorAbsorption[/Observe soil absorption rate/]
+    Pooling{Water pooling?}
+    ReduceFlow[Reduce flow rate]
+end
+
+PrepareFertilizer --> BeginWatering
+BeginWatering --> AvoidLeaves
+AvoidLeaves --> MonitorAbsorption
+MonitorAbsorption --> Pooling
+Pooling -- Yes --> ReduceFlow
+Pooling -- No --> ContinueProcess
+ReduceFlow --> ContinueProcess
+
+ContinueProcess[Continue watering remaining plants]
+ContinueProcess --> Pause
+Pause --> StoreEquipment
+
+StoreEquipment[Clean and store equipment properly]
+StoreEquipment -- Finished --> End

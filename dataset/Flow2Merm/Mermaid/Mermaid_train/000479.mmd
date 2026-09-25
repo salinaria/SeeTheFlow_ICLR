@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive 'tags' and 'objects'"/]
+    B --> C{"For each tag in 'tags'?"}
+    C -->|"Yes"| D{"For each object in 'objects'?"}
+    D -->|"Yes"| E["Add tag to object's 'tags'"]
+    E --> D
+    D -->|"No"| C
+    C -->|"No"| F[/"Return True"/]
+    F --> G(["End"])

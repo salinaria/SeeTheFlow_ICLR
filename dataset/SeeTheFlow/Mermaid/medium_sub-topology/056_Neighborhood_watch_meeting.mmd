@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+CommunityDB[(CommunityDB)]
+ArchiveDB[(ArchiveDB)]
+End([End])
+Empty1([Empty1])
+
+Start --> Trigger
+Trigger -- Log request --> CommunityDB
+CommunityDB --> Empty1
+Empty1 --> PrepStart
+
+subgraph Preparation Phase
+PrepStart[PrepStart]
+SelectVenue[SelectVenue]
+NotifyResidents[/NotifyResidents/]
+CollectRSVP[/CollectRSVP/]
+CheckQuorum{CheckQuorum}
+AdjustPlan[AdjustPlan]
+PrepareMaterials[PrepareMaterials]
+AssignRoles[[AssignRoles]]
+EndPrep([EndPrep])
+PrepStart --> SelectVenue
+SelectVenue --> NotifyResidents
+NotifyResidents -- Invitations sent --> CollectRSVP
+CollectRSVP --> CheckQuorum
+CheckQuorum -- No --> AdjustPlan
+AdjustPlan --> NotifyResidents
+CheckQuorum -- Yes --> PrepareMaterials
+PrepareMaterials --> AssignRoles
+AssignRoles --> EndPrep
+end
+
+EndPrep --> SessionStart
+
+subgraph Meeting Session
+SessionStart[SessionStart]
+SignIn[/SignIn/]
+PresentAgenda[PresentAgenda]
+DiscussIncidents[DiscussIncidents]
+IncidentLog[(IncidentLog)]
+IdentifyConcerns{IdentifyConcerns}
+RecordRisks[/RecordRisks/]
+ProposeActions[ProposeActions]
+VoteActions{VoteActions}
+ReviseActions[ReviseActions]
+ConfirmActions[[ConfirmActions]]
+SessionClose([SessionClose])
+SessionStart --> SignIn
+SignIn -- Attendance recorded --> PresentAgenda
+PresentAgenda --> DiscussIncidents
+DiscussIncidents -- Update records --> IncidentLog
+DiscussIncidents --> IdentifyConcerns
+IdentifyConcerns -- Yes --> RecordRisks
+RecordRisks --> ProposeActions
+IdentifyConcerns -- No --> ProposeActions
+ProposeActions --> VoteActions
+VoteActions -- No --> ReviseActions
+ReviseActions --> ProposeActions
+VoteActions -- Yes --> ConfirmActions
+ConfirmActions --> SessionClose
+end
+
+SessionClose --> FollowStart
+
+subgraph Follow Up and Monitoring
+FollowStart[FollowStart]
+UpdateDatabase[/UpdateDatabase/]
+TaskDB[(TaskDB)]
+MonitorProgress[MonitorProgress]
+ProgressCheck{ProgressCheck}
+SendReminders[SendReminders]
+EvaluateImpact[[EvaluateImpact]]
+FollowEnd([FollowEnd])
+FollowStart --> UpdateDatabase
+UpdateDatabase -- Save updates --> TaskDB
+TaskDB --> MonitorProgress
+MonitorProgress --> ProgressCheck
+ProgressCheck -- No --> SendReminders
+SendReminders --> MonitorProgress
+ProgressCheck -- Yes --> EvaluateImpact
+EvaluateImpact --> FollowEnd
+end
+
+FollowEnd -- Archive records --> ArchiveDB
+ArchiveDB --> End

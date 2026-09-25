@@ -1,0 +1,75 @@
+flowchart TD
+    Start([Start])
+    ScheduleMeeting[ScheduleMeeting]
+    EnterDetails[/EnterDetails/]
+    SaveDB[(SaveDB)]
+    SendInvites[SendInvites]
+    InviteesData[/InviteesData/]
+    MeetingTimeCheck{MeetingTimeCheck}
+    ConflictResolution[ConflictResolution]
+    UpdateCalendar[UpdateCalendar]
+    HostPrepare[HostPrepare]
+    LaunchZoom[LaunchZoom]
+    AuthenticateUser[[AuthenticateUser]]
+    AuthDecision{AuthDecision}
+    ErrorAuth[ErrorAuth]
+    LoadSettings[LoadSettings]
+    ConfigureAudioVideo[ConfigureAudioVideo]
+    TestDevices[/TestDevices/]
+    DevicesOK{DevicesOK}
+    Troubleshoot[[Troubleshoot]]
+    JoinParticipants[JoinParticipants]
+    WaitingRoomDecision{WaitingRoomDecision}
+    AdmitParticipant[AdmitParticipant]
+    ParticipantJoin[/ParticipantJoin/]
+    RecordDecision{RecordDecision}
+    StartRecording[StartRecording]
+    MeetingInProgress[MeetingInProgress]
+    ShareContent[ShareContent]
+    ChatExchange[/ChatExchange/]
+    EndDecision{EndDecision}
+    EndMeeting[EndMeeting]
+    SaveRecordingDB[(SaveRecordingDB)]
+    SendFollowUp[SendFollowUp]
+    End([End])
+    Empty([Empty])
+
+    Start --> ScheduleMeeting
+    ScheduleMeeting --> EnterDetails
+    EnterDetails --> MeetingTimeCheck
+    MeetingTimeCheck -- No --> ConflictResolution
+    ConflictResolution --> EnterDetails
+    MeetingTimeCheck -- Yes --> SaveDB
+    SaveDB --> SendInvites
+    SendInvites --> InviteesData
+    SendInvites --> UpdateCalendar
+    UpdateCalendar --> HostPrepare
+    HostPrepare --> LaunchZoom
+    LaunchZoom --> AuthenticateUser
+    AuthenticateUser --> AuthDecision
+    AuthDecision -- No --> ErrorAuth
+    ErrorAuth --> AuthenticateUser
+    AuthDecision -- Yes --> LoadSettings
+    LoadSettings --> ConfigureAudioVideo
+    ConfigureAudioVideo --> TestDevices
+    TestDevices --> DevicesOK
+    DevicesOK -- No --> Troubleshoot
+    Troubleshoot --> TestDevices
+    DevicesOK -- Yes --> JoinParticipants
+    JoinParticipants --> WaitingRoomDecision
+    WaitingRoomDecision -- Yes --> AdmitParticipant
+    AdmitParticipant --> ParticipantJoin
+    WaitingRoomDecision -- No --> ParticipantJoin
+    ParticipantJoin --> RecordDecision
+    RecordDecision -- Yes --> StartRecording
+    RecordDecision -- No --> MeetingInProgress
+    StartRecording --> MeetingInProgress
+    MeetingInProgress --> ShareContent
+    ShareContent --> ChatExchange
+    ChatExchange --> EndDecision
+    EndDecision -- No --> MeetingInProgress
+    EndDecision -- Yes --> EndMeeting
+    EndMeeting --> SaveRecordingDB
+    SaveRecordingDB --> SendFollowUp
+    SendFollowUp --> End
+    End --> Empty

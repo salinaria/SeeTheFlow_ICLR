@@ -1,0 +1,94 @@
+flowchart TD
+A([Bus Terminal Operations Begin])
+B[/Passenger arrival information/]
+C[Enter terminal building]
+D{Has valid ticket?}
+E[Purchase ticket at counter]
+F[/Provide travel details/]
+G[(Ticketing System Database)]
+H[[Process Ticket Payment]]
+I{Payment approved?}
+J[Issue printed ticket]
+K[Notify payment failure]
+L[Access waiting hall]
+M[Security screening process]
+N{Security clearance granted?}
+O[Resolve security issue]
+P[Proceed to boarding gate]
+Q[/Display departure schedule/]
+R{Bus arrived at platform?}
+S[Announce boarding]
+T[Validate ticket at gate]
+U{Ticket valid at scan?}
+V[Deny boarding access]
+W[Allow passenger boarding]
+X[Load luggage into compartment]
+Y[[Update Seat Allocation]]
+Z[(Operations Database)]
+AA[Driver pre-departure inspection]
+AB{Vehicle inspection passed?}
+AC[Send bus to maintenance]
+AD[Authorize departure]
+AE[/Log departure time/]
+AF[(Fleet Management Database)]
+AG[Monitor route progress]
+AH[/Receive GPS location data/]
+AI{Delay detected?}
+AJ[Inform passengers of delay]
+AK[Continue scheduled route]
+AL[Arrive at destination terminal]
+AM[Passenger disembarkation]
+AN[Unload luggage]
+AO[Close trip record]
+AP([Bus Trip Completed])
+AQ([ ])
+
+A --> B
+B -- Entry recorded --> C
+C --> D
+D -- No --> E
+D -- Yes --> L
+E --> F
+F --> H
+H --> I
+I -- Yes --> J
+I -- No --> K
+K --> E
+J --> G
+G --> L
+L --> M
+M --> N
+N -- No --> O
+N -- Yes --> P
+O --> M
+P --> Q
+Q --> R
+R -- No --> Q
+R -- Yes --> S
+S --> T
+T --> U
+U -- Invalid --> V
+U -- Valid --> W
+V --> T
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- No --> AC
+AB -- Yes --> AD
+AC --> AA
+AD --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI -- Yes --> AJ
+AI -- No --> AK
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ

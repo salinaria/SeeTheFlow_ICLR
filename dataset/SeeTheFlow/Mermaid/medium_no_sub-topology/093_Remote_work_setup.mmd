@@ -1,0 +1,73 @@
+flowchart TD
+Start([Start])
+ReqReceived[ReqReceived]
+ManagerApprove[ManagerApprove]
+ApprovalDecision{ApprovalDecision}
+BudgetCheck[BudgetCheck]
+BudgetDecision{BudgetDecision}
+ProcureHardware[ProcureHardware]
+VendorDB[(VendorDB)]
+CreateAccounts[CreateAccounts]
+ITTicketDB[(ITTicketDB)]
+ShipEquipment[/ShipEquipment/]
+SetupGuide[[SetupGuide]]
+EmployeeConfirm[/EmployeeConfirm/]
+ConnectivityCheck[ConnectivityCheck]
+VPNConfig[VPNConfig]
+VPNDecision{VPNDecision}
+SecurityTraining[[SecurityTraining]]
+TrainingPortal[(TrainingPortal)]
+PolicyAck[/PolicyAck/]
+AccessProvision[AccessProvision]
+AccessDB[(AccessDB)]
+TestAccess[TestAccess]
+AccessDecision{AccessDecision}
+IssueResolution[IssueResolution]
+HelpdeskSub[[HelpdeskSub]]
+ProductivityTools[ProductivityTools]
+CollaborationSuite[CollaborationSuite]
+ScheduleOrientation[ScheduleOrientation]
+OrientationSession[OrientationSession]
+FeedbackForm[/FeedbackForm/]
+ComplianceAudit[ComplianceAudit]
+EmptyNode([EmptyNode])
+End([End])
+
+Start --> ReqReceived
+ReqReceived --> ManagerApprove
+ManagerApprove --> ApprovalDecision
+ApprovalDecision -- Yes --> BudgetCheck
+ApprovalDecision -- No --> End
+BudgetCheck --> BudgetDecision
+BudgetDecision -- Approved --> ProcureHardware
+BudgetDecision -- Rejected --> End
+ProcureHardware --> VendorDB
+VendorDB --> ShipEquipment
+ShipEquipment --> EmployeeConfirm
+EmployeeConfirm -- Received --> SetupGuide
+SetupGuide --> CreateAccounts
+CreateAccounts --> ITTicketDB
+ITTicketDB --> AccessProvision
+EmployeeConfirm -- Not Received --> IssueResolution
+IssueResolution --> HelpdeskSub
+HelpdeskSub --> ShipEquipment
+SetupGuide --> ConnectivityCheck
+ConnectivityCheck --> VPNConfig
+VPNConfig --> VPNDecision
+VPNDecision -- Success --> SecurityTraining
+VPNDecision -- Failure --> IssueResolution
+SecurityTraining --> TrainingPortal
+TrainingPortal --> PolicyAck
+PolicyAck --> ProductivityTools
+ProductivityTools --> CollaborationSuite
+CollaborationSuite --> TestAccess
+AccessProvision --> AccessDB
+AccessDB --> TestAccess
+TestAccess --> AccessDecision
+AccessDecision -- Yes --> ScheduleOrientation
+AccessDecision -- No --> IssueResolution
+ScheduleOrientation --> OrientationSession
+OrientationSession --> FeedbackForm
+FeedbackForm --> ComplianceAudit
+ComplianceAudit --> EmptyNode
+EmptyNode --> End

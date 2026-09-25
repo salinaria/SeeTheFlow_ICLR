@@ -1,0 +1,100 @@
+flowchart TD
+
+A([Start Watching Session])
+B[Power on the device]
+C{Is the device connected to power?}
+D[/Check battery level/]
+E[Connect charger]
+F[Open web browser or YouTube app]
+G{Is internet available?}
+H[/Check network settings/]
+I[Connect to WiFi or mobile data]
+J[(User Account Database)]
+K{Is the user signed in?}
+L[Enter login credentials]
+M[[Authenticate User]]
+N{Authentication successful?}
+O[Display login error message]
+P[Load YouTube Home Page]
+Q[(Video Metadata Database)]
+R[/Display personalized recommendations/]
+S{Search for a specific video?}
+T[/Enter search keywords/]
+U[[Search Engine Process]]
+V[Show search results]
+W{Select a video from results?}
+X[Open selected video page]
+Y[/Load video stream data/]
+Z[(Content Delivery Network)]
+AA[[Initialize Video Player]]
+AB{Is autoplay enabled?}
+AC[Start video playback]
+AD[/Adjust video quality settings/]
+AE{Buffering detected?}
+AF[Display buffering indicator]
+AG[[Adaptive Bitrate Adjustment]]
+AH{User interacts with controls?}
+AI[Pause or resume playback]
+AJ[Adjust volume or captions]
+AK{User likes or comments?}
+AL[/Submit like or comment/]
+AM[(Engagement Database)]
+AN{Video finished?}
+AO{Autoplay next video?}
+AP[Load next recommended video]
+AQ([End Watching Session])
+AR([ ])
+
+A --> B
+B --> C
+C -- No --> D
+D --> E
+E --> F
+C -- Yes --> F
+F --> G
+G -- No --> H
+H --> I
+I --> F
+G -- Yes --> K
+K -- No --> L
+L --> M
+M --> N
+N -- No --> O
+O --> L
+N -- Yes --> P
+K -- Yes --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+T --> U
+U --> V
+V --> W
+S -- No --> W
+W -- Yes --> X
+W -- No --> R
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Enabled --> AC
+AB -- Disabled --> AC
+AC --> AD
+AD --> AE
+AE -- Yes --> AF
+AF --> AG
+AG --> AC
+AE -- No --> AH
+AH -- Yes --> AI
+AI --> AH
+AH -- No --> AK
+AK -- Yes --> AL
+AL --> AM
+AM --> AN
+AK -- No --> AN
+AN -- Yes --> AO
+AN -- No --> AQ
+AO -- Yes --> AP
+AP --> X
+AO -- No --> AQ
+AQ --> AR

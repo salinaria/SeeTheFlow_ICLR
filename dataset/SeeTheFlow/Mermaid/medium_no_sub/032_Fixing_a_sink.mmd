@@ -1,0 +1,76 @@
+flowchart TD
+A([Start Repair Process])
+B([ ])
+C[/Receive report of sink issue/]
+D[Inspect sink area carefully]
+E{Is water leaking?}
+F[Turn off water supply valves]
+G[Dry the cabinet and floor]
+H{Leak source identified?}
+I[Check faucet connections]
+J[Check drain assembly]
+K[Check supply lines]
+L{Is component damaged?}
+M[Replace faulty component]
+N[[Install new faucet or pipe section]]
+O[Apply plumber tape to threads]
+P[Reconnect fittings securely]
+Q{Are connections tight?}
+R[Turn water supply back on]
+S{Is leak resolved?}
+T[Run water to test flow]
+U{Is drainage slow?}
+V[Remove and clean trap]
+W[Clear blockage from pipe]
+X[[Use drain snake tool]]
+Y{Is clog cleared?}
+Z[Reassemble drain components]
+AA[/Test sink operation/]
+AB[(Maintenance Log Database)]
+AC[Record repair details]
+AD{Any unusual noise?}
+AE[Inspect mounting brackets]
+AF([Repair Completed])
+AG([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- Yes --> F
+E -- No --> U
+F --> G
+G --> H
+H -- Faucet area --> I
+H -- Drain area --> J
+H -- Supply line --> K
+I --> L
+J --> L
+K --> L
+L -- Yes --> M
+L -- No --> Q
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- Yes --> R
+Q -- No --> P
+R --> S
+S -- No --> F
+S -- Yes --> T
+T --> AD
+AD -- Yes --> AE
+AD -- No --> U
+AE --> Q
+U -- Yes --> V
+U -- No --> AA
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> X
+Z --> AA
+AA --> AC
+AC --> AB
+AB --> AF
+AF --> AG

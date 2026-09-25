@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([First Date Begins])
+ProfileDB[(Personal Preferences)]
+ChemistryScore[(Connection Log)]
+Transition([ ])
+
+Start --> ProfileDB
+Start -- Initial contact made --> Arrival[/Confirm time and place/]
+Arrival --> Transition
+
+subgraph Preparation Phase
+    A1[Choose venue aligned with shared interests]
+    A2[/Confirm reservation details/]
+    A3[Plan conversation topics]
+    A4{Is outfit appropriate?}
+    A5[Adjust attire and grooming]
+    A6[[Review Date Plan]]
+end
+
+Transition --> A1
+A1 --> A2
+A2 -- Reservation confirmed --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 --> A6
+
+subgraph Meeting Phase
+    B1([Meet at location])
+    B2[Warm greeting and eye contact]
+    B3{Is the other person comfortable?}
+    B4[Engage in light conversation]
+    B5[/Order food or drinks/]
+    B6{Conversation flowing?}
+    B7[Switch topic gracefully]
+end
+
+A6 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B7
+B4 --> B5
+B5 --> B6
+B6 -- No --> B7
+B6 -- Yes --> C1
+
+subgraph Evaluation Phase
+    C1[Share personal stories authentically]
+    C2{Mutual interest detected?}
+    C3[Discuss future activities]
+    C4[Politely close the meeting]
+end
+
+B7 --> C1
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C4
+C3 --> ChemistryScore
+C4 --> ChemistryScore
+
+ChemistryScore --> FollowUp[/Send follow-up message/]
+FollowUp --> End([Date Concludes])

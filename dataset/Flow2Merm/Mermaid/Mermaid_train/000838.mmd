@@ -1,0 +1,37 @@
+flowchart TD
+    A(["Start: Requirement for a campsite at North Pines"]) --> B{"Is privacy a priority?"}
+    B -->|Yes| C["Look for isolated campsites"]
+    C --> D[/"North Pines is not suitable for privacy"/]
+    D --> E(["End"])
+    B -->|No| F["Consider other campsite options"]
+    F --> G{"Is a shady site required?"}
+    G -->|Yes| H["Select a shady campsite"]
+    H --> I["List of shady campsites (502, 504, 526, 524, 522, 520, 136)"]
+    I --> J{"Is RV accommodation needed?"}
+    J -->|Yes| K[/"No RV-compatible shady sites at North Pines"/]
+    K --> E
+    J -->|No| L[/"Shady site recommendations (502, 504, 526, 524, 522, 520, 136)"/]
+    L --> M(["Final campsite recommendations based on preferences"])
+    M --> E
+    G -->|No| N{"Is a sunny site preferred?"}
+    N -->|Yes| O["Select a sunny campsite"]
+    O --> P["List of sunny campsites (113, 101, 103, 105, 107, 109, 111)"]
+    P --> Q{"Is proximity to the road a concern?"}
+    Q -->|Yes| R[/"Sunny site recommendation - site 113"/]
+    R --> M
+    Q -->|No| S[/"Sunny sites near the road (101, 103, 105, 107, 109, 111)"/]
+    S --> M
+    N -->|No| T{"Is a campsite with isolation but no sun needed?"}
+    T -->|Yes| U["Select a campsite with isolation and shade"]
+    U --> V["List of campsites with isolation and shade (87, 88, 89, 69, 70, 71, 53, 4, 2)"]
+    V --> W[/"Campsite recommendations with isolation and shade (87, 88, 89, 69, 70, 71, 53, 4, 2)"/]
+    W --> M
+    T -->|No| X{"Is a campsite that is not too hot on summer days needed?"}
+    X -->|Yes| Y["Select campsites suitable for hot weather"]
+    Y --> Z["List of suitable campsites for hot weather (18, 37, 28, 39, 60, 63)"]
+    Z --> AA{"Is the potential for discomfort on a very hot summer day acceptable?"}
+    AA -->|Yes| AB[/"Campsite recommendations for hot weather (18, 37, 28, 39, 60, 63)"/]
+    AB --> M
+    AA -->|No| AC(["Re-evaluate campsite needs"])
+    AC --> E
+    X -->|No| M

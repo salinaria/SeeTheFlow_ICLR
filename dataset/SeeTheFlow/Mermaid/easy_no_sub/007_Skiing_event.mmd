@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Stadiums])
+    Transition1([ ])
+    Registration[/Athlete registration form submission/]
+    VerifyID[Validate competitor credentials]
+    Eligible{Eligibility confirmed?}
+    MedicalCheck[/Medical clearance records/]
+    MedicalDB[(Medical Database)]
+    ApproveAthlete[Approve athlete entry]
+    RejectAthlete[Entry rejected]
+    ScheduleHeats[[Generate heat schedule]]
+    WeatherCheck{Safe weather conditions?}
+    PrepareCourse[Prepare ski course and safety nets]
+    GroomingLog[(Course Log Database)]
+    EquipmentCheck[Inspect skis and bindings]
+    EquipmentOK{Equipment compliant?}
+    FixEquipment[Resolve equipment issues]
+    StartRace[Race start procedure]
+    TimeCapture[/Capture race time/]
+    ResultsDB[(Results Database)]
+    PublishResults[Publish official results]
+    MedalCeremony[[Conduct award ceremony]]
+    CloseEvent[Event closure report]
+    End([Stadiums])
+
+    Start --> Transition1
+    Transition1 --> Registration
+    Registration -- Submitted --> VerifyID
+    VerifyID --> Eligible
+    Eligible -- Yes --> MedicalCheck
+    Eligible -- No --> RejectAthlete
+    MedicalCheck --> MedicalDB
+    MedicalDB -- Records verified --> ApproveAthlete
+    ApproveAthlete --> ScheduleHeats
+    RejectAthlete --> CloseEvent
+    ScheduleHeats --> WeatherCheck
+    WeatherCheck -- Yes --> PrepareCourse
+    WeatherCheck -- No --> ScheduleHeats
+    PrepareCourse --> GroomingLog
+    GroomingLog --> EquipmentCheck
+    EquipmentCheck --> EquipmentOK
+    EquipmentOK -- No --> FixEquipment
+    FixEquipment --> EquipmentCheck
+    EquipmentOK -- Yes --> StartRace
+    StartRace --> TimeCapture
+    TimeCapture --> ResultsDB
+    ResultsDB -- Times stored --> PublishResults
+    PublishResults --> MedalCeremony
+    MedalCeremony --> CloseEvent
+    CloseEvent --> End

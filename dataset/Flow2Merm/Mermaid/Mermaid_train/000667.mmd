@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive the `path` as input."/]
+    B --> C["Determine the user's home directory path"]
+    C --> D{"Does `path` start with the `home` directory path?"}
+    D -->|"Yes"| E["Replace the `home` directory path in `path` with '~'"]
+    E --> F[/"Return the modified `path`"/]
+    D -->|"No"| F
+    F --> G(["End"])

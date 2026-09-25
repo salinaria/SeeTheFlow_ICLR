@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+ReqDB[(ReqDB)]
+ConfigDB[(ConfigDB)]
+LogDB[(LogDB)]
+
+Start --> A1
+
+subgraph Planning and Requirements
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[[A6]]
+A7[A7]
+end
+
+subgraph Design and Procurement
+B1[B1]
+B2{B2}
+B3[B3]
+B4[/B4/]
+B5[B5]
+B6[[B6]]
+B7[B7]
+B8[(B8)]
+end
+
+subgraph Implementation and Configuration
+C1[C1]
+C2{C2}
+C3[C3]
+C4[C4]
+C5[C5]
+C6[C6]
+C7[C7]
+C8[[C8]]
+C9{C9}
+C10[C10]
+C11[/C11/]
+C12[C12]
+C13{C13}
+C14[C14]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A1
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 --> ReqDB
+ReqDB --> B1
+
+B1 --> B2
+B2 -- No --> B3
+B3 --> A5
+B2 -- Yes --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> C1
+
+C1 --> C2
+C2 -- No --> C3
+C3 --> B7
+C2 -- Yes --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- No --> C10
+C10 --> C5
+C9 -- Yes --> C11
+C11 --> C12
+C12 --> C13
+C13 -- No --> C14
+C14 --> C11
+C13 -- Yes --> ConfigDB
+ConfigDB --> LogDB
+LogDB --> End
+End --> EmptyEnd

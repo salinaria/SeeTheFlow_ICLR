@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Patient arrives at emergency room])
+End([Discharge or Admission Complete])
+EmptyEnd([ ])
+
+EHR[(Electronic Health Record Database)]
+Notify[/Notify specialty team/]
+
+Start --> Arrival
+
+subgraph Triage_and_Registration [Triage and Registration]
+Arrival[Initial patient reception]
+Register[/Collect patient information/]
+CreateRecord[[Create or retrieve medical record]]
+TriageAssess[Perform triage assessment]
+Priority{Is condition life threatening?}
+Arrival --> Register
+Register --> CreateRecord
+CreateRecord --> TriageAssess
+TriageAssess --> Priority
+end
+
+CreateRecord -- Record updated --> EHR
+
+Priority -- Yes --> Resuscitation
+Priority -- No --> WaitArea
+
+subgraph Immediate_Care [Immediate Critical Care]
+Resuscitation[[Activate resuscitation protocol]]
+Stabilize[Stabilize airway, breathing, circulation]
+CriticalTests[/Order urgent diagnostics/]
+Resuscitation --> Stabilize
+Stabilize --> CriticalTests
+CriticalTests --> EHR
+end
+
+subgraph Standard_Evaluation [Standard Evaluation and Treatment]
+WaitArea[Direct patient to treatment area]
+PrimaryEval[Conduct primary physician evaluation]
+Diagnostics[/Order labs and imaging/]
+Results[(Diagnostic Results Repository)]
+ReviewResults[Review and interpret results]
+Diagnosis{Is admission required?}
+WaitArea --> PrimaryEval
+PrimaryEval --> Diagnostics
+Diagnostics --> Results
+Results --> ReviewResults
+ReviewResults --> Diagnosis
+end
+
+CriticalTests -- Results ready --> ReviewResults
+
+Diagnosis -- Yes --> AdmitProcess
+Diagnosis -- No --> DischargeProcess
+
+AdmitProcess[[Initiate hospital admission]]
+DischargeProcess[[Provide treatment and discharge instructions]]
+
+AdmitProcess --> Notify
+Notify --> End
+
+DischargeProcess --> Prescriptions
+Prescriptions[/Send prescriptions and follow up instructions/]
+Prescriptions --> End
+
+End --> EmptyEnd

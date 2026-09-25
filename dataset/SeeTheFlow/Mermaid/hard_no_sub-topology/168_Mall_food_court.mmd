@@ -1,0 +1,107 @@
+flowchart TD
+S([S])
+E([E])
+ET1([ET1])
+ET2([ET2])
+
+A1[A1]
+A2[A2]
+A3[A3]
+A4[A4]
+A5[A5]
+A6[A6]
+A7[A7]
+A8[A8]
+A9[A9]
+A10[A10]
+A11[A11]
+A12[A12]
+A13[A13]
+A14[A14]
+A15[A15]
+A16[A16]
+A17[A17]
+A18[A18]
+A19[A19]
+A20[A20]
+A21[A21]
+A22[A22]
+A23[A23]
+
+D1{D1}
+D2{D2}
+D3{D3}
+D4{D4}
+D5{D5}
+D6{D6}
+D7{D7}
+
+IO1[/IO1/]
+IO2[/IO2/]
+IO3[/IO3/]
+IO4[/IO4/]
+IO5[/IO5/]
+
+DB1[(DB1)]
+DB2[(DB2)]
+DB3[(DB3)]
+
+SR1[[SR1]]
+SR2[[SR2]]
+SR3[[SR3]]
+SR4[[SR4]]
+
+S --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> D1
+D1 -- Yes --> A5
+D1 -- No --> A19
+A19 --> D6
+D6 -- No --> SR3
+D6 -- Yes --> A5
+SR3 --> A18
+A18 --> D6
+A5 --> D2
+D2 -- Yes --> A6
+D2 -- No --> A7
+A6 --> A7
+A7 --> IO2
+IO2 --> A8
+A8 --> A9
+A9 --> IO3
+IO3 --> D3
+D3 -- Approved --> IO4
+D3 -- Declined --> SR2
+SR2 --> A9
+IO4 --> DB1
+DB1 --> A10
+A10 --> A11
+A11 --> D4
+D4 -- Ready --> A12
+D4 -- Not Yet --> A11
+A12 --> A13
+A13 --> A14
+A14 --> A16
+A16 --> IO5
+IO5 --> DB3
+DB3 --> D5
+D5 -- No --> A22
+D5 -- Yes --> A15
+A22 --> SR2
+A15 --> A17
+A17 --> E
+A7 --> SR1
+SR1 --> D4
+A20 --> D7
+D7 -- Yes --> SR4
+D7 -- No --> A21
+SR4 --> DB2
+DB2 --> A20
+A21 --> IO1
+IO1 --> ET1
+ET1 --> ET2
+ET2 --> S
+A23 --> A18
+A23 --> DB2

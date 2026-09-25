@@ -1,0 +1,84 @@
+flowchart TD
+    Start([Start Writing Code])
+    ClarifyReq[Clarify the problem and expected outcomes]
+    GatherReq[/Collect functional and non-functional requirements/]
+    AnalyzeFeas[Analyze technical feasibility]
+    Feasible{Is the solution feasible?}
+    DefineScope[Define scope and acceptance criteria]
+    SelectStack[Choose tech stack]
+    DesignArch[Design system architecture]
+    ArchApproved{Architecture approved?}
+    ReviseArch[Revise architecture design]
+    SetupEnv[Set up development environment]
+    InstallDeps[Install dependencies]
+    InitRepo[Initialize repository]
+    RepoDB[(Version Control Repository)]
+    CreateBranch[Create feature branch]
+    WriteCode[Implement core functionality]
+    FollowStandards[Apply coding standards and conventions]
+    RunLocalBuild[Run local build]
+    BuildSuccess{Did the build succeed?}
+    DebugErrors[Debug compilation errors]
+    WriteTests[Write unit and integration tests]
+    RunTests[Execute test suite]
+    TestsPass{Do all tests pass?}
+    RefactorCode[Refactor for clarity and performance]
+    CodeReview[[Conduct peer code review]] 
+    ReviewApproved{Review approved?}
+    ApplyFeedback[Address review feedback]
+    CommitChanges[Commit changes with clear messages]
+    PushRemote[Push to remote repository]
+    CIProcess[Trigger CI pipeline]
+    CIDB[(CI Server)]
+    CIPass{Did CI pipeline pass?}
+    DeployStaging[Deploy to staging environment]
+    StagingOK{Is staging stable?}
+    FixStaging[Fix staging issues]
+    PrepareDocs[/Update documentation and usage guides/]
+    End([Code Ready for Release])
+    EmptyEnd([ ])
+
+    Start -- Project request --> ClarifyReq
+    ClarifyReq -- Gather details --> GatherReq
+    GatherReq -- Documented --> AnalyzeFeas
+    AnalyzeFeas --> Feasible
+    Feasible -- Yes --> DefineScope
+    Feasible -- No --> ClarifyReq
+    DefineScope -- Scope confirmed --> SelectStack
+    SelectStack -- Stack chosen --> DesignArch
+    DesignArch --> ArchApproved
+    ArchApproved -- Yes --> SetupEnv
+    ArchApproved -- No --> ReviseArch
+    ReviseArch --> DesignArch
+    SetupEnv -- Environment ready --> InstallDeps
+    InstallDeps --> InitRepo
+    InitRepo --> RepoDB
+    RepoDB --> CreateBranch
+    CreateBranch --> WriteCode
+    WriteCode --> FollowStandards
+    FollowStandards --> RunLocalBuild
+    RunLocalBuild --> BuildSuccess
+    BuildSuccess -- Success --> WriteTests
+    BuildSuccess -- Error --> DebugErrors
+    DebugErrors --> WriteCode
+    WriteTests -- Execute --> RunTests
+    RunTests --> TestsPass
+    TestsPass -- Pass --> RefactorCode
+    TestsPass -- Fail --> DebugErrors
+    RefactorCode --> CodeReview
+    CodeReview --> ReviewApproved
+    ReviewApproved -- Approved --> CommitChanges
+    ReviewApproved -- Changes Requested --> ApplyFeedback
+    ApplyFeedback --> WriteCode
+    CommitChanges -- Versioned --> PushRemote
+    PushRemote --> CIProcess
+    CIProcess --> CIDB
+    CIDB --> CIPass
+    CIPass -- Pass --> DeployStaging
+    CIPass -- Fail --> ApplyFeedback
+    DeployStaging --> StagingOK
+    StagingOK -- Stable --> PrepareDocs
+    StagingOK -- Issues --> FixStaging
+    FixStaging --> ApplyFeedback
+    PrepareDocs --> End
+    End --> EmptyEnd

@@ -1,0 +1,72 @@
+{
+  "index": 190,
+  "context": "Browsing Reddit",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Open Reddit Platform])\nB[/Load homepage request/]\nC[(User Database)]\nD{Logged in?}\nE[Display personalized home feed]\nF[Show popular posts]\nG[/Enter search query/]\nH{Search or browse subreddit?}\nI[Browse subreddit list]\nJ[[Fetch Subreddit Data]] \nK[(Posts Database)]\nL[Render post list]\nM{Select a post?}\nN[View post details]\nO[/Submit vote or comment/]\nP{Interaction successful?}\nQ[Update post score and comments]\nR[[Moderation and ranking engine]]\nS([End Session])\nT([ ])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> F\nE --> L\nF --> L\nL --> H\nH -- Search --> G\nH -- Browse --> I\nG --> J\nI --> J\nJ --> K\nK --> L\nL --> M\nM -- Yes --> N\nM -- No --> T\nN --> O\nO --> P\nP -- Success --> Q\nP -- Error --> N\nQ --> R\nR --> L\nL --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Open Reddit App or Website])\nEnd([Leave Reddit])\nIdle([ ])\nRedditDB[(Reddit Database)]\nAdServer[(Ad Server)]\n\nStart --> LoadHome\nStart -- Not logged in --> AuthCheck\nLoadHome --> FeedDisplay\nFeedDisplay -- Scroll --> MorePosts\nMorePosts --> FeedDisplay\nFeedDisplay -- Select post --> OpenPost\nOpenPost --> PostView\nPostView -- Back to feed --> FeedDisplay\nAuthCheck -- Valid credentials --> LoadHome\nAuthCheck -- Guest access --> LoadHome\nAuthCheck -- Login failed --> Idle\nCreatePost --> SubmitPost\nSubmitPost -- Success --> RedditDB\nSubmitPost -- Error --> CreatePost\nVoteAction -- Update score --> RedditDB\nCommentAction -- Store comment --> RedditDB\nSearchInput -- Query --> SearchResults\nSearchResults -- Select result --> OpenPost\nFeedDisplay -- Serve ads --> AdServer\nEnd --> Idle\n\nsubgraph Authentication and Access\nAuthCheck{Is user authenticated?}\nLoginPage[/Enter username and password/]\nProcessLogin[[Validate Credentials]]\nAuthCheck -->|No| LoginPage\nLoginPage --> ProcessLogin\nProcessLogin -->|Success| LoadHome\nProcessLogin -->|Failure| AuthCheck\nend\n\nsubgraph Browsing and Interaction\nLoadHome[Render personalized home feed]\nFeedDisplay[Display posts from subscribed communities]\nMorePosts[Load additional posts dynamically]\nOpenPost[User opens a post]\nPostView[Show post content and comments]\nVoteAction[Upvote or downvote]\nCommentAction[Write a comment]\nPostView --> VoteAction\nPostView --> CommentAction\nend\n\nsubgraph Content Creation and Search\nCreatePost[Compose a new post]\nSubmitPost[[Submit post to server]]\nSearchInput[/Enter keywords in search bar/]\nSearchResults[Display matching posts and communities]\nLoadHome --> SearchInput\nLoadHome --> CreatePost\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Browsing Session])\n    B[/Enter reddit.com URL in browser/]\n    C[Load Homepage]\n    D{Authenticated?}\n    E[Display personalized home feed based on subscriptions]\n    F[Show popular posts from default communities]\n    G[/Enter username and password/]\n    H[Validate Credentials]\n    I{Login Successful?}\n    J[Display login error message and retry option]\n    K[(User Database)]\n    L[(Post Database)]\n    M[Render Feed]\n    N{Select a Post?}\n    O[Open Post Detail]\n    P[Load Comments]\n    Q{Add Comment?}\n    R[/Submit comment text/]\n    S[Save Comment]\n    T[[Run Moderation Checks]]\n    U{Content Approved?}\n    V[Publish Comment]\n    W[Notify user of policy violation]\n    X{Upvote or Downvote?}\n    Y[Update Vote Count]\n    Z{Navigate to Subreddit?}\n    AA[Open Subreddit Page]\n    AB[Filter Posts]\n    AC([End Session])\n    AD([ ])\n    AE[Search Reddit]\n    AF[/Enter search query/]\n    AG[Display search results]\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    E --> M\n    F --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> Z\n    O --> P\n    P --> Q\n    Q -- Yes --> R\n    Q -- No --> X\n    R --> T\n    T --> U\n    U -- Approved --> S\n    U -- Rejected --> W\n    S --> V\n    V --> X\n    X -- Vote Cast --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    Z -- No --> AE\n    AE --> AF\n    AF --> AG\n    AG --> N\n    D -- Login Required --> G\n    G --> H\n    H --> K\n    H --> I\n    I -- Success --> E\n    I -- Failure --> J\n    J --> G\n    O --> L\n    AA --> AB\n    AB --> M\n    Z -- Exit --> AC\n    AC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Open Reddit])\nEnd([Close Session])\nIdle([ ])\nRedditDB[(Reddit Database)]\nAdServer[(Ad Server)]\n\nStart --> HomeLoad\nStart --> Idle\n\nHomeLoad[Load Reddit homepage]\nHomeLoad --> CheckAuth{User logged in?}\n\nCheckAuth -- Yes --> PersonalFeed\nCheckAuth -- No --> PublicFeed\n\nsubgraph Account_Access [\"Account Access\"]\nLoginPage[/Enter username and password/]\nValidateCreds[[Authenticate User]]\nAuthSuccess{Credentials valid?}\nCreateAccount[Register new account]\nSaveUser[(User Database)]\nSessionInit[Initialize user session]\nErrorMsg[/Display authentication error/]\n\nLoginPage --> ValidateCreds\nValidateCreds --> AuthSuccess\nAuthSuccess -- Yes --> SessionInit\nAuthSuccess -- No --> ErrorMsg\nCreateAccount --> SaveUser\nSaveUser --> SessionInit\nend\n\nCheckAuth -- Needs login --> LoginPage\nAuthSuccess -- Retry --> LoginPage\nSessionInit --> PersonalFeed\n\nsubgraph Feed_Browsing [\"Feed Browsing\"]\nPublicFeed[Display popular posts]\nPersonalFeed[Generate personalized feed]\nFetchPosts[[Fetch posts from database]]\nRenderFeed[Render posts on screen]\nScrollAction[User scrolls through feed]\nLoadMore{More posts available?}\nFetchMore[[Fetch additional posts]]\nViewPost[Open selected post]\nTrackView[/Log post view event/]\n\nPublicFeed --> FetchPosts\nPersonalFeed --> FetchPosts\nFetchPosts --> RedditDB\nFetchPosts --> RenderFeed\nRenderFeed --> ScrollAction\nScrollAction --> LoadMore\nLoadMore -- Yes --> FetchMore\nFetchMore --> RedditDB\nFetchMore --> RenderFeed\nLoadMore -- No --> Idle\nRenderFeed -- Select post --> ViewPost\nViewPost --> TrackView\nTrackView --> RedditDB\nend\n\nsubgraph Post_Interaction [\"Post Interaction\"]\nDisplayPost[Show post details and comments]\nVote{Upvote or downvote?}\nSavePost[Save post to profile]\nSharePost[/Share link externally/]\nAddComment[/Write a comment/]\nSubmitComment[[Submit comment]]\nUpdateKarma[Update post score]\nConfirmAction[/Show confirmation message/]\n\nViewPost --> DisplayPost\nDisplayPost --> Vote\nVote -- Upvote --> UpdateKarma\nVote -- Downvote --> UpdateKarma\nUpdateKarma --> RedditDB\nDisplayPost -- Save --> SavePost\nSavePost --> ConfirmAction\nDisplayPost -- Comment --> AddComment\nAddComment --> SubmitComment\nSubmitComment --> RedditDB\nSubmitComment -- Success --> ConfirmAction\nDisplayPost -- Share --> SharePost\nend\n\nRenderFeed --> AdRequest\nAdRequest[/Request advertisements/]\nAdRequest --> AdServer\nAdServer -- Return ads --> RenderFeed\n\nDisplayPost -- Back to feed --> RenderFeed\nIdle --> End\nRenderFeed -- User exits --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 45,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Browsing]) \nB[Open Reddit website or app] \nC{User logged in?} \nD[/Enter username and password/] \nE[Submit login form] \nF{Credentials valid?} \nG[Display login error message] \nH[Access personalized home feed] \nI[View public home feed] \nJ[(User Database)] \nK[(Post Database)] \nL[(Comment Database)] \nM[Load subreddit list] \nN{Search or browse?} \nO[/Enter search keywords/] \nP[Execute search query] \nQ[Display search results] \nR[Select a subreddit] \nS[Load subreddit feed] \nT{Apply sorting option?} \nU[/Choose Hot, New, Top, Rising/] \nV[Refresh feed based on sorting] \nW[Scroll through posts] \nX{Select a post?} \nY[Open post details page] \nZ[Render post content and media] \nAA[Load comments section] \nAB{Add a comment?} \nAC[/Write comment text/] \nAD[Submit comment] \nAE{Comment submission successful?} \nAF[Show submission error] \nAG[Comment published] \nAH{Upvote or downvote?} \nAI[Register vote action] \nAJ{Save or share post?} \nAK[Save post to profile] \nAL[/Share link externally/] \nAM[[Content Moderation Check]] \nAN{Content violates policy?} \nAO[Display content warning] \nAP[Continue browsing feed] \nAQ([End Session]) \nAR([ ]) \n\nA --> B\nB --> C\nC -- Yes --> H\nC -- No --> I\nC -- No account --> D\nD --> E\nE --> F\nF -- Valid --> H\nF -- Invalid --> G\nG --> D\nH --> M\nI --> M\nM --> N\nN -- Search --> O\nN -- Browse --> R\nO --> P\nP --> Q\nQ --> X\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> W\nU --> V\nV --> W\nW --> X\nX -- Yes --> Y\nX -- No --> AP\nY --> Z\nZ --> AM\nAM --> AN\nAN -- Yes --> AO\nAN -- No --> AA\nAO --> AA\nAA --> AB\nAB -- Yes --> AC\nAB -- No --> AH\nAC --> AD\nAD --> AE\nAE -- Success --> AG\nAE -- Error --> AF\nAF --> AC\nAG --> AH\nAH -- Vote --> AI\nAH -- Skip --> AJ\nAI --> AJ\nAJ -- Save --> AK\nAJ -- Share --> AL\nAJ -- Skip --> AP\nAK --> AP\nAL --> AP\nAP --> W\nW -- Exit --> AQ\nAQ --> AR\nH --> K\nAA --> L\nE --> J",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 56,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Open Reddit Application])\nEnd([Leave Reddit])\nIdle([ ])\n\nUserDB[(User Account Database)]\nContentDB[(Posts and Comments Database)]\nAdDB[(Advertising Database)]\nCDN[(Media CDN)]\n\nStart --> Landing\nLanding[Load Reddit landing page]\nLanding -->|Request data| CDN\nCDN -->|Return assets| Landing\nLanding --> HomeChoice{User logged in?}\n\nHomeChoice -->|No| PublicFeed\nHomeChoice -->|Yes| PersonalizedFeed\n\nPublicFeed[Display popular public posts]\nPersonalizedFeed[Render personalized home feed]\n\nPublicFeed --> BrowseAction\nPersonalizedFeed --> BrowseAction\n\nBrowseAction[User scrolls through feed]\nBrowseAction --> ContentDB\nContentDB -->|Fetch posts| BrowseAction\n\nBrowseAction --> SelectPost{Select a post?}\nSelectPost -->|Yes| ViewPost\nSelectPost -->|No| ContinueScroll\n\nContinueScroll[Continue scrolling feed]\nContinueScroll --> BrowseAction\n\nViewPost[[Open Post View]]\nViewPost --> LoadComments\nLoadComments[Retrieve comments and metadata]\nLoadComments -->|Query| ContentDB\nContentDB -->|Return comments| LoadComments\nLoadComments --> DisplayPost\nDisplayPost[Display post content and comments]\n\nDisplayPost --> PostAction{Choose interaction}\nPostAction -->|Upvote| Upvote\nPostAction -->|Comment| Comment\nPostAction -->|Share| Share\nPostAction -->|Save| Save\nPostAction -->|Back| BrowseAction\n\nUpvote[Register upvote]\nUpvote -->|Update| ContentDB\nUpvote --> DisplayPost\n\nComment[/Submit comment text/]\nComment --> ValidateComment{Valid content?}\nValidateComment -->|Yes| StoreComment\nValidateComment -->|No| CommentError\nStoreComment[Store new comment]\nStoreComment --> ContentDB\nStoreComment --> DisplayPost\nCommentError[Show validation error]\nCommentError --> DisplayPost\n\nShare[Generate share link]\nShare -->|Copy link| DisplayPost\n\nSave[Save post to profile]\nSave -->|Update| UserDB\nSave --> DisplayPost\n\nsubgraph Account_Access [\"Authentication and Account Management\"]\nLoginPage[Open login page]\nEnterCredentials[/Enter username and password/]\nValidateUser{Credentials valid?}\nCreateSession[Create user session]\nAuthError[Display authentication error]\nRegisterPage[Open registration page]\nSubmitRegistration[/Submit registration form/]\nCreateAccount[Create new account record]\nEndSession[Log out user]\nend\n\nHomeChoice -->|Login| LoginPage\nLoginPage --> EnterCredentials\nEnterCredentials --> ValidateUser\nValidateUser -->|Yes| CreateSession\nValidateUser -->|No| AuthError\nCreateSession --> UserDB\nCreateSession --> PersonalizedFeed\nAuthError --> LoginPage\n\nHomeChoice -->|Register| RegisterPage\nRegisterPage --> SubmitRegistration\nSubmitRegistration --> CreateAccount\nCreateAccount --> UserDB\nCreateAccount --> CreateSession\n\nPersonalizedFeed --> EndSession\nEndSession -->|Clear session| UserDB\nEndSession --> PublicFeed\n\nsubgraph Community_Exploration [\"Subreddit and Search Exploration\"]\nSearchBar[/Enter search query/]\nProcessSearch[Process search request]\nSearchResults[Display search results]\nSelectSubreddit{Open subreddit?}\nSubredditPage[[Render Subreddit Page]]\nFilterPosts[Apply sorting and filters]\nJoinCommunity{Join subreddit?}\nJoinAction[Add subscription]\nend\n\nBrowseAction --> SearchBar\nSearchBar --> ProcessSearch\nProcessSearch -->|Query| ContentDB\nProcessSearch --> SearchResults\nSearchResults --> SelectSubreddit\nSelectSubreddit -->|Yes| SubredditPage\nSelectSubreddit -->|No| BrowseAction\n\nSubredditPage --> FilterPosts\nFilterPosts -->|Apply| ContentDB\nFilterPosts --> SubredditPage\n\nSubredditPage --> JoinCommunity\nJoinCommunity -->|Yes| JoinAction\nJoinCommunity -->|No| SubredditPage\nJoinAction --> UserDB\nJoinAction --> SubredditPage\n\nBrowseAction --> AdTrigger{Ad slot available?}\nAdTrigger -->|Yes| LoadAd\nAdTrigger -->|No| BrowseAction\nLoadAd[Request advertisement]\nLoadAd --> AdDB\nAdDB -->|Serve ad| LoadAd\nLoadAd --> BrowseAction\n\nBrowseAction --> ExitChoice{Exit platform?}\nExitChoice -->|Yes| End\nExitChoice -->|No| Idle\nIdle --> BrowseAction",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 76,
+        "subgraphs": 2,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "index": 38,
+  "context": "Vacuuming carpet",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Vacuuming])\n    B[Inspect the carpeted area for obstacles and debris]\n    C{Is the carpet heavily soiled?}\n    D[Remove large debris by hand]\n    E[Standard Prep]\n    F[/Check power outlet availability/]\n    G{Power available?}\n    H[Plug in vacuum cleaner]\n    I[Select battery mode]\n    J[[Inspect vacuum and attachments]]\n    K{Dustbin full?}\n    L[Empty dust container]\n    M[(Maintenance Log)]\n    N[Adjust height setting for carpet type]\n    O([ ])\n    P[Begin vacuuming in overlapping strokes]\n    Q{All areas covered?}\n    R[Reposition furniture if needed]\n    S[Edge Cleaning]\n    T[[Detach and store attachments]]\n    U([End Process])\n\n    A --> B\n    B --> C\n    C -- Yes --> D\n    C -- No --> E\n    D --> E\n    E --> F\n    F --> G\n    G -- Yes --> H\n    G -- No --> I\n    H --> J\n    I --> J\n    J --> K\n    K -- Yes --> L\n    K -- No --> N\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> R\n    R --> S\n    S --> P\n    Q -- Yes --> T\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Vacuuming Process])\nEnd([Cleaning Complete])\nTransition([ ])\n\nHomeDB[(Cleaning Schedule Log)]\n\nStart --> CheckSchedule\nCheckSchedule[/Review cleaning schedule and room priority/]\nCheckSchedule -- Logged --> HomeDB\nCheckSchedule --> Transition\n\nsubgraph Preparation Phase\n    InspectArea[Inspect carpet for large debris and obstacles]\n    ClearItems[Remove furniture and loose objects]\n    CheckBag{Is dust bag or bin full?}\n    EmptyBag[Empty or replace dust bag]\n    CheckFilter{Is filter clean?}\n    CleanFilter[Clean or replace filter]\n    PlugIn[/Connect vacuum to power outlet/]\nend\n\nTransition --> InspectArea\nInspectArea --> ClearItems\nClearItems --> CheckBag\nCheckBag -- Yes --> EmptyBag\nCheckBag -- No --> CheckFilter\nEmptyBag --> CheckFilter\nCheckFilter -- Dirty --> CleanFilter\nCheckFilter -- Clean --> PlugIn\nCleanFilter --> PlugIn\n\nsubgraph Vacuuming Operation\n    PowerOn[Turn on vacuum cleaner]\n    AdjustHeight[Set correct carpet height level]\n    StartPass[[Execute vacuum pass routine]]\n    Overlap{Is coverage consistent?}\n    RepeatPass[Perform overlapping strokes]\n    MoveSection[Move to next carpet section]\nend\n\nPlugIn --> PowerOn\nPowerOn --> AdjustHeight\nAdjustHeight --> StartPass\nStartPass --> Overlap\nOverlap -- No --> RepeatPass\nOverlap -- Yes --> MoveSection\nRepeatPass --> MoveSection\n\nsubgraph Completion Phase\n    MoreAreas{Any remaining areas?}\n    PowerOff[Switch off vacuum]\n    Unplug[/Disconnect from outlet/]\n    StoreUnit[Store vacuum properly]\n    UpdateLog[/Record completion status/]\nend\n\nMoveSection --> MoreAreas\nMoreAreas -- Yes --> StartPass\nMoreAreas -- No --> PowerOff\nPowerOff --> Unplug\nUnplug --> StoreUnit\nStoreUnit --> UpdateLog\nUpdateLog -- Saved --> HomeDB\nUpdateLog --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Vacuuming Process])\nB[Gather vacuum cleaner and attachments]\nC[/Retrieve cleaning checklist/]\nD[(Maintenance Log Database)]\nE{Is the vacuum operational?}\nF[Inspect power cord and plug]\nG[Check dustbin or bag level]\nH{Is dustbin full?}\nI[Empty dustbin into trash]\nJ[[Perform Filter Inspection]]\nK{Filter clean?}\nL[Wash or replace filter]\nM([ ])\nN[Select appropriate attachment]\nO{Carpet type identified?}\nP[Adjust height setting]\nQ[/Review manufacturer guidelines/]\nR[Plug vacuum into outlet]\nS{Power available?}\nT[Turn on vacuum cleaner]\nU[Begin vacuuming in overlapping strokes]\nV{Debris still visible?}\nW[Repeat passes over high traffic areas]\nX[Move furniture if accessible]\nY[Vacuum edges and corners]\nZ[(Cleaning Records)]\nAA[Turn off vacuum]\nAB[Wrap cord securely]\nAC[Store vacuum properly]\nAD([End Process])\n\nA --> B\nB --> C\nC --> D -- Log Retrieved -->\nD --> E\nE -- No --> F\nE -- Yes --> G\nF --> G -- After inspection -->\nG --> H\nH -- Yes --> I\nH -- No --> J\nI --> J -- Bin emptied -->\nJ --> K\nK -- No --> L\nK -- Yes --> M\nL --> M -- Filter ready -->\nM --> N\nN --> O\nO -- Yes --> P\nO -- No --> Q\nQ --> P -- Guidance applied -->\nP --> R\nR --> S\nS -- No --> F\nS -- Yes --> T\nT --> U -- Power on -->\nU --> V\nV -- Yes --> W\nV -- No --> X\nW --> V -- Reassess -->\nX --> Y -- Area cleared -->\nY --> Z\nZ --> AA -- Record updated -->\nAA --> AB\nAB --> AC\nAC --> AD -- Vacuum stored -->",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 45,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Vacuuming Process])\nEnd([Cleaning Completed])\nTransition([ ])\nLogDB[(Cleaning Log Database)]\n\nStart --> Transition\nTransition --> CheckSchedule\nCheckSchedule{Is vacuuming scheduled?}\nCheckSchedule -- No --> End\nCheckSchedule -- Yes --> InspectArea\n\nInspectArea[/Visually inspect the carpeted area/]\nInspectArea --> RemoveObstacles\nRemoveObstacles[Remove small furniture and objects]\nRemoveObstacles --> StoreItems[/Place removed items in safe location/]\nStoreItems --> CheckDebris\n\nsubgraph Preparation Phase\nCheckDebris{Large debris present?}\nCheckDebris -- Yes --> PickDebris\nCheckDebris -- No --> CheckVacuum\nPickDebris[Pick up visible large debris]\nPickDebris --> DisposeDebris[/Dispose of debris properly/]\nDisposeDebris --> CheckVacuum\nCheckVacuum{Vacuum cleaner available?}\nCheckVacuum -- No --> RetrieveVacuum\nCheckVacuum -- Yes --> InspectVacuum\nRetrieveVacuum[Retrieve vacuum from storage]\nRetrieveVacuum --> InspectVacuum\nInspectVacuum[Inspect cord, bag, and filters]\nInspectVacuum --> BagFull\nBagFull{Dust bag or bin full?}\nBagFull -- Yes --> EmptyBin\nBagFull -- No --> PlugIn\nEmptyBin[Empty or replace dust bag]\nEmptyBin --> PlugIn\nPlugIn[Plug into power outlet]\nend\n\nPlugIn --> AdjustSettings\nAdjustSettings[Set appropriate height and suction]\nAdjustSettings --> BeginVacuum\n\nsubgraph Vacuuming Operation\nBeginVacuum([ ])\nBeginVacuum --> VacuumSection\nVacuumSection[Vacuum carpet in straight overlapping lines]\nVacuumSection --> EdgeCheck\nEdgeCheck{Edges and corners done?}\nEdgeCheck -- No --> UseAttachment\nEdgeCheck -- Yes --> SectionComplete\nUseAttachment[[Use crevice tool attachment]]\nUseAttachment --> VacuumEdges[Clean edges and corners thoroughly]\nVacuumEdges --> SectionComplete\nSectionComplete{All sections completed?}\nSectionComplete -- No --> VacuumSection\nSectionComplete -- Yes --> PowerOff\nPowerOff[Turn off vacuum cleaner]\nend\n\nPowerOff --> Unplug\nUnplug[Unplug cord safely]\nUnplug --> CordWrap\nCordWrap[Wrap and secure power cord]\nCordWrap --> ReturnItems\n\nsubgraph Post Cleaning and Storage\nReturnItems[Return furniture and items to original position]\nReturnItems --> InspectResult\nInspectResult[/Inspect carpet for missed spots/]\nInspectResult --> RecleanDecision\nRecleanDecision{Any missed areas found?}\nRecleanDecision -- Yes --> VacuumSection\nRecleanDecision -- No --> StoreVacuum\nStoreVacuum[Store vacuum in designated area]\nStoreVacuum --> LogCompletion\nLogCompletion[/Record cleaning activity/]\nLogCompletion --> LogDB\nend\n\nLogDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Vacuuming Process])\nB([ ])\nC[Assess the carpeted area carefully]\nD{Is the area clear of large obstacles?}\nE[Remove furniture and large objects]\nF[Perform quick room scan]\nG[/Identify visible debris and clutter/]\nH[Pick up small items from floor]\nI{Are there fragile items present?}\nJ[Relocate fragile decorations safely]\nK[Secure loose cables and cords]\nL[Inspect vacuum cleaner condition]\nM{Is the vacuum operational?}\nN[Repair or replace vacuum cleaner]\nO[Check power cord integrity]\nP{Cord damaged?}\nQ[Replace power cord]\nR[Connect vacuum to power outlet]\nS{Battery powered unit?}\nT[Verify battery charge level]\nU{Battery sufficiently charged?}\nV[Charge the battery fully]\nW[[Adjust vacuum height setting]] \nX[Select appropriate suction mode]\nY[(Cleaning Settings Database)]\nZ[/Retrieve recommended settings/]\nAA[Begin vacuuming from far corner]\nAB[Use slow overlapping strokes]\nAC{Is suction consistent?}\nAD[Inspect brush roll and filters]\nAE[Clean or replace clogged filter]\nAF[[Empty dust canister]]\nAG[(Dust Collection Bin)]\nAH{Is the bin full?}\nAI[Detach and empty dust container]\nAJ[Resume vacuuming process]\nAK[Move systematically across room]\nAL{High traffic area detected?}\nAM[Apply extra passes over area]\nAN[Edge cleaning mode]\nAO[Vacuum along baseboards and corners]\nAP{Stains or embedded dirt visible?}\nAQ[Pre-treat carpet stains]\nAR[Allow solution to dwell briefly]\nAS[Final inspection of carpet]\nAT{Is the carpet clean and debris free?}\nAU[Repeat vacuuming in missed spots]\nAV[Turn off vacuum cleaner]\nAW[Unplug and wrap power cord]\nAX[Store vacuum in designated area]\nAY([End Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nD -- Yes --> F\nE --> F\nF --> G\nG --> H\nH --> I\nI -- Yes --> J\nI -- No --> K\nJ --> K\nK --> L\nL --> M\nM -- No --> N\nM -- Yes --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> W\nT --> U\nU -- No --> V\nU -- Yes --> W\nV --> W\nW --> X\nX --> Z\nZ --> Y\nY --> AA\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAC -- Yes --> AK\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- Yes --> AI\nAH -- No --> AJ\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL -- Yes --> AM\nAL -- No --> AN\nAM --> AN\nAN --> AO\nAO --> AP\nAP -- Yes --> AQ\nAP -- No --> AS\nAQ --> AR\nAR --> AS\nAS --> AT\nAT -- No --> AU\nAT -- Yes --> AV\nAU --> AK\nAV --> AW\nAW --> AX\nAX --> AY",
+      "validation": {
+        "ok": true,
+        "nodes": 51,
+        "edges": 60,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Global Nodes Outside Subgraphs\nSTART([Start Vacuuming Process])\nEND([Carpet Cleaning Completed])\nTRANSITION1([ ])\nTRANSITION2([ ])\nDB1[(Cleaning Log Database)]\nUSER[/User decides carpet needs cleaning/]\nPOWER[/Electrical outlet available/]\n\nSTART --> USER\nUSER -- Confirm need --> TRANSITION1\nTRANSITION1 --> POWER\nPOWER -- Yes --> PREP1\nPOWER -- No power --> END\n\n%% Preparation Phase\nsubgraph Preparation Phase\nPREP1[Gather vacuum cleaner]\nPREP2[Inspect power cord condition]\nPREP3{Is cord damaged?}\nPREP4[Replace or repair cord]\nPREP5[Check dust container level]\nPREP6{Container full?}\nPREP7[Empty dust container]\nPREP8[Attach correct floor head]\nPREP9[Adjust height setting]\nPREP10[[Review manufacturer guidelines]]\nPREP11[/Select appropriate suction mode/]\nPREP12[Clear large debris from carpet]\nend\n\nPREP1 --> PREP2\nPREP2 --> PREP3\nPREP3 -- Yes --> PREP4\nPREP3 -- No --> PREP5\nPREP4 --> PREP5\nPREP5 --> PREP6\nPREP6 -- Yes --> PREP7\nPREP6 -- No --> PREP8\nPREP7 --> PREP8\nPREP8 --> PREP9\nPREP9 --> PREP10\nPREP10 --> PREP11\nPREP11 --> PREP12\nPREP12 -- Area prepared --> TRANSITION2\n\n%% Vacuuming Operation Phase\nsubgraph Vacuuming Operation\nVAC1[Plug vacuum into outlet]\nVAC2[Power on device]\nVAC3{Device starts properly?}\nVAC4[Inspect for blockage]\nVAC5[Begin vacuuming far corner]\nVAC6[Move in straight overlapping lines]\nVAC7[Maintain steady pace]\nVAC8{High traffic area?}\nVAC9[Apply slow repeated passes]\nVAC10[Edge cleaning along walls]\nVAC11[[Use crevice tool attachment]]\nVAC12[Monitor suction performance]\nVAC13{Suction reduced?}\nVAC14[Pause and check filter]\nVAC15[Clean or replace filter]\nVAC16[Resume cleaning sequence]\nVAC17[/Observe unusual noises/]\nVAC18{Strange sound detected?}\nVAC19[Turn off and inspect brush roll]\nVAC20[Remove tangled hair or debris]\nend\n\nTRANSITION2 --> VAC1\nVAC1 --> VAC2\nVAC2 --> VAC3\nVAC3 -- No --> VAC4\nVAC3 -- Yes --> VAC5\nVAC4 --> VAC5\nVAC5 --> VAC6\nVAC6 --> VAC7\nVAC7 --> VAC8\nVAC8 -- Yes --> VAC9\nVAC8 -- No --> VAC10\nVAC9 --> VAC10\nVAC10 --> VAC11\nVAC11 --> VAC12\nVAC12 --> VAC13\nVAC13 -- Yes --> VAC14\nVAC13 -- No --> VAC17\nVAC14 --> VAC15\nVAC15 --> VAC16\nVAC16 --> VAC17\nVAC17 --> VAC18\nVAC18 -- Yes --> VAC19\nVAC18 -- No --> VAC6\nVAC19 --> VAC20\nVAC20 --> VAC6\n\n%% Post-Cleaning Phase\nsubgraph Post-Cleaning and Storage\nPOST1[Return to starting point]\nPOST2[Turn off vacuum cleaner]\nPOST3[Unplug from outlet]\nPOST4[Empty dust container thoroughly]\nPOST5[Wipe exterior surfaces]\nPOST6[Inspect brush roll condition]\nPOST7{Brush worn out?}\nPOST8[Schedule brush replacement]\nPOST9[Wrap cord securely]\nPOST10[Store vacuum in dry area]\nPOST11[/Record cleaning completion/]\nend\n\nVAC6 -- Area fully covered --> POST1\nPOST1 --> POST2\nPOST2 --> POST3\nPOST3 --> POST4\nPOST4 --> POST5\nPOST5 --> POST6\nPOST6 --> POST7\nPOST7 -- Yes --> POST8\nPOST7 -- No --> POST9\nPOST8 --> POST9\nPOST9 --> POST10\nPOST10 --> POST11\nPOST11 --> DB1\nDB1 -- Log saved --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 58,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

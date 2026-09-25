@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive a list of words `list1`."/]
+    B --> C["Initialize a variable `max` with the length of the first word in `list1`."]
+    C --> D{"Iterate over each word `i` in the list `list1`."}
+    D --> E{"Check if the length of the current word `i` is greater than `max`."}
+    E -->|"Yes"| F["Update `max` with the length of the current word `i`."]
+    F --> D
+    E -->|"No"| G["Continue to the next word in the list."]
+    G --> D
+    D --> H[/"Return the value of `max` which contains the length of the longest word."/]
+    H --> I(["End"])

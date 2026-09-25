@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive the string `s`"/]
+    B --> C{"For each character in `s`"}
+    C -->|No| D{"Is `s[i]` != `s[i + 2]`?"}
+    D -->|"Yes"| E[/"Return `False`"/]
+    E --> F(["End"])
+    D -->|No| G{"Is `s[0]` == `s[1]`?"}
+    G -->|"Yes"| H[/"Return `False`"/]
+    H --> F
+    G -->|"No"| I[/"Return `True`"/]
+    I --> F
+    C -->|Yes| I

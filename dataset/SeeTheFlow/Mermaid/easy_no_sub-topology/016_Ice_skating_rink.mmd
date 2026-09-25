@@ -1,0 +1,56 @@
+flowchart TD
+START([START])
+ETRANS([ETRANS])
+Book[/Book/]
+CheckAvail{CheckAvail}
+OfferAlt[OfferAlt]
+ConfirmPay[/ConfirmPay/]
+PayDB[(PayDB)]
+IssueTicket[IssueTicket]
+EntryScan[/EntryScan/]
+Validate{Validate}
+Deny[Deny]
+AccessGate[AccessGate]
+LockerAssign[LockerAssign]
+RentalDB[(RentalDB)]
+SafetyBrief[[SafetyBrief]]
+IcePrep[IcePrep]
+TempCheck{TempCheck}
+AdjustTemp[AdjustTemp]
+SessionStart[SessionStart]
+Monitor[Monitor]
+Incident{Incident}
+FirstAid[[FirstAid]]
+Report[/Report/]
+CleanUp[CleanUp]
+Feedback[/Feedback/]
+END([END])
+
+START --> ETRANS
+ETRANS --> Book
+Book --> CheckAvail
+CheckAvail -- No --> OfferAlt
+OfferAlt --> Book
+CheckAvail -- Yes --> ConfirmPay
+ConfirmPay --> PayDB
+PayDB -- Payment confirmed --> IssueTicket
+IssueTicket --> EntryScan
+EntryScan --> Validate
+Validate -- Invalid --> Deny
+Validate -- Valid --> AccessGate
+AccessGate --> LockerAssign
+LockerAssign --> RentalDB
+RentalDB --> SafetyBrief
+SafetyBrief --> IcePrep
+IcePrep --> TempCheck
+TempCheck -- No --> AdjustTemp
+AdjustTemp --> TempCheck
+TempCheck -- Yes --> SessionStart
+SessionStart --> Monitor
+Monitor --> Incident
+Incident -- Yes --> FirstAid
+FirstAid --> Report
+Report --> Monitor
+Incident -- No --> CleanUp
+CleanUp --> Feedback
+Feedback --> END

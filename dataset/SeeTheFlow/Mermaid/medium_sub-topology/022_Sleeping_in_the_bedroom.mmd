@@ -1,0 +1,100 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+AlarmClock[(AlarmClock)]
+SleepLog[(SleepLog)]
+ExternalNoise[/ExternalNoise/]
+End([End])
+Transition([Transition])
+
+Start --> PrepareBedroom
+Start --> AlarmClock
+AlarmClock -- Alarm set --> PreSleepDecision
+ExternalNoise -- Disturbance detected --> NoiseCheck
+
+%% Subgraph 1: Pre-Sleep Preparation
+subgraph PreSleepPreparation [PreSleepPreparation]
+
+PrepareBedroom[PrepareBedroom]
+AdjustLighting[AdjustLighting]
+SetTemperature[SetTemperature]
+HygieneRoutine[[HygieneRoutine]]
+ChangeClothes[ChangeClothes]
+Hydrate[/Hydrate/]
+PreSleepDecision{PreSleepDecision}
+RelaxationExercise[[RelaxationExercise]]
+ScreenCheck{ScreenCheck}
+TurnOffDevices[TurnOffDevices]
+
+PrepareBedroom --> AdjustLighting
+PrepareBedroom --> SetTemperature
+AdjustLighting --> ScreenCheck
+ScreenCheck -- Yes --> TurnOffDevices
+ScreenCheck -- No --> HygieneRoutine
+TurnOffDevices --> HygieneRoutine
+HygieneRoutine --> ChangeClothes
+ChangeClothes --> Hydrate
+Hydrate --> PreSleepDecision
+PreSleepDecision -- No --> RelaxationExercise
+RelaxationExercise --> PreSleepDecision
+end
+
+PreSleepDecision -- Yes --> GetIntoBed
+
+%% Subgraph 2: Falling Asleep Process
+subgraph SleepOnset [SleepOnset]
+
+GetIntoBed[GetIntoBed]
+PositionCheck{PositionCheck}
+AdjustPillow[AdjustPillow]
+CloseEyes[CloseEyes]
+MindRacing{MindRacing}
+MentalRelease[[MentalRelease]]
+BreathingSlow[BreathingSlow]
+DriftState[DriftState]
+SleepAchieved([SleepAchieved])
+
+GetIntoBed --> PositionCheck
+PositionCheck -- No --> AdjustPillow
+AdjustPillow --> PositionCheck
+PositionCheck -- Yes --> CloseEyes
+CloseEyes --> MindRacing
+MindRacing -- Yes --> MentalRelease
+MentalRelease --> BreathingSlow
+BreathingSlow --> DriftState
+MindRacing -- No --> DriftState
+DriftState --> SleepAchieved
+end
+
+SleepAchieved --> SleepCycleStart
+
+%% Subgraph 3: Sleep Maintenance Cycle
+subgraph SleepMaintenance [SleepMaintenance]
+
+SleepCycleStart[SleepCycleStart]
+CycleMonitor[[CycleMonitor]]
+NoiseCheck{NoiseCheck}
+MinorAwakening[MinorAwakening]
+Reposition[Reposition]
+DeepSleep[DeepSleep]
+REMStage[REMStage]
+LogData[/LogData/]
+
+SleepCycleStart --> CycleMonitor
+CycleMonitor --> REMStage
+CycleMonitor --> DeepSleep
+REMStage --> LogData
+DeepSleep --> LogData
+LogData --> SleepLog
+CycleMonitor --> NoiseCheck
+NoiseCheck -- Yes --> MinorAwakening
+MinorAwakening --> Reposition
+Reposition --> DeepSleep
+NoiseCheck -- No --> DeepSleep
+end
+
+SleepAchieved --> SleepCycleStart
+SleepCycleStart --> End -- Morning alarm --> End
+AlarmClock -- Trigger --> End
+SleepLog --> End

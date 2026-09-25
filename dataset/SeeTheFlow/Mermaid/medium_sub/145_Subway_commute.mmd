@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Begin commute])
+End([Arrive at destination])
+TransitDB[(Transit Schedule Database)]
+PaymentDB[(Payment Processing System)]
+WeatherAPI[/Weather conditions/]
+ExitStation([ ])
+
+Start --> WeatherAPI
+WeatherAPI --> CheckWeather{Severe weather conditions?}
+CheckWeather -- Yes --> PlanDelay[Adjust departure time]
+CheckWeather -- No --> LeaveHome[Leave home]
+PlanDelay --> LeaveHome
+
+subgraph Pre-Departure Preparation
+    CheckBalance[/Check transit card balance/]
+    BalanceOK{Sufficient balance?}
+    ReloadCard[[Reload transit card]]
+    PackItems[Prepare essentials for commute]
+    GrabItems[Take wallet, phone, and keys]
+    WalkToStation[Walk to subway station entrance]
+end
+
+LeaveHome --> CheckBalance
+CheckBalance --> BalanceOK
+BalanceOK -- No --> ReloadCard
+ReloadCard -- Payment approved --> PaymentDB
+PaymentDB --> CheckBalance
+BalanceOK -- Yes --> PackItems
+PackItems --> GrabItems
+GrabItems --> WalkToStation
+
+subgraph Station Entry and Ticketing
+    EnterStation[Enter station concourse]
+    ViewMap[/Review route map/]
+    SelectRoute[Select optimal route]
+    ServiceCheck{Service disruption?}
+    AlternateRoute[Choose alternate line]
+    TapIn[[Tap card at turnstile]]
+    GateOpen{Gate opens successfully?}
+    SeekHelp[Contact station staff]
+end
+
+WalkToStation --> EnterStation
+EnterStation --> ViewMap
+ViewMap --> SelectRoute
+SelectRoute --> ServiceCheck
+ServiceCheck -- Yes --> AlternateRoute
+ServiceCheck -- No --> TapIn
+AlternateRoute --> TapIn
+TapIn -- Validate fare --> GateOpen
+GateOpen -- No --> SeekHelp
+SeekHelp --> TapIn
+GateOpen -- Yes --> TransitDB
+
+subgraph Platform and Boarding
+    GoToPlatform[Proceed to correct platform]
+    WaitTrain[Wait for arriving train]
+    TrainArrives([Train arrives])
+    CrowdLevel{Train crowded?}
+    BoardTrain[Board the train]
+    WaitNext[Wait for next train]
+end
+
+TransitDB --> GoToPlatform
+GoToPlatform --> WaitTrain
+WaitTrain --> TrainArrives
+TrainArrives --> CrowdLevel
+CrowdLevel -- Yes --> WaitNext
+WaitNext --> WaitTrain
+CrowdLevel -- No --> BoardTrain
+
+subgraph Riding and Arrival
+    RideTrain[Ride toward destination]
+    MonitorStops[/Monitor station announcements/]
+    DestinationNear{Approaching destination?}
+    MoveToDoor[Move toward exit doors]
+    ExitTrain[Exit train at station]
+    TapOut[[Tap card at exit gate]]
+    FareCheck{Fare deduction successful?}
+end
+
+BoardTrain --> RideTrain
+RideTrain --> MonitorStops
+MonitorStops --> DestinationNear
+DestinationNear -- No --> RideTrain
+DestinationNear -- Yes --> MoveToDoor
+MoveToDoor --> ExitTrain
+ExitTrain --> TapOut
+TapOut -- Process fare --> FareCheck
+FareCheck -- Error --> SeekHelp
+FareCheck -- Success --> ExitStation
+ExitStation --> End

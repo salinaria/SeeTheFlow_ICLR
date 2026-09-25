@@ -1,0 +1,52 @@
+flowchart TD
+    A([Labor Begins])
+    B[/Patient arrival and registration/]
+    C[Initial maternal assessment]
+    D{Active labor?}
+    E[Provide early labor support and discharge guidance]
+    F[Admit to labor and delivery unit]
+    G[(Medical Record Database)]
+    H[Establish IV access and baseline labs]
+    I[/Continuous fetal monitoring data/]
+    J{Fetal distress detected?}
+    K[Continue labor monitoring]
+    L[[Emergency obstetric response]]
+    M{Cervix fully dilated?}
+    N[Encourage pushing efforts]
+    O[Assess descent and rotation]
+    P{Assisted delivery required?}
+    Q[Perform instrumental delivery]
+    R[Spontaneous vaginal birth]
+    S[Cesarean section procedure]
+    T[/Newborn assessment and Apgar scoring/]
+    U[Placenta delivery and uterine contraction management]
+    V[Postpartum stabilization and observation]
+    W([Birth Process Complete])
+    X([ ])
+
+    A --> B
+    B --> C
+    C -->|Assessment complete| D
+    D -->|No| E
+    D -->|Yes| F
+    F --> G
+    F --> H
+    H --> I
+    I --> J
+    J -->|Yes| L
+    J -->|No| K
+    K --> M
+    L -->|Stabilized| S
+    M -->|No| K
+    M -->|Yes| N
+    N --> O
+    O --> P
+    P -->|Yes| Q
+    P -->|No| R
+    Q --> T
+    R --> T
+    S -->|Surgery complete| T
+    T --> U
+    U --> V
+    V -->|Mother and newborn stable| W
+    E --> X

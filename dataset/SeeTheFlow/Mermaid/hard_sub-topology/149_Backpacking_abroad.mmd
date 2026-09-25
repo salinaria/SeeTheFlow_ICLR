@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Start])
+Inspire[/Inspire/]
+TravelDB[(TravelDB)]
+BudgetCheck{BudgetCheck}
+RevisePlan[RevisePlan]
+EndTrip([EndTrip])
+Abort([Abort])
+MemoryArchive[(MemoryArchive)]
+
+Start --> Inspire
+Inspire --> TravelDB
+TravelDB --> BudgetCheck
+BudgetCheck -- No --> RevisePlan
+RevisePlan --> Inspire
+BudgetCheck -- Yes --> PlanRoute
+
+subgraph Planning and Preparation
+PlanRoute[PlanRoute]
+VisaCheck{VisaCheck}
+ApplyVisa[ApplyVisa]
+VisaApproved{VisaApproved}
+BookFlights[BookFlights]
+BookInsurance[BookInsurance]
+HealthPrep[HealthPrep]
+GearList[GearList]
+BuyGear[BuyGear]
+DigitalCopies[/DigitalCopies/]
+BackupDB[(BackupDB)]
+NotifyBank[NotifyBank]
+EndPlanning([EndPlanning])
+
+PlanRoute --> VisaCheck
+VisaCheck -- Yes --> ApplyVisa
+VisaCheck -- No --> BookFlights
+ApplyVisa --> VisaApproved
+VisaApproved -- Rejected --> PlanRoute
+VisaApproved -- Approved --> BookFlights
+BookFlights --> BookInsurance
+BookInsurance --> HealthPrep
+HealthPrep --> GearList
+GearList --> BuyGear
+BuyGear --> DigitalCopies
+DigitalCopies --> BackupDB
+BackupDB --> NotifyBank
+NotifyBank --> EndPlanning
+end
+
+subgraph Departure and Transit
+PackBag[PackBag]
+WeighBag{WeighBag}
+AdjustPacking[AdjustPacking]
+AirportArrival[AirportArrival]
+CheckIn[/CheckIn/]
+Security[Security]
+BoardFlight[BoardFlight]
+TransitHub{TransitHub}
+CatchConnection[CatchConnection]
+ArriveDestination[ArriveDestination]
+Immigration[Immigration]
+EndTransit([EndTransit])
+
+EndPlanning --> PackBag
+PackBag --> WeighBag
+WeighBag -- Overweight --> AdjustPacking
+AdjustPacking --> WeighBag
+WeighBag -- Within limit --> AirportArrival
+AirportArrival --> CheckIn
+CheckIn --> Security
+Security --> BoardFlight
+BoardFlight --> TransitHub
+TransitHub -- Yes --> CatchConnection
+CatchConnection --> ArriveDestination
+TransitHub -- No --> ArriveDestination
+ArriveDestination --> Immigration
+Immigration --> EndTransit
+end
+
+subgraph On the Road Experience
+FindStay[FindStay]
+BookingApp[[BookingApp]]
+CheckAvailability{CheckAvailability}
+WalkInSearch[WalkInSearch]
+CheckInStay[CheckInStay]
+ExploreCity[ExploreCity]
+DailyBudget{DailyBudget}
+ReduceCosts[ReduceCosts]
+MeetTravelers[MeetTravelers]
+LocalTransport[/LocalTransport/]
+NextCityDecision{NextCityDecision}
+TravelNext[TravelNext]
+ReflectJournal[ReflectJournal]
+EndExperience([EndExperience])
+
+EndTransit --> FindStay
+FindStay --> BookingApp
+BookingApp --> CheckAvailability
+CheckAvailability -- No --> WalkInSearch
+WalkInSearch --> CheckInStay
+CheckAvailability -- Yes --> CheckInStay
+CheckInStay --> ExploreCity
+ExploreCity --> DailyBudget
+DailyBudget -- Over budget --> ReduceCosts
+ReduceCosts --> ExploreCity
+DailyBudget -- On track --> MeetTravelers
+MeetTravelers --> LocalTransport
+LocalTransport --> NextCityDecision
+NextCityDecision -- Yes --> TravelNext
+TravelNext --> FindStay
+NextCityDecision -- No --> ReflectJournal
+ReflectJournal --> EndExperience
+end
+
+EndExperience --> MemoryArchive
+MemoryArchive --> EndTrip
+EndTrip --> Abort

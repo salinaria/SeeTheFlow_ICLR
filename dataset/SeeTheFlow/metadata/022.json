@@ -1,0 +1,72 @@
+{
+  "index": 22,
+  "context": "Sleeping in the bedroom",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Bedtime begins])\n    B([ ])\n    C{Is it the planned sleep time?}\n    D[Prepare the bedroom environment for rest]\n    E[Adjust lighting levels]\n    F[/Set morning alarm/]\n    G[(Alarm Settings Database)]\n    H[[Perform evening hygiene routine]]\n    I[Change into sleepwear]\n    J[Store electronic devices away from the bed]\n    K[(Device Storage Log)]\n    L{Is the room comfortable?}\n    M[Adjust temperature or ventilation]\n    N[[Activate climate control system]]\n    O[Lie down and allow the body to relax fully]\n    P{Is the mind still active?}\n    Q[Practice slow breathing to calm thoughts]\n    R([Sleep achieved])\n    S([Wake for adjustment])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    C -- Yes --> D\n    D --> E\n    E --> F\n    F -- Save --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- Log --> K\n    K --> L\n    L -- No --> M\n    L -- Yes --> O\n    M --> N\n    N -- Stabilized --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> R\n    Q -- Relaxed --> R\n    M -- Unresolved --> S\n    S --> M",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Go to Bed])\nEnd([Wake Up and Exit Sleep Cycle])\nTransition([ ])\n\nSleepDB[(Sleep Log Database)]\nExternalNoise[/External noise detected/]\n\nStart --> Transition\nTransition --> PreCheck\n\nsubgraph Pre-Sleep Preparation\nPreCheck[Assess physical comfort and energy levels]\nLightCheck{Lights off?}\nTurnOffLights[Turn off main lights]\nSetAlarm[/Set morning alarm time/]\nHygiene[[Night Hygiene Routine]]\nHydrate[Drink small amount of water]\nPreCheck --> LightCheck\nLightCheck -- No --> TurnOffLights\nLightCheck -- Yes --> SetAlarm\nTurnOffLights --> SetAlarm\nSetAlarm --> Hygiene\nHygiene --> Hydrate\nend\n\nHydrate --> BedroomEntry\n\nsubgraph Bedroom Environment Setup\nBedroomEntry[Enter bedroom and close door]\nTempCheck{Room temperature comfortable?}\nAdjustTemp[Adjust thermostat or blankets]\nCurtainCheck{Curtains closed?}\nCloseCurtains[Close curtains or blinds]\nPrepareBed[Arrange pillows and sheets]\nBedroomEntry --> TempCheck\nTempCheck -- No --> AdjustTemp\nTempCheck -- Yes --> CurtainCheck\nAdjustTemp --> CurtainCheck\nCurtainCheck -- No --> CloseCurtains\nCurtainCheck -- Yes --> PrepareBed\nCloseCurtains --> PrepareBed\nend\n\nPrepareBed --> SleepRoutine\n\nsubgraph Sleep Initiation\nSleepRoutine[[Relaxation Breathing Routine]]\nMindState{Mind calm?}\nMeditate[Perform short meditation]\nLieDown[Lie down and assume comfortable position]\nLightsOut[/Switch bedside lamp off/]\nSleepRoutine --> MindState\nMindState -- No --> Meditate\nMindState -- Yes --> LieDown\nMeditate --> LieDown\nLieDown --> LightsOut\nend\n\nLightsOut --> Drift\n\nDrift[Drift into sleep]\nDrift --> SleepCycle\n\nsubgraph Sleep Cycle Management\nSleepCycle[Cycle through sleep stages]\nDisturbance{Disturbance detected?}\nMinorAdjust[Reposition body briefly]\nDeepSleep[Maintain deep sleep state]\nRecordData[/Capture sleep metrics/]\nSleepCycle --> Disturbance\nDisturbance -- Yes --> MinorAdjust\nDisturbance -- No --> DeepSleep\nMinorAdjust --> SleepCycle\nDeepSleep --> RecordData\nend\n\nRecordData --> SleepDB\nExternalNoise -- Interrupt --> Disturbance\nSleepCycle -- Morning alarm --> End\nRecordData --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 33,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start bedtime routine])\n    B[Check current time and schedule]\n    C{Is it appropriate bedtime?}\n    D[Continue evening activities]\n    E[Prepare for sleep]\n    F[/Review tomorrow's agenda/]\n    G[Set alarm clock]\n    H[(Sleep Schedule Database)]\n    I[[Evening Hygiene Routine]]\n    J[Brush teeth thoroughly]\n    K[Wash face]\n    L[Change into pajamas]\n    M{Is bedroom environment comfortable?}\n    N[Adjust room temperature]\n    O[Dim the lights]\n    P[Close curtains]\n    Q[/Turn off electronic devices/]\n    R{Are devices powered down?}\n    S[Place phone on bedside table]\n    T[[Relaxation Procedure]]\n    U[Practice deep breathing]\n    V[Read a calming book]\n    W{Feeling relaxed?}\n    X[Lie down on bed]\n    Y[Turn off bedside lamp]\n    Z([ ])\n    AA{Fall asleep within 20 minutes?}\n    AB[Perform quiet activity]\n    AC[Return to bed]\n    AD[(Sleep Cycle Tracker)]\n    AE([Sleep achieved])\n    AF([End of process])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    C -- Yes --> E\n    D --> E\n    E --> F\n    F --> G\n    G --> H\n    E --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M -- No --> N\n    M -- Yes --> O\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> Q\n    R -- Yes --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W -- No --> U\n    W -- Yes --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- No --> AB\n    AA -- Yes --> AD\n    AB --> AC\n    AC --> X\n    AD --> AE\n    AE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Begin Night Routine])\nAlarmClock[(Alarm Schedule Database)]\nSleepLog[(Sleep Tracking Data)]\nExternalNoise[/Environmental Noise Input/]\nEnd([Wake Up and Exit Sleep Cycle])\nTransition([ ])\n\nStart --> PrepareBedroom\nStart --> AlarmClock\nAlarmClock -- Alarm set --> PreSleepDecision\nExternalNoise -- Disturbance detected --> NoiseCheck\n\n%% Subgraph 1: Pre-Sleep Preparation\nsubgraph PreSleepPreparation [Pre-Sleep Preparation Phase]\n\nPrepareBedroom[Prepare the bedroom environment]\nAdjustLighting[Dim the lights]\nSetTemperature[Adjust room temperature]\nHygieneRoutine[[Evening hygiene routine]]\nChangeClothes[Change into sleepwear]\nHydrate[/Drink small amount of water/]\nPreSleepDecision{Is the body relaxed?}\nRelaxationExercise[[Breathing or meditation]]\nScreenCheck{Screens still active?}\nTurnOffDevices[Turn off electronic devices]\n\nPrepareBedroom --> AdjustLighting\nPrepareBedroom --> SetTemperature\nAdjustLighting --> ScreenCheck\nScreenCheck -- Yes --> TurnOffDevices\nScreenCheck -- No --> HygieneRoutine\nTurnOffDevices --> HygieneRoutine\nHygieneRoutine --> ChangeClothes\nChangeClothes --> Hydrate\nHydrate --> PreSleepDecision\nPreSleepDecision -- No --> RelaxationExercise\nRelaxationExercise --> PreSleepDecision\nend\n\nPreSleepDecision -- Yes --> GetIntoBed\n\n%% Subgraph 2: Falling Asleep Process\nsubgraph SleepOnset [Sleep Onset Phase]\n\nGetIntoBed[Lie down in bed]\nPositionCheck{Comfortable position?}\nAdjustPillow[Adjust pillow and blanket]\nCloseEyes[Close eyes and reduce movement]\nMindRacing{Mind still active?}\nMentalRelease[[Cognitive wind-down routine]]\nBreathingSlow[Slow breathing pattern]\nDriftState[Body transitions toward sleep]\nSleepAchieved([ ])\n\nGetIntoBed --> PositionCheck\nPositionCheck -- No --> AdjustPillow\nAdjustPillow --> PositionCheck\nPositionCheck -- Yes --> CloseEyes\nCloseEyes --> MindRacing\nMindRacing -- Yes --> MentalRelease\nMentalRelease --> BreathingSlow\nBreathingSlow --> DriftState\nMindRacing -- No --> DriftState\nDriftState --> SleepAchieved\nend\n\nSleepAchieved --> SleepCycleStart\n\n%% Subgraph 3: Sleep Maintenance Cycle\nsubgraph SleepMaintenance [Sleep Maintenance and Monitoring]\n\nSleepCycleStart[Enter sleep cycles]\nCycleMonitor[[Monitor sleep stages]]\nNoiseCheck{Noise disrupts sleep?}\nMinorAwakening[Brief awakening]\nReposition[Shift sleeping position]\nDeepSleep[Return to deep sleep]\nREMStage[REM stage processing]\nLogData[/Record sleep metrics/]\n\nSleepCycleStart --> CycleMonitor\nCycleMonitor --> REMStage\nCycleMonitor --> DeepSleep\nREMStage --> LogData\nDeepSleep --> LogData\nLogData --> SleepLog\nCycleMonitor --> NoiseCheck\nNoiseCheck -- Yes --> MinorAwakening\nMinorAwakening --> Reposition\nReposition --> DeepSleep\nNoiseCheck -- No --> DeepSleep\nend\n\nSleepAchieved --> SleepCycleStart\nSleepCycleStart --> End -- Morning alarm --> End\nAlarmClock -- Trigger --> End\nSleepLog --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 43,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Sleep Routine])\nB[Notice physical tiredness and reduced focus]\nC{Is it appropriate bedtime?}\nD[Check current time]\nE[/Clock Display/]\nF[Decide to prepare for sleep]\nG[Finish ongoing activities]\nH[Power down electronics]\nI[/Device Status/]\nJ[Dim bedroom lights]\nK[Adjust Lighting]\nL{Is the room temperature comfortable?}\nM[Adjust thermostat settings]\nN[/Thermostat Reading/]\nO[Close curtains or blinds]\nP[Ensure privacy]\nQ[Brush teeth and wash face]\nR[Personal Hygiene]\nS[Change into sleepwear]\nT[[Evening Hygiene Routine]]\nU[Set alarm for next day]\nV[/Alarm Time Input/]\nW[(Sleep Preferences Database)]\nX[Review next day schedule briefly]\nY[Clear mind of pending tasks]\nZ{Is stress level high?}\nAA[[Breathing Exercise Routine]]\nAB[Practice deep breathing]\nAC[Perform light stretching]\nAD([ ])\nAE[Turn off main lights]\nAF[Bedside Lamp Off]\nAG[Lie down on the bed]\nAH[Adjust pillows and blankets]\nAI{Is the bed comfortable?}\nAJ[Reposition body]\nAK[Close eyes and relax muscles]\nAL[[Progressive Muscle Relaxation]]\nAM{Fallen asleep?}\nAN([Sleep State Achieved])\nAO([End of Process])\nAP([ ])\n\nA --> B\nB -- Yes --> C\nC -- No --> D\nD --> E\nE --> C\nC -- Yes --> F\nF --> G\nG --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- No --> M\nM --> N\nN --> L\nL -- Yes --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ -- Yes --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nZ -- No --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI -- No --> AJ\nAJ --> AH\nAI -- Yes --> AK\nAK --> AL\nAL --> AM\nAM -- No --> AK\nAM -- Yes --> AN\nAN --> AP\nAP --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Begin Night Routine])\nEnd([Sleep Cycle Complete])\nTransition1([ ])\nTransition2([ ])\nSleepLog[(Sleep Log Database)]\n\nStart --> Transition1\nTransition1 --> A1\n\nsubgraph Preparation Phase\nA1[Enter bedroom and close the door]\nA2{Is the room temperature comfortable?}\nA3[Adjust thermostat settings]\nA4[Turn off main lights]\nA5[/Check time on clock/]\nA6{Is it bedtime?}\nA7[Finish remaining tasks]\nA8[Change into sleepwear]\nA9[Brush teeth and wash face]\nA10[[Evening Hygiene Routine]]\nA11[Set alarm for morning]\nA12[/Review next day schedule/]\nend\n\nsubgraph Environment Optimization\nB1[Inspect bed condition]\nB2{Are sheets clean?}\nB3[Replace or straighten sheets]\nB4[Arrange pillows properly]\nB5[Dim bedside lamp]\nB6[Close curtains or blinds]\nB7{Is there noise disturbance?}\nB8[Activate white noise machine]\nB9[[Security Check Routine]]\nB10[Lock windows and doors]\nB11[/Check humidity level/]\nB12{Is humidity acceptable?}\nB13[Activate humidifier or dehumidifier]\nend\n\nsubgraph Sleep Initiation\nC1[Lie down on the bed]\nC2[Adopt comfortable position]\nC3{Is mind calm?}\nC4[Practice deep breathing]\nC5[[Meditation Subroutine]]\nC6[Reduce screen exposure]\nC7{Feeling sleepy?}\nC8[Close eyes gently]\nC9[/Monitor heart rate/]\nC10{Any discomfort detected?}\nC11[Adjust blanket or posture]\nC12[Drift into light sleep]\nC13[Enter deep sleep stage]\nC14[REM cycle begins]\nC15[Body restoration process]\nend\n\nA1 --> A2\nA2 -- No --> A3\nA2 -- Yes --> A4\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 -- No --> A7\nA6 -- Yes --> A8\nA7 --> A8\nA8 --> A10\nA10 --> A9\nA9 --> A11\nA11 --> A12\nA12 --> B1\n\nB1 --> B2\nB2 -- No --> B3\nB2 -- Yes --> B4\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 -- Yes --> B8\nB7 -- No --> B9\nB8 --> B9\nB9 --> B10\nB10 --> B11\nB11 --> B12\nB12 -- No --> B13\nB12 -- Yes --> C1\nB13 --> C1\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC3 -- Yes --> C7\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 -- No --> C4\nC7 -- Yes --> C8\nC8 --> C9\nC9 --> C10\nC10 -- Yes --> C11\nC10 -- No --> C12\nC11 --> C2\nC12 --> C13\nC13 --> C14\nC14 --> C15\nC15 -->|Log metrics| SleepLog\nSleepLog --> Transition2\nTransition2 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 52,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

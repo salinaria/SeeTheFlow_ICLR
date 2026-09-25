@@ -1,0 +1,95 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B{B}
+C([C])
+D[(D)]
+E[/E/]
+F([F])
+
+A -->|e| E
+E --> D
+A --> B
+B -- Yes --> ER
+B -- No --> T1
+
+%% Subgraph 1: Admission and Assessment
+subgraph Admission and Initial Assessment
+T1[T1]
+T2[/T2/]
+T3[T3]
+T4{T4}
+T5[T5]
+T6[[T6]]
+T7[(T7)]
+end
+
+T1 --> T2
+T2 --> T3
+T3 --> T4
+T4 -- No --> T5
+T4 -- Yes --> T6
+T6 --> T7
+T2 --> D
+T5 --> F
+
+%% Subgraph 2: First Stage Labor Management
+subgraph First Stage Labor
+L1[L1]
+L2[L2]
+L3{L3}
+L4[L4]
+L5[/L5/]
+L6[[L6]]
+L7[(L7)]
+end
+
+T6 --> L1
+L1 --> L2
+L2 --> L3
+L3 -- Yes --> L4
+L3 -- No --> L6
+L4 --> L5
+L5 --> L7
+L6 -->|e| L7
+L7 --> D
+
+%% Subgraph 3: Second and Third Stage Delivery
+subgraph Delivery and Immediate Care
+D1{D1}
+D2[D2]
+D3[D3]
+D4[D4]
+D5[/D5/]
+D6[D6]
+D7{D7}
+D8[[D8]]
+D9[D9]
+D10[D10]
+D11[D11]
+end
+
+L2 --> D1
+D1 -- No --> L1
+D1 -- Yes --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 --> D
+D4 --> D6
+D6 --> D7
+D7 -- No --> D8
+D7 -- Yes --> D11
+D8 --> D11
+D4 --> D9
+D9 --> D10
+D11 --> C
+
+%% Emergency Path
+ER[ER]
+ER -->|e| CS
+CS[[CS]]
+CS --> D5
+CS --> D6
+CS --> C

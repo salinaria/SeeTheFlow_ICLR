@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+NoticeBoard[/NoticeBoard/]
+ComplaintBox[/ComplaintBox/]
+Oversight[[Oversight]]
+EmptyEnd([EmptyEnd])
+
+Start --> NoticeBoard
+NoticeBoard -- Published --> ComplaintBox
+ComplaintBox --> Archive
+Archive --> Oversight
+Oversight -- Recommendations --> Start
+
+subgraph PreHearingPreparation [PreHearingPreparation]
+A1[A1]
+A2{A2}
+A3[A3]
+A4[/A4/]
+A5[A5]
+A6[A6]
+A7[[A7]]
+A8[(A8)]
+A9[/A9/]
+
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> EmptyEnd
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- Approved --> A8
+A7 -- Revisions needed --> A4
+A8 --> A9
+A9 -- Notifications sent --> Start
+end
+
+subgraph HearingExecution [HearingExecution]
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[/B6/]
+B7[/B7/]
+B8[B8]
+B9{B9}
+B10[B10]
+B11[B11]
+B12[B12]
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B11
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 -- Yes --> B10
+B10 --> B11
+B9 -- No --> B12
+B11 -- Session resumed --> B5
+B12 --> Archive
+end
+
+subgraph PostHearingActivities [PostHearingActivities]
+C1[C1]
+C2[[C2]]
+C3{C3}
+C4[/C4/]
+C5[C5]
+C6[C6]
+C7[(C7)]
+C8[/C8/]
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C1
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Public release --> End
+end

@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+Metrics[(Metrics)]
+Trigger[/Trigger/]
+Notify[/Notify/]
+AutoClose([AutoClose])
+
+Start --> Trigger
+Trigger --> Notify
+Trigger --> Archive
+
+subgraph Preparation Phase
+    A1[A1]
+    A2[A2]
+    A3[/A3/]
+    A4{A4}
+    A5[A5]
+end
+
+Trigger --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A2
+A4 -- Yes --> Notify
+
+subgraph Review Phase
+    B1[[B1]]
+    B2[B2]
+    B3[/B3/]
+    B4{B4}
+    B5[B5]
+    B6[B6]
+end
+
+Notify --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B5 --> A5
+B4 -- No --> B6
+
+subgraph Merge and Closure
+    C1{C1}
+    C2[[C2]]
+    C3[/C3/]
+    C4{C4}
+    C5[C5]
+    C6[C6]
+end
+
+B6 --> C1
+C1 -- No --> B5
+C1 -- Yes --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Failed --> C5
+C5 --> C3
+C4 -- Success --> C6
+C6 --> Metrics
+C6 --> End
+End --> AutoClose

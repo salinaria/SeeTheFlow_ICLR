@@ -1,0 +1,72 @@
+graph TD
+    N0([start])
+    N1{Orbital Mechanics}
+    N2{Life Support Systems}
+    N3[(Microgravity Experiments)]
+    N4[/Interplanetary Trajectory Calculation/]
+    N5[(Mars Mission Planning)]
+    N6{Radiation Shielding Design}
+    N7{Space Weather Forecasting}
+    N8[/Sample Return Missions/]
+    N9[/Mission Control Center Management/]
+    N10[Telemetry Monitoring]
+    N11[Propellant Management]
+    N12([end])
+    S0(( ))
+    M0(( ))
+    subgraph In_Situ Resource Utilization
+        nest0_0[Launch Operations]
+        nest0_1[Payload Development]
+        nest0_2([Satellite Deployment])
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 --> |yes| N7
+    N7 --> |no| N8
+    N8 -.-> N9
+    N9 --> N10
+    N10 -.-> |no| N11
+    N11 -.-> N12
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    N6 -.-> nest0_0
+    nest0_2 --> |yes| N8
+    N8 -.-> S0
+    S0 --> |yes| N11
+    S0 -.-> N12
+    S0 -.-> |yes| N10
+    N3 --> |no| M0
+    N2 --> M0
+    N1 --> |yes| M0
+    M0 -.-> N5
+    style S0 fill:#FBE9E7,stroke:#FF8A65
+    style M0 fill:#F5F5F5,stroke:#BDBDBD
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#A188DB,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#A188DB,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#A188DB,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#A188DB,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#FF8A65,stroke-width:2px,fill:none;

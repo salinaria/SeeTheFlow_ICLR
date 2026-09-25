@@ -1,0 +1,53 @@
+flowchart TD
+    A([Client seeks legal assistance]) 
+    B[/Collect client intake information/]
+    C[Register case in system]
+    D[(Client Records Database)]
+    E{Eligibility criteria met?}
+    F[/Request income and residency documents/]
+    G[[Run conflict of interest check]]
+    H[(Conflict Database)]
+    I{Conflict found?}
+    J[Assign attorney to case]
+    K[(Attorney Pool Database)]
+    L[/Schedule initial consultation/]
+    M[Conduct detailed legal consultation]
+    N[[Develop legal strategy and case plan]]
+    O[(Case Management Database)]
+    P{Client agrees to representation terms?}
+    Q[/Sign representation agreement/]
+    R[Open official case file]
+    S[Provide legal advice and court representation]
+    T{Case resolved successfully?}
+    U[Close case and notify client]
+    V[(Archive Database)]
+    W([Case completed])
+    X([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> E
+    E -- Yes --> G
+    G --> H
+    H --> I
+    I -- Yes --> U
+    I -- No --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P -- No --> U
+    P -- Yes --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T -- Yes --> U
+    T -- No --> S
+    U --> V
+    V --> W
+    W --> X

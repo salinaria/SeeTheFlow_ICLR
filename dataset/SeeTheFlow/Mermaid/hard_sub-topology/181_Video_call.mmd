@@ -1,0 +1,124 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+CDN[(CDN)]
+UserDB[(UserDB)]
+CallDB[(CallDB)]
+
+Start --> OpenApp
+OpenApp[OpenApp] --> AuthCheck{AuthCheck}
+
+AuthCheck -- No --> LoginScreen[/LoginScreen/]
+LoginScreen --> VerifyCreds[[VerifyCreds]]
+VerifyCreds -- Valid --> LoadProfile
+VerifyCreds -- Invalid --> AuthFail[AuthFail]
+AuthFail --> End
+
+AuthCheck -- Yes --> LoadProfile[LoadProfile]
+LoadProfile --> FetchContacts[/FetchContacts/]
+FetchContacts --> UserDB
+UserDB --> SelectContact
+
+SelectContact[SelectContact] --> CreateSession
+CreateSession[[CreateSession]] --> CallDB
+CreateSession --> SendInvite[/SendInvite/]
+
+subgraph Signaling and Setup
+InviteDelivered{InviteDelivered}
+Ringing[Ringing]
+RecipientDecision{RecipientDecision}
+DeclineMsg[DeclineMsg]
+Timeout{Timeout}
+CancelSession[CancelSession]
+SignalExchange[[SignalExchange]]
+Negotiate[Negotiate]
+SessionReady{SessionReady}
+end
+
+SendInvite --> InviteDelivered
+InviteDelivered -- Yes --> Ringing
+InviteDelivered -- No --> CancelSession
+CancelSession --> End
+
+Ringing --> RecipientDecision
+RecipientDecision -- Accept --> SignalExchange
+RecipientDecision -- Decline --> DeclineMsg
+DeclineMsg --> End
+
+Ringing --> Timeout
+Timeout -- Yes --> CancelSession
+Timeout -- No --> RecipientDecision
+
+SignalExchange --> Negotiate
+Negotiate --> SessionReady
+SessionReady -- Yes --> StartMedia
+SessionReady -- No --> CancelSession
+
+subgraph Media Transmission
+StartMedia[StartMedia]
+AccessDevices[/AccessDevices/]
+PermissionCheck{PermissionCheck}
+CaptureAV[CaptureAV]
+EncodeMedia[[EncodeMedia]]
+SendMedia[SendMedia]
+ReceiveMedia[ReceiveMedia]
+DecodeMedia[[DecodeMedia]]
+RenderMedia[RenderMedia]
+QualityMonitor[QualityMonitor]
+AdjustBitrate[AdjustBitrate]
+NetworkIssue{NetworkIssue}
+end
+
+StartMedia --> AccessDevices
+AccessDevices --> PermissionCheck
+PermissionCheck -- Yes --> CaptureAV
+PermissionCheck -- No --> CancelSession
+
+CaptureAV --> EncodeMedia
+EncodeMedia --> SendMedia
+SendMedia --> CDN
+CDN --> ReceiveMedia
+ReceiveMedia --> DecodeMedia
+DecodeMedia --> RenderMedia
+
+RenderMedia --> QualityMonitor
+QualityMonitor --> NetworkIssue
+NetworkIssue -- Yes --> AdjustBitrate
+AdjustBitrate --> SendMedia
+NetworkIssue -- No --> ContinueCall
+
+ContinueCall[ContinueCall] --> UserAction
+
+subgraph In-Call Controls
+UserAction{UserAction}
+MuteToggle[MuteToggle]
+VideoToggle[VideoToggle]
+ScreenShare[[ScreenShare]]
+ChatMessage[/ChatMessage/]
+UpdateSettings[UpdateSettings]
+end
+
+UserAction -- Mute --> MuteToggle
+UserAction -- Video --> VideoToggle
+UserAction -- Share Screen --> ScreenShare
+UserAction -- Send Chat --> ChatMessage
+UserAction -- None --> ContinueCall
+
+MuteToggle --> UpdateSettings
+VideoToggle --> UpdateSettings
+ScreenShare --> UpdateSettings
+ChatMessage --> ContinueCall
+UpdateSettings --> ContinueCall
+
+ContinueCall --> EndDecision
+EndDecision{EndDecision}
+EndDecision -- Yes --> TerminateMedia
+EndDecision -- No --> ContinueCall
+
+TerminateMedia[TerminateMedia] --> ReleaseDevices
+ReleaseDevices[ReleaseDevices] --> SaveRecord
+SaveRecord[/SaveRecord/]
+SaveRecord --> CallDB
+SaveRecord --> End

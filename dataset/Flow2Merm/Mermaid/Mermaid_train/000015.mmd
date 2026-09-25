@@ -1,0 +1,47 @@
+flowchart TD
+    START(["Start"]) --> INPUT1[/Commitment to reduce emissions/]
+    INPUT1 --> INPUT2[/Bicycle or human-powered transport/]
+    INPUT2 --> INPUT3[/Access to public transport or carpooling/]
+    INPUT3 --> INPUT4[/Awareness of water usage habits/]
+    INPUT4 --> INPUT5[/Ability to conserve electricity/]
+    
+    INPUT5 --> PROCESS1A["Invest in carbon offsets"]
+    PROCESS1A --> OUTPUT1[/Contribution to GHG reduction/]
+    
+    OUTPUT1 --> DECISION1A{"Within biking distance?"}
+    DECISION1A -->|"Yes"| USE_BIKE["Use a bicycle"]
+    USE_BIKE --> OUTPUT2[/Use environmentally friendly transport/]
+    DECISION1A -->|"No"| DECISION1B{"Public transportation available?"}
+    
+    DECISION1B -->|"Yes"| USE_PUBLIC["Take public transportation"]
+    USE_PUBLIC --> OUTPUT2
+    DECISION1B -->|"No"| CARPOOL["Consider carpooling"]
+    CARPOOL --> OUTPUT2
+    
+    OUTPUT2 --> DECISION2A{"Brushing teeth or washing hands?"}
+    DECISION2A -->|"Yes"| SAVE_WATER_WHILE_BRUSHING["Turn off water"]
+    SAVE_WATER_WHILE_BRUSHING --> OUTPUT3[/Conserve Water/]
+    DECISION2A -->|"No"| SHORT_SHOWER["Take shorter showers"]
+    SHORT_SHOWER --> GREY_WATER_SYSTEM["Install grey water system"]
+    GREY_WATER_SYSTEM --> RECYCLE_HOUSE_WATER["Recycle water for garden"]
+    RECYCLE_HOUSE_WATER --> WASH_CAR_BUCKET["Wash car with bucket"]
+    WASH_CAR_BUCKET --> OUTPUT3
+    
+    OUTPUT3 --> DECISION3A{"Leaving a room?"}
+    DECISION3A -->|"Yes"| TURN_OFF_LIGHTS["Turn off lights"]
+    TURN_OFF_LIGHTS --> OUTPUT4[/Save Electricity/]
+    DECISION3A -->|"No"| DECISION3B{"Is it summer or winter?"}
+    
+    DECISION3B -->|"Yes"| USE_LESS_HVAC["Use less HVAC"]
+    USE_LESS_HVAC --> OUTPUT4
+    DECISION3B -->|"No"| TURN_OFF_APPLIANCES["Turn off appliances"]
+    TURN_OFF_APPLIANCES --> ENERGY_SAVING_BULBS["Use energy-saving bulbs"]
+    ENERGY_SAVING_BULBS --> MASON_JAR_LUMINARIES["Create mason jar luminaries"]
+    MASON_JAR_LUMINARIES --> LOW_ENERGY_APPLIANCES["Switch to low-energy appliances"]
+    LOW_ENERGY_APPLIANCES --> OUTPUT4
+    
+    OUTPUT4 --> OUTPUT5[/Reduced carbon footprint/]
+    OUTPUT5 --> OUTPUT6[/Lower water and electricity bills/]
+    OUTPUT6 --> OUTPUT7[/Positive environmental impact/]
+    
+    OUTPUT7 --> END(["End"])

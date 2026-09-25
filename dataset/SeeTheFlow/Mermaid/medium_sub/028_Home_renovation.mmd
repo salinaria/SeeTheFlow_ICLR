@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Home Renovation Initiated])
+End([Project Closed])
+Transition1([ ])
+Archive[(Project Archive Database)]
+
+Start --> Needs
+Needs[/Capture homeowner needs and expectations/]
+Needs --> BudgetCheck{Is preliminary budget defined?}
+
+BudgetCheck -- No --> BudgetWorkshop[Define realistic budget range]
+BudgetWorkshop --> BudgetCheck
+BudgetCheck -- Yes --> Transition1
+Transition1 --> Archive
+
+subgraph Planning Phase
+    SiteSurvey[Conduct site inspection and measurements]
+    Feasibility{Structural changes required?}
+    StructuralEng[[Structural engineering assessment]]
+    ConceptDesign[Develop initial design concept]
+    ClientReview[/Present concept to homeowner/]
+    DesignApproved{Design approved?}
+    ReviseDesign[Refine layout and material selections]
+    CostEstimate[/Prepare detailed cost estimate/]
+    BudgetAlign{Within approved budget?}
+    ValueEngineering[Adjust scope and specifications]
+    FinalDesign[[Finalize architectural drawings]]
+end
+
+Transition1 --> SiteSurvey
+SiteSurvey --> Feasibility
+Feasibility -- Yes --> StructuralEng
+Feasibility -- No --> ConceptDesign
+StructuralEng --> ConceptDesign
+ConceptDesign --> ClientReview
+ClientReview --> DesignApproved
+DesignApproved -- No --> ReviseDesign
+ReviseDesign --> ConceptDesign
+DesignApproved -- Yes --> CostEstimate
+CostEstimate --> BudgetAlign
+BudgetAlign -- No --> ValueEngineering
+ValueEngineering --> CostEstimate
+BudgetAlign -- Yes --> FinalDesign
+
+subgraph Permits and Procurement
+    PermitDocs[Prepare permit documentation]
+    SubmitPermit[/Submit application to local authority/]
+    PermitApproved{Permit approved?}
+    RevisePermit[Address authority comments]
+    ProcurementPlan[Create procurement schedule]
+    SelectContractor[[Contractor selection process]]
+    SignContract[Execute construction agreement]
+    OrderMaterials[/Order long lead materials/]
+end
+
+FinalDesign --> PermitDocs
+PermitDocs --> SubmitPermit
+SubmitPermit --> PermitApproved
+PermitApproved -- No --> RevisePermit
+RevisePermit --> SubmitPermit
+PermitApproved -- Yes --> ProcurementPlan
+ProcurementPlan --> SelectContractor
+SelectContractor --> SignContract
+SignContract --> OrderMaterials
+
+subgraph Construction Phase
+    SitePrep[Prepare and secure site]
+    Demolition[Perform demolition works]
+    RoughIn[Install plumbing and electrical rough in]
+    Inspection1{Pass rough inspection?}
+    CorrectIssues[Resolve inspection findings]
+    Finishes[Install finishes and fixtures]
+    QualityCheck[/Conduct quality walkthrough/]
+    SnagList{Defects identified?}
+    Rework[Complete corrective works]
+    FinalInspection[[Final compliance inspection]]
+end
+
+OrderMaterials --> SitePrep
+SitePrep --> Demolition
+Demolition --> RoughIn
+RoughIn --> Inspection1
+Inspection1 -- No --> CorrectIssues
+CorrectIssues --> RoughIn
+Inspection1 -- Yes --> Finishes
+Finishes --> QualityCheck
+QualityCheck --> SnagList
+SnagList -- Yes --> Rework
+Rework --> QualityCheck
+SnagList -- No --> FinalInspection
+
+FinalInspection --> Handover
+Handover[Formal handover to homeowner]
+Handover --> Archive
+Archive -- Stored --> End

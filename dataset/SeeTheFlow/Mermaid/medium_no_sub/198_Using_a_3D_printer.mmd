@@ -1,0 +1,67 @@
+flowchart TD
+    A([Start 3D Printing Process])
+    B[Define object requirements and intended use]
+    C[/Import or create 3D model file/]
+    D{Is the model watertight and manifold?}
+    E[Repair geometry errors in modeling software]
+    F[[Run mesh validation tool]]
+    G[(Model File Repository)]
+    H[Select appropriate filament type]
+    I[Material Selection]
+    J{Is the filament compatible with printer?}
+    K[Load filament spool onto holder]
+    L[Preheat nozzle and print bed]
+    M[/Configure slicer settings/]
+    N[[Slice model into G-code]]
+    O[(G-code Storage)]
+    P{Are slicing settings optimized?}
+    Q[Adjust layer height, infill, and supports]
+    R[Transfer G-code to printer]
+    S([ ])
+    T[Level the print bed carefully]
+    U{Is bed leveling accurate?}
+    V[Calibrate Z-offset]
+    W[Start print job]
+    X{Is extrusion consistent?}
+    Y[Clean nozzle and check feeder]
+    Z[Monitor print progress and quality]
+    AA{Did print complete successfully?}
+    AB[Remove printed object from bed]
+    AC[Post-process: remove supports and sand surface]
+    AD([End Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F -- Valid --> G
+    D -- Yes --> G
+    G --> H
+    H --> I
+    I --> J
+    J -- No --> H
+    J -- Yes --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P -- No --> Q
+    Q --> M
+    P -- Yes --> R
+    R --> S
+    S --> T
+    T --> U
+    U -- No --> V
+    V --> T
+    U -- Yes --> W
+    W --> X
+    X -- No --> Y
+    Y --> W
+    X -- Yes --> Z
+    Z --> AA
+    AA -- No --> Y
+    AA -- Yes --> AB
+    AB --> AC
+    AC --> AD

@@ -1,0 +1,92 @@
+flowchart TD
+    Start([Start])
+    Arrival[Arrival]
+    CheckIn[/CheckIn/]
+    LockerAssign[LockerAssign]
+    Warmup[Warmup]
+    EquipmentCheck[/EquipmentCheck/]
+    CoinToss[CoinToss]
+    TossDecision{TossDecision}
+    ServeFirst[ServeFirst]
+    ReceiveFirst[ReceiveFirst]
+    MatchStart([MatchStart])
+    PointPlay[PointPlay]
+    FaultDecision{FaultDecision}
+    SecondServe[SecondServe]
+    DoubleFaultDecision{DoubleFaultDecision}
+    AwardPointReceiver[AwardPointReceiver]
+    Rally[Rally]
+    BallInDecision{BallInDecision}
+    PointWinner[PointWinner]
+    UpdateScore[UpdateScore]
+    ScoreDB[(ScoreDB)]
+    GamePointDecision{GamePointDecision}
+    WinGame[WinGame]
+    SetPointDecision{SetPointDecision}
+    WinSet[WinSet]
+    MatchPointDecision{MatchPointDecision}
+    WinMatch[WinMatch]
+    Changeover[Changeover]
+    MedicalTimeoutDecision{MedicalTimeoutDecision}
+    MedicalTimeout[[MedicalTimeout]]
+    ResumePlay[ResumePlay]
+    RainDecision{RainDecision}
+    SuspendMatch[SuspendMatch]
+    CourtDry[CourtDry]
+    ResumeAfterRain[ResumeAfterRain]
+    EndHandshake[EndHandshake]
+    RecordStats[[RecordStats]]
+    PublishResults[/PublishResults/]
+    Empty1([Empty1])
+    Empty2([Empty2])
+    End([End])
+
+    Start -- Players arrive --> Arrival
+    Arrival --> CheckIn
+    CheckIn -- Verified --> LockerAssign
+    LockerAssign --> Warmup
+    Warmup -- Warm-up complete --> EquipmentCheck
+    EquipmentCheck --> CoinToss
+    CoinToss --> TossDecision
+    TossDecision -- Winner chooses serve --> ServeFirst
+    TossDecision -- Winner chooses receive --> ReceiveFirst
+    ServeFirst --> MatchStart
+    ReceiveFirst --> MatchStart
+    MatchStart --> PointPlay
+    PointPlay --> FaultDecision
+    FaultDecision -- No --> Rally
+    FaultDecision -- Yes --> SecondServe
+    SecondServe --> DoubleFaultDecision
+    DoubleFaultDecision -- Yes --> AwardPointReceiver
+    DoubleFaultDecision -- No --> Rally
+    AwardPointReceiver --> UpdateScore
+    Rally --> BallInDecision
+    BallInDecision -- Out --> PointWinner
+    BallInDecision -- In --> PointWinner
+    PointWinner --> UpdateScore
+    UpdateScore -- Store data --> ScoreDB
+    ScoreDB --> GamePointDecision
+    GamePointDecision -- No --> MedicalTimeoutDecision
+    GamePointDecision -- Yes --> WinGame
+    WinGame --> SetPointDecision
+    SetPointDecision -- No --> Changeover
+    SetPointDecision -- Yes --> WinSet
+    WinSet --> MatchPointDecision
+    MatchPointDecision -- No --> Changeover
+    MatchPointDecision -- Yes --> WinMatch
+    Changeover --> MedicalTimeoutDecision
+    MedicalTimeoutDecision -- Yes --> MedicalTimeout
+    MedicalTimeoutDecision -- No --> RainDecision
+    MedicalTimeout --> ResumePlay
+    ResumePlay --> RainDecision
+    RainDecision -- Yes --> SuspendMatch
+    RainDecision -- No --> PointPlay
+    SuspendMatch --> CourtDry
+    CourtDry --> ResumeAfterRain
+    ResumeAfterRain --> Empty1
+    Empty1 --> PointPlay
+    WinMatch --> Empty2
+    Empty2 --> EndHandshake
+    EndHandshake --> RecordStats
+    RecordStats --> PublishResults
+    PublishResults --> End

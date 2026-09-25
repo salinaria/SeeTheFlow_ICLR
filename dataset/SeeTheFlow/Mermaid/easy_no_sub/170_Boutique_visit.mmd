@@ -1,0 +1,48 @@
+flowchart TD
+Start([Customer arrives at boutique])
+Browse[Browse featured collections]
+Assist{Need assistance?}
+Associate[Sales associate greets customer]
+Needs[/Capture customer preferences/]
+CheckInv[[Check inventory system]]
+InventoryDB[(Inventory database)]
+Available{Item available?}
+OfferAlt[Suggest alternative products]
+Fitting[[Arrange fitting room]]
+FitDecision{Satisfied with fit?}
+Adjustments[Request size or style adjustments]
+Cart[Add items to cart]
+CheckoutChoice{Proceed to checkout?}
+POS[/Process payment at POS/]
+PaymentOK{Payment approved?}
+Receipt[/Issue receipt and warranty info/]
+UpdateDB[(Sales records database)]
+Loyalty[[Update loyalty profile]]
+End([Visit completed])
+Empty([ ])
+
+Start -- Entry --> Browse
+Browse -- Explore --> Assist
+Assist -- Yes --> Associate
+Assist -- No --> Cart
+Associate -- Engagement --> Needs
+Needs --> CheckInv
+CheckInv --> InventoryDB
+InventoryDB --> Available
+Available -- In stock --> Fitting
+Available -- Out of stock --> OfferAlt
+OfferAlt --> Assist
+Fitting --> FitDecision
+FitDecision -- No --> Adjustments
+Adjustments --> CheckInv
+FitDecision -- Yes --> Cart
+Cart --> CheckoutChoice
+CheckoutChoice -- Yes --> POS
+CheckoutChoice -- No --> Browse
+POS --> PaymentOK
+PaymentOK -- Approved --> Receipt
+PaymentOK -- Declined --> POS
+Receipt --> UpdateDB
+UpdateDB --> Loyalty
+Loyalty --> End
+End --> Empty

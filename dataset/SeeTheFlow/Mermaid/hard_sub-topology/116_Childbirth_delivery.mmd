@@ -1,0 +1,133 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B{B}
+C[/C/]
+D[(D)]
+E([E])
+F([F])
+G([G])
+
+A --> B
+B -- Scheduled --> H
+B -- Spontaneous labor --> C
+C --> D
+H --> C
+E --> G
+
+%% Admission and Initial Assessment
+subgraph Admission and Initial Assessment
+H[H]
+I[I]
+J[/J/]
+K[K]
+L[L]
+M[M]
+N{N}
+O[[O]]
+P[P]
+Q[/Q/]
+R[(R)]
+end
+
+C --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> P
+P --> Q
+Q --> R
+R --> D
+
+%% First Stage of Labor
+subgraph First Stage Labor Management
+S[S]
+T{T}
+U[U]
+V[/V/]
+W[W]
+X[X]
+Y{Y}
+Z[[Z]]
+AA{AA}
+AB[AB]
+AC[AC]
+end
+
+P --> S
+S --> T
+T -- No --> AB
+T -- Yes --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> AA
+Z --> AA
+AA -- No --> AC
+AA -- Yes --> AD
+
+%% Second Stage and Delivery
+subgraph Second Stage and Birth
+AD[AD]
+AE[AE]
+AF{AF}
+AG[AG]
+AH[AH]
+AI[[AI]]
+AJ{AJ}
+AK[AK]
+AL[AL]
+AM([AM])
+end
+
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AM
+AJ -- No --> AK
+AK --> AL
+AL --> AM
+AC -- Escalation --> AK
+
+%% Third Stage and Immediate Postpartum
+subgraph Third Stage and Immediate Postpartum Care
+AN[AN]
+AO{AO}
+AP[AP]
+AQ[AQ]
+AR{AR}
+AS[[AS]]
+AT[AT]
+AU[/AU/]
+AV[AV]
+AW[(AW)]
+AX[AX]
+end
+
+AM --> AN
+AN --> AO
+AO -- No --> AP
+AO -- Yes --> AQ
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AT
+AS --> AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW --> D
+AV --> AX
+AX -- Stable --> E
+AR -- Severe bleeding --> F
+Y -- Persistent distress --> F

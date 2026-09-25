@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive a list of dataframes, 'dfs'."/]
+    B --> C{"Check if 'dfs' has only one dataframe.\nIs the length of 'dfs' equal to 1?"}
+    C -->|Yes| D[/"Return the single dataframe from 'dfs'."/]
+    C -->|No| E["Assign the first dataframe in 'dfs' to variable 'df'."]
+    D --> F(["End"])
+    E --> G["Iterate over the remaining dataframes in 'dfs', starting from the second item."]
+    G --> H["Append dataframe 'd' to the dataframe 'df'."]
+    H --> I[/"Update 'df' with the appended dataframe 'd'."/]
+    I --> G
+    G --> J[/"Return the combined dataframe 'df'."/]
+    J --> F

@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B["Define function super_seq(X, Y, m, n)"]
+    B --> C[/"Input X, Y, m, n"/]
+    C --> D{"Is m equal to zero?"}
+    D -->|Yes| E[/"Output n"/] --> F(["End"])
+    D -->|No| G{"Is n equal to zero?"}
+    G -->|Yes| H[/"Output m"/] --> F
+    G -->|No| I{"Are the last characters of X and Y equal?"}
+    I -->|Yes| J["Compute super_seq(X, Y, m - 1, n - 1)"] --> K[/"Output 1 + result of J"/] --> F
+    I -->|No| L["Compute super_seq(X, Y, m - 1, n)"] --> M{"Take min of L and N"}
+    I -->|No| N["Compute super_seq(X, Y, m, n - 1)"] --> M
+    M --> O[/"Output 1 + min(L, N)"/] --> F

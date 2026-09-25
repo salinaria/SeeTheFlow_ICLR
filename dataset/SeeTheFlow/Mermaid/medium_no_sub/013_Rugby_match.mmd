@@ -1,0 +1,82 @@
+flowchart TD
+    A([Stadiums])
+    B([ ])
+    C[/Spectators arrive and present tickets/]
+    D{Valid ticket?}
+    E[Grant stadium access]
+    F[Redirect to ticket resolution desk]
+    G[/Security screening process/]
+    H{Security cleared?}
+    I[Confiscate prohibited items]
+    J[Allow entry to seating areas]
+    K[[Pre-match warm-up routine]]
+    L[Coin toss]
+    M{Kick-off decision}
+    N[KickOff]
+    O[[First half play sequence]]
+    P{Foul detected?}
+    Q[PenaltyAward]
+    R[Scrum formation]
+    S[Lineout execution]
+    T{Try scored?}
+    U[ConvertAttempt]
+    V{Conversion successful?}
+    W[/Update scoreboard and match clock/]
+    X[Half-time interval analysis]
+    Y[[Second half play sequence]]
+    Z{Player injury?}
+    AA[MedicalTeamOnField]
+    AB[Substitution process]
+    AC[Final whistle blown]
+    AD{Score review required?}
+    AE[/Input final statistics/]
+    AF[(Match Statistics Database)]
+    AG{Winner determined?}
+    AH[Conduct award ceremony]
+    AI[(Historical Records Archive)]
+    AJ([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> G
+    F --> G
+    G --> H
+    H -- Cleared --> J
+    H -- Issue found --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M -- Team A kicks --> N
+    M -- Team B kicks --> N
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    P -- No --> R
+    Q --> W
+    R --> S
+    S --> T
+    T -- Yes --> U
+    T -- No --> O
+    U --> V
+    V -- Success --> W
+    V -- Missed --> O
+    W --> X
+    X --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    Z -- No --> AC
+    AA --> AB
+    AB --> Y
+    AC --> AD
+    AD -- Yes --> AE
+    AD -- No --> AG
+    AE --> AF
+    AF --> AG
+    AG -- Winner confirmed --> AH
+    AG -- Draw --> AH
+    AH --> AI
+    AI --> AJ

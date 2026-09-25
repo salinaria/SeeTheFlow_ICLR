@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+OrderDB[(OrderDB)]
+
+Start --> PlanKickoff
+
+subgraph Strategic_Planning [Strategic_Planning]
+PlanKickoff[PlanKickoff]
+MarketAnalysis[/MarketAnalysis/]
+SegmentAudience[SegmentAudience]
+SetDiscounts[SetDiscounts]
+BudgetApproval{BudgetApproval}
+RiskReview[[RiskReview]]
+end
+
+PlanKickoff --> MarketAnalysis
+MarketAnalysis --> SegmentAudience
+SegmentAudience --> SetDiscounts
+SetDiscounts --> BudgetApproval
+BudgetApproval -- No --> PlanKickoff
+BudgetApproval -- Yes --> RiskReview
+RiskReview --> InventorySync
+
+subgraph Technical_Preparation [Technical_Preparation]
+InventorySync[InventorySync]
+LoadTest[[LoadTest]]
+FixBugs[FixBugs]
+StockDecision{StockDecision}
+ReplenishStock[ReplenishStock]
+end
+
+InventorySync --> InventoryDB
+InventoryDB --> StockDecision
+StockDecision -- No --> ReplenishStock
+ReplenishStock --> InventorySync
+StockDecision -- Yes --> LoadTest
+LoadTest --> FixBugs
+FixBugs --> MarketingLaunch
+
+subgraph Marketing_and_Launch [Marketing_and_Launch]
+MarketingLaunch[MarketingLaunch]
+OpenSale([OpenSale])
+TrafficMonitor[/TrafficMonitor/]
+CheckoutProcess[[CheckoutProcess]]
+PaymentDecision{PaymentDecision}
+SendConfirmation[SendConfirmation]
+HandleFailure[HandleFailure]
+end
+
+MarketingLaunch --> OpenSale
+OpenSale -- Traffic spikes --> TrafficMonitor
+TrafficMonitor --> CheckoutProcess
+CheckoutProcess --> PaymentDecision
+PaymentDecision -- Yes --> SendConfirmation
+PaymentDecision -- No --> HandleFailure
+SendConfirmation --> OrderDB
+HandleFailure --> CheckoutProcess
+
+OpenSale --> CustomerDB
+OrderDB --> Reporting
+CustomerDB --> Reporting
+
+Reporting[Reporting]
+Reporting --> End
+End --> Void

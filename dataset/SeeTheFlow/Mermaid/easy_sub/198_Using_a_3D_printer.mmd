@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start 3D Printing Process])
+End([Print Completed Successfully])
+Abort([ ])
+DesignDB[(Model Repository)]
+
+Start -->|User initiates job| ImportFile
+ImportFile --> ValidateModel
+ValidateModel -->|Valid file| SliceModel
+ValidateModel -->|Corrupted file| Abort
+
+subgraph Design Preparation
+ImportFile[/Import 3D model file/]
+ValidateModel[Verify geometry and file integrity]
+RepairModel[[Run mesh repair routine]]
+SliceModel[Slice model into layers]
+ExportGcode[/Generate G-code output/]
+end
+
+SliceModel -->|Geometry issues detected| RepairModel
+RepairModel --> ValidateModel
+SliceModel -->|Slicing complete| ExportGcode
+ExportGcode --> DesignDB
+
+subgraph Printer Setup
+PowerOn[Power on the 3D printer]
+LoadFilament[Load filament spool]
+LevelBed[[Execute auto bed leveling]]
+Preheat[Preheat nozzle and build plate]
+CheckSettings{Are temperature and material settings correct?}
+end
+
+DesignDB -->|Retrieve G-code| PowerOn
+PowerOn --> LoadFilament
+LoadFilament --> LevelBed
+LevelBed --> Preheat
+Preheat --> CheckSettings
+CheckSettings -->|No| AdjustSettings
+CheckSettings -->|Yes| StartPrint
+
+AdjustSettings[Adjust printer configuration]
+AdjustSettings --> Preheat
+
+subgraph Printing and Monitoring
+StartPrint[Start print job]
+Extrude[Extrude filament layer by layer]
+Monitor[/Monitor progress and print quality/]
+IssueDetected{Is a printing issue detected?}
+PausePrint[Pause and troubleshoot issue]
+ResumePrint[Resume printing process]
+end
+
+StartPrint --> Extrude
+Extrude --> Monitor
+Monitor --> IssueDetected
+IssueDetected -->|Yes| PausePrint
+IssueDetected -->|No| ContinuePrint
+PausePrint -->|Issue resolved| ResumePrint
+ResumePrint --> Extrude
+
+ContinuePrint[Continue printing]
+ContinuePrint -->|Until finished| CompletePrint
+Extrude -->|All layers printed| CompletePrint
+
+CompletePrint[Finalize print and cool down]
+CompletePrint -->|Cooling finished| RemoveObject
+RemoveObject[Carefully remove printed object]
+RemoveObject --> End

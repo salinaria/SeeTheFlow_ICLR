@@ -1,0 +1,72 @@
+{
+  "index": 96,
+  "context": "Conflict resolution",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Conflict Identified]) \n    B[/Receive complaint or incident report/]\n    C[Log conflict details]\n    D[(Conflict Records Database)]\n    E{Is the conflict clearly defined?}\n    F[Clarify facts with involved parties]\n    G[[Conduct Preliminary Assessment]]\n    H{Is immediate action required?}\n    I[Implement temporary containment measures]\n    J[Notify stakeholders]\n    K{Are parties willing to collaborate?}\n    L[[Facilitated Mediation Session]]\n    M[Develop resolution options]\n    N{Agreement reached?}\n    O[Document formal agreement]\n    P[(Resolution Archive)]\n    Q[Monitor compliance and behavior]\n    R{Is conflict recurring?}\n    S[Escalate to higher authority]\n    T([Conflict Resolved])\n    U([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    E -- Yes --> G\n    F --> G\n    G --> H\n    H -- Yes --> I\n    H -- No --> J\n    I --> J\n    J --> K\n    K -- No --> S\n    K -- Yes --> L\n    L --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> S\n    O --> P\n    P --> Q\n    Q --> R\n    R -- Yes --> S\n    R -- No --> T\n    S --> U\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Conflict Identified])\nEnd([Conflict Resolved])\nArchive[(Conflict Records Database)]\nTrigger[/Complaint or Incident Report/]\nNeutralExit([ ])\n\nStart --> Trigger\nTrigger --> Assess\n\nsubgraph Assessment Phase\nAssess[Review conflict details and context]\nGather[/Collect statements and evidence/]\nSeverity{Is the conflict severe or escalated?}\nLogCase[Document initial findings]\nend\n\nAssess --> Gather\nGather --> Severity\nSeverity -- No --> LogCase\nSeverity -- Yes --> Escalate\nLogCase --> MediationPrep\n\nsubgraph Escalation Path\nEscalate[Notify senior management]\nLegalReview[[Initiate formal investigation]]\nPolicyCheck{Policy violation confirmed?}\nDisciplinaryAction[Apply corrective measures]\nend\n\nEscalate --> LegalReview\nLegalReview --> PolicyCheck\nPolicyCheck -- Yes --> DisciplinaryAction\nPolicyCheck -- No --> MediationPrep\n\nsubgraph Mediation and Dialogue\nMediationPrep[Prepare mediation session]\nSelectMediator[[Assign neutral mediator]]\nConductSession[Facilitate structured discussion]\nAgreementReached{Was agreement achieved?}\nDraftAgreement[/Write resolution agreement/]\nend\n\nMediationPrep --> SelectMediator\nSelectMediator --> ConductSession\nConductSession --> AgreementReached\nAgreementReached -- Yes --> DraftAgreement\nAgreementReached -- No --> Escalate\n\nDraftAgreement --> Approval\n\nsubgraph Resolution Closure\nApproval{Do all parties approve terms?}\nImplement[Execute agreed actions]\nMonitor[Monitor compliance and behavior]\nCloseCase[Formally close the case]\nend\n\nApproval -- Approved --> Implement\nApproval -- Revisions Needed --> ConductSession\nImplement --> Monitor\nMonitor --> CloseCase\nCloseCase --> Archive\nArchive --> End\nDisciplinaryAction --> Archive\nEnd --> NeutralExit",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Conflict identified and resolution process begins])\n    Intake[/Receive conflict report/]\n    LogDB[(Case Records Database)]\n    Assess[Assess conflict scope and impact]\n    Urgent{Is immediate intervention required?}\n    Escalate[[Escalate to senior authority]]\n    AssignMediator[Assign mediator]\n    NotifyParties[/Notify involved parties/]\n    ScheduleMeeting[Schedule mediation meeting]\n    Availability{Are all parties available?}\n    Reschedule[Adjust schedule]\n    PrepareDocs[Prepare background documents]\n    CollectStatements[/Collect written statements/]\n    StoreStatementsDB[(Statements Repository)]\n    AnalyzeIssues[Analyze root causes and key issues]\n    IdentifyInterests[Identify underlying interests]\n    JointSession{Use joint mediation session?}\n    ConductJointSession[Facilitate joint discussion]\n    SeparateSessions[Conduct private caucuses]\n    GenerateOptions[Develop resolution options]\n    OptionsViable{Are options mutually acceptable?}\n    DraftAgreement[Draft resolution agreement]\n    ReviewAgreement[[Legal and policy review]]\n    AgreementAccepted{Do parties accept the agreement?}\n    FinalizeAgreement[Formalize and sign agreement]\n    ArchiveCase[(Archive case documentation)]\n    MonitorCompliance[Monitor compliance and commitments]\n    Compliance{Is compliance satisfactory?}\n    CloseCase[Close conflict case]\n    FollowUpAction[Initiate corrective actions]\n    End([Conflict resolution process completed])\n    EmptyTerm([ ])\n\n    Start --> Intake\n    Intake --> LogDB\n    LogDB --> Assess\n    Assess --> Urgent\n    Urgent -- Yes --> Escalate\n    Urgent -- No --> AssignMediator\n    Escalate --> AssignMediator\n    AssignMediator --> NotifyParties\n    NotifyParties --> ScheduleMeeting\n    ScheduleMeeting --> Availability\n    Availability -- No --> Reschedule\n    Reschedule --> ScheduleMeeting\n    Availability -- Yes --> PrepareDocs\n    PrepareDocs --> CollectStatements\n    CollectStatements --> StoreStatementsDB\n    StoreStatementsDB --> AnalyzeIssues\n    AnalyzeIssues --> IdentifyInterests\n    IdentifyInterests --> JointSession\n    JointSession -- Yes --> ConductJointSession\n    JointSession -- No --> SeparateSessions\n    ConductJointSession --> GenerateOptions\n    SeparateSessions --> GenerateOptions\n    GenerateOptions --> OptionsViable\n    OptionsViable -- No --> AnalyzeIssues\n    OptionsViable -- Yes --> DraftAgreement\n    DraftAgreement --> ReviewAgreement\n    ReviewAgreement --> AgreementAccepted\n    AgreementAccepted -- No --> GenerateOptions\n    AgreementAccepted -- Yes --> FinalizeAgreement\n    FinalizeAgreement --> ArchiveCase\n    ArchiveCase --> MonitorCompliance\n    MonitorCompliance --> Compliance\n    Compliance -- Yes --> CloseCase\n    Compliance -- No --> FollowUpAction\n    FollowUpAction --> MonitorCompliance\n    CloseCase --> End\n    End --> EmptyTerm",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 37,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Conflict Identified])\nLogDB[(Conflict Log Database)]\nArchiveDB[(Resolution Archive)]\nEndSuccess([Conflict Resolved])\nEndUnresolved([Escalated Closure])\nVoid([ ])\n\nStart --> LogCase\nLogCase[Record conflict details in system] --> LogDB\nLogDB --> NotifyParties\nNotifyParties[Notify involved parties]\n\nsubgraph Assessment Phase\nA1[Gather initial statements]\nA2[/Collect evidence and documents/]\nA3[Assess impact and urgency]\nA4{Is conflict high risk?}\nA5[Assign mediator]\nA6[Escalate to senior management]\nA7[[Risk Assessment Procedure]]\nend\n\nNotifyParties --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A7\nA7 --> A4\nA4 -- Yes --> A6\nA4 -- No --> A5\nA6 --> MediationPrep\nA5 --> MediationPrep\n\nsubgraph Mediation Phase\nM1[Prepare mediation session]\nM2[Set ground rules collaboratively]\nM3[Facilitate open discussion]\nM4{Agreement reached?}\nM5[Draft resolution agreement]\nM6[/Document agreed actions/]\nM7[[Formal Mediation Session]]\nend\n\nMediationPrep[Schedule mediation meeting] --> M1\nM1 --> M2\nM2 --> M7\nM7 --> M3\nM3 --> M4\nM4 -- Yes --> M5\nM4 -- No --> EscalationReview\nM5 --> M6\nM6 --> ArchiveDB\n\nsubgraph Escalation and Review\nE1[Conduct escalation review]\nE2{Further negotiation possible?}\nE3[Initiate arbitration process]\nE4[Implement management decision]\nE5[/Communicate final decision/]\nend\n\nEscalationReview[Review unresolved issues] --> E1\nE1 --> E2\nE2 -- Yes --> M1\nE2 -- No --> E3\nE3 --> E4\nE4 --> E5\nE5 --> ArchiveDB\n\nArchiveDB --> VerifyClosure\nVerifyClosure{All actions completed?}\nVerifyClosure -- Yes --> EndSuccess\nVerifyClosure -- No --> FollowUp\nFollowUp[Monitor corrective actions] --> VerifyClosure\nEndSuccess --> Void\nE4 -- Policy breach --> EndUnresolved\nEndUnresolved --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 35,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Conflict Identified]) \nB[Receive complaint or observe tension between parties]\nC[/Collect initial statements from involved individuals/]\nD[Log case details in conflict registry]\nE[(Conflict Records Database)]\nF{Is the conflict clearly defined?}\nG[Clarify scope and specific issues]\nH[Define stakeholders]\nI[[Assign neutral mediator]]\nJ[Notify all participants about mediation process]\nK{Do parties agree to participate?}\nL[Document refusal and escalate]\nM[[Escalation Procedure]]\nN([End Without Resolution])\nO[Schedule mediation session]\nP[/Distribute agenda and guidelines/]\nQ[Prepare mediation environment]\nR([ ])\nS[Open session with ground rules]\nT{Are ground rules accepted?}\nU[Address objections to rules]\nV[Confirm mutual understanding]\nW[Invite each party to present perspective]\nX[/Capture key points and concerns/]\nY[Identify common interests]\nZ{Is there shared ground?}\nAA[Highlight shared goals]\nAB[Explore underlying needs]\nAC[Generate resolution options collaboratively]\nAD{Are proposed options feasible?}\nAE[Refine options]\nAF[Evaluate risks and benefits]\nAG{Is consensus reached?}\nAH[Draft resolution agreement]\nAI[/Review agreement terms with all parties/]\nAJ{Do all parties approve terms?}\nAK[Revise agreement based on feedback]\nAL[Finalize and sign agreement]\nAM[(Agreement Repository)]\nAN[Develop implementation plan]\nAO[[Monitor Compliance]]\nAP{Is agreement implemented successfully?}\nAQ[Address non compliance issues]\nAR[Provide follow up support]\nAS{Is conflict resolved sustainably?}\nAT[Document lessons learned]\nAU[(Knowledge Base)]\nAV([Conflict Resolved])\nAW([ ])\n\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI --> J\nJ --> K\nK -- No --> L\nK -- Yes --> O\nL --> M\nM --> N\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- No --> U\nT -- Yes --> V\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ -- No --> AB\nZ -- Yes --> AA\nAA --> AC\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAD -- Yes --> AF\nAE --> AF\nAF --> AG\nAG -- No --> AC\nAG -- Yes --> AH\nAH --> AI\nAI --> AJ\nAJ -- No --> AK\nAJ -- Yes --> AL\nAK --> AH\nAL --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP -- No --> AQ\nAP -- Yes --> AR\nAQ --> AO\nAR --> AS\nAS -- No --> AO\nAS -- Yes --> AT\nAT --> AU\nAU --> AV\nN --> AW",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 56,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Conflict Identified])\nEnd([Conflict Resolved and Closed])\nArchive[(Conflict Records Database)]\nPolicy[(Organizational Policies)]\nNotify[/Send Notification to Parties/]\nLogCase[/Log Conflict Case/]\nMonitor([ ])\n\nStart --> LogCase\nLogCase --> Archive\nStart --> Notify\nStart --> Policy\n\nsubgraph Intake_and_Assessment [\"Intake and Assessment Phase\"]\nA1[Receive conflict report from stakeholder]\nA2[/Collect initial statements/]\nA3{Is the conflict urgent?}\nA4[Activate immediate response protocol]\nA5[Schedule standard review meeting]\nA6[Assign neutral case manager]\nA7[/Document key issues and concerns/]\nA8{Are all parties identified?}\nA9[Request missing participant details]\nA10[[Initial Risk Assessment]]\nA11{Risk level high?}\nA12[Escalate to senior management]\nA13[Proceed with structured mediation plan]\nend\n\nNotify --> A1\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A4\nA3 -- No --> A5\nA4 --> A6\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA8 -- Yes --> A10\nA9 --> A10\nA10 --> A11\nA11 -- High --> A12\nA11 -- Low --> A13\nA12 --> A13\n\nsubgraph Mediation_and_Negotiation [\"Mediation and Negotiation Phase\"]\nB1[Prepare mediation agenda and objectives]\nB2[/Share guidelines and expectations/]\nB3[Facilitate joint discussion session]\nB4{Are parties willing to collaborate?}\nB5[Conduct separate caucus meetings]\nB6[Identify underlying interests]\nB7[Generate solution options]\nB8{Is mutual agreement emerging?}\nB9[Refine proposed solutions]\nB10[[Legal or HR Consultation]]\nB11{Compliance concerns detected?}\nB12[Revise options to meet compliance]\nB13[Draft preliminary agreement]\nend\n\nA13 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- No --> B9\nB8 -- Yes --> B13\nB9 --> B3\nB7 --> B10\nB10 --> B11\nB11 -- Yes --> B12\nB11 -- No --> B13\nB12 --> B7\n\nsubgraph Resolution_and_Follow_Up [\"Resolution and Follow Up Phase\"]\nC1{Do all parties accept the agreement?}\nC2[Finalize and sign agreement]\nC3[/Distribute signed document/]\nC4[Implement agreed actions]\nC5[[Monitor Compliance]]\nC6{Is agreement upheld?}\nC7[Initiate corrective action]\nC8[Escalate to arbitration or leadership]\nC9[/Collect feedback from participants/]\nC10[Evaluate process effectiveness]\nC11[Update conflict management records]\nend\n\nB13 --> C1\nC1 -- Yes --> C2\nC1 -- No --> B3\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nC6 -- Yes --> C9\nC6 -- No --> C7\nC7 --> C8\nC8 --> End\nC9 --> C10\nC10 --> C11\nC11 --> Archive\nC11 --> End\nEnd --> Monitor",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 53,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

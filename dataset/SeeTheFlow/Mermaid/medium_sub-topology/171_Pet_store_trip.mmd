@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+InventoryDB[(InventoryDB)]
+LoyaltyDB[(LoyaltyDB)]
+
+Start --> PlanNeed
+PlanNeed[PlanNeed]
+PlanNeed --> CheckSupplies{CheckSupplies}
+CheckSupplies -- Yes --> Abort
+CheckSupplies -- No --> CreateList
+
+CreateList[CreateList]
+CreateList --> BudgetCheck{BudgetCheck}
+BudgetCheck -- No --> AdjustBudget
+BudgetCheck -- Yes --> TravelPrep
+
+AdjustBudget[AdjustBudget]
+AdjustBudget --> TravelPrep
+
+subgraph Preparation Phase
+TravelPrep[TravelPrep]
+ChooseStore{ChooseStore}
+SearchStore[SearchStore]
+ReviewHours[/ReviewHours/]
+ConfirmOpen{ConfirmOpen}
+DelayTrip[DelayTrip]
+RoutePlan[[RoutePlan]]
+LeaveHome[LeaveHome]
+end
+
+TravelPrep --> ChooseStore
+ChooseStore -- No --> SearchStore
+ChooseStore -- Yes --> ReviewHours
+SearchStore --> ReviewHours
+ReviewHours --> ConfirmOpen
+ConfirmOpen -- No --> DelayTrip
+ConfirmOpen -- Yes --> RoutePlan
+DelayTrip --> End
+RoutePlan --> LeaveHome
+
+subgraph In-Store Shopping
+ArriveStore[ArriveStore]
+GetCart[GetCart]
+LocateItems{LocateItems}
+AskStaff[[AskStaff]]
+BrowseAisles[BrowseAisles]
+SelectProduct[SelectProduct]
+CheckQuality{CheckQuality}
+CompareOptions[/CompareOptions/]
+AddToCart[AddToCart]
+MoreItems{MoreItems}
+ViewPets[ViewPets]
+end
+
+LeaveHome --> ArriveStore
+ArriveStore --> GetCart
+GetCart --> LocateItems
+LocateItems -- No --> AskStaff
+LocateItems -- Yes --> BrowseAisles
+AskStaff --> BrowseAisles
+BrowseAisles --> SelectProduct
+SelectProduct --> CheckQuality
+CheckQuality -- No --> CompareOptions
+CheckQuality -- Yes --> AddToCart
+CompareOptions --> AddToCart
+AddToCart --> MoreItems
+MoreItems -- Yes --> BrowseAisles
+MoreItems -- No --> ViewPets
+
+subgraph Checkout and Exit
+ProceedCheckout[ProceedCheckout]
+WaitLine{WaitLine}
+WaitPatiently[WaitPatiently]
+QuickCheckout[[QuickCheckout]]
+ScanItems[/ScanItems/]
+ApplyLoyalty[/ApplyLoyalty/]
+ProcessPayment{ProcessPayment}
+RetryPayment[RetryPayment]
+ReceiveReceipt[/ReceiveReceipt/]
+PackItems[PackItems]
+ExitStore[ExitStore]
+end
+
+ViewPets --> ProceedCheckout
+ProceedCheckout --> WaitLine
+WaitLine -- Yes --> WaitPatiently
+WaitLine -- No --> QuickCheckout
+WaitPatiently --> ScanItems
+QuickCheckout --> ScanItems
+ScanItems --> InventoryDB
+ScanItems --> ApplyLoyalty
+ApplyLoyalty --> LoyaltyDB
+ApplyLoyalty --> ProcessPayment
+ProcessPayment -- No --> RetryPayment
+ProcessPayment -- Yes --> ReceiveReceipt
+RetryPayment --> ProcessPayment
+ReceiveReceipt --> PackItems
+PackItems --> ExitStore
+ExitStore --> End

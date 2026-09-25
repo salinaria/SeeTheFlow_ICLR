@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept input values for `a` and `p`"/]
+    B --> C{"Check if `a` is equal to 0"}
+    C -->|"Yes"| D[/"Return `True`, 0 is a square modulo any number"/]
+    D --> Z(["End"])
+    C -->|"No"| E["Calculate `p1` as `p` divided by 2"]
+    E --> F["Calculate `p2` as `a`^`p1` modulo `p`"]
+    F --> G{"Check if `p2` is equal to 1"}
+    G -->|"Yes"| H[/"Return `True`, `a` is a square modulo `p`"/]
+    G -->|"No"| I[/"Return `False`, `a` is not a square modulo `p`"/]
+    H --> Z
+    I --> Z

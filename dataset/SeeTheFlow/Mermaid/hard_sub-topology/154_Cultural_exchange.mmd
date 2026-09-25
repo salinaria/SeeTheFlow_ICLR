@@ -1,0 +1,112 @@
+flowchart TD
+
+Start([Start])
+GlobalDrivers[GlobalDrivers]
+PolicyTrigger{PolicyTrigger}
+CulturalDB[(CulturalDB)]
+FundingDB[(FundingDB)]
+PublicPortal[/PublicPortal/]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> GlobalDrivers
+GlobalDrivers --> PolicyTrigger
+PolicyTrigger -- Yes --> CulturalDB
+PolicyTrigger -- No --> EmptyEnd
+CulturalDB --> PublicPortal
+FundingDB --> PublicPortal
+
+subgraph Preparation Phase
+NeedsAssessment[NeedsAssessment]
+StakeholderMap[StakeholderMap]
+PartnerSearch[PartnerSearch]
+PartnerDB[(PartnerDB)]
+InitialOutreach[InitialOutreach]
+InterestCheck{InterestCheck}
+DefineObjectives[DefineObjectives]
+DraftAgreement[DraftAgreement]
+LegalReview[[LegalReview]]
+ApprovalGate{ApprovalGate}
+BudgetPlan[BudgetPlan]
+FundingRequest[/FundingRequest/]
+FundingDecision{FundingDecision}
+LogisticsPlan[LogisticsPlan]
+RiskAssessment[RiskAssessment]
+CommsPlan[CommsPlan]
+end
+
+CulturalDB --> NeedsAssessment
+NeedsAssessment --> StakeholderMap
+StakeholderMap --> PartnerSearch
+PartnerSearch --> PartnerDB
+PartnerDB --> InitialOutreach
+InitialOutreach --> InterestCheck
+InterestCheck -- Yes --> DefineObjectives
+InterestCheck -- No --> PartnerSearch
+DefineObjectives --> DraftAgreement
+DraftAgreement --> LegalReview
+LegalReview --> ApprovalGate
+ApprovalGate -- Approved --> BudgetPlan
+ApprovalGate -- Revisions required --> DraftAgreement
+BudgetPlan --> FundingRequest
+FundingRequest --> FundingDecision
+FundingDecision -- Approved --> LogisticsPlan
+FundingDecision -- Rejected --> BudgetPlan
+LogisticsPlan --> RiskAssessment
+RiskAssessment --> CommsPlan
+
+subgraph Exchange Implementation
+ParticipantSelection[ParticipantSelection]
+OrientationSession[OrientationSession]
+CulturalTraining[[CulturalTraining]]
+TravelExecution[TravelExecution]
+OpeningEvent[OpeningEvent]
+Workshops[Workshops]
+CommunityEngagement[CommunityEngagement]
+PerformanceShowcase[PerformanceShowcase]
+FeedbackCollection[/FeedbackCollection/]
+IssueCheck{IssueCheck}
+ConflictResolution[ConflictResolution]
+MediaCoverage[MediaCoverage]
+end
+
+CommsPlan --> ParticipantSelection
+ParticipantSelection --> OrientationSession
+OrientationSession --> CulturalTraining
+CulturalTraining --> TravelExecution
+TravelExecution --> OpeningEvent
+OpeningEvent --> Workshops
+Workshops --> CommunityEngagement
+CommunityEngagement --> PerformanceShowcase
+PerformanceShowcase --> FeedbackCollection
+FeedbackCollection --> IssueCheck
+IssueCheck -- Yes --> ConflictResolution
+IssueCheck -- No --> MediaCoverage
+ConflictResolution --> MediaCoverage
+
+subgraph Evaluation and Continuity
+DataAnalysis[DataAnalysis]
+ImpactMetrics[(ImpactMetrics)]
+ImpactReview{ImpactReview}
+ReportDraft[ReportDraft]
+ShareResults[/ShareResults/]
+LessonsLearned[LessonsLearned]
+FuturePlanning[FuturePlanning]
+PartnershipRenewal{PartnershipRenewal}
+ArchiveRecords[(ArchiveRecords)]
+end
+
+MediaCoverage --> DataAnalysis
+FeedbackCollection --> DataAnalysis
+DataAnalysis --> ImpactMetrics
+ImpactMetrics --> ImpactReview
+ImpactReview -- Yes --> ReportDraft
+ImpactReview -- No --> LessonsLearned
+ReportDraft --> ShareResults
+ShareResults --> LessonsLearned
+LessonsLearned --> FuturePlanning
+FuturePlanning --> PartnershipRenewal
+PartnershipRenewal -- Renew --> NeedsAssessment
+PartnershipRenewal -- Close --> ArchiveRecords
+ArchiveRecords --> End
+End --> EmptyEnd

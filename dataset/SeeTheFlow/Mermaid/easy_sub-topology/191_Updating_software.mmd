@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+Notify[/Notify/]
+DB[(DB)]
+End([End])
+Abort([Abort])
+Archive[(Archive)]
+
+Start --> Notify
+Notify -- User confirms --> CheckVersion
+Notify -- User postpones --> Abort
+
+subgraph Preparation Phase
+    CheckVersion[CheckVersion]
+    Eligible{Eligible}
+    CheckResources[CheckResources]
+    Backup[[Backup]]
+    BackupStatus{BackupStatus}
+end
+
+CheckVersion --> Eligible
+Eligible -- No --> Abort
+Eligible -- Yes --> CheckResources
+CheckResources --> Backup
+Backup --> BackupStatus
+BackupStatus -- Failure --> Abort
+BackupStatus -- Success --> Archive
+
+subgraph Download and Installation
+    FetchPackage[/FetchPackage/]
+    ValidatePackage[ValidatePackage]
+    Valid{Valid}
+    InstallUpdate[[InstallUpdate]]
+    InstallStatus{InstallStatus}
+end
+
+Archive --> FetchPackage
+FetchPackage --> ValidatePackage
+ValidatePackage --> Valid
+Valid -- No --> Abort
+Valid -- Yes --> InstallUpdate
+InstallUpdate --> InstallStatus
+InstallStatus -- Error --> Rollback
+InstallStatus -- Success --> RestartService
+
+subgraph Post-Update Activities
+    RestartService[RestartService]
+    RunTests[[RunTests]]
+    TestResult{TestResult}
+    LogUpdate[/LogUpdate/]
+end
+
+RestartService --> RunTests
+RunTests --> TestResult
+TestResult -- No --> Rollback
+TestResult -- Yes --> LogUpdate
+LogUpdate --> End
+
+Rollback[[Rollback]]
+Rollback --> Archive
+Rollback -- Restored --> Abort
+
+DB --> FetchPackage

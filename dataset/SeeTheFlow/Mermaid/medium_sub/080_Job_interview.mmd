@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Job Opening Identified])
+End([Position Filled])
+EmptyEnd([ ])
+
+Trigger[/Hiring request submitted by department/]
+HRDB[(Applicant Tracking System Database)]
+
+Start --> Trigger
+Trigger --> HRDB
+HRDB --> ReviewNeed{Is hiring approved?}
+ReviewNeed -- No --> EmptyEnd
+ReviewNeed -- Yes --> DefineRole
+
+subgraph Preparation Phase
+    DefineRole[Define job requirements and expectations]
+    CreateJD[Draft job description]
+    ApproveJD{Is job description approved?}
+    PostJob[/Publish job posting on platforms/]
+    ReceiveApps[/Collect applications from candidates/]
+    ScreenResumes[Screen resumes against criteria]
+    Qualified{Meets minimum qualifications?}
+    Shortlist[Create shortlist of candidates]
+end
+
+DefineRole --> CreateJD
+CreateJD --> ApproveJD
+ApproveJD -- Revise --> CreateJD
+ApproveJD -- Approved --> PostJob
+PostJob --> ReceiveApps
+ReceiveApps --> ScreenResumes
+ScreenResumes --> Qualified
+Qualified -- No --> RejectNotice
+Qualified -- Yes --> Shortlist
+
+RejectNotice[Send rejection email]
+RejectNotice --> HRDB
+
+subgraph Interview Phase
+    ScheduleInterview[Arrange interview schedule]
+    ConfirmAvailability{Candidate confirms availability?}
+    ConductInterview[[Panel Interview Session]]
+    AssessSkills[Evaluate technical and soft skills]
+    CulturalFit{Is there cultural alignment?}
+    SecondRound{Is second interview required?}
+    ConductSecond[[Technical or Managerial Interview]]
+    FinalEvaluation[Consolidate interviewer feedback]
+end
+
+Shortlist --> ScheduleInterview
+ScheduleInterview --> ConfirmAvailability
+ConfirmAvailability -- No --> Reschedule[Propose new time slot]
+Reschedule --> ConfirmAvailability
+ConfirmAvailability -- Yes --> ConductInterview
+ConductInterview --> AssessSkills
+AssessSkills --> CulturalFit
+CulturalFit -- No --> RejectAfterInterview[Notify candidate of rejection]
+CulturalFit -- Yes --> SecondRound
+SecondRound -- Yes --> ConductSecond
+SecondRound -- No --> FinalEvaluation
+ConductSecond --> FinalEvaluation
+
+subgraph Decision and Offer Phase
+    HiringDecision{Select this candidate?}
+    ReferenceCheck[/Conduct reference checks/]
+    ReferencesOK{Are references satisfactory?}
+    PrepareOffer[Prepare compensation package]
+    SendOffer[/Send formal offer letter/]
+    OfferAccepted{Offer accepted?}
+    NegotiateTerms[Discuss and adjust offer terms]
+    Onboard[[Initiate onboarding process]]
+end
+
+FinalEvaluation --> HiringDecision
+HiringDecision -- No --> RejectAfterInterview
+HiringDecision -- Yes --> ReferenceCheck
+ReferenceCheck --> ReferencesOK
+ReferencesOK -- No --> HiringDecision
+ReferencesOK -- Yes --> PrepareOffer
+PrepareOffer --> SendOffer
+SendOffer --> OfferAccepted
+OfferAccepted -- No --> NegotiateTerms
+NegotiateTerms --> OfferAccepted
+OfferAccepted -- Yes --> Onboard
+Onboard --> HRDB
+Onboard --> End
+RejectAfterInterview --> HRDB

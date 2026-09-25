@@ -1,0 +1,94 @@
+flowchart TD
+Start([Stadiums])
+T1([ ])
+Plan[Define competition vision and objectives]
+Budget[Budget Planning]
+Sponsors[/Collect sponsorship proposals/]
+SponsorDB[(Sponsor Records)]
+ApproveBudget{Budget approved?}
+SecureVenue[Secure suitable indoor arena]
+VenueDB[(Venue Database)]
+Schedule[Create match schedule and timelines]
+Announce[/Public announcement and invitations/]
+RegPortal[Open registration portal]
+PlayerDB[(Player Database)]
+Eligibility{Players eligible?}
+ConfirmEntry[Confirm player entries]
+RejectEntry[Notify rejection with reasons]
+DrawSeeding[[Conduct seeding and draw procedure]]
+PublishDraw[/Publish official draw sheets/]
+UmpireAssign[Assign certified umpires]
+EquipmentCheck[Inspect rackets and shuttlecocks]
+CourtSetup[Prepare courts and branding]
+MedicalPrep[Arrange medical and safety teams]
+Briefing[Conduct technical meeting with teams]
+MatchReady{All courts ready?}
+ConductMatch[Run scheduled matches]
+ScoreIO[/Record live scores/]
+UpdateBracket[Update tournament bracket]
+Injury{Player injured?}
+MedicalAssist[Provide medical assistance]
+ResumeMatch[Resume suspended match]
+WalkoverProcess[Process walkover decision]
+UpdateRankingDB[(Ranking Database)]
+AntiDoping[Perform anti-doping tests]
+DopingResult{Test result negative?}
+DisciplinaryPanel[[Review case and decide sanctions]]
+AwardCeremony[Host award ceremony]
+MediaCoverage[/Distribute media releases and highlights/]
+FeedbackIO[/Collect stakeholder feedback/]
+AnalyzeReport[[Analyze performance and financial report]]
+ArchiveDB[(Event Archive)]
+CloseEvent[Formally close competition]
+T2([ ])
+End([Stadiums])
+
+Start --> T1
+T1 --> Plan
+Plan --> Budget
+Budget --> Sponsors
+Sponsors --> SponsorDB
+SponsorDB --> ApproveBudget
+ApproveBudget -- Yes --> SecureVenue
+ApproveBudget -- No --> Budget
+SecureVenue --> VenueDB
+VenueDB --> Schedule
+Schedule --> Announce
+Announce --> RegPortal
+RegPortal --> PlayerDB
+PlayerDB --> Eligibility
+Eligibility -- Yes --> ConfirmEntry
+Eligibility -- No --> RejectEntry
+ConfirmEntry --> DrawSeeding
+RejectEntry --> RegPortal
+DrawSeeding --> PublishDraw
+PublishDraw --> UmpireAssign
+UmpireAssign --> EquipmentCheck
+EquipmentCheck --> CourtSetup
+CourtSetup --> MedicalPrep
+MedicalPrep --> Briefing
+Briefing --> MatchReady
+MatchReady -- Yes --> ConductMatch
+MatchReady -- No --> CourtSetup
+ConductMatch --> ScoreIO
+ScoreIO --> UpdateBracket
+UpdateBracket --> Injury
+Injury -- No --> AntiDoping
+Injury -- Yes --> MedicalAssist
+MedicalAssist --> ResumeMatch
+ResumeMatch -- Fit to play --> ConductMatch
+ResumeMatch -- Not fit --> WalkoverProcess
+WalkoverProcess --> UpdateBracket
+UpdateBracket --> UpdateRankingDB
+AntiDoping --> DopingResult
+DopingResult -- Yes --> AwardCeremony
+DopingResult -- No --> DisciplinaryPanel
+DisciplinaryPanel --> UpdateRankingDB
+UpdateRankingDB --> AwardCeremony
+AwardCeremony --> MediaCoverage
+MediaCoverage --> FeedbackIO
+FeedbackIO --> AnalyzeReport
+AnalyzeReport --> ArchiveDB
+ArchiveDB --> CloseEvent
+CloseEvent --> T2
+T2 --> End

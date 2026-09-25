@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+EmptyEnd([EmptyEnd])
+
+BudgetDB[(BudgetDB)]
+InventoryDB[(InventoryDB)]
+OrderDB[(OrderDB)]
+
+Start --> CheckNeed
+CheckNeed[CheckNeed] --> CreateList
+CreateList[CreateList]
+CreateList --> ReviewBudget
+ReviewBudget -->|e| BudgetCheck
+BudgetCheck{BudgetCheck}
+BudgetCheck -- No --> AdjustBudget
+BudgetCheck -- Yes --> ChooseStore
+
+AdjustBudget[AdjustBudget] --> ReviewBudget
+
+subgraph Planning Phase
+ChooseStore[ChooseStore]
+ResearchOptions[/ResearchOptions/]
+ApplyCoupons[ApplyCoupons]
+EstimateTotal[EstimateTotal]
+DecisionShop{DecisionShop}
+ChooseStore --> ResearchOptions
+ResearchOptions --> ApplyCoupons
+ApplyCoupons --> EstimateTotal
+EstimateTotal --> DecisionShop
+end
+
+DecisionShop -- Online --> BrowseOnline
+DecisionShop -- In-store --> VisitStore
+
+subgraph Online Shopping
+BrowseOnline[BrowseOnline]
+SearchItems[[SearchItems]]
+CheckStockOnline{CheckStockOnline}
+AddToCart[AddToCart]
+RemoveItem[RemoveItem]
+CartReview[CartReview]
+ProceedCheckout[ProceedCheckout]
+BrowseOnline --> SearchItems
+SearchItems --> CheckStockOnline
+CheckStockOnline -- Yes --> AddToCart
+CheckStockOnline -- No --> RemoveItem
+RemoveItem --> BrowseOnline
+AddToCart --> CartReview
+CartReview --> ProceedCheckout
+end
+
+subgraph In-Store Shopping
+VisitStore[VisitStore]
+GetCart[GetCart]
+LocateSection[[LocateSection]]
+CheckShelf{CheckShelf}
+AskStaff[/AskStaff/]
+AddPhysicalItem[AddPhysicalItem]
+VisitStore --> GetCart
+GetCart --> LocateSection
+LocateSection --> CheckShelf
+CheckShelf -- Yes --> AddPhysicalItem
+CheckShelf -- No --> AskStaff
+AskStaff --> CheckShelf
+AddPhysicalItem --> ProceedCheckout
+end
+
+ProceedCheckout --> VerifyCart
+VerifyCart[VerifyCart]
+VerifyCart -->|e| OrderDB
+VerifyCart --> SelectPayment
+SelectPayment[/SelectPayment/]
+SelectPayment --> PaymentProcess
+PaymentProcess[[PaymentProcess]]
+PaymentProcess -->|e| PaymentApproved
+PaymentProcess -->|e| PaymentFailed
+
+PaymentApproved{PaymentApproved}
+PaymentApproved -- Yes --> UpdateInventory
+PaymentApproved -- No --> PaymentFailed
+
+PaymentFailed[PaymentFailed] -->|e| SelectPayment
+PaymentFailed -->|e| Abort
+
+UpdateInventory[UpdateInventory] --> InventoryDB
+UpdateInventory --> GenerateReceipt
+GenerateReceipt[/GenerateReceipt/]
+GenerateReceipt --> OrderDB
+GenerateReceipt --> End
+
+Abort --> EmptyEnd
+End --> EmptyEnd

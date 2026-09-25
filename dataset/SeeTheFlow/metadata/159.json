@@ -1,0 +1,72 @@
+{
+  "index": 159,
+  "context": "Souvenir shopping",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Souvenir Shopping]) \nB[Define budget and recipient preferences]\nC[/Collect travel memories and themes/]\nD{Clear purpose identified?}\nE[Browse local markets and official stores]\nF[[Research popular souvenir items]]\nG[(Customer Preferences Database)]\nH{Item matches budget?}\nI[Compare quality and authenticity]\nJ{Authentic product?}\nK[/Request price negotiation or discount/]\nL{Discount approved?}\nM[Proceed to payment]\nN[/Select payment method/]\nO[(Transaction Records)]\nP{Payment successful?}\nQ[Collect and verify packaged souvenir]\nR([End Shopping Experience])\nS([ ])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> F\nF --> G\nG --> E\nE --> H\nH -- No --> E\nH -- Yes --> I\nI --> J\nJ -- No --> E\nJ -- Yes --> K\nK --> L\nL -- Approved --> M\nL -- Rejected --> E\nM --> N\nN --> O\nO --> P\nP -- Success --> Q\nP -- Failure --> N\nQ --> R\nR --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Souvenir Shopping])\nEnd([Shopping Complete])\nAbort([ ])\nCustomerDB[(Customer Preferences DB)]\n\nStart --> Need{Define purpose and budget?}\nNeed -- Clear --> Research\nNeed -- Not clear --> Clarify[Clarify recipient, budget, and occasion]\nClarify --> Research\n\nsubgraph Planning and Research\nResearch[Research destination specialties]\nSources[/Browse travel blogs and reviews/]\nBudgetCheck{Within budget range?}\nShortlist[Create shortlist of items]\nResearch --> Sources\nSources --> BudgetCheck\nBudgetCheck -- Yes --> Shortlist\nBudgetCheck -- No --> Research\nend\n\nShortlist --> StoreSelect\n\nsubgraph Store Selection\nStoreSelect[Identify reputable stores]\nCompare{Compare price and quality?}\nVisitStore[Visit physical shop or online store]\nStoreDB[(Store Inventory DB)]\nStoreSelect --> Compare\nCompare -- Best option found --> VisitStore\nCompare -- Unsure --> StoreSelect\nVisitStore --> StoreDB\nend\n\nStoreDB --> Evaluate\n\nsubgraph Product Evaluation\nEvaluate[Inspect product quality and authenticity]\nAuthentic{Authentic and well-made?}\nCheckReviews[/Check ratings or ask locals/]\nNegotiate[[Negotiate price if applicable]]\nEvaluate --> Authentic\nAuthentic -- Yes --> Negotiate\nAuthentic -- No --> CheckReviews\nCheckReviews --> Evaluate\nend\n\nNegotiate -- Agreed --> Payment\nNegotiate -- Declined --> VisitStore\n\nPayment[/Process payment/]\nPaymentMethod{Preferred payment method available?}\nReceipt[/Issue receipt and warranty/]\nWrap[Request gift wrapping]\nFeedback[[Record purchase in travel log]]\n\nPayment --> PaymentMethod\nPaymentMethod -- Yes --> Receipt\nPaymentMethod -- No --> Abort\nReceipt --> Wrap\nWrap --> Feedback\nFeedback --> CustomerDB\nCustomerDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Souvenir Shopping])\n    B[Define budget and recipient list]\n    C[/Capture traveler preferences/]\n    D[Research destination specialties online]\n    E[(Product Catalog Database)]\n    F{Traveling domestically or abroad?}\n    G[Check customs regulations]\n    H[Review baggage allowance]\n    I{Need currency exchange?}\n    J[/Exchange currency/]\n    K[Visit local market district]\n    L[Browse airport duty free shops]\n    M[[Compare prices across stores]] \n    N{Item within budget?}\n    O[Negotiate price]\n    P{Discount accepted?}\n    Q[Select preferred item]\n    R[Continue browsing alternatives]\n    S[/Inspect product quality/]\n    T{Authentic and undamaged?}\n    U[Request authenticity certificate]\n    V[(Inventory System)]\n    W[Proceed to checkout]\n    X[/Process payment/]\n    Y{Payment approved?}\n    Z[Receive receipt and warranty]\n    AA[Arrange gift wrapping]\n    AB[Pack item securely in luggage]\n    AC{Declare at customs?}\n    AD[/Submit customs declaration/]\n    AE([ ])\n    AF([End Shopping Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- Domestic --> H\n    F -- International --> G\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> K\n    J --> K\n    K --> M\n    H -- At airport --> L\n    L --> M\n    M --> N\n    N -- Yes --> Q\n    N -- No --> O\n    O --> P\n    P -- Approved --> Q\n    P -- Rejected --> R\n    R --> M\n    Q --> S\n    S --> T\n    T -- Valid --> U\n    T -- Damaged --> R\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y -- Success --> Z\n    Y -- Failure --> X\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC -- Required --> AD\n    AC -- Not Required --> AE\n    AD --> AE\n    AE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Start Souvenir Shopping])\nEND([End Experience])\nEXIT([ ])\nDB1[(Inventory Database)]\nDB2[(Customer Preferences DB)]\nPAYMENT_SYS[[Payment Gateway]]\nSHIPPING_SYS[[Shipping Service API]]\n\nSTART --> BROWSE_TRIGGER\nBROWSE_TRIGGER[Enter shop or open online store] --> NEED_DECISION\nNEED_DECISION{Looking for specific item?}\nNEED_DECISION -- Yes --> SEARCH\nNEED_DECISION -- No --> EXPLORE\n\n%% Research and Selection Phase\nsubgraph Research and Selection\nSEARCH[Search souvenirs by keyword]\nEXPLORE[Browse themed collections]\nFILTER[/Apply filters: price, category, location/]\nVIEW_ITEM[View product details]\nCHECK_STOCK{Item in stock?}\nCOMPARE[Compare options]\nREAD_REVIEWS[/Read customer reviews/]\nSAVE_WISHLIST[Save to wishlist]\nDB_LOOKUP[[Retrieve item data]]\nend\n\nSEARCH --> FILTER\nEXPLORE --> FILTER\nFILTER --> VIEW_ITEM\nVIEW_ITEM --> DB_LOOKUP\nDB_LOOKUP --> DB1\nDB_LOOKUP --> CHECK_STOCK\nCHECK_STOCK -- No --> EXPLORE\nCHECK_STOCK -- Yes --> COMPARE\nCOMPARE --> READ_REVIEWS\nREAD_REVIEWS --> SAVE_WISHLIST\nSAVE_WISHLIST --> CART_DECISION\n\n%% Cart and Customization Phase\nsubgraph Cart and Customization\nCART_DECISION{Add item to cart?}\nADD_CART[Add to cart]\nCUSTOMIZE{Customization required?}\nENGRAVE[/Enter custom text or options/]\nUPDATE_PRICE[Recalculate total price]\nVIEW_CART[Review cart summary]\nREMOVE_ITEM[Remove unwanted items]\nCONTINUE_SHOP{Continue shopping?}\nend\n\nCART_DECISION -- Yes --> ADD_CART\nCART_DECISION -- No --> EXPLORE\nADD_CART --> CUSTOMIZE\nCUSTOMIZE -- Yes --> ENGRAVE\nCUSTOMIZE -- No --> VIEW_CART\nENGRAVE --> UPDATE_PRICE\nUPDATE_PRICE --> VIEW_CART\nVIEW_CART --> REMOVE_ITEM\nREMOVE_ITEM --> VIEW_CART\nVIEW_CART --> CONTINUE_SHOP\nCONTINUE_SHOP -- Yes --> EXPLORE\nCONTINUE_SHOP -- No --> CHECKOUT\n\n%% Checkout and Fulfillment Phase\nsubgraph Checkout and Fulfillment\nCHECKOUT[Proceed to checkout]\nENTER_INFO[/Enter shipping and contact details/]\nVALIDATE_INFO{Information valid?}\nSELECT_PAYMENT[/Choose payment method/]\nPROCESS_PAYMENT[Process transaction]\nPAYMENT_STATUS{Payment successful?}\nGENERATE_RECEIPT[[Generate receipt]]\nARRANGE_SHIPPING[Arrange packaging and shipment]\nSEND_CONFIRM[/Send confirmation email/]\nend\n\nCHECKOUT --> ENTER_INFO\nENTER_INFO --> VALIDATE_INFO\nVALIDATE_INFO -- No --> ENTER_INFO\nVALIDATE_INFO -- Yes --> SELECT_PAYMENT\nSELECT_PAYMENT --> PROCESS_PAYMENT\nPROCESS_PAYMENT --> PAYMENT_SYS\nPROCESS_PAYMENT --> PAYMENT_STATUS\nPAYMENT_STATUS -- Failed --> SELECT_PAYMENT\nPAYMENT_STATUS -- Success --> GENERATE_RECEIPT\nGENERATE_RECEIPT --> ARRANGE_SHIPPING\nARRANGE_SHIPPING --> SHIPPING_SYS\nARRANGE_SHIPPING --> SEND_CONFIRM\nSEND_CONFIRM --> END\nEND --> EXIT",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Souvenir Shopping])\n    B[Recognize need for souvenirs]\n    C[/Set budget and quantity/]\n    D[Budget Planning]\n    E{Is budget defined?}\n    F[Define spending limit]\n    G[Create shopping list]\n    H[(Gift Ideas Database)]\n    I[[Research Popular Souvenirs]]\n    J[/Browse travel blogs and reviews/]\n    K[Select preferred categories]\n    L{Local shop or airport store?}\n    M[Visit local market]\n    N[Go to airport shop]\n    O([ ])\n    P[Explore store layout]\n    Q[Identify authentic products]\n    R{Authenticity verified?}\n    S[Check materials and origin]\n    T[(Product Inventory)]\n    U[/Compare prices/]\n    V{Price within budget?}\n    W[Negotiate price]\n    X{Discount obtained?}\n    Y[Add item to cart]\n    Z[Search alternative product]\n    AA[Review return policy]\n    BB{Return policy acceptable?}\n    CC[Proceed to checkout]\n    DD[/Choose payment method/]\n    EE{Payment approved?}\n    FF[(Payment System)]\n    GG[[Process Transaction]]\n    HH[Receive receipt]\n    II[/Request gift wrapping/]\n    JJ{Need additional items?}\n    KK[Continue browsing]\n    LL[Track expenses]\n    MM[(Expense Log)]\n    NN[Pack souvenirs securely]\n    OO([End Shopping])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    E -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- Local --> M\n    L -- Airport --> N\n    M --> O\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> S\n    S --> T\n    T --> Q\n    R -- Yes --> U\n    U --> V\n    V -- No --> W\n    W --> X\n    X -- Yes --> Y\n    X -- No --> Z\n    Z --> U\n    V -- Yes --> Y\n    Y --> AA\n    AA --> BB\n    BB -- No --> Z\n    BB -- Yes --> CC\n    CC --> DD\n    DD --> EE\n    EE -- No --> FF\n    FF --> GG\n    GG --> EE\n    EE -- Yes --> HH\n    HH --> II\n    II --> JJ\n    JJ -- Yes --> KK\n    KK --> P\n    JJ -- No --> LL\n    LL --> MM\n    MM --> NN\n    NN --> OO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 48,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Start Souvenir Shopping])\nEND([Shopping Complete])\nABORT([Exit Without Purchase])\nDB[(Inventory Database)]\nPAYDB[(Payment Records)]\nFEEDBACKDB[(Customer Feedback Store)]\nEMPTY([ ])\n\nSTART --> NEED\nNEED[Recognize need for souvenirs after trip]\nNEED --> BUDGET\n\n%% Phase 1: Planning and Research\nsubgraph Planning and Research\n    BUDGET[Set overall budget]\n    LIST[Create souvenir list]\n    RESEARCH[Research local specialties and popular items]\n    SRC[/Browse travel blogs and forums/]\n    ASK[/Ask friends for recommendations/]\n    DECIDEONLINE{Shop online or in-store?}\n    CHECKTIME{Is there enough time before departure?}\n    PRIORITY[Prioritize recipients]\n    COMPARE[Compare price ranges]\nend\n\nBUDGET --> LIST\nLIST --> PRIORITY\nPRIORITY --> RESEARCH\nRESEARCH --> SRC\nRESEARCH --> ASK\nSRC --> COMPARE\nASK --> COMPARE\nCOMPARE --> DECIDEONLINE\nDECIDEONLINE -- Online --> CHECKTIME\nDECIDEONLINE -- In-Store --> STORESEARCH\nCHECKTIME -- Enough time --> ONLINEFLOW\nCHECKTIME -- Not enough time --> STORESEARCH\n\n%% Phase 2: Store or Online Selection\nsubgraph Store and Online Selection\n    STORESEARCH[Search nearby souvenir shops]\n    MAP[/Check maps and store hours/]\n    VISIT[Visit selected store]\n    ONLINEFLOW[[Online Ordering Process]]\n    SEARCHITEM[Search for specific items]\n    FILTER[Apply filters for price and rating]\n    AVAIL{Item available?}\n    ALT[Look for alternative item]\n    INSPECT[Inspect product quality]\n    AUTH{Authentic and good quality?}\n    PRICECHECK{Within budget?}\n    REVIEW[/Read customer reviews/]\n    SELECT[Add item to cart]\nend\n\nSTORESEARCH --> MAP\nMAP --> VISIT\nVISIT --> SEARCHITEM\nONLINEFLOW --> SEARCHITEM\nSEARCHITEM --> FILTER\nFILTER --> AVAIL\nAVAIL -- No --> ALT\nALT --> SEARCHITEM\nAVAIL -- Yes --> REVIEW\nREVIEW --> INSPECT\nINSPECT --> AUTH\nAUTH -- No --> ALT\nAUTH -- Yes --> PRICECHECK\nPRICECHECK -- Over budget --> ALT\nPRICECHECK -- Acceptable --> SELECT\nSELECT --> DB\nDB --> STOCK{Stock confirmed?}\nSTOCK -- No --> ALT\nSTOCK -- Yes --> CHECKOUT\n\n%% Phase 3: Checkout and Payment\nsubgraph Checkout and Payment\n    CHECKOUT[Proceed to checkout]\n    INFO[/Enter shipping or billing details/]\n    GIFT{Gift wrap required?}\n    WRAP[Add gift wrapping service]\n    PAYMENTMETHOD{Select payment method}\n    PAY[Process payment]\n    CONFIRM{Payment successful?}\n    RECEIPT[/Generate receipt/]\n    SHIP{Ship to home address?}\n    DELIVERY[Arrange delivery]\n    PICKUP[Prepare in-store pickup]\nend\n\nCHECKOUT --> INFO\nINFO --> GIFT\nGIFT -- Yes --> WRAP\nGIFT -- No --> PAYMENTMETHOD\nWRAP --> PAYMENTMETHOD\nPAYMENTMETHOD --> PAY\nPAY --> PAYDB\nPAYDB --> CONFIRM\nCONFIRM -- Failed --> PAYMENTMETHOD\nCONFIRM -- Success --> RECEIPT\nRECEIPT --> SHIP\nSHIP -- Yes --> DELIVERY\nSHIP -- No --> PICKUP\nDELIVERY --> COMPLETE\nPICKUP --> COMPLETE\n\n%% Phase 4: Completion and Feedback\nsubgraph Completion and Feedback\n    COMPLETE[Receive or collect souvenirs]\n    SATISFY{Satisfied with purchase?}\n    RETURN[Initiate return or exchange]\n    REFUND[Process refund]\n    REVIEWPOST[/Leave store review/]\nend\n\nCOMPLETE --> SATISFY\nSATISFY -- No --> RETURN\nRETURN --> REFUND\nREFUND --> PAYDB\nSATISFY -- Yes --> REVIEWPOST\nREVIEWPOST --> FEEDBACKDB\nFEEDBACKDB --> END\nRETURN --> ABORT\nEND --> EMPTY\nABORT --> EMPTY",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 58,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

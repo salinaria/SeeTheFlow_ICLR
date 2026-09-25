@@ -1,0 +1,72 @@
+{
+  "index": 29,
+  "context": "Playing with pets",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Play Session])\n    B[/Observe pet body language and energy levels/]\n    C{Is the pet receptive to interaction?}\n    D[[Perform quick health and safety check]]\n    E{Any signs of discomfort or illness?}\n    F[Select appropriate toy or activity]\n    G[(Toy Inventory)]\n    H[Choose a safe play environment]\n    I{Is the environment secure and hazard-free?}\n    J[Prepare the play space]\n    K([ ])\n    L[Invite the pet to engage]\n    M{Is the pet interested?}\n    N[Engage in interactive play]\n    O[Monitor behavior and energy levels]\n    P{Is the pet overstimulated?}\n    Q[Pause for calming break]\n    R[/Provide water and hydration check/]\n    S{Resume play?}\n    T[Conclude play session positively]\n    U[(Activity Log)]\n    V([End Session])\n\n    A --> B\n    B --> C\n    C -- Yes --> D\n    C -- No --> T\n    D --> E\n    E -- Healthy --> F\n    E -- Issue detected --> T\n    F --> G\n    G --> H\n    H --> I\n    I -- Safe --> J\n    I -- Unsafe --> H\n    J --> K\n    K --> L\n    L --> M\n    M -- Interested --> N\n    M -- Not interested --> T\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> R\n    Q --> R\n    R --> S\n    S -- Resume --> N\n    S -- End play --> T\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Play Session])\nPetProfile[(Pet Profile Database)]\nEnd([End Play Session])\nTransition([ ])\n\nStart --> CheckTime\nCheckTime{Is this a good time to play?}\nCheckTime -- No --> End\nCheckTime -- Yes --> SelectToy\n\nSelectToy[/Choose toy or activity/]\nSelectToy --> PetProfile\nPetProfile --> PrepareArea\n\nsubgraph Preparation Phase\n    PrepareArea[Prepare safe play area]\n    RemoveHazards[Remove dangerous objects]\n    EnergyCheck{Pet energy level sufficient?}\n    QuickCare[[Provide water or short rest]]\nend\n\nPrepareArea --> RemoveHazards\nRemoveHazards --> EnergyCheck\nEnergyCheck -- Low energy --> QuickCare\nQuickCare --> Transition\nEnergyCheck -- Ready --> Transition\n\nTransition --> subgraphEngage\n\nsubgraphEngage[Engagement Phase]\n    InvitePlay[Invite pet with enthusiastic cues]\n    ObserveResponse{Does the pet respond positively?}\n    AdjustApproach[Change toy or tone]\n    StartGame[[Initiate selected game routine]]\n    MonitorBehavior[Monitor body language continuously]\nend\n\nTransition --> InvitePlay\nInvitePlay --> ObserveResponse\nObserveResponse -- No --> AdjustApproach\nAdjustApproach --> InvitePlay\nObserveResponse -- Yes --> StartGame\nStartGame --> MonitorBehavior\n\nMonitorBehavior --> OverstimulatedCheck\nOverstimulatedCheck{Signs of stress or fatigue?}\n\nOverstimulatedCheck -- Yes --> CalmDown\nOverstimulatedCheck -- No --> ContinueGame\n\nsubgraph Play Management\n    ContinueGame[Continue interactive play]\n    RewardPet[/Give praise or treats/]\n    CalmDown[Pause and calm the pet]\n    HydrationBreak[[Offer water break]]\nend\n\nContinueGame --> RewardPet\nRewardPet --> MonitorBehavior\nCalmDown --> HydrationBreak\nHydrationBreak --> EndDecision\n\nEndDecision{End session now?}\nEndDecision -- Resume --> ContinueGame\nEndDecision -- Finish --> CoolDown\n\nCoolDown[Gradually reduce activity]\nCoolDown --> StoreToys\nStoreToys[Clean and store toys properly]\nStoreToys --> UpdateLog\nUpdateLog[/Record session notes/]\nUpdateLog --> PetProfile\nPetProfile --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 30,
+        "subgraphs": 2,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Playing with Pets])\n    B([ ])\n    C[/Check available time and energy level/]\n    D{Enough time and energy?}\n    E[Adjust schedule or postpone playtime]\n    F[Select suitable pet]\n    G[/Observe pet mood and health/]\n    H{Pet appears healthy and responsive?}\n    I[Contact veterinarian if signs of illness appear]\n    J[(Pet Care Records)]\n    K[Choose appropriate toys]\n    L[/Gather toys and safety equipment/]\n    M{Environment safe for play?}\n    N[Remove hazards from the area]\n    O[[Prepare Play Area]]\n    P[Invite pet to engage in play]\n    Q{Pet interested in playing?}\n    R[Try different toy or interaction style]\n    S[Interactive play session begins]\n    T[Monitor pet behavior continuously]\n    U{Signs of stress or fatigue?}\n    V[Pause and allow pet to rest]\n    W[/Provide water and reassurance/]\n    X[Resume gentle play if appropriate]\n    Y[Cool-down activities and affection]\n    Z[[Clean and Store Equipment]]\n    AA[(Update Activity Log)]\n    AB([End Play Session])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    D -- Yes --> F\n    E --> AB\n    F --> G\n    G --> H\n    H -- No --> I\n    H -- Yes --> K\n    I --> J\n    J --> AB\n    K --> L\n    L --> M\n    M -- No --> N\n    M -- Yes --> O\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> R\n    Q -- Yes --> S\n    R --> S\n    S --> T\n    T --> U\n    U -- Yes --> V\n    U -- No --> Y\n    V --> W\n    W --> X\n    X -- Resume --> S\n    Y --> Z\n    Z --> AA\n    AA --> AB",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 32,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Playing with Pet])\nEnd([End Session])\nPause([ ])\nProfileDB[(Pet Profile Database)]\nHealthLog[(Health & Activity Log)]\n\nStart --> CheckWeather{Is the environment suitable?}\nCheckWeather -- No --> AdjustPlan[Adjust plan or move indoors]\nAdjustPlan --> Pause\nPause --> CheckWeather\nCheckWeather -- Yes --> ReviewProfile[/Review pet profile and preferences/]\nReviewProfile --> ProfileDB\nProfileDB --> PrepareArea\n\nsubgraph Preparation Phase\nPrepareArea[Prepare safe play area]\nRemoveHazards[Remove dangerous objects]\nSelectToys[Choose appropriate toys]\nSafetyCheck[[Run safety checklist]]\nGatherSupplies[/Gather water and treats/]\nConfirmEnergy{Is pet energy level adequate?}\nLowEnergy[Select calm interaction]\nHighEnergy[Select active game]\nPrepareArea --> RemoveHazards\nRemoveHazards --> SelectToys\nSelectToys --> SafetyCheck\nSafetyCheck --> GatherSupplies\nGatherSupplies --> ConfirmEnergy\nConfirmEnergy -- Low --> LowEnergy\nConfirmEnergy -- High --> HighEnergy\nend\n\nLowEnergy --> StartInteraction\nHighEnergy --> StartInteraction\n\nsubgraph Active Play Phase\nStartInteraction[Initiate interaction warmly]\nObserveBehavior[Observe pet body language]\nChooseGame{Type of game?}\nFetchGame[Play fetch]\nTugGame[Play tug]\nChaseGame[Encourage chase activity]\nTrainingDrill[[Short training drill]]\nHydrationBreak[/Offer water break/]\nMonitorStress{Signs of stress?}\nCalmPet[Use calming techniques]\nRewardPet[/Provide positive reinforcement/]\nStartInteraction --> ObserveBehavior\nObserveBehavior --> ChooseGame\nChooseGame -- Fetch --> FetchGame\nChooseGame -- Tug --> TugGame\nChooseGame -- Chase --> ChaseGame\nFetchGame --> MonitorStress\nTugGame --> MonitorStress\nChaseGame --> MonitorStress\nMonitorStress -- Yes --> CalmPet\nCalmPet --> HydrationBreak\nMonitorStress -- No --> RewardPet\nRewardPet --> TrainingDrill\nTrainingDrill --> HydrationBreak\nHydrationBreak --> ContinuePlay{Continue playing?}\nContinuePlay -- Yes --> ObserveBehavior\nContinuePlay -- No --> EndPlay\nend\n\nsubgraph Closing Phase\nEndPlay[Gradually slow down activity]\nCoolDown[Guide pet through cool-down]\nFinalCheck{Any injuries or issues?}\nLogActivity[/Record session details/]\nStoreToys[Clean and store toys]\nProvideAffection[Offer affection and praise]\nEndPlay --> CoolDown\nCoolDown --> FinalCheck\nFinalCheck -- Issue found --> LogActivity\nFinalCheck -- No issues --> StoreToys\nLogActivity --> HealthLog\nStoreToys --> ProvideAffection\nProvideAffection --> HealthLog\nend\n\nHealthLog --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Play Session])\n    B([ ])\n    C[Review today's schedule and commitments]\n    D[Check availability]\n    E{Owner available now?}\n    F[Reschedule playtime]\n    G([End Session])\n    H[Select pet]\n    I[Perform pet health check]\n    J{Healthy?}\n    K[Contact veterinarian]\n    L[Gather toys and equipment]\n    M[(Toy Inventory DB)]\n    N[Choose play location]\n    O{Indoor or outdoor?}\n    P[Prepare indoor area]\n    Q[Inspect outdoor area]\n    R[Check weather conditions]\n    S{Weather suitable?}\n    T[Set up water station]\n    U[Define training goals]\n    V[(Training Plan DB)]\n    W[[Initiate play routine]]\n    X[Monitor energy levels continuously]\n    Y{Energy level OK?}\n    Z[Offer short break]\n    AA[Hydration check]\n    AB[Provide fresh water]\n    AC[[Resume play activity]]\n    AD[Observe pet behavior]\n    AE{Unsafe behavior detected?}\n    AF[Apply corrective guidance]\n    AG[Reward positive behavior]\n    AH[/Capture photos or videos/]\n    AI[Store media files]\n    AJ[(Media Library DB)]\n    AK[Guide cool down routine]\n    AL[Inspect grooming needs]\n    AM[Clean up play area]\n    AN[Update play log]\n    AO[(Play Log DB)]\n    AP[Reflect on session outcomes]\n    AQ([ ])\n    AR([End Play Session])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    E -- Yes --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> G\n    J -- Yes --> L\n    L --> M\n    M -- Inventory confirmed --> N\n    N --> O\n    O -- Indoor --> P\n    O -- Outdoor --> Q\n    Q --> R\n    R --> S\n    S -- No --> P\n    S -- Yes --> T\n    P --> T\n    T --> U\n    U --> V\n    V -- Goals loaded --> W\n    W --> X\n    X --> Y\n    Y -- No --> Z\n    Z --> AA\n    Y -- Yes --> AD\n    AA --> AB\n    AB --> AC\n    AC -- Continue --> AD\n    AD --> AE\n    AE -- Yes --> AF\n    AF --> AG\n    AE -- No --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ -- Stored --> AK\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO -- Logged --> AP\n    AP --> AQ\n    AQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 48,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Start Playing Session])\nB[/Owner notices pet energy level/]\nC{Is the pet available?}\nD[(Pet Profile Database)]\nE([End Session])\nF([ ])\nG[/Log play activity details/]\nH[(Activity Records)]\n\nA --> B\nB --> C\nC -- No --> E\nC -- Yes --> I\nA --> D\nG --> H\n\nsubgraph Preparation Phase\nI[Approach the pet calmly]\nJ{Does the pet seem interested?}\nK[Select appropriate toy]\nL[/Check safety of environment/]\nM{Any hazards detected?}\nN[Remove dangerous objects]\nO[[Sanitize Play Area]]\nP([ ])\nQ[Wash hands before play]\nR[Gather treats for rewards]\n\nI --> J\nJ -- No --> E\nJ -- Yes --> K\nK --> L\nL --> M\nM -- Yes --> N\nM -- No --> O\nN --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nend\n\nsubgraph Engagement Phase\nS[Initiate interactive play]\nT{Is the pet responding actively?}\nU[Encourage with positive voice]\nV[Demonstrate toy movement]\nW[[Reward Good Behavior]]\nX[/Offer treat as reinforcement/]\nY{Is the pet overstimulated?}\nZ[Pause briefly to calm down]\nAA[Resume gentle interaction]\nAB([ ])\nAC[Monitor body language cues]\nAD{Signs of fatigue?}\n\nS --> T\nT -- No --> U\nT -- Yes --> AC\nU --> V\nV --> T\nAC --> AD\nAD -- Yes --> Z\nAD -- No --> Y\nY -- Yes --> Z\nY -- No --> W\nW --> X\nX --> AB\nZ --> AA\nAA --> S\nend\n\nsubgraph Closing Phase\nAE[Gradually reduce activity intensity]\nAF{Is the pet relaxed?}\nAG[Provide water]\nAH[/Inspect pet for injuries/]\nAI{Any issues found?}\nAJ[[Contact Veterinarian]]\nAK[Store toys properly]\nAL([ ])\nAM[Update pet profile notes]\n\nAE --> AF\nAF -- No --> AE\nAF -- Yes --> AG\nAG --> AH\nAH --> AI\nAI -- Yes --> AJ\nAI -- No --> AK\nAJ --> AK\nAK --> AL\nAL --> AM\nend\n\nS --> AE\nAM --> G\nG --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 45,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,90 @@
+flowchart TD
+A([Customer arrives at rental counter])
+B[/Reservation confirmation details/]
+C[Agent greets customer and requests documents]
+D[/Driver license and credit card/]
+E{Valid reservation found?}
+F[Create new walk-in booking]
+G[(Reservation Database)]
+H[[Retrieve reservation record]] 
+I{Driver license valid?}
+J[Explain license issue to customer]
+K([ ])
+L{Credit card authorized?}
+M[Request alternate payment method]
+N[(Payment Gateway)]
+O[[Pre-authorize security deposit]]
+P[Confirm rental terms and coverage]
+Q{Customer accepts coverage?}
+R[Update coverage selection]
+S[Decline optional coverage]
+T[(Rental Agreement Database)]
+U[[Generate rental agreement]]
+V[/Rental agreement document/]
+W{Agreement signed?}
+X[Send digital contract link]
+Y[Print physical agreement copy]
+Z{Vehicle available in selected class?}
+AA[(Fleet Inventory System)]
+AB[[Assign vehicle unit]]
+AC[Offer vehicle upgrade options]
+AD{Upgrade accepted?}
+AE[Recalculate rental charges]
+AF[Maintain original vehicle class]
+AG[Prepare vehicle for pickup]
+AH[[Vehicle inspection checklist]]
+AI[/Fuel level and mileage record/]
+AJ{Pre-existing damage found?}
+AK[Document existing damages]
+AL[Capture vehicle photos]
+AM[Provide keys and parking directions]
+AN[Explain return policy and fuel rules]
+AO([Rental pickup completed])
+
+A --> C
+C --> B
+B --> H
+H --> G
+G --> E
+E -- Yes --> I
+E -- No --> F
+F --> G
+I -- Valid --> L
+I -- Invalid --> J
+J --> K
+L -- Approved --> O
+L -- Declined --> M
+M --> N
+N -- Authorized --> O
+N -- Failed --> K
+O --> P
+P --> Q
+Q -- Accept --> R
+Q -- Decline --> S
+R --> T
+S --> T
+T --> U
+U --> V
+V --> W
+W -- Signed digitally --> X
+W -- Signed physically --> Y
+X --> Z
+Y --> Z
+Z -- Available --> AB
+Z -- Not available --> AC
+AC --> AD
+AD -- Yes --> AE
+AD -- No --> AF
+AE --> AA
+AF --> AA
+AA --> AB
+AB --> AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Damage found --> AK
+AJ -- No damage --> AM
+AK --> AL
+AL --> AM
+AM --> AN
+AN --> AO

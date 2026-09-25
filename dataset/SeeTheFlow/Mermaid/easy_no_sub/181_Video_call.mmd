@@ -1,0 +1,48 @@
+flowchart TD
+    A([Start Video Call Session])
+    B[User opens the video call application]
+    C[/Enter login credentials/]
+    D[(User Accounts DB)]
+    E{Are credentials valid?}
+    F[[Perform multi-factor authentication]]
+    G[Load user dashboard]
+    H[Select contact]
+    I[(Contacts DB)]
+    J[Initiate call request]
+    K{Is network stable?}
+    L[[Run network diagnostics]]
+    M[Configure media settings]
+    N[/Grant camera and microphone access/]
+    O{Permissions granted?}
+    P[Start video and audio streaming]
+    Q[In-call options]
+    R[End call]
+    S[/Save call log/]
+    T[(Call Logs DB)]
+    U([End Session])
+    V([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> C
+    F -- Verified --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- Stable --> M
+    K -- Unstable --> L
+    L -- Resolved --> M
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> N
+    P --> Q
+    Q -- User ends call --> R
+    R --> S
+    S --> T
+    T --> U
+    U --> V

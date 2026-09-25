@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Client initiates legal consultation])
+End([Consultation closed])
+Abort([ ])
+ClientDB[(Client Records Database)]
+CaseDB[(Case Management Database)]
+KnowledgeDB[(Legal Knowledge Base)]
+
+Start --> IntakeForm
+Start -- Urgent request --> PriorityFlag
+
+IntakeForm[/Client submits inquiry form/]
+PriorityFlag[Mark as high priority]
+
+IntakeForm --> ConflictCheck
+PriorityFlag --> ConflictCheck
+
+ConflictCheck{Conflict of interest?}
+ConflictCheck -- Yes --> DeclineCase
+ConflictCheck -- No --> CreateProfile
+
+DeclineCase[Send conflict notice to client]
+DeclineCase --> End
+
+CreateProfile[Create client profile in system]
+CreateProfile --> ClientDB
+ClientDB --> ScheduleConsult
+
+ScheduleConsult[Arrange consultation meeting]
+ScheduleConsult -- Confirmed --> PreMeetingPrep
+ScheduleConsult -- Client cancels --> Abort
+
+subgraph Pre-Consultation Phase
+PreMeetingPrep[Review submitted documents thoroughly]
+RequestDocs[/Request additional documents if needed/]
+DocsComplete{All required documents received?}
+InitialResearch[Conduct preliminary legal research]
+CostEstimate[Prepare preliminary cost estimate]
+EngagementLetter[[Generate engagement agreement]]
+SignedAgreement{Agreement signed?}
+end
+
+PreMeetingPrep --> DocsComplete
+DocsComplete -- No --> RequestDocs
+RequestDocs --> DocsComplete
+DocsComplete -- Yes --> InitialResearch
+InitialResearch --> KnowledgeDB
+InitialResearch --> CostEstimate
+CostEstimate --> EngagementLetter
+EngagementLetter --> SignedAgreement
+SignedAgreement -- No --> Abort
+SignedAgreement -- Yes --> CreateCase
+
+CreateCase[Open new case file]
+CreateCase --> CaseDB
+CreateCase --> ConsultationMeeting
+
+subgraph Consultation Session
+ConsultationMeeting[Hold structured legal consultation]
+ClarifyGoals[Clarify client objectives and constraints]
+FactVerification{Are facts consistent and verified?}
+LegalAssessment[Assess legal position and risks]
+OptionAnalysis[Analyze strategic options]
+RiskMatrix[Evaluate likelihood and impact]
+PreliminaryAdvice[Provide preliminary legal advice]
+ClientQuestions[/Client asks detailed questions/]
+FollowUpNeeded{Is follow up required?}
+end
+
+ConsultationMeeting --> ClarifyGoals
+ClarifyGoals --> FactVerification
+FactVerification -- No --> RequestDocs
+FactVerification -- Yes --> LegalAssessment
+LegalAssessment --> OptionAnalysis
+OptionAnalysis --> RiskMatrix
+RiskMatrix --> PreliminaryAdvice
+PreliminaryAdvice --> ClientQuestions
+ClientQuestions --> FollowUpNeeded
+
+subgraph Post-Consultation Actions
+PrepareMemo[Draft consultation summary memo]
+SendSummary[/Send written summary to client/]
+InvoiceClient[/Issue invoice for services/]
+PaymentReceived{Payment received?}
+ArchiveDocs[Archive documents securely]
+end
+
+FollowUpNeeded -- Yes --> PrepareMemo
+FollowUpNeeded -- No --> InvoiceClient
+PrepareMemo --> SendSummary
+SendSummary --> InvoiceClient
+InvoiceClient --> PaymentReceived
+PaymentReceived -- No --> ReminderNotice
+PaymentReceived -- Yes --> ArchiveDocs
+
+ReminderNotice[Send payment reminder]
+ReminderNotice --> PaymentReceived
+
+ArchiveDocs --> CaseDB
+ArchiveDocs --> End

@@ -1,0 +1,80 @@
+graph RL
+    N0([start])
+    N1[Bearing and Distance Calculation]
+    N2[(Aeronautical Charting)]
+    N3[[Autonomous Vehicle Navigation]]
+    N4[Topographic Mapping]
+    N5[(Traffic Information)]
+    N6(Reverse Geocoding)
+    N7(Pedestrian Navigation)
+    N8[[Multi_modal Navigation]]
+    N9[[Cycle Route Planning]]
+    N10[/Lane Guidance/]
+    N11([Terrestrial Navigation])
+    S0(( ))
+    M1(( ))
+    subgraph Route Calculation
+        nest0_0[Indoor Navigation]
+        nest0_1([Points of Interest Search])
+        nest0_2(Wearable Device Navigation)
+    end
+    N0 -.-> N1
+    N1 -.-> N2
+    N2 --> |guides| N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
+    N6 -.-> N7
+    N7 --> N8
+    N8 --> |authenticates| N9
+    N9 -.-> |detects| N10
+    N10 -.-> |transmits| N11
+    nest0_0 -.-> nest0_1
+    nest0_1 -.-> nest0_2
+    N5 --> |identifies| nest0_0
+    nest0_2 -.-> N4
+    N3 -.-> S0
+    S0 -.-> N7
+    S0 -.-> N6
+    N1 --> M1
+    N2 -.-> M1
+    M1 -.-> N4
+    style N0 fill:#E1BEE7,stroke:#9C27B0
+    style N1 fill:#D1C4E9,stroke:#673AB7
+    style N2 fill:#D1C4E9,stroke:#673AB7
+    style N3 fill:#FFDAB9,stroke:#FFC085
+    style N4 fill:#FFDAB9,stroke:#FFC085
+    style N5 fill:#FFDAB9,stroke:#FFC085
+    style N6 fill:#D1C4E9,stroke:#673AB7
+    style N7 fill:#D1C4E9,stroke:#673AB7
+    style N8 fill:#D1C4E9,stroke:#673AB7
+    style N9 fill:#D1C4E9,stroke:#673AB7
+    style N10 fill:#D1C4E9,stroke:#673AB7
+    style N11 fill:#D1C4E9,stroke:#673AB7
+    style S0 fill:#FFDAB9,stroke:#FFC085
+    style M1 fill:#D1C4E9,stroke:#673AB7
+    style nest0_0 fill:#E1BEE7,stroke:#9C27B0
+    style nest0_1 fill:#FFDAB9,stroke:#FFC085
+    style nest0_2 fill:#FFDAB9,stroke:#FFC085
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#673AB7,stroke-width:2px,fill:none;

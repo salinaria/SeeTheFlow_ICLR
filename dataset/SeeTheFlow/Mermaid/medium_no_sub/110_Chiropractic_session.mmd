@@ -1,0 +1,76 @@
+flowchart TD
+    A([Chiropractic Session Begins])
+    B[/Patient arrives and provides identification/]
+    C[Check-In]
+    D[/Verify insurance eligibility and benefits/]
+    E{Insurance valid?}
+    F[Collect copay or self-pay fee]
+    G[(EHR Database)]
+    H[/Patient completes intake forms/]
+    I[Review medical history and chief complaint]
+    J{Any red flags detected?}
+    K[Refer to appropriate medical provider]
+    L[/Obtain informed consent for examination/]
+    M[Perform comprehensive physical examination]
+    N[Neuro-Ortho Tests]
+    O{Imaging required?}
+    P[Order diagnostic imaging]
+    Q[Review imaging results]
+    R{Working diagnosis established?}
+    S[Discuss findings and recommended care plan]
+    T{Patient agrees to plan?}
+    U[Modify treatment plan]
+    V[Prepare treatment room and equipment]
+    W[[Spinal Adjustment Procedure]]
+    X[[Adjunct Therapy Application]]
+    Y{Patient responding well?}
+    Z{Adverse reaction observed?}
+    AA[Initiate appropriate response protocol]
+    AB[/Provide home care and exercise instructions/]
+    AC[Schedule Follow-Up]
+    AD[(Billing System)]
+    AE[Process insurance claim or invoice]
+    AF[Document session notes and outcomes]
+    AG([Session Complete])
+    AH([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -->|Verified| E
+    E -->|Yes| H
+    E -->|No| F
+    F -->|Payment received| H
+    H --> I
+    I --> J
+    J -->|Yes| K
+    J -->|No| L
+    K -->|Referral issued| AG
+    L --> M
+    M --> N
+    N --> O
+    O -->|Yes| P
+    O -->|No| R
+    P --> Q
+    Q --> R
+    R -->|Yes| S
+    R -->|No| P
+    S --> T
+    T -->|No| U
+    T -->|Yes| V
+    U -->|Revised plan accepted| V
+    V --> W
+    W --> X
+    X --> Y
+    Y -->|Yes| AB
+    Y -->|No| Z
+    Z -->|Yes| AA
+    Z -->|No| AB
+    AA -->|Stabilized| AB
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE -->|Claim submitted| AF
+    AF --> G
+    G --> AG
+    AG --> AH

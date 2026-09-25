@@ -1,0 +1,72 @@
+{
+  "index": 8,
+  "context": "Boxing ring",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Stadiums])\n    B([ ])\n    C[Inspect the boxing ring structure for safety compliance]\n    D[Ring Setup]\n    E[/Collect fighter registration details/]\n    F[(Athlete Records)]\n    G{Are both fighters medically cleared?}\n    H[Authorize Bout]\n    I[Medical Hold]\n    J[[Conduct Pre-Fight Briefing]] \n    K[Explain rules and safety expectations to both corners]\n    L{Equipment Check Passed?}\n    M[Glove and Gear Inspection]\n    N[Resolve Equipment Issues]\n    O([ ])\n    P[Start Round Timer]\n    Q[/Score Each Round Accurately/]\n    R[(Score Database)]\n    S{Knockout or Technical Knockout?}\n    T[Declare Winner]\n    U[Update Official Rankings]\n    V([Stadiums])\n\n    A --> B\n    B --> C\n    C -- Approved --> D\n    D --> E\n    E --> F\n    F --> G\n    G -- Yes --> H\n    G -- No --> I\n    H --> J\n    J --> K\n    K --> L\n    L -- Passed --> O\n    L -- Failed --> M\n    M --> N\n    N -- Resolved --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> P\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition([ ])\nRulesDB[(Regulatory Records)]\nScoreDB[(Official Score Database)]\n\nStart --> CheckEvent\nCheckEvent{Event sanctioned?}\nCheckEvent -- Yes --> SetupRing\nCheckEvent -- No --> End\n\nSetupRing[Prepare boxing ring structure]\nSetupRing --> InspectRing\nInspectRing{Safety inspection passed?}\nInspectRing -- Approved --> RegisterFighters\nInspectRing -- Failed --> SetupRing\n\nRegisterFighters[/Collect fighter registrations/]\nRegisterFighters --> MedicalCheck\nMedicalCheck{Medical clearance granted?}\nMedicalCheck -- Yes --> WeighIn\nMedicalCheck -- No --> End\n\nWeighIn[/Official weigh-in results/]\nWeighIn --> StoreRecords\nStoreRecords --> RulesDB\nRulesDB --> Transition\n\nsubgraph Pre_Fight_Preparation\nCornerAssign[Assign red and blue corners]\nRefBrief[[Conduct referee briefing]]\nGearCheck[Inspect gloves and protective gear]\nFightReady{Both fighters ready?}\nCornerAssign --> RefBrief\nRefBrief --> GearCheck\nGearCheck --> FightReady\nFightReady -- Ready --> RingWalk\nFightReady -- Not ready --> GearCheck\nend\n\nTransition --> CornerAssign\n\nsubgraph Live_Bout_Management\nRingWalk[Ring walk and introductions]\nStartRound[[Initiate round timer]]\nMonitorAction[Referee monitors exchanges]\nKnockdown{Knockdown occurs?}\nCount[/Referee count/]\nScoreRound[Judges score the round]\nRingWalk --> StartRound\nStartRound --> MonitorAction\nMonitorAction --> Knockdown\nKnockdown -- Yes --> Count\nKnockdown -- No --> ScoreRound\nCount --> MonitorAction\nMonitorAction -- Round ends --> ScoreRound\nScoreRound --> ScoreDB\nend\n\nsubgraph Post_Fight_Process\nFinalBell[Final bell sounds]\nCollectCards[/Collect judges scorecards/]\nDecision{Winner determined?}\nAnnounce[[Announce official decision]]\nMedicalReview[Post-fight medical review]\nFinalBell --> CollectCards\nCollectCards --> Decision\nDecision -- Yes --> Announce\nDecision -- Draw --> Announce\nAnnounce --> MedicalReview\nend\n\nScoreDB --> FinalBell\nMedicalReview --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Boxing ring event is scheduled]\nD[/Event booking details/]\nE[(Event Database)]\nF[Assign certified referee]\nG[Inspect ring structure and ropes]\nH{Ring compliant with regulations?}\nI[Repair or reinforce ring components]\nJ[[Safety Compliance Check]]\nK[Install corner pads and ropes]\nL[Set up lighting and sound systems]\nM[/Equipment checklist/]\nN[(Equipment Inventory)]\nO[Conduct fighter weigh-in]\nP[/Weigh-in results/]\nQ{Weight within class limit?}\nR[Adjust weight or reschedule bout]\nS[[Medical Examination]]\nT{Fighters medically cleared?}\nU[Cancel or postpone match]\nV[Announce fighters to audience]\nW[Pre-fight instructions delivered]\nX([ ])\nY[Start boxing match]\nZ{Knockout or technical knockout?}\nAA{Decision after final round?}\nAB[Declare winner by knockout]\nAC[Collect judges scorecards]\nAD[(Score Database)]\nAE[Declare winner by decision]\nAF[Update official records]\nAG[/Match report/]\nAH([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD -->|Store details| E\nE --> F\nF --> G\nG --> H\nH -->|No| I\nI --> J\nJ -->|Recheck| H\nH -->|Yes| K\nK --> L\nL --> M\nM -->|Verify| N\nN --> O\nO --> P\nP --> Q\nQ -->|No| R\nR --> S\nQ -->|Yes| S\nS --> T\nT -->|No| U\nT -->|Yes| V\nU --> AF\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ -->|Yes| AB\nZ -->|No| AA\nAA -->|Yes| AC\nAA -->|No| Y\nAC --> AD\nAD --> AE\nAB --> AF\nAE --> AF\nAF --> AG\nAG --> AH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 38,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n    Start([Stadiums])\n    GlobalReg[(Athletic Commission Database)]\n    MedicalDB[(Medical Records)]\n    Transition1([ ])\n    End([Stadiums])\n\n    Start -->|Event scheduled| A1\n    GlobalReg -->|License data| A2\n    MedicalDB -->|Medical clearance| A2\n\n    subgraph Pre-Fight Operations\n        A1[/Fighter registration forms/]\n        A2[Verify licenses and rankings]\n        A3{Are documents valid?}\n        A4[[Conduct official weigh-in]]\n        A5[/Record official weight/]\n        A6{Weight within limit?}\n        A7[Approve fight contract]\n        A8[Request corrective action]\n    end\n\n    A1 --> A2\n    A2 --> A3\n    A3 -->|Yes| A4\n    A3 -->|No| A8\n    A4 --> A5\n    A5 --> A6\n    A6 -->|Yes| A7\n    A6 -->|No| A8\n    A7 -->|Cleared| B1\n    A8 -->|Resolved| A4\n\n    subgraph Ring Preparation\n        B1[Inspect ring structure]\n        B2[Check ropes and turnbuckles]\n        B3[/Lighting and sound check/]\n        B4{Safety compliance met?}\n        B5[Authorize event setup]\n        B6[Repair deficiencies]\n        B7[[Assign referee and judges]]\n        B8[/Distribute scorecards/]\n    end\n\n    B1 --> B2\n    B2 --> B3\n    B3 --> B4\n    B4 -->|Yes| B5\n    B4 -->|No| B6\n    B6 -->|Fixed| B1\n    B5 --> B7\n    B7 --> B8\n    B8 -->|Ready| Transition1\n\n    Transition1 --> C2\n\n    subgraph Live Bout Execution\n        C2[Call fighters to center ring]\n        C3{Final rule briefing complete?}\n        C4[Signal opening bell]\n        C5[Monitor active rounds]\n        C6{Knockdown occurred?}\n        C7[Initiate count procedure]\n        C8{Fighter rises before ten?}\n        C9[Declare knockout]\n        C10[/Update live scoring/]\n        C11{Injury or foul detected?}\n        C12[[Pause and consult ringside physician]]\n        C13{Fight can continue?}\n        C14[Resume match]\n        C15[Stop contest and go to judges]\n    end\n\n    C2 --> C3\n    C3 -->|Yes| C4\n    C3 -->|No| C2\n    C4 --> C5\n    C5 --> C6\n    C6 -->|Yes| C7\n    C6 -->|No| C10\n    C7 --> C8\n    C8 -->|Yes| C5\n    C8 -->|No| C9\n    C9 -->|Fight ended| D1\n    C10 --> C11\n    C11 -->|Yes| C12\n    C11 -->|No| C5\n    C12 --> C13\n    C13 -->|Yes| C14\n    C13 -->|No| C15\n    C14 --> C5\n    C15 --> D1\n\n    subgraph Post-Fight Review\n        D1[Collect judges scorecards]\n        D2[[Calculate final decision]]\n        D3{Is there a winner?}\n        D4[/Announce official result/]\n        D5[Submit results to commission]\n        D6[(Event Archive Database)]\n        D7[Process medical suspensions]\n    end\n\n    D1 --> D2\n    D2 --> D3\n    D3 -->|Yes| D4\n    D3 -->|Draw| D4\n    D4 --> D5\n    D5 -->|Official record| D6\n    D4 --> D7\n    D7 -->|Medical updates| MedicalDB\n    D6 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 51,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Event is scheduled by promotion company]\nD[Promote Event]\nE[Sell Tickets]\nF[(Ticketing Database)]\nG[Fans arrive at venue]\nH[Security Screening]\nI{Security cleared?}\nJ[Conduct medical readiness checks]\nK{Medical team approval?}\nL[Prepare locker rooms]\nM[Inspect Equipment]\nN{Equipment compliant?}\nO[Officials coordination meeting]\nP[Review Rules]\nQ[Official weigh-in]\nR{Weight within limit?}\nS[Pre-fight announcements to audience]\nT[Fighters enter the ring]\nU[Referee gives final instructions]\nV{Both fighters ready?}\nW[Ring Bell]\nX[Round Active]\nY[Exchange of punches and defense]\nZ{Knockdown occurs?}\nAA[Referee Count]\nAB{Count completed?}\nAC[Resume Bout]\nAD[Corner Break]\nAE{Round limit reached?}\nAF[Update Scorecards]\nAG[Judges Record Scores]\nAH{Final round completed?}\nAI[Decision Process]\nAJ[Winner Declared]\nAK[Post-fight medical evaluation]\nAL[(Fight Records Database)]\nAM[Update official records]\nAN[[Conduct Press Conference]]\nAO[Clean and reset ring]\nAP([ ])\nAQ([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -->|Tickets confirmed| G\nG --> H\nH --> I\nI -->|Yes| J\nI -->|No| H\nJ --> K\nK -->|Approved| L\nK -->|Rejected| J\nL --> M\nM --> N\nN -->|Pass| O\nN -->|Fail| M\nO --> P\nP --> Q\nQ --> R\nR -->|Yes| S\nR -->|No| Q\nS --> T\nT --> U\nU --> V\nV -->|Ready| W\nV -->|Not ready| U\nW --> X\nX --> Y\nY --> Z\nZ -->|Yes| AA\nZ -->|No| AE\nAA --> AB\nAB -->|Fighter rises| AC\nAB -->|Knockout| AI\nAC --> AD\nAD --> AE\nAE -->|No| X\nAE -->|Yes| AF\nAF --> AG\nAG --> AH\nAH -->|No| W\nAH -->|Yes| AI\nAI --> AJ\nAJ --> AK\nAK -->|Cleared| AM\nAM --> AL\nAL --> AN\nAN --> AO\nAO --> AP\nAP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% خارج المجموعات\nA([Stadiums])\nB([ ])\nC([Stadiums])\nDB1[(Athletic Commission Database)]\nDB2[(Event Archive Database)]\nDB3[(Broadcast Rights Database)]\nSR1[[Medical Emergency Response]]\nSR2[[Official Score Aggregation]]\nIO1[/Ticket Sales Feed/]\nIO2[/Live Broadcast Signal/]\n\nA -->|Event Scheduled| B\nB --> PF1\nPF12 -->|Compliance Approved| DB1\nPF12 -->|Rejected| PF2\nLB15 -->|Fight Concluded| PC1\nPC10 -->|Archived| DB2\nPC5 -->|Broadcast Logged| DB3\nPC9 --> C\n\nsubgraph Pre-Fight Operations\nPF1[Confirm venue availability and capacity]\nPF2[Secure athletic commission approval]\nPF3[Contract fighters and camps]\nPF4[/Collect fighter medical records/]\nPF5{Are fighters medically cleared?}\nPF6[Arrange pre-fight press conference]\nPF7[Finalize fight card lineup]\nPF8[Inspect boxing ring structure]\nPF9{Ring meets safety standards?}\nPF10[Assign referees and judges]\nPF11[Configure ticketing system]\nPF12[[Compliance Review Process]]\n\nPF1 -->|Available| PF2\nPF2 --> PF3\nPF3 --> PF4\nPF4 --> PF5\nPF5 -->|Yes| PF6\nPF5 -->|No| PF3\nPF6 --> PF7\nPF7 --> PF8\nPF8 --> PF9\nPF9 -->|Pass| PF10\nPF9 -->|Fail| PF8\nPF10 --> PF11\nPF11 --> IO1\nIO1 -->|Sales Updated| PF12\nend\n\nsubgraph Live Bout Execution\nLB1[Open arena gates for spectators]\nLB2[Conduct locker room inspection]\nLB3[Wrap hands under supervision]\nLB4{Hand wraps approved?}\nLB5[Glove selection and inspection]\nLB6[Ring walk preparations]\nLB7([ ])\nLB8[Referee delivers final instructions]\nLB9[Round 1 begins]\nLB10{Knockdown occurs?}\nLB11[Administer mandatory count]\nLB12{Fighter continues?}\nLB13[Update judges scorecards]\nLB14[[Real-Time Scoring Sync]]\nLB15{Is there a knockout or decision?}\n\nPF12 -->|Ready for Event| LB1\nLB1 --> LB2\nLB2 --> LB3\nLB3 --> LB4\nLB4 -->|Approved| LB5\nLB4 -->|Rejected| LB3\nLB5 --> LB6\nLB6 --> LB7\nLB7 --> LB8\nLB8 --> LB9\nLB9 --> LB10\nLB10 -->|Yes| LB11\nLB10 -->|No| LB13\nLB11 --> LB12\nLB12 -->|Yes| LB13\nLB12 -->|No| SR1\nLB13 --> LB14\nLB14 -->|Scores Synced| LB15\nLB15 -->|Continue Rounds| LB9\nLB15 -->|Fight Ends| SR2\nSR1 -->|Stoppage| LB15\nSR2 --> IO2\nIO2 -->|Live| PC1\nend\n\nsubgraph Post-Fight Closure\nPC1[Official decision announcement]\nPC2[Raise winner hand in center ring]\nPC3[/Collect judges final scorecards/]\nPC4{Is there an appeal filed?}\nPC5[Distribute broadcast highlights]\nPC6[Conduct post-fight interviews]\nPC7[Medical suspension evaluation]\nPC8{Suspension required?}\nPC9[Clear arena and close operations]\nPC10[Store fight results and statistics]\n\nPC1 --> PC2\nPC2 --> PC3\nPC3 --> PC4\nPC4 -->|Yes| PF12\nPC4 -->|No| PC5\nPC5 --> PC6\nPC6 --> PC7\nPC7 --> PC8\nPC8 -->|Yes| DB1\nPC8 -->|No| PC9\nPC9 --> PC10\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 56,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

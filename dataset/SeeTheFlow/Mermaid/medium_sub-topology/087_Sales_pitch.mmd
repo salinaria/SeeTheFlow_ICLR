@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+CRM[(CRM)]
+SalesPlaybook[[SalesPlaybook]]
+
+Start --> CRM
+Start --> ResearchLead
+
+subgraph Preparation Phase
+ResearchLead[ResearchLead]
+DefineICP[DefineICP]
+QualifyLead{QualifyLead}
+Disqualify[Disqualify]
+SetObjective[SetObjective]
+BuildAgenda[BuildAgenda]
+PrepareDeck[PrepareDeck]
+RehearsePitch[RehearsePitch]
+EndPrep([EndPrep])
+end
+
+subgraph Discovery Phase
+OpenMeeting[OpenMeeting]
+ConfirmAgenda{ConfirmAgenda}
+AdjustAgenda[AdjustAgenda]
+AskQuestions[AskQuestions]
+CaptureNeeds[/CaptureNeeds/]
+IdentifyBudget[/IdentifyBudget/]
+ValidateFit{ValidateFit}
+DiscoveryWrap[DiscoveryWrap]
+EndDiscovery([EndDiscovery])
+end
+
+subgraph Presentation Phase
+TransitionPitch[TransitionPitch]
+PresentSolution[PresentSolution]
+ShowValue[/ShowValue/]
+HandleObjections{HandleObjections}
+AddressConcerns[AddressConcerns]
+ProvideProof[/ProvideProof/]
+CheckEngagement{CheckEngagement}
+AdjustApproach[AdjustApproach]
+CallToAction[CallToAction]
+RequestCommitment{RequestCommitment}
+NegotiateTerms[NegotiateTerms]
+SendProposal[/SendProposal/]
+FollowUp[[FollowUp]]
+EndPresentation([EndPresentation])
+end
+
+ResearchLead --> DefineICP
+DefineICP --> QualifyLead
+QualifyLead -- No --> Disqualify
+QualifyLead -- Yes --> SetObjective
+SetObjective --> BuildAgenda
+BuildAgenda --> PrepareDeck
+PrepareDeck --> RehearsePitch
+RehearsePitch --> EndPrep
+Disqualify --> ExitEmpty
+
+EndPrep --> OpenMeeting
+OpenMeeting --> ConfirmAgenda
+ConfirmAgenda -- No --> AdjustAgenda
+ConfirmAgenda -- Yes --> AskQuestions
+AdjustAgenda --> AskQuestions
+AskQuestions --> CaptureNeeds
+CaptureNeeds --> IdentifyBudget
+IdentifyBudget --> ValidateFit
+ValidateFit -- No --> Disqualify
+ValidateFit -- Yes --> DiscoveryWrap
+DiscoveryWrap --> EndDiscovery
+
+EndDiscovery --> TransitionPitch
+TransitionPitch --> PresentSolution
+PresentSolution --> ShowValue
+ShowValue --> HandleObjections
+HandleObjections -- Yes --> AddressConcerns
+AddressConcerns --> ProvideProof
+ProvideProof --> CheckEngagement
+HandleObjections -- No --> CheckEngagement
+CheckEngagement -- Low --> AdjustApproach
+CheckEngagement -- High --> CallToAction
+AdjustApproach --> CallToAction
+CallToAction --> RequestCommitment
+RequestCommitment -- Yes --> NegotiateTerms
+RequestCommitment -- No --> FollowUp
+NegotiateTerms --> SendProposal
+SendProposal --> CRM
+FollowUp --> CRM
+CRM --> End
+NegotiateTerms --> EndPresentation
+EndPresentation --> End

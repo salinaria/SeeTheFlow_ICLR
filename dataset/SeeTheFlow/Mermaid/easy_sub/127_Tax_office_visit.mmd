@@ -1,0 +1,68 @@
+flowchart TD
+
+    Start([Visit Planned])
+    End([Visit Completed])
+    ExitEmpty([ ])
+    TaxDB[(Tax Records Database)]
+
+    Start --> A1
+
+    subgraph Preparation Phase
+        A1[Check required documents and notices]
+        A2[/Gather identification and tax forms/]
+        A3{All documents available?}
+        A4[Schedule appointment online]
+        A5[[Download missing forms]]
+        A6[/Receive appointment confirmation/]
+    end
+
+    A1 --> A2
+    A2 --> A3
+    A3 -- No --> A5
+    A5 --> A2
+    A3 -- Yes --> A4
+    A4 --> A6
+    A6 --> B1
+
+    subgraph Arrival and Registration
+        B1[Arrive at tax office]
+        B2[/Take queue number from kiosk/]
+        B3{Is appointment verified?}
+        B4[Wait in seating area]
+        B5[Approach service counter]
+        B6[/Provide identification and documents/]
+    end
+
+    B1 --> B2
+    B2 --> B3
+    B3 -- No --> B4
+    B3 -- Yes --> B5
+    B4 -->|Number called| B5
+    B5 --> B6
+    B6 --> C1
+
+    subgraph Service Processing
+        C1[[Case review procedure]]
+        C2[Officer reviews submitted documents]
+        C3{Additional information required?}
+        C4[/Submit additional documents/]
+        C5[Calculate tax liability or refund]
+        C6[/Provide payment instructions or confirmation/]
+        C7{Payment needed?}
+        C8[Process card or cash payment]
+        C9[/Issue receipt/]
+    end
+
+    C1 --> C2
+    C2 --> C3
+    C3 -- Yes --> C4
+    C4 --> C2
+    C3 -- No --> C5
+    C5 --> TaxDB
+    TaxDB -->|Record updated| C6
+    C6 --> C7
+    C7 -- Yes --> C8
+    C7 -- No --> C9
+    C8 -->|Payment successful| C9
+    C9 --> End
+    End --> ExitEmpty

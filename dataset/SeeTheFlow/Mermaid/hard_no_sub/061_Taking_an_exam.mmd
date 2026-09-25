@@ -1,0 +1,112 @@
+flowchart TD
+A([Exam Process Begins])
+B([ ])
+C[Review exam schedule and location]
+D[/Receive exam confirmation email/]
+E[(Exam Registration Database)]
+F{Is registration confirmed?}
+G[Resolve registration issue]
+H[[Contact administration office]] 
+I{Issue resolved?}
+J([End Process])
+K[Prepare study materials]
+L[Create revision plan]
+M[[Attend review session]]
+N[Revise key concepts thoroughly]
+O{Feeling prepared?}
+P[Focus on weak areas]
+Q[Pack required materials]
+R[/Admit card and ID/]
+S{All materials ready?}
+T[Add missing items]
+U([ ])
+V[Travel to exam venue]
+W{Arrived on time?}
+X[Inform supervisor about delay]
+Y{Late entry allowed?}
+Z([Exam Terminated])
+AA[Enter examination hall]
+AB[/Submit ID for verification/]
+AC[(Attendance Record System)]
+AD{Identity verified?}
+AE[Resolve identity issue]
+AF{Issue cleared?}
+AG([Entry Denied])
+AH[Locate assigned seat]
+AI[Listen to instructions carefully]
+AJ[/Receive question paper/]
+AK[Read instructions thoroughly]
+AL{Understand all instructions?}
+AM[Ask invigilator for clarification]
+AN[Start answering questions]
+AO{Time remaining sufficient?}
+AP[Review difficult questions]
+AQ[Complete remaining answers]
+AR{All questions attempted?}
+AS[Review answers carefully]
+AT[Correct identified mistakes]
+AU[/Submit answer sheet/]
+AV[(Exam Submission Log)]
+AW{Submission accepted?}
+AX[Resolve submission issue]
+AY([Exam Completed Successfully])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> K
+G --> H
+H --> I
+I -- No --> J
+I -- Yes --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+O -- Yes --> Q
+P --> N
+Q --> R
+R --> S
+S -- No --> T
+S -- Yes --> U
+T --> Q
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> AA
+X --> Y
+Y -- No --> Z
+Y -- Yes --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AD -- Yes --> AH
+AE --> AF
+AF -- No --> AG
+AF -- Yes --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- No --> AM
+AL -- Yes --> AN
+AM --> AN
+AN --> AO
+AO -- No --> AQ
+AO -- Yes --> AP
+AP --> AQ
+AQ --> AR
+AR -- No --> AQ
+AR -- Yes --> AS
+AS --> AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW -- No --> AX
+AW -- Yes --> AY
+AX --> AU

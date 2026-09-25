@@ -1,0 +1,97 @@
+flowchart TD
+A([Patient arrives at dental clinic])
+B([ ])
+C[/Patient checks in at reception/]
+D[Verify appointment details]
+E{Is appointment confirmed?}
+F[Update or create appointment record]
+G[(Patient database)]
+H[Escort patient to operatory]
+I[Review medical history form]
+J{Medical history updated?}
+K[/Collect updated medical information/]
+L[Record vitals]
+M{Any contraindications?}
+N[Alert dentist for evaluation]
+O[[Clinical evaluation subroutine]]
+P[Seat patient comfortably]
+Q[Explain cleaning procedure]
+R{Patient consents to treatment?}
+S[/Obtain signed consent form/]
+T[Wear PPE]
+U[Perform oral examination]
+V{Signs of gum disease?}
+W[Measure periodontal pockets]
+X[Document findings]
+Y[(Clinical records database)]
+Z[Apply disclosing solution]
+AA[Scale supragingival calculus]
+AB[Scale subgingival deposits]
+AC{Excessive bleeding?}
+AD[Apply hemostatic measures]
+AE[Polish teeth surfaces]
+AF[Floss interproximally]
+AG[Fluoride treatment]
+AH{Fluoride approved?}
+AI[Provide post-care instructions]
+AJ[/Schedule next appointment/]
+AK[Process payment]
+AL[(Billing system)]
+AM{Payment successful?}
+AN[Provide receipt]
+AO[[Sterilization cycle]]
+AP[Disinfect operatory]
+AQ([Patient leaves clinic])
+AR([End of visit])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+G --> H
+E -- Yes --> H
+H --> I
+I --> J
+J -- No --> K
+K --> L
+J -- Yes --> L
+L --> M
+M -- Yes --> N
+N --> O
+O --> P
+M -- No --> P
+P --> Q
+Q --> R
+R -- Yes --> S
+S --> T
+R -- No --> AQ
+T --> U
+U --> V
+V -- Yes --> W
+W --> X
+V -- No --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- Yes --> AD
+AD --> AE
+AC -- No --> AE
+AE --> AF
+AF --> AH
+AH -- Approved --> AG
+AH -- Skipped --> AI
+AG --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM -- Success --> AN
+AM -- Failure --> AK
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR

@@ -1,0 +1,52 @@
+flowchart TD
+    Start([Home Renovation Begins])
+    Vision[Define a clear renovation vision and desired outcomes]
+    BudgetData[/Budget Estimates/]
+    SavingsDB[(Savings Account)]
+    BudgetCheck{Budget Approved?}
+    Financing[[Arrange Financing]]
+    ScopeDoc[/Detailed Scope Statement Including Rooms, Finishes, and Constraints/]
+    DesignPhase[Concept Design]
+    PermitDecision{Are building permits required for this scope of work?}
+    PermitDocs[/Permit Application/]
+    ContractorBids[Collect and compare contractor bids based on scope]
+    SelectContractor{Select Contractor}
+    ContractSign[Sign Contract]
+    MaterialsOrder[Order materials according to the approved design specifications]
+    InventoryDB[(Material Inventory)]
+    Demolition[Demolition]
+    BuildWork[Execute construction and installation activities on site]
+    Inspection{Inspection Passed?}
+    Rework[Correct Deficiencies]
+    FinalWalkthrough[Conduct a detailed walkthrough to verify quality and completeness]
+    Handover[/Project Handover Documents/]
+    Empty([ ])
+    End([Renovation Completed])
+
+    Start -- Initiate --> Vision
+    Vision -- Outline goals --> BudgetData
+    BudgetData --> SavingsDB
+    SavingsDB --> BudgetCheck
+    BudgetCheck -- Approved --> ScopeDoc
+    BudgetCheck -- Insufficient --> Financing
+    Financing -- Secured --> ScopeDoc
+    Financing -- Denied --> End
+    ScopeDoc --> DesignPhase
+    DesignPhase --> PermitDecision
+    PermitDecision -- Required --> PermitDocs
+    PermitDecision -- Not Required --> ContractorBids
+    PermitDocs -- Submitted --> ContractorBids
+    ContractorBids --> SelectContractor
+    SelectContractor -- Selected --> ContractSign
+    SelectContractor -- Rebid --> ContractorBids
+    ContractSign -- Executed --> MaterialsOrder
+    MaterialsOrder --> InventoryDB
+    InventoryDB --> Demolition
+    Demolition --> BuildWork
+    BuildWork --> Inspection
+    Inspection -- Pass --> FinalWalkthrough
+    Inspection -- Fail --> Rework
+    Rework --> Inspection
+    FinalWalkthrough --> Handover
+    Handover --> Empty
+    Empty --> End

@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize the function max_sum with parameters tri and n"]
+    B --> C[/"Input triangle of numbers as list of lists 'tri' and number of rows 'n'"/]
+    C --> D{"Is 'n' greater than 1?"}
+    D -->|Yes| E["tri[1][1] = tri[1][1] + tri[0][0]"]
+    E --> F["tri[1][0] = tri[1][0] + tri[0][0]"]
+    F --> G
+    D -->|No| G["Iterate from the third row (i=2) to the last row (i=n-1)"]
+    G --> H{"For each i in range(2, n)"}
+    H --> I["tri[i][0] = tri[i][0] + tri[i - 1][0]"]
+    I --> J["tri[i][i] = tri[i][i] + tri[i - 1][i - 1]"]
+    J --> K{"For each j in range(1, i)"}
+    K --> L{"Is tri[i][j] + tri[i - 1][j - 1] >= tri[i][j] + tri[i - 1][j]?"}
+    L -->|Yes| M["tri[i][j] = tri[i][j] + tri[i - 1][j - 1]"]
+    M --> N
+    L -->|No| O["tri[i][j] = tri[i][j] + tri[i - 1][j]"]
+    O --> N
+    N --> K
+    N --> P[/"Return max(tri[n - 1])"/]
+    P --> Q(["End"])

@@ -1,0 +1,90 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([Abort])
+AppStore[(AppStore)]
+DeviceStorage[(DeviceStorage)]
+OSServices[[OSServices]]
+Network[/Network/]
+EmptyStart([EmptyStart])
+EmptyEnd([EmptyEnd])
+
+Start --> EmptyStart
+EmptyStart --> OpenStore
+
+subgraph Discovery and Selection
+OpenStore[OpenStore]
+SearchApp[/SearchApp/]
+ViewDetails[ViewDetails]
+CheckCompatibility{CheckCompatibility}
+Incompatible[Incompatible]
+SelectInstall[SelectInstall]
+end
+
+subgraph Authentication and Authorization
+RequestAuth[RequestAuth]
+EnterCredentials[/EnterCredentials/]
+ValidateCredentials{ValidateCredentials}
+AuthFailure[AuthFailure]
+GrantPermission[GrantPermission]
+PermissionDecision{PermissionDecision}
+PermissionDenied[PermissionDenied]
+end
+
+subgraph Download and Installation
+InitDownload[InitDownload]
+CheckNetwork{CheckNetwork}
+NetworkError[NetworkError]
+DownloadPackage[/DownloadPackage/]
+VerifyIntegrity{VerifyIntegrity}
+IntegrityFail[IntegrityFail]
+AllocateStorage[AllocateStorage]
+CheckStorage{CheckStorage}
+StorageError[StorageError]
+InstallPackage[[InstallPackage]]
+RegisterServices[RegisterServices]
+CreateShortcuts[CreateShortcuts]
+FinalizeSetup[FinalizeSetup]
+end
+
+OpenStore --> SearchApp
+SearchApp --> ViewDetails
+ViewDetails --> CheckCompatibility
+CheckCompatibility -- No --> Incompatible
+Incompatible --> Abort
+CheckCompatibility -- Yes --> SelectInstall
+SelectInstall --> RequestAuth
+RequestAuth --> EnterCredentials
+EnterCredentials --> ValidateCredentials
+ValidateCredentials -- No --> AuthFailure
+AuthFailure --> Abort
+ValidateCredentials -- Yes --> GrantPermission
+GrantPermission --> PermissionDecision
+PermissionDecision -- Denied --> PermissionDenied
+PermissionDenied --> Abort
+PermissionDecision -- Approved --> InitDownload
+InitDownload --> CheckNetwork
+CheckNetwork -- No --> NetworkError
+NetworkError --> Abort
+CheckNetwork -- Yes --> DownloadPackage
+DownloadPackage --> VerifyIntegrity
+VerifyIntegrity -- Fail --> IntegrityFail
+IntegrityFail --> Abort
+VerifyIntegrity -- Pass --> AllocateStorage
+AllocateStorage --> CheckStorage
+CheckStorage -- No --> StorageError
+StorageError --> Abort
+CheckStorage -- Yes --> InstallPackage
+InstallPackage --> RegisterServices
+RegisterServices --> OSServices
+OSServices --> CreateShortcuts
+CreateShortcuts --> FinalizeSetup
+FinalizeSetup -- Success --> End
+
+OpenStore --> AppStore
+DownloadPackage --> Network
+AllocateStorage --> DeviceStorage
+Abort --> EmptyEnd
+End --> EmptyEnd

@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input: str1, str2"/]
+    B --> C["Set count to 0"]
+    C --> D{"For each index i"}
+    D -->|"Yes"| E{"str1[i] != str2[i]?"}
+    E -->|"Yes"| F["count = count + 1"]
+    F --> D
+    E -->|"No"| D
+    D -->|"No"| G{"count % 2 == 0?"}
+    G -->|"Yes"| H[/"Return count // 2"/]
+    H --> I(["End"])
+    G -->|"No"| J[/"Return 'Not Possible'"/]
+    J --> I

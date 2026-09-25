@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input: number 'n', lower range limit 'l', upper range limit 'r'"/]
+    B --> C["Set 'num' to ((1 << r) - 1) XOR ((1 << (l - 1)) - 1)"]
+    C --> D["Set 'new_num' to n AND num"]
+    D --> E{"Is 'num' EQUAL TO 'new_num'?"}
+    E -->|"Yes"| F[/"return True"/]
+    F --> G(["End"])
+    E -->|"No"| H[/"return False"/]
+    H --> G

@@ -1,0 +1,46 @@
+flowchart TD
+    A([Patient Arrives for Dental Cleaning])
+    B[/Collect patient information and medical history/]
+    C[(Patient Records Database)]
+    D[Review Medical History]
+    E{Any medical alerts?}
+    F[Update and confirm records]
+    G[[Prepare Treatment Room]]
+    H[Seat patient and provide protective bib]
+    I{Signs of gum disease?}
+    J[Perform periodontal charting]
+    K[Remove plaque and tartar]
+    L[[Ultrasonic Scaling Procedure]]
+    M[Hand scaling for residual deposits]
+    N[Polish teeth surfaces]
+    O[/Rinse and suction debris/]
+    P[Apply fluoride treatment]
+    Q{Fluoride approved?}
+    R[Provide oral hygiene instructions]
+    S[(Update Treatment Notes)]
+    T([Cleaning Completed])
+    U([ ])
+
+    A --> B
+    B -- Save data --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> G
+    F --> G
+    G --> H
+    H --> I
+    I -- Yes --> J
+    I -- No --> K
+    J --> L
+    L -- Scaling complete --> M
+    K --> L
+    M --> N
+    N --> O
+    O --> Q
+    Q -- Approved --> P
+    Q -- Declined --> R
+    P --> R
+    R --> S
+    S -- Records updated --> T
+    T --> U

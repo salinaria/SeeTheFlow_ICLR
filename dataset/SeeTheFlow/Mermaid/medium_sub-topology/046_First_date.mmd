@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+
+ProfileDB[(ProfileDB)]
+VenueDB[(VenueDB)]
+
+Start --> ProfileDB
+ProfileDB --> A1
+Transition1 --> B1
+C5 --> Transition2
+Transition2 --> End
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[/A6/]
+A7[[A7]]
+A8[A8]
+A9{A9}
+A10[A10]
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A5
+A3 -- No --> A4
+A4 --> A2
+A5 --> VenueDB
+VenueDB --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- No --> A10
+A9 -- Yes --> B1
+A10 --> B1
+end
+
+subgraph Arrival and First Impression
+B1[B1]
+B2{B2}
+B3[B3]
+B4[B4]
+B5[/B5/]
+B6{B6}
+B7[B7]
+B8[[B8]]
+
+B1 --> B2
+B2 -- Late --> B3
+B2 -- On time --> B4
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- Yes --> B8
+B6 -- No --> B7
+B7 --> B8
+end
+
+subgraph Conversation and Connection
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[[C6]]
+C7{C7}
+C8[C8]
+C9[C9]
+
+B8 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C6
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> D1
+C9 --> D1
+end
+
+D1[D1]
+D2{D2}
+D3[/D3/]
+D4[D4]
+D5[[D5]]
+
+D1 --> D2
+D2 -- Yes --> D3
+D2 -- No --> D4
+D3 --> D5
+D4 --> D5
+D5 --> C5
+C5 --> End

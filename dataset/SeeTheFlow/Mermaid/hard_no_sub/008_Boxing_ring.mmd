@@ -1,0 +1,96 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Event is scheduled by promotion company]
+D[Promote Event]
+E[Sell Tickets]
+F[(Ticketing Database)]
+G[Fans arrive at venue]
+H[Security Screening]
+I{Security cleared?}
+J[Conduct medical readiness checks]
+K{Medical team approval?}
+L[Prepare locker rooms]
+M[Inspect Equipment]
+N{Equipment compliant?}
+O[Officials coordination meeting]
+P[Review Rules]
+Q[Official weigh-in]
+R{Weight within limit?}
+S[Pre-fight announcements to audience]
+T[Fighters enter the ring]
+U[Referee gives final instructions]
+V{Both fighters ready?}
+W[Ring Bell]
+X[Round Active]
+Y[Exchange of punches and defense]
+Z{Knockdown occurs?}
+AA[Referee Count]
+AB{Count completed?}
+AC[Resume Bout]
+AD[Corner Break]
+AE{Round limit reached?}
+AF[Update Scorecards]
+AG[Judges Record Scores]
+AH{Final round completed?}
+AI[Decision Process]
+AJ[Winner Declared]
+AK[Post-fight medical evaluation]
+AL[(Fight Records Database)]
+AM[Update official records]
+AN[[Conduct Press Conference]]
+AO[Clean and reset ring]
+AP([ ])
+AQ([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -->|Tickets confirmed| G
+G --> H
+H --> I
+I -->|Yes| J
+I -->|No| H
+J --> K
+K -->|Approved| L
+K -->|Rejected| J
+L --> M
+M --> N
+N -->|Pass| O
+N -->|Fail| M
+O --> P
+P --> Q
+Q --> R
+R -->|Yes| S
+R -->|No| Q
+S --> T
+T --> U
+U --> V
+V -->|Ready| W
+V -->|Not ready| U
+W --> X
+X --> Y
+Y --> Z
+Z -->|Yes| AA
+Z -->|No| AE
+AA --> AB
+AB -->|Fighter rises| AC
+AB -->|Knockout| AI
+AC --> AD
+AD --> AE
+AE -->|No| X
+AE -->|Yes| AF
+AF --> AG
+AG --> AH
+AH -->|No| W
+AH -->|Yes| AI
+AI --> AJ
+AJ --> AK
+AK -->|Cleared| AM
+AM --> AL
+AL --> AN
+AN --> AO
+AO --> AP
+AP --> AQ

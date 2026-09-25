@@ -1,0 +1,68 @@
+flowchart TD
+    Start([Start])
+    DefineObjective[DefineObjective]
+    IdentifyStakeholders[IdentifyStakeholders]
+    SendInvites[/SendInvites/]
+    ConfirmAvailability{ConfirmAvailability}
+    ScheduleSession[ScheduleSession]
+    PrepareAgenda[PrepareAgenda]
+    GatherBackgroundData[(GatherBackgroundData)]
+    SetupTools[SetupTools]
+    RoomReady{RoomReady}
+    ConductIcebreaker[ConductIcebreaker]
+    PresentChallenge[PresentChallenge]
+    ClarifyQuestions{ClarifyQuestions}
+    IdeaGenerationRound[[IdeaGenerationRound]]
+    CaptureIdeas[(CaptureIdeas)]
+    EncourageWildIdeas[EncourageWildIdeas]
+    TimeCheck{TimeCheck}
+    ExtendSession[ExtendSession]
+    ClusterIdeas[ClusterIdeas]
+    DotVoting[DotVoting]
+    SufficientIdeas{SufficientIdeas}
+    PrioritizeConcepts[PrioritizeConcepts]
+    FeasibilityCheck{FeasibilityCheck}
+    RefineTopIdeas[RefineTopIdeas]
+    AssignOwners[AssignOwners]
+    DocumentOutcomes[/DocumentOutcomes/]
+    StoreRepository[(StoreRepository)]
+    FollowUpMeeting[FollowUpMeeting]
+    End([End])
+    EmptyEnd([EmptyEnd])
+
+    Start --> DefineObjective
+    DefineObjective --> IdentifyStakeholders
+    IdentifyStakeholders --> SendInvites
+    SendInvites --> ConfirmAvailability
+    ConfirmAvailability -- Yes --> ScheduleSession
+    ConfirmAvailability -- No --> SendInvites
+    ScheduleSession --> PrepareAgenda
+    PrepareAgenda --> GatherBackgroundData
+    GatherBackgroundData --> SetupTools
+    SetupTools --> RoomReady
+    RoomReady -- Ready --> ConductIcebreaker
+    RoomReady -- Not Ready --> SetupTools
+    ConductIcebreaker --> PresentChallenge
+    PresentChallenge --> ClarifyQuestions
+    ClarifyQuestions -- Yes --> PresentChallenge
+    ClarifyQuestions -- No --> IdeaGenerationRound
+    IdeaGenerationRound --> CaptureIdeas
+    IdeaGenerationRound --> EncourageWildIdeas
+    EncourageWildIdeas --> CaptureIdeas
+    CaptureIdeas --> TimeCheck
+    TimeCheck -- Yes --> ExtendSession
+    TimeCheck -- No --> ClusterIdeas
+    ExtendSession --> IdeaGenerationRound
+    ClusterIdeas --> DotVoting
+    DotVoting --> SufficientIdeas
+    SufficientIdeas -- No --> IdeaGenerationRound
+    SufficientIdeas -- Yes --> PrioritizeConcepts
+    PrioritizeConcepts --> FeasibilityCheck
+    FeasibilityCheck -- No --> RefineTopIdeas
+    FeasibilityCheck -- Yes --> AssignOwners
+    RefineTopIdeas --> AssignOwners
+    AssignOwners --> DocumentOutcomes
+    DocumentOutcomes --> StoreRepository
+    StoreRepository --> FollowUpMeeting
+    FollowUpMeeting --> End
+    End --> EmptyEnd

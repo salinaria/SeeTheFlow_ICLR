@@ -1,0 +1,131 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Event Concept Approved])
+B[(Event Management System)]
+C([ ])
+D([Skiing Event Successfully Closed])
+E[(Results Database)]
+F[/Public Website/]
+
+A -->|Initiate planning| G
+C -->|Transition| H
+Z -->|Publish results| F
+Y --> E
+E -->|Archive data| D
+
+%% Planning and Preparation
+subgraph Planning and Preparation
+G[Define event objectives and scope]
+H[Select ski resort location]
+I{Is location available?}
+J[Confirm venue booking]
+K[Choose alternate resort]
+L[/Request permits from authorities/]
+M{Permits approved?}
+N[Obtain insurance coverage]
+O[Develop event budget plan]
+P[(Budget Records)]
+Q[Secure sponsors]
+R[/Sign sponsorship agreements/]
+S[[Create marketing strategy]]
+T[Launch promotional campaigns]
+
+G --> H
+H --> I
+I -- Yes --> J
+I -- No --> K
+K --> H
+J --> L
+L --> M
+M -- Approved --> N
+M -- Rejected --> L
+N --> O
+O --> P
+O -->|Budget finalized| Q
+Q --> R
+R --> S
+S --> T
+T -->|Campaign active| B
+end
+
+%% Registration and Training
+subgraph Registration and Training
+U[Open athlete registration]
+V[/Collect participant applications/]
+W[(Athlete Database)]
+X{Eligibility verified?}
+Y[Confirm athlete entry]
+Z[Reject application notice]
+AA[[Schedule training sessions]]
+AB[Prepare training materials]
+AC[Conduct safety briefing]
+AD{Medical clearance valid?}
+AE[Approve for competition]
+AF[Request medical documents]
+
+U --> V
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> Z
+Y --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- Valid --> AE
+AD -- Missing --> AF
+AF --> AD
+AE -->|Qualified athletes| B
+end
+
+%% Event Day Operations
+subgraph Event Day Operations
+AG([Event Day Begins])
+AH[Prepare ski slopes]
+AI[Inspect equipment]
+AJ{Equipment safe?}
+AK[Authorize equipment usage]
+AL[Repair or replace equipment]
+AM[/Distribute bib numbers/]
+AN[Assign race officials]
+AO[[Execute opening ceremony]]
+AP[Start race sequence]
+AQ{Weather conditions safe?}
+AR[Delay race start]
+AS[Proceed with competition]
+AT[Monitor race progress]
+AU{Any incidents reported?}
+AV[Activate emergency response]
+AW[Continue race operations]
+AX[Record race times]
+AY[/Display live results/]
+AZ([Race Completed])
+
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AL
+AL --> AI
+AK --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ -- Unsafe --> AR
+AQ -- Safe --> AS
+AR --> AQ
+AS --> AT
+AT --> AU
+AU -- Yes --> AV
+AU -- No --> AW
+AV --> AW
+AW --> AX
+AX --> AY
+AY --> AZ
+AZ -->|Send results| Y
+end
+
+B -->|System coordination| AG
+D -->([ ])

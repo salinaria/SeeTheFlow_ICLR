@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start Small Claim Process])
+End([Case Closed])
+Void([ ])
+
+CourtDB[(Court Case Database)]
+PaymentDB[(Payment Records)]
+EnforcementDB[(Judgment Enforcement Registry)]
+
+Start --> ClaimantInfo
+Start -- Filing intent --> EligibilityCheck
+
+subgraph Pre-Filing and Eligibility
+ClaimantInfo[/Collect claimant and defendant information/]
+EligibilityCheck{Is the claim within monetary limit?}
+JurisdictionCheck{Proper court jurisdiction?}
+LegalAdvice[[Optional legal consultation]]
+PrepareEvidence[Gather contracts, invoices, photos]
+CalculateDamages[Calculate total damages]
+EligibilityFail[Notify claimant of ineligibility]
+end
+
+ClaimantInfo --> EligibilityCheck
+EligibilityCheck -- Yes --> JurisdictionCheck
+EligibilityCheck -- No --> EligibilityFail
+JurisdictionCheck -- Valid --> PrepareEvidence
+JurisdictionCheck -- Invalid --> EligibilityFail
+PrepareEvidence --> CalculateDamages
+CalculateDamages --> LegalAdvice
+EligibilityFail --> End
+
+subgraph Filing and Service
+CompleteForm[Complete small claims form]
+FileClaim[/Submit claim to court clerk/]
+PayFees[/Pay filing fee/]
+FeeDecision{Fee payment successful?}
+IssueCaseNumber[Assign case number]
+RecordCase[(Store case record)]
+ServeDefendant[Serve notice to defendant]
+ServiceProof[/File proof of service/]
+ServiceValid{Service completed correctly?}
+end
+
+LegalAdvice --> CompleteForm
+CompleteForm --> FileClaim
+FileClaim --> PayFees
+PayFees --> FeeDecision
+FeeDecision -- Yes --> IssueCaseNumber
+FeeDecision -- No --> Void
+IssueCaseNumber --> RecordCase
+RecordCase --> CourtDB
+IssueCaseNumber --> ServeDefendant
+ServeDefendant --> ServiceProof
+ServiceProof --> ServiceValid
+ServiceValid -- Yes --> AwaitResponse
+ServiceValid -- No --> ServeDefendant
+
+subgraph Pre-Hearing and Hearing
+AwaitResponse[Wait for defendant response]
+ResponseFiled{Defendant files response?}
+DefaultRequest[Request default judgment]
+ScheduleHearing[Schedule court hearing]
+NotifyParties[/Send hearing notice/]
+MediationOption[[Offer mediation session]]
+MediationSuccess{Settlement reached?}
+ConductHearing[Conduct small claims hearing]
+JudgeDecision{Judge issues decision}
+end
+
+ServiceValid -- Confirmed --> AwaitResponse
+AwaitResponse --> ResponseFiled
+ResponseFiled -- No --> DefaultRequest
+ResponseFiled -- Yes --> ScheduleHearing
+DefaultRequest --> JudgeDecision
+ScheduleHearing --> NotifyParties
+NotifyParties --> MediationOption
+MediationOption --> MediationSuccess
+MediationSuccess -- Yes --> End
+MediationSuccess -- No --> ConductHearing
+ConductHearing --> JudgeDecision
+
+subgraph Post-Judgment and Enforcement
+IssueJudgment[/Issue written judgment/]
+RecordJudgment[(Store judgment record)]
+PaymentDue[Defendant pays judgment]
+PaymentReceived[/Receive payment/]
+PaymentCheck{Payment completed?}
+EnforcementAction[[Initiate wage garnishment or levy]]
+CloseCase[Close court file]
+end
+
+JudgeDecision -- Decision rendered --> IssueJudgment
+IssueJudgment --> RecordJudgment
+RecordJudgment --> CourtDB
+IssueJudgment --> PaymentDue
+PaymentDue --> PaymentReceived
+PaymentReceived --> PaymentCheck
+PaymentCheck -- Yes --> CloseCase
+PaymentCheck -- No --> EnforcementAction
+EnforcementAction --> EnforcementDB
+PaymentReceived --> PaymentDB
+CloseCase --> End
+Void --> End

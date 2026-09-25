@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept 'steps' parameter (default 1000)"/]
+    B --> C["Initialize loop from 0 to 'steps - 1'"]
+    C --> D{"Check if environment is done"}
+    D --> |"Yes"| E[/"Exit loop and 'run' method"/]
+    E --> F(["End"])
+    D --> |"No"| G["Execute a single step"]
+    G --> H{"Is loop finished?"}
+    H --> |"Yes"| F
+    H --> |"No"| C

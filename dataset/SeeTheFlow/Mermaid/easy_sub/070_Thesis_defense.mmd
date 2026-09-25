@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Thesis Defense Process Begins])
+B[(University Academic Records)]
+C([Degree Awarded])
+D([Defense Closed Without Approval])
+E([ ])
+
+A --> E
+E --> F
+
+%% Phase 1: Preparation
+subgraph Preparation Phase
+F[Submit final thesis manuscript to committee]
+G[/Distribute thesis copies to examiners/]
+H[[Schedule defense session]]
+I[Confirm examiner availability]
+J{All examiners confirmed?}
+K[Reschedule defense date]
+L[Publish official defense announcement]
+end
+
+F -->|Manuscript received| G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+K --> H
+J -- Yes --> L
+L -->|Announcement published| M
+
+%% Phase 2: Defense Session
+subgraph Defense Session
+M[Open defense session]
+N[Candidate presents research findings]
+O[/Presentation slides displayed/]
+P[Committee questions candidate]
+Q{Satisfactory answers?}
+R[Committee deliberation]
+S[[Record evaluation report]]
+end
+
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- No --> R
+Q -- Yes --> R
+R --> S
+S -->|Evaluation submitted| T
+
+%% Phase 3: Outcome and Follow-up
+subgraph Outcome and Revision
+T{Approved by committee?}
+U[Request minor revisions]
+V[Request major revisions]
+W[Submit revised thesis]
+X{Revisions accepted?}
+Y[Final approval granted]
+end
+
+T -- Minor revisions --> U
+T -- Major revisions --> V
+T -- Approved without changes --> Y
+U --> W
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> V
+Y -->|Update academic records| B
+B --> C
+T -- Rejected --> D

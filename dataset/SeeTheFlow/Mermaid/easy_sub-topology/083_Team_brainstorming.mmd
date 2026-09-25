@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+Trigger[/Trigger/]
+Empty([Empty])
+
+Start --> Trigger
+Trigger -- Participants Confirmed --> A1
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[[A6]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A4
+A4 -- Yes --> A6
+A6 --> B1
+
+subgraph Idea Generation Phase
+B1([B1])
+B2[B2]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[/B6/]
+B7[B7]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B4 --> B5
+B3 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 --> C1
+
+subgraph Evaluation and Prioritization
+C1{C1}
+C2[C2]
+C3[C3]
+C4{C4}
+C5[C5]
+C6[[C6]]
+end
+
+C1 -- Yes --> C2
+C1 -- No --> C6
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C5 --> C4
+C4 -- Yes --> C6
+C6 --> Archive
+Archive -- Ideas Stored --> End
+End --> Empty

@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input n"/]
+    B --> C["Initialize bell matrix with zeros"]
+    C --> D["Set bell[0][0] to 1"]
+    D --> E{"For i from 1 to n"}
+    E -->|"Yes"| F["Set bell[i][0] to bell[i-1][i-1]"]
+    F --> G{"For j from 1 to i"}
+    G -->|"Yes"| H["Calculate bell[i][j]"]
+    H --> I["Increment j"]
+    I --> G
+    G -->|"No"| J["Increment i"]
+    J --> E
+    E -->|"No"| K[/"Output bell[n][0]"/]
+    K --> L(["End"])

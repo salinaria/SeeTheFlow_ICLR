@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Customer approaches return counter])
+End([Return case closed])
+Void([ ])
+
+PolicyDB[(Return Policy Database)]
+InventoryDB[(Inventory System Database)]
+PaymentGateway[(Payment Gateway)]
+
+Start --> Greet
+
+subgraph Intake Phase
+Greet[Associate greets customer and asks for receipt]
+ReceiveItem[/Receive item and proof of purchase/]
+InspectItem[Inspect product condition]
+CheckWindow{Within return window?}
+CheckReceipt{Valid receipt provided?}
+End
+end
+
+subgraph Validation and Approval
+LookupPolicy[[Retrieve applicable return policy]]
+VerifyPurchase[[Validate transaction in system]]
+ConditionEligible{Item meets return criteria?}
+ManagerApproval[[Request supervisor approval]]
+ApprovalDecision{Approved by manager?}
+end
+
+subgraph Refund Processing
+SelectRefundMethod{Original payment method available?}
+ProcessRefund[/Initiate refund transaction/]
+RestockItem[Update inventory and restock item]
+IssueStoreCredit[/Generate store credit voucher/]
+NotifyCustomer[Inform customer of outcome]
+end
+
+Start --> Greet
+Greet --> ReceiveItem
+ReceiveItem --> InspectItem
+InspectItem --> CheckWindow
+CheckWindow -- No --> NotifyCustomer
+CheckWindow -- Yes --> CheckReceipt
+CheckReceipt -- No receipt --> ManagerApproval
+CheckReceipt -- Receipt valid --> LookupPolicy
+LookupPolicy --> PolicyDB
+LookupPolicy --> VerifyPurchase
+VerifyPurchase --> InventoryDB
+VerifyPurchase -- Not found --> ManagerApproval
+VerifyPurchase -- Verified --> ConditionEligible
+ConditionEligible -- No --> ManagerApproval
+ConditionEligible -- Yes --> SelectRefundMethod
+ManagerApproval --> ApprovalDecision
+ApprovalDecision -- Rejected --> NotifyCustomer
+ApprovalDecision -- Approved --> SelectRefundMethod
+SelectRefundMethod -- Yes --> ProcessRefund
+SelectRefundMethod -- No --> IssueStoreCredit
+ProcessRefund --> PaymentGateway
+ProcessRefund -- Success --> RestockItem
+ProcessRefund -- Error --> ManagerApproval
+IssueStoreCredit --> RestockItem
+RestockItem --> InventoryDB
+RestockItem --> NotifyCustomer
+NotifyCustomer --> End
+End --> Void

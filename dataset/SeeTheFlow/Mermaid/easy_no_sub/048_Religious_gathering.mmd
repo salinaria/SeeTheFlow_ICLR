@@ -1,0 +1,47 @@
+flowchart TD
+    S([Religious Gathering Begins])
+    E1([ ])
+    A1[Community is informed about the upcoming gathering]
+    R1[Open Registration]
+    C1[/Collect attendee information/]
+    DB1[(Registration Database)]
+    V1[Verify participant eligibility and special needs]
+    D1{Eligibility Confirmed?}
+    S1[Send confirmation message with event details]
+    P1[Prepare venue for worship activities]
+    A2[Arrange seating and accessibility areas]
+    A3[Setup Audio Visual Systems]
+    D2{Security Check Required?}
+    C2[Conduct security screening at entrance]
+    H1[Handle registration or security issue]
+    W1[Conduct worship program and sermons]
+    D3[/Collect donations and offerings/]
+    DB2[(Donation Records)]
+    C3[Closing prayer and announcements conclude the event]
+    F1[/Distribute feedback forms to participants/]
+    SR1[[Archive records and generate summary report]]
+    E([Gathering Concludes])
+
+    S -- Initiate --> E1
+    E1 --> A1
+    A1 -- Announcement Published --> R1
+    R1 --> C1
+    C1 -- Store Data --> DB1
+    DB1 -- Retrieve Records --> V1
+    V1 -- Review Outcome --> D1
+    D1 -- Yes --> S1
+    D1 -- No --> H1
+    S1 --> P1
+    P1 --> A2
+    A2 --> A3
+    A3 --> D2
+    D2 -- Yes --> C2
+    D2 -- No --> W1
+    C2 -- Cleared --> W1
+    H1 -- Issue Resolved --> W1
+    W1 --> D3
+    D3 -- Record Funds --> DB2
+    DB2 --> C3
+    C3 --> F1
+    F1 --> SR1
+    SR1 -- Process Completed --> E

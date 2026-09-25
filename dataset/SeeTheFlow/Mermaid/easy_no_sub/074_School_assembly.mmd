@@ -1,0 +1,50 @@
+flowchart TD
+    A([School Assembly Begins])
+    B([ ])
+    C[Open school gates and welcome students]
+    D[/Attendance sheets and visitor log/]
+    E[Mark Attendance]
+    F{All classes present?}
+    G[Notify missing class teachers]
+    H[Wait for remaining students]
+    I[(Attendance Records Database)]
+    J[Form student lines by grade level]
+    K[Check uniform compliance]
+    L{Uniform acceptable?}
+    M[Issue correction notice]
+    N[Guide students to correction area]
+    O[[Sound System Setup]]
+    P[/Microphone and speaker check/]
+    Q{Audio working properly?}
+    R[Fix technical issues]
+    S[Principal delivers morning speech]
+    T[National anthem performance]
+    U[Announcements and achievements]
+    V[Dismiss students to classrooms]
+    W([Assembly Concludes])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    G --> H
+    H -- Students Arrived --> E
+    F -- Yes --> I
+    I --> J
+    J --> K
+    K --> L
+    L -- No --> M
+    M --> N
+    N --> J
+    L -- Yes --> O
+    O --> P
+    P --> Q
+    Q -- No --> R
+    R --> O
+    Q -- Yes --> S
+    S --> T
+    T --> U
+    U --> V
+    V --> W

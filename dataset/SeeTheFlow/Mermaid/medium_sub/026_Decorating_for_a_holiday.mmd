@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start Holiday Decorating])
+Inspiration[/Gather ideas from magazines and online sources/]
+BudgetDB[(Decoration Budget)]
+InventoryDB[(Storage Inventory)]
+End([Holiday Setup Complete])
+Transition1([ ])
+
+Start --> Inspiration
+Start --> BudgetDB
+Start --> InventoryDB
+
+%% Planning Phase
+subgraph Planning Phase
+    Vision[Define holiday theme and color palette]
+    GuestList[Estimate number of expected guests]
+    SpaceReview[Assess rooms, entryways, and outdoor areas]
+    BudgetCheck{Is current budget sufficient?}
+    AdjustBudget[Revise spending plan]
+    CreateList[Create detailed decoration checklist]
+    Timeline[Set up decorating timeline]
+end
+
+Inspiration --> Vision
+Vision --> SpaceReview
+SpaceReview --> GuestList
+GuestList --> CreateList
+CreateList --> Timeline
+BudgetDB --> BudgetCheck
+BudgetCheck -- No --> AdjustBudget
+AdjustBudget --> BudgetDB
+BudgetCheck -- Yes --> CreateList
+InventoryDB --> CreateList
+
+%% Procurement Phase
+subgraph Procurement and Preparation
+    ReviewInventory[Inspect stored decorations for usability]
+    ConditionCheck{Are stored items in good condition?}
+    RepairItems[Repair or clean reusable items]
+    DiscardItems[Dispose of damaged decorations]
+    ShoppingList[/Prepare shopping list for missing items/]
+    Shop[Purchase decorations and supplies]
+    DeliveryCheck{Were all items received?}
+    ResolveOrder[[Resolve order discrepancies]]
+    StoreSupplies[Organize supplies for staging]
+end
+
+CreateList --> ReviewInventory
+ReviewInventory --> ConditionCheck
+ConditionCheck -- Yes --> RepairItems
+ConditionCheck -- No --> DiscardItems
+RepairItems --> ShoppingList
+DiscardItems --> ShoppingList
+ShoppingList --> Shop
+Shop --> DeliveryCheck
+DeliveryCheck -- No --> ResolveOrder
+ResolveOrder --> Shop
+DeliveryCheck -- Yes --> StoreSupplies
+StoreSupplies --> Transition1
+
+%% Setup and Installation
+subgraph Setup and Installation
+    PrepSpace[Clear and clean decorating areas]
+    InstallLights[Install string lights and test connections]
+    LightTest{Do all lights function correctly?}
+    ReplaceBulbs[Replace faulty bulbs or fuses]
+    PositionTree[Set up main focal piece such as tree]
+    HangOrnaments[Hang ornaments and thematic elements]
+    ArrangeTable[Arrange table settings and centerpieces]
+    OutdoorSetup[Install outdoor decorations]
+    SafetyCheck{Are safety standards met?}
+    SecureItems[Secure loose wires and unstable items]
+end
+
+Transition1 --> PrepSpace
+PrepSpace --> InstallLights
+InstallLights --> LightTest
+LightTest -- No --> ReplaceBulbs
+ReplaceBulbs --> InstallLights
+LightTest -- Yes --> PositionTree
+PositionTree --> HangOrnaments
+HangOrnaments --> ArrangeTable
+ArrangeTable --> OutdoorSetup
+OutdoorSetup --> SafetyCheck
+SafetyCheck -- No --> SecureItems
+SecureItems --> SafetyCheck
+SafetyCheck -- Yes --> End

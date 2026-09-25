@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+HospitalDB[(HospitalDB)]
+InsuranceDB[(InsuranceDB)]
+
+Start --> Registration
+
+Registration[/Registration/]
+Registration --> ConsentCheck
+
+ConsentCheck{ConsentCheck}
+ConsentCheck -- No --> ObtainConsent
+ConsentCheck -- Yes --> PreOpAssessment
+
+ObtainConsent[ObtainConsent]
+ObtainConsent --> PreOpAssessment
+
+subgraph Preoperative Phase
+PreOpAssessment[PreOpAssessment]
+MedicalHistory[/MedicalHistory/]
+LabTests[LabTests]
+Imaging[/Imaging/]
+AnesthesiaEval[[AnesthesiaEval]]
+FitnessDecision{FitnessDecision}
+
+PreOpAssessment --> MedicalHistory
+MedicalHistory --> LabTests
+LabTests --> Imaging
+Imaging --> AnesthesiaEval
+AnesthesiaEval --> FitnessDecision
+end
+
+FitnessDecision -- No --> Postpone[Postpone]
+FitnessDecision -- Yes --> ScheduleOR
+
+Postpone --> End
+
+ScheduleOR[ScheduleOR]
+ScheduleOR --> InsuranceCheck
+
+InsuranceCheck{InsuranceCheck}
+InsuranceCheck -- No --> BillingIssue[BillingIssue]
+InsuranceCheck -- Yes --> AdmitPatient
+
+BillingIssue --> InsuranceDB
+InsuranceCheck -->|e| InsuranceDB
+InsuranceDB -->|e| AdmitPatient
+
+AdmitPatient[AdmitPatient]
+AdmitPatient --> HospitalDB
+
+subgraph Intraoperative Phase
+PreOpPrep[PreOpPrep]
+TransferOR[TransferOR]
+TimeOut[[TimeOut]]
+PerformSurgery[PerformSurgery]
+Specimen[/Specimen/]
+CloseProcedure[CloseProcedure]
+
+PreOpPrep --> TransferOR
+TransferOR --> TimeOut
+TimeOut -- Confirmed --> PerformSurgery
+PerformSurgery --> Specimen
+PerformSurgery --> CloseProcedure
+end
+
+AdmitPatient --> PreOpPrep
+
+subgraph Postoperative Phase
+RecoveryRoom[RecoveryRoom]
+StableDecision{StableDecision}
+ManageComplication[ManageComplication]
+WardTransfer[WardTransfer]
+DischargePlan[[DischargePlan]]
+ProvideInstructions[/ProvideInstructions/]
+
+RecoveryRoom --> StableDecision
+StableDecision -- No --> ManageComplication
+StableDecision -- Yes --> WardTransfer
+ManageComplication --> RecoveryRoom
+WardTransfer --> DischargePlan
+DischargePlan --> ProvideInstructions
+end
+
+CloseProcedure --> RecoveryRoom
+
+ProvideInstructions --> HospitalDB
+ProvideInstructions --> End

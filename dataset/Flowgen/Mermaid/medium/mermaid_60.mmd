@@ -1,0 +1,58 @@
+graph TD
+    N0([start])
+    N1(Thermal Shield Testing)
+    N2[Mission Planning]
+    N3(Runway Inspection)
+    N4[Aircraft Maintenance Log]
+    N5[[Astronaut Training]]
+    N6[System Reboot]
+    N7([end])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Propulsion Testing
+        nest0_0(Structural Analysis)
+        nest0_1[Air Traffic Control Integration]
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 --> |no| N5
+    N5 --> N6
+    N6 --> N7
+    nest0_0 -.-> nest0_1
+    N5 -.-> nest0_0
+    nest0_1 -.-> N7
+    N2 -.-> S0
+    S0 -.-> |no| N4
+    S0 --> N6
+    N2 -.-> |yes| M0
+    N1 -.-> |no| M0
+    M0 --> N5
+    N2 -.-> M1
+    N3 -.-> |no| M1
+    M1 -.-> N5
+    style S0 fill:#ECCFF5,stroke:#CD8FF2
+    style M0 fill:#F6F6F6,stroke:#CFCFCF
+    style M1 fill:#FCE4EC,stroke:#E91E63
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;

@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input the values of x, y, and z"/]
+    B --> C["Let discriminant = (y^2) - (4 * x * z)"]
+    C --> D{"Is the discriminant > 0?"}
+    D -->|"Yes"| E[/"Output ('Two solutions', discriminant)"/]
+    E --> F(["End"])
+    D -->|"No"| G{"Is the discriminant == 0?"}
+    G -->|"Yes"| H[/"Output ('One solution', discriminant)"/]
+    H --> F
+    G -->|"No"| I{"Is the discriminant < 0?"}
+    I -->|"Yes"| J[/"Output ('No real solution', discriminant)"/]
+    J --> F
+    I -->|"No"| K["This should not happen"]
+    K --> F

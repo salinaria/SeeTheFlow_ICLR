@@ -1,0 +1,117 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Transition([Transition])
+AthleteDB[(AthleteDB)])
+ResultsDB[(ResultsDB)])
+
+Start --> Transition
+Transition --> RegOpen
+
+%% Registration Phase
+subgraph Registration Phase
+RegOpen[RegOpen]
+AthleteForm[/AthleteForm/]
+ValidateDocs{ValidateDocs}
+FeeProcess[/FeeProcess/]
+ConfirmEntry[ConfirmEntry]
+RejectEntry[RejectEntry]
+CloseRegistration[CloseRegistration]
+
+RegOpen --> AthleteForm
+AthleteForm --> ValidateDocs
+ValidateDocs -- Yes --> FeeProcess
+ValidateDocs -- No --> RejectEntry
+RejectEntry --> AthleteForm
+FeeProcess -- Payment Success --> ConfirmEntry
+FeeProcess -- Payment Failed --> RejectEntry
+ConfirmEntry --> CloseRegistration
+end
+
+CloseRegistration --> AthleteDB
+AthleteDB --> SetupSchedule
+
+%% Event Setup Phase
+subgraph Event Preparation
+SetupSchedule[SetupSchedule]
+AssignHeats[AssignHeats]
+PreparePool[PreparePool]
+SetupTiming[[SetupTiming]]
+SafetyCheck{SafetyCheck}
+FixIssues[FixIssues]
+PublishHeatList[/PublishHeatList/]
+
+SetupSchedule --> AssignHeats
+AssignHeats --> PublishHeatList
+SetupSchedule --> PreparePool
+PreparePool --> SafetyCheck
+SafetyCheck -- No --> FixIssues
+FixIssues --> SafetyCheck
+SafetyCheck -- Yes --> SetupTiming
+end
+
+PublishHeatList --> MarshalAthletes
+SetupTiming --> MarshalAthletes
+
+%% Race Execution Phase
+subgraph Race Execution
+MarshalAthletes[MarshalAthletes]
+LaneAssignment[LaneAssignment]
+PreRaceBrief[PreRaceBrief]
+ReadyCheck{ReadyCheck}
+DelayStart[DelayStart]
+StartSignal[StartSignal]
+SwimRace[SwimRace]
+MonitorTurns[MonitorTurns]
+FalseStart{FalseStart}
+RecallRace[RecallRace]
+FinishRace[FinishRace]
+Disqualify{Disqualify}
+ApplyDQ[ApplyDQ]
+ApproveResults[ApproveResults]
+
+MarshalAthletes --> LaneAssignment
+LaneAssignment --> PreRaceBrief
+PreRaceBrief --> ReadyCheck
+ReadyCheck -- No --> DelayStart
+DelayStart --> ReadyCheck
+ReadyCheck -- Yes --> StartSignal
+StartSignal --> SwimRace
+SwimRace --> MonitorTurns
+SwimRace --> FinishRace
+MonitorTurns --> Disqualify
+StartSignal --> FalseStart
+FalseStart -- Yes --> RecallRace
+RecallRace --> StartSignal
+FalseStart -- No --> SwimRace
+FinishRace --> Disqualify
+Disqualify -- Yes --> ApplyDQ
+Disqualify -- No --> ApproveResults
+ApplyDQ --> ApproveResults
+end
+
+ApproveResults --> ResultsDB
+ResultsDB --> ReviewResults
+
+%% Post-Competition Phase
+subgraph Post Competition
+ReviewResults[ReviewResults]
+ProtestWindow[/ProtestWindow/]
+ProtestReceived{ProtestReceived}
+EvaluateProtest[[EvaluateProtest]]
+UpdateResults[UpdateResults]
+FinalizeResults[FinalizeResults]
+AwardCeremony[AwardCeremony]
+
+ReviewResults --> ProtestWindow
+ProtestWindow --> ProtestReceived
+ProtestReceived -- Yes --> EvaluateProtest
+EvaluateProtest --> UpdateResults
+UpdateResults --> FinalizeResults
+ProtestReceived -- No --> FinalizeResults
+FinalizeResults --> AwardCeremony
+end
+
+AwardCeremony --> End

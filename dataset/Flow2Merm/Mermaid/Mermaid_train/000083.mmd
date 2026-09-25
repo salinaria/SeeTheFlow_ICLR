@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive an integer input 'year'"/]
+    B --> C{"Is 'year' % 100 equal to 0?"}
+    C -->|"Yes"| D{"Is 'year' % 400 equal to 0?"}
+    D -->|"Yes"| H[/"Output 'LEAP YEAR'"/]
+    H --> I(["End"])
+    D -->|"No"| J[/"Output 'NOT A LEAP YEAR'"/]
+    J --> I
+    C -->|"No"| E{"Is 'year' % 4 equal to 0?"}
+    E -->|"Yes"| H
+    E -->|"No"| J

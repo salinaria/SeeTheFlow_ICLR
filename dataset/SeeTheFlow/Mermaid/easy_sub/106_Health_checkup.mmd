@@ -1,0 +1,60 @@
+flowchart TD
+
+    A([Health Checkup Request])
+    Z([ ])
+    DB[(EMR Database)]
+
+    A --> B[/Patient provides personal and insurance information/]
+    B -- Data captured --> DB
+
+    subgraph Registration and Preparation
+        C[Verify identity and coverage]
+        D{Is insurance valid?}
+        E[Collect consent forms]
+        F[Create visit record]
+        G[/Generate patient ID band/]
+    end
+
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> Z
+    E --> F
+    F -- Record saved --> DB
+    F --> G
+
+    subgraph Clinical Assessment
+        H[Measure vital signs]
+        I[Record medical history]
+        J{Any critical symptoms?}
+        K[Immediate physician review]
+        L[Routine physician consultation]
+        M[[Lab Analysis Module]]
+        N[/Collect blood and urine samples/]
+    end
+
+    G --> H
+    H --> I
+    I --> J
+    J -- Yes --> K
+    J -- No --> L
+    K --> M
+    L --> N
+    N --> M
+
+    subgraph Results and Follow Up
+        O[Compile diagnostic findings]
+        P{Abnormal results detected?}
+        Q[Prepare treatment plan]
+        R[Provide preventive advice]
+        S[/Send digital report to patient/]
+    end
+
+    M -- Results ready --> O
+    O --> P
+    P -- Yes --> Q
+    P -- No --> R
+    Q --> S
+    R --> S
+    S -- Update record --> DB
+    S --> Z

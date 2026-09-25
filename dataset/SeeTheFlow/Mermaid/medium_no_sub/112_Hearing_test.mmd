@@ -1,0 +1,68 @@
+flowchart TD
+    A([Patient arrives for hearing evaluation])
+    B([ ])
+    C[Register patient at reception]
+    D[/Collect personal and medical history/]
+    E[(Patient Records Database)]
+    F[Review reported hearing concerns]
+    G{Is there active ear pain or infection?}
+    H[Refer to physician before testing]
+    I([End visit])
+    J[Otoscopy examination]
+    K{Is ear canal clear?}
+    L[Remove cerumen or obstruction]
+    M[Calibrate audiometer]
+    N[[Perform Pure Tone Audiometry]]
+    O[/Record air conduction thresholds/]
+    P[/Record bone conduction thresholds/]
+    Q{Are thresholds within normal limits?}
+    R[[Conduct Speech Audiometry]]
+    S[/Capture speech reception threshold/]
+    T[/Measure word recognition score/]
+    U{Is additional diagnostic testing required?}
+    V[[Perform Tympanometry]]
+    W[/Store tympanogram results/]
+    X[(Audiology Results Database)]
+    Y[Analyze all collected results]
+    Z{Is hearing loss confirmed?}
+    AA[Classify type and degree of loss]
+    AB[Provide counseling and recommendations]
+    AC[Discuss hearing aid options if appropriate]
+    AD([Evaluation completed])
+
+    A --> B
+    B --> C
+    C -- Data entry --> D
+    D -- Save data --> E
+    E --> F
+    F --> G
+    G -- Yes --> H
+    H --> I
+    G -- No --> J
+    J --> K
+    K -- No --> L
+    L --> J
+    K -- Yes --> M
+    M --> N
+    N -- Test initiated --> O
+    N -- Continue assessment --> P
+    O --> Q
+    P --> Q
+    Q -- Yes --> Y
+    Q -- No --> R
+    R --> S
+    R --> T
+    S --> U
+    T --> U
+    U -- Yes --> V
+    V --> W
+    W -- Store results --> X
+    X --> Y
+    U -- No --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    Z -- No --> AB
+    AA --> AB
+    AB -- If suitable --> AC
+    AC --> AD
+    AB --> AD

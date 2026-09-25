@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive the 'basic' salary amount"/]
+    B --> C{"Check if the 'basic' salary is less than 20000"}
+    C -->|Yes| D["Calculate HRA as 16% of 'basic' salary (HRA = 0.16 * basic)"]
+    D --> E["Calculate DA as 20% of 'basic' salary (DA = 0.20 * basic)"]
+    E --> F["Calculate the total salary (total = basic + HRA + DA)"]
+    C -->|No| G["Calculate HRA as 24% of 'basic' salary (HRA = 0.24 * basic)"]
+    G --> H["Calculate DA as 30% of 'basic' salary (DA = 0.30 * basic)"]
+    H --> F
+    F --> I[/"Return the total salary amount"/]
+    I --> J(["End"])

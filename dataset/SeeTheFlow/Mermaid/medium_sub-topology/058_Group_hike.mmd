@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+Archive[(Archive)]
+
+Start --> Interest[/Interest/]
+Interest -- Submissions received --> Archive
+Archive --> PlanStart
+
+subgraph Planning Phase
+PlanStart[PlanStart]
+SelectTrail[SelectTrail]
+CheckPermits{CheckPermits}
+ApplyPermit[/ApplyPermit/]
+PermitStatus{PermitStatus}
+SetDate[SetDate]
+BudgetPlan[BudgetPlan]
+RiskAssessment[[RiskAssessment]]
+CreateItinerary[CreateItinerary]
+EndPlan([EndPlan])
+end
+
+PlanStart --> SelectTrail
+SelectTrail --> CheckPermits
+CheckPermits -- Yes --> ApplyPermit
+CheckPermits -- No --> SetDate
+ApplyPermit --> PermitStatus
+PermitStatus -- Approved --> SetDate
+PermitStatus -- Rejected --> SelectTrail
+SetDate --> BudgetPlan
+BudgetPlan --> RiskAssessment
+RiskAssessment --> CreateItinerary
+CreateItinerary --> EndPlan
+
+EndPlan --> Announce[/Announce/]
+
+subgraph Participant Preparation
+Register[/Register/]
+HealthCheck{HealthCheck}
+ReviewMedical[[ReviewMedical]]
+ConfirmSpot[ConfirmSpot]
+CollectFees[/CollectFees/]
+SendChecklist[SendChecklist]
+GearCheck{GearCheck}
+AdviseGear[AdviseGear]
+ReadyList[(ReadyList)]
+PrepDone([PrepDone])
+end
+
+Announce --> Register
+Register --> HealthCheck
+HealthCheck -- Yes --> ReviewMedical
+HealthCheck -- No --> ConfirmSpot
+ReviewMedical --> ConfirmSpot
+ConfirmSpot --> CollectFees
+CollectFees -- Payment received --> SendChecklist
+SendChecklist --> GearCheck
+GearCheck -- No --> AdviseGear
+GearCheck -- Yes --> ReadyList
+AdviseGear --> ReadyList
+ReadyList --> PrepDone
+
+PrepDone --> Briefing
+
+subgraph Hike Execution
+Briefing[Briefing]
+WeatherCheck{WeatherCheck}
+Delay[Delay]
+StartHike([StartHike])
+MonitorGroup[MonitorGroup]
+Incident{Incident}
+FirstAid[[FirstAid]]
+EmergencyCall[/EmergencyCall/]
+ReachSummit([ReachSummit])
+ReturnTrail[ReturnTrail]
+CloseHike([CloseHike])
+end
+
+Briefing --> WeatherCheck
+WeatherCheck -- Unsafe --> Delay
+WeatherCheck -- Safe --> StartHike
+Delay --> WeatherCheck
+StartHike --> MonitorGroup
+MonitorGroup --> Incident
+Incident -- Yes --> FirstAid
+Incident -- Severe --> EmergencyCall
+Incident -- No --> ReachSummit
+FirstAid --> MonitorGroup
+EmergencyCall --> CloseHike
+ReachSummit --> ReturnTrail
+ReturnTrail --> CloseHike
+
+CloseHike --> Transition
+Transition --> Feedback[/Feedback/]
+Feedback -- Store responses --> Archive
+Archive -- Archive updated --> End

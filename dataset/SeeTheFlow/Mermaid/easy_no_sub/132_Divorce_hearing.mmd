@@ -1,0 +1,45 @@
+flowchart TD
+    A([Divorce hearing process begins])
+    B[File divorce petition with the court]
+    C[/Submit required documents and fees/]
+    D[(Court case database)]
+    E[Serve notice to the other spouse]
+    F{Was service completed properly?}
+    G[Reschedule service attempt]
+    H[[Attempt alternative service method]]
+    I[Respondent files an answer]
+    J{Are there contested issues?}
+    K[[Mediation session]]
+    L{Was settlement reached?}
+    M[Prepare settlement agreement]
+    N[Schedule formal divorce hearing]
+    O[/Present evidence and witness testimony/]
+    P[Judge reviews facts and legal arguments]
+    Q{Is additional information required?}
+    R[Issue final divorce decree]
+    S([Case closed])
+    T([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    G --> H
+    H -- Completed --> F
+    F -- Yes --> I
+    I --> J
+    J -- No --> N
+    J -- Yes --> K
+    K --> L
+    L -- Yes --> M
+    M --> N
+    L -- No --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- Yes --> O
+    Q -- No --> R
+    R --> S
+    S --> T

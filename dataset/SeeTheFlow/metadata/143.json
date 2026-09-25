@@ -1,0 +1,72 @@
+{
+  "index": 143,
+  "context": "Road trip",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Road Trip Begins])\n    B([ ])\n    C[Define travel goals and expectations]\n    D[Destination Selection]\n    E{Is destination within budget?}\n    F[Adjust destination or budget plan]\n    G[Create detailed itinerary and timeline]\n    H[Route Planning]\n    I[/Check weather and road conditions/]\n    J{Any severe alerts?}\n    K[Modify route for safety]\n    L[Book accommodations and tickets]\n    M[(Reservation Database)]\n    N[[Vehicle Inspection Routine]]\n    O[/Pack luggage and essentials/]\n    P{All essentials packed?}\n    Q[Add missing essential items]\n    R[Start driving toward destination]\n    S{Need rest or refuel?}\n    T[Stop for fuel, food, or rest]\n    U([Trip Completed Successfully])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    E -- Yes --> G\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> L\n    K --> L\n    L -- Confirmation stored --> M\n    M --> N\n    N -- Vehicle ready --> O\n    O --> P\n    P -- No --> Q\n    P -- Yes --> R\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> U\n    T --> R",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Road Trip])\nEnd([Trip Completed])\nAbort([ ])\nTravelDB[(Travel Database)]\n\nStart --> Idea\n\nsubgraph Planning Phase\n    Idea[Define travel vision and goals]\n    Budget[/Estimate budget and expenses/]\n    RoutePlan[Select route and key destinations]\n    Booking[/Book accommodations and activities/]\n    Checklist[[Prepare travel checklist]]\n    Ready{All reservations confirmed?}\nend\n\nsubgraph Vehicle Preparation\n    Inspect[[Vehicle inspection routine]]\n    FuelCheck[Check fuel level]\n    Pack[Pack luggage and essentials]\n    EmergencyKit[Prepare emergency kit]\n    CarReady{Vehicle roadworthy?}\nend\n\nsubgraph On The Road\n    Depart[Begin driving]\n    Navigate[/Use GPS navigation/]\n    Traffic{Traffic conditions acceptable?}\n    Refuel[Refuel vehicle]\n    Explore[Explore attractions]\n    Rest[Take rest breaks]\nend\n\nIdea --> Budget\nBudget --> RoutePlan\nRoutePlan --> Booking\nBooking --> Ready\nReady -- No --> Booking\nReady -- Yes --> Checklist\nChecklist --> Inspect\nInspect --> CarReady\nCarReady -- No --> Abort\nCarReady -- Yes --> FuelCheck\nFuelCheck --> Pack\nPack --> EmergencyKit\nEmergencyKit --> Depart\nDepart --> Navigate\nNavigate --> Traffic\nTraffic -- Heavy --> Refuel\nTraffic -- Clear --> Explore\nRefuel --> Explore\nExplore --> Rest\nRest --> TravelDB\nTravelDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 22,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Road Trip Planning])\nB[Define travel goals and expectations]\nC{Destination selected?}\nD[Research potential destinations]\nE[/Gather travel inspiration and ideas/]\nF[Select destination]\nG[Create high-level itinerary]\nH{Budget sufficient?}\nI[Estimate total expenses]\nJ[/Collect accommodation and fuel prices/]\nK[Adjust travel scope]\nL[(Travel Budget Database)]\nM[Book accommodations]\nN[Reserve rental car]\nO[[Vehicle inspection procedure]] \nP{Own vehicle available?}\nQ[Perform vehicle maintenance]\nR[/Pack luggage and essentials/]\nS[Prepare travel documents]\nT{Weather conditions acceptable?}\nU[/Check weather forecast/]\nV[Modify route or dates]\nW[Download offline maps]\nX[(Navigation Data Store)]\nY[Start driving]\nZ{Issue encountered on route?}\nAA[Contact roadside assistance]\nAB[Continue journey]\nAC[Arrive at destination]\nAD[Enjoy planned activities]\nAE[Capture photos and memories]\nAF[Review trip expenses]\nAG([End Road Trip])\nAH([ ])\n\nA --> B\nB --> C\nC -- No --> D\nD --> E\nE --> F\nC -- Yes --> F\nF --> G\nG --> I\nI --> J\nJ --> L\nL --> H\nH -- No --> K\nK --> G\nH -- Yes --> M\nM --> P\nP -- No --> N\nP -- Yes --> Q\nQ --> O\nN --> O\nO --> R\nR --> S\nS --> U\nU --> T\nT -- No --> V\nV --> G\nT -- Yes --> W\nW --> X\nX --> Y\nY --> Z\nZ -- Yes --> AA\nAA --> AH\nZ -- No --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 37,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Road Trip Planning])\nEnd([End of Journey])\nAbort([ ])\nTravelDB[(Travel Information Database)]\nExpenseDB[(Expense Records)]\n\nStart --> Idea\nIdea[Define trip purpose and expectations] --> DecisionTime\n\nDecisionTime{Is the timing feasible?}\nDecisionTime -- No --> Abort\nDecisionTime -- Yes --> BudgetPlan\n\nsubgraph Planning Phase\n    BudgetPlan[Estimate total budget]\n    SavePlan[/Collect pricing data/]\n    BookTransport[[Reserve transportation]]\n    BookStay[[Book accommodations]]\n    CreateItinerary[Draft detailed itinerary]\n    CheckDocs[Verify licenses and documents]\n    PrepList[Create packing checklist]\n    WeatherCheck[/Review weather forecast/]\n    RouteResearch[Research routes and attractions]\nend\n\nBudgetPlan --> SavePlan\nSavePlan --> TravelDB\nTravelDB --> RouteResearch\nRouteResearch --> CreateItinerary\nCreateItinerary --> BookTransport\nBookTransport -- Confirmed --> BookStay\nBookStay -- Reserved --> CheckDocs\nCheckDocs --> PrepList\nPrepList --> WeatherCheck\nWeatherCheck -- Favorable --> FinalPrep\nWeatherCheck -- Severe conditions --> AdjustPlan\nAdjustPlan[Revise schedule and bookings] --> CreateItinerary\n\nsubgraph Pre-Departure\n    FinalPrep[Pack essentials and supplies]\n    VehicleCheck[[Inspect vehicle condition]]\n    FuelUp[Refuel vehicle]\n    LoadCar[Load luggage safely]\nend\n\nFinalPrep --> VehicleCheck\nVehicleCheck -- Issues found --> Repair\nVehicleCheck -- All good --> FuelUp\nRepair[Service vehicle problems] --> FuelUp\nFuelUp --> LoadCar\nLoadCar --> Departure\n\nDeparture[Depart from home base] --> OnRoad\n\nsubgraph On the Road\n    OnRoad[Begin driving]\n    Navigation[/Follow GPS directions/]\n    TrafficCheck{Traffic congestion?}\n    ScenicStop[Visit scenic viewpoint]\n    MealStop[Stop for meals]\n    FuelStop[Refuel during trip]\n    RestBreak[Take rest break]\nend\n\nOnRoad --> Navigation\nNavigation --> TrafficCheck\nTrafficCheck -- Yes --> AlternateRoute\nTrafficCheck -- No --> ContinueDrive\nAlternateRoute[Switch to alternate route] --> ContinueDrive\nContinueDrive[Continue driving toward destination] --> ScenicStop\nScenicStop --> MealStop\nMealStop --> FuelStop\nFuelStop --> RestBreak\nRestBreak --> Arrival\n\nArrival[Arrive at destination] --> CheckIn\nCheckIn[[Hotel check-in process]] --> Explore\nExplore[Explore local attractions] --> ExpenseLog\nExpenseLog[/Record trip expenses/] --> ExpenseDB\nExpenseDB --> ReturnPlan\n\nReturnPlan{Return home now?}\nReturnPlan -- No, extend stay --> Explore\nReturnPlan -- Yes --> ReturnDrive\n\nReturnDrive[Drive back home] --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Road Trip Idea Sparks]) \nB[Define travel goals and expectations]\nC{Destination decided?}\nD[Research potential destinations]\nE[/Collect destination data/]\nF[(Travel Research Database)]\nG[Select final destination]\nH[Estimate total budget]\nI{Budget sufficient?}\nJ[Adjust destination or trip length]\nK[Create savings plan]\nL[(Budget Tracker)]\nM[Set travel dates]\nN{Time off approved?}\nO[Request leave from employer]\nP[Confirm travel companions]\nQ{Traveling with others?}\nR[Align schedules and preferences]\nS[Plan solo itinerary]\nT[[Book Transportation]]\nU{Own car available?}\nV[Inspect vehicle condition]\nW[Schedule car maintenance]\nX[[Reserve Rental Car]]\nY[/Compare rental prices/]\nZ[(Rental Options DB)]\nAA[[Book Flights]]\nAB[/Search flight options/]\nAC[(Flight Database)]\nAD[Reserve accommodations]\nAE[/Compare hotel and lodging options/]\nAF[(Accommodation DB)]\nAG{Accommodation confirmed?}\nAH[Review booking details]\nAI[Plan route and stops]\nAJ[/Download offline maps/]\nAK[Prepare packing checklist]\nAL[Pack essentials and documents]\nAM{All items packed?}\nAN[Purchase missing items]\nAO[Arrange travel insurance]\nAP[(Insurance Records)]\nAQ[Notify bank of travel plans]\nAR[Prepare emergency contacts list]\nAS([Departure Day Arrives])\nAT[Start journey]\nAU{Any travel issues?}\nAV[Contact support services]\nAW[Continue according to itinerary]\nAX[Enjoy activities and attractions]\nAY[/Capture photos and memories/]\nAZ[(Photo Storage)]\nBA[Track expenses during trip]\nBB{Within budget?}\nBC[Adjust spending habits]\nBD[Return home safely]\nBE([Trip Completed Successfully])\nBF([ ])\n\nA --> B\nB --> C\nC -- No --> D\nD --> E\nE --> F\nF --> G\nC -- Yes --> G\nG --> H\nH --> I\nI -- No --> J\nJ --> K\nK --> L\nI -- Yes --> M\nM --> N\nN -- No --> O\nO --> N\nN -- Yes --> P\nP --> Q\nQ -- Yes --> R\nQ -- No --> S\nR --> T\nS --> T\nT --> U\nU -- Yes --> V\nV --> W\nW --> AI\nU -- No --> X\nX --> Y\nY --> Z\nZ --> AI\nT -- Flight Needed --> AA\nAA --> AB\nAB --> AC\nAC --> AI\nAI --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- No --> AE\nAG -- Yes --> AH\nAH --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM -- No --> AN\nAN --> AL\nAM -- Yes --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS --> AT\nAT --> AU\nAU -- Yes --> AV\nAV --> AW\nAU -- No --> AW\nAW --> AX\nAX --> AY\nAY --> AZ\nAZ --> BA\nBA --> BB\nBB -- No --> BC\nBC --> BA\nBB -- Yes --> BD\nBD --> BE\nBE --> BF",
+      "validation": {
+        "ok": true,
+        "nodes": 58,
+        "edges": 66,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Road Trip Planning])\nEnd([End of Journey])\nAbort([ ])\nTravelDB[(Travel Records Database)]\nWeatherAPI[(Weather Service)]\nBudgetDB[(Budget Tracker)]\nEmergencyContact[/Emergency Contacts/]\n\nStart --> Idea\nIdea[Define travel idea and goals] --> Companions\nCompanions{Traveling with others?}\nCompanions -- Yes --> AlignExpectations\nCompanions -- No --> SoloPlan\nSoloPlan[Plan solo preferences] --> BudgetCheck\nAlignExpectations[Discuss expectations and roles] --> BudgetCheck\n\nsubgraph Planning Phase\nDestinationResearch[Research destinations and attractions]\nSelectDestination{Destination selected?}\nSetBudget[Estimate total budget]\nBudgetCheck{Budget sufficient?}\nAdjustBudget[Adjust spending limits]\nCreateItinerary[Draft daily itinerary]\nBookLodging[[Reserve accommodations]]\nBookActivities[[Pre-book key activities]]\nCheckWeather[/Review seasonal weather forecast/]\nRoutePlanning[Map primary and backup routes]\nSavePlan[Store plan details]\nend\n\nIdea --> DestinationResearch\nDestinationResearch --> SelectDestination\nSelectDestination -- No --> DestinationResearch\nSelectDestination -- Yes --> SetBudget\nSetBudget --> BudgetCheck\nBudgetCheck -- No --> AdjustBudget\nAdjustBudget --> SetBudget\nBudgetCheck -- Yes --> CreateItinerary\nCreateItinerary --> BookLodging\nBookLodging --> BookActivities\nBookActivities --> CheckWeather\nCheckWeather --> RoutePlanning\nRoutePlanning --> SavePlan\nSavePlan --> TravelDB\n\nsubgraph Preparation Phase\nVehicleCheck[Inspect vehicle condition]\nMaintenanceNeeded{Maintenance required?}\nPerformMaintenance[[Service vehicle]]\nPackLuggage[Pack essentials and clothing]\nPrepareDocuments[Gather IDs and insurance]\nDownloadMaps[/Download offline maps/]\nChargeDevices[Charge electronics]\nLoadVehicle[Load luggage into vehicle]\nend\n\nTravelDB --> VehicleCheck\nVehicleCheck --> MaintenanceNeeded\nMaintenanceNeeded -- Yes --> PerformMaintenance\nMaintenanceNeeded -- No --> PackLuggage\nPerformMaintenance --> PackLuggage\nPackLuggage --> PrepareDocuments\nPrepareDocuments --> DownloadMaps\nDownloadMaps --> ChargeDevices\nChargeDevices --> LoadVehicle\n\nsubgraph Travel Phase\nDepart([Begin driving])\nFollowRoute[Follow planned route]\nTrafficCheck{Traffic delay?}\nReroute[[Use alternate route]]\nFuelCheck{Fuel level low?}\nRefuel[Refuel vehicle]\nMealStop[Stop for meals]\nSightseeing[Visit attractions]\nHotelCheckIn[Check into lodging]\nRest[Rest and recharge]\nend\n\nLoadVehicle --> Depart\nDepart --> FollowRoute\nFollowRoute --> TrafficCheck\nTrafficCheck -- Yes --> Reroute\nTrafficCheck -- No --> FuelCheck\nReroute --> FuelCheck\nFuelCheck -- Yes --> Refuel\nFuelCheck -- No --> MealStop\nRefuel --> MealStop\nMealStop --> Sightseeing\nSightseeing --> HotelCheckIn\nHotelCheckIn --> Rest\nRest --> WeatherReview\n\nWeatherReview[/Check live weather updates/]\nWeatherReview --> WeatherAPI\nWeatherAPI --> ContinueTrip\nContinueTrip{Continue as planned?}\nContinueTrip -- No --> Reroute\nContinueTrip -- Yes --> FollowRoute\n\nRest --> BudgetUpdate\nBudgetUpdate[Record daily expenses] --> BudgetDB\nBudgetDB --> ContinueTrip\n\nRest --> EmergencyCheck\nEmergencyCheck{Emergency occurs?}\nEmergencyCheck -- Yes --> EmergencyContact\nEmergencyCheck -- No --> ContinueTrip\n\nContinueTrip --> TripComplete\nTripComplete{Itinerary finished?}\nTripComplete -- No --> FollowRoute\nTripComplete -- Yes --> ReturnHome\n\nReturnHome[Drive back home] --> End\nAbort --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 57,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

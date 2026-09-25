@@ -1,0 +1,152 @@
+graph RL
+    N0([Behavioral Counseling])
+    N1[/Post_operative Care/]
+    N2{Veterinary Technology Training}
+    N3(Animal Welfare Assessment)
+    N4[/Spay or Neuter Procedure/]
+    N5(Diagnosis)
+    N6[(Laboratory Testing)]
+    N7{Allergy Testing}
+    N8[/Anesthesia Administration/]
+    N9(Pre_surgical Assessment)
+    N10[Client Communication]
+    N11(Toxicology Testing)
+    N12(Livestock Disease Prevention)
+    N13{Medical Record Keeping}
+    N14[Parasite Control]
+    N15(Imaging Services)
+    N16[/Herd Health Programs/]
+    N17[[Genetic Counseling for Animals]]
+    N18([Hospice Care for Animals])
+    S0(( ))
+    S1(( ))
+    S2(( ))
+    M0(( ))
+    subgraph Pet Check_up
+        nest0_0[[Dental Care]]
+        nest0_1{Nutritional Counseling}
+        nest0_2[/Microchipping/]
+        nest0_3(start)
+    end
+    subgraph Wildlife Rehabilitation
+        nest1_0([Surgery])
+        nest1_1[Reproductive Services]
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 -.-> N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 -.-> |admits| N8
+    N8 -.-> N9
+    N9 --> N10
+    N10 -.-> N11
+    N11 -.-> |stitches| N12
+    N12 -.-> |monitors| N13
+    N13 --> N14
+    N14 --> N15
+    N15 --> N16
+    N16 -.-> N17
+    N17 -.-> |prescribes| N18
+    nest0_0 --> nest0_1
+    nest0_1 --> nest0_2
+    nest0_2 -.-> nest0_3
+    N17 --> |treats| nest0_0
+    nest0_3 -.-> |rescues| N14
+    nest1_0 --> nest1_1
+    N8 -.-> nest1_0
+    nest1_1 -.-> N8
+    N12 -.-> S0
+    S0 -.-> N16
+    S0 --> N15
+    S0 -.-> N17
+    N0 -.-> S1
+    S1 --> N12
+    S1 --> N5
+    S1 --> N18
+    S1 -.-> N8
+    N12 -.-> S2
+    S2 --> N15
+    S2 --> |discharges| N14
+    S2 --> N17
+    N2 --> M0
+    N14 -.-> |consults| M0
+    N8 -.-> M0
+    N7 --> M0
+    M0 -.-> N16
+    style N0 fill:#E1BEE7,stroke:#9C27B0
+    style N1 fill:#E0E6E9,stroke:#AABEC6
+    style N2 fill:#E1BEE7,stroke:#9C27B0
+    style N3 fill:#E0E6E9,stroke:#AABEC6
+    style N4 fill:#E1BEE7,stroke:#9C27B0
+    style N5 fill:#E1BEE7,stroke:#9C27B0
+    style N6 fill:#FFFCE6,stroke:#FFF9AE
+    style N7 fill:#FFFCE6,stroke:#FFF9AE
+    style N8 fill:#E0E6E9,stroke:#AABEC6
+    style N9 fill:#E0E6E9,stroke:#AABEC6
+    style N10 fill:#E0E6E9,stroke:#AABEC6
+    style N11 fill:#E0E6E9,stroke:#AABEC6
+    style N12 fill:#E1BEE7,stroke:#9C27B0
+    style N13 fill:#E0E6E9,stroke:#AABEC6
+    style N14 fill:#E0E6E9,stroke:#AABEC6
+    style N15 fill:#FFFCE6,stroke:#FFF9AE
+    style N16 fill:#FFFCE6,stroke:#FFF9AE
+    style N17 fill:#FFFCE6,stroke:#FFF9AE
+    style N18 fill:#E1BEE7,stroke:#9C27B0
+    style S0 fill:#E1BEE7,stroke:#9C27B0
+    style S1 fill:#E0E6E9,stroke:#AABEC6
+    style S2 fill:#E0E6E9,stroke:#AABEC6
+    style M0 fill:#FFFCE6,stroke:#FFF9AE
+    style nest0_0 fill:#FFFCE6,stroke:#FFF9AE
+    style nest0_1 fill:#FFFCE6,stroke:#FFF9AE
+    style nest0_2 fill:#E1BEE7,stroke:#9C27B0
+    style nest0_3 fill:#E1BEE7,stroke:#9C27B0
+    style nest1_0 fill:#E1BEE7,stroke:#9C27B0
+    style nest1_1 fill:#FFFCE6,stroke:#FFF9AE
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#FFF9AE,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 38 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 39 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 40 stroke:#9C27B0,stroke-width:2px,fill:none;
+    linkStyle 41 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 42 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 43 stroke:#9C27B0,stroke-width:2px,fill:none;

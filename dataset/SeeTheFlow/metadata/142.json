@@ -1,0 +1,72 @@
+{
+  "index": 142,
+  "context": "Hotel check-in",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Guest arrives at hotel]) \n    B[/Collect reservation details/] \n    C{Reservation found?}\n    D[(Reservation Database)]\n    E[Create new booking record]\n    F[/Request identification and payment method/]\n    G{Valid ID and payment?}\n    H[[Verify payment authorization]]\n    I{Authorization approved?}\n    J[Assign available room]\n    K[(Room Inventory Database)]\n    L[Prepare registration card]\n    M[/Guest signs registration form/]\n    N[Issue room key card]\n    O[Provide check-in information and amenities overview]\n    P([Check-in completed])\n    Q([ ])\n    R[Escalate to manager for resolution]\n    S[Update guest profile]\n\n    A --> B\n    B -- Search --> D\n    D --> C\n    C -- Yes --> F\n    C -- No --> E\n    E --> K\n    K -- Room available --> J\n    K -- No availability --> R\n    R --> Q\n    J --> F\n    F --> G\n    G -- Valid --> H\n    G -- Invalid --> R\n    H --> I\n    I -- Approved --> L\n    I -- Declined --> R\n    L --> M\n    M --> S\n    S --> N\n    N --> O\n    O --> P",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Guest arrives at hotel])\nEnd([Check-in completed successfully])\nExit([ ])\nDB[(Reservation Database)]\nPaymentDB[(Payment Gateway)]\n\nStart --> A1\n\nsubgraph Pre-Arrival and Verification\nA1[Guest approaches front desk] --> A2[/Request guest name and ID/]\nA2 --> A3[Search reservation in system]\nA3 --> DB\nDB --> A4{Reservation found?}\nA4 -- No --> A5[Create walk-in booking]\nA4 -- Yes --> A6[Retrieve booking details]\nA5 --> A6\nA6 --> A7{Valid ID provided?}\nA7 -- No --> A8[Request valid identification]\nA7 -- Yes --> B1\nA8 --> Exit\nend\n\nsubgraph Booking and Payment Processing\nB1[Confirm length of stay and room type] --> B2{Any changes required?}\nB2 -- Yes --> B3[Update reservation details]\nB2 -- No --> B4[Proceed with existing booking]\nB3 --> DB\nDB --> B4\nB4 --> B5[/Request payment method/]\nB5 --> B6{Pre-authorization approved?}\nB6 -- No --> B7[Ask for alternative payment]\nB6 -- Approved --> B8[Block security deposit]\nB7 --> B5\nB8 --> PaymentDB\nPaymentDB --> C1\nend\n\nsubgraph Room Allocation and Guest Services\nC1[Assign available room] --> C2[[Encode room key card]]\nC2 --> C3[/Provide Wi-Fi and breakfast details/]\nC3 --> C4{Additional services requested?}\nC4 -- Yes --> C5[Add services to guest profile]\nC4 -- No --> C6[Prepare registration form]\nC5 --> C6\nC6 --> C7[/Obtain guest signature/]\nC7 --> C8[Activate room status in system]\nC8 --> DB\nDB --> End\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Guest arrives at hotel]) \nB[Approach front desk]\nC[/Provide booking details/]\nD{Reservation found?}\nE[(Reservation Database)]\nF[Search booking in system]\nG{Walk-in guest?}\nH[Create new reservation]\nI{Rooms available?}\nJ([End - No availability])\nK[Request identification and payment method]\nL[/Scan ID and credit card/]\nM{Valid documents?}\nN[Resolve document issues]\nO[[Pre-authorize payment]]\nP{Authorization successful?}\nQ[Request alternative payment]\nR[(Payment Gateway)]\nS[Assign available room]\nT[(Room Inventory Database)]\nU[Encode key card]\nV[[Prepare registration form]]\nW[/Guest signs registration form/]\nX{Special requests?}\nY[Notify housekeeping or concierge]\nZ[Provide hotel information]\nAA[Issue key card to guest]\nAB[Update check-in status]\nAC[(Guest Profile Database)]\nAD([Check-in completed])\nAE([ ])\n\nA --> B\nB --> C\nC --> F\nF --> E\nE --> D\nD -- Yes --> K\nD -- No --> G\nG -- Yes --> H\nG -- No --> J\nH --> I\nI -- Available --> K\nI -- Not available --> J\nK --> L\nL --> M\nM -- Valid --> O\nM -- Invalid --> N\nN --> L\nO --> R\nR --> P\nP -- Approved --> S\nP -- Declined --> Q\nQ --> L\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX -- Yes --> Y\nX -- No --> Z\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nJ --> AE\nAD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Guest arrives at hotel])\nOnlineTrigger([Online pre-check-in completed])\nEnd([Check-in completed successfully])\nAbort([ ])\nGuestDB[(Guest Database)]\nReservationDB[(Reservation System)]\nPaymentDB[(Payment Gateway)]\nKeySystem[(Key Card System)]\n\nStart --> A1\nOnlineTrigger --> A3\nA12 --> End\nC7 --> Abort\n\nsubgraph Arrival and Reception\nA1[Guest approaches front desk]\nA2[/Request guest name and identification/]\nA3[Retrieve reservation details]\nA4{Reservation found?}\nA5[Create walk-in reservation]\nA6{Room available?}\nA7[Offer alternative options]\nA8[Confirm booking details with guest]\nA9[/Scan ID and capture required data/]\nA10[[Validate identification authenticity]]\nA11{ID valid?}\nA12[Proceed to registration]\nend\n\nsubgraph Payment and Authorization\nB1[Present payment options]\nB2[/Collect credit card or payment method/]\nB3[[Pre-authorize payment]]\nB4{Authorization approved?}\nB5[Request alternative payment]\nB6[(Payment record stored)]\nB7[Issue payment receipt]\nend\n\nsubgraph Room Assignment and Key Issuance\nC1[Assign available room]\nC2{Room clean and inspected?}\nC3[Notify housekeeping for priority cleaning]\nC4[Wait for room readiness confirmation]\nC5[[Encode key card]]\nC6[/Provide key card and welcome packet/]\nC7[Escalate issue to manager]\nC8[Explain hotel amenities and policies]\nC9[Update room status to occupied]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- Yes --> A8\nA4 -- No --> A5\nA5 --> A6\nA6 -- Yes --> A8\nA6 -- No --> A7\nA7 --> Abort\nA8 --> A9\nA9 --> A10\nA10 --> A11\nA11 -- Yes --> A12\nA11 -- No --> C7\n\nA3 --> ReservationDB\nA9 --> GuestDB\n\nA12 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> PaymentDB\nB3 --> B4\nB4 -- Approved --> B6\nB4 -- Declined --> B5\nB5 --> B2\nB6 --> B7\nB7 --> C1\n\nC1 --> C2\nC2 -- Yes --> C5\nC2 -- No --> C3\nC3 --> C4\nC4 --> C5\nC5 --> KeySystem\nC5 --> C6\nC6 --> C8\nC8 --> C9\nC9 --> End\nC2 -- Escalation --> C7",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Guest Arrives at Hotel])\n    B([ ])\n    C[Guest approaches front desk]\n    D[/Request reservation details/]\n    E[Retrieve booking]\n    F[(Reservation Database)]\n    G{Reservation found?}\n    H[Create new booking record]\n    I[/Collect walk-in details/]\n    J{Room available?}\n    K[Offer alternative options]\n    L{Guest accepts alternative?}\n    M[Cancel check-in process]\n    N[Verify guest identity]\n    O[/Scan ID document/]\n    P{ID valid?}\n    Q[Request valid identification]\n    R[Update guest profile]\n    S[(Guest Database)]\n    T[Confirm length of stay]\n    U[/Capture check-out date/]\n    V[Assign room]\n    W[(Room Inventory)]\n    X{Room clean and ready?}\n    Y[Notify housekeeping]\n    Z[[Prepare room immediately]]\n    AA{Room ready now?}\n    AB[Select different room]\n    AC[Register payment method]\n    AD[/Pre-authorize credit card/]\n    AE{Authorization approved?}\n    AF[Request alternate payment]\n    AG{Payment secured?}\n    AH[Activate key card]\n    AI[[Encode key card]]\n    AJ[/Provide welcome information/]\n    AK[Explain hotel amenities and policies]\n    AL[Issue parking pass if required]\n    AM{Special requests noted?}\n    AN[Arrange requested services]\n    AO[[Notify concierge or service team]]\n    AP[Finalize registration in system]\n    AQ[(Check-in Log)]\n    AR[Hand over key card]\n    AS([Guest Proceeds to Room])\n    AT([End Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G -- Yes --> N\n    G -- No --> I\n    I --> H\n    H --> J\n    J -- No --> K\n    J -- Yes --> N\n    K --> L\n    L -- No --> M\n    L -- Yes --> N\n    M --> AT\n    N --> O\n    O --> P\n    P -- No --> Q\n    P -- Yes --> R\n    Q --> O\n    R --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -- No --> Y\n    X -- Yes --> AC\n    Y --> Z\n    Z --> AA\n    AA -- No --> AB\n    AA -- Yes --> AC\n    AB --> V\n    AC --> AD\n    AD --> AE\n    AE -- No --> AF\n    AE -- Yes --> AG\n    AF --> AG\n    AG -- No --> M\n    AG -- Yes --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM\n    AM -- Yes --> AN\n    AM -- No --> AP\n    AN --> AO\n    AO --> AP\n    AP --> AQ\n    AQ --> AR\n    AR --> AS\n    AS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Guest arrives at hotel])\nEnd([Check-in completed])\nAbort([ ])\nAuditLog[(Audit Log Database)]\nPMS[(Property Management System)]\nPaymentGateway[(Payment Gateway)]\nKeySystem[(Key Card System)]\n\nStart --> A1\nA10 --> AuditLog\nC9 --> End\nC10 --> Abort\n\nsubgraph Pre_Arrival_and_Reservation_Validation\nA1[Welcome guest at reception desk]\nA2[/Request guest name and ID/]\nA3[Search reservation in system]\nA4{Reservation found?}\nA5[Create walk-in booking]\nA6[Retrieve reservation details]\nA7{Room available and clean?}\nA8[Assign available room]\nA9[[Call housekeeping for priority cleaning]]\nA10[Update room status in PMS]\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA4 -- Yes --> A6\nA5 --> A7\nA6 --> A7\nA7 -- Yes --> A8\nA7 -- No --> A9\nA9 --> A8\nA8 --> A10\nend\n\nsubgraph Guest_Verification_and_Details\nB1[/Scan guest identification document/]\nB2[Verify identity with reservation]\nB3{Identity match?}\nB4[Request additional verification]\nB5[Capture guest contact details]\nB6[Confirm length of stay]\nB7{Changes to booking?}\nB8[Modify reservation details]\nB9[Recalculate rate and taxes]\nB10[Present updated summary to guest]\n\nA10 --> B1\nB1 --> B2\nB2 --> B3\nB3 -- No --> B4\nB3 -- Yes --> B5\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 -- Yes --> B8\nB7 -- No --> B10\nB8 --> B9\nB9 --> B10\nend\n\nsubgraph Payment_and_Authorization\nC1[/Request payment method/]\nC2{Credit card provided?}\nC3[Process card authorization]\nC4[[Send transaction to payment gateway]]\nC5{Authorization approved?}\nC6[Request alternative payment]\nC7[Accept cash or other method]\nC8[Generate registration card]\nC9[Issue room key cards]\nC10[Escalate to supervisor]\n\nB10 --> C1\nC1 --> C2\nC2 -- Yes --> C3\nC2 -- No --> C7\nC3 --> C4\nC4 --> PaymentGateway\nPaymentGateway --> C5\nC5 -- Approved --> C8\nC5 -- Declined --> C6\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC6 -- Unable to pay --> C10\nend\n\nC9 --> KeySystem\nKeySystem --> D1\nD1[Activate key cards]\nD2[/Provide Wi-Fi and hotel information/]\nD3[Explain breakfast and amenities]\nD4[Offer luggage assistance]\nD5{Guest needs assistance?}\nD6[Notify bell staff]\nD7[Wish guest a pleasant stay]\n\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 --> D5\nD5 -- Yes --> D6\nD5 -- No --> D7\nD6 --> D7\nD7 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 50,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

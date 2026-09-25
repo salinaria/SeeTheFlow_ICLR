@@ -1,0 +1,107 @@
+flowchart TD
+Start([Start VR Session])
+A[Prepare play area by clearing obstacles]
+B{Is play space large enough?}
+C[Adjust furniture and remove hazards]
+D[/Review safety guidelines/]
+E[[Calibrate VR system]]
+F[/Connect headset cables or enable wireless/]
+G{Is headset charged?}
+H[Charge headset battery]
+I[(User Profile Database)]
+J[/Select user profile/]
+K[Load saved preferences]
+L[(Game Library)]
+M[/Browse available VR games/]
+N{Game purchased?}
+O[/Purchase or download game/]
+P[Install game files]
+Q[[Launch VR platform]]
+R[Initialize tracking sensors]
+S{Sensors detected?}
+T[Reposition base stations]
+U[Wear headset and controllers]
+V[/Adjust head straps and lenses/]
+W{Clear visual display?}
+X[Clean lenses]
+Y[Enter guardian boundary setup]
+Z[[Run room-scale calibration]]
+AA{Calibration successful?}
+AB[Repeat calibration process]
+AC[/Main menu displayed/]
+AD{Multiplayer mode?}
+AE[/Connect to online server/]
+AF{Server connection stable?}
+AG[Switch to offline mode]
+AH[Start gameplay session]
+AI[Interact with virtual environment]
+AJ{User feels discomfort?}
+AK[Pause game immediately]
+AL[/Display comfort settings/]
+AM[Adjust movement options]
+AN[Resume gameplay]
+AO{Game session finished?}
+AP[Save progress data]
+AQ[(Cloud Save Storage)]
+AR[Exit game application]
+AS[Remove headset safely]
+AT([End VR Session])
+AU([ ])
+
+Start --> A
+A --> B
+B -- No --> C
+B -- Yes --> D
+C --> D
+D --> E
+E --> F
+F --> G
+G -- No --> H
+G -- Yes --> J
+H --> J
+J --> I
+I --> K
+K --> L
+L --> M
+M --> N
+N -- No --> O
+N -- Yes --> Q
+O --> P
+P --> Q
+Q --> R
+R --> S
+S -- No --> T
+S -- Yes --> U
+T --> R
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AA -- Yes --> AC
+AB --> Z
+AC --> AD
+AD -- Yes --> AE
+AD -- No --> AH
+AE --> AF
+AF -- Unstable --> AG
+AF -- Stable --> AH
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AO
+AK --> AL
+AL --> AM
+AM --> AN
+AN --> AI
+AO -- No --> AI
+AO -- Yes --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS --> AT
+AT --> AU

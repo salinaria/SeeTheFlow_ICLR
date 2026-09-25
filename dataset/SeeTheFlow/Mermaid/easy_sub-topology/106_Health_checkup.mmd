@@ -1,0 +1,60 @@
+flowchart TD
+
+    A([A])
+    Z([Z])
+    DB[(DB)]
+
+    A --> B[/B/]
+    B -- Data captured --> DB
+
+    subgraph Registration and Preparation
+        C[C]
+        D{D}
+        E[E]
+        F[F]
+        G[/G/]
+    end
+
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> Z
+    E --> F
+    F -- Record saved --> DB
+    F --> G
+
+    subgraph Clinical Assessment
+        H[H]
+        I[I]
+        J{J}
+        K[K]
+        L[L]
+        M[[M]]
+        N[/N/]
+    end
+
+    G --> H
+    H --> I
+    I --> J
+    J -- Yes --> K
+    J -- No --> L
+    K --> M
+    L --> N
+    N --> M
+
+    subgraph Results and Follow Up
+        O[O]
+        P{P}
+        Q[Q]
+        R[R]
+        S[/S/]
+    end
+
+    M -- Results ready --> O
+    O --> P
+    P -- Yes --> Q
+    P -- No --> R
+    Q --> S
+    R --> S
+    S -- Update record --> DB
+    S --> Z

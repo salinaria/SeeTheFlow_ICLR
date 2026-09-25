@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Client seeks support])
+Referral[/Referral or self-request submitted/]
+EHR[(Clinical Records Database)]
+ConsentDB[(Consent and Legal Archive)]
+End([Therapy process completed])
+Pause([ ])
+
+Start --> Referral
+Referral -- Intake request received --> EHR
+
+subgraph Initial_Assessment["Initial Assessment Phase"]
+    A1[Schedule intake session]
+    A2[/Collect personal and medical history/]
+    A3{Risk of harm identified?}
+    A4[Conduct structured clinical interview]
+    A5[[Psychological assessment tools]]
+end
+
+Referral --> A1
+A1 --> A2
+A2 -- Data stored --> EHR
+A2 --> A4
+A4 --> A5
+A5 --> A3
+A3 -- Yes --> C1
+A3 -- No --> B1
+
+subgraph Crisis_Management["Crisis Management"]
+    C1[Activate safety protocol]
+    C2[/Contact emergency support services/]
+    C3[[Crisis intervention session]]
+end
+
+C1 --> C2
+C2 -- Emergency logged --> EHR
+C2 --> C3
+C3 --> Pause
+
+subgraph Treatment_Process["Treatment Planning and Therapy"]
+    B1[Define therapy goals collaboratively]
+    B2[[Develop treatment plan]]
+    B3{Client agrees with plan?}
+    B4[Begin regular therapy sessions]
+    B5[/Track progress and session notes/]
+    B6{Symptoms improving?}
+    B7[Adjust therapeutic approach]
+    B8[Prepare discharge plan]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B1
+B3 -- Yes --> B4
+B4 --> B5
+B5 -- Notes saved --> EHR
+B5 --> B6
+B6 -- No --> B7
+B7 --> B4
+B6 -- Yes --> B8
+B8 -- Documentation completed --> ConsentDB
+B8 --> End
+End --> Pause

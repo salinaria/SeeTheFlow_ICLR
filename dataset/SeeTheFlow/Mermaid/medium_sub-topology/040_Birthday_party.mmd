@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+GuestDB[(GuestDB)]
+BudgetDB[(BudgetDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> ThemeDecision
+ThemeDecision{ThemeDecision}
+ThemeDecision -- Yes --> DefineTheme
+ThemeDecision -- No --> DefaultTheme
+DefineTheme[DefineTheme]
+DefaultTheme[DefaultTheme]
+DefineTheme --> Transition
+DefaultTheme --> Transition
+Transition --> SetDate
+
+subgraph Planning Phase
+SetDate[SetDate]
+CreateBudget[CreateBudget]
+UpdateBudget[/UpdateBudget/]
+SelectVenue{SelectVenue}
+BookVenue[BookVenue]
+HomeSetup[HomeSetup]
+HireVendors[[HireVendors]]
+SendInvites[SendInvites]
+TrackRSVP[/TrackRSVP/]
+ConfirmGuests[ConfirmGuests]
+end
+
+Transition --> SetDate
+SetDate --> CreateBudget
+CreateBudget --> UpdateBudget
+UpdateBudget --> BudgetDB
+CreateBudget --> SelectVenue
+SelectVenue -- External venue --> BookVenue
+SelectVenue -- Home party --> HomeSetup
+BookVenue --> HireVendors
+HomeSetup --> HireVendors
+HireVendors --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP --> GuestDB
+TrackRSVP --> ConfirmGuests
+
+subgraph Preparation Phase
+PlanActivities[PlanActivities]
+OrderCake[OrderCake]
+ArrangeCatering[ArrangeCatering]
+BuyDecorations[BuyDecorations]
+SetupDecor[SetupDecor]
+ConfirmLogistics[[ConfirmLogistics]]
+PreparePlaylist[PreparePlaylist]
+end
+
+ConfirmGuests --> PlanActivities
+ConfirmGuests --> OrderCake
+ConfirmGuests --> ArrangeCatering
+PlanActivities --> BuyDecorations
+BuyDecorations --> SetupDecor
+OrderCake --> ConfirmLogistics
+ArrangeCatering --> ConfirmLogistics
+HireVendors --> ConfirmLogistics
+ConfirmLogistics --> PreparePlaylist
+
+subgraph Event Day Phase
+GuestArrival([GuestArrival])
+WelcomeGuests[WelcomeGuests]
+RunGames[RunGames]
+ServeFood[ServeFood]
+CakeCeremony[CakeCeremony]
+OpenGifts[OpenGifts]
+CaptureMoments[/CaptureMoments/]
+end
+
+PreparePlaylist --> GuestArrival
+GuestArrival --> WelcomeGuests
+WelcomeGuests --> RunGames
+RunGames --> ServeFood
+ServeFood --> CakeCeremony
+CakeCeremony --> OpenGifts
+OpenGifts --> CaptureMoments
+
+CaptureMoments --> Cleanup
+Cleanup[Cleanup]
+Cleanup --> CollectFeedback
+CollectFeedback[/CollectFeedback/]
+CollectFeedback --> FeedbackDB
+CollectFeedback -- Completed --> End
+Cleanup -- Issues found --> BudgetReview
+BudgetReview[[BudgetReview]]
+BudgetReview --> BudgetDB
+BudgetReview --> End

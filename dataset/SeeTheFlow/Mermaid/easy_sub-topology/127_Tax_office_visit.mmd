@@ -1,0 +1,68 @@
+flowchart TD
+
+    Start([Start])
+    End([End])
+    ExitEmpty([ExitEmpty])
+    TaxDB[(TaxDB)]
+
+    Start --> A1
+
+    subgraph Preparation Phase
+        A1[A1]
+        A2[/A2/]
+        A3{A3}
+        A4[A4]
+        A5[[A5]]
+        A6[/A6/]
+    end
+
+    A1 --> A2
+    A2 --> A3
+    A3 -- No --> A5
+    A5 --> A2
+    A3 -- Yes --> A4
+    A4 --> A6
+    A6 --> B1
+
+    subgraph Arrival and Registration
+        B1[B1]
+        B2[/B2/]
+        B3{B3}
+        B4[B4]
+        B5[B5]
+        B6[/B6/]
+    end
+
+    B1 --> B2
+    B2 --> B3
+    B3 -- No --> B4
+    B3 -- Yes --> B5
+    B4 -->|e| B5
+    B5 --> B6
+    B6 --> C1
+
+    subgraph Service Processing
+        C1[[C1]]
+        C2[C2]
+        C3{C3}
+        C4[/C4/]
+        C5[C5]
+        C6[/C6/]
+        C7{C7}
+        C8[C8]
+        C9[/C9/]
+    end
+
+    C1 --> C2
+    C2 --> C3
+    C3 -- Yes --> C4
+    C4 --> C2
+    C3 -- No --> C5
+    C5 --> TaxDB
+    TaxDB -->|e| C6
+    C6 --> C7
+    C7 -- Yes --> C8
+    C7 -- No --> C9
+    C8 -->|e| C9
+    C9 --> End
+    End --> ExitEmpty

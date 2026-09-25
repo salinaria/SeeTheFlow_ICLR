@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start Business Presentation])
+Trigger[/Presentation request received/]
+Archive[(Presentation Archive Database)]
+End([Presentation Completed])
+Exit([ ])
+FeedbackStore[(Feedback Repository)]
+
+Start --> Trigger
+Trigger -- Logged --> Archive
+Trigger --> A1
+
+subgraph Planning Phase
+A1[Clarify presentation objectives]
+A2[Identify target audience]
+A3{Is audience profile clear?}
+A4[Conduct audience research]
+A5[Define key message and value proposition]
+A6[Outline core sections]
+A7[[Review objectives with sponsor]]
+A8{Scope approved?}
+A9[Refine scope and expectations]
+A10[/Collect background materials/]
+A11[(Market Data Database)]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A2
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A9 --> A7
+A8 -- Yes --> A10
+A10 -- Retrieve data --> A11
+A11 --> A6
+
+subgraph Content Development
+B1[Develop storyline]
+B2[Create slide structure]
+B3[Design visual elements]
+B4[/Insert charts and visuals/]
+B5{Are visuals aligned with brand?}
+B6[Adjust design to brand guidelines]
+B7[[Incorporate leadership feedback]]
+B8{Content approved?}
+B9[Revise slides based on feedback]
+B10[Prepare speaker notes]
+B11[(Brand Asset Library)]
+end
+
+A10 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No --> B6
+B6 --> B3
+B5 -- Yes --> B7
+B7 --> B8
+B8 -- No --> B9
+B9 --> B2
+B8 -- Yes --> B10
+B3 -- Use assets --> B11
+B11 --> B3
+
+subgraph Rehearsal and Delivery
+C1[Schedule rehearsal session]
+C2[Conduct dry run with team]
+C3{Timing within limits?}
+C4[Adjust pacing and content depth]
+C5[Refine messaging clarity]
+C6[[Executive rehearsal]]
+C7{Executive sign-off?}
+C8[Finalize presentation deck]
+C9[/Deliver presentation to audience/]
+C10{Audience questions?}
+C11[Provide clear responses]
+C12[/Collect feedback forms/]
+end
+
+B10 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C2
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C5
+C7 -- Yes --> C8
+C8 --> C9
+C9 -- Live session --> C10
+C10 -- Yes --> C11
+C10 -- No --> C12
+C11 --> C12
+C12 -- Store feedback --> FeedbackStore
+
+C12 --> End
+End --> Exit

@@ -1,0 +1,72 @@
+{
+  "index": 11,
+  "context": "Golf course",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Golf Course Lifecycle Begins])\nB([ ])\nC[/Player booking request received/]\nD[Check tee time availability]\nE{Tee Time Available?}\nF[Offer alternative slots]\nG[/Confirm reservation details/]\nH[(Booking Database)]\nI[[Process Payment Authorization]]\nJ{Payment Approved?}\nK[Send confirmation email to player]\nL[Update tee sheet schedule]\nM[Prepare course and assign staff]\nN[Groundskeeping Operations]\nO{Weather Conditions Acceptable?}\nP[Delay tee times and notify players]\nQ[Player check-in at clubhouse]\nR[/Collect scorecards and cart assignment/]\nS[Monitor pace of play]\nT[(Course Performance Data)]\nU[[Generate Daily Revenue Report]]\nV([Golf Day Closed])\n\nA --> B\nB --> C -- Player initiates booking -->\nC --> D\nD --> E\nE -- No --> F\nF --> C -- Player selects new time -->\nE -- Yes --> G\nG --> I\nI --> J\nJ -- No --> F\nJ -- Yes --> H\nH --> K\nK --> L\nL --> M\nM --> O\nO -- No --> P\nP --> Q -- Conditions improve -->\nO -- Yes --> Q\nQ --> R\nR --> S\nS --> T -- Capture metrics -->\nT --> U\nU --> V -- End of operations -->",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 28,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nTransition([ ])\nEnd([Stadiums])\nDB[(Course Management Database)]\n\nStart -->|Player arrival| Arrival\nArrival[/Guest check-in at clubhouse/]\nArrival --> BookingCheck\n\nBookingCheck{Tee time reserved?}\nBookingCheck -->|Yes| Confirm\nBookingCheck -->|No| WalkInProcess\n\nConfirm[Validate booking and player details]\nWalkInProcess[Create walk-in tee time]\n\nConfirm --> Payment\nWalkInProcess -->|Slot available| Payment\nWalkInProcess -->|Fully booked| End\n\nPayment[/Process green fee payment/]\nPayment -->|Approved| IssueCard\nPayment -->|Declined| Arrival\n\nIssueCard[Provide scorecard and cart key]\nIssueCard --> Transition\n\nTransition --> CourseStart\n\nsubgraph Course Operations\nCourseStart[Player proceeds to first tee]\nMarshalCheck{Pace of play acceptable?}\nCourseStart --> MarshalCheck\n\nMarshalCheck -->|Yes| ContinuePlay\nMarshalCheck -->|No| PaceControl\n\nContinuePlay[Continue round play]\nPaceControl[Adjust player spacing]\n\nContinuePlay --> HoleCompletion\nPaceControl --> HoleCompletion\n\nHoleCompletion{Completed 18 holes?}\nHoleCompletion -->|No| ContinuePlay\nHoleCompletion -->|Yes| ReturnArea\nend\n\nsubgraph Maintenance and Grounds\nGroundsCheck[[Inspect turf and hazards]]\nIrrigation[Activate irrigation system]\nRepairBunkers[Maintain bunkers and greens]\nWeatherMonitor[/Monitor weather conditions/]\n\nGroundsCheck --> Irrigation\nGroundsCheck --> RepairBunkers\nWeatherMonitor -->|Storm alert| CourseClosure\nCourseClosure[Temporarily close course]\nCourseClosure --> End\nend\n\nsubgraph Clubhouse Services\nReturnArea[Players return equipment]\nScoreSubmission[/Submit scorecards/]\nUpdateHandicap[[Update handicap records]]\nProShop[Offer merchandise and services]\n\nReturnArea --> ScoreSubmission\nScoreSubmission -->|Validated| UpdateHandicap\nUpdateHandicap --> DB\nScoreSubmission --> ProShop\nProShop --> End\nend\n\nDB --> GroundsCheck\nReturnArea --> DB",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Golf Course Development Start])\nB[/Conduct market research and demand analysis/]\nC[Feasibility Study]\nD{Project approved by investors?}\nE[Secure Financing]\nF[(Financial Records Database)]\nG[Acquire Land]\nH[Perform environmental impact assessment]\nI{Environmental compliance confirmed?}\nJ[[Course Master Planning]]\nK[Design course layout]\nL[Engineering irrigation system]\nM[Obtain construction permits]\nN{All permits granted?}\nO[Construction Phase]\nP[Execute earthworks and shaping]\nQ[Install irrigation infrastructure]\nR[Grow-in turf and landscaping]\nS[Build clubhouse and facilities]\nT[Recruit and train staff]\nU[(Operations Database)]\nV[Launch marketing campaign]\nW[[Booking System Setup]]\nX[/Process tee time reservations/]\nY[Manage daily golf operations]\nZ[Execute maintenance schedule]\nAA[/Collect member and guest feedback/]\nAB{Operational improvements required?}\nAC[Implement continuous improvement actions]\nAD([Golf Course Fully Operational])\nAE([ ])\n\nA -- Initiate project --> B\nB -- Insights --> C\nC --> D\nD -- Approved --> E\nD -- Rejected --> AD\nE --> F\nF -- Funds secured --> G\nG -- Site acquired --> H\nH --> I\nI -- Compliant --> J\nI -- Issues found --> AE\nAE --> H\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- Permits granted --> O\nN -- Revisions required --> K\nO --> P\nP --> Q\nQ --> R\nR -- Turf established --> S\nS --> T\nT --> U\nU -- Staff onboarded --> V\nV --> W\nW --> X\nX -- Bookings confirmed --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB -- Improvements needed --> AC\nAC --> Z\nAB -- Performance optimal --> AD\nV -- Campaign metrics --> U\nY -- Revenue data --> U\nR -- Grow-in delay --> AE\nT -- Hiring gaps --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 38,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition1([ ])\nTransition2([ ])\nGolfDB[(Golf Operations Database)]\n\nStart --> Transition1\nTransition1 --> A1[Player Arrival at Facility]\n\nsubgraph Booking_and_Registration [Booking and Registration]\nA1 --> B1[/Check tee time reservation/]\nB1 --> B2{Reservation found?}\nB2 -- Yes --> B3[Confirm player identity]\nB2 -- No --> B4[Create walk-in booking]\nB3 --> B5[/Collect green fee payment/]\nB4 --> B5\nB5 --> B6[Issue scorecard and cart key]\nB6 --> B7[[Update Tee Sheet]]\nB7 --> GolfDB\nend\n\nB6 --> Transition2\nTransition2 --> C1[Proceed to Practice Area]\n\nsubgraph Pre_Round_Preparation [Pre-Round Preparation]\nC1 --> C2{Warm up required?}\nC2 -- Yes --> C3[Access driving range]\nC2 -- No --> C5[Report to first tee]\nC3 --> C4[/Dispense range balls/]\nC4 --> C5\nC5 --> C6[[Starter Coordination]]\nC6 --> GolfDB\nend\n\nC6 --> D1[Begin Round Play]\n\nsubgraph On_Course_Play [On-Course Play]\nD1 --> D2[Play Hole]\nD2 --> D3[/Record score on card/]\nD3 --> D4{All holes completed?}\nD4 -- No --> D2\nD4 -- Yes --> D5[Submit scorecard]\nD5 --> D6[[Validate Scores]]\nD6 --> GolfDB\nend\n\nD5 --> E1{Tournament event?}\n\nsubgraph Post_Round_Operations [Post-Round Operations]\nE1 -- Yes --> E2[Update leaderboard]\nE1 -- No --> E3[Skip leaderboard]\nE2 --> E4[/Publish results/]\nE3 --> E5[Return equipment]\nE4 --> E5\nE5 --> E6{Equipment damaged?}\nE6 -- Yes --> E7[Log maintenance request]\nE6 -- No --> E8[Close rental contract]\nE7 --> GolfDB\nE8 --> GolfDB\nE7 --> E9[/Charge damage fee/]\nE9 --> GolfDB\nend\n\nE8 --> F1[Visit Pro Shop]\nF1 --> F2[/Process merchandise sale/]\nF2 --> GolfDB\nF2 -- Completed --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 45,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Golf Course Operations Begin])\nB([ ])\nC[Daily Course Preparation]\nD[Open Facility Gates]\nE[/Receive Tee Time Bookings/]\nF[(Reservation Database)]\nG[Verify Player Membership]\nH{Is player a member?}\nI[Apply Member Benefits]\nJ[Process Guest Registration]\nK[/Collect Green Fees/]\nL[(Payment Records)]\nM[Assign Tee Time Slot]\nN{Tee Time Available?}\nO[Offer Alternative Schedule]\nP[Confirm Booking Details]\nQ[[Update Tee Sheet System]] \nR[Prepare Golf Carts]\nS[Inspect Safety Equipment]\nT{Equipment Safe?}\nU[Repair or Replace Equipment]\nV[Stage Carts at Starting Area]\nW[Welcome Players at Check-In]\nX[/Provide Scorecards and Rules/]\nY[Direct Players to First Tee]\nZ([ ])\nAA[Monitor Pace of Play]\nAB{Is pace acceptable?}\nAC[Notify Marshal for Assistance]\nAD[Provide On-Course Support]\nAE[Manage Course Maintenance]\nAF[[Irrigation System Control]]\nAG[[Groundskeeping Operations]]\nAH{Weather Conditions Safe?}\nAI[Delay or Suspend Play]\nAJ[Communicate Weather Alerts]\nAK[/Log Incident Reports/]\nAL[(Maintenance Logs)]\nAM[Operate Pro Shop Sales]\nAN[/Track Inventory Updates/]\nAO[(Inventory Database)]\nAP[Provide Food and Beverage Service]\nAQ[Record Daily Revenue]\nAR[(Financial Reports)]\nAS[Close Tee Sheet]\nAT[Secure Facility and Equipment]\nAU([Golf Course Operations End])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F -- Store booking --> G\nG --> H\nH -- Yes --> I\nH -- No --> J\nI --> K\nJ --> K\nK --> L -- Record payment -->\nL --> M\nM --> N\nN -- No --> O\nN -- Yes --> P\nO --> P\nP --> Q -- Update schedule -->\nQ --> R\nR --> S\nS --> T\nT -- No --> U\nT -- Yes --> V\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB -- No --> AC\nAB -- Yes --> AD\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AI\nAH -- Yes --> AM\nAI --> AJ\nAJ --> AK\nAK --> AL -- Log data -->\nAM --> AN\nAN --> AO -- Update stock -->\nAM --> AP\nAP --> AQ\nAQ --> AR -- Generate report -->\nAR --> AS\nAS --> AT\nAT --> AU",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 55,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition1([ ])\nCourseDB[(Course Management Database)]\n\nStart --> MarketResearch\nMarketResearch[/Conduct market research and demand analysis/]\nMarketResearch --> FeasibilityDecision\nFeasibilityDecision{Is the project financially viable?}\nFeasibilityDecision -- No --> End\nFeasibilityDecision -- Yes --> Investors\nInvestors[Engage investors and stakeholders]\nInvestors --> FundingDecision\nFundingDecision{Secure funding commitments?}\nFundingDecision -- No --> End\nFundingDecision -- Yes --> LandSearch\nLandSearch[Identify and evaluate potential land]\nLandSearch --> LandDecision\nLandDecision{Suitable land acquired?}\nLandDecision -- No --> LandSearch\nLandDecision -- Yes --> Transition1\nTransition1 --> MasterPlanning\n\nsubgraph Planning_and_Development [Planning and Development]\nMasterPlanning[Develop comprehensive master plan]\nEnvironmentalStudy[/Perform environmental impact assessment/]\nZoningApproval[Obtain zoning and regulatory approvals]\nArchitectSelection[Select golf course architect]\nDetailedDesign[Create detailed course layout and routing]\nClubhouseDesign[Design clubhouse and facilities]\nBudgetPlan[[Prepare detailed budget and timeline]]\nVendorSelection[Select contractors and suppliers]\nPlanningGate{All approvals secured?}\n\nMasterPlanning --> EnvironmentalStudy\nEnvironmentalStudy --> ZoningApproval\nZoningApproval --> ArchitectSelection\nArchitectSelection --> DetailedDesign\nDetailedDesign --> ClubhouseDesign\nClubhouseDesign --> BudgetPlan\nBudgetPlan --> VendorSelection\nVendorSelection --> PlanningGate\nPlanningGate -- No --> MasterPlanning\nend\n\nPlanningGate -- Yes --> SitePreparation\n\nsubgraph Course_Construction [Course Construction]\nSitePreparation[Clear land and shape terrain]\nIrrigationInstall[Install irrigation and drainage systems]\nGreensConstruction[Construct greens and tees]\nFairwayShaping[Shape fairways and bunkers]\nGrassSelection[Select appropriate turfgrass]\nSeeding[Seed and grow turf]\nClubhouseBuild[Construct clubhouse building]\nCartPaths[Build cart paths and signage]\nInspection{Pass quality and safety inspections?}\n\nSitePreparation --> IrrigationInstall\nIrrigationInstall --> GreensConstruction\nGreensConstruction --> FairwayShaping\nFairwayShaping --> GrassSelection\nGrassSelection --> Seeding\nSeeding --> ClubhouseBuild\nClubhouseBuild --> CartPaths\nCartPaths --> Inspection\nInspection -- No --> SitePreparation\nend\n\nInspection -- Yes --> PreOpening\n\nsubgraph Golf_Operations_and_Guest_Services [Golf Operations and Guest Services]\nPreOpening[Plan soft opening and trial rounds]\nStaffHiring[Recruit and train staff]\nMembershipSales[/Launch membership and marketing campaigns/]\nTeeTimeSystem[[Configure tee time booking system]]\nProShopSetup[Stock and organize pro shop]\nFoodBeverageSetup[Set up restaurant and bar operations]\nOpeningDay([ ])\nDailyOperations[Manage daily tee sheet and player flow]\nCustomerService[Deliver high quality guest experience]\nRevenueTracking[/Record sales and green fee transactions/]\nOperationsReview{Performance targets achieved?}\n\nPreOpening --> StaffHiring\nStaffHiring --> MembershipSales\nMembershipSales --> TeeTimeSystem\nTeeTimeSystem --> ProShopSetup\nProShopSetup --> FoodBeverageSetup\nFoodBeverageSetup --> OpeningDay\nOpeningDay --> DailyOperations\nDailyOperations --> CustomerService\nCustomerService --> RevenueTracking\nRevenueTracking --> OperationsReview\nOperationsReview -- No --> DailyOperations\nend\n\nOperationsReview -- Yes --> MaintenanceProgram\n\nsubgraph Maintenance_and_Continuous_Improvement [Maintenance and Continuous Improvement]\nMaintenanceProgram[Execute routine turf maintenance]\nIrrigationMonitoring[/Monitor water usage and system efficiency/]\nEquipmentManagement[Maintain machinery and tools]\nSafetyChecks[Conduct regular safety inspections]\nMemberFeedback[/Collect member and visitor feedback/]\nImprovementPlan[[Implement course and service enhancements]]\nSeasonalPrep[Prepare course for seasonal changes]\nAuditReview{Annual audit and strategy review complete?}\n\nMaintenanceProgram --> IrrigationMonitoring\nIrrigationMonitoring --> EquipmentManagement\nEquipmentManagement --> SafetyChecks\nSafetyChecks --> MemberFeedback\nMemberFeedback --> ImprovementPlan\nImprovementPlan --> SeasonalPrep\nSeasonalPrep --> AuditReview\nAuditReview -- No --> MaintenanceProgram\nend\n\nAuditReview -- Yes --> CourseDB\nDailyOperations --> CourseDB\nRevenueTracking --> CourseDB\nCourseDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 55,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

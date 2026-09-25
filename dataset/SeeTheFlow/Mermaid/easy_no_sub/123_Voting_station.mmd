@@ -1,0 +1,47 @@
+flowchart TD
+    A([Voting Day Begins])
+    B[Open polling station and prepare materials]
+    C[/Voter arrives at polling station/]
+    D[Check-in Desk]
+    E{Is voter in registry?}
+    F[(Voter Registry Database)]
+    G[Verify identity documents]
+    H{ID valid?}
+    I[Issue ballot paper]
+    J[/Provide ballot and envelope/]
+    K[[Assist voter if support requested]]
+    L[Mark voter as issued ballot]
+    M[(Ballot Issuance Log)]
+    N[Proceed to voting booth]
+    O[Mark choices privately]
+    P{Ballot completed correctly?}
+    Q[Insert ballot into sealed box]
+    R[(Ballot Box)]
+    S[Handle spoiled ballot]
+    T([Voter Process Ends])
+    U([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> G
+    E -- No --> U
+    E --> F
+    G --> H
+    H -- Valid --> I
+    H -- Invalid --> U
+    I --> J
+    J --> L
+    L --> M
+    J --> K
+    K -- Assistance Provided --> L
+    L --> N
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    P -- No --> S
+    S --> I
+    Q --> R
+    R --> T
+    U --> T

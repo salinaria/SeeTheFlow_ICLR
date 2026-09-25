@@ -1,0 +1,129 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Transition1([Transition1])
+UserProfile[(UserProfile)]
+ProgressLog[(ProgressLog)]
+MusicPlaylist[/MusicPlaylist/]
+HydrationReminder[/HydrationReminder/]
+ExitGym([ExitGym])
+
+Start --> CheckSchedule
+CheckSchedule[/CheckSchedule/]
+CheckSchedule -->|e| EnterGym
+CheckSchedule -->|e| CreatePlan
+
+CreatePlan[[CreatePlan]]
+CreatePlan --> EnterGym
+
+EnterGym[EnterGym]
+EnterGym -->|e| LockerRoom
+EnterGym -->|e| ExitGym
+
+LockerRoom[LockerRoom]
+LockerRoom --> Transition1
+Transition1 --> WarmupStart
+
+subgraph Preparation Phase
+WarmupStart([WarmupStart])
+DynamicStretch[DynamicStretch]
+LightCardio[LightCardio]
+MobilityDrills[MobilityDrills]
+CheckHydration{CheckHydration}
+DrinkWater[DrinkWater]
+WarmupComplete([WarmupComplete])
+
+WarmupStart --> DynamicStretch
+DynamicStretch --> LightCardio
+LightCardio --> MobilityDrills
+MobilityDrills --> CheckHydration
+CheckHydration -->|e| DrinkWater
+DrinkWater --> WarmupComplete
+CheckHydration -->|e| WarmupComplete
+end
+
+WarmupComplete --> LoadProfile
+LoadProfile[/LoadProfile/]
+LoadProfile --> UserProfile
+UserProfile --> PlanReview
+
+subgraph Strength Training Phase
+PlanReview[PlanReview]
+SelectExercise[[SelectExercise]]
+CheckEquipment{CheckEquipment}
+WaitEquipment[WaitEquipment]
+AdjustExercise[[AdjustExercise]]
+SetupWeights[SetupWeights]
+PerformSet[PerformSet]
+LogReps[/LogReps/]
+RestTimer[RestTimer]
+NextSet{NextSet}
+StrengthComplete([StrengthComplete])
+
+PlanReview --> SelectExercise
+SelectExercise --> CheckEquipment
+CheckEquipment -->|e| WaitEquipment
+WaitEquipment --> AdjustExercise
+AdjustExercise --> SetupWeights
+CheckEquipment -->|e| SetupWeights
+SetupWeights --> PerformSet
+PerformSet --> LogReps
+LogReps --> RestTimer
+RestTimer --> NextSet
+NextSet -->|e| PerformSet
+NextSet -->|e| StrengthComplete
+end
+
+StrengthComplete --> CardioDecision
+
+subgraph Conditioning Phase
+CardioDecision{CardioDecision}
+ChooseMachine[[ChooseMachine]]
+StartCardio[StartCardio]
+MonitorHeart[/MonitorHeart/]
+TargetZone{TargetZone}
+AdjustIntensity[AdjustIntensity]
+ContinueCardio[ContinueCardio]
+CardioComplete([CardioComplete])
+
+CardioDecision -->|e| ChooseMachine
+ChooseMachine --> StartCardio
+StartCardio --> MonitorHeart
+MonitorHeart --> TargetZone
+TargetZone -->|e| AdjustIntensity
+AdjustIntensity --> ContinueCardio
+TargetZone -->|e| ContinueCardio
+ContinueCardio --> CardioComplete
+CardioDecision -->|e| CardioComplete
+end
+
+CardioComplete --> CoolDown
+
+subgraph Recovery Phase
+CoolDown([CoolDown])
+SlowWalk[SlowWalk]
+StaticStretch[StaticStretch]
+BreathingExercise[BreathingExercise]
+RecoveryCheck{RecoveryCheck}
+InjuryProtocol[[InjuryProtocol]]
+RecoveryComplete([RecoveryComplete])
+
+CoolDown --> SlowWalk
+SlowWalk --> StaticStretch
+StaticStretch --> BreathingExercise
+BreathingExercise --> RecoveryCheck
+RecoveryCheck -->|e| InjuryProtocol
+InjuryProtocol --> RecoveryComplete
+RecoveryCheck -->|e| RecoveryComplete
+end
+
+RecoveryComplete --> SaveProgress
+SaveProgress[/SaveProgress/]
+SaveProgress --> ProgressLog
+ProgressLog --> HydrationReminder
+HydrationReminder --> Shower
+Shower[Shower]
+Shower --> ExitGym
+ExitGym --> End

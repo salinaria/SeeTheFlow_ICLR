@@ -1,0 +1,82 @@
+flowchart TD
+
+Start([Go to Bed])
+End([Wake Up and Exit Sleep Cycle])
+Transition([ ])
+
+SleepDB[(Sleep Log Database)]
+ExternalNoise[/External noise detected/]
+
+Start --> Transition
+Transition --> PreCheck
+
+subgraph Pre-Sleep Preparation
+PreCheck[Assess physical comfort and energy levels]
+LightCheck{Lights off?}
+TurnOffLights[Turn off main lights]
+SetAlarm[/Set morning alarm time/]
+Hygiene[[Night Hygiene Routine]]
+Hydrate[Drink small amount of water]
+PreCheck --> LightCheck
+LightCheck -- No --> TurnOffLights
+LightCheck -- Yes --> SetAlarm
+TurnOffLights --> SetAlarm
+SetAlarm --> Hygiene
+Hygiene --> Hydrate
+end
+
+Hydrate --> BedroomEntry
+
+subgraph Bedroom Environment Setup
+BedroomEntry[Enter bedroom and close door]
+TempCheck{Room temperature comfortable?}
+AdjustTemp[Adjust thermostat or blankets]
+CurtainCheck{Curtains closed?}
+CloseCurtains[Close curtains or blinds]
+PrepareBed[Arrange pillows and sheets]
+BedroomEntry --> TempCheck
+TempCheck -- No --> AdjustTemp
+TempCheck -- Yes --> CurtainCheck
+AdjustTemp --> CurtainCheck
+CurtainCheck -- No --> CloseCurtains
+CurtainCheck -- Yes --> PrepareBed
+CloseCurtains --> PrepareBed
+end
+
+PrepareBed --> SleepRoutine
+
+subgraph Sleep Initiation
+SleepRoutine[[Relaxation Breathing Routine]]
+MindState{Mind calm?}
+Meditate[Perform short meditation]
+LieDown[Lie down and assume comfortable position]
+LightsOut[/Switch bedside lamp off/]
+SleepRoutine --> MindState
+MindState -- No --> Meditate
+MindState -- Yes --> LieDown
+Meditate --> LieDown
+LieDown --> LightsOut
+end
+
+LightsOut --> Drift
+
+Drift[Drift into sleep]
+Drift --> SleepCycle
+
+subgraph Sleep Cycle Management
+SleepCycle[Cycle through sleep stages]
+Disturbance{Disturbance detected?}
+MinorAdjust[Reposition body briefly]
+DeepSleep[Maintain deep sleep state]
+RecordData[/Capture sleep metrics/]
+SleepCycle --> Disturbance
+Disturbance -- Yes --> MinorAdjust
+Disturbance -- No --> DeepSleep
+MinorAdjust --> SleepCycle
+DeepSleep --> RecordData
+end
+
+RecordData --> SleepDB
+ExternalNoise -- Interrupt --> Disturbance
+SleepCycle -- Morning alarm --> End
+RecordData --> End

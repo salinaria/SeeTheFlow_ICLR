@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Obtain the 'resolver' object"/]
+    B --> C[/"Obtain the 'path' that needs to be resolved"/]
+    C --> D["Attempt to find the 'path' in the 'resolver' object's cache"]
+    D --> E{"Check if 'env' is found in the cache"}
+    E -->|"Yes"| F[/"Return the 'env' found in the cache"/]
+    F --> G(["End"])
+    E -->|"No"| H["Raise a 'ResolveError'"]
+    H --> G

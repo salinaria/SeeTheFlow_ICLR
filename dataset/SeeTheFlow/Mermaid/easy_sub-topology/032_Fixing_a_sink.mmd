@@ -1,0 +1,58 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+MaintenanceDB[(MaintenanceDB)]
+FinalTest[/FinalTest/]
+
+subgraph Inspection Phase
+NoticeIssue[/NoticeIssue/]
+ShutOff[ShutOff]
+CheckWaterSupply{CheckWaterSupply}
+LeakVisible{LeakVisible}
+DrainSink[DrainSink]
+CaptureWater[/CaptureWater/]
+end
+
+subgraph Diagnosis and Repair
+InspectPipes[InspectPipes]
+ClogDecision{ClogDecision}
+TightenFittings[TightenFittings]
+ReplaceGasket[[ReplaceGasket]]
+ClearClog[[ClearClog]]
+CallPlumber[CallPlumber]
+end
+
+subgraph Reassembly and Verification
+Reassemble[Reassemble]
+TurnOnWater[TurnOnWater]
+CheckLeaksAgain{CheckLeaksAgain}
+CleanArea[CleanArea]
+DocumentWork[/DocumentWork/]
+end
+
+Start -- Issue observed --> NoticeIssue
+NoticeIssue --> ShutOff
+ShutOff -- Valves closed --> CheckWaterSupply
+CheckWaterSupply --> LeakVisible
+LeakVisible -- Yes --> DrainSink
+LeakVisible -- No --> ClogDecision
+DrainSink --> CaptureWater
+CaptureWater -- Area secured --> InspectPipes
+InspectPipes --> ClogDecision
+ClogDecision -- Yes --> ClearClog
+ClogDecision -- No --> TightenFittings
+TightenFittings --> ReplaceGasket
+ReplaceGasket -- Components renewed --> Reassemble
+ClearClog --> Reassemble
+Reassemble --> TurnOnWater
+TurnOnWater -- Water restored --> CheckLeaksAgain
+CheckLeaksAgain -- No leaks --> CleanArea
+CheckLeaksAgain -- Leak persists --> CallPlumber
+CallPlumber --> End
+CleanArea --> DocumentWork
+DocumentWork -- Update log --> MaintenanceDB
+MaintenanceDB --> FinalTest
+FinalTest --> Transition
+Transition -- Repair completed --> End

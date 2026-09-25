@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start])
+ExtAlert[/ExtAlert/]
+End([End])
+PostReview([PostReview])
+
+RiskDB[(RiskDB)]
+EvidenceDB[(EvidenceDB)]
+LogDB[(LogDB)]
+
+Start --> SIEMAlert
+ExtAlert --> SIEMAlert
+SIEMAlert --> LogDB
+
+subgraph Detection and Analysis
+SIEMAlert[/SIEMAlert/]
+UserReport[/UserReport/]
+CollectLogs[CollectLogs]
+AnalyzeTraffic[AnalyzeTraffic]
+CorrelateEvents[CorrelateEvents]
+InitialAssessment{InitialAssessment}
+ClassifySeverity[ClassifySeverity]
+FalsePositive[FalsePositive]
+NotifySOC[NotifySOC]
+UserReport --> CollectLogs
+CollectLogs --> AnalyzeTraffic
+AnalyzeTraffic --> CorrelateEvents
+CorrelateEvents --> InitialAssessment
+InitialAssessment -- No --> FalsePositive
+InitialAssessment -- Yes --> ClassifySeverity
+ClassifySeverity --> NotifySOC
+FalsePositive --> End
+end
+
+subgraph Containment
+ActivateIRP[[ActivateIRP]]
+IsolateHosts[IsolateHosts]
+DisableAccounts[DisableAccounts]
+BlockIPs[BlockIPs]
+ContainmentCheck{ContainmentCheck}
+EscalateMgmt[EscalateMgmt]
+NotifyLegal[NotifyLegal]
+NotifySOC --> ActivateIRP
+ActivateIRP --> IsolateHosts
+IsolateHosts --> DisableAccounts
+DisableAccounts --> BlockIPs
+BlockIPs --> ContainmentCheck
+ContainmentCheck -- No --> IsolateHosts
+ContainmentCheck -- Yes --> EscalateMgmt
+EscalateMgmt --> NotifyLegal
+end
+
+subgraph Eradication and Recovery
+RootCause[RootCause]
+RemoveMalware[RemoveMalware]
+PatchSystems[PatchSystems]
+ResetCreds[ResetCreds]
+RestoreSystems[RestoreSystems]
+ValidateIntegrity{ValidateIntegrity}
+MonitorSystems[MonitorSystems]
+LessonsLearned[LessonsLearned]
+NotifyLegal --> RootCause
+RootCause --> EvidenceDB
+RootCause --> RemoveMalware
+RemoveMalware --> PatchSystems
+PatchSystems --> ResetCreds
+ResetCreds --> RestoreSystems
+RestoreSystems --> ValidateIntegrity
+ValidateIntegrity -- No --> RestoreSystems
+ValidateIntegrity -- Yes --> MonitorSystems
+MonitorSystems --> LessonsLearned
+end
+
+LessonsLearned --> RiskDB
+LessonsLearned --> PostReview
+PostReview --> End

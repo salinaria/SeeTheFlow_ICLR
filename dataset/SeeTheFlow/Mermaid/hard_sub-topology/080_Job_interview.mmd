@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+EndHired([EndHired])
+EndRejected([EndRejected])
+EndWithdrawn([EndWithdrawn])
+TalentPool[(TalentPool)]
+HRSystem[(HRSystem)]
+BackgroundService[[BackgroundService]]
+
+Start --> JobBoard
+JobBoard[/JobBoard/]
+JobBoard --> ApplicationReceived
+ApplicationReceived[/ApplicationReceived/]
+ApplicationReceived --> HRSystem
+
+subgraph Application_Preparation [Application_Preparation]
+
+A1[A1]
+A2[A2]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[/A6/]
+A7{A7}
+A8[A8]
+A9[[A9]]
+A10[A10]
+A11([A11])
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No response --> A4
+A7 -- Confirmed --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+
+end
+
+ApplicationReceived --> A1
+
+A4 --> EndRejected
+A4 -- Archive profile --> TalentPool
+
+subgraph Interview_Process [Interview_Process]
+
+B1([B1])
+B2[B2]
+B3[B3]
+B4[B4]
+B5[B5]
+B6[/B6/]
+B7{B7}
+B8[[B8]]
+B9[B9]
+B10{B10}
+B11[B11]
+B12[B12]
+B13([B13])
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B11
+B8 --> B9
+B9 --> B10
+B10 -- Fail --> EndRejected
+B10 -- Pass --> B11
+B11 --> B12
+B12 --> B13
+
+end
+
+A11 --> B1
+
+subgraph Post_Interview_Evaluation [Post_Interview_Evaluation]
+
+C1[C1]
+C2[[C2]]
+C3{C3}
+C4[C4]
+C5[C5]
+C6{C6}
+C7[C7]
+C8[/C8/]
+C9{C9}
+C10[C10]
+C11([C11])
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C5
+C5 --> C6
+C6 -- No --> C4
+C6 -- Yes --> C7
+C7 --> C8
+C8 --> C9
+C9 -- Decline --> TalentPool
+C9 -- Accept --> C10
+C10 --> C11
+
+end
+
+B13 --> C1
+
+C4 --> EndRejected
+C8 --> BackgroundService
+BackgroundService -- Cleared --> C9
+BackgroundService -- Issue found --> EndRejected
+C10 --> HRSystem
+C11 --> EndHired
+B1 -- Candidate withdraws --> EndWithdrawn

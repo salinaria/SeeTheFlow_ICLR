@@ -1,0 +1,75 @@
+flowchart TD
+    Start([Zoom Meeting Requested])
+    ScheduleMeeting[Schedule a new meeting in the platform]
+    EnterDetails[/Enter meeting topic, date, and time/]
+    SaveDB[(Meeting Database)]
+    SendInvites[Send calendar invitations to participants]
+    InviteesData[/Participant email list/]
+    MeetingTimeCheck{Is the selected time available?}
+    ConflictResolution[Resolve scheduling conflict with organizer]
+    UpdateCalendar[Update shared calendars]
+    HostPrepare[Host prepares for the upcoming session]
+    LaunchZoom[Open Zoom application]
+    AuthenticateUser[[User Authentication Service]]
+    AuthDecision{Are login credentials valid?}
+    ErrorAuth[Display authentication error message]
+    LoadSettings[Load user profile settings]
+    ConfigureAudioVideo[Configure audio and video devices]
+    TestDevices[/Run microphone and camera test/]
+    DevicesOK{Are devices functioning properly?}
+    Troubleshoot[[Device Troubleshooting Routine]]
+    JoinParticipants[Participants join the meeting link]
+    WaitingRoomDecision{Is waiting room enabled?}
+    AdmitParticipant[Admit participant to main session]
+    ParticipantJoin[/Participant connection data/]
+    RecordDecision{Start recording the session?}
+    StartRecording[Begin cloud recording]
+    MeetingInProgress[Conduct meeting discussion and collaboration]
+    ShareContent[Share screen or presentation slides]
+    ChatExchange[/Exchange messages in chat panel/]
+    EndDecision{Is the meeting ready to conclude?}
+    EndMeeting[End meeting for all attendees]
+    SaveRecordingDB[(Recording Storage)]
+    SendFollowUp[Send follow-up email with summary and recording link]
+    End([Meeting Closed])
+    Empty([ ])
+
+    Start --> ScheduleMeeting
+    ScheduleMeeting --> EnterDetails
+    EnterDetails --> MeetingTimeCheck
+    MeetingTimeCheck -- No --> ConflictResolution
+    ConflictResolution --> EnterDetails
+    MeetingTimeCheck -- Yes --> SaveDB
+    SaveDB --> SendInvites
+    SendInvites --> InviteesData
+    SendInvites --> UpdateCalendar
+    UpdateCalendar --> HostPrepare
+    HostPrepare --> LaunchZoom
+    LaunchZoom --> AuthenticateUser
+    AuthenticateUser --> AuthDecision
+    AuthDecision -- No --> ErrorAuth
+    ErrorAuth --> AuthenticateUser
+    AuthDecision -- Yes --> LoadSettings
+    LoadSettings --> ConfigureAudioVideo
+    ConfigureAudioVideo --> TestDevices
+    TestDevices --> DevicesOK
+    DevicesOK -- No --> Troubleshoot
+    Troubleshoot --> TestDevices
+    DevicesOK -- Yes --> JoinParticipants
+    JoinParticipants --> WaitingRoomDecision
+    WaitingRoomDecision -- Yes --> AdmitParticipant
+    AdmitParticipant --> ParticipantJoin
+    WaitingRoomDecision -- No --> ParticipantJoin
+    ParticipantJoin --> RecordDecision
+    RecordDecision -- Yes --> StartRecording
+    RecordDecision -- No --> MeetingInProgress
+    StartRecording --> MeetingInProgress
+    MeetingInProgress --> ShareContent
+    ShareContent --> ChatExchange
+    ChatExchange --> EndDecision
+    EndDecision -- No --> MeetingInProgress
+    EndDecision -- Yes --> EndMeeting
+    EndMeeting --> SaveRecordingDB
+    SaveRecordingDB --> SendFollowUp
+    SendFollowUp --> End
+    End --> Empty

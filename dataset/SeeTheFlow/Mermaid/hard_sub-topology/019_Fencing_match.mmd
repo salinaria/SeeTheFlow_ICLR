@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+
+ScheduleDB[(ScheduleDB)]
+ScoreDB[(ScoreDB)]
+VideoArchive[(VideoArchive)]
+
+Start --> CheckSchedule
+CheckSchedule[/CheckSchedule/]
+CheckSchedule --> ScheduleDB
+ScheduleDB --> VerifyFencers
+
+VerifyFencers[VerifyFencers]
+VerifyFencers --> EquipmentCheck
+EquipmentCheck[EquipmentCheck]
+EquipmentCheck --> SafetyDecision
+
+SafetyDecision{SafetyDecision}
+SafetyDecision -- No --> ResolveEquipment
+SafetyDecision -- Yes --> AssignReferee
+
+ResolveEquipment[ResolveEquipment]
+ResolveEquipment --> Reinspect
+Reinspect[[Reinspect]]
+Reinspect --> SafetyDecision
+
+AssignReferee[AssignReferee]
+AssignReferee --> Transition1
+Transition1 --> OnGuardCall
+
+subgraph Pre-Bout Procedures
+OnGuardCall[OnGuardCall]
+Salute[Salute]
+ConnectScoring[ConnectScoring]
+TestLights[/TestLights/]
+ReadyCheck{ReadyCheck}
+StartCommand[StartCommand]
+OnGuardCall --> Salute
+Salute --> ConnectScoring
+ConnectScoring --> TestLights
+TestLights --> ReadyCheck
+ReadyCheck -- No --> DelayStart
+ReadyCheck -- Yes --> StartCommand
+DelayStart[DelayStart]
+DelayStart --> ReadyCheck
+end
+
+StartCommand --> BoutTimer
+BoutTimer[[BoutTimer]]
+BoutTimer --> Exchange
+
+subgraph Active Bout Phase
+Exchange[Exchange]
+DetectTouch{DetectTouch}
+AwardPoint[AwardPoint]
+NoTouch[NoTouch]
+Simultaneous{Simultaneous}
+ReviewPriority[[ReviewPriority]]
+UpdateScore[/UpdateScore/]
+CheckVictory{CheckVictory}
+CheckTime{CheckTime}
+Exchange --> DetectTouch
+DetectTouch -- Yes --> Simultaneous
+DetectTouch -- No --> NoTouch
+Simultaneous -- Yes --> ReviewPriority
+Simultaneous -- No --> AwardPoint
+ReviewPriority --> AwardPoint
+AwardPoint --> UpdateScore
+NoTouch --> Exchange
+UpdateScore --> ScoreDB
+ScoreDB --> CheckVictory
+CheckVictory -- No --> CheckTime
+CheckVictory -- Yes --> DeclareWinner
+CheckTime -- No --> Exchange
+CheckTime -- Yes --> PriorityMinute
+end
+
+subgraph Special Situations
+PriorityMinute[PriorityMinute]
+AssignPriority[/AssignPriority/]
+SuddenDeath{SuddenDeath}
+VideoAppeal{VideoAppeal}
+VideoReview[[VideoReview]]
+OverturnDecision[OverturnDecision]
+PriorityMinute --> AssignPriority
+AssignPriority --> SuddenDeath
+SuddenDeath -- Yes --> AwardPoint
+SuddenDeath -- No --> DeclareWinner
+AwardPoint --> VideoAppeal
+VideoAppeal -- Yes --> VideoReview
+VideoAppeal -- No --> CheckVictory
+VideoReview --> VideoArchive
+VideoReview --> OverturnDecision
+OverturnDecision --> UpdateScore
+end
+
+DeclareWinner[DeclareWinner]
+DeclareWinner --> RecordResult
+RecordResult[/RecordResult/]
+RecordResult --> ScoreDB
+RecordResult --> Transition2
+Transition2 --> SaluteEnd
+
+SaluteEnd[SaluteEnd]
+SaluteEnd --> End

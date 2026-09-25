@@ -1,0 +1,18 @@
+flowchart TD
+    A(["Start"]) --> B["Monthly Battery Check"]
+    B -->|Assessed condition| C["Terminal Cleaning"]
+    C --> D{"Connectors loose?"}
+    D -->|Yes| E["Tighten connectors"]
+    E -->|Secure connectors| F["Check After Incidents"]
+    D -->|No| F
+    F -->|Verified condition| G["Regular Maintenance Checks"]
+    G -->|Identified issues| H{"Leakage or rust?"}
+    H -->|Yes| I["Address leakage or rust"]
+    I -->|Resolved issue| J["Bi-Weekly Water Level Check"]
+    H -->|No| J
+    J -->|Checked water level| K["Top up with distilled water if necessary"]
+    K -->|Correct water level| L["Weekly Charging"]
+    L -->|Charged battery| M{"Battery completely exhausted?"}
+    M -->|Yes| N["Charge battery immediately"]
+    M -->|No| O(["End"])
+    N --> O

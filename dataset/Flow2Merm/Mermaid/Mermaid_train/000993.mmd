@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B["Create an iterator for key-value pairs in 'links'"]
+    B --> C[/"Accept a dictionary 'links'"/]
+    C --> D{"For each key ('k') and value ('v') in 'links'?"}
+    D -->|"Yes"| E{"For each item ('i') in the list ('v')?"}
+    E -->|"Yes"| F[/"Yield tuple (k, i)"/]
+    F --> E
+    E -->|"No"| D
+    D -->|"No"| G(["End"])

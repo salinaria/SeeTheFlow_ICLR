@@ -1,0 +1,111 @@
+flowchart TD
+
+Start([Start])
+End([End])
+
+Environment[(Environment)]
+PersonalNotes[(PersonalNotes)]
+
+Start --> EntranceCheck{EntranceCheck}
+EntranceCheck -- No --> WaitOutside[WaitOutside]
+WaitOutside --> EntranceCheck
+EntranceCheck -- Yes --> EnterBuilding[EnterBuilding]
+
+EnterBuilding --> SanitizeHands[/SanitizeHands/]
+SanitizeHands --> LockerDecision{LockerDecision}
+LockerDecision -- Yes --> StoreLocker[StoreLocker]
+LockerDecision -- No --> KeepBelongings[KeepBelongings]
+StoreLocker --> SearchSeat
+KeepBelongings --> SearchSeat[SearchSeat]
+
+SearchSeat --> SeatAvailable{SeatAvailable}
+SeatAvailable -- No --> BrowseShelves[BrowseShelves]
+BrowseShelves --> SeatAvailable
+SeatAvailable -- Yes --> SelectSeat[SelectSeat]
+
+SelectSeat --> ([ ])
+([ ]) --> SetupPhase
+
+subgraph Preparation Phase
+SetupPhase[SetupPhase]
+DefineGoals[DefineGoals]
+CheckSyllabus[/CheckSyllabus/]
+OpenLaptop[OpenLaptop]
+ConnectWiFi[ConnectWiFi]
+NoiseControl[NoiseControl]
+GoalClear{GoalClear}
+AdjustGoals[AdjustGoals]
+EndPrep([EndPrep])
+end
+
+SetupPhase --> DefineGoals
+DefineGoals --> GoalClear
+GoalClear -- No --> AdjustGoals
+AdjustGoals --> GoalClear
+GoalClear -- Yes --> CheckSyllabus
+CheckSyllabus --> OpenLaptop
+OpenLaptop --> ConnectWiFi
+ConnectWiFi --> NoiseControl
+NoiseControl --> EndPrep
+
+EndPrep --> StudyPhase
+
+subgraph Focused Study Cycle
+StudyPhase[StudyPhase]
+ReadMaterial[ReadMaterial]
+TakeNotes[/TakeNotes/]
+AccessCatalog[/AccessCatalog/]
+CatalogQuery[[CatalogQuery]]
+DeepWorkBlock[DeepWorkBlock]
+TimerCheck{TimerCheck}
+ShortBreak[ShortBreak]
+SummarizeSection[SummarizeSection]
+PracticeProblems[PracticeProblems]
+UnderstandingCheck{UnderstandingCheck}
+ReviewConcept[ReviewConcept]
+SaveNotes[[SaveNotes]]
+EndCycle([EndCycle])
+end
+
+StudyPhase --> ReadMaterial
+ReadMaterial --> TakeNotes
+TakeNotes --> UnderstandingCheck
+UnderstandingCheck -- No --> ReviewConcept
+ReviewConcept --> ReadMaterial
+UnderstandingCheck -- Yes --> PracticeProblems
+PracticeProblems --> TimerCheck
+TimerCheck -- No --> DeepWorkBlock
+DeepWorkBlock --> TimerCheck
+TimerCheck -- Yes --> ShortBreak
+ShortBreak --> SummarizeSection
+SummarizeSection --> SaveNotes
+SaveNotes --> PersonalNotes
+TakeNotes --> AccessCatalog
+AccessCatalog --> CatalogQuery
+CatalogQuery --> Environment
+Environment --> ReadMaterial
+SaveNotes --> EndCycle
+
+EndCycle --> ProgressDecision{ProgressDecision}
+
+ProgressDecision -- Yes --> StudyPhase
+ProgressDecision -- No --> WrapUp
+
+subgraph Completion Phase
+WrapUp[WrapUp]
+BackupFiles[/BackupFiles/]
+CleanDesk[CleanDesk]
+RetrieveItems[RetrieveItems]
+ReflectSession[ReflectSession]
+PlanNextVisit[PlanNextVisit]
+EndCompletion([EndCompletion])
+end
+
+WrapUp --> BackupFiles
+BackupFiles --> CleanDesk
+CleanDesk --> RetrieveItems
+RetrieveItems --> ReflectSession
+ReflectSession --> PlanNextVisit
+PlanNextVisit --> EndCompletion
+
+EndCompletion --> End

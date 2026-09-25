@@ -1,0 +1,67 @@
+flowchart TD
+S([S])
+A1[A1]
+IO1[/IO1/]
+A2[A2]
+DB1[(DB1)]
+A3[A3]
+D1{D1}
+A4[A4]
+A5[A5]
+D2{D2}
+A6[A6]
+SR1[[SR1]] 
+A7[A7]
+A8[A8]
+A9[A9]
+A10[A10]
+A11[A11]
+D3{D3}
+A12[A12]
+A13[A13]
+A14[A14]
+D4{D4}
+A15[A15]
+A16[A16]
+A17[A17]
+IO2[/IO2/]
+A18[A18]
+A19[A19]
+A20[A20]
+E([E])
+T1([T1])
+
+S -- Patient arrives --> A1
+A1 -- Provide forms --> IO1
+IO1 -- Completed forms --> A2
+A2 -- Record data --> DB1
+DB1 --> A3
+A3 -- Assessment complete --> D1
+D1 -- Yes --> A4
+D1 -- No --> A5
+A4 --> A5
+A5 -- Review history --> D2
+D2 -- Medical risk identified --> A6
+D2 -- No risk --> A7
+A6 --> SR1
+SR1 -- Clearance received --> A7
+A7 -- Proceed to operatory --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 --> D3
+D3 -- Heavy buildup --> A12
+D3 -- Light buildup --> A13
+A12 --> A14
+A13 --> A14
+A14 --> D4
+D4 -- Yes --> A15
+D4 -- No --> A16
+A15 --> A16
+A16 --> A17
+A17 --> IO2
+IO2 -- Instructions acknowledged --> A18
+A18 --> A19
+A19 --> A20
+A20 --> E
+E --> T1

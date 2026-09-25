@@ -1,0 +1,49 @@
+flowchart TD
+    A([Start Database Management])
+    B[Define database objectives and scope]
+    C[/Gather business and technical requirements/]
+    D{Requirements approved?}
+    E[Revise requirements with stakeholders]
+    F[Design database schema]
+    G[[Review schema design]]
+    H{Schema validated?}
+    I[Optimize data model]
+    J[Configure database server]
+    K[(Production Database)]
+    L[/Import initial datasets/]
+    M{Data integrity verified?}
+    N[Clean and transform data]
+    O[[Implement security controls]]
+    P[Configure backup and recovery strategy]
+    Q[/Monitor performance metrics/]
+    R{Performance acceptable?}
+    S[Apply tuning and indexing]
+    T[Document configurations and procedures]
+    U([End Database Management])
+    V([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> C
+    D -- Yes --> F
+    F --> G
+    G --> H
+    H -- No --> I
+    I --> F
+    H -- Yes --> J
+    J --> K
+    K --> L
+    L --> M
+    M -- No --> N
+    N --> L
+    M -- Yes --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    S --> Q
+    R -- Yes --> T
+    T --> U
+    U --> V

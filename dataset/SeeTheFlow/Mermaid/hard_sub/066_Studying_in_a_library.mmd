@@ -1,0 +1,111 @@
+flowchart TD
+
+Start([Arrive at Library])
+End([Leave Library])
+
+Environment[(Library Catalog Database)]
+PersonalNotes[(Personal Knowledge Base)]
+
+Start --> EntranceCheck{Is the library open?}
+EntranceCheck -- No --> WaitOutside[Wait until opening time]
+WaitOutside --> EntranceCheck
+EntranceCheck -- Yes --> EnterBuilding[Enter the building quietly]
+
+EnterBuilding --> SanitizeHands[/Use sanitizer station/]
+SanitizeHands --> LockerDecision{Carry large bag?}
+LockerDecision -- Yes --> StoreLocker[Store items in locker]
+LockerDecision -- No --> KeepBelongings[Keep essentials only]
+StoreLocker --> SearchSeat
+KeepBelongings --> SearchSeat[Look for available seat]
+
+SearchSeat --> SeatAvailable{Seat available?}
+SeatAvailable -- No --> BrowseShelves[Browse shelves while waiting]
+BrowseShelves --> SeatAvailable
+SeatAvailable -- Yes --> SelectSeat[Choose comfortable desk]
+
+SelectSeat --> ([ ])
+([ ]) --> SetupPhase
+
+subgraph Preparation Phase
+SetupPhase[Organize study materials neatly]
+DefineGoals[Define clear study goals]
+CheckSyllabus[/Review syllabus and deadlines/]
+OpenLaptop[Power on laptop or tablet]
+ConnectWiFi[Connect to library WiFi]
+NoiseControl[Put phone on silent mode]
+GoalClear{Are objectives specific?}
+AdjustGoals[Refine study objectives]
+EndPrep([ ])
+end
+
+SetupPhase --> DefineGoals
+DefineGoals --> GoalClear
+GoalClear -- No --> AdjustGoals
+AdjustGoals --> GoalClear
+GoalClear -- Yes --> CheckSyllabus
+CheckSyllabus --> OpenLaptop
+OpenLaptop --> ConnectWiFi
+ConnectWiFi --> NoiseControl
+NoiseControl --> EndPrep
+
+EndPrep --> StudyPhase
+
+subgraph Focused Study Cycle
+StudyPhase[Begin focused study session]
+ReadMaterial[Read assigned chapters carefully]
+TakeNotes[/Write structured notes/]
+AccessCatalog[/Search catalog for references/]
+CatalogQuery[[Query library database]]
+DeepWorkBlock[Work in timed focus block]
+TimerCheck{Timer finished?}
+ShortBreak[Take short mindful break]
+SummarizeSection[Summarize key insights]
+PracticeProblems[Solve practice questions]
+UnderstandingCheck{Concept understood?}
+ReviewConcept[Review difficult concept again]
+SaveNotes[[Sync notes to knowledge base]]
+EndCycle([ ])
+end
+
+StudyPhase --> ReadMaterial
+ReadMaterial --> TakeNotes
+TakeNotes --> UnderstandingCheck
+UnderstandingCheck -- No --> ReviewConcept
+ReviewConcept --> ReadMaterial
+UnderstandingCheck -- Yes --> PracticeProblems
+PracticeProblems --> TimerCheck
+TimerCheck -- No --> DeepWorkBlock
+DeepWorkBlock --> TimerCheck
+TimerCheck -- Yes --> ShortBreak
+ShortBreak --> SummarizeSection
+SummarizeSection --> SaveNotes
+SaveNotes --> PersonalNotes
+TakeNotes --> AccessCatalog
+AccessCatalog --> CatalogQuery
+CatalogQuery --> Environment
+Environment --> ReadMaterial
+SaveNotes --> EndCycle
+
+EndCycle --> ProgressDecision{Continue studying?}
+
+ProgressDecision -- Yes --> StudyPhase
+ProgressDecision -- No --> WrapUp
+
+subgraph Completion Phase
+WrapUp[Organize materials and close books]
+BackupFiles[/Backup files to cloud storage/]
+CleanDesk[Leave desk clean and tidy]
+RetrieveItems[Collect items from locker]
+ReflectSession[Reflect on study effectiveness]
+PlanNextVisit[Schedule next study session]
+EndCompletion([ ])
+end
+
+WrapUp --> BackupFiles
+BackupFiles --> CleanDesk
+CleanDesk --> RetrieveItems
+RetrieveItems --> ReflectSession
+ReflectSession --> PlanNextVisit
+PlanNextVisit --> EndCompletion
+
+EndCompletion --> End

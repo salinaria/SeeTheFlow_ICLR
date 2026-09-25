@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start Gardening Project])
+End([Garden Cycle Complete])
+Pause([ ])
+WeatherDB[(Weather Records)]
+PlantDB[(Plant Selection Database)]
+
+Start --> Pause
+Pause --> AssessGoal
+WeatherDB --> CheckWeather
+PlantDB --> ChoosePlants
+
+AssessGoal[Define your gardening goals and expectations]
+AssessGoal -->|Goals defined| EvaluateSpace
+EvaluateSpace[Assess available backyard space]
+EvaluateSpace --> CheckSunlight
+CheckSunlight[Observe sunlight exposure patterns]
+CheckSunlight -->|Data collected| TestSoil
+TestSoil[/Collect soil samples for testing/]
+TestSoil --> SoilResults
+SoilResults[(Soil Test Results)]
+SoilResults --> AnalyzeSoil
+AnalyzeSoil[Analyze soil quality and nutrients]
+AnalyzeSoil -->|Poor soil| ImproveSoil
+AnalyzeSoil -->|Healthy soil| PlanLayout
+
+subgraph Planning Phase
+PlanLayout[Sketch the garden layout]
+PlanLayout --> ChoosePlants
+ChoosePlants[Select suitable plants]
+ChoosePlants -->|Based on climate| CheckWeather
+CheckWeather{Is upcoming weather suitable?}
+CheckWeather -->|No| DelayPlanting
+CheckWeather -->|Yes| CreateSchedule
+DelayPlanting[Adjust planting timeline]
+DelayPlanting --> CreateSchedule
+CreateSchedule[Create planting schedule]
+CreateSchedule --> GatherTools
+GatherTools[Prepare gardening tools]
+GatherTools --> BuySupplies
+BuySupplies[/Purchase seeds and materials/]
+BuySupplies --> StoreInventory
+StoreInventory[(Garden Inventory)]
+end
+
+subgraph Soil Preparation
+ImproveSoil[Add compost and organic matter]
+ImproveSoil --> TillSoil
+TillSoil[Loosen and aerate soil]
+TillSoil --> LevelGround
+LevelGround[Level the planting surface]
+LevelGround --> MarkBeds
+MarkBeds[Mark garden beds and rows]
+MarkBeds --> InstallIrrigation
+InstallIrrigation[[Install irrigation system]]
+InstallIrrigation --> TestIrrigation
+TestIrrigation{Is irrigation functioning properly?}
+TestIrrigation -->|No| FixIrrigation
+TestIrrigation -->|Yes| ReadyToPlant
+FixIrrigation[Repair irrigation issues]
+FixIrrigation --> TestIrrigation
+ReadyToPlant[Soil ready for planting]
+end
+
+subgraph Planting and Maintenance
+ReadyToPlant --> PlantSeeds
+PlantSeeds[Plant seeds or seedlings carefully]
+PlantSeeds --> WaterPlants
+WaterPlants[Water thoroughly after planting]
+WaterPlants --> MulchBeds
+MulchBeds[Apply mulch to retain moisture]
+MulchBeds --> MonitorGrowth
+MonitorGrowth[Monitor plant growth regularly]
+MonitorGrowth --> PestCheck
+PestCheck{Any signs of pests or disease?}
+PestCheck -->|Yes| TreatPests
+PestCheck -->|No| Fertilize
+TreatPests[[Apply pest control treatment]]
+TreatPests --> Fertilize
+Fertilize[Add fertilizer as needed]
+Fertilize --> PrunePlants
+PrunePlants[Trim and prune plants]
+PrunePlants --> HarvestCheck
+HarvestCheck{Are crops ready to harvest?}
+HarvestCheck -->|No| MonitorGrowth
+HarvestCheck -->|Yes| Harvest
+Harvest[/Harvest vegetables and flowers/]
+Harvest --> StoreProduce
+StoreProduce[(Stored Produce Log)]
+StoreProduce --> Cleanup
+Cleanup[Clean tools and garden area]
+Cleanup --> End
+end

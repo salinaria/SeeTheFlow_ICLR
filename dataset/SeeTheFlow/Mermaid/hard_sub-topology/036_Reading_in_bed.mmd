@@ -1,0 +1,114 @@
+flowchart TD
+
+Start([Start])
+Motivation{Motivation}
+SleepDB[(SleepDB)]
+ClockDB[(ClockDB)]
+Transition([Transition])
+End([End])
+
+Start --> Motivation
+Motivation -- No --> End
+Motivation -- Yes --> ClockDB
+ClockDB -- Late night --> Transition
+ClockDB -- Early evening --> Transition
+Transition --> PrepLight
+
+subgraph Preparation Phase
+PrepLight[PrepLight]
+SelectBook[/SelectBook/]
+CheckDevice{CheckDevice}
+ChargeDevice[ChargeDevice]
+FetchBookmark[FetchBookmark]
+ArrangePillows[ArrangePillows]
+SetTemperature[SetTemperature]
+FillWater[/FillWater/]
+SilencePhone[SilencePhone]
+NoiseCheck{NoiseCheck}
+ActivateNoise[ActivateNoise]
+BedEntry[BedEntry]
+ComfortCheck{ComfortCheck}
+Reposition[Reposition]
+PrepDone([PrepDone])
+end
+
+Transition --> PrepLight
+PrepLight --> SelectBook
+SelectBook --> CheckDevice
+CheckDevice -- Yes --> ChargeDevice
+CheckDevice -- No --> FetchBookmark
+ChargeDevice -- Charged --> FetchBookmark
+ChargeDevice -- Low battery --> SilencePhone
+FetchBookmark --> ArrangePillows
+ArrangePillows --> SetTemperature
+SetTemperature --> FillWater
+FillWater --> SilencePhone
+SilencePhone --> NoiseCheck
+NoiseCheck -- No --> ActivateNoise
+NoiseCheck -- Yes --> BedEntry
+ActivateNoise --> BedEntry
+BedEntry --> ComfortCheck
+ComfortCheck -- No --> Reposition
+Reposition --> ComfortCheck
+ComfortCheck -- Yes --> PrepDone
+
+subgraph Reading Session
+OpenBook[OpenBook]
+ReadingLoop[[ReadingLoop]]
+TrackProgress[/TrackProgress/]
+ImmersionCheck{ImmersionCheck}
+Refocus[Refocus]
+HighlightIdea[HighlightIdea]
+EmotionalReact[EmotionalReact]
+SleepinessCheck{SleepinessCheck}
+YawnAction[YawnAction]
+ContinueReading[ContinueReading]
+TimeCheck{TimeCheck}
+DecisionStop{DecisionStop}
+SessionLog[[SessionLog]]
+SessionEnd([SessionEnd])
+end
+
+PrepDone --> OpenBook
+OpenBook --> ReadingLoop
+ReadingLoop --> TrackProgress
+TrackProgress --> ImmersionCheck
+ImmersionCheck -- No --> Refocus
+Refocus --> ReadingLoop
+ImmersionCheck -- Yes --> EmotionalReact
+EmotionalReact --> HighlightIdea
+HighlightIdea --> SleepinessCheck
+SleepinessCheck -- No --> ContinueReading
+ContinueReading --> TimeCheck
+TimeCheck -- No --> ReadingLoop
+TimeCheck -- Yes --> DecisionStop
+SleepinessCheck -- Yes --> YawnAction
+YawnAction --> DecisionStop
+DecisionStop -- No --> ReadingLoop
+DecisionStop -- Yes --> SessionLog
+SessionLog --> SessionEnd
+
+subgraph Wrap-Up Phase
+InsertBookmark[InsertBookmark]
+CloseBook[CloseBook]
+SetAlarm[/SetAlarm/]
+TurnOffLight[TurnOffLight]
+FinalComfort{FinalComfort}
+AdjustBlanket[AdjustBlanket]
+DeepBreath[DeepBreath]
+DriftSleep[[DriftSleep]]
+WrapDone([WrapDone])
+end
+
+SessionEnd --> InsertBookmark
+InsertBookmark --> CloseBook
+CloseBook --> SetAlarm
+SetAlarm --> TurnOffLight
+TurnOffLight --> FinalComfort
+FinalComfort -- No --> AdjustBlanket
+AdjustBlanket --> FinalComfort
+FinalComfort -- Yes --> DeepBreath
+DeepBreath --> DriftSleep
+DriftSleep --> WrapDone
+WrapDone --> SleepDB
+SleepDB --> End

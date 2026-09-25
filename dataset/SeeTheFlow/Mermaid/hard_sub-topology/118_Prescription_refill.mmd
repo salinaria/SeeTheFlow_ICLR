@@ -1,0 +1,134 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C[(C)]
+D[(D)]
+E[(E)]
+F([F])
+G([G])
+H([H])
+I([I])
+
+A -->|e| J
+F --> H
+H --> G
+G --> I
+
+%% Intake and Validation
+subgraph Intake and Validation
+J[/J/]
+K[K]
+L{L}
+M[M]
+N[/N/]
+O[[O]]
+P{P}
+Q[Q]
+R[R]
+S[S]
+
+J --> K
+K --> L
+L -- Yes --> O
+L -- No --> N
+N --> B
+B --> O
+O --> P
+P -- Yes --> S
+P -- No --> Q
+Q --> R
+R --> G
+S --> C
+end
+
+%% Prescription Review
+subgraph Prescription Review and Authorization
+T[T]
+U{U}
+V[V]
+W{W}
+X[X]
+Y[[Y]]
+Z{Z}
+AA[AA]
+AB[AB]
+AC[AC]
+AD[AD]
+
+C --> T
+T --> U
+U -- No --> AB
+AB --> G
+U -- Yes --> V
+V --> W
+W -- No --> X
+X --> Y
+Y --> Z
+Z -- Approved --> AA
+Z -- Denied --> AB
+AA --> AC
+AC --> AD
+W -- Yes --> AD
+end
+
+%% Insurance and Payment
+subgraph Insurance and Payment Processing
+AE[/AE/]
+AF{AF}
+AG[AG]
+AH{AH}
+AI[AI]
+AJ[[AJ]]
+AK[AK]
+AL[AL]
+AM[AM]
+AN[AN]
+
+AD --> AE
+AE --> E
+E --> AF
+AF -- No --> AK
+AK --> AL
+AL --> AM
+AF -- Yes --> AH
+AH -- Approved --> AG
+AH -- Rejected --> AI
+AI --> AJ
+AJ --> AH
+AG --> AM
+AM --> AN
+end
+
+%% Fulfillment
+subgraph Dispensing and Pickup
+AO[AO]
+AP[(AP)]
+AQ{AQ}
+AR[AR]
+AS[AS]
+AT[AT]
+AU[[AU]]
+AV[AV]
+AW{AW}
+AX[AX]
+AY[/AY/]
+AZ[AZ]
+
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ -- Yes --> AR
+AQ -- No --> AS
+AS --> AT
+AT --> G
+AR --> AU
+AU --> AV
+AV --> AW
+AW -- Yes --> AX
+AW -- No --> AV
+AX --> AY
+AY --> AZ
+AZ --> F
+end

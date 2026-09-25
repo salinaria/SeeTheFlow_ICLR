@@ -1,0 +1,107 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+GuestDB[(GuestDB)]
+WeatherDB[(WeatherDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> Transition1
+Transition1 --> DefineVision
+
+subgraph Planning Phase
+DefineVision[DefineVision]
+SetBudget[SetBudget]
+SelectDate[SelectDate]
+CheckWeather[/CheckWeather/]
+WeatherDecision{WeatherDecision}
+CreateGuestList[CreateGuestList]
+SendInvites[/SendInvites/]
+TrackRSVP[/TrackRSVP/]
+ConfirmHeadcount[ConfirmHeadcount]
+MenuDesign[MenuDesign]
+ShopList[ShopList]
+VendorBooking[[VendorBooking]]
+End
+
+DefineVision --> SetBudget
+SetBudget --> SelectDate
+SelectDate --> CheckWeather
+CheckWeather --> WeatherDecision
+WeatherDecision -- Yes --> CreateGuestList
+WeatherDecision -- No --> SelectDate
+CreateGuestList --> GuestDB
+GuestDB --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP --> ConfirmHeadcount
+ConfirmHeadcount --> MenuDesign
+MenuDesign --> ShopList
+ShopList --> VendorBooking
+VendorBooking --> Transition2
+end
+
+Transition2 --> SetupArea
+
+subgraph Preparation Phase
+SetupArea[SetupArea]
+CleanGrill[CleanGrill]
+SafetyCheck{SafetyCheck}
+BuySupplies[/BuySupplies/]
+StoreFood[StoreFood]
+PrepFood[PrepFood]
+DecorSetup[DecorSetup]
+MusicSetup[[MusicSetup]]
+IceDrinks[IceDrinks]
+WeatherDB --> CheckWeather
+SetupArea --> CleanGrill
+CleanGrill --> SafetyCheck
+SafetyCheck -- Safe --> BuySupplies
+SafetyCheck -- Issue found --> CleanGrill
+BuySupplies --> StoreFood
+StoreFood --> PrepFood
+PrepFood --> DecorSetup
+DecorSetup --> MusicSetup
+MusicSetup --> IceDrinks
+end
+
+IceDrinks --> GuestArrival
+
+subgraph Event Execution
+GuestArrival[GuestArrival]
+ServeDrinks[ServeDrinks]
+StartGrill[StartGrill]
+CookFood[CookFood]
+FoodReady{FoodReady}
+ServeFood[ServeFood]
+EngageGuests[EngageGuests]
+MonitorSupplies{MonitorSupplies}
+Restock[/Restock/]
+CaptureMoments[/CaptureMoments/]
+GuestArrival --> ServeDrinks
+ServeDrinks --> StartGrill
+StartGrill --> CookFood
+CookFood --> FoodReady
+FoodReady -- Yes --> ServeFood
+FoodReady -- Not yet --> CookFood
+ServeFood --> EngageGuests
+EngageGuests --> MonitorSupplies
+MonitorSupplies -- Yes --> Restock
+MonitorSupplies -- No --> CaptureMoments
+Restock --> EngageGuests
+CaptureMoments --> Cleanup
+end
+
+subgraph Closure Phase
+Cleanup[Cleanup]
+ThankGuests[/ThankGuests/]
+CollectFeedback[/CollectFeedback/]
+LogFeedback[LogFeedback]
+Cleanup --> ThankGuests
+ThankGuests --> CollectFeedback
+CollectFeedback --> LogFeedback
+LogFeedback --> FeedbackDB
+end
+
+FeedbackDB --> End

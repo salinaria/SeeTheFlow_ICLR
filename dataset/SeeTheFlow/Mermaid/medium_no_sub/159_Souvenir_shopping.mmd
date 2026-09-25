@@ -1,0 +1,73 @@
+flowchart TD
+    A([Start Souvenir Shopping])
+    B[Define budget and recipient list]
+    C[/Capture traveler preferences/]
+    D[Research destination specialties online]
+    E[(Product Catalog Database)]
+    F{Traveling domestically or abroad?}
+    G[Check customs regulations]
+    H[Review baggage allowance]
+    I{Need currency exchange?}
+    J[/Exchange currency/]
+    K[Visit local market district]
+    L[Browse airport duty free shops]
+    M[[Compare prices across stores]] 
+    N{Item within budget?}
+    O[Negotiate price]
+    P{Discount accepted?}
+    Q[Select preferred item]
+    R[Continue browsing alternatives]
+    S[/Inspect product quality/]
+    T{Authentic and undamaged?}
+    U[Request authenticity certificate]
+    V[(Inventory System)]
+    W[Proceed to checkout]
+    X[/Process payment/]
+    Y{Payment approved?}
+    Z[Receive receipt and warranty]
+    AA[Arrange gift wrapping]
+    AB[Pack item securely in luggage]
+    AC{Declare at customs?}
+    AD[/Submit customs declaration/]
+    AE([ ])
+    AF([End Shopping Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- Domestic --> H
+    F -- International --> G
+    G --> H
+    H --> I
+    I -- Yes --> J
+    I -- No --> K
+    J --> K
+    K --> M
+    H -- At airport --> L
+    L --> M
+    M --> N
+    N -- Yes --> Q
+    N -- No --> O
+    O --> P
+    P -- Approved --> Q
+    P -- Rejected --> R
+    R --> M
+    Q --> S
+    S --> T
+    T -- Valid --> U
+    T -- Damaged --> R
+    U --> V
+    V --> W
+    W --> X
+    X --> Y
+    Y -- Success --> Z
+    Y -- Failure --> X
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC -- Required --> AD
+    AC -- Not Required --> AE
+    AD --> AE
+    AE --> AF

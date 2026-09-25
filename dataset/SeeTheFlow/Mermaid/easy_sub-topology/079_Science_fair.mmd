@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+Feedback[/Feedback/]
+
+Start --> PlanningKickoff
+
+subgraph Planning Phase
+    PlanningKickoff[PlanningKickoff]
+    DefineTheme[DefineTheme]
+    BudgetPlan[BudgetPlan]
+    SecureSponsors{SecureSponsors}
+    ConfirmVenue[ConfirmVenue]
+    RiskPlan[[RiskPlan]]
+end
+
+PlanningKickoff --> DefineTheme
+DefineTheme --> BudgetPlan
+BudgetPlan --> SecureSponsors
+SecureSponsors -- Yes --> ConfirmVenue
+SecureSponsors -- No --> BudgetPlan
+ConfirmVenue --> RiskPlan
+
+subgraph Registration Phase
+    OpenRegistration[/OpenRegistration/]
+    SubmissionPortal[(SubmissionPortal)]
+    ReceiveApplications[ReceiveApplications]
+    CheckEligibility{CheckEligibility}
+    ApproveEntry[ApproveEntry]
+    RejectEntry[RejectEntry]
+end
+
+RiskPlan --> OpenRegistration
+OpenRegistration --> ReceiveApplications
+ReceiveApplications --> SubmissionPortal
+ReceiveApplications --> CheckEligibility
+CheckEligibility -- Yes --> ApproveEntry
+CheckEligibility -- No --> RejectEntry
+ApproveEntry --> SubmissionPortal
+
+subgraph Preparation Phase
+    AssignJudges[AssignJudges]
+    SetupBooths[SetupBooths]
+    ParticipantBriefing[[ParticipantBriefing]]
+    FinalChecklist{FinalChecklist}
+end
+
+SubmissionPortal --> AssignJudges
+AssignJudges --> SetupBooths
+SetupBooths --> ParticipantBriefing
+ParticipantBriefing --> FinalChecklist
+FinalChecklist -- No --> SetupBooths
+FinalChecklist -- Yes --> EventDay
+
+EventDay[EventDay]
+JudgingProcess[JudgingProcess]
+ScoreSheet[/ScoreSheet/]
+SelectWinners{SelectWinners}
+AwardCeremony[AwardCeremony]
+
+EventDay --> JudgingProcess
+JudgingProcess --> ScoreSheet
+ScoreSheet --> SelectWinners
+SelectWinners -- Yes --> AwardCeremony
+SelectWinners -- No --> JudgingProcess
+AwardCeremony --> Feedback
+Feedback --> Archive
+Archive --> End

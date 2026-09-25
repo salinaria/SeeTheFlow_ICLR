@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Interview Process Begins])
+ApplicationDB[(Applicant Tracking System)]
+TalentPool[(Talent Pool Database)]
+EndSuccess([Candidate Hired])
+EndReject([Process Closed])
+EmptyNode([ ])
+
+Start --> ApplicationDB
+ApplicationDB -- Application selected --> HRScreen
+ApplicationDB -- Not shortlisted --> EndReject
+
+subgraph Preparation Phase
+HRScreen[Conduct initial HR screening call]
+Eligibility{Meets basic qualifications?}
+ScheduleInterview[/Send interview invitation email/]
+PanelAssign[[Assign interview panel]]
+CalendarSync[Coordinate schedules with stakeholders]
+HRScreen --> Eligibility
+Eligibility -- Yes --> ScheduleInterview
+Eligibility -- No --> EndReject
+ScheduleInterview --> PanelAssign
+PanelAssign --> CalendarSync
+end
+
+CalendarSync --> InterviewStart
+
+subgraph Interview Phase
+InterviewStart([Interview session starts])
+IntroStep[Welcome candidate and set agenda]
+BehavioralQuestions[Assess behavioral competencies]
+TechnicalAssessment[[Run technical evaluation]]
+CandidateQuestions[/Capture candidate questions/]
+EvaluationForm[/Complete evaluation form/]
+InterviewStart --> IntroStep
+IntroStep --> BehavioralQuestions
+BehavioralQuestions --> TechnicalAssessment
+TechnicalAssessment --> CandidateQuestions
+CandidateQuestions --> EvaluationForm
+end
+
+EvaluationForm --> HiringDecision
+
+subgraph Decision Phase
+HiringDecision{Is candidate suitable?}
+ReferenceCheck[[Conduct reference check]]
+OfferApproval{Compensation approved?}
+PrepareOffer[/Draft offer letter/]
+SendOffer[/Send formal offer to candidate/]
+HiringDecision -- Yes --> ReferenceCheck
+HiringDecision -- No --> TalentPool
+ReferenceCheck -- Positive --> OfferApproval
+ReferenceCheck -- Negative --> EndReject
+OfferApproval -- Approved --> PrepareOffer
+OfferApproval -- Rejected --> EndReject
+PrepareOffer --> SendOffer
+end
+
+SendOffer --> OfferResponse{Offer accepted?}
+OfferResponse -- Yes --> EndSuccess
+OfferResponse -- No --> TalentPool
+TalentPool --> EmptyNode
+EmptyNode --> EndReject

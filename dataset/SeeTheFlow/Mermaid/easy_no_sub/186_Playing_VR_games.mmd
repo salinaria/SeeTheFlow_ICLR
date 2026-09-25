@@ -1,0 +1,57 @@
+flowchart TD
+    A([Start VR Session])
+    B[Prepare a safe play area in the room]
+    C{Is the space free of obstacles?}
+    D[Remove obstacles and secure loose items]
+    E[Connect VR headset and controllers]
+    F[Power on devices]
+    G{System boot successful?}
+    H[[Run hardware diagnostics]]
+    I[Open VR platform]
+    J[/Enter user credentials/]
+    K[(User Account Database)]
+    L{Authentication successful?}
+    M[Browse and select a VR game]
+    N{Is the game already installed?}
+    O[[Download and install game files]]
+    P[(Game Library Storage)]
+    Q[Adjust graphics and comfort settings]
+    R[[Calibrate headset and controllers]]
+    S{Calibration accurate?}
+    T([Launch Game])
+    U[Monitor gameplay performance]
+    V{Performance issues detected?}
+    W[Optimize settings and recalibrate]
+    X([End Session])
+    Y([ ])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    D --> E
+    C -- Yes --> E
+    E --> F
+    F --> G
+    G -- No --> H
+    H --> F
+    G -- Yes --> I
+    I --> J
+    J --> K
+    K --> L
+    L -- No --> J
+    L -- Yes --> M
+    M --> N
+    N -- No --> O
+    O --> P
+    P --> Q
+    N -- Yes --> Q
+    Q --> R
+    R --> S
+    S -- No --> R
+    S -- Yes --> T
+    T --> U
+    U --> V
+    V -- Yes --> W
+    W --> Q
+    V -- No --> X
+    X --> Y

@@ -1,0 +1,137 @@
+flowchart TD
+
+Start([Start 3D Printing Process])
+End([End Process])
+Abort([Print Job Terminated])
+Idle([ ])
+
+ModelDB[(Model Repository)]
+MaterialDB[(Material Profiles Database)]
+LogDB[(Print Log Database)]
+
+Start --> A1
+Idle --> A1
+
+subgraph Design_and_Preparation [Design and File Preparation]
+A1[Define print objective and requirements]
+A2[/Import or create 3D model/]
+A3{Is model watertight?}
+A4[Repair mesh errors]
+A5[Scale and orient model]
+A6{Correct orientation selected?}
+A7[Optimize part orientation]
+A8[/Export STL or 3MF file/]
+A9[[Run automated mesh analysis]]
+A10[Confirm final geometry]
+end
+
+subgraph Slicing_and_Setup [Slicing and Printer Setup]
+B1[/Load model into slicer software/]
+B2[Select printer profile]
+B3[/Choose material type/]
+B4{Material available?}
+B5[Load filament or resin]
+B6[Configure layer height]
+B7[Set infill density]
+B8[Generate support structures]
+B9{Supports required?}
+B10[Preview toolpath simulation]
+B11[[Generate G-code file]]
+B12[/Transfer file to printer/]
+end
+
+subgraph Printing_Process [Printing and Monitoring]
+C1[Power on 3D printer]
+C2[Preheat nozzle and bed]
+C3{Target temperature reached?}
+C4[Calibrate build plate]
+C5{Bed leveled correctly?}
+C6[Start print job]
+C7[/Extrude first layer/]
+C8{First layer adhesion good?}
+C9[Adjust bed leveling]
+C10[Continue layer-by-layer deposition]
+C11{Printing error detected?}
+C12[Pause and inspect issue]
+C13[[Resume print routine]]
+C14[Complete final layer]
+C15[Cool down printer]
+end
+
+subgraph Post_Processing [Post-Processing and Documentation]
+D1[Remove printed part]
+D2[Detach support material]
+D3[Perform surface finishing]
+D4{Surface quality acceptable?}
+D5[Sand or refine surface]
+D6[Apply primer or paint if required]
+D7[/Inspect dimensional accuracy/]
+D8{Meets specifications?}
+D9[Approve finished part]
+D10[Document print results]
+end
+
+A1 --> A2
+A2 --> ModelDB
+ModelDB --> A3
+A3 -- No --> A4
+A4 --> A9
+A9 --> A3
+A3 -- Yes --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A6
+A6 -- Yes --> A8
+A8 --> A10
+A10 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> MaterialDB
+MaterialDB --> B4
+B4 -- No --> Abort
+B4 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B9
+B9 -- Yes --> B8
+B9 -- No --> B10
+B8 --> B10
+B10 --> B11
+B11 --> B12
+B12 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C2
+C3 -- Yes --> C4
+C4 --> C5
+C5 -- No --> C4
+C5 -- Yes --> C6
+C6 --> C7
+C7 --> C8
+C8 -- No --> C9
+C9 --> C7
+C8 -- Yes --> C10
+C10 --> C11
+C11 -- Yes --> C12
+C12 --> C13
+C13 --> C10
+C11 -- No --> C14
+C14 --> C15
+
+C15 --> D1
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -- No --> D5
+D5 --> D4
+D4 -- Yes --> D6
+D6 --> D7
+D7 --> D8
+D8 -- No --> Abort
+D8 -- Yes --> D9
+D9 --> D10
+D10 --> LogDB
+LogDB --> End
+Abort --> LogDB

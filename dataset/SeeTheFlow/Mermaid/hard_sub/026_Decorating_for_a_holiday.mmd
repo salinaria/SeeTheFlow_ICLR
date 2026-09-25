@@ -1,0 +1,130 @@
+flowchart TD
+
+%% Global Triggers and Endpoints
+A([Holiday Announced]) 
+B[/Holiday date and theme confirmed/]
+C[(Decoration Inventory DB)]
+D([Decorating Complete])
+E([ ])
+F([Season Closed])
+
+A -->|Trigger| B
+B --> C
+C -->|Load inventory| G
+
+%% Planning Phase
+subgraph Planning Phase
+G[Review existing decorations]
+H{Is theme predefined?}
+I[Select a cohesive holiday theme]
+J[/Research inspiration and trends/]
+K[Define color palette]
+L[Create decoration checklist]
+M[[Estimate budget and timeline]] 
+N{Budget approved?}
+O[Adjust scope to fit budget]
+P[Confirm final decorating plan]
+Q[/Send plan to stakeholders/]
+R[Receive feedback]
+S{Feedback requires changes?}
+T[Revise plan details]
+end
+
+G --> H
+H -- No --> I
+H -- Yes --> K
+I -->|Theme chosen| K
+K --> L
+L --> M
+M --> N
+N -- No --> O
+O -->|Recalculate| M
+N -- Yes --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+T -->|Update plan| P
+S -- No --> E
+
+%% Procurement Phase
+subgraph Procurement and Preparation
+U[Identify missing items]
+V[/Create shopping list/]
+W{Items available in inventory?}
+X[Reserve reusable decorations]
+Y[Shop online or in-store]
+Z[/Compare prices and quality/]
+AA{Supplier confirmed?}
+AB[Place order]
+AC[(Purchase Records DB)]
+AD[Track shipment]
+AE{Delivery received?}
+AF[Inspect items for damage]
+AG{Items acceptable?}
+AH[Request replacement or refund]
+AI[Organize decorations by area]
+end
+
+E --> U
+U --> V
+V --> W
+W -- Yes --> X
+W -- No --> Y
+Y --> Z
+Z --> AA
+AA -- No --> Y
+AA -- Yes --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AD
+AE -- Yes --> AF
+AF --> AG
+AG -- No --> AH
+AH -->|Issue resolved| AE
+AG -- Yes --> AI
+X --> AI
+
+%% Setup and Installation
+subgraph Setup and Installation
+AJ[[Prepare space for decorating]]
+AK[Clean and declutter areas]
+AL[Arrange furniture for layout]
+AM[Install lighting elements]
+AN{Electrical outlets sufficient?}
+AO[Add extension cords safely]
+AP[Hang wall decorations]
+AQ[Set up centerpiece displays]
+AR[Decorate outdoor areas]
+AS{Weather suitable for outdoor setup?}
+AT[Secure decorations against wind]
+AU[Perform safety inspection]
+AV{Safety standards met?}
+AW[Correct hazards immediately]
+AX[Final visual walkthrough]
+end
+
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN -- No --> AO
+AN -- Yes --> AP
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS -- No --> AU
+AS -- Yes --> AT
+AT --> AU
+AU --> AV
+AV -- No --> AW
+AW -->|Fix applied| AU
+AV -- Yes --> AX
+
+%% Closure
+AX -->|Ready for celebration| D
+D --> E
+E --> F

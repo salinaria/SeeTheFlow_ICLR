@@ -1,0 +1,119 @@
+flowchart TD
+
+%% خارج المجموعات
+A([Stadiums])
+B([ ])
+C([Stadiums])
+DB1[(Athletic Commission Database)]
+DB2[(Event Archive Database)]
+DB3[(Broadcast Rights Database)]
+SR1[[Medical Emergency Response]]
+SR2[[Official Score Aggregation]]
+IO1[/Ticket Sales Feed/]
+IO2[/Live Broadcast Signal/]
+
+A -->|Event Scheduled| B
+B --> PF1
+PF12 -->|Compliance Approved| DB1
+PF12 -->|Rejected| PF2
+LB15 -->|Fight Concluded| PC1
+PC10 -->|Archived| DB2
+PC5 -->|Broadcast Logged| DB3
+PC9 --> C
+
+subgraph Pre-Fight Operations
+PF1[Confirm venue availability and capacity]
+PF2[Secure athletic commission approval]
+PF3[Contract fighters and camps]
+PF4[/Collect fighter medical records/]
+PF5{Are fighters medically cleared?}
+PF6[Arrange pre-fight press conference]
+PF7[Finalize fight card lineup]
+PF8[Inspect boxing ring structure]
+PF9{Ring meets safety standards?}
+PF10[Assign referees and judges]
+PF11[Configure ticketing system]
+PF12[[Compliance Review Process]]
+
+PF1 -->|Available| PF2
+PF2 --> PF3
+PF3 --> PF4
+PF4 --> PF5
+PF5 -->|Yes| PF6
+PF5 -->|No| PF3
+PF6 --> PF7
+PF7 --> PF8
+PF8 --> PF9
+PF9 -->|Pass| PF10
+PF9 -->|Fail| PF8
+PF10 --> PF11
+PF11 --> IO1
+IO1 -->|Sales Updated| PF12
+end
+
+subgraph Live Bout Execution
+LB1[Open arena gates for spectators]
+LB2[Conduct locker room inspection]
+LB3[Wrap hands under supervision]
+LB4{Hand wraps approved?}
+LB5[Glove selection and inspection]
+LB6[Ring walk preparations]
+LB7([ ])
+LB8[Referee delivers final instructions]
+LB9[Round 1 begins]
+LB10{Knockdown occurs?}
+LB11[Administer mandatory count]
+LB12{Fighter continues?}
+LB13[Update judges scorecards]
+LB14[[Real-Time Scoring Sync]]
+LB15{Is there a knockout or decision?}
+
+PF12 -->|Ready for Event| LB1
+LB1 --> LB2
+LB2 --> LB3
+LB3 --> LB4
+LB4 -->|Approved| LB5
+LB4 -->|Rejected| LB3
+LB5 --> LB6
+LB6 --> LB7
+LB7 --> LB8
+LB8 --> LB9
+LB9 --> LB10
+LB10 -->|Yes| LB11
+LB10 -->|No| LB13
+LB11 --> LB12
+LB12 -->|Yes| LB13
+LB12 -->|No| SR1
+LB13 --> LB14
+LB14 -->|Scores Synced| LB15
+LB15 -->|Continue Rounds| LB9
+LB15 -->|Fight Ends| SR2
+SR1 -->|Stoppage| LB15
+SR2 --> IO2
+IO2 -->|Live| PC1
+end
+
+subgraph Post-Fight Closure
+PC1[Official decision announcement]
+PC2[Raise winner hand in center ring]
+PC3[/Collect judges final scorecards/]
+PC4{Is there an appeal filed?}
+PC5[Distribute broadcast highlights]
+PC6[Conduct post-fight interviews]
+PC7[Medical suspension evaluation]
+PC8{Suspension required?}
+PC9[Clear arena and close operations]
+PC10[Store fight results and statistics]
+
+PC1 --> PC2
+PC2 --> PC3
+PC3 --> PC4
+PC4 -->|Yes| PF12
+PC4 -->|No| PC5
+PC5 --> PC6
+PC6 --> PC7
+PC7 --> PC8
+PC8 -->|Yes| DB1
+PC8 -->|No| PC9
+PC9 --> PC10
+end

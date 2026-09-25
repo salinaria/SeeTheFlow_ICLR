@@ -1,0 +1,86 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Filing process triggered])
+B{Document received?}
+C[/Intake form or upload/]
+D[(Central Document Repository)]
+E([Filing completed])
+F([ ])
+G[(Audit Log Database)]
+
+A --> B
+B -- Yes --> C
+B -- No --> F
+F --> A
+C --> H
+
+%% Phase 1: Document Intake and Validation
+subgraph Intake and Validation
+H[Capture submission details]
+I[Assign temporary reference ID]
+J{Format valid?}
+K[Request correct format from submitter]
+L[Perform virus and security scan]
+M{Security check passed?}
+N[Reject and notify compliance team]
+O[/Validated document data/]
+P[[Run validation checklist]]
+end
+
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+K --> C
+L --> M
+M -- Failed --> N
+M -- Passed --> P
+P --> O
+
+%% Phase 2: Classification and Indexing
+subgraph Classification and Indexing
+Q[Determine document category]
+R{Category identified?}
+S[Escalate to records officer]
+T[Assign classification code]
+U[Tag with metadata attributes]
+V[/Index entry created/]
+W[[Apply retention rules]]
+end
+
+O --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> T
+S --> T
+T --> U
+U --> W
+W --> V
+
+%% Phase 3: Storage and Confirmation
+subgraph Storage and Confirmation
+X[Store document in repository]
+Y{Storage successful?}
+Z[Generate filing confirmation]
+AA[/Send confirmation to requester/]
+AB[Update tracking status]
+AC[[Schedule retention review]]
+end
+
+V --> X
+X --> Y
+Y -- Error --> S
+Y -- Success --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> D
+
+%% Cross-cutting and Logging
+I -- Log ID creation --> G
+N -- Log rejection --> G
+X -- Log storage event --> G
+AB -- Update audit trail --> G
+D --> E
+E --> F

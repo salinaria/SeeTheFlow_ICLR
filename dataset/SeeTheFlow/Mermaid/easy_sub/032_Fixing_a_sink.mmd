@@ -1,0 +1,58 @@
+flowchart TD
+
+Start([Start sink repair process])
+End([Sink functioning normally])
+Transition([ ])
+MaintenanceDB[(Maintenance Records)]
+FinalTest[/Run water flow test/]
+
+subgraph Inspection Phase
+NoticeIssue[/Notice water pooling under sink/]
+ShutOff[Shut off water supply valves]
+CheckWaterSupply{Is water supply fully off?}
+LeakVisible{Visible leak detected?}
+DrainSink[Drain remaining water from pipes]
+CaptureWater[/Place bucket to capture residual water/]
+end
+
+subgraph Diagnosis and Repair
+InspectPipes[Inspect P-trap and connections]
+ClogDecision{Is there a blockage?}
+TightenFittings[Secure loose fittings]
+ReplaceGasket[[Replace worn gasket]]
+ClearClog[[Remove debris from drain line]]
+CallPlumber[Escalate to professional plumber]
+end
+
+subgraph Reassembly and Verification
+Reassemble[Reassemble pipe components]
+TurnOnWater[Gradually restore water supply]
+CheckLeaksAgain{Any leaks after restoration?}
+CleanArea[Clean workspace and remove tools]
+DocumentWork[/Record repair details/]
+end
+
+Start -- Issue observed --> NoticeIssue
+NoticeIssue --> ShutOff
+ShutOff -- Valves closed --> CheckWaterSupply
+CheckWaterSupply --> LeakVisible
+LeakVisible -- Yes --> DrainSink
+LeakVisible -- No --> ClogDecision
+DrainSink --> CaptureWater
+CaptureWater -- Area secured --> InspectPipes
+InspectPipes --> ClogDecision
+ClogDecision -- Yes --> ClearClog
+ClogDecision -- No --> TightenFittings
+TightenFittings --> ReplaceGasket
+ReplaceGasket -- Components renewed --> Reassemble
+ClearClog --> Reassemble
+Reassemble --> TurnOnWater
+TurnOnWater -- Water restored --> CheckLeaksAgain
+CheckLeaksAgain -- No leaks --> CleanArea
+CheckLeaksAgain -- Leak persists --> CallPlumber
+CallPlumber --> End
+CleanArea --> DocumentWork
+DocumentWork -- Update log --> MaintenanceDB
+MaintenanceDB --> FinalTest
+FinalTest --> Transition
+Transition -- Repair completed --> End

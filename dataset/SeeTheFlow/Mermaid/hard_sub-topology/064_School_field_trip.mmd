@@ -1,0 +1,126 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty1([Empty1])
+ArchiveDB[(ArchiveDB)]
+
+Start --> ProposalForm
+ProposalForm[/ProposalForm/]
+ProposalForm --> AdminReview
+
+AdminReview{AdminReview}
+AdminReview -- No --> RevisePlan
+AdminReview -- Yes --> BudgetDraft
+
+RevisePlan[RevisePlan]
+RevisePlan --> ProposalForm
+
+subgraph Planning Phase
+PrincipalApproval{PrincipalApproval}
+BudgetDraft[BudgetDraft]
+CostEstimate[/CostEstimate/]
+FundingCheck{FundingCheck}
+FundingRequest[FundingRequest]
+SponsorSearch[SponsorSearch]
+VendorSelection[VendorSelection]
+ContractSign[[ContractSign]]
+RiskAssessment[[RiskAssessment]]
+ItineraryDesign[ItineraryDesign]
+StaffAssign[StaffAssign]
+PrincipalApproval
+end
+
+BudgetDraft --> CostEstimate
+CostEstimate --> FundingCheck
+FundingCheck -- No --> FundingRequest
+FundingRequest --> SponsorSearch
+SponsorSearch --> FundingCheck
+FundingCheck -- Yes --> VendorSelection
+VendorSelection --> ContractSign
+ContractSign --> RiskAssessment
+RiskAssessment --> ItineraryDesign
+ItineraryDesign --> StaffAssign
+StaffAssign --> PrincipalApproval
+PrincipalApproval -- Approved --> ParentNotification
+PrincipalApproval -- Rejected --> RevisePlan
+
+subgraph Parent and Student Coordination
+ParentNotification[/ParentNotification/]
+ConsentCollect[/ConsentCollect/]
+MedicalInfo[/MedicalInfo/]
+PaymentCollection[/PaymentCollection/]
+PaymentCheck{PaymentCheck}
+ReminderNotice[ReminderNotice]
+StudentList[StudentList]
+PermissionVerify{PermissionVerify}
+end
+
+ParentNotification --> ConsentCollect
+ConsentCollect --> PermissionVerify
+PermissionVerify -- No --> ReminderNotice
+ReminderNotice --> ConsentCollect
+PermissionVerify -- Yes --> MedicalInfo
+MedicalInfo --> PaymentCollection
+PaymentCollection --> PaymentCheck
+PaymentCheck -- No --> ReminderNotice
+PaymentCheck -- Yes --> StudentList
+
+subgraph Pre-Trip Logistics
+TransportConfirm[TransportConfirm]
+VenueConfirm[VenueConfirm]
+EmergencyPlan[[EmergencyPlan]]
+SupplyCheck[SupplyCheck]
+BriefingSession[BriefingSession]
+AttendanceSheet[/AttendanceSheet/]
+WeatherCheck{WeatherCheck}
+RescheduleDecision[RescheduleDecision]
+end
+
+StudentList --> TransportConfirm
+TransportConfirm --> VenueConfirm
+VenueConfirm --> EmergencyPlan
+EmergencyPlan --> SupplyCheck
+SupplyCheck --> BriefingSession
+BriefingSession --> AttendanceSheet
+AttendanceSheet --> WeatherCheck
+WeatherCheck -- No --> RescheduleDecision
+RescheduleDecision --> ParentNotification
+WeatherCheck -- Yes --> Empty1
+
+Empty1 --> Departure
+
+Departure([Departure])
+Arrival([Arrival])
+ReturnSchool([ReturnSchool])
+
+Departure --> Arrival
+Arrival --> RollCall
+RollCall[RollCall]
+RollCall --> ActivityStart
+ActivityStart[ActivityStart]
+ActivityStart --> MonitorStudents
+MonitorStudents[MonitorStudents]
+MonitorStudents --> IncidentCheck
+IncidentCheck{IncidentCheck}
+IncidentCheck -- Yes --> IncidentReport
+IncidentCheck -- No --> LunchBreak
+IncidentReport[/IncidentReport/]
+IncidentReport --> EmergencyPlan
+LunchBreak[LunchBreak]
+LunchBreak --> ActivityResume
+ActivityResume[ActivityResume]
+ActivityResume --> FinalRollCall
+FinalRollCall[FinalRollCall]
+FinalRollCall --> DepartureBack
+DepartureBack([DepartureBack])
+DepartureBack --> ReturnSchool
+
+ReturnSchool --> CloseOut
+CloseOut[CloseOut]
+CloseOut --> FeedbackCollect
+FeedbackCollect[/FeedbackCollect/]
+FeedbackCollect --> ExpenseReconcile
+ExpenseReconcile[ExpenseReconcile]
+ExpenseReconcile --> ArchiveDB
+ArchiveDB --> End

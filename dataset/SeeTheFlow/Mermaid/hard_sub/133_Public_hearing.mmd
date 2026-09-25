@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Public Hearing Process Initiated])
+End([Public Record Closed])
+Archive[(Official Records Archive)]
+Website[(Public Information Portal)]
+EmptyEnd([ ])
+
+Start --> NoticePublish
+End --> Archive
+Archive --> Website
+
+subgraph Preparation Phase
+    NoticePublish[Publish official notice of hearing]
+    NotifyStakeholders[Notify stakeholders and agencies]
+    AgendaDraft[Draft hearing agenda]
+    CollectReports[/Collect background reports/]
+    StaffReview[Internal staff review meeting]
+    LegalCheck[[Conduct legal compliance review]]
+    ScheduleVenue[Reserve venue and logistics]
+    SetupTech[Arrange audio and recording systems]
+    OpenRegistration[/Open speaker registration/]
+    ReceiveWritten[/Receive written submissions/]
+    StoreSubmissions[(Submission Database)]
+    ValidateSubmissions{Are submissions complete?}
+    RequestCorrection[Request missing information]
+    ConfirmSpeakers[Confirm speaker list]
+end
+
+NoticePublish --> NotifyStakeholders
+NotifyStakeholders --> AgendaDraft
+AgendaDraft --> CollectReports
+CollectReports --> StaffReview
+StaffReview --> LegalCheck
+LegalCheck -- Approved --> ScheduleVenue
+LegalCheck -- Revisions needed --> AgendaDraft
+ScheduleVenue --> SetupTech
+SetupTech --> OpenRegistration
+OpenRegistration --> ReceiveWritten
+ReceiveWritten --> StoreSubmissions
+StoreSubmissions --> ValidateSubmissions
+ValidateSubmissions -- No --> RequestCorrection
+RequestCorrection --> ReceiveWritten
+ValidateSubmissions -- Yes --> ConfirmSpeakers
+
+subgraph Hearing Session
+    OpenSession([Open public hearing session])
+    ExplainRules[Explain participation rules to audience]
+    ApproveAgenda{Approve agenda?}
+    AmendAgenda[Revise agenda items]
+    StaffPresentation[Staff presents key findings]
+    CallSpeakers[Call registered speakers]
+    SpeakerStatement[/Speaker delivers statement/]
+    TimeCheck{Within time limit?}
+    ExtendTime[Grant limited time extension]
+    CloseSpeaker[Conclude speaker remarks]
+    PanelQuestions[Panel asks clarifying questions]
+    RecordTestimony[(Hearing Transcript Database)]
+    AcceptLateDocs[/Accept additional documents/]
+    ManageDisruption{Is there disruption?}
+    IssueWarning[Issue formal warning]
+    RemoveParticipant[Remove disruptive participant]
+    ClosePublicInput([Close public comment period])
+end
+
+ConfirmSpeakers --> OpenSession
+OpenSession --> ExplainRules
+ExplainRules --> ApproveAgenda
+ApproveAgenda -- No --> AmendAgenda
+AmendAgenda --> ApproveAgenda
+ApproveAgenda -- Yes --> StaffPresentation
+StaffPresentation --> CallSpeakers
+CallSpeakers --> SpeakerStatement
+SpeakerStatement --> TimeCheck
+TimeCheck -- No --> ExtendTime
+ExtendTime --> CloseSpeaker
+TimeCheck -- Yes --> CloseSpeaker
+CloseSpeaker --> PanelQuestions
+PanelQuestions --> RecordTestimony
+RecordTestimony --> AcceptLateDocs
+AcceptLateDocs --> ManageDisruption
+ManageDisruption -- Yes --> IssueWarning
+IssueWarning --> RemoveParticipant
+RemoveParticipant --> CallSpeakers
+ManageDisruption -- No --> CallSpeakers
+CallSpeakers -- All speakers finished --> ClosePublicInput
+
+subgraph Post-Hearing Review
+    DeliberationStart([Begin panel deliberation])
+    ReviewEvidence[Review all submitted evidence]
+    EvaluatePolicy{Does proposal meet policy criteria?}
+    RequestMoreInfo[Request additional analysis]
+    ReconveneHearing[[Schedule reconvened session]]
+    DraftDecision[Draft formal decision document]
+    LegalReviewDecision[[Legal validation of decision]]
+    VoteDecision{Approve final decision?}
+    ReviseDecision[Revise decision document]
+    PublishDecision[/Publish decision to public/]
+    NotifyParties[Notify all interested parties]
+end
+
+ClosePublicInput --> DeliberationStart
+DeliberationStart --> ReviewEvidence
+ReviewEvidence --> EvaluatePolicy
+EvaluatePolicy -- No --> RequestMoreInfo
+RequestMoreInfo --> ReconveneHearing
+ReconveneHearing --> OpenSession
+EvaluatePolicy -- Yes --> DraftDecision
+DraftDecision --> LegalReviewDecision
+LegalReviewDecision -- Issues found --> ReviseDecision
+ReviseDecision --> DraftDecision
+LegalReviewDecision -- Cleared --> VoteDecision
+VoteDecision -- No --> ReviseDecision
+VoteDecision -- Yes --> PublishDecision
+PublishDecision --> NotifyParties
+NotifyParties --> End
+End --> EmptyEnd

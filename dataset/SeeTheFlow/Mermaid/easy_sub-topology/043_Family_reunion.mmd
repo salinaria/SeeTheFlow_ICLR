@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+FamilyDB[(FamilyDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> Transition
+Transition --> Vision[Vision]
+FamilyDB --> Outreach
+BudgetDB --> BudgetReview
+
+subgraph Planning Phase
+    Vision --> Committee[[Committee]]
+    Committee --> DateSelect[DateSelect]
+    DateSelect --> Availability{Availability}
+    Availability -- Yes --> Reserve[/Reserve/]
+    Availability -- No --> DateSelect
+    Reserve --> Confirmation[/Confirmation/]
+    Confirmation --> BudgetReview[BudgetReview]
+    BudgetReview --> BudgetOK{BudgetOK}
+    BudgetOK -- No --> AdjustPlan[AdjustPlan]
+    AdjustPlan --> BudgetReview
+end
+
+subgraph Invitations and Coordination
+    Outreach[Outreach]
+    Outreach --> RSVPCollect[/RSVPCollect/]
+    RSVPCollect --> RSVPDeadline{RSVPDeadline}
+    RSVPDeadline -- No --> Reminder[Reminder]
+    Reminder --> RSVPCollect
+    RSVPDeadline -- Yes --> Headcount[Headcount]
+    Headcount --> Catering[[Catering]]
+    Headcount --> Activities[[Activities]]
+    Catering --> MenuConfirm[/MenuConfirm/]
+end
+
+subgraph Event Day Execution
+    Setup[Setup]
+    Arrival[/Arrival/]
+    Welcome[Welcome]
+    ActivitiesRun[ActivitiesRun]
+    MealServe[MealServe]
+    CaptureMoments[/CaptureMoments/]
+    Cleanup[Cleanup]
+end
+
+Confirmation -- Confirmed --> Outreach
+BudgetOK -- Yes --> Outreach
+MenuConfirm --> Setup
+Activities --> Setup
+Setup --> Arrival
+Arrival --> Welcome
+Welcome --> ActivitiesRun
+ActivitiesRun --> MealServe
+MealServe --> CaptureMoments
+CaptureMoments --> Cleanup
+Cleanup --> Feedback[/Feedback/]
+Feedback --> FamilyDB
+Cleanup --> End

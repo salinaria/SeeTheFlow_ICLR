@@ -1,0 +1,115 @@
+flowchart TD
+A([Medical Imaging Request Initiated]) 
+B[/Patient demographic data entry/]
+C[Verify patient identity]
+D{Identity confirmed?}
+E[Resolve identification discrepancy]
+F([ ])
+G[Clinical indication review]
+H{Is imaging justified?}
+I[Consult referring physician]
+J[Schedule imaging appointment]
+K[/Appointment confirmation notice/]
+L[Patient preparation instructions]
+M{Special preparation required?}
+N[Provide fasting or contrast guidelines]
+O[Standard preparation]
+P[Patient arrival and registration]
+Q[Consent acquisition process]
+R{Consent signed?}
+S[Clarify risks and benefits]
+T[Assign modality]
+U{Which modality?}
+V[CT protocol selection]
+W[MRI protocol selection]
+X[Ultrasound setup]
+Y[X-ray parameters]
+Z[[Calibrate imaging equipment]]
+AA[Position patient correctly]
+AB{Contrast needed?}
+AC[Administer contrast agent]
+AD{Allergy risk present?}
+AE[Pre-medication protocol]
+AF[Acquire diagnostic images]
+AG[[Quality assurance check]]
+AH{Image quality acceptable?}
+AI[Repeat acquisition]
+AJ[/Raw image data/]
+AK[[Image reconstruction engine]]
+AL[Post-processing and 3D rendering]
+AM[/Processed images/]
+AN[(PACS archive)]
+AO[(Radiology Information System)]
+AP[Assign radiologist]
+AQ[Diagnostic interpretation]
+AR{Critical findings?}
+AS[/Critical results notification/]
+AT[Generate structured report]
+AU{Report complete?}
+AV[Peer review process]
+AW[Finalize report]
+AX[/Report distribution to clinician/]
+AY([Imaging Workflow Completed])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> C
+D -- Yes --> G
+G --> H
+H -- No --> I
+I --> G
+H -- Yes --> J
+J --> K
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> O
+N --> P
+O --> P
+P --> Q
+Q --> R
+R -- No --> S
+S --> Q
+R -- Yes --> T
+T --> U
+U -- CT --> V
+U -- MRI --> W
+U -- Ultrasound --> X
+U -- X-ray --> Y
+V --> Z
+W --> Z
+X --> Z
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AC --> AD
+AD -- Yes --> AE
+AE --> AF
+AD -- No --> AF
+AB -- No --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AI
+AI --> AF
+AH -- Yes --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AS --> AT
+AR -- No --> AT
+AT --> AU
+AU -- No --> AV
+AV --> AT
+AU -- Yes --> AW
+AW --> AX
+AX --> AY

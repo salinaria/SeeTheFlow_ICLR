@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+StoreDB[(StoreDB)]
+PaymentGateway[(PaymentGateway)]
+
+Start --> PlanTrigger[PlanTrigger]
+
+subgraph Planning Phase
+    CheckPantry[CheckPantry]
+    CreateList[CreateList]
+    BudgetCheck{BudgetCheck}
+    SetBudget[SetBudget]
+    SaveList[/SaveList/]
+end
+
+PlanTrigger --> CheckPantry
+CheckPantry --> CreateList
+CreateList --> BudgetCheck
+BudgetCheck -- No --> SetBudget
+SetBudget --> SaveList
+BudgetCheck -- Yes --> SaveList
+
+subgraph Store Visit
+    ChooseStore[ChooseStore]
+    TravelStore[TravelStore]
+    EnterStore[EnterStore]
+    GetCart[GetCart]
+end
+
+SaveList --> ChooseStore
+ChooseStore --> TravelStore
+TravelStore --> EnterStore
+EnterStore --> GetCart
+
+subgraph Shopping Execution
+    BrowseAisles[BrowseAisles]
+    ItemAvailable{ItemAvailable}
+    AddToCart[AddToCart]
+    SubstituteItem[SubstituteItem]
+    UpdateInventory[[UpdateInventory]]
+end
+
+GetCart --> BrowseAisles
+BrowseAisles --> ItemAvailable
+ItemAvailable -- Yes --> AddToCart
+ItemAvailable -- No --> SubstituteItem
+SubstituteItem --> AddToCart
+AddToCart --> UpdateInventory
+UpdateInventory --> StoreDB
+
+BrowseAisles -->|e| ProceedCheckout[ProceedCheckout]
+
+ProceedCheckout --> CheckoutProcess[CheckoutProcess]
+CheckoutProcess --> ReviewTotal[/ReviewTotal/]
+ReviewTotal --> PaymentDecision{PaymentDecision}
+
+PaymentDecision -- Yes --> ProcessPayment[ProcessPayment]
+PaymentDecision -- No --> Abort
+ProcessPayment --> PaymentGateway
+PaymentGateway -->|e| Receipt[/Receipt/]
+PaymentGateway -->|e| Abort
+
+Receipt --> End
+Abort --> End

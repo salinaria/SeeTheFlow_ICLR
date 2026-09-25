@@ -1,0 +1,138 @@
+graph BT
+    N0([start])
+    N1[/Network Security/]
+    N2[Hardware Maintenance]
+    N3(Firewall Management)
+    N4[Troubleshooting and Support]
+    N5{Group Policy Management}
+    N6[/Mail Server Management/]
+    N7(Cabling and Wiring)
+    N8[(DNS Management)]
+    N9(Monitoring and Alerting)
+    N10[(Proxy Server Configuration)]
+    N11(Rack and Cabinet Management)
+    N12[[Operating System Installation]]
+    N13{Environmental Monitoring}
+    N14(Access Control Systems)
+    N15{Virtualization}
+    N16([Power and Cooling Management])
+    N17([end])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Hardware Procurement
+        nest0_0[/IT Asset Management/]
+        nest0_1[/Cloud Integration with On_premise/]
+        nest0_2[Network Performance Tuning]
+        nest0_3[(Remote Access Solutions)]
+    end
+    subgraph Network Design
+        nest1_0([Disaster Recovery Planning])
+        nest1_1[/Backup and Recovery Systems/]
+    end
+    N0 --> N1
+    N1 --> |applies patches| N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 --> |secures systems| N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 --> N8
+    N8 -.-> N9
+    N9 -.-> N10
+    N10 -.-> |administers databases| N11
+    N11 -.-> N12
+    N12 --> N13
+    N13 --> N14
+    N14 --> |sets up DNS| N15
+    N15 --> N16
+    N16 --> N17
+    nest0_0 -.-> nest0_1
+    nest0_1 --> nest0_2
+    nest0_2 -.-> nest0_3
+    N1 --> nest0_0
+    nest0_3 -.-> N11
+    nest1_0 -.-> nest1_1
+    N11 --> nest1_0
+    nest1_1 -.-> N1
+    N7 -.-> S0
+    S0 -.-> N14
+    S0 -.-> N15
+    N11 -.-> S1
+    S1 --> N13
+    S1 -.-> N16
+    N15 -.-> |configures load balancers| M0
+    N13 -.-> M0
+    N1 -.-> |virtualizes resources| M0
+    M0 -.-> N17
+    N8 -.-> M1
+    N0 --> |lays cables| M1
+    M1 --> N14
+    style N0 fill:#E0F2F1,stroke:#4DB6AC
+    style N1 fill:#FFF0CC,stroke:#FFCC80
+    style N2 fill:#E0F2F1,stroke:#4DB6AC
+    style N3 fill:#E0F2F1,stroke:#4DB6AC
+    style N4 fill:#E0F2F1,stroke:#4DB6AC
+    style N5 fill:#FFF0CC,stroke:#FFCC80
+    style N6 fill:#FFF0CC,stroke:#FFCC80
+    style N7 fill:#E0F2F1,stroke:#4DB6AC
+    style N8 fill:#C2E8E6,stroke:#61CAC3
+    style N9 fill:#C2E8E6,stroke:#61CAC3
+    style N10 fill:#C2E8E6,stroke:#61CAC3
+    style N11 fill:#C2E8E6,stroke:#61CAC3
+    style N12 fill:#C2E8E6,stroke:#61CAC3
+    style N13 fill:#FFF0CC,stroke:#FFCC80
+    style N14 fill:#C2E8E6,stroke:#61CAC3
+    style N15 fill:#C2E8E6,stroke:#61CAC3
+    style N16 fill:#C2E8E6,stroke:#61CAC3
+    style N17 fill:#E0F2F1,stroke:#4DB6AC
+    style S0 fill:#E0F2F1,stroke:#4DB6AC
+    style S1 fill:#FFF0CC,stroke:#FFCC80
+    style M0 fill:#FFF0CC,stroke:#FFCC80
+    style M1 fill:#E0F2F1,stroke:#4DB6AC
+    style nest0_0 fill:#E0F2F1,stroke:#4DB6AC
+    style nest0_1 fill:#FFF0CC,stroke:#FFCC80
+    style nest0_2 fill:#FFF0CC,stroke:#FFCC80
+    style nest0_3 fill:#FFF0CC,stroke:#FFCC80
+    style nest1_0 fill:#C2E8E6,stroke:#61CAC3
+    style nest1_1 fill:#E0F2F1,stroke:#4DB6AC
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#FFCC80,stroke-width:2px,fill:none;

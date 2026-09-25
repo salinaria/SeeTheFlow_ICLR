@@ -1,0 +1,59 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+RedditDB[(RedditDB)]
+AdServer[(AdServer)]
+
+Start --> LoadHome
+Start -- Not logged in --> AuthCheck
+LoadHome --> FeedDisplay
+FeedDisplay -- Scroll --> MorePosts
+MorePosts --> FeedDisplay
+FeedDisplay -- Select post --> OpenPost
+OpenPost --> PostView
+PostView -- Back to feed --> FeedDisplay
+AuthCheck -- Valid credentials --> LoadHome
+AuthCheck -- Guest access --> LoadHome
+AuthCheck -- Login failed --> Idle
+CreatePost --> SubmitPost
+SubmitPost -- Success --> RedditDB
+SubmitPost -- Error --> CreatePost
+VoteAction -- Update score --> RedditDB
+CommentAction -- Store comment --> RedditDB
+SearchInput -- Query --> SearchResults
+SearchResults -- Select result --> OpenPost
+FeedDisplay -- Serve ads --> AdServer
+End --> Idle
+
+subgraph Authentication and Access
+AuthCheck{AuthCheck}
+LoginPage[/LoginPage/]
+ProcessLogin[[ProcessLogin]]
+AuthCheck -->|e| LoginPage
+LoginPage --> ProcessLogin
+ProcessLogin -->|e| LoadHome
+ProcessLogin -->|e| AuthCheck
+end
+
+subgraph Browsing and Interaction
+LoadHome[LoadHome]
+FeedDisplay[FeedDisplay]
+MorePosts[MorePosts]
+OpenPost[OpenPost]
+PostView[PostView]
+VoteAction[VoteAction]
+CommentAction[CommentAction]
+PostView --> VoteAction
+PostView --> CommentAction
+end
+
+subgraph Content Creation and Search
+CreatePost[CreatePost]
+SubmitPost[[SubmitPost]]
+SearchInput[/SearchInput/]
+SearchResults[SearchResults]
+LoadHome --> SearchInput
+LoadHome --> CreatePost
+end

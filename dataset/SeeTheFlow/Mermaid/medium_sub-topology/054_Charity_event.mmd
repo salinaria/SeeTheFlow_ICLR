@@ -1,0 +1,118 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void1([Void1])
+
+DB_Donors[(DB_Donors)]
+DB_Volunteers[(DB_Volunteers)]
+DB_Finance[(DB_Finance)]
+Gateway{Gateway}
+
+Start --> Void1
+Void1 --> ConceptNote
+ConceptNote --> Gateway
+
+ConceptNote[ConceptNote]
+Gateway -- Yes --> Kickoff
+Gateway -- No --> ReviseConcept
+ReviseConcept[ReviseConcept]
+ReviseConcept --> ConceptNote
+
+subgraph Strategic_Planning [Strategic_Planning]
+
+Kickoff[[Kickoff]]
+DefineGoals[DefineGoals]
+SetBudget[SetBudget]
+SelectFormat{SelectFormat}
+VenueResearch[VenueResearch]
+RiskPlan[RiskPlan]
+ComplianceCheck[ComplianceCheck]
+ApproveBudget{ApproveBudget}
+
+Kickoff --> DefineGoals
+DefineGoals --> SetBudget
+SetBudget --> ApproveBudget
+ApproveBudget -- Yes --> SelectFormat
+ApproveBudget -- No --> AdjustBudget
+AdjustBudget[AdjustBudget]
+AdjustBudget --> SetBudget
+SelectFormat -- Gala --> VenueResearch
+SelectFormat -- Online --> TechPlatform
+TechPlatform[TechPlatform]
+VenueResearch --> ComplianceCheck
+TechPlatform --> ComplianceCheck
+ComplianceCheck --> RiskPlan
+
+end
+
+subgraph Fundraising_and_Marketing [Fundraising_and_Marketing]
+
+SponsorshipPlan[SponsorshipPlan]
+OutreachSponsors[/OutreachSponsors/]
+ConfirmSponsors{ConfirmSponsors}
+MarketingPlan[MarketingPlan]
+LaunchCampaign[/LaunchCampaign/]
+TicketSales[/TicketSales/]
+MonitorSales{MonitorSales}
+AdjustMarketing[AdjustMarketing]
+MediaPartners[MediaPartners]
+
+RiskPlan --> SponsorshipPlan
+SponsorshipPlan --> OutreachSponsors
+OutreachSponsors --> ConfirmSponsors
+ConfirmSponsors -- Yes --> MarketingPlan
+ConfirmSponsors -- No --> ExpandProspects
+ExpandProspects[ExpandProspects]
+ExpandProspects --> OutreachSponsors
+MarketingPlan --> LaunchCampaign
+LaunchCampaign --> TicketSales
+TicketSales --> MonitorSales
+MonitorSales -- No --> AdjustMarketing
+AdjustMarketing --> LaunchCampaign
+MonitorSales -- Yes --> MediaPartners
+
+end
+
+subgraph Operations_and_Event_Day [Operations_and_Event_Day]
+
+RecruitVolunteers[/RecruitVolunteers/]
+AssignRoles[AssignRoles]
+LogisticsPlan[LogisticsPlan]
+VendorConfirm{VendorConfirm}
+ReconfirmVendors[ReconfirmVendors]
+EventSetup[EventSetup]
+RegistrationDesk[RegistrationDesk]
+LiveProgram[[LiveProgram]]
+CollectDonations[/CollectDonations/]
+CloseEvent[CloseEvent]
+
+MediaPartners --> RecruitVolunteers
+RecruitVolunteers --> DB_Volunteers
+DB_Volunteers --> AssignRoles
+AssignRoles --> LogisticsPlan
+LogisticsPlan --> VendorConfirm
+VendorConfirm -- No --> ReconfirmVendors
+ReconfirmVendors --> VendorConfirm
+VendorConfirm -- Yes --> EventSetup
+EventSetup --> RegistrationDesk
+RegistrationDesk --> LiveProgram
+LiveProgram --> CollectDonations
+CollectDonations --> DB_Donors
+CollectDonations --> DB_Finance
+LiveProgram --> CloseEvent
+
+end
+
+PostReview[[PostReview]]
+ImpactReport[ImpactReport]
+ThankYou[/ThankYou/]
+ArchiveData[ArchiveData]
+
+CloseEvent --> PostReview
+PostReview --> ImpactReport
+ImpactReport --> DB_Finance
+ImpactReport --> ThankYou
+ThankYou --> DB_Donors
+ImpactReport --> ArchiveData
+ArchiveData --> End

@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Emergency Drill Triggered])
+End([Drill Closed])
+Archive([ ])
+SafetyDB[(Safety Records Database)]
+
+Start --> A1
+A24 --> End
+End --> Archive
+A23 --> SafetyDB
+
+subgraph Planning Phase
+A1[Review annual safety objectives]
+A2[Identify drill scenario]
+A3{Is scenario high risk?}
+A4[Select evacuation drill]
+A5[Select shelter in place drill]
+A6[Appoint drill coordinator]
+A7[[Notify emergency services liaison]]
+A8[/Distribute drill schedule draft/]
+A9{Management approval received?}
+A10[Revise drill plan]
+A11[Approve drill plan]
+end
+
+subgraph Preparation Phase
+A12[Inform employees about upcoming drill]
+A13[/Send notification email to all staff/]
+A14[Brief floor wardens and team leads]
+A15[Inspect alarms and communication tools]
+A16{All systems operational?}
+A17[Log technical issue]
+A18[[Repair or replace faulty equipment]]
+A19[Confirm readiness status]
+end
+
+subgraph Execution Phase
+A20[Activate alarm system]
+A21[Employees evacuate to assembly points]
+A22{Any injuries reported?}
+A23[Record drill observations]
+A24[Conduct post drill debrief meeting]
+A25[/Collect feedback forms/]
+A26[Analyze drill performance metrics]
+A27{Performance meets safety standards?}
+A28[Define corrective actions]
+A29[[Update emergency response procedures]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- No --> A10
+A10 --> A8
+A9 -- Yes --> A11
+A11 --> A12
+
+A12 --> A13
+A13 --> A14
+A14 --> A15
+A15 --> A16
+A16 -- No --> A17
+A17 --> A18
+A18 --> A19
+A16 -- Yes --> A19
+A19 --> A20
+
+A20 --> A21
+A21 --> A22
+A22 -- Yes --> A23
+A22 -- No --> A23
+A23 --> A24
+A24 --> A25
+A25 --> A26
+A26 --> A27
+A27 -- No --> A28
+A28 --> A29
+A29 --> A23
+A27 -- Yes --> End

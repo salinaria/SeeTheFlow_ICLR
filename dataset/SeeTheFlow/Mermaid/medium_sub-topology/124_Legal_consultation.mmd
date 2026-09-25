@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+ClientDB[(ClientDB)]
+CaseDB[(CaseDB)]
+KnowledgeDB[(KnowledgeDB)]
+
+Start --> IntakeForm
+Start -- Urgent request --> PriorityFlag
+
+IntakeForm[/IntakeForm/]
+PriorityFlag[PriorityFlag]
+
+IntakeForm --> ConflictCheck
+PriorityFlag --> ConflictCheck
+
+ConflictCheck{ConflictCheck}
+ConflictCheck -- Yes --> DeclineCase
+ConflictCheck -- No --> CreateProfile
+
+DeclineCase[DeclineCase]
+DeclineCase --> End
+
+CreateProfile[CreateProfile]
+CreateProfile --> ClientDB
+ClientDB --> ScheduleConsult
+
+ScheduleConsult[ScheduleConsult]
+ScheduleConsult -- Confirmed --> PreMeetingPrep
+ScheduleConsult -- Client cancels --> Abort
+
+subgraph Pre-Consultation Phase
+PreMeetingPrep[PreMeetingPrep]
+RequestDocs[/RequestDocs/]
+DocsComplete{DocsComplete}
+InitialResearch[InitialResearch]
+CostEstimate[CostEstimate]
+EngagementLetter[[EngagementLetter]]
+SignedAgreement{SignedAgreement}
+end
+
+PreMeetingPrep --> DocsComplete
+DocsComplete -- No --> RequestDocs
+RequestDocs --> DocsComplete
+DocsComplete -- Yes --> InitialResearch
+InitialResearch --> KnowledgeDB
+InitialResearch --> CostEstimate
+CostEstimate --> EngagementLetter
+EngagementLetter --> SignedAgreement
+SignedAgreement -- No --> Abort
+SignedAgreement -- Yes --> CreateCase
+
+CreateCase[CreateCase]
+CreateCase --> CaseDB
+CreateCase --> ConsultationMeeting
+
+subgraph Consultation Session
+ConsultationMeeting[ConsultationMeeting]
+ClarifyGoals[ClarifyGoals]
+FactVerification{FactVerification}
+LegalAssessment[LegalAssessment]
+OptionAnalysis[OptionAnalysis]
+RiskMatrix[RiskMatrix]
+PreliminaryAdvice[PreliminaryAdvice]
+ClientQuestions[/ClientQuestions/]
+FollowUpNeeded{FollowUpNeeded}
+end
+
+ConsultationMeeting --> ClarifyGoals
+ClarifyGoals --> FactVerification
+FactVerification -- No --> RequestDocs
+FactVerification -- Yes --> LegalAssessment
+LegalAssessment --> OptionAnalysis
+OptionAnalysis --> RiskMatrix
+RiskMatrix --> PreliminaryAdvice
+PreliminaryAdvice --> ClientQuestions
+ClientQuestions --> FollowUpNeeded
+
+subgraph Post-Consultation Actions
+PrepareMemo[PrepareMemo]
+SendSummary[/SendSummary/]
+InvoiceClient[/InvoiceClient/]
+PaymentReceived{PaymentReceived}
+ArchiveDocs[ArchiveDocs]
+end
+
+FollowUpNeeded -- Yes --> PrepareMemo
+FollowUpNeeded -- No --> InvoiceClient
+PrepareMemo --> SendSummary
+SendSummary --> InvoiceClient
+InvoiceClient --> PaymentReceived
+PaymentReceived -- No --> ReminderNotice
+PaymentReceived -- Yes --> ArchiveDocs
+
+ReminderNotice[ReminderNotice]
+ReminderNotice --> PaymentReceived
+
+ArchiveDocs --> CaseDB
+ArchiveDocs --> End

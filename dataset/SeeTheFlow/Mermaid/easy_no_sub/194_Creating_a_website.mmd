@@ -1,0 +1,44 @@
+flowchart TD
+    A([Project Initiated])
+    B([ ])
+    C[Define project vision and measurable goals]
+    D[Requirements]
+    E[/Gather stakeholder inputs and expectations/]
+    F{Scope approved?}
+    G[Revise requirements document]
+    H[Create sitemap and user journeys]
+    I[Wireframes]
+    J[[Design UI mockups and brand guidelines]]
+    K{Design approved?}
+    L[Refine visual assets]
+    M[Frontend Dev]
+    N[Backend Dev]
+    O[(Project Database)]
+    P[/Integrate APIs and external services/]
+    Q{Testing passed?}
+    R[[Deploy to production environment]]
+    S[/Monitor performance and collect feedback/]
+    T([Website Live])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    G --> D
+    F -- Yes --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- No --> L
+    L --> J
+    K -- Yes --> M
+    M --> N
+    N --> O
+    N --> P
+    P --> Q
+    Q -- Fail --> M
+    Q -- Pass --> R
+    R --> S
+    S --> T

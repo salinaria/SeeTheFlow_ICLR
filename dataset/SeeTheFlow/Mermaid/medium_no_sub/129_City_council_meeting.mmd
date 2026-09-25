@@ -1,0 +1,81 @@
+flowchart TD
+    A([City Council Meeting Begins])
+    B[Call meeting to order]
+    C[/Distribute agenda to members/]
+    D{Is quorum present?}
+    E[Delay meeting until quorum]
+    F([ ])
+    G[Approve previous meeting minutes]
+    H{Any corrections to minutes?}
+    I[Revise minutes as requested]
+    J[(Official Meeting Records)]
+    K[Adopt meeting agenda]
+    L{Motion to amend agenda?}
+    M[Vote on agenda amendment]
+    N[Proceed with approved agenda]
+    O[[Public Comment Session]]
+    P[/Citizens provide statements/]
+    Q{Is comment within time limit?}
+    R[Request speaker to conclude]
+    S[Close public comment period]
+    T[[Committee Reports]]
+    U[/Receive written reports/]
+    V[(City Document Archive)]
+    W[Discuss old business items]
+    X{Further deliberation needed?}
+    Y[Table item for future meeting]
+    Z[Introduce new business proposals]
+    AA{Requires formal vote?}
+    AB[Open council debate]
+    AC[Conduct vote]
+    AD{Vote passed?}
+    AE[Adopt resolution or ordinance]
+    AF[Record failed motion]
+    AG[(Legislation Database)]
+    AH[Schedule follow-up actions]
+    AI[Announce meeting adjournment]
+    AJ([Meeting Adjourned])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F --> D
+    D -- Yes --> G
+    G --> H
+    H -- Yes --> I
+    I --> J
+    H -- No --> J
+    J --> K
+    K --> L
+    L -- Yes --> M
+    M -- Approved --> N
+    M -- Rejected --> N
+    L -- No --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- No --> R
+    R --> S
+    Q -- Yes --> S
+    S --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X -- Yes --> Y
+    Y --> Z
+    X -- No --> Z
+    Z --> AA
+    AA -- Yes --> AB
+    AB --> AC
+    AC --> AD
+    AD -- Yes --> AE
+    AE --> AG
+    AD -- No --> AF
+    AF --> AG
+    AA -- No --> AH
+    AG --> AH
+    AH --> AI
+    AI --> AJ

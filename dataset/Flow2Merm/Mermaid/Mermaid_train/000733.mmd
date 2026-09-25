@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B["Accept a variable number of arguments 'args'."]
+    B --> C{"Is the number of arguments equal to 1?"}
+    C -->|"Yes"| D["Convert the single argument to a numeric value with a sign change."]
+    D --> E["Return the negated numeric value"]
+    E --> F(["End"])
+    C -->|"No"| G["Convert the first two arguments to numeric values."]
+    G --> H["Subtract the second numeric value from the first numeric value."]
+    H --> I["Return the result of the subtraction"]
+    I --> F

@@ -1,0 +1,30 @@
+flowchart TD
+    A(["Start"]) --> B[/"Place light-colored cardboard under vehicle's motor"/]
+    B --> C{"Can vehicle be parked inside on a clean surface?"}
+    C -->|Yes| D["Park vehicle inside"]
+    C -->|No| E["Use cardboard"]
+    D --> F["Observe cardboard for coolant wetness"]
+    E --> F
+    F --> G[/"Cardboard shows wetness: Coolant leak indication"/]
+    G --> H["Position cardboard under water pump"]
+    H --> I[/"Narrowed location of leak"/]
+    I --> J["Find and attempt to rock water pump pulley"]
+    J --> K{"Is pulley loose?"}
+    K -->|Yes| L[/"Potential bad bearing, replace water pump"/]
+    K -->|No| M["Start engine, listen for grinding noise"]
+    L --> Z(["End"])
+    M --> N{"Hear low-pitched grinding noise?"}
+    N -->|Yes| O[/"Bad water pump bearing indication"/]
+    N -->|No| P["Check for water leakage near water pump"]
+    O --> Z
+    P --> Q[/"Inspect weep hole for water leakage"/]
+    Q --> R{"Is water leaking from weep hole?"}
+    R -->|Yes| S[/"Bad seal in water pump indication"/]
+    R -->|No| T["Monitor engine temperature and warning lights"]
+    S --> Z
+    T --> U[/"Check dashboard for warning lights"/]
+    U --> V{"Engine temperature warning light on?"}
+    V -->|Yes| W[/"Possible leaky or malfunctioning water pump"/]
+    V -->|No| X[/"No dashboard signs of coolant leak"/]
+    W --> Z
+    X --> Z

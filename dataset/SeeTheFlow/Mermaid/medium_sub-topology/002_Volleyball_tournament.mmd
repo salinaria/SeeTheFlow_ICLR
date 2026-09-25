@@ -1,0 +1,110 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+C([C])
+DB[(DB)]
+END([END])
+
+A --> B
+B --> REG1
+
+%% Registration Phase
+subgraph Registration Phase
+REG1[REG1]
+REG2[/REG2/]
+REG3{REG3}
+REG4[REG4]
+REG5[REG5]
+REG6[(REG6)]
+REG7[REG7]
+REG8[[REG8]]
+end
+
+REG1 --> REG2
+REG2 --> REG3
+REG3 -- No --> REG4
+REG4 --> REG2
+REG3 -- Yes --> REG8
+REG8 -- Valid --> REG5
+REG8 -- Invalid --> REG4
+REG5 --> REG6
+REG6 --> REG7
+REG7 --> DB
+
+%% Planning and Scheduling
+subgraph Planning and Scheduling
+PLAN1[PLAN1]
+PLAN2{PLAN2}
+PLAN3[PLAN3]
+PLAN4[PLAN4]
+PLAN5[/PLAN5/]
+PLAN6[PLAN6]
+PLAN7[[PLAN7]]
+PLAN8[PLAN8]
+end
+
+DB --> PLAN1
+PLAN1 --> PLAN2
+PLAN2 -- Round Robin --> PLAN3
+PLAN2 -- Knockout --> PLAN4
+PLAN3 --> PLAN5
+PLAN4 --> PLAN5
+PLAN5 --> PLAN6
+PLAN6 --> PLAN7
+PLAN7 --> PLAN8
+PLAN8 --> C
+
+%% Match Execution
+subgraph Match Execution
+MATCH1[MATCH1]
+MATCH2[/MATCH2/]
+MATCH3{MATCH3}
+MATCH4[MATCH4]
+MATCH5[MATCH5]
+MATCH6[[MATCH6]]
+MATCH7[/MATCH7/]
+MATCH8{MATCH8}
+MATCH9[MATCH9]
+MATCH10[MATCH10]
+MATCH11[(MATCH11)]
+end
+
+C --> MATCH1
+MATCH1 --> MATCH2
+MATCH2 --> MATCH3
+MATCH3 -- Yes --> MATCH4
+MATCH3 -- No --> MATCH5
+MATCH5 --> MATCH6
+MATCH6 --> MATCH7
+MATCH7 --> MATCH8
+MATCH8 -- No --> MATCH9
+MATCH9 --> MATCH6
+MATCH8 -- Yes --> MATCH10
+MATCH10 --> MATCH11
+MATCH4 --> MATCH11
+MATCH11 --> DB
+
+%% Finals and Closure
+subgraph Finals and Closure
+FIN1{FIN1}
+FIN2[FIN2]
+FIN3[FIN3]
+FIN4[FIN4]
+FIN5[/FIN5/]
+FIN6[FIN6]
+FIN7[[FIN7]]
+FIN8[FIN8]
+end
+
+DB --> FIN1
+FIN1 -- No --> MATCH1
+FIN1 -- Yes --> FIN2
+FIN2 --> FIN3
+FIN3 --> FIN4
+FIN4 --> FIN5
+FIN5 --> FIN6
+FIN6 --> FIN7
+FIN7 --> FIN8
+FIN8 --> END

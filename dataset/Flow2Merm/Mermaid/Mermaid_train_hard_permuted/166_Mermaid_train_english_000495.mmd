@@ -1,0 +1,29 @@
+flowchart TD
+    A(["Is current pattern not in 'sdict' keys?"]) --> B[/"Output False"/]
+    B --> C[/"Loop through 'patterns' with index 'i'"/]
+    C --> D{"Initialize 'sdict', 'pset', 'sset'"}
+    D -->|No| E1[/"Start"/] --> F1(["Check if loop should continue"])
+    D -->|Loop Start| E["Is the length of 'colors' different from 'patterns'?"]
+    E --> F{"Loop through each index 'i' in 'values'"}
+    F -->|Yes| G{"Loop through 'values' in 'sdict'"}
+    G -->|No| H["Input the 'colors' list"]
+    G -->|Loop Start| I["Output True"]
+    H --> I
+    I --> J["Add empty list to 'sdict' at current pattern"]
+    J --> K["Append current color to the list"]
+    K --> L["Update the list in 'sdict' for current pattern"]
+    L --> M["End"]
+    M --> N["Is color at 'i' different from color at 'i+1'?"]
+    N -->|No| F
+    N -->|Loop Start| O{"Add current pattern to 'pset'"}
+    O -->|No| P[/"Start"/] --> Q(["Check if loop should continue"])
+    O -->|Loop Start| R{"Check if outer loop should continue"}
+    R -->|Yes| S{"Add current color to 'sset'"}
+    S -->|Yes| T{"Input the 'patterns' list"}
+    T -->|No| U[/"Start"/] --> V(["Check if loop should continue"])
+    T -->|Loop Start| W["Is color at 'i' different from color at 'i+1'?"]
+    W -->|No| S
+    W -->|Loop Start| X["Retrieve list of colors for current pattern in 'sdict'"]
+    X -->|No| R
+    X -->|Loop Start| Y[/"Is size of 'pset' different from size of 'sset'?"/]
+    Y --> Z(["Check if loop should continue"])

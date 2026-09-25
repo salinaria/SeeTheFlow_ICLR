@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input: Letter or document to be sent"/]
+    B --> C["Print and Sign"]
+    C --> D["Scan and Save"]
+    D --> E{"Document legible and easy to read?"}
+    E -->|"Yes"| F["Select a Web Business"]
+    E -->|"No"| C
+    F --> G{"Service requires monthly fees?"}
+    G -->|"Yes"| H[/"Look for another service without fees"/]
+    G -->|"No"| I[/"Input: Evaluation Criteria"/]
+    H --> I
+    I --> J{"Price worth the service?"}
+    J -->|"Yes"| K["Verify Service Features"]
+    J -->|"No"| F
+    K --> L{"Service provides next-day USPS tracking?"}
+    L -->|"Yes"| M["Check for Proof of Mailing and Delivery"]
+    L -->|"No"| F
+    M --> N{"Service provides proof of mailing and USPS delivery?"}
+    N -->|"Yes"| O["Mail the Letter"]
+    N -->|"No"| F
+    O --> P[/"Output: Mailed Letter"/]
+    P --> Q(["End"])

@@ -1,0 +1,133 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+CompanyDB[(CompanyDB)]
+CalendarDB[(CalendarDB)]
+
+Start --> Transition1
+Transition1 --> A1
+R5 --> Transition2
+Transition2 --> End
+
+Start -- Morning trigger --> A1
+End -- Day closed --> CompanyDB
+
+subgraph Planning and Setup
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[[A6]]
+A7[A7]
+A8{A8}
+A9[A9]
+A10[A10]
+A11[/A11/]
+A12{A12}
+A13[A13]
+A14[A14]
+end
+
+subgraph Focused Work Execution
+B1[B1]
+B2[[B2]]
+B3[/B3/]
+B4{B4}
+B5[B5]
+B6[B6]
+B7[B7]
+B8{B8}
+B9[B9]
+B10[B10]
+B11[[B11]]
+B12{B12}
+B13[B13]
+B14[/B14/]
+end
+
+subgraph Communication and Collaboration
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[[C5]]
+C6[C6]
+C7{C7}
+C8[/C8/]
+C9[C9]
+C10[C10]
+C11[C11]
+end
+
+subgraph Wrap Up and Review
+R1[R1]
+R2{R2}
+R3[R3]
+R4[/R4/]
+R5[R5]
+end
+
+A1 --> A2
+A2 -->|e| A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A8 -- Yes --> A10
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 -- Yes --> A13
+A12 -- No --> A14
+A13 --> A14
+A14 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 -->|e| B6
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 -->|e| B10
+B10 --> B11
+B11 --> B12
+B12 -- No --> B13
+B12 -- Yes --> B14
+B13 --> B14
+B14 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C6
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C10
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 --> R1
+
+R1 --> R2
+R2 -- Yes --> R3
+R2 -- No --> R4
+R3 --> R4
+R4 --> R5
+
+A2 --> CalendarDB
+B3 --> CompanyDB
+B14 --> CompanyDB
+R4 --> CompanyDB

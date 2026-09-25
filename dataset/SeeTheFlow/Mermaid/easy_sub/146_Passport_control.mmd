@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Passenger arrives at passport control])
+Queue[Wait in inspection queue]
+OfficerCall[Officer signals next traveler]
+EndClear([Passenger cleared for entry])
+EndDeny([Entry denied and traveler redirected])
+EmptyExit([ ])
+
+ImmigrationDB[(Immigration Database)]
+WatchlistDB[(Security Watchlist Database)]
+BiometricSystem[[Biometric Verification Service]]
+
+Start --> Queue
+Queue --> OfficerCall
+OfficerCall -- Proceed --> DocScan
+
+subgraph Document Inspection Phase
+DocScan[/Scan passport and travel documents/]
+CheckValidity[Verify document authenticity]
+ValidDoc{Is document valid?}
+InspectVisa[Review visa or entry permit]
+VisaRequired{Is visa required?}
+VisaValid{Is visa valid?}
+end
+
+DocScan --> CheckValidity
+CheckValidity --> ValidDoc
+ValidDoc -- Yes --> InspectVisa
+ValidDoc -- No --> SecondaryReferral
+InspectVisa --> VisaRequired
+VisaRequired -- No --> SecurityCheck
+VisaRequired -- Yes --> VisaValid
+VisaValid -- Valid --> SecurityCheck
+VisaValid -- Invalid --> SecondaryReferral
+
+subgraph Security and Identity Verification
+SecurityCheck[Run security screening]
+QueryWatchlist[/Query watchlist database/]
+WatchHit{Watchlist match found?}
+CaptureBiometrics[Capture fingerprints and photo]
+VerifyBiometrics{Biometrics match records?}
+end
+
+SecurityCheck --> QueryWatchlist
+QueryWatchlist --> WatchlistDB
+WatchlistDB --> WatchHit
+WatchHit -- No --> CaptureBiometrics
+WatchHit -- Yes --> SecondaryReferral
+CaptureBiometrics --> BiometricSystem
+BiometricSystem --> VerifyBiometrics
+VerifyBiometrics -- Match --> EntryDecision
+VerifyBiometrics -- Mismatch --> SecondaryReferral
+
+subgraph Decision and Outcome
+EntryDecision[Assess admissibility criteria]
+Admissible{Admissible under regulations?}
+StampPassport[Stamp passport and record entry]
+SecondaryReferral[[Refer to secondary inspection]]
+end
+
+EntryDecision --> Admissible
+Admissible -- Yes --> StampPassport
+Admissible -- No --> SecondaryReferral
+StampPassport --> ImmigrationDB
+ImmigrationDB --> EndClear
+SecondaryReferral --> EndDeny
+EndClear --> EmptyExit
+EndDeny --> EmptyExit

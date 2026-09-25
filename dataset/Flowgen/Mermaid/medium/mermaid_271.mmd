@@ -1,0 +1,48 @@
+graph RL
+    N0([start])
+    N1[Supply_Demand Balancing]
+    N2(User Registration)
+    N3[[Car_sharing Services]]
+    N4{Regulatory Compliance}
+    N5([end])
+    S0(( ))
+    subgraph Vehicle Booking
+        nest0_0{Micro_mobility Management}
+        nest0_1[[Ride_sharing Services]]
+        nest0_2{Demand Prediction}
+        nest0_3[/Public Transit Integration/]
+    end
+    N0 -.-> N1
+    N1 --> |no| N2
+    N2 -.-> |no| N3
+    N3 --> |yes| N4
+    N4 -.-> |no| N5
+    nest0_0 -.-> nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 -.-> nest0_3
+    N2 --> nest0_0
+    nest0_3 --> N4
+    N1 --> S0
+    S0 --> |yes| N5
+    S0 --> |no| N4
+    N2 -.-> N5
+    N1 -.-> nest0_2
+    nest0_1 -.-> N3
+    style S0 fill:#F0F4C3,stroke:#AED581
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#F7BEE0,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#AED581,stroke-width:2px,fill:none;

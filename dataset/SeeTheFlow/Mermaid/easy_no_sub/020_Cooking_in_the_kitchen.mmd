@@ -1,0 +1,41 @@
+flowchart TD
+    A([Start Cooking Process])
+    B[/Gather recipe requirements/]
+    C[Wash hands and prepare workspace]
+    D{Ingredients available?}
+    E[Purchase missing ingredients]
+    F[(Ingredient Inventory)]
+    G[Preheat oven or stove]
+    H[[Prepare Ingredients Subroutine]]
+    I[Chop and measure ingredients]
+    J{All ingredients prepared?}
+    K[Adjust seasoning and portions]
+    L[Begin cooking process]
+    M[/Monitor temperature and time/]
+    N{Food cooked properly?}
+    O[Continue cooking and adjust heat]
+    P[Plate the dish attractively]
+    Q[[Clean Kitchen Subroutine]]
+    R([ ])
+    S([End Cooking Process])
+
+    A --> B
+    B -- Check stock --> D
+    D -- No --> E
+    E --> F
+    F --> G
+    D -- Yes --> G
+    G --> H
+    H -- Execute --> I
+    I --> J
+    J -- No --> K
+    K --> I
+    J -- Yes --> L
+    L --> M
+    M --> N
+    N -- No --> O
+    O --> M
+    N -- Yes --> P
+    P --> Q
+    Q -- Cleanup done --> R
+    R --> S

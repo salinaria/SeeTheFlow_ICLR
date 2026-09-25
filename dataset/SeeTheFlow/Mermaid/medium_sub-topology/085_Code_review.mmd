@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+Repo[(Repo)]
+MetricsDB[(MetricsDB)]
+
+Start --> Repo
+Repo --> PRCreated[PRCreated]
+
+PRCreated --> BranchCheck{BranchCheck}
+BranchCheck -- No --> RejectPR[RejectPR]
+RejectPR --> End
+BranchCheck -- Yes --> NotifyReviewers[/NotifyReviewers/]
+
+subgraph Preparation Phase
+    DefineScope[DefineScope]
+    CheckGuidelines{CheckGuidelines}
+    ShareGuidelines[/ShareGuidelines/]
+    LoadDiff[LoadDiff]
+    IdentifyFiles[IdentifyFiles]
+    AssessRisk[AssessRisk]
+    RiskHigh{RiskHigh}
+end
+
+NotifyReviewers --> DefineScope
+DefineScope --> CheckGuidelines
+CheckGuidelines -- No --> ShareGuidelines
+ShareGuidelines --> LoadDiff
+CheckGuidelines -- Yes --> LoadDiff
+LoadDiff --> IdentifyFiles
+IdentifyFiles --> AssessRisk
+AssessRisk --> RiskHigh
+RiskHigh -- Yes --> RequireSenior[[RequireSenior]]
+RiskHigh -- No --> ContinueReview[ContinueReview]
+
+RequireSenior --> ContinueReview
+
+subgraph Review Execution
+    ContinueReview --> AnalyzeLogic[AnalyzeLogic]
+    AnalyzeLogic --> RunBuild[/RunBuild/]
+    RunBuild --> BuildStatus{BuildStatus}
+    BuildStatus -- No --> LogFailure[LogFailure]
+    LogFailure --> RequestFixes[RequestFixes]
+    BuildStatus -- Yes --> RunTests[/RunTests/]
+    RunTests --> TestStatus{TestStatus}
+    TestStatus -- No --> DocumentBugs[DocumentBugs]
+    DocumentBugs --> RequestFixes
+    TestStatus -- Yes --> ReviewQuality[ReviewQuality]
+    ReviewQuality --> SecurityCheck[SecurityCheck]
+    SecurityCheck --> PerformanceCheck[PerformanceCheck]
+    PerformanceCheck --> ComplianceCheck{ComplianceCheck}
+    ComplianceCheck -- No --> RequestFixes
+    ComplianceCheck -- Yes --> ApproveDecision{ApproveDecision}
+end
+
+RequestFixes --> DeveloperUpdate[DeveloperUpdate]
+DeveloperUpdate --> Repo
+Repo --> PRCreated
+
+ApproveDecision -- No --> RequestFixes
+ApproveDecision -- Yes --> MergePR[MergePR]
+
+subgraph Post Merge Activities
+    MergePR --> UpdateDocs[UpdateDocs]
+    UpdateDocs --> DeployTrigger[/DeployTrigger/]
+    DeployTrigger --> RecordMetrics[RecordMetrics]
+    RecordMetrics --> MetricsDB
+    MetricsDB --> Retrospective[[Retrospective]]
+end
+
+Retrospective --> End
+MergePR -- Critical issue found --> Abort
+Abort --> End

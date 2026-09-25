@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start Picnic Idea])
+Idea[Friends propose having a picnic this weekend]
+Transition([ ])
+BudgetDB[(Shared Budget Sheet)]
+WeatherAPI[(Weather Forecast Service)]
+SharedAlbum[(Shared Photo Album)]
+End([Picnic Completed Successfully])
+
+Start --> Idea
+Idea --> Transition
+Transition --> PlanningKickoff
+Idea -- Log initial budget --> BudgetDB
+
+subgraph Planning Phase
+PlanningKickoff[Discuss goals, vibe, and preferred date]
+CreateGroup[/Create group chat and invite friends/]
+SelectDate{Is everyone available on the proposed date?}
+AdjustDate[Negotiate and agree on a new date]
+ConfirmDate[Confirm final picnic date]
+ChooseLocation[Research and shortlist picnic locations]
+CheckWeather[/Check weather forecast for selected date/]
+WeatherDecision{Is the weather suitable?}
+BackupPlan[Prepare indoor or backup location]
+FinalizeLocation[Lock in the final location]
+AssignRoles[[Delegate tasks and responsibilities]]
+CreateChecklist[Prepare food and equipment checklist]
+end
+
+Transition --> PlanningKickoff
+PlanningKickoff --> CreateGroup
+CreateGroup --> SelectDate
+SelectDate -- No --> AdjustDate
+AdjustDate --> SelectDate
+SelectDate -- Yes --> ConfirmDate
+ConfirmDate --> ChooseLocation
+ChooseLocation --> CheckWeather
+CheckWeather --> WeatherDecision
+WeatherDecision -- No --> BackupPlan
+BackupPlan --> FinalizeLocation
+WeatherDecision -- Yes --> FinalizeLocation
+FinalizeLocation --> AssignRoles
+AssignRoles --> CreateChecklist
+CheckWeather -- Fetch forecast data --> WeatherAPI
+
+subgraph Preparation and Logistics
+ShopGroceries[Purchase food and beverages]
+PrepareFood[Cook and pack meals safely]
+PackSupplies[Pack blankets, games, and utensils]
+ChargeDevices[Charge phones and speakers]
+ConfirmAttendance[/Send confirmation message to all friends/]
+CollectContributions[/Collect shared expenses/]
+UpdateBudget[Record actual expenses]
+ArrangeTransport{Is carpooling required?}
+OrganizeCarpool[Assign drivers and passengers]
+end
+
+CreateChecklist --> ShopGroceries
+CreateChecklist --> PackSupplies
+AssignRoles --> PrepareFood
+PrepareFood --> PackSupplies
+ShopGroceries --> UpdateBudget
+UpdateBudget --> BudgetDB
+PackSupplies --> ChargeDevices
+ChargeDevices --> ConfirmAttendance
+ConfirmAttendance --> ArrangeTransport
+ArrangeTransport -- Yes --> OrganizeCarpool
+ArrangeTransport -- No --> PicnicArrival
+OrganizeCarpool --> PicnicArrival
+CollectContributions --> UpdateBudget
+
+subgraph Picnic Day Execution
+PicnicArrival([Arrive at location])
+SetUpArea[Set up blankets and arrange food]
+WelcomeFriends[Welcome everyone and brief the plan]
+ServeFood[Serve meals and drinks]
+PlayGames[Organize group games and activities]
+RelaxChat[Relax, chat, and enjoy the atmosphere]
+CaptureMoments[/Take photos and short videos/]
+CleanUp[Clean the area and pack leftovers]
+FeedbackDiscuss{Is everyone satisfied with the experience?}
+PlanNextEvent[Discuss ideas for the next gathering]
+end
+
+ConfirmAttendance -- Final reminder sent --> PicnicArrival
+PicnicArrival --> SetUpArea
+SetUpArea --> WelcomeFriends
+WelcomeFriends --> ServeFood
+ServeFood --> PlayGames
+PlayGames --> RelaxChat
+RelaxChat --> CaptureMoments
+CaptureMoments --> SharedAlbum
+CaptureMoments --> CleanUp
+CleanUp --> FeedbackDiscuss
+FeedbackDiscuss -- Yes --> PlanNextEvent
+FeedbackDiscuss -- No --> PlanNextEvent
+PlanNextEvent --> End

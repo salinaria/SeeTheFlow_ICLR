@@ -1,0 +1,150 @@
+flowchart TD
+
+Start([Patient requires surgical intervention])
+Referral[/Referral documentation received/]
+EHR[(Electronic Health Record Database)]
+InsuranceDB[(Insurance Authorization Database)]
+End([Patient discharged from surgical care])
+Abort([ ])
+QualityReview[[Post-Surgery Quality Review]]
+
+Start --> Referral
+Referral --> EHR
+Referral -- Verify coverage --> InsuranceDB
+
+subgraph Preoperative_Phase [Preoperative Assessment and Preparation]
+
+A1[Schedule surgical consultation]
+A2[Conduct comprehensive medical evaluation]
+A3[/Collect vital signs and history/]
+A4[Review current medications]
+A5{Is patient fit for surgery?}
+A6[Request additional diagnostic tests]
+A7[/Laboratory investigations/]
+A8[/Imaging studies/]
+A9[Anesthesia evaluation]
+A10{Anesthesia risk acceptable?}
+A11[Obtain informed consent]
+A12[/Signed consent form/]
+A13[Provide preoperative instructions]
+A14[Confirm fasting status]
+A15{Fasting confirmed?}
+A16[Reschedule procedure]
+A17[[Preoperative checklist verification]]
+
+A1 --> A2
+A2 --> A3
+A2 --> A4
+A3 --> A5
+A4 --> A5
+A5 -- No --> A6
+A6 --> A7
+A6 --> A8
+A7 --> A5
+A8 --> A5
+A5 -- Yes --> A9
+A9 --> A10
+A10 -- No --> A6
+A10 -- Yes --> A11
+A11 --> A12
+A12 --> A13
+A13 --> A14
+A14 --> A15
+A15 -- No --> A16
+A15 -- Yes --> A17
+
+end
+
+subgraph Day_of_Surgery [Admission and Operating Room Preparation]
+
+B1[Patient admission to surgical unit]
+B2[/Verify patient identity/]
+B3[Mark surgical site]
+B4[Establish intravenous access]
+B5[/Baseline vital signs/]
+B6[Transfer to operating room]
+B7[[Time-out procedure]]
+B8{Correct patient and site confirmed?}
+B9[Notify surgical team]
+B10([ ])
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B9 --> Abort
+B8 -- Yes --> B10
+
+end
+
+subgraph Intraoperative_Phase [Surgical Procedure Execution]
+
+C1[Administer anesthesia]
+C2{Anesthesia stable?}
+C3[Position and prepare patient]
+C4[Perform surgical incision]
+C5[Conduct operative intervention]
+C6[/Monitor vital parameters continuously/]
+C7{Intraoperative complication?}
+C8[Initiate corrective measures]
+C9[[Call specialist support]]
+C10[Close surgical site]
+C11[Apply sterile dressing]
+C12[Transfer to recovery unit]
+
+B10 --> C1
+C1 --> C2
+C2 -- No --> C8
+C8 --> C9
+C9 --> C2
+C2 -- Yes --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C10
+C10 --> C11
+C11 --> C12
+
+end
+
+subgraph Postoperative_Phase [Recovery and Discharge]
+
+D1[Assess recovery status]
+D2[/Post-anesthesia vital signs/]
+D3{Stable for transfer?}
+D4[Continue monitoring in PACU]
+D5[Transfer to inpatient ward]
+D6[Administer pain management]
+D7[/Postoperative medication orders/]
+D8{Complications detected?}
+D9[Initiate postoperative intervention]
+D10[Prepare discharge plan]
+D11[/Provide discharge instructions/]
+D12[Schedule follow-up appointment]
+
+C12 --> D1
+D1 --> D2
+D2 --> D3
+D3 -- No --> D4
+D4 --> D3
+D3 -- Yes --> D5
+D5 --> D6
+D6 --> D7
+D7 --> D8
+D8 -- Yes --> D9
+D9 --> D6
+D8 -- No --> D10
+D10 --> D11
+D11 --> D12
+
+end
+
+D12 --> QualityReview
+QualityReview -- Approved --> End
+QualityReview -- Further action --> Abort

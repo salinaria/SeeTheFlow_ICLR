@@ -1,0 +1,72 @@
+{
+  "index": 124,
+  "context": "Legal consultation",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start Legal Consultation])\n    ClientInquiry[/Client provides case details and objectives/]\n    OpenCaseFile[Create and register new case file]\n    ConflictCheck{Conflict check required?}\n    ConflictDB[(Client Conflict Database)]\n    ConflictExists{Conflict exists}\n    DeclineRepresentation[Decline representation and notify client]\n    EngagementLetter[/Engagement letter and fee structure/]\n    SignAgreement[Execute engagement agreement]\n    ConsultationPrep[[Prepare for consultation session]]\n    CollectDocuments[/Collect relevant documents and evidence/]\n    LegalResearch[[Conduct legal research]]\n    StrategyDB[(Knowledge Base)]\n    DevelopStrategy[Develop legal strategy]\n    ConsultationMeeting[Hold consultation meeting with client]\n    FurtherAction{Further action needed?}\n    FollowUpTasks[Perform follow-up tasks]\n    CloseCase[Close case and archive records]\n    End([End Consultation Process])\n    Empty([ ])\n\n    Start -- Inquiry received --> ClientInquiry\n    ClientInquiry -- Submit details --> OpenCaseFile\n    OpenCaseFile -- Initiate review --> ConflictCheck\n    ConflictCheck -- Search records --> ConflictDB\n    ConflictDB --> ConflictExists\n    ConflictExists -- Yes --> DeclineRepresentation\n    DeclineRepresentation --> End\n    ConflictExists -- No --> EngagementLetter\n    EngagementLetter --> SignAgreement\n    SignAgreement -- Signed --> ConsultationPrep\n    ConsultationPrep --> CollectDocuments\n    CollectDocuments --> LegalResearch\n    LegalResearch --> StrategyDB\n    StrategyDB --> DevelopStrategy\n    DevelopStrategy -- Strategy ready --> ConsultationMeeting\n    ConsultationMeeting -- Discuss findings --> FurtherAction\n    FurtherAction -- Additional work required --> FollowUpTasks\n    FollowUpTasks --> ConsultationPrep\n    FurtherAction -- Matter resolved --> CloseCase\n    CloseCase --> End\n    End --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Client initiates legal consultation])\nEnd([Consultation closed])\nEmptyEnd([ ])\n\nClientDB[(Client Records Database)]\nCaseDB[(Case Management Database)]\n\nStart --> IntakeForm\n\nsubgraph Intake and Scheduling\n    IntakeForm[/Client submits inquiry form/]\n    ConflictCheck[Run conflict of interest check]\n    ConflictDecision{Conflict detected?}\n    ScheduleConsult[Schedule consultation meeting]\n    DeclineCase[Politely decline representation]\nend\n\nIntakeForm --> ConflictCheck\nConflictCheck --> ConflictDecision\nConflictDecision -- Yes --> DeclineCase\nConflictDecision -- No --> ScheduleConsult\nDeclineCase --> End\n\nScheduleConsult --> ConfirmMeeting\n\nsubgraph Consultation Session\n    ConfirmMeeting[/Send confirmation and request documents/]\n    ReceiveDocs[/Client provides relevant documents/]\n    ReviewDocs[Review documents and background]\n    ConsultationMeeting[[Conduct legal consultation session]]\n    ClarifyFacts[Clarify facts and objectives]\n    PreliminaryAdvice[Provide preliminary legal advice]\nend\n\nConfirmMeeting --> ReceiveDocs\nReceiveDocs --> ReviewDocs\nReviewDocs --> ConsultationMeeting\nConsultationMeeting --> ClarifyFacts\nClarifyFacts --> PreliminaryAdvice\n\nPreliminaryAdvice --> RepresentationDecision\n\nsubgraph Post Consultation Actions\n    RepresentationDecision{Proceed with representation?}\n    PrepareEngagement[Draft engagement agreement]\n    SendAgreement[/Send agreement to client/]\n    ReceiveSigned[/Receive signed agreement and retainer/]\n    OpenCaseFile[Open formal case file]\n    ProvideSummary[Send written consultation summary]\nend\n\nRepresentationDecision -- Yes --> PrepareEngagement\nRepresentationDecision -- No --> ProvideSummary\nPrepareEngagement --> SendAgreement\nSendAgreement --> ReceiveSigned\nReceiveSigned -- Payment received --> OpenCaseFile\nOpenCaseFile --> CaseDB\nProvideSummary --> End\n\nOpenCaseFile --> ClientDB\nOpenCaseFile --> End\nReceiveSigned -- Missing information --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Consultation Process])\n    B[/Client submits inquiry form/]\n    C[Log inquiry in system]\n    D[(Client Database)]\n    E{Existing client?}\n    F[Create new client profile]\n    G[Retrieve client record]\n    H[/Schedule initial consultation/]\n    I{Conflict of interest?}\n    J[Perform conflict check]\n    K([ ])\n    L[Notify client of conflict]\n    M[Assign responsible attorney]\n    N[[Conduct Initial Consultation]]\n    O[/Collect case documents/]\n    P[(Document Repository)]\n    Q[Review facts and evidence]\n    R{Sufficient information?}\n    S[Request additional documents]\n    T[Assess legal position]\n    U{Case viable?}\n    V[Provide legal advice]\n    W[Explain risks and options]\n    X[/Send engagement agreement/]\n    Y{Agreement signed?}\n    Z[Open legal matter file]\n    AA[(Case Management System)]\n    AB[Develop action plan]\n    AC[Define fee structure]\n    AD([Close Consultation])\n\n    A --> B\n    B --> C\n    C --> D\n    C --> E\n    E -- No --> F\n    E -- Yes --> G\n    F --> H\n    G --> H\n    H --> J\n    J --> I\n    I -- Yes --> L\n    I -- No --> M\n    L --> K\n    K --> AD\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> S\n    S --> O\n    R -- Yes --> T\n    T --> U\n    U -- No --> V\n    U -- Yes --> AC\n    V --> W\n    AC --> X\n    W --> X\n    X --> Y\n    Y -- No --> AD\n    Y -- Yes --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Client initiates legal consultation])\nEnd([Consultation closed])\nAbort([ ])\nClientDB[(Client Records Database)]\nCaseDB[(Case Management Database)]\nKnowledgeDB[(Legal Knowledge Base)]\n\nStart --> IntakeForm\nStart -- Urgent request --> PriorityFlag\n\nIntakeForm[/Client submits inquiry form/]\nPriorityFlag[Mark as high priority]\n\nIntakeForm --> ConflictCheck\nPriorityFlag --> ConflictCheck\n\nConflictCheck{Conflict of interest?}\nConflictCheck -- Yes --> DeclineCase\nConflictCheck -- No --> CreateProfile\n\nDeclineCase[Send conflict notice to client]\nDeclineCase --> End\n\nCreateProfile[Create client profile in system]\nCreateProfile --> ClientDB\nClientDB --> ScheduleConsult\n\nScheduleConsult[Arrange consultation meeting]\nScheduleConsult -- Confirmed --> PreMeetingPrep\nScheduleConsult -- Client cancels --> Abort\n\nsubgraph Pre-Consultation Phase\nPreMeetingPrep[Review submitted documents thoroughly]\nRequestDocs[/Request additional documents if needed/]\nDocsComplete{All required documents received?}\nInitialResearch[Conduct preliminary legal research]\nCostEstimate[Prepare preliminary cost estimate]\nEngagementLetter[[Generate engagement agreement]]\nSignedAgreement{Agreement signed?}\nend\n\nPreMeetingPrep --> DocsComplete\nDocsComplete -- No --> RequestDocs\nRequestDocs --> DocsComplete\nDocsComplete -- Yes --> InitialResearch\nInitialResearch --> KnowledgeDB\nInitialResearch --> CostEstimate\nCostEstimate --> EngagementLetter\nEngagementLetter --> SignedAgreement\nSignedAgreement -- No --> Abort\nSignedAgreement -- Yes --> CreateCase\n\nCreateCase[Open new case file]\nCreateCase --> CaseDB\nCreateCase --> ConsultationMeeting\n\nsubgraph Consultation Session\nConsultationMeeting[Hold structured legal consultation]\nClarifyGoals[Clarify client objectives and constraints]\nFactVerification{Are facts consistent and verified?}\nLegalAssessment[Assess legal position and risks]\nOptionAnalysis[Analyze strategic options]\nRiskMatrix[Evaluate likelihood and impact]\nPreliminaryAdvice[Provide preliminary legal advice]\nClientQuestions[/Client asks detailed questions/]\nFollowUpNeeded{Is follow up required?}\nend\n\nConsultationMeeting --> ClarifyGoals\nClarifyGoals --> FactVerification\nFactVerification -- No --> RequestDocs\nFactVerification -- Yes --> LegalAssessment\nLegalAssessment --> OptionAnalysis\nOptionAnalysis --> RiskMatrix\nRiskMatrix --> PreliminaryAdvice\nPreliminaryAdvice --> ClientQuestions\nClientQuestions --> FollowUpNeeded\n\nsubgraph Post-Consultation Actions\nPrepareMemo[Draft consultation summary memo]\nSendSummary[/Send written summary to client/]\nInvoiceClient[/Issue invoice for services/]\nPaymentReceived{Payment received?}\nArchiveDocs[Archive documents securely]\nend\n\nFollowUpNeeded -- Yes --> PrepareMemo\nFollowUpNeeded -- No --> InvoiceClient\nPrepareMemo --> SendSummary\nSendSummary --> InvoiceClient\nInvoiceClient --> PaymentReceived\nPaymentReceived -- No --> ReminderNotice\nPaymentReceived -- Yes --> ArchiveDocs\n\nReminderNotice[Send payment reminder]\nReminderNotice --> PaymentReceived\n\nArchiveDocs --> CaseDB\nArchiveDocs --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Client initiates legal consultation])\nB[/Client submits inquiry form/]\nC[Capture basic client information]\nD[(Client Database)]\nE{Is the matter within firm scope?}\nF[Send polite decline message]\nG([End consultation process])\nH[Schedule initial consultation]\nI[/Send appointment confirmation/]\nJ[Prepare conflict check request]\nK[(Conflict Database)]\nL{Conflict of interest found?}\nM[Notify client about conflict]\nN([ ])\nO[Open preliminary case file]\nP[(Case Management System)]\nQ[Conduct initial consultation meeting]\nR[/Collect supporting documents/]\nS[(Document Repository)]\nT{Are documents sufficient?}\nU[Request additional information]\nV[Clarify client objectives and expectations]\nW{Is urgent action required?}\nX[Initiate emergency legal measures]\nY[Perform detailed legal research]\nZ[[Legal Research Module]]\nAA[Analyze risks and potential outcomes]\nAB[Develop strategic options]\nAC[/Present strategy to client/]\nAD{Client approves strategy?}\nAE[Revise proposed strategy]\nAF[Prepare engagement agreement]\nAG[/Send engagement letter for signature/]\nAH{Agreement signed?}\nAI[Archive consultation notes]\nAJ[(Billing System)]\nAK[Generate initial invoice]\nAL[/Receive payment confirmation/]\nAM{Payment received?}\nAN[Activate full legal representation]\nAO[[Litigation or Advisory Process]]\nAP([Formal representation begins])\nAQ([Consultation closed without engagement])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nE -- Yes --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- Yes --> M\nM --> N\nN --> G\nL -- No --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- No --> U\nU --> R\nT -- Yes --> V\nV --> W\nW -- Yes --> X\nW -- No --> Y\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAE --> AB\nAD -- Yes --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AQ\nAH -- Yes --> AK\nAK --> AJ\nAJ --> AL\nAL --> AM\nAM -- No --> AQ\nAM -- Yes --> AN\nAN --> AO\nAO --> AP\nAI --> AQ\nQ -- Notes recorded --> AI",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 48,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Legal Consultation Requested])\nTriggerIntake[/Client submits inquiry form/]\nClientDB[(Client Database)]\nCaseDB[(Case Repository)]\nKnowledgeDB[(Legal Knowledge Base)]\nPaymentGateway[(Payment System)]\nArchive([ ])\nEnd([Consultation Closed])\n\nStart --> TriggerIntake\nTriggerIntake -- New request --> ClientDB\nTriggerIntake --> CaseDB\nCaseDB --> Archive\n\nsubgraph Intake Phase\nA1[Capture client personal details]\nA2[/Collect supporting documents/]\nA3{Conflict of interest check}\nA4[Verify identity and credentials]\nA5[[Run compliance screening]]\nA6{Is information complete?}\nA7[Request missing information]\nA8[Create preliminary case file]\nend\n\nTriggerIntake --> A1\nA1 --> A2\nA2 --> A3\nA3 -- No conflict --> A4\nA3 -- Conflict found --> End\nA4 --> A5\nA5 --> A6\nA6 -- Incomplete --> A7\nA7 --> A2\nA6 -- Complete --> A8\nA8 --> CaseDB\n\nsubgraph Legal Assessment\nB1[Review submitted documents thoroughly]\nB2[Identify key legal issues]\nB3{Area of law confirmed?}\nB4[Assign specialized attorney]\nB5[[Conduct detailed legal research]]\nB6[/Retrieve statutes and precedents/]\nB7{Sufficient legal basis?}\nB8[Outline possible strategies]\nB9[Estimate risks and benefits]\nB10[Prepare consultation brief]\nend\n\nCaseDB --> B1\nB1 --> B2\nB2 --> B3\nB3 -- Yes --> B4\nB3 -- No --> B5\nB5 --> B6\nB6 --> KnowledgeDB\nKnowledgeDB --> B7\nB7 -- Adequate --> B8\nB7 -- Weak basis --> B9\nB4 --> B8\nB8 --> B9\nB9 --> B10\n\nsubgraph Consultation Session\nC1[Schedule consultation meeting]\nC2[/Send appointment confirmation/]\nC3{Client confirms attendance?}\nC4[Reschedule session]\nC5[Conduct consultation discussion]\nC6[Explain legal position clearly]\nC7{Client requests representation?}\nC8[Discuss fee structure]\nC9[[Generate engagement agreement]]\nC10[/Collect initial payment/]\nend\n\nB10 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C1\nC3 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 -- Yes --> C8\nC8 --> C9\nC9 --> C10\nC10 --> PaymentGateway\nPaymentGateway -- Payment success --> ClientDB\nC7 -- No --> Archive\n\nsubgraph Post Consultation\nD1[Document advice provided]\nD2[Update case records]\nD3{Engagement signed?}\nD4[Open formal representation case]\nD5[Provide follow-up resources]\nD6[[Schedule next action steps]]\nD7[/Send summary email to client/]\nD8[Monitor compliance deadlines]\nend\n\nC10 --> D1\nArchive --> D1\nD1 --> D2\nD2 --> D3\nD3 -- Yes --> D4\nD3 -- No --> D5\nD4 --> D6\nD6 --> D8\nD5 --> D7\nD7 --> End\nD8 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 53,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

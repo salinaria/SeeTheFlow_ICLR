@@ -1,0 +1,84 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Claim arises between parties])
+End([Case Closed])
+Archive[(Court Records Database)]
+Dismissed([ ])
+Enforced([Judgment Enforced])
+
+%% Intake Phase
+subgraph Filing_and_Intake
+    A1[Prepare small claim documentation]
+    A2[/Submit claim form and evidence/]
+    A3[Pay filing fee]
+    A4{Is claim within jurisdiction limit?}
+    A5[Assign case number]
+    A6[(Case Management System)]
+end
+
+%% Pre-Hearing Phase
+subgraph Pre_Hearing_Process
+    B1[Serve defendant with notice]
+    B2{Was service successful?}
+    B3[File proof of service]
+    B4[Request alternative service method]
+    B5[Defendant files response]
+    B6{Is counterclaim filed?}
+    B7[[Schedule mediation session]]
+end
+
+%% Hearing and Judgment
+subgraph Hearing_and_Decision
+    C1[Attend court hearing]
+    C2[/Present evidence and testimony/]
+    C3{Did defendant appear?}
+    C4[Default judgment request]
+    C5[Judge evaluates arguments]
+    C6{Is claim proven?}
+    C7[Issue monetary judgment]
+    C8[Dismiss claim]
+end
+
+%% Enforcement Phase
+subgraph Post_Judgment
+    D1{Was payment made voluntarily?}
+    D2[[Initiate enforcement procedures]]
+    D3[/File wage garnishment or levy/]
+    D4[Confirm debt satisfaction]
+end
+
+%% Flow Connections
+Start --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> Dismissed
+A4 -- Yes --> A5
+A5 --> A6
+A6 --> B1
+B1 --> B2
+B2 -- No --> B4
+B2 -- Yes --> B3
+B3 --> B5
+B5 --> B6
+B6 -- Yes --> B7
+B6 -- No --> C1
+B7 --> C1
+C1 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C2
+C4 --> C7
+C2 --> C5
+C5 --> C6
+C6 -- No --> C8
+C6 -- Yes --> C7
+C7 --> D1
+C8 --> End
+D1 -- Yes --> D4
+D1 -- No --> D2
+D2 --> D3
+D3 --> D4
+D4 --> Enforced
+Enforced --> Archive
+Archive --> End

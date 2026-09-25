@@ -1,0 +1,71 @@
+flowchart TD
+
+    Start([Start])
+    End([End])
+    Transition([Transition])
+    MusicDB[(MusicDB)]
+    NotesDB[(NotesDB)]
+
+    Start -->|e| CheckSchedule
+    CheckSchedule[/CheckSchedule/]
+    CheckSchedule --> MusicDB
+    MusicDB -->|e| PrepareRoom
+
+    subgraph Preparation Phase
+        PrepareRoom[PrepareRoom]
+        SoundCheck[[SoundCheck]]
+        TuneInstruments[TuneInstruments]
+        TechIssues{TechIssues}
+        FixIssues[FixIssues]
+        ReadyToPlay[ReadyToPlay]
+        
+        PrepareRoom --> SoundCheck
+        SoundCheck --> TuneInstruments
+        TuneInstruments --> TechIssues
+        TechIssues -- Yes --> FixIssues
+        FixIssues --> SoundCheck
+        TechIssues -- No --> ReadyToPlay
+    end
+
+    ReadyToPlay -->|e| Transition
+    Transition --> WarmUpStart
+
+    subgraph Warm-Up Phase
+        WarmUpStart[WarmUpStart]
+        VocalRoutine[[VocalRoutine]]
+        RhythmDrills[RhythmDrills]
+        TempoCheck{TempoCheck}
+        AdjustTempo[AdjustTempo]
+        WarmUpComplete[WarmUpComplete]
+
+        WarmUpStart --> VocalRoutine
+        VocalRoutine --> RhythmDrills
+        RhythmDrills --> TempoCheck
+        TempoCheck -- No --> AdjustTempo
+        AdjustTempo --> RhythmDrills
+        TempoCheck -- Yes --> WarmUpComplete
+    end
+
+    WarmUpComplete -->|e| RehearseSongs
+
+    subgraph Song Rehearsal Phase
+        RehearseSongs[RehearseSongs]
+        SectionFocus[SectionFocus]
+        PerformanceRun[PerformanceRun]
+        MistakesFound{MistakesFound}
+        IsolateProblem[IsolateProblem]
+        ArtisticReview[/ArtisticReview/]
+
+        RehearseSongs --> SectionFocus
+        SectionFocus --> PerformanceRun
+        PerformanceRun --> MistakesFound
+        MistakesFound -- Yes --> IsolateProblem
+        IsolateProblem --> SectionFocus
+        MistakesFound -- No --> ArtisticReview
+    end
+
+    ArtisticReview -->|e| NotesDB
+    NotesDB --> FinalDecision
+    FinalDecision{FinalDecision}
+    FinalDecision -- Yes --> RehearseSongs
+    FinalDecision -- No --> End

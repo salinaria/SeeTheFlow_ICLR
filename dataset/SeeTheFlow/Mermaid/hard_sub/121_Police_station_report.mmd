@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Citizen Arrives at Police Station])
+End([Case Closed])
+Empty([ ])
+
+NationalDB[(National Crime Database)]
+EvidenceDB[(Evidence Repository)]
+CaseArchive[(Case Archive System)]
+
+Start --> Reception
+Start --> EmergencyCheck
+
+EmergencyCheck{Is this an emergency?}
+EmergencyCheck -- Yes --> DispatchUnit
+EmergencyCheck -- No --> Reception
+
+DispatchUnit[Dispatch patrol unit immediately]
+DispatchUnit --> PatrolReport
+
+PatrolReport[/Field incident details/]
+PatrolReport --> NationalDB
+
+subgraph Intake_and_Registration
+Reception[Receive citizen at front desk]
+QueueCheck{Officer available?}
+WaitArea[Direct citizen to waiting area]
+AssignOfficer[Assign reporting officer]
+InitialInterview[Conduct initial interview]
+CollectID[/Collect identification documents/]
+VerifyIdentity[Verify identity in system]
+CreateReport[Open new incident report]
+GenerateCaseID[Generate case number]
+PrintCopy[Provide copy of report to citizen]
+EndInterview[Conclude intake session]
+end
+
+Reception --> QueueCheck
+QueueCheck -- No --> WaitArea
+QueueCheck -- Yes --> AssignOfficer
+WaitArea --> AssignOfficer
+AssignOfficer --> InitialInterview
+InitialInterview --> CollectID
+CollectID --> VerifyIdentity
+VerifyIdentity -- Valid --> CreateReport
+VerifyIdentity -- Invalid --> Empty
+CreateReport --> GenerateCaseID
+GenerateCaseID --> PrintCopy
+PrintCopy --> EndInterview
+
+subgraph Documentation_and_Evidence
+ClassifyCase[Classify case type]
+RecordStatement[/Record detailed statement/]
+UploadDocuments[Upload supporting documents]
+EvidenceCheck{Physical evidence provided?}
+LogEvidence[Log and tag evidence]
+StoreEvidence[Secure evidence in storage]
+EvidenceReceipt[Issue evidence receipt]
+DigitalBackup[[Backup digital files]]
+UpdateDatabase[Update case file in system]
+end
+
+EndInterview --> ClassifyCase
+ClassifyCase --> RecordStatement
+RecordStatement --> UploadDocuments
+UploadDocuments --> EvidenceCheck
+EvidenceCheck -- Yes --> LogEvidence
+EvidenceCheck -- No --> UpdateDatabase
+LogEvidence --> StoreEvidence
+StoreEvidence --> EvidenceReceipt
+EvidenceReceipt --> EvidenceDB
+UploadDocuments --> DigitalBackup
+DigitalBackup --> UpdateDatabase
+UpdateDatabase --> NationalDB
+
+subgraph Review_and_Approval
+SupervisorReview[Supervisor reviews report]
+ReportComplete{Is report complete?}
+RequestClarification[Request additional details]
+AmendReport[Officer amends report]
+ApproveReport[Approve finalized report]
+ForwardInvestigation[[Forward to investigation unit]]
+NotifyComplainant[/Send notification to complainant/]
+end
+
+NationalDB --> SupervisorReview
+SupervisorReview --> ReportComplete
+ReportComplete -- No --> RequestClarification
+RequestClarification --> AmendReport
+AmendReport --> SupervisorReview
+ReportComplete -- Yes --> ApproveReport
+ApproveReport --> ForwardInvestigation
+ApproveReport --> NotifyComplainant
+
+ForwardInvestigation --> InvestigatorAssign
+InvestigatorAssign[Assign lead investigator]
+InvestigatorAssign --> CaseArchive
+NotifyComplainant --> CaseArchive
+CaseArchive --> End
+Empty --> End

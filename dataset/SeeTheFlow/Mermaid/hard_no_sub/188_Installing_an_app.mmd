@@ -1,0 +1,93 @@
+flowchart TD
+
+A([Start Installation Process])
+B[User unlocks the device]
+C{Internet available?}
+D[/Connect to Wi-Fi or mobile data/]
+E[Open app marketplace]
+F{User signed in?}
+G[/Enter account credentials/]
+H[[Authenticate User Account]]
+I[(User Account Database)]
+J[Search for desired application]
+K[/Enter app name in search bar/]
+L{App found?}
+M[Review app details and ratings]
+N{Device compatible?}
+O{Sufficient storage space?}
+P[/Free up storage space/]
+Q[Tap Install button]
+R[[Download Application Package]]
+S[(App Store Server)]
+T{Download successful?}
+U[Retry download]
+V[[Verify Package Integrity]]
+W{Integrity valid?}
+X[Abort installation]
+Y[[Run Installer]]
+Z{Permissions required?}
+AA[/Display permission request/]
+AB{User grants permissions?}
+AC[Cancel installation]
+AD[Copy files to system directories]
+AE[(Local Device Storage)]
+AF[Create app shortcuts]
+AG[Register background services]
+AH[[Finalize Installation]]
+AI{Installation successful?}
+AJ[Display error message]
+AK[Launch application]
+AL([Installation Complete])
+AM([ ])
+AN([End Process])
+
+A --> B
+B --> C
+C -- No --> D
+C -- Yes --> E
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> J
+G --> H
+H -- Validate --> I
+I -- Auth Success --> J
+J --> K
+K --> L
+L -- Not Found --> AM
+L -- Found --> M
+M --> N
+N -- Incompatible --> AM
+N -- Compatible --> O
+O -- No --> P
+O -- Yes --> Q
+P --> Q
+Q --> R
+R -- Request Package --> S
+S -- Send Data --> R
+R --> T
+T -- No --> U
+T -- Yes --> V
+U --> R
+V --> W
+W -- Invalid --> X
+W -- Valid --> Y
+X --> AN
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AD
+AA --> AB
+AB -- Deny --> AC
+AB -- Allow --> AD
+AC --> AN
+AD -- Write Files --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI -- No --> AJ
+AI -- Yes --> AK
+AJ --> AN
+AK --> AL
+AL --> AN
+AM --> AN

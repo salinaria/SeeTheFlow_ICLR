@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Open YouTube App or Website])
+End([Session Ends])
+Abort([ ])
+CDN[(Content Delivery Network)]
+UserDB[(User Account Database)]
+VideoDB[(Video Metadata Database)]
+AdDB[(Advertising Database)]
+
+Start --> A1
+A20 --> End
+A18 -- Exit platform --> End
+A5 -- System error --> Abort
+
+%% Authentication and Initialization
+subgraph Authentication and Setup
+A1[Load homepage interface]
+A2[/Enter login credentials/]
+A3{Is user authenticated?}
+A4[Validate credentials against database]
+A5[Display login error message]
+A6[[Initialize user session]]
+A7[Load personalized recommendations]
+A8[Continue as guest]
+A9[(User Preferences Database)]
+end
+
+A1 --> A3
+A3 -- Yes --> A6
+A3 -- No --> A2
+A2 --> A4
+A4 -- Success --> A6
+A4 -- Failure --> A5
+A6 --> A7
+A7 --> A9
+A3 -- Skip login --> A8
+A8 --> A7
+A4 --> UserDB
+
+%% Browsing and Discovery
+subgraph Browsing and Discovery
+B1[User explores homepage feed]
+B2{Search for specific content?}
+B3[/Enter search query/]
+B4[Submit search request]
+B5[[Fetch search results]]
+B6[(Search Index Database)]
+B7[Display list of videos]
+B8{Apply filters or sorting?}
+B9[Refine results]
+B10[Select a video thumbnail]
+B11[Open video watch page]
+end
+
+A7 --> B1
+B1 --> B2
+B2 -- Yes --> B3
+B2 -- No --> B10
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B5 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 --> B7
+B10 --> B11
+
+%% Video Playback and Interaction
+subgraph Video Playback and Interaction
+C1[[Request video stream]]
+C2[(Video Metadata Database)]
+C3[Load video player]
+C4[/Buffer video data/]
+C5{Ad required before playback?}
+C6[[Serve advertisement]]
+C7[Play video content]
+C8{User interacts with player?}
+C9[Pause or resume playback]
+C10[Adjust volume or quality]
+C11[Enable captions]
+C12[Like or dislike video]
+C13[Write a comment]
+C14[[Submit comment]]
+C15[Share video link]
+C16[Add to playlist]
+C17{Video finished?}
+C18[Autoplay next video]
+C19{Autoplay enabled?}
+C20[Return to homepage]
+end
+
+B11 --> C1
+C1 --> CDN
+C1 --> C2
+C1 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> C7
+C6 --> AdDB
+C6 --> C7
+C7 --> C8
+C8 -- Pause/Resume --> C9
+C8 -- Adjust settings --> C10
+C8 -- Captions --> C11
+C8 -- Reaction --> C12
+C8 -- Comment --> C13
+C13 --> C14
+C8 -- Share --> C15
+C8 -- Save --> C16
+C7 --> C17
+C17 -- Yes --> C19
+C17 -- No --> C8
+C19 -- Enabled --> C18
+C19 -- Disabled --> C20
+C18 --> C1
+C20 --> A7
+
+C12 --> UserDB
+C14 --> UserDB
+C16 --> UserDB

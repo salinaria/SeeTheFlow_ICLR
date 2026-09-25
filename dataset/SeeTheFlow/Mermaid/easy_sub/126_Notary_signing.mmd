@@ -1,0 +1,65 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Signing Request Initiated])
+B[(Document Repository)]
+C[(Client Records Database)]
+D([Notary Signing Completed])
+E([ ])
+
+A -->|New case| F
+D --> E
+
+%% Preparation Phase
+subgraph Preparation Phase
+F[/Client submits identification and documents/]
+G[Create signing case file]
+H{Are documents complete?}
+I[Request missing information]
+J[[Pre-signing compliance review]]
+K[(Audit Log Database)]
+end
+
+F --> G
+G --> H
+H -- No --> I
+I -->|Resubmitted| F
+H -- Yes --> J
+J --> K
+
+%% Verification Phase
+subgraph Identity and Document Verification
+L[Verify government-issued ID]
+M{Identity valid?}
+N[Reject signing request]
+O[/Capture biometric or signature sample/]
+P{Document authenticity confirmed?}
+end
+
+J --> L
+L --> M
+M -- No --> N
+M -- Yes --> O
+O --> P
+P -- No --> N
+
+%% Signing Session
+subgraph Notary Signing Session
+Q([Signing session started])
+R[Explain document terms to signer]
+S{Signer understands and agrees?}
+T[Apply official notary seal]
+U[/Collect physical or digital signature/]
+V[[Register notarization record]]
+end
+
+P -- Yes --> Q
+Q --> R
+R --> S
+S -- No --> N
+S -- Yes --> U
+U --> T
+T --> V
+V -->|Store record| B
+V -->|Update client file| C
+V --> D

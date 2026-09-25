@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept input 'n'"/]
+    B --> C["Initialize array 'A' with 'n + 1' elements to 0"]
+    C --> D["Initialize array 'B' with 'n + 1' elements to 0"]
+    D --> E["Set 'A[0]' to 1"]
+    E --> F["Set 'A[1]' to 0"]
+    F --> G["Set 'B[0]' to 0"]
+    G --> H["Set 'B[1]' to 1"]
+    H --> I{"i = 2 to n"}
+    I -->|Yes| J["Set 'A[i]' to 'A[i - 2]' + 2 * 'B[i - 1]'"]
+    J --> K["Set 'B[i]' to 'A[i - 1]' + 'B[i - 2]'"]
+    K --> L{"i <= n"}
+    L -->|Yes| I
+    L -->|No| M[/"Return 'A[n]'"/]
+    M --> N(["End"])

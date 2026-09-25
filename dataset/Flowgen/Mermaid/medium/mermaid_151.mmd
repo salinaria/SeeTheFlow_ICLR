@@ -1,0 +1,72 @@
+graph TD
+    N0([start])
+    N1[/Aerospace Engineering/]
+    N2([Noise Abatement Procedures])
+    N3(Unmanned Aerial Vehicle Integration)
+    N4[(Air Cargo Logistics)]
+    N5([Flight Planning])
+    N6[[Route Optimization]]
+    N7([Pilot Training])
+    N8(Aircraft Manufacturing)
+    N9[/Weather Briefing/]
+    N10(Navigation System Check)
+    N11[/Ground Support/]
+    N12([end])
+    S0(( ))
+    M0(( ))
+    subgraph Remote Tower Operations
+        nest0_0[[Crew Scheduling]]
+        nest0_1[[Security Screening]]
+        nest0_2[/Air Traffic Control/]
+    end
+    N0 -.-> N1
+    N1 -.-> N2
+    N2 -.-> |yes| N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 --> N8
+    N8 -.-> |no| N9
+    N9 -.-> N10
+    N10 -.-> |no| N11
+    N11 -.-> N12
+    nest0_0 --> nest0_1
+    nest0_1 --> |yes| nest0_2
+    N1 -.-> nest0_0
+    nest0_2 -.-> |no| N10
+    N7 --> S0
+    S0 -.-> |no| N9
+    S0 -.-> N12
+    S0 --> N11
+    N3 --> M0
+    N1 --> M0
+    N2 -.-> M0
+    M0 -.-> N8
+    style S0 fill:#F8FDD3,stroke:#D3EB9F
+    style M0 fill:#F8FDD3,stroke:#D3EB9F
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#D3EB9F,stroke-width:2px,fill:none;

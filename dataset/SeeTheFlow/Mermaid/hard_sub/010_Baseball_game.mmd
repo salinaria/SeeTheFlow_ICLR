@@ -1,0 +1,105 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+StatsDB[(Official Statistics Database)]
+FanExit[/Fans leave the ballpark/]
+ArchiveDB[(Historical Records)]
+
+Start --> GateOpen
+Start --> WeatherCheck
+WeatherCheck{Weather suitable for play?}
+WeatherCheck -- No --> DelayGame
+WeatherCheck -- Yes --> GateOpen
+
+DelayGame[Delay or reschedule the game]
+DelayGame --> End
+
+GateOpen[Open stadium gates]
+GateOpen --> TicketScan
+TicketScan[/Scan tickets at entry/]
+TicketScan --> FanSeating
+FanSeating[Direct spectators to seats]
+FanSeating --> Transition
+
+Transition --> PreGameMeeting
+
+subgraph PreGame Phase
+PreGameMeeting[Managers and umpires meet]
+LineupCard[/Submit lineup cards/]
+NationalAnthem[Perform national anthem ceremony]
+WarmUp[Teams complete warm up drills]
+FieldPrep[[Prepare field and equipment]]
+CoinCheck{All equipment compliant?}
+FixIssues[Resolve equipment issues]
+FirstPitchSignal[Signal readiness for first pitch]
+
+PreGameMeeting --> LineupCard
+LineupCard --> NationalAnthem
+NationalAnthem --> WarmUp
+WarmUp --> FieldPrep
+FieldPrep --> CoinCheck
+CoinCheck -- No --> FixIssues
+FixIssues --> FieldPrep
+CoinCheck -- Yes --> FirstPitchSignal
+end
+
+FirstPitchSignal --> StartGame
+
+subgraph Regulation Innings
+StartGame[Umpire calls play ball]
+HalfInningStart[Begin half inning]
+PitchSequence[[Execute pitch sequence]]
+BallInPlay{Ball put into play?}
+ProcessHit[Advance runners based on hit]
+ProcessOut[Record an out]
+WalkEvent[Issue base on balls]
+Strikeout[Record strikeout]
+RunScore[/Update scoreboard with run/]
+ThreeOuts{Three outs recorded?}
+SwitchSides[Teams switch offense and defense]
+InningComplete{Nine innings completed?}
+
+StartGame --> HalfInningStart
+HalfInningStart --> PitchSequence
+PitchSequence --> BallInPlay
+BallInPlay -- Yes --> ProcessHit
+BallInPlay -- No --> Strikeout
+Strikeout --> ThreeOuts
+ProcessHit --> RunScore
+RunScore --> ThreeOuts
+BallInPlay -- Walk --> WalkEvent
+WalkEvent --> ThreeOuts
+ThreeOuts -- No --> PitchSequence
+ThreeOuts -- Yes --> SwitchSides
+SwitchSides --> InningComplete
+InningComplete -- No --> HalfInningStart
+end
+
+InningComplete -- Yes --> CheckTie
+
+subgraph Extra Innings
+CheckTie{Is the score tied?}
+StartExtra[Initiate extra inning]
+RepeatInning[[Repeat inning process]]
+ExtraWin{Winner determined?}
+
+CheckTie -- Yes --> StartExtra
+StartExtra --> RepeatInning
+RepeatInning --> ExtraWin
+ExtraWin -- No --> RepeatInning
+end
+
+CheckTie -- No --> DeclareWinner
+ExtraWin -- Yes --> DeclareWinner
+
+DeclareWinner[Confirm winning team]
+DeclareWinner --> RecordStats
+RecordStats[/Capture final game statistics/]
+RecordStats --> StatsDB
+StatsDB --> ArchiveDB
+RecordStats --> AnnounceResult
+AnnounceResult[Publicly announce final score]
+AnnounceResult --> FanExit
+FanExit --> End

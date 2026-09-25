@@ -1,0 +1,78 @@
+flowchart TD
+A([User initiates video call]) 
+B[Open video call application]
+C[/Enter login credentials/]
+D{Are credentials valid?}
+E[[Authenticate User]]
+F[(User Database)]
+G[Display dashboard with contacts]
+H[Select contact]
+I{Is contact available?}
+J[Send call invitation]
+K[/Push notification to recipient/]
+L{Did recipient accept?}
+M[[Establish signaling session]]
+N[Exchange session descriptions]
+O[Configure NAT traversal]
+P[(STUN/TURN Server)]
+Q{Is peer-to-peer connection possible?}
+R[Fallback to relay server]
+S[[Initialize media engines]]
+T[Access camera and microphone]
+U{Permissions granted?}
+V[Capture audio and video streams]
+W[Encode media streams]
+X[/Transmit media packets/]
+Y[Receive incoming media packets]
+Z[Decode media streams]
+AA[Render video and play audio]
+AB{Is connection stable?}
+AC[Adjust bitrate and resolution dynamically]
+AD{Did user end call?}
+AE[Terminate media streams]
+AF[Log call metadata]
+AG[(Call Records Database)]
+AH([Call session ended])
+E0([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> E0
+E --> F
+F --> G
+G --> H
+H --> I
+I -- Available --> J
+I -- Not Available --> E0
+J --> K
+K --> L
+L -- Accepted --> M
+L -- Rejected --> E0
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- Yes --> S
+Q -- No --> R
+R --> S
+S --> T
+T --> U
+U -- Granted --> V
+U -- Denied --> E0
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Stable --> AD
+AB -- Unstable --> AC
+AC --> X
+AD -- Yes --> AE
+AD -- No --> X
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> E0

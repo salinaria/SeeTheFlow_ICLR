@@ -1,0 +1,85 @@
+flowchart TD
+    A([License Renewal Start])
+    B[Receive renewal reminder notification]
+    C{Is license eligible for renewal?}
+    D[Notify applicant of ineligibility]
+    E([ ])
+    F[Access online renewal portal]
+    G[/Enter login credentials/]
+    H{Authentication successful?}
+    I[/Complete multi-factor authentication/]
+    J{MFA verified?}
+    K[Display user dashboard]
+    L[Select renewal application]
+    M[/Review renewal requirements and checklist/]
+    N[/Upload required documents/]
+    O{Are all documents complete?}
+    P[Save application as draft]
+    Q[/Submit renewal application/]
+    R[/Pay renewal fee/]
+    S{Payment processed successfully?}
+    T[Generate payment invoice]
+    U[(Payment Records Database)]
+    V[[Conduct compliance review]]
+    W{Is compliance review approved?}
+    X[[Request technical inspection]]
+    Y[/Schedule inspection appointment/]
+    Z{Did inspection pass?}
+    AA[(Inspection Records Database)]
+    AB[Calculate outstanding penalties]
+    AC{Are there outstanding dues?}
+    AD[/Notify applicant of outstanding dues/]
+    AE[/Receive outstanding payment/]
+    AF[(Financial Records Database)]
+    AG[Issue renewed license]
+    AH[(License Registry Database)]
+    AI[/Send digital renewal certificate/]
+    AJ[Archive renewal case]
+    AK[/Send satisfaction survey/]
+    AL([License Renewal Completed])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    D --> E
+    E --> AL
+    C -- Yes --> F
+    F --> G
+    G --> H
+    H -- No --> G
+    H -- Yes --> I
+    I --> J
+    J -- No --> I
+    J -- Yes --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O -- No --> P
+    P --> N
+    O -- Yes --> Q
+    Q --> R
+    R --> S
+    S -- No --> R
+    S -- Yes --> T
+    T --> U
+    U --> V
+    V --> W
+    W -- No --> AB
+    W -- Yes --> X
+    X --> Y
+    Y --> Z
+    Z -- No --> X
+    Z -- Yes --> AA
+    AA --> AB
+    AB --> AC
+    AC -- Yes --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AC -- No --> AG
+    AG --> AH
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AK --> AL

@@ -1,0 +1,69 @@
+flowchart TD
+
+START([Customer approaches return counter])
+EMPTY_START([ ])
+RECEIVE_REQ[Receive return request and greeting]
+ASK_RECEIPT[/Request receipt or proof of purchase/]
+CHECK_RECEIPT{Is proof of purchase provided?}
+NO_RECEIPT[Explain policy for returns without receipt]
+LOOKUP_TXN[Search transaction history]
+TXN_FOUND{Transaction located?}
+VERIFY_ITEM[Inspect returned item condition]
+CHECK_POLICY{Within return policy window?}
+CHECK_DAMAGE{Is item damaged or used?}
+REJECT_RETURN[Decline return and explain reason]
+OFFER_EXCHANGE[Offer exchange or store credit]
+APPROVE_RETURN[Approve return request]
+SELECT_METHOD{Refund method?}
+CASH_REFUND[Process cash refund]
+CARD_REFUND[Process card reversal]
+STORE_CREDIT[Issue store credit]
+UPDATE_INVENTORY[[Update inventory records]]
+LOG_RETURN[(Returns Database)]
+UPDATE_FINANCE[(Finance System)]
+PRINT_RECEIPT[/Print refund receipt/]
+CUSTOMER_SIGN[/Capture customer signature/]
+HANDOVER_REFUND[Provide refund confirmation]
+RESTOCK_ITEM[Return item to shelf]
+SEND_DEFECTIVE[Send defective item to supplier process]
+QUALITY_CHECK[[Quality inspection subroutine]]
+END_SUCCESS([Return completed successfully])
+END_REJECTED([Return closed without refund])
+EMPTY_END([ ])
+
+START --> EMPTY_START
+EMPTY_START --> RECEIVE_REQ
+RECEIVE_REQ --> ASK_RECEIPT
+ASK_RECEIPT --> CHECK_RECEIPT
+CHECK_RECEIPT -- No --> NO_RECEIPT
+CHECK_RECEIPT -- Yes --> VERIFY_ITEM
+NO_RECEIPT --> LOOKUP_TXN
+LOOKUP_TXN --> TXN_FOUND
+TXN_FOUND -- No --> REJECT_RETURN
+TXN_FOUND -- Yes --> VERIFY_ITEM
+VERIFY_ITEM --> CHECK_POLICY
+CHECK_POLICY -- Outside window --> REJECT_RETURN
+CHECK_POLICY -- Within window --> CHECK_DAMAGE
+CHECK_DAMAGE -- Damaged --> QUALITY_CHECK
+CHECK_DAMAGE -- Acceptable --> APPROVE_RETURN
+QUALITY_CHECK --> SEND_DEFECTIVE
+SEND_DEFECTIVE --> APPROVE_RETURN
+REJECT_RETURN --> OFFER_EXCHANGE
+OFFER_EXCHANGE -- Accepted --> STORE_CREDIT
+OFFER_EXCHANGE -- Declined --> END_REJECTED
+APPROVE_RETURN --> SELECT_METHOD
+SELECT_METHOD -- Cash --> CASH_REFUND
+SELECT_METHOD -- Card --> CARD_REFUND
+SELECT_METHOD -- Credit --> STORE_CREDIT
+CASH_REFUND --> UPDATE_FINANCE
+CARD_REFUND --> UPDATE_FINANCE
+STORE_CREDIT --> UPDATE_FINANCE
+UPDATE_FINANCE --> LOG_RETURN
+LOG_RETURN --> UPDATE_INVENTORY
+UPDATE_INVENTORY --> RESTOCK_ITEM
+RESTOCK_ITEM --> PRINT_RECEIPT
+PRINT_RECEIPT --> CUSTOMER_SIGN
+CUSTOMER_SIGN --> HANDOVER_REFUND
+HANDOVER_REFUND --> END_SUCCESS
+END_SUCCESS --> EMPTY_END
+END_REJECTED --> EMPTY_END

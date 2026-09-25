@@ -1,0 +1,103 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([ ])
+CRM[(Customer Relationship Database)]
+PolicyDB[(Discount Policy Database)]
+ApprovalLog[(Approval Log Database)]
+NotifyFinance[/Send update to finance system/]
+ArchiveRequest[[Archive discount request]]
+
+Start --> A1
+
+%% Subgraph 1: Preparation Phase
+subgraph Preparation Phase
+A1[Identify need for discount]
+A2[/Collect pricing details/]
+A3[Clarify customer expectations]
+A4{Is the request justified?}
+A5[Define target discount range]
+A6[/Retrieve customer history/]
+A7[[Analyze purchase patterns]]
+A8{Loyal customer?}
+A9[Estimate potential revenue impact]
+A10[Prepare justification summary]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> Abort
+A4 -- Yes --> A5
+A5 --> A6
+A6 --> CRM
+CRM --> A7
+A7 --> A8
+A8 -- Yes --> A9
+A8 -- No --> A9
+A9 --> A10
+
+%% Subgraph 2: Strategy and Approval
+subgraph Strategy and Approval
+B1[Select negotiation strategy]
+B2{Within standard policy?}
+B3[/Check discount limits/]
+B4[[Auto approval process]]
+B5[Prepare approval request]
+B6[/Submit request to manager/]
+B7{Manager approves?}
+B8[Revise discount proposal]
+B9[Escalate to senior authority]
+B10{Senior approval granted?}
+B11[Document approved terms]
+end
+
+A10 --> B1
+B1 --> B2
+B2 -- Yes --> B3
+B2 -- No --> B5
+B3 --> PolicyDB
+PolicyDB --> B4
+B4 -- Approved --> B11
+B4 -- Rejected --> B5
+B5 --> B6
+B6 --> B7
+B7 -- No --> B8
+B7 -- Yes --> B11
+B8 --> B9
+B9 --> B10
+B10 -- No --> Abort
+B10 -- Yes --> B11
+
+%% Subgraph 3: Negotiation and Closure
+subgraph Negotiation and Closure
+C1[Present discount proposal to customer]
+C2{Customer accepts offer?}
+C3[Address objections professionally]
+C4[Adjust offer within limits]
+C5{Further concession possible?}
+C6[Confirm final agreement]
+C7[/Send written confirmation/]
+C8[Update contract terms]
+C9[[Trigger billing adjustment]]
+C10[Request feedback on negotiation experience]
+end
+
+B11 --> ApprovalLog
+ApprovalLog --> C1
+C1 --> C2
+C2 -- Yes --> C6
+C2 -- No --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C1
+C5 -- No --> Abort
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> NotifyFinance
+NotifyFinance --> C10
+C10 --> ArchiveRequest
+ArchiveRequest --> End

@@ -1,0 +1,101 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Start Playing Session])
+B[/Owner notices pet energy level/]
+C{Is the pet available?}
+D[(Pet Profile Database)]
+E([End Session])
+F([ ])
+G[/Log play activity details/]
+H[(Activity Records)]
+
+A --> B
+B --> C
+C -- No --> E
+C -- Yes --> I
+A --> D
+G --> H
+
+subgraph Preparation Phase
+I[Approach the pet calmly]
+J{Does the pet seem interested?}
+K[Select appropriate toy]
+L[/Check safety of environment/]
+M{Any hazards detected?}
+N[Remove dangerous objects]
+O[[Sanitize Play Area]]
+P([ ])
+Q[Wash hands before play]
+R[Gather treats for rewards]
+
+I --> J
+J -- No --> E
+J -- Yes --> K
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> O
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+end
+
+subgraph Engagement Phase
+S[Initiate interactive play]
+T{Is the pet responding actively?}
+U[Encourage with positive voice]
+V[Demonstrate toy movement]
+W[[Reward Good Behavior]]
+X[/Offer treat as reinforcement/]
+Y{Is the pet overstimulated?}
+Z[Pause briefly to calm down]
+AA[Resume gentle interaction]
+AB([ ])
+AC[Monitor body language cues]
+AD{Signs of fatigue?}
+
+S --> T
+T -- No --> U
+T -- Yes --> AC
+U --> V
+V --> T
+AC --> AD
+AD -- Yes --> Z
+AD -- No --> Y
+Y -- Yes --> Z
+Y -- No --> W
+W --> X
+X --> AB
+Z --> AA
+AA --> S
+end
+
+subgraph Closing Phase
+AE[Gradually reduce activity intensity]
+AF{Is the pet relaxed?}
+AG[Provide water]
+AH[/Inspect pet for injuries/]
+AI{Any issues found?}
+AJ[[Contact Veterinarian]]
+AK[Store toys properly]
+AL([ ])
+AM[Update pet profile notes]
+
+AE --> AF
+AF -- No --> AE
+AF -- Yes --> AG
+AG --> AH
+AH --> AI
+AI -- Yes --> AJ
+AI -- No --> AK
+AJ --> AK
+AK --> AL
+AL --> AM
+end
+
+S --> AE
+AM --> G
+G --> E

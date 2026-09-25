@@ -1,0 +1,74 @@
+flowchart TD
+    A([Start Pet Store Trip])
+    B[Assess pet needs at home]
+    C[Check current supplies]
+    D{Supplies sufficient?}
+    E[Create shopping list]
+    F[/Estimate budget/]
+    G{Budget adequate?}
+    H[Adjust item quantities]
+    I[(Shopping List Database)]
+    J[Prepare for travel]
+    K{Select transport mode}
+    L[Drive to store]
+    M[Use public transport]
+    N[Park vehicle]
+    O([ ])
+    P[Enter the pet store]
+    Q[Pick up cart or basket]
+    R[Browse aisles systematically]
+    S{Item found?}
+    T[Consult store associate]
+    U[Add item to cart]
+    V{More items remaining?}
+    W[Review cart contents]
+    X[[Execute checkout process]]
+    Y{Payment method valid?}
+    Z[/Process payment/]
+    AA{Payment approved?}
+    AB[Print receipt]
+    AC[(Inventory Records)]
+    AD[Exit store]
+    AE[Return home]
+    AF[Store items properly]
+    AG([Trip Complete])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    D -- Yes --> O
+    O --> AG
+    E --> F
+    F --> G
+    G -- No --> H
+    G -- Yes --> I
+    H --> I
+    I --> J
+    J --> K
+    K -- Car --> L
+    K -- Public Transport --> M
+    L --> N
+    M --> P
+    N --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- Yes --> U
+    S -- No --> T
+    T --> U
+    U --> V
+    V -- Yes --> R
+    V -- No --> W
+    W --> X
+    X --> Y
+    Y -- Valid --> Z
+    Y -- Invalid --> W
+    Z --> AA
+    AA -- Approved --> AB
+    AA -- Declined --> W
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AG

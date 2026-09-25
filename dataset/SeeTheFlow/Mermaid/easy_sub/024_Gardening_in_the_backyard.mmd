@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Begin backyard gardening initiative])
+Empty([ ])
+MotivationCheck{Is there time and commitment available?}
+WeatherMonitor{Are weather conditions suitable?}
+PlantDatabase[(Plant Knowledge Base)]
+ToolShed[(Tool Inventory)]
+End([Garden cycle completed])
+
+Start --> Empty
+Empty --> MotivationCheck
+MotivationCheck -- Yes --> AssessSpace
+MotivationCheck -- No --> End
+WeatherMonitor -- Favorable --> SowSeeds
+WeatherMonitor -- Unfavorable --> InstallIrrigation
+PlantSelection -- Reference --> PlantDatabase
+BuySupplies -- Check availability --> ToolShed
+HarvestProduce --> CompostWaste
+CompostWaste --> End
+
+subgraph Planning Phase
+AssessSpace[Evaluate backyard size and layout]
+SoilTest[/Collect and analyze soil samples/]
+SunlightCheck{Does the area receive enough sunlight?}
+DesignLayout[Create a functional garden design]
+PlantSelection[Select suitable plants]
+
+AssessSpace --> SoilTest
+SoilTest --> SunlightCheck
+SunlightCheck -- Adequate --> DesignLayout
+SunlightCheck -- Limited --> PlantSelection
+DesignLayout --> PlantSelection
+end
+
+subgraph Preparation Phase
+ClearArea[Remove weeds and debris]
+ImproveSoil[Amend soil with compost and nutrients]
+InstallIrrigation[Set up irrigation system]
+BuySupplies[/Purchase seeds and materials/]
+HireHelp[[Consult gardening specialist]]
+
+PlantSelection --> ClearArea
+ClearArea --> ImproveSoil
+ImproveSoil --> InstallIrrigation
+InstallIrrigation --> BuySupplies
+BuySupplies --> HireHelp
+HireHelp -- Guidance received --> WeatherMonitor
+end
+
+subgraph Planting and Care Phase
+SowSeeds[Plant seeds according to layout]
+TransplantSeedlings[Move seedlings into prepared beds]
+WaterInitial[Water thoroughly after planting]
+MulchBeds[Apply mulch to retain moisture]
+PestDecision{Are pests or diseases detected?}
+ApplyTreatment[[Apply organic pest control]]
+HealthyDecision{Are plants growing healthy?}
+HarvestProduce[Harvest mature vegetables and herbs]
+CompostWaste[Compost plant residues]
+
+SowSeeds --> TransplantSeedlings
+TransplantSeedlings --> WaterInitial
+WaterInitial --> MulchBeds
+MulchBeds --> PestDecision
+PestDecision -- Yes --> ApplyTreatment
+PestDecision -- No --> HealthyDecision
+ApplyTreatment --> HealthyDecision
+HealthyDecision -- Thriving --> HarvestProduce
+HealthyDecision -- Issues detected --> HireHelp
+end

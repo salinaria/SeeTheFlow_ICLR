@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive the array 'arr', 'low', 'high'"/]
+    B --> C{"'low' < 'high'?"}
+    C -->|"Yes"| D["'mid' = floor(('low' + 'high') / 2)"]
+    D --> E{"'arr[mid]' == 'arr[high]'?"}
+    E -->|"Yes"| F["'high' = 'high' - 1"]
+    F --> C
+    E -->|"No"| G{"'arr[mid]' > 'arr[high]'?"}
+    G -->|"Yes"| H["'low' = 'mid' + 1"]
+    H --> C
+    G -->|"No"| I["'high' = 'mid'"]
+    I --> C
+    C -->|"No"| J[/"Return element at 'arr[high]'"/]
+    J --> K(["End"])

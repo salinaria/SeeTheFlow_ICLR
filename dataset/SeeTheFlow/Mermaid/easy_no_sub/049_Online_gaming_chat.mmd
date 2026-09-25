@@ -1,0 +1,42 @@
+flowchart TD
+A([User opens game client]) 
+B([ ]) 
+C[/Enter login credentials/] 
+D{Are credentials valid?} 
+E[Display authentication error message] 
+F[[Authentication Service]] 
+G[(User Database)] 
+H[Load chat interface and friend list] 
+I[/User types chat message/] 
+J{Is user muted or banned?} 
+K[Show restriction notification] 
+L[[Moderation Service]] 
+M{Does message violate policy?} 
+N[Block message and log violation] 
+O[(Chat Logs Database)] 
+P[Broadcast message to channel participants] 
+Q[(Message Queue)] 
+R[Deliver message to recipients in real time] 
+S[/Receive incoming messages/] 
+T([User exits chat]) 
+
+A --> B
+B --> C -- Provide credentials -->
+C --> D
+D -- Yes --> F
+D -- No --> E
+F --> G -- Verify user record -->
+G --> H -- Valid user -->
+H --> I
+I --> J -- Send message -->
+J -- Yes --> K
+J -- No --> L
+L --> M -- Analyze content -->
+M -- Violates policy --> N
+M -- Clean --> P
+N --> O -- Store violation -->
+P --> Q -- Queue message -->
+Q --> R
+R --> S -- Push to client -->
+S --> I
+H --> T -- User logs out -->

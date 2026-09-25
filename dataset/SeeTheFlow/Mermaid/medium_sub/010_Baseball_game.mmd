@@ -1,0 +1,85 @@
+flowchart TD
+
+Start([Stadium Gates Open])
+Fans[/Fans Enter Stadium/]
+TicketScan[Scan Tickets]
+Security[Conduct Security Check]
+PreGameDB[(Ticketing Database)]
+Empty1([ ])
+
+Start --> Fans
+Fans --> TicketScan
+TicketScan -- Valid --> Security
+TicketScan -- Invalid --> PreGameDB
+PreGameDB --> TicketScan
+Security --> Empty1
+
+subgraph Pre-Game Preparation
+    TeamArrival[Teams Arrive at Stadium]
+    WarmUp[Players warm up on field]
+    LineupCard[/Submit Official Lineup/]
+    Anthem[Perform National Anthem]
+    UmpMeeting[[Umpire Pre-Game Meeting]]
+    EquipmentCheck[Inspect bats and balls]
+    WeatherCheck{Weather conditions acceptable?}
+end
+
+Empty1 --> TeamArrival
+TeamArrival --> WarmUp
+WarmUp --> LineupCard
+LineupCard --> UmpMeeting
+UmpMeeting --> EquipmentCheck
+EquipmentCheck --> WeatherCheck
+WeatherCheck -- No --> Start
+WeatherCheck -- Yes --> Anthem
+
+subgraph Game Play
+    FirstPitch([First Pitch])
+    HalfInning[Play Half Inning]
+    AtBat[Conduct At Bat]
+    HitResult{Ball put in play?}
+    WalkK{Walk or Strikeout?}
+    RunScore[Update Scoreboard]
+    ThreeOuts{Three outs recorded?}
+    SwitchSides[Teams Switch Sides]
+    InjuryCheck{Player injured?}
+    ReviewPlay[[Instant Replay Review]]
+end
+
+Anthem --> FirstPitch
+FirstPitch --> HalfInning
+HalfInning --> AtBat
+AtBat --> HitResult
+HitResult -- Yes --> RunScore
+HitResult -- No --> WalkK
+WalkK -- Walk --> RunScore
+WalkK -- Strikeout --> ThreeOuts
+RunScore --> InjuryCheck
+InjuryCheck -- Yes --> ReviewPlay
+InjuryCheck -- No --> ThreeOuts
+ReviewPlay --> ThreeOuts
+ThreeOuts -- No --> AtBat
+ThreeOuts -- Yes --> SwitchSides
+SwitchSides --> HalfInning
+
+subgraph Game Conclusion
+    NinthInning{Ninth inning completed?}
+    ExtraInnings{Tie game?}
+    DeclareWinner[Declare Winning Team]
+    RecordStats[/Record Game Statistics/]
+end
+
+HalfInning --> NinthInning
+NinthInning -- No --> HalfInning
+NinthInning -- Yes --> ExtraInnings
+ExtraInnings -- Yes --> HalfInning
+ExtraInnings -- No --> DeclareWinner
+DeclareWinner --> RecordStats
+
+StatsDB[(League Statistics Database)]
+Media[/Broadcast Final Score/]
+End([Stadium Closes])
+
+RecordStats --> StatsDB
+StatsDB --> Media
+Media --> End

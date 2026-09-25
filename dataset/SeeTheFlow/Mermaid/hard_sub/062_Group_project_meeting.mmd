@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Project Meeting Triggered])
+CalendarDB[(Shared Calendar)]
+Start -->|Meeting scheduled| CalendarDB
+CalendarDB --> NotifyTeam[/Send calendar notifications/]
+NotifyTeam --> ConfirmAttendance{Has everyone responded?}
+
+ConfirmAttendance -- No --> Reminder[/Send reminder email/]
+Reminder --> ConfirmAttendance
+ConfirmAttendance -- Yes --> PrepPhaseEntry([ ])
+
+PrepPhaseEntry --> A1
+
+subgraph Preparation Phase
+A1[Review project objectives and scope]
+A2[Collect progress updates]
+A3[/Upload documents to shared drive/]
+A4[(Project Repository)]
+A5{Are materials complete?}
+A6[Request missing inputs]
+A7[[Prepare meeting agenda]]
+A8[/Distribute agenda to participants/]
+A9{Are risks identified beforehand?}
+A10[Document initial risks]
+A11[Define desired outcomes]
+A12[Assign presentation roles]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A3
+A5 -- Yes --> A7
+A7 --> A8
+A8 --> A9
+A9 -- No --> A10
+A9 -- Yes --> A11
+A10 --> A11
+A11 --> A12
+end
+
+A12 --> MeetingStart([Meeting Session Begins])
+
+subgraph Discussion and Collaboration
+B1[Welcome participants and confirm agenda]
+B2{Is quorum present?}
+B3[Reschedule meeting]
+B4[Review previous action items]
+B5{Were previous tasks completed?}
+B6[Discuss blockers]
+B7[Capture decisions in notes]
+B8[/Share screen for presentation/]
+B9[Present progress updates]
+B10{Are milestones on track?}
+B11[Identify corrective actions]
+B12[[Brainstorm solutions]]
+B13[Evaluate proposed ideas]
+B14{Consensus reached?}
+B15[Facilitate structured voting]
+B16[Summarize agreed actions]
+B17[(Meeting Minutes Database)]
+B18[/Record key decisions/]
+
+B1 --> B2
+B2 -- No --> B3
+B2 -- Yes --> B4
+B4 --> B5
+B5 -- No --> B6
+B5 -- Yes --> B8
+B6 --> B8
+B8 --> B9
+B9 --> B10
+B10 -- No --> B11
+B10 -- Yes --> B12
+B11 --> B12
+B12 --> B13
+B13 --> B14
+B14 -- No --> B15
+B14 -- Yes --> B16
+B15 --> B16
+B16 --> B18
+B18 --> B17
+end
+
+B3 --> End([Meeting Closed])
+
+B17 --> C1
+
+subgraph Closure and Follow Up
+C1[Assign new action items]
+C2[/Distribute meeting minutes/]
+C3{Are responsibilities clear?}
+C4[Clarify ownership and deadlines]
+C5[Update task management system]
+C6[(Task Tracker Database)]
+C7{Any unresolved issues?}
+C8[Schedule follow up meeting]
+C9[[Monitor progress asynchronously]]
+C10[Collect feedback on meeting effectiveness]
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C5
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> C9
+C9 --> C10
+end
+
+C10 --> End
+End([Project Meeting Concluded])

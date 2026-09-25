@@ -1,0 +1,72 @@
+{
+  "index": 74,
+  "context": "School assembly",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([School Assembly Begins])\n    B([ ])\n    C[Open school gates and welcome students]\n    D[/Attendance sheets and visitor log/]\n    E[Mark Attendance]\n    F{All classes present?}\n    G[Notify missing class teachers]\n    H[Wait for remaining students]\n    I[(Attendance Records Database)]\n    J[Form student lines by grade level]\n    K[Check uniform compliance]\n    L{Uniform acceptable?}\n    M[Issue correction notice]\n    N[Guide students to correction area]\n    O[[Sound System Setup]]\n    P[/Microphone and speaker check/]\n    Q{Audio working properly?}\n    R[Fix technical issues]\n    S[Principal delivers morning speech]\n    T[National anthem performance]\n    U[Announcements and achievements]\n    V[Dismiss students to classrooms]\n    W([Assembly Concludes])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> H\n    H -- Students Arrived --> E\n    F -- Yes --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- No --> M\n    M --> N\n    N --> J\n    L -- Yes --> O\n    O --> P\n    P --> Q\n    Q -- No --> R\n    R --> O\n    Q -- Yes --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition([ ])\nArchive[(Attendance Records Database)]\n\nStart --> Arrival\nStart -- Event Day Begins --> Transition\nTransition --> Arrival\n\nsubgraph Preparation Phase\n    Arrival[Students and staff arrive on campus]\n    SetupStage[Prepare stage and sound system]\n    CheckEquipment{Is equipment functioning properly?}\n    FixIssues[Resolve technical issues]\n    ConfirmReady[Assembly setup confirmed]\nend\n\nsubgraph Assembly Activities\n    LineUp[Students line up by class]\n    TakeAttendance[/Record attendance sheets/]\n    AttendanceDB[(Attendance Log)]\n    OpeningPrayer[Opening prayer or reflection]\n    NationalAnthem[National anthem performance]\n    PrincipalSpeech[[Principal delivers announcements]]\n    GuestSegment{Is there a guest speaker?}\n    GuestSpeech[Guest speaker presentation]\n    StudentPerformance[Student performances]\nend\n\nsubgraph Closing Phase\n    ClosingRemarks[Closing remarks and reminders]\n    DismissalPlan{Is dismissal staggered?}\n    StaggeredExit[Release classes in sequence]\n    GeneralExit[Dismiss all students at once]\n    ReturnToClass[Students return to classrooms]\nend\n\nArrival --> SetupStage\nSetupStage --> CheckEquipment\nCheckEquipment -- No --> FixIssues\nFixIssues --> SetupStage\nCheckEquipment -- Yes --> ConfirmReady\nConfirmReady --> LineUp\n\nLineUp --> TakeAttendance\nTakeAttendance --> AttendanceDB\nAttendanceDB -- Store --> Archive\nTakeAttendance --> OpeningPrayer\nOpeningPrayer --> NationalAnthem\nNationalAnthem --> PrincipalSpeech\nPrincipalSpeech --> GuestSegment\n\nGuestSegment -- Yes --> GuestSpeech\nGuestSegment -- No --> StudentPerformance\nGuestSpeech --> StudentPerformance\nStudentPerformance --> ClosingRemarks\n\nClosingRemarks --> DismissalPlan\nDismissalPlan -- Yes --> StaggeredExit\nDismissalPlan -- No --> GeneralExit\nStaggeredExit --> ReturnToClass\nGeneralExit --> ReturnToClass\nReturnToClass --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Assembly])\n    B([ ])\n    C[Plan the assembly agenda and objectives]\n    D[(School Calendar Database)]\n    E[/Draft agenda document/]\n    F{Principal approval granted?}\n    G[Revise agenda based on feedback]\n    H[Agenda Confirmed]\n    I[/Notify teachers and staff/]\n    J[Prepare logistics and coordination tasks]\n    K[(Venue Booking System)]\n    L[Arrange seating layout]\n    M[Test audio and visual equipment]\n    N{Safety compliance verified?}\n    O[Resolve identified safety issues]\n    P[Readiness Confirmed]\n    Q[Create student lineup plan]\n    R[Brief student leaders on responsibilities]\n    S[(Awards Inventory)]\n    T{Guest confirmation received?}\n    U[Send reminder to invited guest]\n    V[Update final program schedule]\n    W[Students arrive at assembly venue]\n    X[/Record attendance data/]\n    Y{Minimum quorum reached?}\n    Z[Delay start and manage crowd]\n    AA[Begin Assembly]\n    AB[Deliver welcome speech to audience]\n    AC[National anthem performance]\n    AD[[Conduct award ceremony procedures]]\n    AE{Guest speaker available?}\n    AF[Guest delivers motivational speech]\n    AG[Share announcements and updates]\n    AH[Provide closing remarks and gratitude]\n    AI([ ])\n    AJ([End Assembly])\n\n    A --> B\n    B -- Initiate --> C\n    C --> D\n    D -- Reference data --> E\n    E --> F\n    F -- Not approved --> G\n    G -- Resubmit --> E\n    F -- Approved --> H\n    H --> I\n    I -- Information sent --> J\n    J --> K\n    K -- Reservation confirmed --> L\n    L --> M\n    M --> N\n    N -- Issues found --> O\n    O -- Retest --> M\n    N -- Safe --> P\n    P --> Q\n    Q --> R\n    R -- Guidelines shared --> S\n    S --> T\n    T -- Not confirmed --> U\n    U --> V\n    T -- Confirmed --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y -- Insufficient --> Z\n    Z -- Wait and recheck --> W\n    Y -- Sufficient --> AA\n    AA -- Opening --> AB\n    AB --> AC\n    AC --> AD\n    AD --> AE\n    AE -- Guest present --> AF\n    AE -- Guest absent --> AG\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI -- Assembly concluded --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 40,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([School Day Begins])\nTrigger[/Assembly Bell Rings/]\nAttendanceDB[(Attendance Records)]\nEnd([Students Return to Class])\nTransition1([ ])\nTransition2([ ])\n\nStart --> Trigger\nTrigger -- Signal --> Transition1\nTransition1 --> CheckWeather\n\nCheckWeather{Is weather suitable for outdoor assembly?}\nCheckWeather -- Yes --> OutdoorPrep\nCheckWeather -- No --> IndoorPrep\n\nsubgraph Preparation Phase\nOutdoorPrep[Prepare outdoor stage and sound system]\nIndoorPrep[Arrange indoor hall seating]\nAssignRoles[[Assign staff supervision duties]]\nCheckEquipment[Inspect microphones and speakers]\nEquipmentStatus{Equipment functional?}\nFixIssues[Resolve technical issues]\nNotifyLeaders[/Inform student leaders/]\nLineUpStudents[Students line up by class]\nVerifyUniform{Uniform compliance acceptable?}\nAddressUniform[Provide corrective guidance]\nMarkAttendance[Record attendance]\nUploadAttendance[/Update digital attendance system/]\n\nOutdoorPrep --> AssignRoles\nIndoorPrep --> AssignRoles\nAssignRoles --> CheckEquipment\nCheckEquipment --> EquipmentStatus\nEquipmentStatus -- No --> FixIssues\nFixIssues --> CheckEquipment\nEquipmentStatus -- Yes --> NotifyLeaders\nNotifyLeaders --> LineUpStudents\nLineUpStudents --> VerifyUniform\nVerifyUniform -- No --> AddressUniform\nAddressUniform --> MarkAttendance\nVerifyUniform -- Yes --> MarkAttendance\nMarkAttendance --> UploadAttendance\nUploadAttendance --> AttendanceDB\nend\n\nUploadAttendance -- Completed --> Transition2\nTransition2 --> Opening\n\nsubgraph Assembly Program\nOpening[Principal opens the assembly with greetings]\nNationalAnthem[Play national anthem]\nSpeech[[Guest speaker presentation]]\nAnnouncements[/Share school announcements/]\nAchievementAwards[Recognize student achievements]\nPerformance{Is there a student performance?}\nStudentPerformance[Student performance on stage]\nDisciplineReminder[Reinforce behavior expectations]\nClosingRemarks[Principal delivers closing remarks]\n\nOpening --> NationalAnthem\nNationalAnthem --> Speech\nSpeech --> Announcements\nAnnouncements --> AchievementAwards\nAchievementAwards --> Performance\nPerformance -- Yes --> StudentPerformance\nPerformance -- No --> DisciplineReminder\nStudentPerformance --> DisciplineReminder\nDisciplineReminder --> ClosingRemarks\nend\n\nClosingRemarks -- Conclude --> Dismissal\n\nsubgraph Dismissal Phase\nDismissal[Organize orderly class dismissal]\nClassExit{Are classes exiting calmly?}\nGuideStudents[Teachers guide students to classrooms]\nCrowdControl[Implement crowd control measures]\nReportIssues[/Log any incidents/]\nReviewMeeting[[Staff debrief meeting]]\n\nDismissal --> ClassExit\nClassExit -- Yes --> GuideStudents\nClassExit -- No --> CrowdControl\nCrowdControl --> GuideStudents\nGuideStudents --> ReportIssues\nReportIssues --> ReviewMeeting\nend\n\nReviewMeeting --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Assembly])\n    B[Open school gates and welcome students]\n    C[/Record attendance sheets/]\n    D{All classes arrived?}\n    E[Notify missing class teachers]\n    F[Wait for late arrivals]\n    G([ ])\n    H[Line Formation]\n    I[Arrange students by class and grade]\n    J{Uniform compliance check}\n    K[Address dress code issues]\n    L[Report serious violations]\n    M[/Update discipline log/]\n    N[(Attendance Database)]\n    O[Sound System Setup]\n    P{Equipment functioning properly?}\n    Q[Call technician immediately]\n    R[[Technical Support Procedure]]\n    S[Principal Arrival]\n    T[National Anthem]\n    U[Lead morning prayer]\n    V[Announcements]\n    W[/Display event slides/]\n    X[Student Performance]\n    Y{Performance ready?}\n    Z[Adjust program sequence]\n    AA[Safety Reminder]\n    AB[Highlight key achievements]\n    AC[(Achievement Records)]\n    AD[Distribute certificates]\n    AE[Collect feedback notes]\n    AF[/Store feedback forms/]\n    AG{Emergency detected?}\n    AH[Activate emergency protocol]\n    AI[[Evacuation Plan]]\n    AJ[Closing Remarks]\n    AK[Dismiss students in order]\n    AL{Classes exit calmly?}\n    AM[Provide corrective instructions]\n    AN[Return students to classrooms]\n    AO([End Assembly])\n\n    A --> B\n    B --> C\n    C -- Save --> N\n    N --> D\n    D -- No --> E\n    E --> F\n    F --> D\n    D -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- Non-compliant --> K\n    K --> L\n    L -- Record --> M\n    M --> N\n    J -- Compliant --> O\n    O --> P\n    P -- No --> Q\n    Q --> R\n    R -- Resolved --> S\n    P -- Yes --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y -- Not Ready --> Z\n    Z --> X\n    Y -- Ready --> AA\n    AA --> AB\n    AB -- Update --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AG -- Yes --> AH\n    AH --> AI\n    AI --> AJ\n    AG -- No --> AJ\n    AJ --> AK\n    AK --> AL\n    AL -- No --> AM\n    AM --> AN\n    AL -- Yes --> AN\n    AN --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([School Assembly Begins])\nEnd([Assembly Concludes])\nTransition1([ ])\nTransition2([ ])\nDatabase[(Attendance Records)]\nEmergencyPlan[[Emergency Drill Procedure]]\n\nStart --> Transition1\nTransition1 --> A1\n\nsubgraph Pre_Assembly_Preparation\nA1[Open school gates and welcome students]\nA2[/Receive daily announcements from administration/]\nA3[Verify sound system functionality]\nA4{Is equipment functioning properly?}\nA5[Resolve technical issues]\nA6[Arrange seating by grade level]\nA7[Assign teachers to supervision zones]\nA8[/Distribute program schedule to staff/]\nA9[Prepare national flag and stage]\nA10[Check weather conditions]\nA11{Is weather suitable for outdoor assembly?}\nA12[Move setup to indoor hall]\nA13[Confirm student attendance lists]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA4 -- Yes --> A6\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 --> A9\nA9 --> A10\nA10 --> A11\nA11 -- No --> A12\nA11 -- Yes --> A13\nA12 --> A13\nA13 --> Database\nDatabase -->|Attendance logged| B1\n\nsubgraph Student_Assembly_Formation\nB1[Students gather in assigned areas]\nB2[Teachers guide class alignment]\nB3{Are students orderly?}\nB4[Provide behavioral reminders]\nB5[Finalize formation lines]\nB6[/Report absentees to administration/]\nB7[Principal arrives at assembly area]\nB8([ ])\nend\n\nB1 --> B2\nB2 --> B3\nB3 -- No --> B4\nB3 -- Yes --> B5\nB4 --> B5\nB5 --> B6\nB6 -->|Absence recorded| Database\nB5 --> B7\nB7 --> B8\nB8 --> C1\n\nsubgraph Assembly_Program_Execution\nC1[Play national anthem]\nC2[Students sing together]\nC3[Recitation or inspirational reading]\nC4[Principal delivers speech]\nC5[/Share achievements and announcements/]\nC6[Award recognition ceremony]\nC7{Any special performance scheduled?}\nC8[Student performance on stage]\nC9[Guest speaker address]\nC10{Emergency situation detected?}\nC11[[Emergency Drill Procedure]]\nC12[Maintain silence and discipline]\nC13([ ])\nend\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 -- Yes --> C8\nC7 -- No --> C9\nC8 --> C9\nC9 --> C10\nC10 -- Yes --> C11\nC10 -- No --> C12\nC11 -->|Drill completed| C12\nC12 --> C13\nC13 --> Transition2\n\nTransition2 --> D1\n\nsubgraph Assembly_Closure\nD1[Provide closing remarks]\nD2[Dismiss students by grade level]\nD3{Are pathways clear?}\nD4[Hold students until safe]\nD5[Students proceed to classrooms]\nD6[/Teachers submit feedback report/]\nD7[Store equipment safely]\nend\n\nD1 --> D2\nD2 --> D3\nD3 -- No --> D4\nD3 -- Yes --> D5\nD4 --> D5\nD5 --> D6\nD6 -->|Report saved| Database\nD5 --> D7\nD7 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 53,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

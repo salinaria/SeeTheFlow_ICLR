@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+EHR[(EHR)]
+BillingDB[(BillingDB)]
+FollowUp[/FollowUp/]
+
+Start --> CheckIn
+Start -->|e| RetrieveRecord
+
+subgraph Intake_and_Assessment [Intake_and_Assessment]
+CheckIn[/CheckIn/]
+VerifyInsurance[VerifyInsurance]
+RetrieveRecord[[RetrieveRecord]]
+History[History]
+Vitals[Vitals]
+RedFlags{RedFlags}
+ReferOut[ReferOut]
+Consent[Consent]
+end
+
+CheckIn --> VerifyInsurance
+VerifyInsurance -->|e| History
+VerifyInsurance -->|e| BillingIssue
+BillingIssue[BillingIssue]
+BillingIssue --> History
+RetrieveRecord --> History
+History --> Vitals
+Vitals --> RedFlags
+RedFlags -->|e| ReferOut
+RedFlags -->|e| Consent
+
+subgraph Examination_and_Treatment [Examination_and_Treatment]
+Exam[Exam]
+Diagnosis[Diagnosis]
+Imaging{Imaging}
+OrderImaging[/OrderImaging/]
+ReviewImaging[[ReviewImaging]]
+Plan[Plan]
+Adjust[Adjust]
+Adjunct[Adjunct]
+Response{Response}
+ModifyPlan[ModifyPlan]
+end
+
+Consent --> Exam
+Exam --> Diagnosis
+Diagnosis --> Imaging
+Imaging -->|e| OrderImaging
+OrderImaging --> ReviewImaging
+ReviewImaging --> Plan
+Imaging -->|e| Plan
+Plan --> Adjust
+Adjust --> Adjunct
+Adjunct --> Response
+Response -->|e| ModifyPlan
+ModifyPlan --> Adjust
+Response -->|e| Education
+
+subgraph Closure_and_Followup [Closure_and_Followup]
+Education[Education]
+Schedule[/Schedule/]
+ProcessPayment[/ProcessPayment/]
+Document[[Document]]
+end
+
+Education --> Schedule
+Schedule --> ProcessPayment
+ProcessPayment -->|e| Document
+ProcessPayment -->|e| BillingDB
+Document --> EHR
+Document --> FollowUp
+Document --> End
+ReferOut --> End
+End --> Empty

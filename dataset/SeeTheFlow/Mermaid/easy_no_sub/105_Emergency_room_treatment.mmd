@@ -1,0 +1,52 @@
+flowchart TD
+A([Patient arrives at emergency entrance])
+B[/Collect initial patient information/]
+C[Register patient in system]
+D[(Electronic Health Record)]
+E{Is the condition life threatening?}
+F[Activate trauma protocol immediately]
+G[[Perform rapid clinical assessment]]
+H[/Record vital signs/]
+I{Are vital signs unstable?}
+J[Transfer patient to resuscitation room]
+K[Stabilize airway, breathing, circulation]
+L[Order diagnostics]
+M[/Collect blood samples and imaging requests/]
+N[(Laboratory and Imaging Systems)]
+O{Do results indicate critical findings?}
+P[Initiate emergency treatment plan]
+Q[Consult specialist team]
+R[Provide medications and procedures]
+S{Is patient stable for disposition?}
+T[Prepare admission documentation]
+U[Discharge patient with instructions]
+V([Treatment completed])
+W([ ])
+
+A -- Arrival --> B
+B --> C
+C -- Record stored --> D
+C --> E
+E -- Yes --> F
+E -- No --> G
+F --> G
+G --> H
+H --> I
+I -- Yes --> J
+I -- No --> L
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Results ready --> O
+O -- Yes --> P
+O -- No --> Q
+P -- Approved --> R
+Q -- Consultation complete --> R
+R --> S
+S -- Admit --> T
+S --> K
+S -- Discharge --> U
+T --> V
+U -- Discharged --> V
+V --> W

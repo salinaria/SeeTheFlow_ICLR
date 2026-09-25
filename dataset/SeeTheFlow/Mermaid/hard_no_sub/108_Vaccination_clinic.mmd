@@ -1,0 +1,87 @@
+flowchart TD
+    A([Vaccination Clinic Opens])
+    B([ ])
+    C[Patient arrives at clinic reception]
+    D[/Collect ID and appointment details/]
+    E{Valid appointment?}
+    F[Provide walk-in registration form]
+    G[Confirm scheduled appointment]
+    H[/Enter patient data into system/]
+    I[(Patient Records Database)]
+    J{Existing patient record found?}
+    K[Create new patient profile]
+    L[Update existing patient profile]
+    M[[Verify insurance eligibility]]
+    N{Insurance valid?}
+    O[/Collect payment or copay/]
+    P[Mark insurance as approved]
+    Q[Direct patient to waiting area]
+    R[Patient waits for nurse call]
+    S[[Clinical assessment procedure]]
+    T{Any contraindications?}
+    U[Defer vaccination and explain reasons]
+    V[Obtain informed consent signature]
+    W[/Record consent in system/]
+    X[(Consent Records Database)]
+    Y[Prepare vaccine dose]
+    Z[[Cold chain verification]]
+    AA{Temperature within range?}
+    AB[Discard compromised vaccine]
+    AC[Retrieve new vaccine vial]
+    AD[Administer vaccine to patient]
+    AE[/Document vaccine details/]
+    AF[(Immunization Registry)]
+    AG[Provide vaccination card]
+    AH[Observe patient for adverse reactions]
+    AI{Adverse reaction observed?}
+    AJ[Initiate emergency response protocol]
+    AK[[Emergency care procedure]]
+    AL[Stabilize patient condition]
+    AM[Discharge patient with aftercare instructions]
+    AN([Vaccination Process Complete])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    E -- Yes --> G
+    F --> H
+    G --> H
+    H --> I
+    I --> J
+    J -- No record --> K
+    J -- Record found --> L
+    K --> M
+    L --> M
+    M --> N
+    N -- No --> O
+    N -- Yes --> P
+    O --> Q
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T -- Yes --> U
+    T -- No --> V
+    U --> AM
+    V --> W
+    W --> X
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA -- No --> AB
+    AB --> AC
+    AC --> Z
+    AA -- Yes --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AH
+    AH --> AI
+    AI -- Yes --> AJ
+    AI -- No --> AM
+    AJ --> AK
+    AK --> AL
+    AL --> AM
+    AM --> AN

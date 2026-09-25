@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+
+TrafficTrigger[/TrafficTrigger/]
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+POSDB[(POSDB)]
+
+Start --> TrafficTrigger
+TrafficTrigger --> EntranceDecision{EntranceDecision}
+EntranceDecision -- Yes --> EnterStore
+EntranceDecision -- No --> ExitEmpty
+ExitEmpty --> End
+
+subgraph Arrival_and_Greeting [Arrival_and_Greeting]
+
+EnterStore[EnterStore]
+AmbientCheck{AmbientCheck}
+OfferGreeting[OfferGreeting]
+BrowseIndependently[BrowseIndependently]
+CaptureProfile[/CaptureProfile/]
+RetrieveProfile[[RetrieveProfile]]
+
+EnterStore --> AmbientCheck
+AmbientCheck -- Positive --> OfferGreeting
+AmbientCheck -- Neutral --> BrowseIndependently
+OfferGreeting --> CaptureProfile
+CaptureProfile --> RetrieveProfile
+RetrieveProfile --> CustomerDB
+BrowseIndependently --> SectionSelect
+
+end
+
+subgraph Product_Exploration [Product_Exploration]
+
+SectionSelect[SectionSelect]
+RecommendItems[[RecommendItems]]
+DisplayOptions[/DisplayOptions/]
+CheckStock{CheckStock}
+QueryInventory[/QueryInventory/]
+TryOn[TryOn]
+FitDecision{FitDecision}
+SuggestAlternatives[SuggestAlternatives]
+AddToCart[AddToCart]
+
+SectionSelect --> RecommendItems
+RecommendItems --> DisplayOptions
+DisplayOptions --> CheckStock
+CheckStock -- No --> QueryInventory
+QueryInventory --> InventoryDB
+InventoryDB --> SuggestAlternatives
+SuggestAlternatives --> DisplayOptions
+CheckStock -- Yes --> TryOn
+TryOn --> FitDecision
+FitDecision -- No --> SuggestAlternatives
+FitDecision -- Yes --> AddToCart
+
+end
+
+subgraph Checkout_Process [Checkout_Process]
+
+ProceedCheckout{ProceedCheckout}
+UpsellOffer[UpsellOffer]
+FinalizeSelection[FinalizeSelection]
+InitiatePOS[[InitiatePOS]]
+PaymentMethod{PaymentMethod}
+CapturePayment[/CapturePayment/]
+PaymentSuccess{PaymentSuccess}
+PrintReceipt[/PrintReceipt/]
+UpdateSales[(UpdateSales)]
+ThankCustomer[ThankCustomer]
+
+AddToCart --> ProceedCheckout
+ProceedCheckout -- Continue shopping --> SectionSelect
+ProceedCheckout -- Proceed --> UpsellOffer
+UpsellOffer --> FinalizeSelection
+FinalizeSelection --> InitiatePOS
+InitiatePOS --> PaymentMethod
+PaymentMethod --> CapturePayment
+CapturePayment --> PaymentSuccess
+PaymentSuccess -- No --> PaymentMethod
+PaymentSuccess -- Yes --> PrintReceipt
+PrintReceipt --> UpdateSales
+UpdateSales --> POSDB
+UpdateSales --> InventoryDB
+PrintReceipt --> ThankCustomer
+
+end
+
+ThankCustomer --> FeedbackRequest[/FeedbackRequest/]
+FeedbackRequest --> End

@@ -1,0 +1,82 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+PatientDB[(PatientDB)]
+ScheduleDB[(ScheduleDB)]
+
+Start --> ContactChoice
+
+subgraph Appointment_Request_Phase
+    ContactChoice{ContactChoice}
+    CallClinic[/CallClinic/]
+    OnlinePortal[/OnlinePortal/]
+    ProvideInfo[ProvideInfo]
+    CheckPatient[[CheckPatient]]
+    NewPatient{NewPatient}
+    CreateProfile[CreateProfile]
+end
+
+subgraph Scheduling_and_Confirmation
+    CheckAvailability[[CheckAvailability]]
+    SlotAvailable{SlotAvailable}
+    OfferAlternatives[OfferAlternatives]
+    SelectSlot[SelectSlot]
+    ConfirmAppointment[ConfirmAppointment]
+    UpdateSchedule[UpdateSchedule]
+end
+
+subgraph Visit_and_Follow_Up
+    Arrival[Arrival]
+    CheckIn[/CheckIn/]
+    VerifyInsurance[[VerifyInsurance]]
+    CopayDue{CopayDue}
+    CollectCopay[CollectCopay]
+    Consultation[Consultation]
+    TestsRequired{TestsRequired}
+    OrderTests[OrderTests]
+    PrescribeTreatment[PrescribeTreatment]
+    ScheduleFollowUp{ScheduleFollowUp}
+    BookFollowUp[BookFollowUp]
+end
+
+ContactChoice -- Phone --> CallClinic
+ContactChoice -- Online --> OnlinePortal
+CallClinic --> ProvideInfo
+OnlinePortal --> ProvideInfo
+ProvideInfo --> CheckPatient
+CheckPatient --> PatientDB
+CheckPatient --> NewPatient
+NewPatient -- No --> CheckAvailability
+NewPatient -- Yes --> CreateProfile
+CreateProfile --> PatientDB
+CreateProfile --> CheckAvailability
+
+CheckAvailability --> ScheduleDB
+CheckAvailability --> SlotAvailable
+SlotAvailable -- No --> OfferAlternatives
+OfferAlternatives --> SelectSlot
+SlotAvailable -- Yes --> SelectSlot
+SelectSlot --> UpdateSchedule
+UpdateSchedule --> ScheduleDB
+UpdateSchedule --> ConfirmAppointment
+ConfirmAppointment --> Arrival
+
+Arrival --> CheckIn
+CheckIn --> VerifyInsurance
+VerifyInsurance --> CopayDue
+CopayDue -- Yes --> CollectCopay
+CopayDue -- No --> Consultation
+CollectCopay --> Consultation
+Consultation --> TestsRequired
+TestsRequired -- Yes --> OrderTests
+TestsRequired -- No --> PrescribeTreatment
+OrderTests --> PrescribeTreatment
+PrescribeTreatment --> ScheduleFollowUp
+ScheduleFollowUp -- Yes --> BookFollowUp
+ScheduleFollowUp -- No --> End
+BookFollowUp --> End
+
+End --> Void

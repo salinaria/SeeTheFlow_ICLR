@@ -1,0 +1,105 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+StatsDB[(StatsDB)]
+FanExit[/FanExit/]
+ArchiveDB[(ArchiveDB)]
+
+Start --> GateOpen
+Start --> WeatherCheck
+WeatherCheck{WeatherCheck}
+WeatherCheck -- No --> DelayGame
+WeatherCheck -- Yes --> GateOpen
+
+DelayGame[DelayGame]
+DelayGame --> End
+
+GateOpen[GateOpen]
+GateOpen --> TicketScan
+TicketScan[/TicketScan/]
+TicketScan --> FanSeating
+FanSeating[FanSeating]
+FanSeating --> Transition
+
+Transition --> PreGameMeeting
+
+subgraph PreGame Phase
+PreGameMeeting[PreGameMeeting]
+LineupCard[/LineupCard/]
+NationalAnthem[NationalAnthem]
+WarmUp[WarmUp]
+FieldPrep[[FieldPrep]]
+CoinCheck{CoinCheck}
+FixIssues[FixIssues]
+FirstPitchSignal[FirstPitchSignal]
+
+PreGameMeeting --> LineupCard
+LineupCard --> NationalAnthem
+NationalAnthem --> WarmUp
+WarmUp --> FieldPrep
+FieldPrep --> CoinCheck
+CoinCheck -- No --> FixIssues
+FixIssues --> FieldPrep
+CoinCheck -- Yes --> FirstPitchSignal
+end
+
+FirstPitchSignal --> StartGame
+
+subgraph Regulation Innings
+StartGame[StartGame]
+HalfInningStart[HalfInningStart]
+PitchSequence[[PitchSequence]]
+BallInPlay{BallInPlay}
+ProcessHit[ProcessHit]
+ProcessOut[ProcessOut]
+WalkEvent[WalkEvent]
+Strikeout[Strikeout]
+RunScore[/RunScore/]
+ThreeOuts{ThreeOuts}
+SwitchSides[SwitchSides]
+InningComplete{InningComplete}
+
+StartGame --> HalfInningStart
+HalfInningStart --> PitchSequence
+PitchSequence --> BallInPlay
+BallInPlay -- Yes --> ProcessHit
+BallInPlay -- No --> Strikeout
+Strikeout --> ThreeOuts
+ProcessHit --> RunScore
+RunScore --> ThreeOuts
+BallInPlay -- Walk --> WalkEvent
+WalkEvent --> ThreeOuts
+ThreeOuts -- No --> PitchSequence
+ThreeOuts -- Yes --> SwitchSides
+SwitchSides --> InningComplete
+InningComplete -- No --> HalfInningStart
+end
+
+InningComplete -- Yes --> CheckTie
+
+subgraph Extra Innings
+CheckTie{CheckTie}
+StartExtra[StartExtra]
+RepeatInning[[RepeatInning]]
+ExtraWin{ExtraWin}
+
+CheckTie -- Yes --> StartExtra
+StartExtra --> RepeatInning
+RepeatInning --> ExtraWin
+ExtraWin -- No --> RepeatInning
+end
+
+CheckTie -- No --> DeclareWinner
+ExtraWin -- Yes --> DeclareWinner
+
+DeclareWinner[DeclareWinner]
+DeclareWinner --> RecordStats
+RecordStats[/RecordStats/]
+RecordStats --> StatsDB
+StatsDB --> ArchiveDB
+RecordStats --> AnnounceResult
+AnnounceResult[AnnounceResult]
+AnnounceResult --> FanExit
+FanExit --> End

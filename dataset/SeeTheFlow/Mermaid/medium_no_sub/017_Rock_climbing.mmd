@@ -1,0 +1,81 @@
+flowchart TD
+A([Start Climbing Journey])
+B[/Collect climber profile and goals/]
+C[Assess physical fitness and experience]
+D{Is climber medically fit?}
+E[Obtain medical clearance]
+F[(Medical Records)]
+G[Select climbing discipline]
+H{Indoor or Outdoor?}
+I[Choose climbing gym]
+J[Research outdoor crag]
+K[/Check weather forecast/]
+L{Weather safe?}
+M[Reschedule climbing day]
+N[Inspect climbing gear thoroughly]
+O[(Gear Inventory)]
+P{Gear in good condition?}
+Q[Replace or repair equipment]
+R[[Conduct safety briefing]]
+S[Warm up and stretch muscles]
+T{Belay partner assigned?}
+U[Assign certified belayer]
+V[Put on harness and helmet]
+W[/Tie proper climbing knot/]
+X{Knot secure?}
+Y[Retie knot correctly]
+Z[Begin climbing route]
+AA{Reach next anchor?}
+AB[Clip quickdraw and rope]
+AC[Continue ascent carefully]
+AD{Reached top?}
+AE[Secure anchor and prepare descent]
+AF[Lower climber safely]
+AG[Log climb performance]
+AH[(Climb Log Database)]
+AI([Climb Completed])
+AJ([ ])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> G
+D -- Yes --> G
+G --> H
+H -- Indoor --> I
+H -- Outdoor --> J
+J --> K
+K --> L
+L -- No --> M
+M --> AJ
+L -- Yes --> N
+I --> N
+N --> O
+O --> P
+P -- No --> Q
+Q --> N
+P -- Yes --> R
+R --> S
+S --> T
+T -- No --> U
+U --> V
+T -- Yes --> V
+V --> W
+W --> X
+X -- No --> Y
+Y --> W
+X -- Yes --> Z
+Z --> AA
+AA -- Yes --> AB
+AB --> AC
+AA -- No --> AC
+AC --> AD
+AD -- No --> AA
+AD -- Yes --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI --> AJ

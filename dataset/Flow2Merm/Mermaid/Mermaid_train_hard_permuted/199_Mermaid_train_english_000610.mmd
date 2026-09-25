@@ -1,0 +1,30 @@
+flowchart TD
+    A(["Answer Call"]) --> B["Connect Call"]
+    B --> C[/"Weigh Options"/]
+    C --> D["On Mobile?"]
+    D --> E[/"Recognize Caller?"/]
+    E --> F[/"Press 7 to Decline"/]
+    F --> G{"Charges appear on next telephone bill"}
+    G -->|No| H{"Play dialer's name recording"}
+    H -->|No| I["Caller ID displays <PHONE>"]
+    I --> J["Start"]
+    J --> K[/"End Call Declined"/]
+    K --> L["Call is connected"]
+    L --> M[/"Press 9 to Accept"/]
+    M --> N{"Automated message plays"}
+    N -->|No| O[/"Accept Charges Anyway?"/]
+    N -->|Yes| P[/"Receive Call"/]
+    H -->|Yes| Q["Message detailing the bill is received"]
+    Q --> R(["Receive premium text message(s) with charge details"])
+    G -->|Yes| S["Receive Charge Information"]
+    S --> T{"Willing to Accept Charges?"}
+    T -->|No| U["Caller ID displays <PHONE>"]
+    U --> V["Start"]
+    V --> W[/"End Call Declined"/]
+    W --> X["Call is connected"]
+    X --> Y[/"Press 9 to Accept"/]
+    Y --> Z{"Automated message plays"}
+    Z -->|No| AA[/"Accept Charges Anyway?"/]
+    Z -->|Yes| AB[/"Receive Call"/]
+    T -->|Yes| AC["Message detailing the bill is received"]
+    AC --> AD(["Receive premium text message(s) with charge details"])

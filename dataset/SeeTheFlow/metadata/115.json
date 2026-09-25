@@ -1,0 +1,72 @@
+{
+  "index": 115,
+  "context": "Prenatal checkup",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nSTART([Prenatal care begins]) \nREG[/Patient registration and insurance verification/]\nHIST[Collect comprehensive medical and obstetric history]\nVITALS[Measure weight, blood pressure, and vital signs]\nRISK{Assess pregnancy risk level}\nROUTINE[Routine prenatal care plan]\nHIGHPLAN[High-risk pregnancy management plan]\nLABORD[Order standard prenatal laboratory tests]\nLABS[[Laboratory processing]]\nLABRES[/Receive and review lab results/]\nABN{Are any results abnormal?}\nTREAT[Initiate treatment or corrective action]\nSPEC[[Specialist referral]]\nEDU[Provide counseling on nutrition, supplements, and lifestyle]\nFOLLOW[Conduct physical examination and fetal assessment]\nSCHED[Schedule next prenatal visit]\nDB[(Update electronic medical record)]\nEND([Visit completed])\nEMPTY([ ])\n\nSTART -- Patient arrives --> REG\nREG --> HIST\nHIST -- History recorded --> VITALS\nVITALS --> RISK\nRISK -- Low risk --> ROUTINE\nRISK -- High risk --> HIGHPLAN\nROUTINE --> LABORD\nHIGHPLAN -- Enhanced protocol --> LABORD\nLABORD -- Samples collected --> LABS\nLABS --> LABRES\nLABRES --> ABN\nABN -- Normal --> EDU\nABN -- Abnormal --> TREAT\nTREAT -- Specialist needed --> SPEC\nSPEC --> FOLLOW\nEDU --> FOLLOW\nFOLLOW -- Next visit planned --> SCHED\nSCHED --> DB\nDB -- Records saved --> END\nEND --> EMPTY",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 20,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Nodes\nA([Prenatal Checkup Begins])\nB([Visit Completed])\nC[(Electronic Health Record Database)]\nD[/Patient arrives at clinic/]\nE([ ])\n\nA --> D\nD --> F\n\nsubgraph Registration and Intake\nF[Verify patient identity]\nG[/Collect insurance and consent forms/]\nH{Is patient new?}\nI[Create new patient record]\nJ[Retrieve existing record]\nK[[Update demographic information]]\n\nF --> G\nG --> H\nH -- Yes --> I\nH -- No --> J\nI --> K\nJ --> K\nend\n\nK --> C\nC --> L\n\nsubgraph Clinical Assessment\nL[Measure vital signs]\nM[/Record weight and blood pressure/]\nN[Review medical and obstetric history]\nO{Any high risk factors?}\nP[[Initiate high risk protocol]]\nQ[Routine prenatal assessment]\nR[/Document symptoms and concerns/]\n\nL --> M\nM --> N\nN --> O\nO -- Yes --> P\nO -- No --> Q\nP --> R\nQ --> R\nend\n\nR --> S\n\nsubgraph Diagnostics and Counseling\nS{Gestational age appropriate for tests?}\nT[/Order laboratory tests/]\nU[/Perform ultrasound scan/]\nV[[Provide prenatal counseling]]\nW[Discuss nutrition and supplements]\nX[Schedule follow up visit]\n\nS -- Yes --> T\nS -- No --> V\nT --> U\nU --> V\nV --> W\nW --> X\nend\n\nX --> C\nX -- Appointment confirmed --> B\nB --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Prenatal Checkup Begins])\nB[/Patient arrives at clinic/]\nC[Verify patient identity and appointment details]\nD{Existing patient record available?}\nE[(Electronic Health Record Database)]\nF[Create new patient profile]\nG[Update demographic information]\nH[/Collect vital signs/]\nI[Measure blood pressure, weight, and temperature]\nJ{Vital signs within normal range?}\nK[Alert obstetric provider immediately]\nL[Review medical and obstetric history]\nM{High-risk pregnancy factors identified?}\nN[Flag as high-risk pregnancy]\nO[[Comprehensive Risk Assessment]]\nP[Perform physical examination]\nQ[Assess fetal growth and position]\nR[/Request laboratory tests/]\nS[(Laboratory Information System)]\nT{Lab results abnormal?}\nU[Notify provider of abnormal findings]\nV[Provide routine prenatal counseling]\nW[Discuss nutrition, supplements, and lifestyle]\nX[Administer required immunizations]\nY{Gestational age appropriate for ultrasound?}\nZ[[Ultrasound Examination]]\nAA[/Document findings in EHR/]\nAB[(Clinical Documentation Database)]\nAC[Schedule next prenatal visit]\nAD{Any urgent complications detected?}\nAE[Arrange hospital admission]\nAF([Prenatal Checkup Completed])\nAG([ ])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> F\nF --> G\nE --> G\nG --> H\nH --> I\nI --> J\nJ -- No --> K\nJ -- Yes --> L\nK --> L\nL --> M\nM -- Yes --> N\nM -- No --> P\nN --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> V\nU --> V\nV --> W\nW --> X\nX --> Y\nY -- Yes --> Z\nY -- No --> AA\nZ --> AA\nAA --> AB\nAB --> AD\nAD -- Yes --> AE\nAD -- No --> AC\nAE --> AG\nAC --> AF\nAF --> AG",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 38,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nA([Prenatal Checkup Begins])\nZ([ ])\nDB1[(Electronic Health Record)]\nDB2[(Laboratory Information System)]\nEND([Visit Completed and Follow-Up Scheduled])\n\nA --> B[/Patient arrives and checks in/]\nB --> C[Verify patient identity]\nC --> D{Existing patient record?}\nD -- Yes --> E[Retrieve medical history]\nD -- No --> F[Create new patient profile]\nE --> DB1\nF --> DB1\nDB1 --> G[Update demographic information]\n\nsubgraph Intake_and_Assessment [Intake and Initial Assessment]\nH[Measure weight and height]\nI[Measure blood pressure]\nJ[Record vital signs]\nK[/Collect urine sample/]\nL{Any abnormal vital signs?}\nM[Notify obstetric provider]\nN[Document findings in chart]\nend\n\nG --> H\nH --> I\nI --> J\nJ --> L\nL -- Yes --> M\nL -- No --> N\nM --> N\nN --> K\nK --> DB2\n\nsubgraph Clinical_Evaluation [Clinical Evaluation]\nO[[Comprehensive obstetric examination]]\nP[Assess fetal heart rate]\nQ[Measure fundal height]\nR{Gestational age appropriate?}\nS[Order ultrasound scan]\nT[Review current medications]\nU{Risk factors identified?}\nV[Develop risk management plan]\nend\n\nK --> O\nO --> P\nP --> Q\nQ --> R\nR -- No --> S\nR -- Yes --> T\nS --> DB2\nT --> U\nU -- Yes --> V\nU -- No --> W[Continue routine monitoring]\nV --> W\n\nsubgraph Counseling_and_Tests [Counseling and Diagnostic Tests]\nX[/Provide prenatal education/]\nY[Discuss nutrition and supplements]\nAA[Order routine blood tests]\nAB{Lab results normal?}\nAC[Initiate treatment protocol]\nAD[Schedule specialist referral]\nend\n\nW --> X\nX --> Y\nY --> AA\nAA --> DB2\nDB2 --> AB\nAB -- No --> AC\nAB -- Yes --> AE[Document normal results]\nAC --> AD\nAE --> AF[[Update care plan]]\nAD --> AF\nAF --> DB1\n\nDB1 --> AG[Summarize visit findings]\nAG --> AH[/Provide follow-up instructions/]\nAH --> Z\nZ --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 43,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Prenatal Care Begins])\nB[/Patient schedules prenatal appointment/]\nC[Register patient demographics]\nD[(Electronic Medical Record)]\nE{Is this the first prenatal visit?}\nF[Review medical and surgical history in detail]\nG[Update interim history since last visit]\nH[/Collect insurance and consent forms/]\nI[[Verify insurance eligibility]]\nJ{Insurance valid?}\nK[Provide financial counseling]\nL([ ])\nM[Measure weight and height]\nN[Calculate BMI]\nO[Record vital signs]\nP{Blood pressure elevated?}\nQ[Initiate hypertension protocol]\nR[Obtain urine sample]\nS[/Perform urine dipstick test/]\nT{Protein or glucose detected?}\nU[Order laboratory investigations]\nV[(Laboratory Information System)]\nW[Draw blood samples]\nX[/Send specimens to laboratory/]\nY{Abnormal lab results?}\nZ[Notify obstetric provider]\nAA[[Conduct obstetric physical examination]]\nAB[Assess gestational age]\nAC{Gestational age confirmed?}\nAD[Adjust estimated due date]\nAE[Provide prenatal education and counseling]\nAF[/Discuss nutrition, supplements, and lifestyle/]\nAG{High-risk pregnancy identified?}\nAH[[Refer to maternal fetal medicine specialist]]\nAI[(Referral Registry)]\nAJ[Administer recommended vaccinations]\nAK{Ultrasound required today?}\nAL[[Perform obstetric ultrasound]]\nAM[/Document fetal heart rate/]\nAN{Fetal heart rate normal?}\nAO[Initiate fetal assessment protocol]\nAP[Update care plan]\nAQ[/Schedule next appointment/]\nAR[(Appointment System)]\nAS[Provide patient with visit summary]\nAT([Prenatal Visit Completed])\n\nA --> B\nB --> C\nC --> D\nC --> H\nH --> I\nI --> J\nJ -- Yes --> M\nJ -- No --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nQ --> R\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> F\nU --> W\nW --> X\nX --> V\nV --> Y\nY -- Abnormal --> Z\nY -- Normal --> F\nZ --> AA\nF --> AA\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAC -- Yes --> AE\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- Yes --> AH\nAG -- No --> AJ\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK -- Yes --> AL\nAK -- No --> AM\nAL --> AM\nAM --> AN\nAN -- No --> AO\nAN -- Yes --> AP\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Prenatal Checkup Begins])\nEnd([Visit Completed])\nFollowUp([Schedule Next Appointment])\nExit([ ])\n\nEHR[(Electronic Health Record Database)]\nLabDB[(Laboratory Database)]\nAlertSystem[[Clinical Alert Engine]]\n\nStart --> IntakeForm\nStart --> EHR\n\nIntakeForm[/Patient provides identification and insurance information/]\nVerifyIdentity[Verify patient identity]\nConsent[/Obtain informed consent/]\n\nIntakeForm --> VerifyIdentity\nVerifyIdentity -- Confirmed --> Consent\nVerifyIdentity -- Not matched --> AlertSystem\nConsent --> OpenChart\n\nOpenChart[Open patient chart]\nOpenChart --> EHR\n\nsubgraph Reception_and_Triage\nTriageStart([Triage Initiated])\nCollectVitals[Measure blood pressure, pulse, weight]\nRecordVitals[/Enter vital signs into system/]\nAssessGestAge[Calculate gestational age]\nUpdateHistory[Review medical and obstetric history]\nRiskScreen{Any high-risk factors identified?}\nFlagHighRisk[Flag as high-risk pregnancy]\nRoutineTrack[Continue routine prenatal pathway]\nTriageEnd([Triage Complete])\n\nTriageStart --> CollectVitals\nCollectVitals --> RecordVitals\nRecordVitals --> AssessGestAge\nAssessGestAge --> UpdateHistory\nUpdateHistory --> RiskScreen\nRiskScreen -- Yes --> FlagHighRisk\nRiskScreen -- No --> RoutineTrack\nFlagHighRisk --> TriageEnd\nRoutineTrack --> TriageEnd\nend\n\nOpenChart --> TriageStart\nTriageEnd --> ProviderReview\n\nsubgraph Clinical_Assessment\nProviderReview[Provider reviews chart and vitals]\nDiscussSymptoms[Discuss current symptoms]\nPhysicalExam[Perform physical examination]\nFundalHeight[Measure fundal height]\nFetalHeart[Check fetal heart rate]\nOrderLabs{Are laboratory tests due?}\nOrderLabTests[Order routine blood and urine tests]\nNoLabs[No laboratory tests required]\nUltrasoundCheck{Is ultrasound indicated?}\nOrderUltrasound[Schedule obstetric ultrasound]\nNoUltrasound[Continue without imaging]\nAssessResults{Any abnormal findings?}\nManageNormal[Proceed with standard care plan]\nManageAbnormal[[Initiate high-risk management protocol]]\nClinicalEnd([Clinical Assessment Complete])\n\nProviderReview --> DiscussSymptoms\nDiscussSymptoms --> PhysicalExam\nPhysicalExam --> FundalHeight\nFundalHeight --> FetalHeart\nFetalHeart --> OrderLabs\nOrderLabs -- Yes --> OrderLabTests\nOrderLabs -- No --> NoLabs\nOrderLabTests --> LabDB\nNoLabs --> UltrasoundCheck\nOrderLabTests --> UltrasoundCheck\nUltrasoundCheck -- Yes --> OrderUltrasound\nUltrasoundCheck -- No --> NoUltrasound\nOrderUltrasound --> AssessResults\nNoUltrasound --> AssessResults\nAssessResults -- Normal --> ManageNormal\nAssessResults -- Abnormal --> ManageAbnormal\nManageNormal --> ClinicalEnd\nManageAbnormal --> AlertSystem\nManageAbnormal --> ClinicalEnd\nend\n\nClinicalEnd --> EducationStart\n\nsubgraph Education_and_Planning\nEducationStart([Patient Counseling])\nNutritionAdvice[Provide nutritional guidance]\nSupplements[Prescribe prenatal vitamins]\nBirthPlan[Discuss birth plan preferences]\nWarningSigns[Explain warning signs and when to seek care]\nImmunizationCheck{Vaccinations up to date?}\nAdministerVaccine[Administer recommended vaccines]\nSkipVaccine[No vaccination needed]\nPlanFollowUp[Define follow-up interval]\nEducationEnd([Education Complete])\n\nEducationStart --> NutritionAdvice\nNutritionAdvice --> Supplements\nSupplements --> BirthPlan\nBirthPlan --> WarningSigns\nWarningSigns --> ImmunizationCheck\nImmunizationCheck -- No --> AdministerVaccine\nImmunizationCheck -- Yes --> SkipVaccine\nAdministerVaccine --> PlanFollowUp\nSkipVaccine --> PlanFollowUp\nPlanFollowUp --> EducationEnd\nend\n\nEducationEnd --> FollowUp\nFollowUp -- Appointment confirmed --> End\nFollowUp -- Patient declines scheduling --> Exit\n\nAlertSystem --> ProviderReview\nEHR --> ProviderReview\nLabDB --> AssessResults",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 54,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

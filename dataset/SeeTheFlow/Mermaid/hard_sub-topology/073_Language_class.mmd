@@ -1,0 +1,126 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Break([Break])
+LMS[(LMS)]
+ContentDB[(ContentDB)]
+AttendanceDB[(AttendanceDB)]
+ReportDB[(ReportDB)]
+
+Start --> Break
+Break --> A1
+
+%% Planning and Preparation Subgraph
+subgraph Planning and Preparation
+A1[A1]
+A2[A2]
+A3[A3]
+A4[/A4/]
+A5[[A5]]
+A6[A6]
+A7{A7}
+A8[A8]
+A9[A9]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -->|e| ContentDB
+ContentDB --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A4
+A7 -- Yes --> A9
+end
+
+A9 -->|e| B1
+
+%% Classroom Delivery Subgraph
+subgraph Classroom Delivery
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[[B6]]
+B7[B7]
+B8{B8}
+B9[B9]
+B10[B10]
+B11[B11]
+B12[/B12/]
+
+B1 --> B2
+B2 -->|e| AttendanceDB
+AttendanceDB --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B9 --> B7
+B8 -- Yes --> B10
+B10 --> B11
+B11 --> B12
+end
+
+B12 -->|e| C1
+
+%% Practice and Assessment Subgraph
+subgraph Practice and Assessment
+C1[C1]
+C2[C2]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[/C6/]
+C7[[C7]]
+C8{C8}
+C9[C9]
+C10[C10]
+C11[C11]
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C2
+C3 -- Yes --> C5
+C5 --> C6
+C6 -->|e| LMS
+LMS --> C7
+C7 --> C8
+C8 -- No --> C9
+C9 --> C5
+C8 -- Yes --> C10
+C10 -->|e| ReportDB
+ReportDB --> C11
+end
+
+C11 -->|e| D1
+
+%% Closing Phase Subgraph
+subgraph Closing and Reflection
+D1[D1]
+D2[D2]
+D3[D3]
+D4[/D4/]
+D5{D5}
+D6[D6]
+D7[D7]
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -->|e| LMS
+LMS --> D5
+D5 -- Yes --> D6
+D5 -- No --> D7
+D6 --> D7
+end
+
+D7 --> End

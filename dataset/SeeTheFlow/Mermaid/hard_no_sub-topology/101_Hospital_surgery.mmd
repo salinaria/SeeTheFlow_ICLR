@@ -1,0 +1,106 @@
+flowchart TD
+Start([Start])
+PatientArrives[/PatientArrives/]
+PreReg[PreReg]
+CheckIn[CheckIn]
+InsuranceVerify[/InsuranceVerify/]
+CoverageValid{CoverageValid}
+UpdateInfo[UpdateInfo]
+ConsentForm[/ConsentForm/]
+ConsentSigned{ConsentSigned}
+PreOpNurseAssess[PreOpNurseAssess]
+Vitals[/Vitals/]
+Allergies[/Allergies/]
+NPOConfirm{NPOConfirm}
+LabsReview[LabsReview]
+LabsDB[(LabsDB)]
+LabsOk{LabsOk}
+AnesthesiaEval[[AnesthesiaEval]]
+ASAClass[ASAClass]
+RiskAcceptable{RiskAcceptable}
+ScheduleOR[ScheduleOR]
+ORReady{ORReady}
+TransportPatient[TransportPatient]
+TimeOut[[TimeOut]]
+SiteConfirmed{SiteConfirmed}
+AnesthesiaInduction[AnesthesiaInduction]
+AirwaySecure{AirwaySecure}
+PositionPatient[PositionPatient]
+SterilePrep[SterilePrep]
+Incision[Incision]
+ProcedurePerform[[ProcedurePerform]]
+Complication{Complication}
+ManageComplication[[ManageComplication]]
+CloseIncision[CloseIncision]
+CountInstruments[/CountInstruments/]
+CountsCorrect{CountsCorrect}
+TransferPACU[TransferPACU]
+PACUMonitor[/PACUMonitor/]
+Stable{Stable}
+PainControl[PainControl]
+DischargeCriteria{DischargeCriteria}
+TransferWard[TransferWard]
+DischargeHome[DischargeHome]
+PostOpInstructions[/PostOpInstructions/]
+BillingProcess[BillingProcess]
+ClaimsSubmit[/ClaimsSubmit/]
+End([End])
+Empty([Empty])
+
+Start --> PatientArrives
+PatientArrives --> PreReg
+PreReg --> CheckIn
+CheckIn --> InsuranceVerify
+InsuranceVerify --> CoverageValid
+CoverageValid -- Yes --> ConsentForm
+CoverageValid -- No --> UpdateInfo
+UpdateInfo --> ConsentForm
+ConsentForm --> ConsentSigned
+ConsentSigned -- Yes --> PreOpNurseAssess
+ConsentSigned -- No --> Empty
+PreOpNurseAssess --> Vitals
+Vitals --> Allergies
+Allergies --> NPOConfirm
+NPOConfirm -- Yes --> LabsReview
+NPOConfirm -- No --> Empty
+LabsReview --> LabsDB
+LabsDB --> LabsOk
+LabsOk -- Acceptable --> AnesthesiaEval
+LabsOk -- Abnormal --> ManageComplication
+AnesthesiaEval --> ASAClass
+ASAClass --> RiskAcceptable
+RiskAcceptable -- Yes --> ScheduleOR
+RiskAcceptable -- No --> Empty
+ScheduleOR --> ORReady
+ORReady -- Ready --> TransportPatient
+ORReady -- Delayed --> ScheduleOR
+TransportPatient --> TimeOut
+TimeOut --> SiteConfirmed
+SiteConfirmed -- Confirmed --> AnesthesiaInduction
+SiteConfirmed -- Mismatch --> Empty
+AnesthesiaInduction --> AirwaySecure
+AirwaySecure -- Secured --> PositionPatient
+AirwaySecure -- Failed --> ManageComplication
+PositionPatient --> SterilePrep
+SterilePrep --> Incision
+Incision --> ProcedurePerform
+ProcedurePerform --> Complication
+Complication -- Yes --> ManageComplication
+Complication -- No --> CloseIncision
+ManageComplication --> CloseIncision
+CloseIncision --> CountInstruments
+CountInstruments --> CountsCorrect
+CountsCorrect -- Correct --> TransferPACU
+CountsCorrect -- Incorrect --> ManageComplication
+TransferPACU --> PACUMonitor
+PACUMonitor --> Stable
+Stable -- Stable --> PainControl
+Stable -- Unstable --> ManageComplication
+PainControl --> DischargeCriteria
+DischargeCriteria -- Meets criteria --> DischargeHome
+DischargeCriteria -- Requires admission --> TransferWard
+TransferWard --> BillingProcess
+DischargeHome --> PostOpInstructions
+PostOpInstructions --> BillingProcess
+BillingProcess --> ClaimsSubmit
+ClaimsSubmit --> End

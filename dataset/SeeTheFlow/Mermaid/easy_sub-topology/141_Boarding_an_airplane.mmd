@@ -1,0 +1,73 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+PassengerDB[(PassengerDB)]
+
+Start --> CheckInDecision
+
+subgraph Check_In_Phase [Check_In_Phase]
+    CheckInDecision{CheckInDecision}
+    OnlineCheck[/OnlineCheck/]
+    CounterCheck[CounterCheck]
+    IssuePass[[IssuePass]]
+    BagDecision{BagDecision}
+    BagDrop[BagDrop]
+    BaggageTag[/BaggageTag/]
+end
+
+subgraph Security_Phase [Security_Phase]
+    SecurityQueue[SecurityQueue]
+    IDCheck[/IDCheck/]
+    SecurityScan[SecurityScan]
+    ScanDecision{ScanDecision}
+    SecondaryScreen[[SecondaryScreen]]
+    ClearedSecurity[ClearedSecurity]
+end
+
+subgraph Boarding_Phase [Boarding_Phase]
+    LocateGate[LocateGate]
+    GateInfo[/GateInfo/]
+    BoardingCall{BoardingCall}
+    LineUp[LineUp]
+    GateScan[[GateScan]]
+    FinalApproval{FinalApproval}
+    JetBridge[JetBridge]
+    FindSeat[FindSeat]
+    StowLuggage[StowLuggage]
+    Seatbelt[Seatbelt]
+end
+
+Start --> CheckInDecision
+CheckInDecision -- Yes --> OnlineCheck
+CheckInDecision -- No --> CounterCheck
+OnlineCheck --> BagDecision
+CounterCheck --> IssuePass
+IssuePass --> PassengerDB
+PassengerDB --> BagDecision
+BagDecision -- Yes --> BagDrop
+BagDecision -- No --> SecurityQueue
+BagDrop --> BaggageTag
+BaggageTag --> SecurityQueue
+SecurityQueue --> IDCheck
+IDCheck --> SecurityScan
+SecurityScan --> ScanDecision
+ScanDecision -- Yes --> SecondaryScreen
+ScanDecision -- No --> ClearedSecurity
+SecondaryScreen --> ClearedSecurity
+ClearedSecurity --> LocateGate
+LocateGate --> GateInfo
+GateInfo --> BoardingCall
+BoardingCall -- Yes --> LineUp
+BoardingCall -- Wait --> GateInfo
+LineUp --> GateScan
+GateScan --> FinalApproval
+FinalApproval -- Approved --> JetBridge
+FinalApproval -- Denied --> CounterCheck
+JetBridge --> FindSeat
+FindSeat --> StowLuggage
+StowLuggage --> Seatbelt
+Seatbelt --> End
+End --> Empty

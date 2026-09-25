@@ -1,0 +1,41 @@
+flowchart TD
+    A(["Receive verification code"]) --> B["Tap 'Contacts' tab"]
+    B --> C{"Device Platform"}
+    C -->|"Android"| D["Empty chat page displayed"]
+    D --> E["WhatsApp begins downloading"]
+    C -->|"Yes"| F["Customize WhatsApp Profile"]
+    F --> E
+    E --> G["Identify App Store"]
+    G --> H["Error, prompt to re-enter code"]
+    H --> I["Tap 'Get' then 'Install'"]
+    I --> J{"Install WhatsApp from App Store"}
+    J -->|"iOS"| K["Contact is connected?"]
+    J -->|"No"| L["End"]
+    K --> M["Use iOS App Store"]
+    L --> M
+    M --> N["List of contacts displayed"]
+    N --> O["Verification code correct?"]
+    O --> P["Type message or add photo"]
+    P --> Q["Contact receives message"]
+    Q --> R["Access WhatsApp chat interface"]
+    R --> S{"All contacts listed"}
+    S -->|"Android"| T["Profile customization complete"]
+    S -->|"Yes"| U["Open WhatsApp"]
+    U --> P
+    T --> V["Enter phone number"]
+    V --> W["Agree to Terms and Conditions"]
+    W --> X["Select a contact"]
+    X --> Y["Enter verification code"]
+    Y --> Z["Tap 'Install'"]
+    Z --> AA["Smartphone is Android?"]
+    AA --> AB["Message pending delivery"]
+    AB --> AC["Enter 'WhatsApp' into search field"]
+    AC --> AD["Tap message icon"]
+    AD --> AE["Start"]
+    AE --> AF["Use Google Play Store"]
+    AF --> AG["'WhatsApp' app appears in search results"]
+    AG --> AH{"Redirected to account creation page"}
+    AH -->|"Android"| AI["Chat window opens"]
+    AI --> AJ(["Tap 'Send'"])
+    AH -->|"Yes"| AK["Select 'WhatsApp' from search results"]
+    AK --> AJ

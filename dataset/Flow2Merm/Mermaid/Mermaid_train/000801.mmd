@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input arr1, arr2, n"/]
+    B --> C["Set i, j to 0"]
+    C --> D["Set m1, m2 to -1"]
+    D --> E["Set count to 0"]
+    E --> F{"count < n + 1?"}
+    F -->|Yes| G["Increment count"]
+    G --> H{"i == n?"}
+    H -->|Yes| I["Set m1 to m2, m2 to arr2[j], break loop"]
+    H -->|No| J{"j == n?"}
+    J -->|Yes| K["Set m1 to m2, m2 to arr1[i], break loop"]
+    J -->|No| L{"arr1[i] <= arr2[j]?"}
+    L -->|Yes| M["Set m1 to m2, m2 to arr1[i], increment i"]
+    L -->|No| N["Set m1 to m2, m2 to arr2[j], increment j"]
+    M --> F
+    N --> F
+    I --> O[/"Calculate median as average of m1 and m2"/]
+    K --> O
+    F -->|No| O
+    O --> P(["End"])

@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([Start])
+StoreDB[(StoreDB)]
+End([End])
+Void([Void])
+
+Start --> EnterStore
+EnterStore[EnterStore] --> SelectItems
+SelectItems[SelectItems] --> CheckSizeTag
+CheckSizeTag{CheckSizeTag}
+CheckSizeTag -- No --> AskAssociate
+CheckSizeTag -- Yes --> ProceedToFitting
+
+AskAssociate[AskAssociate] --> StaffCheckSystem
+StaffCheckSystem[[StaffCheckSystem]] --> StoreDB
+StoreDB -- Stock info --> StaffProvideItem
+StaffProvideItem[StaffProvideItem] --> ProceedToFitting
+
+ProceedToFitting[ProceedToFitting] --> WaitQueue
+WaitQueue{WaitQueue}
+WaitQueue -- No --> StandInLine
+WaitQueue -- Yes --> AssignRoom
+
+StandInLine[StandInLine] --> AssignRoom
+AssignRoom[AssignRoom] --> ReceiveTag
+ReceiveTag[/ReceiveTag/] --> EnterRoom
+
+subgraph Preparation_Phase [Preparation_Phase]
+EnterRoom[EnterRoom] --> CloseCurtain
+CloseCurtain[CloseCurtain] --> HangItems
+HangItems[HangItems] --> Undress
+Undress[Undress] --> TryFirstItem
+TryFirstItem[TryFirstItem] --> MirrorCheck
+MirrorCheck[MirrorCheck] --> ComfortDecision
+ComfortDecision{ComfortDecision}
+ComfortDecision -- No --> RemoveItem
+ComfortDecision -- Yes --> StyleDecision
+RemoveItem[RemoveItem] --> TryNextItem
+TryNextItem[TryNextItem] --> MirrorCheck
+StyleDecision{StyleDecision}
+StyleDecision -- No --> RemoveItem
+StyleDecision -- Yes --> CheckPriceTag
+CheckPriceTag[/CheckPriceTag/] --> PurchaseDecision
+PurchaseDecision{PurchaseDecision}
+end
+
+PurchaseDecision -- Yes --> KeepItem
+PurchaseDecision -- No --> ConsiderExchange
+
+KeepItem[KeepItem] --> TryAdditional
+ConsiderExchange{ConsiderExchange}
+
+ConsiderExchange -- Yes --> RequestNewSize
+ConsiderExchange -- No --> ReturnToRack
+
+RequestNewSize[RequestNewSize] --> StaffRetrieve
+StaffRetrieve[[StaffRetrieve]] --> StoreDB
+StoreDB -- Availability confirmed --> ReceiveNewItem
+ReceiveNewItem[ReceiveNewItem] --> TryNextItem
+
+ReturnToRack[ReturnToRack] --> TryAdditional
+
+TryAdditional{TryAdditional}
+TryAdditional -- Yes --> TryNextItem
+TryAdditional -- No --> GetDressed
+
+subgraph Completion_Phase [Completion_Phase]
+GetDressed[GetDressed] --> GatherItems
+GatherItems[GatherItems] --> ExitRoom
+ExitRoom[ExitRoom] --> ReturnTag
+ReturnTag[/ReturnTag/] --> FinalDecision
+FinalDecision{FinalDecision}
+FinalDecision -- Yes --> GoToCheckout
+FinalDecision -- No --> LeaveItems
+GoToCheckout[GoToCheckout] --> PaymentProcess
+PaymentProcess[[PaymentProcess]] --> End
+LeaveItems[LeaveItems] --> End
+end
+
+End --> Void

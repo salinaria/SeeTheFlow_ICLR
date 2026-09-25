@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+TicketDB[(TicketDB)]
+ScheduleDB[(ScheduleDB)]
+
+Start --> EntranceCheck
+Start -- Needs Information --> InfoDesk
+
+subgraph Passenger_Entry_and_Ticketing [Passenger_Entry_and_Ticketing]
+EntranceCheck[EntranceCheck]
+EntranceCheck --> SecurityDecision{SecurityDecision}
+SecurityDecision -- Yes --> TicketOption
+SecurityDecision -- No --> DenyAccess[DenyAccess]
+
+TicketOption{TicketOption}
+TicketOption -- No --> TicketCounter
+TicketOption -- Yes --> BoardingAreaAccess
+
+TicketCounter[/TicketCounter/]
+TicketCounter --> PaymentProcess[PaymentProcess]
+PaymentProcess -- Approved --> IssueTicket
+PaymentProcess -- Declined --> PaymentRetry[PaymentRetry]
+
+IssueTicket[IssueTicket]
+IssueTicket --> TicketDB
+IssueTicket --> BoardingAreaAccess
+
+InfoDesk[[InfoDesk]]
+InfoDesk --> TicketOption
+end
+
+subgraph Waiting_and_Services [Waiting_and_Services]
+BoardingAreaAccess[BoardingAreaAccess]
+BoardingAreaAccess --> CheckSchedule
+
+CheckSchedule[/CheckSchedule/]
+CheckSchedule --> ScheduleDB
+CheckSchedule --> PlatformDecision{PlatformDecision}
+
+PlatformDecision -- Yes --> MoveToPlatform
+PlatformDecision -- No --> WaitAnnouncement[WaitAnnouncement]
+
+WaitAnnouncement --> CheckSchedule
+
+MoveToPlatform[MoveToPlatform]
+MoveToPlatform --> LuggageCheck
+
+LuggageCheck{LuggageCheck}
+LuggageCheck -- Yes --> LuggagePayment[/LuggagePayment/]
+LuggageCheck -- No --> WaitBoarding
+
+LuggagePayment --> WaitBoarding
+WaitBoarding[WaitBoarding]
+end
+
+subgraph Boarding_and_Departure [Boarding_and_Departure]
+WaitBoarding --> BoardingCall{BoardingCall}
+BoardingCall -- Yes --> ScanTicket
+BoardingCall -- Delayed --> WaitBoarding
+
+ScanTicket[/ScanTicket/]
+ScanTicket --> ValidationProcess[[ValidationProcess]]
+
+ValidationProcess --> ValidationDecision{ValidationDecision}
+ValidationDecision -- Valid --> BoardBus
+ValidationDecision -- Invalid --> ResolveIssue[ResolveIssue]
+
+ResolveIssue --> TicketCounter
+BoardBus[BoardBus]
+BoardBus --> End
+end
+
+DenyAccess --> End
+TicketDB --> ValidationProcess
+ScheduleDB --> InfoDesk
+End --> Empty

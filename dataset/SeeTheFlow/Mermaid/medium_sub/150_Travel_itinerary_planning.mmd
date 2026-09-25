@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Travel planning initiated])
+End([Trip completed])
+Abort([ ])
+
+ProfileDB[(User Profile Database)]
+BookingDB[(Booking Records)]
+ExtAPI[(External Travel APIs)]
+
+Start --> A1
+
+subgraph Research and Requirements
+A1[/Collect traveler preferences and constraints/]
+A2[Define budget range]
+A3[Identify travel dates]
+A4[Select destination options]
+A5{Is destination fixed?}
+A6[Research alternative destinations]
+A7[[Analyze seasonal trends]]
+A8[/Review visa and entry requirements/]
+A9{Visa required?}
+A10[Prepare visa documentation]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A5 -- Yes --> A7
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- Yes --> A10
+A9 -- No --> B1
+A10 --> B1
+
+subgraph Transportation and Accommodation
+B1[Search flights]
+B2[/Compare airline options/]
+B3{Within budget?}
+B4[Adjust travel dates]
+B5[Select preferred flight]
+B6[Search accommodations]
+B7[/Evaluate hotel ratings and reviews/]
+B8{Meets quality standards?}
+B9[Refine hotel search filters]
+B10[Confirm lodging choice]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B4 --> B1
+B3 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B9 --> B6
+B8 -- Yes --> B10
+
+subgraph Itinerary Finalization
+C1[[Design daily activity plan]]
+C2[/Book tours and experiences/]
+C3{Availability confirmed?}
+C4[Select alternative activities]
+C5[Compile final itinerary document]
+C6[/Share itinerary with traveler/]
+C7{Traveler approval received?}
+C8[Revise itinerary details]
+C9[Process payments]
+C10{Payment successful?}
+end
+
+B10 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C2
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C8
+C8 --> C1
+C7 -- Yes --> C9
+C9 --> C10
+C10 -- Failure --> Abort
+C10 -- Success --> End
+
+A1 -- Store data --> ProfileDB
+B5 -- Save reservation --> BookingDB
+C9 -- Record transaction --> BookingDB
+B1 -- Query --> ExtAPI
+B6 -- Query --> ExtAPI

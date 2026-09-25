@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Report Initiated])
+End([Case Closed])
+Void([ ])
+RecordsDB[(Police Records Database)]
+EvidenceDB[(Evidence Repository)]
+ProsecutorOffice[(Prosecutor Case System)]
+
+Start --> IntakeForm
+Void --> Start
+
+subgraph Intake and Registration
+    IntakeForm[/Citizen provides incident details/]
+    VerifyIdentity[Verify complainant identity]
+    JurisdictionCheck{Within jurisdiction?}
+    CreateCase[Create case file]
+    AssignCaseID[Generate case ID]
+end
+
+subgraph Investigation Process
+    AssignOfficer[Assign investigating officer]
+    PlanInvestigation[Develop investigation plan]
+    CollectEvidence[/Collect statements and physical evidence/]
+    LogEvidence[Log evidence into system]
+    AnalyzeFindings[[Forensic analysis subroutine]]
+    SuspectIdentified{Suspect identified?}
+    ArrestDecision{Probable cause established?}
+    ArrestSuspect[Execute arrest procedure]
+end
+
+subgraph Review and Reporting
+    CompileReport[Compile official police report]
+    SupervisorReview[[Supervisor review workflow]]
+    ReportApproved{Report approved?}
+    SubmitProsecutor[/Transmit report to prosecutor/]
+end
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity --> JurisdictionCheck
+JurisdictionCheck -- Yes --> CreateCase
+JurisdictionCheck -- No --> End
+CreateCase --> AssignCaseID
+AssignCaseID --> RecordsDB
+AssignCaseID --> AssignOfficer
+AssignOfficer --> PlanInvestigation
+PlanInvestigation --> CollectEvidence
+CollectEvidence --> LogEvidence
+LogEvidence --> EvidenceDB
+LogEvidence --> AnalyzeFindings
+AnalyzeFindings --> SuspectIdentified
+SuspectIdentified -- Yes --> ArrestDecision
+SuspectIdentified -- No --> CompileReport
+ArrestDecision -- Yes --> ArrestSuspect
+ArrestDecision -- No --> CompileReport
+ArrestSuspect --> CompileReport
+CompileReport --> SupervisorReview
+SupervisorReview --> ReportApproved
+ReportApproved -- Approved --> SubmitProsecutor
+ReportApproved -- Revisions required --> CompileReport
+SubmitProsecutor --> ProsecutorOffice
+SubmitProsecutor --> End

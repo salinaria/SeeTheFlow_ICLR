@@ -1,0 +1,98 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Start])
+End([End])
+Abort([Abort])
+MarketDB[(MarketDB)]
+CreditDB[(CreditDB)]
+
+Start --> BudgetCheck
+End --> ArchiveDocs
+Abort --> End
+
+%% المرحلة 1
+subgraph Planning and Budgeting
+    BudgetCheck[BudgetCheck]
+    SetBudget[SetBudget]
+    LoanPreCheck{LoanPreCheck}
+    CheckCredit[/CheckCredit/]
+    CreditScore[CreditScore]
+    ImproveCredit[ImproveCredit]
+    PreApproval[[PreApproval]]
+    PreApproved{PreApproved}
+end
+
+BudgetCheck --> SetBudget
+SetBudget --> LoanPreCheck
+LoanPreCheck -- Yes --> CheckCredit
+LoanPreCheck -- No --> ResearchStart
+CheckCredit --> CreditDB
+CreditDB --> CreditScore
+CreditScore --> ImproveCredit
+ImproveCredit --> PreApproval
+PreApproval --> PreApproved
+PreApproved -- Approved --> ResearchStart
+PreApproved -- Rejected --> Abort
+
+%% المرحلة 2
+subgraph Research and Selection
+    ResearchStart[ResearchStart]
+    DefineCriteria[DefineCriteria]
+    BrowseListings[/BrowseListings/]
+    CompareModels[CompareModels]
+    Shortlist[Shortlist]
+    DealerContact[/DealerContact/]
+    ScheduleVisit[ScheduleVisit]
+end
+
+ResearchStart --> DefineCriteria
+DefineCriteria --> BrowseListings
+BrowseListings --> MarketDB
+MarketDB --> CompareModels
+CompareModels --> Shortlist
+Shortlist --> DealerContact
+DealerContact --> ScheduleVisit
+
+%% المرحلة 3
+subgraph Evaluation and Negotiation
+    VisitDealer[VisitDealer]
+    InspectCar[InspectCar]
+    TestDrive[[TestDrive]]
+    ConditionOK{ConditionOK}
+    NegotiatePrice[NegotiatePrice]
+    PriceAgreed{PriceAgreed}
+    WalkAway[WalkAway]
+end
+
+ScheduleVisit --> VisitDealer
+VisitDealer --> InspectCar
+InspectCar --> TestDrive
+TestDrive --> ConditionOK
+ConditionOK -- No --> WalkAway
+ConditionOK -- Yes --> NegotiatePrice
+NegotiatePrice --> PriceAgreed
+PriceAgreed -- No --> WalkAway
+WalkAway --> ResearchStart
+PriceAgreed -- Yes --> FinalizeDeal
+
+%% المرحلة 4
+subgraph Finalization and Delivery
+    FinalizeDeal[FinalizeDeal]
+    SignContract[/SignContract/]
+    ArrangePayment[/ArrangePayment/]
+    InsuranceCheck{InsuranceCheck}
+    GetInsurance[[GetInsurance]]
+    RegisterCar[/RegisterCar/]
+    Delivery[Delivery]
+    ArchiveDocs[ArchiveDocs]
+end
+
+FinalizeDeal --> SignContract
+SignContract --> ArrangePayment
+ArrangePayment --> InsuranceCheck
+InsuranceCheck -- No --> GetInsurance
+GetInsurance --> RegisterCar
+InsuranceCheck -- Yes --> RegisterCar
+RegisterCar --> Delivery
+Delivery --> End

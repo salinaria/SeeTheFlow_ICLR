@@ -1,0 +1,72 @@
+{
+  "index": 86,
+  "context": "Writing a report",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start Report Writing])\n    DefinePurpose[Clarify the purpose and objectives of the report]\n    IdentifyAudience[Audience Analysis]\n    ScopeDecision{Is the scope clearly defined?}\n    AdjustScope[Refine scope and boundaries]\n    ResearchData[/Gather relevant information and data/]\n    SourceDB[(Research Repository)]\n    EvaluateSources{Are the sources credible and current?}\n    CollectNotes[Document key findings and references]\n    OutlineReport[Create a structured outline]\n    OutlineApproved{Is the outline approved?}\n    ReviseOutline[Revise outline based on feedback]\n    DraftSections[Draft report sections]\n    DataAnalysis[[Perform Data Analysis]]\n    InsertVisuals[Add charts, tables, and visuals]\n    ReviewDraft{Does the draft meet quality standards?}\n    EditContent[Edit for clarity and coherence]\n    FormatDocument[Apply formatting and style guidelines]\n    ComplianceCheck{Meets compliance requirements?}\n    FinalApproval{Is final approval granted?}\n    PublishReport[/Publish and distribute the report/]\n    ArchiveDB[(Document Archive)]\n    End([Report Completed])\n    Empty([ ])\n\n    Start --> DefinePurpose\n    DefinePurpose -- aligns with goals --> IdentifyAudience\n    IdentifyAudience --> ScopeDecision\n    ScopeDecision -- Too broad --> AdjustScope\n    ScopeDecision -- Appropriate --> ResearchData\n    AdjustScope --> ResearchData\n    ResearchData --> SourceDB\n    SourceDB -- Retrieve records --> EvaluateSources\n    EvaluateSources -- Credible --> CollectNotes\n    EvaluateSources -- Not credible --> ResearchData\n    CollectNotes --> OutlineReport\n    OutlineReport --> OutlineApproved\n    OutlineApproved -- No --> ReviseOutline\n    ReviseOutline --> OutlineReport\n    OutlineApproved -- Yes --> DraftSections\n    DraftSections --> DataAnalysis\n    DataAnalysis -- Insights generated --> InsertVisuals\n    InsertVisuals --> ReviewDraft\n    ReviewDraft -- Major issues --> EditContent\n    ReviewDraft -- Minor issues --> FormatDocument\n    EditContent --> FormatDocument\n    FormatDocument --> ComplianceCheck\n    ComplianceCheck -- Non compliant --> EditContent\n    ComplianceCheck --> FinalApproval\n    FinalApproval -- Approved --> PublishReport\n    FinalApproval -- Rejected --> EditContent\n    PublishReport -- Distribute to stakeholders --> ArchiveDB\n    ArchiveDB --> End\n    End --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 29,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Report Process])\nEnd([Report Published])\nAbort([ ])\nArchive[(Knowledge Repository)]\n\nStart --> Idea\n\nIdea[/Identify report purpose and audience/]\nIdea -->|Brief confirmed| ResearchDB\n\nResearchDB[(Research Sources Database)]\n\nsubgraph Planning Phase\n    A1[Define scope and objectives clearly]\n    A2[Create outline]\n    A3{Scope approved?}\n    A4[Revise scope]\n    A5[/Collect requirements from stakeholders/]\nend\n\nIdea --> A1\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A1\nA3 -- Yes --> A5\nA5 -->|Requirements gathered| ResearchDB\n\nsubgraph Research and Analysis\n    B1[Gather data]\n    B2[/Interview subject matter experts/]\n    B3[Analyze findings]\n    B4{Sufficient evidence?}\n    B5[Request additional data]\nend\n\nResearchDB -->|Use sources| B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB5 --> B1\nB4 -- Yes --> Draft\n\nsubgraph Drafting and Review\n    C1[Write first draft]\n    C2[[Internal Review Process]] \n    C3{Feedback approved?}\n    C4[Revise draft]\n    C5[/Format document according to guidelines/]\nend\n\nDraft[Draft Report]\nB4 -- Approved --> Draft\nDraft --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C1\nC3 -- Yes --> C5\n\nC5 --> QA\nQA{Quality check passed?}\nQA -- No --> C4\nQA -- Yes --> Publish\n\nPublish[Finalize and distribute report]\nPublish -->|Store final version| Archive\nPublish --> End\nQA -- Critical failure --> Abort\nAbort --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Report Process])\n    B[Clarify the purpose of the report]\n    C[Define target audience]\n    D[Identify key objectives]\n    E{Is scope clearly defined?}\n    F[Refine scope and constraints]\n    G[Approve scope statement]\n    H[Collect relevant information sources]\n    I[(External Sources Database)]\n    J[(Internal Data Repository)]\n    K[Conduct detailed research]\n    L{Are sources credible and current?}\n    M[[Validate Sources]]\n    N[/Store research notes/]\n    O[Create structured outline]\n    P{Select appropriate report type?}\n    Q[Choose reporting template]\n    R[Draft main sections]\n    S[Write executive summary]\n    T[Develop charts and visuals]\n    U[Insert citations and references]\n    V{Is content coherent and logical?}\n    W[Revise and reorganize content]\n    X[[Peer Review]]\n    Y{Is feedback sufficient?}\n    Z[Edit grammar and style]\n    AA[[Run Quality Checklist]]\n    AB{Meets compliance standards?}\n    AC[Format document professionally]\n    AD{Final approval granted?}\n    AE[/Submit report to stakeholders/]\n    AF[(Archive Final Report)]\n    AG([End Report Process])\n    AH([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    E -- Yes --> G\n    G --> H\n    H --> I\n    H --> J\n    I -- Retrieve data --> K\n    J -- Retrieve data --> K\n    K --> L\n    L -- No --> M\n    M -- Revalidated --> K\n    L -- Yes --> N\n    N --> O\n    O --> P\n    P -- Standard --> Q\n    P -- Specialized --> Q\n    Q --> R\n    R --> S\n    R --> T\n    S --> U\n    T --> U\n    U --> V\n    V -- No --> W\n    W --> R\n    V -- Yes --> X\n    X --> Y\n    Y -- No --> W\n    Y -- Yes --> Z\n    Z --> AA\n    AA --> AB\n    AB -- No --> W\n    AB -- Yes --> AC\n    AC --> AD\n    AD -- Approved --> AE\n    AD -- Revisions required --> W\n    AE --> AF\n    AF --> AG\n    AG --> AH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Writing Process])\nEnd([Report Approved and Distributed])\nArchive[(Document Repository)]\nTemplateDB[(Template Library)]\nFeedbackDB[(Reviewer Comments Database)]\nTrigger([ ])\n\nStart --> Trigger\nTrigger -->|New assignment| A1\nEnd --> Archive\nFeedbackDB -->|Reference insights| A6\n\nsubgraph Planning Phase\nA1[Clarify report purpose and objectives]\nA2[Identify target audience]\nA3[Define scope and constraints]\nA4{Is the scope realistic?}\nA5[Adjust scope or timeline]\nA6[Create report outline]\nA7[[Consult stakeholders]]\nA8[/Collect initial requirements/]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A3\nA4 -- Yes --> A6\nA6 --> A7\nA7 -->|Input gathered| A8\n\nsubgraph Research Phase\nB1[/Gather data from sources/]\nB2[(Research Database)]\nB3[Validate data accuracy]\nB4{Is data sufficient?}\nB5[Request additional data]\nB6[Organize research materials]\nB7[[Analyze findings]]\nend\n\nA8 --> B1\nB1 --> B2\nB2 -->|Retrieve data| B3\nB3 --> B4\nB4 -- No --> B5\nB5 --> B1\nB4 -- Yes --> B6\nB6 --> B7\n\nsubgraph Drafting Phase\nC1[Draft introduction section]\nC2[Develop main body content]\nC3[Create visuals and charts]\nC4[/Insert citations/]\nC5{Are arguments coherent?}\nC6[Refine structure and flow]\nC7[[Apply formatting standards]]\nC8[/Use approved template/]\nend\n\nB7 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 -- No --> C6\nC6 --> C2\nC5 -- Yes --> C7\nTemplateDB -->|Select format| C8\nC8 --> C7\n\nsubgraph Review and Finalization\nD1[Submit draft for review]\nD2[/Receive reviewer feedback/]\nD3{Major revisions required?}\nD4[Implement major revisions]\nD5[Apply minor edits]\nD6[Proofread for grammar and clarity]\nD7{Quality standards met?}\nD8[[Approve final version]]\nend\n\nC7 --> D1\nD1 --> D2\nD2 --> FeedbackDB\nD2 --> D3\nD3 -- Yes --> D4\nD4 --> C2\nD3 -- No --> D5\nD5 --> D6\nD6 --> D7\nD7 -- No --> D4\nD7 -- Yes --> D8\nD8 -->|Approval granted| End",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 42,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Report Writing]) \nB[Clarify report purpose and objectives] \nC{Is the objective clearly defined?} \nD[Refine scope and expected outcomes] \nE[Identify target audience] \nF{Audience requirements clear?} \nG[Gather audience expectations] \nH[Define report type] \nI[/Collect background information/] \nJ[(Research Database)] \nK[Review relevant literature and data] \nL{Is information sufficient?} \nM[Conduct additional research] \nN[Organize research findings] \nO[[Create report outline]] \nP{Outline approved?} \nQ[Revise structure and flow] \nR[Draft introduction section] \nS[Write methodology or approach] \nT[Develop analysis and discussion] \nU[/Insert tables and figures/] \nV[(Data Repository)] \nW[Draft conclusions and recommendations] \nX{Are conclusions supported by evidence?} \nY[Strengthen arguments with data] \nZ[Compose executive summary] \nAA[Ensure logical transitions between sections] \nAB[Edit for clarity and coherence] \nAC{Grammar and style acceptable?} \nAD[Proofread and correct errors] \nAE[[Perform plagiarism check]] \nAF{Similarity within acceptable range?} \nAG[Revise citations and references] \nAH[/Format document according to guidelines/] \nAI{Formatting compliant?} \nAJ[Adjust layout and references] \nAK[Submit report for review] \nAL{Reviewer feedback received?} \nAM[Incorporate reviewer comments] \nAN{Final approval granted?} \nAO([End Report Writing]) \nAP([ ]) \n\nA --> B\nB --> C\nC -- No --> D\nC -- Yes --> E\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI -- Retrieve data --> J\nJ --> K\nK --> L\nL -- No --> M\nL -- Yes --> N\nM --> I\nN --> O\nO --> P\nP -- No --> Q\nP -- Yes --> R\nQ --> O\nR --> S\nS --> T\nT --> U\nU -- Store visuals --> V\nV --> W\nW --> X\nX -- No --> Y\nX -- Yes --> Z\nY --> T\nZ --> AA\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAC -- Yes --> AE\nAD --> AB\nAE --> AF\nAF -- No --> AG\nAF -- Yes --> AH\nAG --> AE\nAH --> AI\nAI -- No --> AJ\nAI -- Yes --> AK\nAJ --> AH\nAK --> AL\nAL -- No --> AP\nAL -- Yes --> AM\nAM --> AN\nAN -- No --> AM\nAN -- Yes --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Report Request Received])\nEnd([Report Approved and Distributed])\nEmpty([ ])\n\nRepo[(Knowledge Repository)]\nTemplateDB[(Template Library)]\nArchiveDB[(Report Archive)]\n\nStart -->|Trigger| A1\nStart --> Repo\nStart --> TemplateDB\n\nsubgraph Initiation and Planning\nA1[Clarify report purpose and audience]\nA2{Is scope clearly defined?}\nA3[Define scope statement]\nA4[Identify stakeholders]\nA5[/Collect initial requirements/]\nA6[Set timeline and milestones]\nA7[Select report format]\nA8[[Use standard template]]\nA9[Create project outline]\nA10[Risk assessment]\nA11{Risks acceptable?}\nA12[Adjust scope or timeline]\nend\n\nA1 --> A2\nA2 -- No --> A3\nA2 -- Yes --> A4\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 -->|Load template| A9\nA9 --> A10\nA10 --> A11\nA11 -- No --> A12\nA12 --> A6\nA11 -- Yes --> B1\n\nsubgraph Research and Data Collection\nB1[Identify data sources]\nB2[/Request data from stakeholders/]\nB3[Gather quantitative data]\nB4[Conduct interviews]\nB5[Review existing documents]\nB6[(Data Repository)]\nB7[Validate data accuracy]\nB8{Data complete?}\nB9[Request missing information]\nB10[Organize data into categories]\nB11[Analyze trends and insights]\nB12[[Perform statistical analysis]]\nend\n\nRepo --> B5\nB2 --> B6\nB3 --> B6\nB4 --> B6\nB5 --> B6\nB1 --> B2\nB6 --> B7\nB7 --> B8\nB8 -- No --> B9\nB9 --> B2\nB8 -- Yes --> B10\nB10 --> B11\nB11 --> B12\nB12 --> C1\n\nsubgraph Drafting and Structuring\nC1[Draft executive summary]\nC2[Write introduction section]\nC3[Describe methodology]\nC4[Present findings]\nC5[Insert charts and tables]\nC6[/Create visualizations/]\nC7[Develop discussion section]\nC8[Formulate conclusions]\nC9[Provide recommendations]\nC10{Meets objectives?}\nC11[Revise content alignment]\nC12[Ensure logical flow]\nC13[[Run grammar and style check]]\nend\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> C10\nC10 -- No --> C11\nC11 --> C4\nC10 -- Yes --> C12\nC12 --> C13\nC13 --> D1\n\nsubgraph Review and Finalization\nD1[Internal peer review]\nD2{Feedback received?}\nD3[/Collect review comments/]\nD4[Incorporate revisions]\nD5[Quality assurance check]\nD6{Compliance met?}\nD7[Address compliance gaps]\nD8[Finalize formatting]\nD9[[Obtain formal approval]]\nD10{Approved?}\nD11[Make final adjustments]\nend\n\nD1 --> D2\nD2 -- Yes --> D3\nD2 -- No --> D1\nD3 --> D4\nD4 --> D5\nD5 --> D6\nD6 -- No --> D7\nD7 --> D4\nD6 -- Yes --> D8\nD8 --> D9\nD9 --> D10\nD10 -- No --> D11\nD11 --> D4\nD10 -- Yes --> ArchiveDB\n\nArchiveDB -->|Store final version| End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 54,
+        "edges": 61,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,128 @@
+flowchart TD
+
+Start([Start])
+AppointmentRequest[/AppointmentRequest/]
+EmergencyCheck{EmergencyCheck}
+ReferER[ReferER]
+ScheduleVisit[ScheduleVisit]
+PatientDB[(PatientDB)]
+InsuranceDB[(InsuranceDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+FeedbackDB[(FeedbackDB)]
+
+Start --> AppointmentRequest
+AppointmentRequest --> EmergencyCheck
+EmergencyCheck -- Yes --> ReferER
+EmergencyCheck -- No --> ScheduleVisit
+ReferER --> End
+ScheduleVisit --> PatientDB
+ScheduleVisit --> InsuranceDB
+
+subgraph Intake Phase
+CheckIn[CheckIn]
+VerifyIdentity[VerifyIdentity]
+UpdateContact[UpdateContact]
+CollectForms[/CollectForms/]
+ConsentSigned[ConsentSigned]
+InsuranceVerification[[InsuranceVerification]]
+CoverageDecision{CoverageDecision}
+CopayCollect[/CopayCollect/]
+IntakeComplete[IntakeComplete]
+end
+
+ScheduleVisit --> CheckIn
+CheckIn --> VerifyIdentity
+VerifyIdentity --> UpdateContact
+UpdateContact --> CollectForms
+CollectForms --> ConsentSigned
+ConsentSigned --> InsuranceVerification
+InsuranceVerification --> CoverageDecision
+CoverageDecision -- Yes --> CopayCollect
+CoverageDecision -- No --> CopayCollect
+CopayCollect --> IntakeComplete
+InsuranceVerification --> InsuranceDB
+
+subgraph Clinical Assessment
+InitialInterview[InitialInterview]
+ReviewHistory[ReviewHistory]
+PainScale[/PainScale/]
+RedFlags[RedFlags]
+RedFlagDecision{RedFlagDecision}
+OrderImaging[[OrderImaging]]
+ImagingResults[/ImagingResults/]
+PhysicalExam[PhysicalExam]
+ROMTest[ROMTest]
+OrthoTests[OrthoTests]
+NeuroTests[NeuroTests]
+AssessmentSummary[AssessmentSummary]
+DiagnosisDecision{DiagnosisDecision}
+end
+
+IntakeComplete --> InitialInterview
+InitialInterview --> ReviewHistory
+ReviewHistory --> PainScale
+PainScale --> RedFlags
+RedFlags --> RedFlagDecision
+RedFlagDecision -- Yes --> OrderImaging
+OrderImaging --> ImagingResults
+ImagingResults --> DiagnosisDecision
+RedFlagDecision -- No --> PhysicalExam
+PhysicalExam --> ROMTest
+ROMTest --> OrthoTests
+OrthoTests --> NeuroTests
+NeuroTests --> AssessmentSummary
+AssessmentSummary --> DiagnosisDecision
+DiagnosisDecision -- No --> ReferER
+DiagnosisDecision -- Yes --> ExplainFindings
+
+subgraph Treatment and Intervention
+ExplainFindings[ExplainFindings]
+TreatmentPlan[[TreatmentPlan]]
+ConsentTreatment[ConsentTreatment]
+Contraindications[Contraindications]
+ContraDecision{ContraDecision}
+PerformAdjustment[PerformAdjustment]
+SoftTissue[SoftTissue]
+Modalities[Modalities]
+Reassess[Reassess]
+ProgressDecision{ProgressDecision}
+HomeExercises[/HomeExercises/]
+end
+
+ExplainFindings --> TreatmentPlan
+TreatmentPlan --> ConsentTreatment
+ConsentTreatment --> Contraindications
+Contraindications --> ContraDecision
+ContraDecision -- Yes --> TreatmentPlan
+ContraDecision -- No --> PerformAdjustment
+PerformAdjustment --> SoftTissue
+SoftTissue --> Modalities
+Modalities --> Reassess
+Reassess --> ProgressDecision
+ProgressDecision -- Yes --> HomeExercises
+ProgressDecision -- No --> TreatmentPlan
+
+subgraph Billing and Follow-Up
+DocumentVisit[DocumentVisit]
+CodeServices[CodeServices]
+SubmitClaim[/SubmitClaim/]
+PaymentDecision{PaymentDecision}
+CollectPayment[/CollectPayment/]
+ScheduleNext[ScheduleNext]
+ProvideReceipt[/ProvideReceipt/]
+FeedbackRequest[/FeedbackRequest/]
+end
+
+HomeExercises --> DocumentVisit
+DocumentVisit --> CodeServices
+CodeServices --> SubmitClaim
+SubmitClaim --> PaymentDecision
+PaymentDecision -- Yes --> ScheduleNext
+PaymentDecision -- No --> CollectPayment
+CollectPayment --> ScheduleNext
+ScheduleNext --> ProvideReceipt
+ProvideReceipt --> FeedbackRequest
+FeedbackRequest --> FeedbackDB
+ScheduleNext --> End
+End --> EmptyEnd

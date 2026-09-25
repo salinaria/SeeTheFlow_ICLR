@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start Window Shopping])
+End([End Visit])
+ExitEmpty([ ])
+
+CustomerProfile[(Customer Preferences DB)]
+StorePolicy[(Store Policies DB)]
+
+Start --> ObserveWindow
+ObserveWindow[/Notice attractive storefront display/]
+ObserveWindow --> EnterDecision
+
+EnterDecision{Enter the store?}
+EnterDecision -- Yes --> EnterStore
+EnterDecision -- No --> WalkAway
+WalkAway[Continue walking along the street]
+WalkAway --> ExitEmpty
+
+subgraph In-Store Exploration
+    EnterStore[Step inside the store]
+    BrowseSections[Browse different sections]
+    ViewProduct[/Examine product details and price tags/]
+    CompareOptions[[Compare alternatives]]
+    CheckPrice{Is price acceptable?}
+    NoteItem[Make mental note of interesting item]
+    TakePhoto[/Capture photo for later reference/]
+end
+
+subgraph Social and Assistance
+    AskStaff[Ask staff for information]
+    StaffResponse[/Receive product explanation/]
+    TrySample[Try sample or demo product]
+    EvaluateNeed{Is there a real need?}
+end
+
+subgraph Exit and Reflection
+    ReflectVisit[Reflect on impressions]
+    SavePreference[Update preferences]
+    FutureVisit{Return later to purchase?}
+end
+
+EnterStore --> BrowseSections
+BrowseSections --> ViewProduct
+ViewProduct --> CompareOptions
+CompareOptions --> CheckPrice
+CheckPrice -- Affordable --> EvaluateNeed
+CheckPrice -- Too expensive --> NoteItem
+NoteItem --> TakePhoto
+TakePhoto --> ReflectVisit
+
+EvaluateNeed -- Yes --> AskStaff
+EvaluateNeed -- No --> ReflectVisit
+AskStaff --> StaffResponse
+StaffResponse --> TrySample
+TrySample --> ReflectVisit
+
+ReflectVisit --> SavePreference
+SavePreference --> CustomerProfile
+CustomerProfile --> FutureVisit
+FutureVisit -- Yes --> End
+FutureVisit -- No --> ExitEmpty
+
+StorePolicy --> AskStaff

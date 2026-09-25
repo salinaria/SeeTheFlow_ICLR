@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+Referral[/Referral/]
+EHR[(EHR)]
+ConsentDB[(ConsentDB)]
+End([End])
+Pause([Pause])
+
+Start --> Referral
+Referral -- Intake request received --> EHR
+
+subgraph Initial_Assessment[Initial_Assessment]
+    A1[A1]
+    A2[/A2/]
+    A3{A3}
+    A4[A4]
+    A5[[A5]]
+end
+
+Referral --> A1
+A1 --> A2
+A2 -- Data stored --> EHR
+A2 --> A4
+A4 --> A5
+A5 --> A3
+A3 -- Yes --> C1
+A3 -- No --> B1
+
+subgraph Crisis_Management[Crisis_Management]
+    C1[C1]
+    C2[/C2/]
+    C3[[C3]]
+end
+
+C1 --> C2
+C2 -- Emergency logged --> EHR
+C2 --> C3
+C3 --> Pause
+
+subgraph Treatment_Process[Treatment_Process]
+    B1[B1]
+    B2[[B2]]
+    B3{B3}
+    B4[B4]
+    B5[/B5/]
+    B6{B6}
+    B7[B7]
+    B8[B8]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B1
+B3 -- Yes --> B4
+B4 --> B5
+B5 -- Notes saved --> EHR
+B5 --> B6
+B6 -- No --> B7
+B7 --> B4
+B6 -- Yes --> B8
+B8 -- Documentation completed --> ConsentDB
+B8 --> End
+End --> Pause

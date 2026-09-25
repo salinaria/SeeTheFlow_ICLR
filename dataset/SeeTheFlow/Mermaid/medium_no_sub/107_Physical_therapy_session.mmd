@@ -1,0 +1,69 @@
+flowchart TD
+    A([Physical therapy session begins])
+    B[/Patient checks in at reception/]
+    C[Verify insurance details]
+    D{Insurance valid?}
+    E[Update insurance information]
+    F[/Sign consent and intake forms/]
+    G[(Electronic medical record)]
+    H[[Review medical history]]
+    I[Conduct subjective interview]
+    J[Assess pain level and symptoms]
+    K[Measure vital signs]
+    L{Red flags identified?}
+    M[Refer to physician]
+    N[Perform functional movement tests]
+    O[Define rehabilitation goals]
+    P[[Design treatment plan]]
+    Q[Explain plan to patient]
+    R{Patient agrees with plan?}
+    S[Modify treatment plan]
+    T[Warm-up activities]
+    U[Manual therapy techniques]
+    V[Apply therapeutic modalities]
+    W[Guide therapeutic exercises]
+    X[/Provide home exercise program/]
+    Y[/Schedule next appointment/]
+    Z[Document session notes]
+    AA[(Billing system)]
+    AB[Process payment]
+    AC{Payment successful?}
+    AD[/Issue receipt/]
+    AE([Session completed])
+    AF([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    D -- Yes --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L -- Yes --> M
+    M --> AE
+    L -- No --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    S --> P
+    R -- Yes --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC -- Yes --> AD
+    AD --> AE
+    AC -- No --> AB
+    AE --> AF

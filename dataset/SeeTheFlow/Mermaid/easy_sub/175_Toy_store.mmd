@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Customer Enters Store])
+END([Purchase Completed])
+EXIT([Customer Leaves Without Purchase])
+E0([ ])
+INVDB[(Inventory Database)]
+CUSTDB[(Customer Database)]
+
+START --> BROWSE
+END --> E0
+
+%% Sales Floor Operations
+subgraph Sales_Floor_Operations [Sales Floor Operations]
+    BROWSE[Browse toy aisles and displays]
+    ASSIST[[Provide customer assistance]]
+    NEEDHELP{Need assistance?}
+    SELECT[Select desired toy]
+    CHECKPRICE[/Scan price tag/]
+    STOCKCHECK{Item in stock?}
+    HOLD[Place item in shopping basket]
+end
+
+BROWSE --> NEEDHELP
+NEEDHELP -- Yes --> ASSIST
+NEEDHELP -- No --> SELECT
+ASSIST --> SELECT
+SELECT --> CHECKPRICE
+CHECKPRICE --> STOCKCHECK
+STOCKCHECK -- Available --> HOLD
+STOCKCHECK -- Out of stock --> ORDER
+
+%% Inventory and Ordering
+subgraph Inventory_and_Ordering [Inventory and Ordering]
+    ORDER[[Initiate special order process]]
+    CAPTURE[/Collect customer order details/]
+    UPDATEINV[Update inventory records]
+    CONFIRM{Customer confirms order?}
+    NOTIFY[Send arrival notification]
+end
+
+ORDER --> CAPTURE
+CAPTURE --> CONFIRM
+CONFIRM -- Yes --> UPDATEINV
+CONFIRM -- No --> EXIT
+UPDATEINV --> INVDB
+UPDATEINV --> NOTIFY
+NOTIFY -- Item ready --> END
+
+%% Checkout and Payment
+subgraph Checkout_and_Payment [Checkout and Payment]
+    QUEUE[Wait in checkout line]
+    SCAN[Scan items at register]
+    TOTAL[/Display total amount/]
+    MEMBER{Loyalty member?}
+    LOOKUP[/Retrieve customer profile/]
+    PAYMENT{Payment approved?}
+    RECEIPT[Print receipt]
+end
+
+HOLD --> QUEUE
+QUEUE --> SCAN
+SCAN --> TOTAL
+TOTAL --> MEMBER
+MEMBER -- Yes --> LOOKUP
+MEMBER -- No --> PAYMENT
+LOOKUP --> CUSTDB
+LOOKUP --> PAYMENT
+PAYMENT -- Approved --> RECEIPT
+PAYMENT -- Declined --> PAYMENT
+RECEIPT --> END
+RECEIPT -- Customer cancels --> EXIT

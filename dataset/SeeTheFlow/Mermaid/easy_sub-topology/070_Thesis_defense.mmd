@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C([C])
+D([D])
+E([E])
+
+A --> E
+E --> F
+
+%% Phase 1: Preparation
+subgraph Preparation Phase
+F[F]
+G[/G/]
+H[[H]]
+I[I]
+J{J}
+K[K]
+L[L]
+end
+
+F -->|e| G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+K --> H
+J -- Yes --> L
+L -->|e| M
+
+%% Phase 2: Defense Session
+subgraph Defense Session
+M[M]
+N[N]
+O[/O/]
+P[P]
+Q{Q}
+R[R]
+S[[S]]
+end
+
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- No --> R
+Q -- Yes --> R
+R --> S
+S -->|e| T
+
+%% Phase 3: Outcome and Follow-up
+subgraph Outcome and Revision
+T{T}
+U[U]
+V[V]
+W[W]
+X{X}
+Y[Y]
+end
+
+T -- Minor revisions --> U
+T -- Major revisions --> V
+T -- Approved without changes --> Y
+U --> W
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> V
+Y -->|e| B
+B --> C
+T -- Rejected --> D

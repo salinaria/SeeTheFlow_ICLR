@@ -1,0 +1,72 @@
+{
+  "index": 187,
+  "context": "AI chatbot conversation",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([User opens chat interface])\n    B[/User submits message/]\n    C[Validate input format and length]\n    D{Input valid?}\n    E[Return validation error message]\n    F([ ])\n    G[Preprocess text and normalize tokens]\n    H[[Intent recognition module]]\n    I{Intent recognized?}\n    J[Trigger fallback response]\n    K[[Entity extraction service]]\n    L[(Conversation history database)]\n    M[Retrieve past context]\n    N[Compose prompt with context]\n    O[[Language model inference]]\n    P[/Generate response text/]\n    Q{Response safe and compliant?}\n    R[Apply content moderation filter]\n    S[/Send response to user/]\n    T([Conversation completed])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    D -- Yes --> G\n    G --> H\n    H --> I\n    I -- No --> J\n    J --> P\n    I -- Yes --> K\n    K --> M\n    M -- Fetch history --> L\n    L -- Return context --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> R\n    R --> S\n    Q -- Yes --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([User opens chat interface])\nEnd([Conversation closed])\nEmpty([ ])\n\nUserDB[(User Profile Database)]\nKnowledgeDB[(Knowledge Base)]\nLogDB[(Conversation Logs)]\n\nStart --> UI[/User enters message/]\nUI -- Message submitted --> InputCheck{Is input valid?}\n\nInputCheck -- No --> ErrorMsg[Prompt user to rephrase message]\nErrorMsg --> UI\nInputCheck -- Yes --> Preprocess[Clean and normalize text]\n\nsubgraph Understanding Phase\n    Intent[[Intent Classification Module]]\n    Entities[[Entity Recognition]]\n    Context[Retrieve conversation context]\n    ContextDB[(Context Store)]\n    Preprocess --> Intent\n    Intent --> Entities\n    Entities -- Extracted data --> Context\n    Context --> ContextDB\nend\n\nsubgraph Processing and Retrieval\n    DecisionKB{Is external knowledge required?}\n    QueryKB[Query knowledge base]\n    FetchProfile[Load user profile]\n    Intent --> DecisionKB\n    DecisionKB -- Yes --> QueryKB\n    QueryKB --> KnowledgeDB\n    DecisionKB -- No --> FetchProfile\n    FetchProfile --> UserDB\nend\n\nsubgraph Response Generation\n    Compose[Generate response text]\n    SafetyCheck{Pass safety filters?}\n    Refine[Revise unsafe content]\n    Format[/Format response for channel/]\n    DecisionKB --> Compose\n    KnowledgeDB --> Compose\n    UserDB --> Compose\n    Compose --> SafetyCheck\n    SafetyCheck -- No --> Refine\n    Refine --> Compose\n    SafetyCheck -- Yes --> Format\nend\n\nFormat --> Output[/Send reply to user/]\nOutput --> Log[Store interaction record]\nLog --> LogDB\nLogDB --> End\n\nOutput -- Await next input --> UI\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nStart([Start Conversation])\nUserInput[/User sends message through channel/]\nChannelCheck{Supported channel?}\nAuthCheck{User authenticated?}\nAuthProcess[Validate credentials and tokens]\nAuthDB[(User Identity Store)]\nAuthDecision{Authentication successful?}\nSessionCreate[Initialize session context]\nSessionStore[(Session Database)]\nNLUProcess[[Run natural language understanding pipeline]]\nIntentModel[[Intent classification model]]\nEntityModel[[Entity extraction model]]\nContextDB[(Conversation Context Store)]\nConfidenceCheck{Is intent confidence high?}\nClarifyPrompt[Ask user for clarification]\nUserClarification[/User provides more details/]\nKnowledgeBase[(Knowledge Repository)]\nRetrievalProcess[[Retrieve relevant documents]]\nPolicyCheck[[Apply business rules and policies]]\nEscalationDecision{Requires human escalation?}\nHandoff[Transfer conversation to human agent]\nAgentQueue[(Agent Queue System)]\nResponseDraft[Compose response draft]\nSafetyFilter[[Run safety and moderation checks]]\nComplianceDB[(Compliance Rules Database)]\nSafetyDecision{Content safe and compliant?}\nResponseRefine[Refine and personalize response]\nLogConversation[Log interaction details]\nAnalyticsDB[(Analytics Data Warehouse)]\nFeedbackRequest[Request user feedback]\nUserFeedback[/User submits rating or comment/]\nFeedbackStore[(Feedback Database)]\nEnd([End Conversation])\nEmpty([ ])\n\nStart --> UserInput\nUserInput --> ChannelCheck\nChannelCheck -- Yes --> AuthCheck\nChannelCheck -- No --> End\nAuthCheck -- Yes --> SessionCreate\nAuthCheck -- No --> AuthProcess\nAuthProcess --> AuthDB\nAuthDB --> AuthDecision\nAuthDecision -- Success --> SessionCreate\nAuthDecision -- Failure --> End\nSessionCreate --> SessionStore\nSessionStore --> NLUProcess\nNLUProcess --> IntentModel\nNLUProcess --> EntityModel\nIntentModel --> ConfidenceCheck\nEntityModel --> ContextDB\nContextDB --> ConfidenceCheck\nConfidenceCheck -- High --> RetrievalProcess\nConfidenceCheck -- Low --> ClarifyPrompt\nClarifyPrompt --> UserClarification\nUserClarification -- New input --> NLUProcess\nRetrievalProcess --> KnowledgeBase\nKnowledgeBase --> PolicyCheck\nPolicyCheck --> EscalationDecision\nEscalationDecision -- Yes --> Handoff\nHandoff --> AgentQueue\nAgentQueue --> LogConversation\nEscalationDecision -- No --> ResponseDraft\nResponseDraft --> SafetyFilter\nSafetyFilter --> ComplianceDB\nComplianceDB --> SafetyDecision\nSafetyDecision -- Approved --> ResponseRefine\nSafetyDecision -- Rejected --> ResponseDraft\nResponseRefine --> LogConversation\nLogConversation --> AnalyticsDB\nAnalyticsDB --> FeedbackRequest\nFeedbackRequest --> UserFeedback\nUserFeedback --> FeedbackStore\nFeedbackStore --> End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([User Opens Chat Interface])\nEnd([Conversation Closed])\nAbort([ ])\nKnowledgeDB[(Knowledge Base Database)]\nUserProfileDB[(User Profile Store)]\nModelAPI[[LLM Inference Service]]\nLoggingService[[Conversation Logging Service]]\n\nStart --> UIReady\nAbort --> End\n\n%% User Interaction Phase\nsubgraph User Interaction Phase\nUIReady[Display chat window and input box]\nUserInput[/User submits message/]\nInputCheck{Is input empty or invalid?}\nPromptRetry[Ask user to rephrase message]\nCaptureMeta[Capture timestamp and session ID]\nStoreRaw[Store raw message payload]\nend\n\nUIReady --> UserInput\nUserInput --> InputCheck\nInputCheck -- Yes --> PromptRetry\nPromptRetry --> UserInput\nInputCheck -- No --> CaptureMeta\nCaptureMeta --> StoreRaw\n\n%% Preprocessing and Context Management\nsubgraph Preprocessing and Context Management\nNormalizeText[Clean and normalize text]\nDetectLanguage{Language supported?}\nTranslateText[[Translation Service]]\nFetchProfile[Retrieve user profile]\nLoadHistory[Load recent conversation history]\nContextBuild[Construct contextual prompt]\nSafetyCheck{Content violates policy?}\nFlagContent[Flag and mask unsafe segments]\nend\n\nStoreRaw --> NormalizeText\nNormalizeText --> DetectLanguage\nDetectLanguage -- No --> TranslateText\nTranslateText --> FetchProfile\nDetectLanguage -- Yes --> FetchProfile\nFetchProfile --> LoadHistory\nUserProfileDB --> FetchProfile\nLoadHistory --> ContextBuild\nContextBuild --> SafetyCheck\nSafetyCheck -- Yes --> FlagContent\nSafetyCheck -- No --> IntentDetect\nFlagContent --> IntentDetect\n\n%% Intent Recognition and Knowledge Retrieval\nsubgraph Intent Recognition and Knowledge Retrieval\nIntentDetect[Detect user intent]\nComplexQuery{Requires external knowledge?}\nQueryKB[Query knowledge base]\nRetrieveDocs[Fetch relevant documents]\nAugmentPrompt[Augment prompt with retrieved data]\nend\n\nIntentDetect --> ComplexQuery\nComplexQuery -- Yes --> QueryKB\nQueryKB --> KnowledgeDB\nKnowledgeDB --> RetrieveDocs\nRetrieveDocs --> AugmentPrompt\nComplexQuery -- No --> AugmentPrompt\n\n%% Response Generation and Delivery\nsubgraph Response Generation and Delivery\nGenerateResponse[Generate response using model]\nModelCall[/Send prompt to LLM API/]\nValidateOutput{Output passes validation?}\nRefineOutput[Apply post processing rules]\nFormatResponse[Format message for display]\nSendToUser[/Deliver response to user/]\nCollectFeedback{User provides feedback?}\nStoreFeedback[Store rating and comments]\nend\n\nAugmentPrompt --> ModelCall\nModelCall --> ModelAPI\nModelAPI --> GenerateResponse\nGenerateResponse --> ValidateOutput\nValidateOutput -- No --> RefineOutput\nRefineOutput --> GenerateResponse\nValidateOutput -- Yes --> FormatResponse\nFormatResponse --> SendToUser\nSendToUser --> CollectFeedback\nCollectFeedback -- Yes --> StoreFeedback\nCollectFeedback -- No --> LogConversation\nStoreFeedback --> LogConversation\n\n%% Logging and Monitoring\nLogConversation[Record conversation analytics]\nLogConversation --> LoggingService\nLoggingService --> End\nSendToUser -- Session timeout --> Abort",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 41,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([User opens chat interface])\nB[/User submits message/]\nC[Capture user input text]\nD[Generate conversation ID]\nE[(Conversation Database)]\nF[Store raw message]\nG{Is user authenticated?}\nH[Validate session token]\nI{Token valid?}\nJ[Request user login]\nK([ ])\nL[Load user profile]\nM[(User Profile Store)]\nN[Retrieve conversation history]\nO[Preprocess input text]\nP[Detect language]\nQ{Language supported?}\nR[Translate to supported language]\nS[Perform intent classification]\nT[Extract entities]\nU[[Run content moderation]]\nV{Content safe?}\nW[Flag unsafe content]\nX([Conversation terminated])\nY[Construct model prompt]\nZ[[Call large language model]]\nAA[/Receive model response/]\nAB{Response valid?}\nAC[Retry model call]\nAD[Post process response text]\nAE[Apply personalization rules]\nAF[Log interaction analytics]\nAG[(Analytics Database)]\nAH[Update conversation history]\nAI[Generate final reply]\nAJ[/Send response to user/]\nAK{User satisfied?}\nAL[Collect user feedback]\nAM[(Feedback Store)]\nAN[Trigger human handoff]\nAO[[Notify support agent]]\nAP([End conversation])\nAQ([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nC --> F\nF --> G\nG -- Yes --> H\nG -- No --> J\nJ --> K\nH --> I\nI -- Valid --> L\nI -- Invalid --> J\nL --> M\nL --> N\nN --> O\nO --> P\nP --> Q\nQ -- Yes --> S\nQ -- No --> R\nR --> S\nS --> T\nT --> U\nU --> V\nV -- Safe --> Y\nV -- Unsafe --> W\nW --> X\nY --> Z\nZ --> AA\nAA --> AB\nAB -- Valid --> AD\nAB -- Error --> AC\nAC --> Z\nAD --> AE\nAE --> AI\nAI --> AJ\nAJ --> AK\nAK -- Yes --> AF\nAK -- No --> AL\nAL --> AM\nAL --> AN\nAN --> AO\nAF --> AG\nAF --> AH\nAH --> E\nAG --> AP\nAO --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Conversation begins])\nEnd([Conversation closed])\nAbort([ ])\nUserDevice[/User sends message from device/]\nInternet[/Secure network transmission/]\nChatbotPlatform[Chatbot platform entry point]\nConversationDB[(Conversation History DB)]\nUserProfileDB[(User Profile DB)]\nAnalyticsDB[(Analytics Store)]\nModelRegistry[(Model Registry)]\n\nStart --> UserDevice\nUserDevice -- Message payload --> Internet\nInternet --> ChatbotPlatform\nChatbotPlatform --> ConversationDB\nChatbotPlatform --> UserProfileDB\n\n%% Subgraph 1: User Interaction Layer\nsubgraph User_Interaction_Layer [User Interaction Layer]\nUI1[Receive raw user input]\nUI2[/Capture text or voice data/]\nUI3[Validate request format]\nUI4{Is input valid?}\nUI5[Request clarification from user]\nUI6[Normalize text]\nUI7[Language detection]\nUI8{Supported language?}\nUI9[Translate to system language]\nUI10[[Log interaction event]]\nend\n\nChatbotPlatform --> UI1\nUI1 --> UI2\nUI2 --> UI3\nUI3 --> UI4\nUI4 -- No --> UI5\nUI4 -- Yes --> UI6\nUI6 --> UI7\nUI7 --> UI8\nUI8 -- No --> UI9\nUI8 -- Yes --> UI10\nUI9 --> UI10\nUI5 -- User responds --> UI1\n\n%% Subgraph 2: Natural Language Understanding\nsubgraph Natural_Language_Understanding [Natural Language Understanding]\nNLU1[Preprocess tokens]\nNLU2[Remove stop words]\nNLU3[Intent classification]\nNLU4{Intent confidence high?}\nNLU5[Fallback intent]\nNLU6[Entity extraction]\nNLU7{Entities complete?}\nNLU8[Prompt for missing entities]\nNLU9[[Call NLU model]]\nNLU10[Context enrichment from history]\nNLU11[/Fetch previous messages/]\nend\n\nUI10 --> NLU1\nNLU1 --> NLU2\nNLU2 --> NLU9\nNLU9 --> NLU3\nNLU3 --> NLU4\nNLU4 -- No --> NLU5\nNLU4 -- Yes --> NLU6\nNLU6 --> NLU7\nNLU7 -- No --> NLU8\nNLU7 -- Yes --> NLU10\nNLU10 --> NLU11\nNLU11 --> ConversationDB\nNLU8 -- User provides data --> UI1\n\n%% Subgraph 3: Response Generation and Delivery\nsubgraph Response_Generation_and_Delivery [Response Generation and Delivery]\nRG1[Select response strategy]\nRG2{Is external data required?}\nRG3[[Call external API]]\nRG4[/Receive API result/]\nRG5[Compose response draft]\nRG6[[Generate reply with language model]]\nRG7{Toxicity detected?}\nRG8[Apply content filter]\nRG9[Personalize tone based on profile]\nRG10[/Format final message/]\nRG11[Send response to user]\nRG12[[Store conversation record]]\nend\n\nNLU10 --> RG1\nRG1 --> RG2\nRG2 -- Yes --> RG3\nRG2 -- No --> RG5\nRG3 --> RG4\nRG4 --> RG5\nRG5 --> RG6\nRG6 --> RG7\nRG7 -- Yes --> RG8\nRG7 -- No --> RG9\nRG8 --> RG9\nRG9 --> RG10\nRG10 --> RG11\nRG11 --> RG12\nRG12 --> ConversationDB\n\nRG6 --> ModelRegistry\nRG3 -- Data error --> RG5\n\nRG11 -- Delivered --> End\nRG7 -- Severe violation --> Abort\n\nRG12 --> AnalyticsDB\nEnd --> AnalyticsDB\nAbort --> AnalyticsDB",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 52,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

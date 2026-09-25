@@ -1,0 +1,86 @@
+flowchart TD
+    Start([Start commute])
+    PlanTrip[Plan route using transit app]
+    CheckBalance[/Check card balance/]
+    BalanceOK{Sufficient balance?}
+    TopUp[Add funds to transit card]
+    PaymentGateway[[Process electronic payment]]
+    CardDB[(Card Account Database)]
+    LoadFunds[Update stored value]
+    FundsLoaded[/Funds confirmation/]
+    WalkStation[Walk to nearest subway station]
+    EnterStation[Enter station entrance]
+    GateDecision{Is entry gate open?}
+    TapCard[/Tap transit card/]
+    GateOpen[Access granted]
+    GateClosed[Access denied]
+    SeekHelp[Request assistance from staff]
+    HelpDesk[[Customer service desk]]
+    BuyTicket[Purchase single ride ticket]
+    TicketMachine[[Self-service ticket machine]]
+    TicketIssued[/Ticket printed/]
+    ProceedPlatform[Go to assigned platform]
+    CheckBoard[/View departure board/]
+    TrainArrives[Train arrives at platform]
+    BoardTrain[Board the train]
+    FindSeat[Find available seat or stand]
+    RideTrain[Travel toward destination]
+    ArrivalAnnounce[/Arrival announcement/]
+    ExitTrain[Disembark from train]
+    FollowSigns[Follow exit signage]
+    ExitGateDecision{Exit gate validation?}
+    TapOut[/Tap card to exit/]
+    FareCalc[[Calculate fare based on distance]]
+    FareDB[(Fare Rules Database)]
+    ExitOpen[Exit gate opens]
+    ExitClosed[Insufficient balance notice]
+    RechargeNotice[/Low balance alert/]
+    LeaveStation[Leave station premises]
+    End([Arrive at destination])
+    Empty1([ ])
+    Empty2([ ])
+
+    Start --> PlanTrip
+    PlanTrip --> CheckBalance
+    CheckBalance --> BalanceOK
+    BalanceOK -- Yes --> WalkStation
+    BalanceOK -- No --> TopUp
+    TopUp --> PaymentGateway
+    PaymentGateway -- Authorization approved --> CardDB
+    CardDB --> LoadFunds
+    LoadFunds --> FundsLoaded
+    FundsLoaded -- Success --> WalkStation
+    WalkStation --> EnterStation
+    EnterStation --> GateDecision
+    GateDecision -- Open --> TapCard
+    GateDecision -- Closed --> SeekHelp
+    SeekHelp --> HelpDesk
+    HelpDesk -- Recommend ticket --> BuyTicket
+    BuyTicket --> TicketMachine
+    TicketMachine --> TicketIssued
+    TicketIssued --> ProceedPlatform
+    TapCard --> GateOpen
+    TapCard -- Error --> GateClosed
+    GateClosed --> SeekHelp
+    GateOpen --> ProceedPlatform
+    ProceedPlatform --> CheckBoard
+    CheckBoard --> TrainArrives
+    TrainArrives --> BoardTrain
+    BoardTrain --> FindSeat
+    FindSeat --> RideTrain
+    RideTrain --> ArrivalAnnounce
+    ArrivalAnnounce --> ExitTrain
+    ExitTrain --> FollowSigns
+    FollowSigns --> ExitGateDecision
+    ExitGateDecision -- Valid --> TapOut
+    ExitGateDecision -- Blocked --> SeekHelp
+    TapOut --> FareCalc
+    FareCalc --> FareDB
+    FareDB --> ExitOpen
+    FareDB -- Insufficient balance --> ExitClosed
+    ExitClosed --> RechargeNotice
+    RechargeNotice --> TopUp
+    ExitOpen --> LeaveStation
+    LeaveStation --> End
+    End --> Empty1
+    Empty1 --> Empty2

@@ -1,0 +1,68 @@
+flowchart TD
+    Start([Start])
+    Empty1([Empty1])
+    AssessSpace[AssessSpace]
+    InventoryData[/InventoryData/]
+    CurrentInventoryDB[(CurrentInventoryDB)]
+    Empty2([Empty2])
+    SortByCategory[SortByCategory]
+    KeepDecision{KeepDecision}
+    DonateSell[DonateSell]
+    RepairClean[RepairClean]
+    DiscardItems[DiscardItems]
+    StoragePlanDoc[/StoragePlanDoc/]
+    DefineZones[DefineZones]
+    AllocateShelves[AllocateShelves]
+    InstallOrganizers[InstallOrganizers]
+    OrganizerInventoryDB[(OrganizerInventoryDB)]
+    Empty3([Empty3])
+    ArrangeByFrequency[ArrangeByFrequency]
+    FoldHangProcess[[FoldHangProcess]]
+    LabelSections[LabelSections]
+    LabelPrinterIO[/LabelPrinterIO/]
+    QualityCheckDecision{QualityCheckDecision}
+    ReorganizeAdjust[ReorganizeAdjust]
+    MaintenanceSchedule[MaintenanceSchedule]
+    CalendarDB[(CalendarDB)]
+    SeasonalReview[SeasonalReview]
+    TriggerSeasonDecision{TriggerSeasonDecision}
+    RotateItems[RotateItems]
+    UpdateInventoryDB[(UpdateInventoryDB)]
+    BackupDataSubroutine[[BackupDataSubroutine]] 
+    EndEmpty([EndEmpty])
+    End([End])
+
+    Start --> Empty1
+    Empty1 --> AssessSpace
+    AssessSpace -- Space assessed --> InventoryData
+    InventoryData --> CurrentInventoryDB
+    CurrentInventoryDB -- Data stored --> Empty2
+    Empty2 --> SortByCategory
+    SortByCategory --> KeepDecision
+    KeepDecision -- Yes --> RepairClean
+    KeepDecision -- No --> DonateSell
+    DonateSell --> DiscardItems
+    RepairClean --> StoragePlanDoc
+    DiscardItems --> StoragePlanDoc
+    StoragePlanDoc -- Plan approved --> DefineZones
+    DefineZones --> AllocateShelves
+    AllocateShelves --> InstallOrganizers
+    InstallOrganizers --> OrganizerInventoryDB
+    OrganizerInventoryDB -- Assets logged --> Empty3
+    Empty3 --> ArrangeByFrequency
+    ArrangeByFrequency --> FoldHangProcess
+    FoldHangProcess -- Items prepared --> LabelSections
+    LabelSections --> LabelPrinterIO
+    LabelPrinterIO -- Labels printed --> QualityCheckDecision
+    QualityCheckDecision -- No --> ReorganizeAdjust
+    ReorganizeAdjust --> ArrangeByFrequency
+    QualityCheckDecision -- Yes --> MaintenanceSchedule
+    MaintenanceSchedule --> CalendarDB
+    CalendarDB -- Reminder set --> SeasonalReview
+    SeasonalReview --> TriggerSeasonDecision
+    TriggerSeasonDecision -- Yes --> RotateItems
+    TriggerSeasonDecision -- No --> EndEmpty
+    RotateItems --> UpdateInventoryDB
+    UpdateInventoryDB --> BackupDataSubroutine
+    BackupDataSubroutine -- Backup complete --> EndEmpty
+    EndEmpty --> End

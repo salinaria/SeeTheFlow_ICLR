@@ -1,0 +1,45 @@
+flowchart TD
+    Start([Start waiting journey])
+    Arrive[Enter the train station concourse]
+    InfoDisplay[/Review digital departure board/]
+    CheckBoard[Scan departures for scheduled train]
+    ScheduleDB[(Train schedule database)]
+    DecisionPlatform{Is the platform number confirmed?}
+    AskStaff[Consult station staff for clarification]
+    UpdateInfo[Receive updated platform details]
+    GoPlatform[Walk to assigned platform]
+    TicketDecision{Is the ticket valid?}
+    PurchaseTicket[Buy ticket from kiosk]
+    PaymentGateway[[Process card payment]]
+    PrintTicket[/Receive printed ticket/]
+    HelpDesk[Resolve payment issue at help desk]
+    ProceedGate[Pass through access gate]
+    WaitArea[Stand in designated waiting area]
+    TrainArrives[/Train arrival announcement/]
+    BoardDecision{Is this the correct train?}
+    BoardTrain[Board the train coach]
+    EmptyEnd([ ])
+    End([End waiting process])
+
+    Start --> Arrive
+    Arrive -- View departures --> InfoDisplay
+    InfoDisplay --> CheckBoard
+    CheckBoard --> DecisionPlatform
+    DecisionPlatform -- Yes --> GoPlatform
+    DecisionPlatform -- No --> AskStaff
+    AskStaff --> UpdateInfo
+    UpdateInfo -- Platform confirmed --> GoPlatform
+    GoPlatform --> TicketDecision
+    TicketDecision -- Valid --> ProceedGate
+    TicketDecision -- Invalid --> PurchaseTicket
+    PurchaseTicket --> PaymentGateway
+    PaymentGateway -- Success --> PrintTicket
+    PaymentGateway -- Error --> HelpDesk
+    HelpDesk --> PrintTicket
+    PrintTicket --> ProceedGate
+    ProceedGate -- Access granted --> WaitArea
+    WaitArea --> TrainArrives
+    TrainArrives --> BoardDecision
+    BoardDecision -- Yes --> BoardTrain
+    BoardDecision -- No --> EmptyEnd
+    BoardTrain --> End

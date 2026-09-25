@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B["Iterate through self.calcs"]
+    B --> C{"c has set_atoms?"}
+    C -->|"Yes"| D["Invoke c.set_atoms(a)"]
+    D --> E{"More calcs?"}
+    E -->|"Yes"| B
+    E -->|"No"| F[/"All set_atoms applied"/]
+    F --> G(["End"])
+    C -->|"No"| E

@@ -1,0 +1,72 @@
+{
+  "index": 147,
+  "context": "Bus terminal",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Passenger arrives at bus terminal])\nB[Enter terminal building]\nC[/Check departure schedule display/]\nD{Ticket already purchased?}\nE[Proceed to ticket counter]\nF[/Select destination and departure time/]\nG[[Process ticket payment]]\nH[(Ticketing Database)]\nI[Receive printed or digital ticket]\nJ[Go to security checkpoint]\nK{Security clearance approved?}\nL[Secondary inspection procedure]\nM[Access waiting area]\nN[/Monitor boarding announcements/]\nO{Bus boarding announced?}\nP[Proceed to assigned gate]\nQ[/Scan ticket at gate/]\nR{Ticket valid?}\nS[Board bus]\nT([Bus departs terminal])\nU([ ])\nV[(Incident Log Database)]\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nD -- Yes --> J\nE --> F\nF --> G\nG -- Payment confirmed --> H\nH --> I\nI --> J\nJ --> K\nK -- No --> L\nK -- Yes --> M\nL -- Issue recorded --> V\nV --> J\nM --> N\nN --> O\nO -- Yes --> P\nO -- No --> N\nP --> Q\nQ --> R\nR -- Valid --> S\nR -- Invalid --> E\nS --> T\nT --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Passenger Arrives at Terminal])\nEnd([Passenger Leaves Terminal])\nEmpty([ ])\n\nTicketDB[(Ticketing Database)]\nScheduleDB[(Schedule Database)]\n\nStart --> EntranceCheck\nStart -- Needs Information --> InfoDesk\n\nsubgraph Passenger_Entry_and_Ticketing [Passenger Entry and Ticketing]\nEntranceCheck[Security screening at entrance]\nEntranceCheck --> SecurityDecision{Security check passed?}\nSecurityDecision -- Yes --> TicketOption\nSecurityDecision -- No --> DenyAccess[Access denied and exit instruction]\n\nTicketOption{Has valid ticket?}\nTicketOption -- No --> TicketCounter\nTicketOption -- Yes --> BoardingAreaAccess\n\nTicketCounter[/Purchase or collect ticket/]\nTicketCounter --> PaymentProcess[Process payment transaction]\nPaymentProcess -- Approved --> IssueTicket\nPaymentProcess -- Declined --> PaymentRetry[Request alternative payment]\n\nIssueTicket[Print or send digital ticket]\nIssueTicket --> TicketDB\nIssueTicket --> BoardingAreaAccess\n\nInfoDesk[[Provide travel assistance]]\nInfoDesk --> TicketOption\nend\n\nsubgraph Waiting_and_Services [Waiting and Passenger Services]\nBoardingAreaAccess[Enter waiting hall]\nBoardingAreaAccess --> CheckSchedule\n\nCheckSchedule[/View departure schedule/]\nCheckSchedule --> ScheduleDB\nCheckSchedule --> PlatformDecision{Platform assigned?}\n\nPlatformDecision -- Yes --> MoveToPlatform\nPlatformDecision -- No --> WaitAnnouncement[Wait for platform announcement]\n\nWaitAnnouncement --> CheckSchedule\n\nMoveToPlatform[Proceed to designated platform]\nMoveToPlatform --> LuggageCheck\n\nLuggageCheck{Excess luggage?}\nLuggageCheck -- Yes --> LuggagePayment[/Pay excess luggage fee/]\nLuggageCheck -- No --> WaitBoarding\n\nLuggagePayment --> WaitBoarding\nWaitBoarding[Wait for boarding call]\nend\n\nsubgraph Boarding_and_Departure [Boarding and Departure]\nWaitBoarding --> BoardingCall{Boarding announced?}\nBoardingCall -- Yes --> ScanTicket\nBoardingCall -- Delayed --> WaitBoarding\n\nScanTicket[/Scan ticket at gate/]\nScanTicket --> ValidationProcess[[Validate ticket information]]\n\nValidationProcess --> ValidationDecision{Ticket valid?}\nValidationDecision -- Valid --> BoardBus\nValidationDecision -- Invalid --> ResolveIssue[Resolve ticket issue]\n\nResolveIssue --> TicketCounter\nBoardBus[Passenger boards the bus]\nBoardBus --> End\nend\n\nDenyAccess --> End\nTicketDB --> ValidationProcess\nScheduleDB --> InfoDesk\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 36,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nStart([Start of Operations])\nEnd([End of Service])\nIdle([ ])\n\nPassengerArrival[Passengers arrive at terminal entrance]\nEntryGate[Access Gate Control]\nSecurityCheck[Conduct security screening]\nSecurityDecision{Security clearance valid?}\nTicketCounter[Ticketing Counter]\nTicketDB[(Ticket Records Database)]\nTicketIssue[Issue printed ticket]\nDigitalTicket[/Mobile Ticket QR Code/]\nPaymentProcess[Process customer payment]\nPaymentGatewayDB[(Payment Gateway Database)]\nPaymentDecision{Payment approved?}\nWaitingArea[Passengers wait in lounge]\nPlatformAssign[Assign departure platform]\nScheduleDB[(Bus Schedule Database)]\nDelayDecision{Is there a departure delay?}\nAnnouncement[Make delay announcement]\nBoardingCall[Announce boarding]\nBoardingGate[Boarding Gate]\nScanTicket[Scan passenger ticket]\nScanDecision{Ticket valid?}\nBusDispatch[Dispatch bus from platform]\nFleetDB[(Fleet Management Database)]\nMaintenanceCheck[[Perform vehicle inspection]]\nMaintenanceDecision{Vehicle fit for departure?}\nBaggageDrop[Collect and tag baggage]\nBaggageTagDB[(Baggage Tracking Database)]\nCustomerSupport[[Handle customer inquiries]]\nFeedbackForm[/Collect passenger feedback/]\nArchiveDB[(Operational Archive Database)]\n\nStart --> PassengerArrival\nPassengerArrival --> EntryGate\nEntryGate --> SecurityCheck\nSecurityCheck --> SecurityDecision\nSecurityDecision -- Yes --> TicketCounter\nSecurityDecision -- No --> CustomerSupport\nTicketCounter --> PaymentProcess\nPaymentProcess --> PaymentDecision\nPaymentDecision -- Approved --> TicketIssue\nPaymentDecision -- Declined --> CustomerSupport\nTicketIssue --> TicketDB\nTicketIssue --> WaitingArea\nDigitalTicket -- Presented --> ScanTicket\nPaymentProcess --> PaymentGatewayDB\nWaitingArea --> PlatformAssign\nPlatformAssign --> ScheduleDB\nScheduleDB --> DelayDecision\nDelayDecision -- Yes --> Announcement\nDelayDecision -- No --> BoardingCall\nAnnouncement --> WaitingArea\nBoardingCall --> BoardingGate\nBoardingGate --> ScanTicket\nScanTicket --> ScanDecision\nScanDecision -- Valid --> BaggageDrop\nScanDecision -- Invalid --> CustomerSupport\nBaggageDrop --> BaggageTagDB\nBaggageDrop --> MaintenanceCheck\nMaintenanceCheck --> MaintenanceDecision\nMaintenanceDecision -- Ready --> BusDispatch\nMaintenanceDecision -- Not Ready --> FleetDB\nFleetDB --> MaintenanceCheck\nBusDispatch --> FleetDB\nBusDispatch --> FeedbackForm\nFeedbackForm --> ArchiveDB\nArchiveDB --> End\nCustomerSupport --> Idle\nIdle --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 37,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Bus Terminal Opens])\nEND([Terminal Closed for the Day])\nEMPTY([ ])\nCentralDB[(Operations Database)]\nAuditLog[(Activity Log Database)]\nEmergencyExit([Emergency Exit Activated])\n\nSTART -->|Daily opening| A1\nEND --> EMPTY\n\n%% Passenger Services Subgraph\nsubgraph Passenger_Services [Passenger Services and Ticketing]\nA1[Open terminal gates and power systems]\nA2[/Display schedules and announcements/]\nA3[Passenger arrival]\nA4{Ticket purchased?}\nA5[/Sell ticket at counter/]\nA6[Validate e-ticket at gate]\nA7{Security check required?}\nA8[Conduct baggage screening]\nA9[Access waiting area]\nA10[Boarding call announced]\nA11{Correct platform?}\nA12[Guide passenger to platform]\nA13[Board bus]\nA14[[Handle special assistance request]]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA4 -- Yes --> A6\nA5 -->|Payment confirmed| CentralDB\nA6 --> A7\nA7 -- Yes --> A8\nA7 -- No --> A9\nA8 -->|Cleared| A9\nA9 --> A10\nA10 --> A11\nA11 -- No --> A12\nA11 -- Yes --> A13\nA12 --> A13\nA3 -->|Assistance needed| A14\nA14 --> A9\n\n%% Operations Management Subgraph\nsubgraph Operations_Management [Bus Operations and Control]\nB1[Register bus arrival]\nB2[/Assign arrival bay/]\nB3[Unload passengers and luggage]\nB4[Clean and inspect bus]\nB5{Maintenance required?}\nB6[[Perform maintenance routine]]\nB7[Approve bus for departure]\nB8[/Assign departure platform/]\nB9[Update departure board]\nB10[Authorize boarding]\nB11{Delay detected?}\nB12[Notify passengers of delay]\nend\n\nA13 -->|Passenger boarded| B10\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 -- Yes --> B6\nB5 -- No --> B7\nB6 -->|Maintenance complete| B7\nB7 --> B8\nB8 --> B9\nB9 --> CentralDB\nB10 --> B11\nB11 -- Yes --> B12\nB11 -- No --> B1\nB12 --> AuditLog\n\n%% Support Services Subgraph\nsubgraph Support_Services [Support, Safety, and Administration]\nC1[Monitor CCTV systems]\nC2{Security incident detected?}\nC3[Dispatch security team]\nC4[/Log incident report/]\nC5[Manage lost and found desk]\nC6[/Record lost item details/]\nC7[Process vendor payments]\nC8[[Generate daily performance report]]\nC9{Emergency situation?}\nC10[Initiate evacuation procedure]\nend\n\nC1 --> C2\nC2 -- Yes --> C3\nC2 -- No --> C5\nC3 --> C4\nC4 --> AuditLog\nC5 --> C6\nC6 --> CentralDB\nC7 --> CentralDB\nC8 --> END\nC1 --> C9\nC9 -- Yes --> C10\nC10 --> EmergencyExit\nC9 -- No --> C7\n\nB1 -->|Arrival logged| CentralDB\nCentralDB -->|Data sync| C8\nA13 -->|Trip completed| END",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 50,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Bus Terminal Operations Begin])\nB[/Passenger arrival information/]\nC[Enter terminal building]\nD{Has valid ticket?}\nE[Purchase ticket at counter]\nF[/Provide travel details/]\nG[(Ticketing System Database)]\nH[[Process Ticket Payment]]\nI{Payment approved?}\nJ[Issue printed ticket]\nK[Notify payment failure]\nL[Access waiting hall]\nM[Security screening process]\nN{Security clearance granted?}\nO[Resolve security issue]\nP[Proceed to boarding gate]\nQ[/Display departure schedule/]\nR{Bus arrived at platform?}\nS[Announce boarding]\nT[Validate ticket at gate]\nU{Ticket valid at scan?}\nV[Deny boarding access]\nW[Allow passenger boarding]\nX[Load luggage into compartment]\nY[[Update Seat Allocation]]\nZ[(Operations Database)]\nAA[Driver pre-departure inspection]\nAB{Vehicle inspection passed?}\nAC[Send bus to maintenance]\nAD[Authorize departure]\nAE[/Log departure time/]\nAF[(Fleet Management Database)]\nAG[Monitor route progress]\nAH[/Receive GPS location data/]\nAI{Delay detected?}\nAJ[Inform passengers of delay]\nAK[Continue scheduled route]\nAL[Arrive at destination terminal]\nAM[Passenger disembarkation]\nAN[Unload luggage]\nAO[Close trip record]\nAP([Bus Trip Completed])\nAQ([ ])\n\nA --> B\nB -- Entry recorded --> C\nC --> D\nD -- No --> E\nD -- Yes --> L\nE --> F\nF --> H\nH --> I\nI -- Yes --> J\nI -- No --> K\nK --> E\nJ --> G\nG --> L\nL --> M\nM --> N\nN -- No --> O\nN -- Yes --> P\nO --> M\nP --> Q\nQ --> R\nR -- No --> Q\nR -- Yes --> S\nS --> T\nT --> U\nU -- Invalid --> V\nU -- Valid --> W\nV --> T\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB -- No --> AC\nAB -- Yes --> AD\nAC --> AA\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI -- Yes --> AJ\nAI -- No --> AK\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Bus Terminal Operations Begin])\nEnd([Operations Closed for the Day])\nEmergency([ ])\nCityTransportSystem[(City Transport Database)]\nPaymentGateway[(Payment Gateway)]\nMaintenanceSystem[(Maintenance Records)]\nSecurityAlert[[Emergency Response Procedure]]\n\nStart --> A1\nA12 --> CityTransportSystem\nB7 --> PaymentGateway\nC6 --> MaintenanceSystem\nD5 -- Critical --> SecurityAlert\nSecurityAlert --> Emergency\nEmergency --> End\n\n%% Passenger Entry & Ticketing\nsubgraph Passenger Entry and Ticketing\nA1[Passengers arrive at the terminal entrance]\nA2[/Display schedules and route information/]\nA3{Ticket already purchased?}\nA4[Purchase ticket at counter]\nA5[Use self-service ticket machine]\nA6[/Collect passenger details and payment/]\nA7[Issue printed or digital ticket]\nA8{Payment successful?}\nA9[Provide receipt]\nA10[Direct passenger to waiting area]\nA11[Handle payment failure]\nA12[[Validate ticket QR code]]\nA13{Valid ticket?}\nA14[Grant access to boarding zone]\nA15[Redirect to ticketing support desk]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A12\nA3 -- No --> A4\nA4 --> A6\nA5 --> A6\nA6 --> A8\nA8 -- Success --> A7\nA8 -- Failure --> A11\nA7 --> A9\nA9 --> A10\nA12 --> A13\nA13 -- Valid --> A14\nA13 -- Invalid --> A15\nA11 --> A4\nA10 --> B1\nA14 --> B1\n\n%% Bus Operations & Boarding\nsubgraph Bus Operations and Boarding\nB1[Monitor platform assignments]\nB2[/Announce departures and arrivals/]\nB3{Bus arrived at platform?}\nB4[Coordinate bus parking]\nB5[Open luggage compartment]\nB6[Assist passengers with boarding]\nB7[/Scan tickets at boarding gate/]\nB8{All passengers boarded?}\nB9[Close bus doors]\nB10[Update departure time in system]\nB11[Dispatch bus from terminal]\nB12[Log departure record]\nend\n\nB1 --> B2\nB2 --> B3\nB3 -- Yes --> B4\nB3 -- No --> B1\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB8 -- No --> B6\nB9 --> B10\nB10 --> B11\nB11 --> B12\nB12 --> CityTransportSystem\n\n%% Facility Management & Support\nsubgraph Facility Management and Support\nC1[Maintain cleanliness of terminal]\nC2[Inspect restrooms and waiting halls]\nC3[Monitor security cameras]\nC4{Security issue detected?}\nC5[Notify on-site security team]\nC6[Log maintenance activity]\nC7{Equipment malfunction?}\nC8[Dispatch technician]\nC9[[Repair equipment]]\nC10[Confirm operational status]\nD1[Manage lost and found desk]\nD2[/Record lost item details/]\nD3{Item claimed?}\nD4[Verify claimant identity]\nD5[Escalate unresolved issue]\nend\n\nB11 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C7\nC5 --> D5\nC7 -- Yes --> C8\nC7 -- No --> D1\nC8 --> C9\nC9 --> C10\nC10 --> C6\nD1 --> D2\nD2 --> D3\nD3 -- Yes --> D4\nD3 -- No --> D5\nD4 --> C6\nC6 --> MaintenanceSystem\n\nB12 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 57,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

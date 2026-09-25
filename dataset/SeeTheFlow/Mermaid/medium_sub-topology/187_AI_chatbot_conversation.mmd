@@ -1,0 +1,102 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([Abort])
+KnowledgeDB[(KnowledgeDB)]
+UserProfileDB[(UserProfileDB)]
+ModelAPI[[ModelAPI]]
+LoggingService[[LoggingService]]
+
+Start --> UIReady
+Abort --> End
+
+%% User Interaction Phase
+subgraph User Interaction Phase
+UIReady[UIReady]
+UserInput[/UserInput/]
+InputCheck{InputCheck}
+PromptRetry[PromptRetry]
+CaptureMeta[CaptureMeta]
+StoreRaw[StoreRaw]
+end
+
+UIReady --> UserInput
+UserInput --> InputCheck
+InputCheck -- Yes --> PromptRetry
+PromptRetry --> UserInput
+InputCheck -- No --> CaptureMeta
+CaptureMeta --> StoreRaw
+
+%% Preprocessing and Context Management
+subgraph Preprocessing and Context Management
+NormalizeText[NormalizeText]
+DetectLanguage{DetectLanguage}
+TranslateText[[TranslateText]]
+FetchProfile[FetchProfile]
+LoadHistory[LoadHistory]
+ContextBuild[ContextBuild]
+SafetyCheck{SafetyCheck}
+FlagContent[FlagContent]
+end
+
+StoreRaw --> NormalizeText
+NormalizeText --> DetectLanguage
+DetectLanguage -- No --> TranslateText
+TranslateText --> FetchProfile
+DetectLanguage -- Yes --> FetchProfile
+FetchProfile --> LoadHistory
+UserProfileDB --> FetchProfile
+LoadHistory --> ContextBuild
+ContextBuild --> SafetyCheck
+SafetyCheck -- Yes --> FlagContent
+SafetyCheck -- No --> IntentDetect
+FlagContent --> IntentDetect
+
+%% Intent Recognition and Knowledge Retrieval
+subgraph Intent Recognition and Knowledge Retrieval
+IntentDetect[IntentDetect]
+ComplexQuery{ComplexQuery}
+QueryKB[QueryKB]
+RetrieveDocs[RetrieveDocs]
+AugmentPrompt[AugmentPrompt]
+end
+
+IntentDetect --> ComplexQuery
+ComplexQuery -- Yes --> QueryKB
+QueryKB --> KnowledgeDB
+KnowledgeDB --> RetrieveDocs
+RetrieveDocs --> AugmentPrompt
+ComplexQuery -- No --> AugmentPrompt
+
+%% Response Generation and Delivery
+subgraph Response Generation and Delivery
+GenerateResponse[GenerateResponse]
+ModelCall[/ModelCall/]
+ValidateOutput{ValidateOutput}
+RefineOutput[RefineOutput]
+FormatResponse[FormatResponse]
+SendToUser[/SendToUser/]
+CollectFeedback{CollectFeedback}
+StoreFeedback[StoreFeedback]
+end
+
+AugmentPrompt --> ModelCall
+ModelCall --> ModelAPI
+ModelAPI --> GenerateResponse
+GenerateResponse --> ValidateOutput
+ValidateOutput -- No --> RefineOutput
+RefineOutput --> GenerateResponse
+ValidateOutput -- Yes --> FormatResponse
+FormatResponse --> SendToUser
+SendToUser --> CollectFeedback
+CollectFeedback -- Yes --> StoreFeedback
+CollectFeedback -- No --> LogConversation
+StoreFeedback --> LogConversation
+
+%% Logging and Monitoring
+LogConversation[LogConversation]
+LogConversation --> LoggingService
+LoggingService --> End
+SendToUser -- Session timeout --> Abort

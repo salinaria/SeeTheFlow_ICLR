@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive `test_list`"/]
+    B --> C["Create empty list `res`"]
+    C --> D["Create empty set `temp`"]
+    D --> E{"For each `inner` tuple in `test_list`"}
+    E -->|"Yes"| F{"For each `ele` in `inner`"}
+    F -->|"Yes"| G{"Is `ele` not present in `temp`?"}
+    G -->|"Yes"| H["Add `ele` to `temp`"]
+    H --> I["Append `ele` to `res`"]
+    I --> F
+    G -->|"No"| F
+    F -->|"No"| E
+    E -->|"No"| J[/"Return the `res` list"/]
+    J --> K(["End"])

@@ -1,0 +1,85 @@
+flowchart TD
+    Start([Start])
+    UserIntent[/User submits request to the smart assistant/]
+    InputData[/Raw input data/]
+    ValidateInput[Validate structure and content]
+    InputValid{Is input valid?}
+    RequestClarify[Ask user for clarification]
+    ClarifiedInput[/Receive clarified details/]
+    CheckAuth[Verify user authentication status]
+    AuthValid{Authenticated?}
+    LoginProcess[[Execute login procedure]]
+    AuthDB[(Authentication database)]
+    LoadProfile[Load user preferences and history]
+    ProfileDB[(User profile store)]
+    SelectMode[Determine optimal assistance mode]
+    ModeDecision{Select processing mode}
+    ChatMode[Conversational guidance]
+    TaskMode[Task automation flow]
+    CreativeMode[Creative generation path]
+    RetrieveKnowledge[Query relevant knowledge sources]
+    KnowledgeDB[(Knowledge base)]
+    GenerateResponse[Compose contextual response]
+    CallTools[[Invoke external tools or APIs]]
+    ToolAPI[(External service endpoints)]
+    AnalyzeResults[Analyze tool results]
+    DraftOutput[Draft assistant output]
+    QualityCheck[Perform quality validation]
+    QualityOK{Meets quality standards?}
+    ReviseOutput[Refine and improve response]
+    SafetyCheck[Run safety and compliance screening]
+    SafeDecision{Content safe?}
+    LogInteraction[Record interaction details]
+    InteractionDB[(Interaction logs database)]
+    DeliverResponse[/Send response to user/]
+    FeedbackInput[/Collect user feedback/]
+    FeedbackDecision{Feedback provided?}
+    StoreFeedback[Store feedback for learning]
+    End([End])
+    EmptyEnd([ ])
+
+    Start --> UserIntent
+    UserIntent --> InputData
+    InputData --> ValidateInput
+    ValidateInput --> InputValid
+    InputValid -- No --> RequestClarify
+    RequestClarify --> ClarifiedInput
+    ClarifiedInput -- Resubmit --> ValidateInput
+    InputValid -- Yes --> CheckAuth
+    CheckAuth --> AuthValid
+    AuthValid -- No --> LoginProcess
+    LoginProcess --> AuthDB
+    AuthDB -- Verified --> LoadProfile
+    AuthValid -- Yes --> LoadProfile
+    LoadProfile --> ProfileDB
+    ProfileDB --> SelectMode
+    SelectMode --> ModeDecision
+    ModeDecision -- Chat --> ChatMode
+    ModeDecision -- Task --> TaskMode
+    ModeDecision -- Creative --> CreativeMode
+    ChatMode --> RetrieveKnowledge
+    TaskMode --> CallTools
+    CreativeMode --> RetrieveKnowledge
+    RetrieveKnowledge --> KnowledgeDB
+    KnowledgeDB -- Data retrieved --> GenerateResponse
+    CallTools --> ToolAPI
+    ToolAPI -- Results --> AnalyzeResults
+    AnalyzeResults --> GenerateResponse
+    GenerateResponse --> DraftOutput
+    DraftOutput --> QualityCheck
+    QualityCheck --> QualityOK
+    QualityOK -- No --> ReviseOutput
+    ReviseOutput --> DraftOutput
+    QualityOK -- Yes --> SafetyCheck
+    SafetyCheck --> SafeDecision
+    SafeDecision -- No --> ReviseOutput
+    SafeDecision -- Yes --> LogInteraction
+    LogInteraction --> InteractionDB
+    InteractionDB --> DeliverResponse
+    DeliverResponse --> FeedbackInput
+    FeedbackInput --> FeedbackDecision
+    FeedbackDecision -- Yes --> StoreFeedback
+    StoreFeedback --> InteractionDB
+    FeedbackDecision -- No --> End
+    InteractionDB --> End
+    End --> EmptyEnd

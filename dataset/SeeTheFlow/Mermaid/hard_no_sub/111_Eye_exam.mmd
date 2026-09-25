@@ -1,0 +1,92 @@
+flowchart TD
+
+A([Patient Arrives]) 
+B[/Collect patient demographics and insurance information/] 
+C[Create or retrieve patient record] 
+D[(Patient Database)] 
+E{Is patient new?} 
+F[Register new patient profile] 
+G[Verify existing patient details] 
+H[[Update Electronic Health Record]] 
+I[Record chief complaint and symptoms] 
+J[/Measure vital signs and general health status/] 
+K[Preliminary vision screening] 
+L{Any urgent symptoms?} 
+M[Immediate referral to ophthalmologist] 
+N([Emergency Exit]) 
+O[Visual acuity test] 
+P[Refraction assessment] 
+Q[Auto-refractometry] 
+R[[Subjective Refraction Procedure]] 
+S[Color vision test] 
+T[Depth perception test] 
+U[Peripheral vision screening] 
+V[Intraocular pressure measurement] 
+W{IOP within normal range?} 
+X[Flag possible glaucoma risk] 
+Y[Slit-lamp examination] 
+Z[Examine anterior segment structures] 
+AA[Dilated fundus examination] 
+AB{Dilation required?} 
+AC[/Administer dilating drops/] 
+AD[Wait for pupil dilation] 
+AE[Retinal imaging] 
+AF[(Imaging Archive)] 
+AG[[Analyze retinal images]] 
+AH{Abnormal findings detected?} 
+AI[Discuss findings with patient] 
+AJ[Prescribe corrective lenses if needed] 
+AK[Provide treatment plan] 
+AL[/Generate prescription document/] 
+AM[(Prescription Records)] 
+AN[Schedule follow-up appointment] 
+AO[/Provide patient education materials/] 
+AP([Visit Complete]) 
+AQ([ ]) 
+
+A --> B
+B --> C
+C --> E
+E -- Yes --> F
+E -- No --> G
+F --> H
+G --> H
+H --> D
+D --> I
+I --> J
+J --> K
+K --> L
+L -- Yes --> M
+L -- No --> O
+M --> N
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> Y
+X --> Y
+Y --> Z
+Z --> AB
+AB -- Yes --> AC
+AB -- No --> AE
+AC --> AD
+AD --> AA
+AA --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH -- Yes --> AI
+AH -- No --> AJ
+AI --> AK
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ

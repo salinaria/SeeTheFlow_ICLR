@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+CourseDB[(CourseDB)]
+
+Start --> MarketResearch
+MarketResearch[/MarketResearch/]
+MarketResearch --> FeasibilityDecision
+FeasibilityDecision{FeasibilityDecision}
+FeasibilityDecision -- No --> End
+FeasibilityDecision -- Yes --> Investors
+Investors[Investors]
+Investors --> FundingDecision
+FundingDecision{FundingDecision}
+FundingDecision -- No --> End
+FundingDecision -- Yes --> LandSearch
+LandSearch[LandSearch]
+LandSearch --> LandDecision
+LandDecision{LandDecision}
+LandDecision -- No --> LandSearch
+LandDecision -- Yes --> Transition1
+Transition1 --> MasterPlanning
+
+subgraph Planning_and_Development [Planning_and_Development]
+MasterPlanning[MasterPlanning]
+EnvironmentalStudy[/EnvironmentalStudy/]
+ZoningApproval[ZoningApproval]
+ArchitectSelection[ArchitectSelection]
+DetailedDesign[DetailedDesign]
+ClubhouseDesign[ClubhouseDesign]
+BudgetPlan[[BudgetPlan]]
+VendorSelection[VendorSelection]
+PlanningGate{PlanningGate}
+
+MasterPlanning --> EnvironmentalStudy
+EnvironmentalStudy --> ZoningApproval
+ZoningApproval --> ArchitectSelection
+ArchitectSelection --> DetailedDesign
+DetailedDesign --> ClubhouseDesign
+ClubhouseDesign --> BudgetPlan
+BudgetPlan --> VendorSelection
+VendorSelection --> PlanningGate
+PlanningGate -- No --> MasterPlanning
+end
+
+PlanningGate -- Yes --> SitePreparation
+
+subgraph Course_Construction [Course_Construction]
+SitePreparation[SitePreparation]
+IrrigationInstall[IrrigationInstall]
+GreensConstruction[GreensConstruction]
+FairwayShaping[FairwayShaping]
+GrassSelection[GrassSelection]
+Seeding[Seeding]
+ClubhouseBuild[ClubhouseBuild]
+CartPaths[CartPaths]
+Inspection{Inspection}
+
+SitePreparation --> IrrigationInstall
+IrrigationInstall --> GreensConstruction
+GreensConstruction --> FairwayShaping
+FairwayShaping --> GrassSelection
+GrassSelection --> Seeding
+Seeding --> ClubhouseBuild
+ClubhouseBuild --> CartPaths
+CartPaths --> Inspection
+Inspection -- No --> SitePreparation
+end
+
+Inspection -- Yes --> PreOpening
+
+subgraph Golf_Operations_and_Guest_Services [Golf_Operations_and_Guest_Services]
+PreOpening[PreOpening]
+StaffHiring[StaffHiring]
+MembershipSales[/MembershipSales/]
+TeeTimeSystem[[TeeTimeSystem]]
+ProShopSetup[ProShopSetup]
+FoodBeverageSetup[FoodBeverageSetup]
+OpeningDay([OpeningDay])
+DailyOperations[DailyOperations]
+CustomerService[CustomerService]
+RevenueTracking[/RevenueTracking/]
+OperationsReview{OperationsReview}
+
+PreOpening --> StaffHiring
+StaffHiring --> MembershipSales
+MembershipSales --> TeeTimeSystem
+TeeTimeSystem --> ProShopSetup
+ProShopSetup --> FoodBeverageSetup
+FoodBeverageSetup --> OpeningDay
+OpeningDay --> DailyOperations
+DailyOperations --> CustomerService
+CustomerService --> RevenueTracking
+RevenueTracking --> OperationsReview
+OperationsReview -- No --> DailyOperations
+end
+
+OperationsReview -- Yes --> MaintenanceProgram
+
+subgraph Maintenance_and_Continuous_Improvement [Maintenance_and_Continuous_Improvement]
+MaintenanceProgram[MaintenanceProgram]
+IrrigationMonitoring[/IrrigationMonitoring/]
+EquipmentManagement[EquipmentManagement]
+SafetyChecks[SafetyChecks]
+MemberFeedback[/MemberFeedback/]
+ImprovementPlan[[ImprovementPlan]]
+SeasonalPrep[SeasonalPrep]
+AuditReview{AuditReview}
+
+MaintenanceProgram --> IrrigationMonitoring
+IrrigationMonitoring --> EquipmentManagement
+EquipmentManagement --> SafetyChecks
+SafetyChecks --> MemberFeedback
+MemberFeedback --> ImprovementPlan
+ImprovementPlan --> SeasonalPrep
+SeasonalPrep --> AuditReview
+AuditReview -- No --> MaintenanceProgram
+end
+
+AuditReview -- Yes --> CourseDB
+DailyOperations --> CourseDB
+RevenueTracking --> CourseDB
+CourseDB --> End

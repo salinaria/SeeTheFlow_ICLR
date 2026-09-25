@@ -1,0 +1,72 @@
+{
+  "index": 9,
+  "context": "Cricket practice",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Stadiums])\n    B([ ])\n    C[Players arrive and change into training gear]\n    D[/Attendance sheet/]\n    E[(Player Database)]\n    F[Warm-up routine]\n    G{All players present?}\n    H[Notify missing players]\n    I[Dynamic stretching drills]\n    J[[Batting Practice Module]]\n    K[[Bowling Practice Module]]\n    L[[Fielding Drill Routine]]\n    M{Any injuries observed?}\n    N[Provide first aid support]\n    O[/Injury report form/]\n    P[(Medical Records)]\n    Q[Team strategy discussion]\n    R{Practice objectives achieved?}\n    S[Cool-down and recovery session]\n    T([Stadiums])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Record data --> E\n    E --> F\n    F --> G\n    G -- No --> H\n    G -- Yes --> I\n    H --> I\n    I --> J\n    I --> K\n    I --> L\n    J -- Skill improvement --> M\n    K -- Accuracy check --> M\n    L -- Fielding feedback --> M\n    M -- Yes --> N\n    M -- No --> Q\n    N --> O\n    O -- Store report --> P\n    P --> Q\n    Q --> R\n    R -- No --> J\n    R -- Yes --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    Start([Stadiums])\n    Transition([ ])\n    End([Stadiums])\n    DB[(Practice Database)]\n    Report[/Share session summary with team/]\n\n    Start --> Transition\n    Transition --> A1\n\n    subgraph Preparation Phase\n        A1[Players arrive and change into training gear]\n        A2[/Register Attendance/]\n        A3[Inspect pitch and training equipment]\n        A4{Is equipment safe and complete?}\n        A5[Replace or repair faulty gear]\n        A6[Set up cones, nets, and markers]\n    end\n\n    subgraph Warm Up Routine\n        B1[Dynamic stretching and mobility drills]\n        B2[Light jogging around the boundary]\n        B3[Short sprint intervals]\n        B4{Are players fully warmed up?}\n        B5[Provide additional mobility exercises]\n    end\n\n    subgraph Skill Development\n        C1[Net batting practice]\n        C2[Focused bowling spells]\n        C3[Slip and outfield catching drills]\n        C4[[Analyze Performance Metrics]]\n        C5{Is technique meeting standards?}\n        C6[Provide corrective coaching feedback]\n    end\n\n    A1 --> A2\n    A2 --> A3\n    A3 --> A4\n    A4 -- No --> A5\n    A5 --> A6\n    A4 -- Yes --> A6\n    A6 --> B1\n\n    B1 --> B2\n    B2 --> B3\n    B3 --> B4\n    B4 -- No --> B5\n    B5 --> B1\n    B4 -- Yes --> C1\n\n    C1 --> C2\n    C2 --> C3\n    C3 --> C4\n    C4 --> DB\n    DB --> C5\n    C5 -- No --> C6\n    C6 --> C1\n    C5 -- Yes --> D1\n\n    D1[Simulated match scenario]\n    D2[/Collect individual performance data/]\n    D3[Team cool down and stretching]\n\n    C3 --> D1\n    D1 --> D2\n    D2 --> DB\n    D1 --> D3\n    D3 --> Report\n    Report --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Stadiums])\n    B([ ])\n    C[Review practice schedule and objectives]\n    D{Weather conditions suitable?}\n    E[Prepare indoor nets]\n    F[Mark boundary and set outdoor pitch]\n    G[Equipment checklist]\n    H{Any gear missing?}\n    I[Acquire missing equipment]\n    J[Conduct dynamic warm-up run]\n    K[Stretch major muscle groups]\n    L[/Log hydration status/]\n    M[/Load player profiles/]\n    N[(Player Database)]\n    O[Assess current skill levels]\n    P[Batting drill rotations]\n    Q[Bowling accuracy sets]\n    R[High catch fielding drill]\n    S[Wicketkeeping reflex practice]\n    T{Rotate skill stations?}\n    U[[Provide coaching feedback session]]\n    V[/Record video footage/]\n    W[(Performance Metrics DB)]\n    X[Discuss match strategy scenarios]\n    Y[Simulated practice match]\n    Z[Umpire signal rehearsal]\n    AA{Any injuries reported?}\n    AB[Administer first aid response]\n    AC{Cleared to resume?}\n    AD[Cool down jog and breathing]\n    AE[/Compile session report/]\n    AF[(Training Archive)]\n    AG([ ])\n    AH([Stadiums])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> F\n    D -- No --> E\n    E --> G\n    F --> G\n    G --> H\n    H -- Yes --> I\n    H -- No --> J\n    I --> J\n    J --> K\n    K --> L\n    L -- Data captured --> M\n    M --> N\n    N -- Profiles retrieved --> O\n    O --> P\n    O --> Q\n    O --> R\n    O --> S\n    P --> T\n    Q --> T\n    R --> T\n    S --> T\n    T -- Yes --> P\n    T -- No --> U\n    U --> V\n    V -- Store metrics --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- Yes --> AB\n    AA -- No --> AD\n    AB --> AC\n    AC -- Approved --> Y\n    AC -- Not approved --> AD\n    AD --> AE\n    AE -- Archive --> AF\n    AF --> AG\n    AG --> AH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition1([ ])\nTransition2([ ])\nPlayerDB[(Player Records)]\nPerformanceDB[(Performance Metrics)]\nWeatherAPI[/Weather forecast data/]\n\nStart --> TriggerSession\nTriggerSession[Initiate scheduled cricket practice]\nTriggerSession --> WeatherCheck\nWeatherCheck{Is weather suitable?}\nWeatherCheck -- No --> Reschedule\nWeatherCheck -- Yes --> Transition1\nReschedule[Reschedule session and notify players]\nReschedule --> End\nTransition1 --> Arrival\n\nsubgraph Preparation Phase\nArrival[Players arrive at ground]\nAttendance[/Record attendance/]\nGearCheck[Inspect bats, balls, and safety gear]\nWarmupBrief[Explain objectives for today's session]\nStretching[Dynamic stretching routine]\nHydrationCheck[/Confirm hydration status/]\nFitnessDrill[[Run fitness conditioning module]]\nInjuryCheck{Any injury concerns?}\nPhysioSupport[[Provide physiotherapy support]]\nClearToTrain[Clear players for drills]\n\nArrival --> Attendance\nAttendance --> GearCheck\nGearCheck --> WarmupBrief\nWarmupBrief --> Stretching\nStretching --> HydrationCheck\nHydrationCheck --> FitnessDrill\nFitnessDrill --> InjuryCheck\nInjuryCheck -- Yes --> PhysioSupport\nInjuryCheck -- No --> ClearToTrain\nPhysioSupport --> ClearToTrain\nend\n\nClearToTrain --> Transition2\n\nsubgraph Skill Development Drills\nBattingDrill[Conduct net batting practice]\nBowlingDrill[Execute targeted bowling drills]\nFieldingDrill[High catch and ground fielding]\nWicketkeepingDrill[Wicketkeeping reflex work]\nTechniqueReview[[Video analysis subroutine]]\nAdjustTechnique[Provide corrective feedback]\nDrillIntensity{Increase intensity?}\nAdvancedDrill[Scenario based advanced drills]\n\nTransition2 --> BattingDrill\nBattingDrill --> BowlingDrill\nBowlingDrill --> FieldingDrill\nFieldingDrill --> WicketkeepingDrill\nWicketkeepingDrill --> TechniqueReview\nTechniqueReview --> AdjustTechnique\nAdjustTechnique --> DrillIntensity\nDrillIntensity -- Yes --> AdvancedDrill\nDrillIntensity -- No --> AdvancedDrill\nend\n\nAdvancedDrill --> SimulationDecision\n\nsubgraph Match Simulation and Review\nSimulationDecision{Run practice match?}\nPracticeMatch[Conduct internal practice match]\nAssignRoles[/Assign batting and bowling roles/]\nScoreTracking[/Capture runs and wickets/]\nStrategyMeet[Discuss tactical awareness]\nCoolDown[Cool down jog and stretching]\nFeedbackSession[Collect verbal feedback]\nLogMetrics[Update performance metrics]\n\nSimulationDecision -- Yes --> AssignRoles\nAssignRoles --> PracticeMatch\nPracticeMatch --> ScoreTracking\nScoreTracking --> StrategyMeet\nSimulationDecision -- No --> StrategyMeet\nStrategyMeet --> CoolDown\nCoolDown --> FeedbackSession\nFeedbackSession --> LogMetrics\nend\n\nLogMetrics --> PerformanceDB\nAttendance --> PlayerDB\nScoreTracking --> PerformanceDB\nWeatherCheck -- API Call --> WeatherAPI\nLogMetrics -- Store Results --> PlayerDB\nPerformanceDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Arrive at practice venue and greet team]\nD[/Attendance Sheet/]\nE{All players present?}\nF[Notify missing players and adjust plan]\nG[Confirm practice objectives]\nH[[Review Training Plan]]\nI[(Player Database)]\nJ[Distribute training equipment]\nK[/Equipment Checklist/]\nL{Equipment sufficient?}\nM[Arrange additional gear]\nN[Warm-up routine begins]\nO[Dynamic stretching drills]\nP[Mobility Work]\nQ{Any injury reported?}\nR[Send player to physio assessment]\nS[[Injury Evaluation]]\nT[(Medical Records)]\nU[Batting Practice Setup]\nV[Players rotate through batting nets]\nW[/Performance Metrics/]\nX{Technique issues observed?}\nY[Provide corrective coaching feedback]\nZ[Bowling Drills]\nAA[Line and Length Focus]\nAB{Bowler fatigue detected?}\nAC[Initiate rest and hydration break]\nAD[/Hydration Log/]\nAE[Fielding Practice]\nAF[High Catch Simulation]\nAG[Ground Fielding Drills]\nAH{Fielding errors exceed target?}\nAI[Run targeted repetition drill]\nAJ[Practice Match Simulation]\nAK[/Scorecard Data/]\nAL{Time remaining?}\nAM[Conditioning and fitness session]\nAN[Strength and endurance circuit]\nAO[[Performance Review Meeting]]\nAP[Discuss strengths and improvement areas]\nAQ[(Session Archive)]\nAR[Cool-down and stretching]\nAS[Collect and store equipment]\nAT([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nE -- Yes --> G\nF --> G\nG --> H\nH --> I\nH --> J\nJ --> K\nK --> L\nL -- No --> M\nL -- Yes --> N\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- Yes --> R\nQ -- No --> U\nR --> S\nS --> T\nS --> U\nU --> V\nV --> W\nW --> X\nX -- Yes --> Y\nX -- No --> Z\nY --> Z\nZ --> AA\nAA --> AB\nAB -- Yes --> AC\nAB -- No --> AE\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- Yes --> AI\nAH -- No --> AJ\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL -- Yes --> AM\nAL -- No --> AO\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 52,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition1([ ])\nTransition2([ ])\nPlayerDB[(Player Performance Database)]\nInjuryLog[(Injury Records)]\nGearStore[(Equipment Inventory)]\n\nStart --> Transition1\nTransition1 --> A1\nA30 --> Transition2\nTransition2 --> End\n\nsubgraph Preparation Phase\nA1[Players arrive at practice ground]\nA2[/Register attendance/]\nA3{All players present?}\nA4[Notify absentees and adjust plan]\nA5[Distribute training kits]\nA6{Equipment sufficient?}\nA7[Request additional gear]\nA8[Inspect pitch conditions]\nA9{Pitch safe for drills?}\nA10[Modify session layout]\nA11[[Assign practice roles]]\nA12[Brief team on objectives]\nA13[/Hydration check/]\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA3 -- Yes --> A5\nA5 --> A6\nA6 -- No --> A7\nA6 -- Yes --> A8\nA7 --> A8\nA8 --> A9\nA9 -- Unsafe --> A10\nA9 -- Safe --> A11\nA10 --> A11\nA11 --> A12\nA12 --> A13\nend\n\nsubgraph Warm Up and Fitness\nA14[Light jogging around boundary]\nA15[Dynamic stretching routine]\nA16{Any discomfort reported?}\nA17[Adjust intensity immediately]\nA18[Agility ladder drills]\nA19[Short sprint intervals]\nA20[/Record fitness metrics/]\nA21[[Core strength circuit]]\n\nA13 --> A14\nA14 --> A15\nA15 --> A16\nA16 -- Yes --> A17\nA16 -- No --> A18\nA17 --> A18\nA18 --> A19\nA19 --> A20\nA20 --> A21\nend\n\nsubgraph Skill Development\nA22[Net batting practice]\nA23{Batsman timing consistent?}\nA24[Provide technical feedback]\nA25[Focused bowling drills]\nA26{Line and length accurate?}\nA27[Correct bowling action]\nA28[Fielding catch practice]\nA29[Run out simulation]\nA30[Practice match scenario]\nA31[/Update performance stats/]\nA32[[Video analysis review]]\n\nA21 --> A22\nA22 --> A23\nA23 -- No --> A24\nA23 -- Yes --> A25\nA24 --> A25\nA25 --> A26\nA26 -- No --> A27\nA26 -- Yes --> A28\nA27 --> A28\nA28 --> A29\nA29 --> A30\nA30 --> A31\nA31 --> A32\nend\n\nsubgraph Recovery and Review\nA33[Cool down stretching]\nA34{Any injuries observed?}\nA35[Provide first aid support]\nA36[/Log injury details/]\nA37[Team debrief discussion]\nA38{Goals achieved today?}\nA39[Plan corrective actions]\nA40[Schedule next session]\n\nA32 --> A33\nA33 --> A34\nA34 -- Yes --> A35\nA34 -- No --> A37\nA35 --> A36\nA36 --> InjuryLog\nInjuryLog --> A37\nA37 --> A38\nA38 -- No --> A39\nA38 -- Yes --> A40\nA39 --> A40\nend\n\nA2 --> PlayerDB\nA31 --> PlayerDB\nA6 -- Stock check --> GearStore\nA40 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 55,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

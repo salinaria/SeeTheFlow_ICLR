@@ -1,0 +1,136 @@
+graph RL
+    N0([Material Selection])
+    N1[PCB Layout]
+    N2[Manufacturing Process Planning]
+    N3([Power Integrity Analysis])
+    N4(Signal Integrity Analysis)
+    N5[[Power Management Design]]
+    N6([RF Circuit Design])
+    N7(Troubleshooting and Debugging)
+    N8(Supply Chain Management for Components)
+    N9(ASIC Design)
+    N10[[Mechanical Design Integration]]
+    N11[Optical Module Design]
+    N12[(Schematic Capture)]
+    N13[Circuit Design]
+    N14[(Reliability Testing)]
+    N15([Mixed_Signal Design])
+    N16[Low_Power Design]
+    N17{Firmware Development}
+    N18([Reverse Engineering])
+    S0(( ))
+    S1(( ))
+    S2(( ))
+    M0(( ))
+    subgraph Component Selection
+        nest0_0(Actuator Control)
+        nest0_1[[Thermal Management]]
+        nest0_2([Failure Analysis])
+    end
+    subgraph FPGA Design
+        nest1_0(Environmental Testing)
+        nest1_1[High_Speed Digital Design]
+    end
+    N0 -.-> |designs fixtures| N1
+    N1 --> |ensures compliance| N2
+    N2 --> N3
+    N3 --> |optimizes costs| N4
+    N4 --> N5
+    N5 --> N6
+    N6 -.-> N7
+    N7 -.-> |ensures reliability| N8
+    N8 --> N9
+    N9 -.-> N10
+    N10 --> N11
+    N11 --> |creates schematics| N12
+    N12 --> N13
+    N13 -.-> N14
+    N14 -.-> N15
+    N15 -.-> N16
+    N16 -.-> N17
+    N17 --> N18
+    nest0_0 -.-> nest0_1
+    nest0_1 --> nest0_2
+    N14 -.-> nest0_0
+    nest0_2 --> N11
+    nest1_0 --> nest1_1
+    N11 -.-> nest1_0
+    nest1_1 --> N9
+    N13 -.-> S0
+    S0 -.-> |optimizes power delivery| N16
+    S0 -.-> N17
+    N6 -.-> S1
+    S1 --> N9
+    S1 --> N11
+    N13 -.-> S2
+    S2 -.-> N17
+    S2 -.-> N15
+    N3 --> M0
+    N10 --> M0
+    M0 -.-> N12
+    style N0 fill:#B3E5FC,stroke:#03A9F4
+    style N1 fill:#ECCFF5,stroke:#CD8FF2
+    style N2 fill:#ECCFF5,stroke:#CD8FF2
+    style N3 fill:#FFDCD6,stroke:#FFB2A5
+    style N4 fill:#FFDCD6,stroke:#FFB2A5
+    style N5 fill:#B3E5FC,stroke:#03A9F4
+    style N6 fill:#ECCFF5,stroke:#CD8FF2
+    style N7 fill:#FFDCD6,stroke:#FFB2A5
+    style N8 fill:#FFDCD6,stroke:#FFB2A5
+    style N9 fill:#ECCFF5,stroke:#CD8FF2
+    style N10 fill:#B3E5FC,stroke:#03A9F4
+    style N11 fill:#FFDCD6,stroke:#FFB2A5
+    style N12 fill:#B3E5FC,stroke:#03A9F4
+    style N13 fill:#ECCFF5,stroke:#CD8FF2
+    style N14 fill:#FFDCD6,stroke:#FFB2A5
+    style N15 fill:#B3E5FC,stroke:#03A9F4
+    style N16 fill:#FFDCD6,stroke:#FFB2A5
+    style N17 fill:#ECCFF5,stroke:#CD8FF2
+    style N18 fill:#B3E5FC,stroke:#03A9F4
+    style S0 fill:#ECCFF5,stroke:#CD8FF2
+    style S1 fill:#ECCFF5,stroke:#CD8FF2
+    style S2 fill:#FFDCD6,stroke:#FFB2A5
+    style M0 fill:#B3E5FC,stroke:#03A9F4
+    style nest0_0 fill:#B3E5FC,stroke:#03A9F4
+    style nest0_1 fill:#ECCFF5,stroke:#CD8FF2
+    style nest0_2 fill:#ECCFF5,stroke:#CD8FF2
+    style nest1_0 fill:#FFDCD6,stroke:#FFB2A5
+    style nest1_1 fill:#ECCFF5,stroke:#CD8FF2
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#CD8FF2,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#FFB2A5,stroke-width:2px,fill:none;

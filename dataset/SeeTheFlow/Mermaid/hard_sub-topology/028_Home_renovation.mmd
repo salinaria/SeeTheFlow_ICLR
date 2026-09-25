@@ -1,0 +1,124 @@
+flowchart TD
+    Start([Start])
+    InitialInquiry[InitialInquiry]
+    Empty1([Empty1])
+    DefineVision[DefineVision]
+    NeedsList[/NeedsList/]
+    FeasibilityCheck[FeasibilityCheck]
+    DecisionScope{DecisionScope}
+    EndNo([EndNo])
+    ProceedApproval[ProceedApproval]
+    BudgetDB[(BudgetDB)]
+    CostEstimate[CostEstimate]
+    BudgetDecision{BudgetDecision}
+    Financing[/Financing/]
+    FinalReview[FinalReview]
+    Empty2([Empty2])
+    End([End])
+
+    subgraph Design Phase
+        DesignKickoff[DesignKickoff]
+        SiteSurvey[SiteSurvey]
+        ConceptDrawings[ConceptDrawings]
+        ClientReview[ClientReview]
+        DesignDecision{DesignDecision}
+        ReviseDesign[ReviseDesign]
+        DetailedPlans[DetailedPlans]
+        EngineeringReview[[EngineeringReview]]
+    end
+
+    subgraph Permits and Approvals
+        PermitResearch[PermitResearch]
+        PrepareApplications[PrepareApplications]
+        SubmitPermits[/SubmitPermits/]
+        AuthorityReview[AuthorityReview]
+        PermitDecision{PermitDecision}
+        ReviseSubmission[ReviseSubmission]
+        PermitApproval[PermitApproval]
+    end
+
+    subgraph Construction Execution
+        ContractorSelection[ContractorSelection]
+        BidsReceived[/BidsReceived/]
+        BidEvaluation[BidEvaluation]
+        ContractSign[[ContractSign]]
+        Mobilization[Mobilization]
+        Demolition[Demolition]
+        StructuralWork[StructuralWork]
+        MEPInstall[MEPInstall]
+        Inspections[/Inspections/]
+        InspectionDecision{InspectionDecision}
+        Rework[Rework]
+        Finishes[Finishes]
+        QualityCheck[QualityCheck]
+        QualityDecision{QualityDecision}
+    end
+
+    subgraph Project Closeout
+        PunchList[PunchList]
+        FinalCorrections[FinalCorrections]
+        ClientWalkthrough[ClientWalkthrough]
+        HandoverDocs[/HandoverDocs/]
+        WarrantySetup[(WarrantySetup)]
+        ArchiveRecords[ArchiveRecords]
+    end
+
+    Start --> InitialInquiry
+    InitialInquiry --> Empty1
+    Empty1 --> DefineVision
+    DefineVision --> NeedsList
+    NeedsList --> FeasibilityCheck
+    FeasibilityCheck --> DecisionScope
+    DecisionScope -- No --> EndNo
+    DecisionScope -- Yes --> ProceedApproval
+    ProceedApproval --> CostEstimate
+    CostEstimate --> BudgetDB
+    BudgetDB --> BudgetDecision
+    BudgetDecision -- No --> Financing
+    Financing --> CostEstimate
+    BudgetDecision -- Yes --> DesignKickoff
+
+    DesignKickoff --> SiteSurvey
+    SiteSurvey --> ConceptDrawings
+    ConceptDrawings --> ClientReview
+    ClientReview --> DesignDecision
+    DesignDecision -- No --> ReviseDesign
+    ReviseDesign --> ConceptDrawings
+    DesignDecision -- Yes --> DetailedPlans
+    DetailedPlans --> EngineeringReview
+    EngineeringReview --> PermitResearch
+
+    PermitResearch --> PrepareApplications
+    PrepareApplications --> SubmitPermits
+    SubmitPermits --> AuthorityReview
+    AuthorityReview --> PermitDecision
+    PermitDecision -- No --> ReviseSubmission
+    ReviseSubmission --> SubmitPermits
+    PermitDecision -- Yes --> PermitApproval
+    PermitApproval --> ContractorSelection
+
+    ContractorSelection --> BidsReceived
+    BidsReceived --> BidEvaluation
+    BidEvaluation --> ContractSign
+    ContractSign --> Mobilization
+    Mobilization --> Demolition
+    Demolition --> StructuralWork
+    StructuralWork --> MEPInstall
+    MEPInstall --> Inspections
+    Inspections --> InspectionDecision
+    InspectionDecision -- No --> Rework
+    Rework --> Inspections
+    InspectionDecision -- Yes --> Finishes
+    Finishes --> QualityCheck
+    QualityCheck --> QualityDecision
+    QualityDecision -- No --> Rework
+    QualityDecision -- Yes --> PunchList
+
+    PunchList --> FinalCorrections
+    FinalCorrections --> ClientWalkthrough
+    ClientWalkthrough --> HandoverDocs
+    HandoverDocs --> WarrantySetup
+    WarrantySetup --> ArchiveRecords
+    ArchiveRecords --> FinalReview
+    FinalReview --> Empty2
+    Empty2 --> End

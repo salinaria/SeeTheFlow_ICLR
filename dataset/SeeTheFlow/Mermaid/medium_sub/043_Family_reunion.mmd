@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Family Reunion Idea Initiated])
+InitialContact[/Send initial announcement to family members/]
+DecisionAttend{Will you attend the reunion?}
+RSVPForm[Complete RSVP form]
+SaveRSVP[Record RSVP response]
+ReunionDB[(Family Reunion Database)]
+PlanningKickoff[[Organize planning committee]]
+Transition([ ])
+
+subgraph Pre-Event Planning
+VenueSearch[Research and compare venues]
+BudgetDraft[Draft preliminary budget]
+BudgetApprove{Is the budget approved?}
+AdjustBudget[Revise budget estimates]
+SendInvites[/Distribute formal invitations/]
+CollectPreferences[/Gather meal and activity preferences/]
+ConfirmVendors[Confirm catering and rentals]
+CreateAgenda[Design detailed event agenda]
+VolunteerAssign[Assign roles to volunteers]
+end
+
+subgraph Event Day Activities
+WelcomeDesk[Set up welcome desk]
+CheckInGuests[/Register arriving family members/]
+NameTags[Prepare and distribute name tags]
+OpeningSpeech[Deliver welcome speech]
+GroupPhoto[[Coordinate group photo session]]
+MealService[Serve meals and refreshments]
+GamesActivities[Host games and bonding activities]
+FeedbackCollect[/Collect live feedback forms/]
+IssueResolution{Any issues reported?}
+ResolveIssues[Address issues immediately]
+end
+
+subgraph Post-Event Wrap-Up
+Cleanup[Coordinate venue cleanup]
+ExpenseReview[Review actual expenses]
+SharePhotos[/Share photos and memories online/]
+ThankYouNotes[Send thank you messages]
+FeedbackReview[Analyze collected feedback]
+ArchiveRecords[Archive event documentation]
+end
+
+End([Reunion Successfully Concluded])
+
+Start --> InitialContact
+InitialContact --> DecisionAttend
+DecisionAttend -- Yes --> RSVPForm
+DecisionAttend -- No --> Transition
+RSVPForm --> SaveRSVP
+SaveRSVP --> ReunionDB
+SaveRSVP --> PlanningKickoff
+PlanningKickoff --> VenueSearch
+VenueSearch --> BudgetDraft
+BudgetDraft --> BudgetApprove
+BudgetApprove -- No --> AdjustBudget
+AdjustBudget --> BudgetDraft
+BudgetApprove -- Yes --> SendInvites
+SendInvites --> CollectPreferences
+CollectPreferences --> ConfirmVendors
+ConfirmVendors --> CreateAgenda
+CreateAgenda --> VolunteerAssign
+VolunteerAssign --> WelcomeDesk
+WelcomeDesk --> CheckInGuests
+CheckInGuests --> NameTags
+NameTags --> OpeningSpeech
+OpeningSpeech --> GroupPhoto
+GroupPhoto --> MealService
+MealService --> GamesActivities
+GamesActivities --> FeedbackCollect
+FeedbackCollect --> IssueResolution
+IssueResolution -- Yes --> ResolveIssues
+IssueResolution -- No --> Cleanup
+ResolveIssues --> Cleanup
+Cleanup --> ExpenseReview
+ExpenseReview --> FeedbackReview
+FeedbackReview --> SharePhotos
+SharePhotos --> ThankYouNotes
+ThankYouNotes --> ArchiveRecords
+ArchiveRecords --> ReunionDB
+ArchiveRecords --> End
+Transition --> End

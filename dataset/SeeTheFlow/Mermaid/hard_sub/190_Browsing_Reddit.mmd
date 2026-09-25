@@ -1,0 +1,145 @@
+flowchart TD
+
+Start([Open Reddit Application])
+End([Leave Reddit])
+Idle([ ])
+
+UserDB[(User Account Database)]
+ContentDB[(Posts and Comments Database)]
+AdDB[(Advertising Database)]
+CDN[(Media CDN)]
+
+Start --> Landing
+Landing[Load Reddit landing page]
+Landing -->|Request data| CDN
+CDN -->|Return assets| Landing
+Landing --> HomeChoice{User logged in?}
+
+HomeChoice -->|No| PublicFeed
+HomeChoice -->|Yes| PersonalizedFeed
+
+PublicFeed[Display popular public posts]
+PersonalizedFeed[Render personalized home feed]
+
+PublicFeed --> BrowseAction
+PersonalizedFeed --> BrowseAction
+
+BrowseAction[User scrolls through feed]
+BrowseAction --> ContentDB
+ContentDB -->|Fetch posts| BrowseAction
+
+BrowseAction --> SelectPost{Select a post?}
+SelectPost -->|Yes| ViewPost
+SelectPost -->|No| ContinueScroll
+
+ContinueScroll[Continue scrolling feed]
+ContinueScroll --> BrowseAction
+
+ViewPost[[Open Post View]]
+ViewPost --> LoadComments
+LoadComments[Retrieve comments and metadata]
+LoadComments -->|Query| ContentDB
+ContentDB -->|Return comments| LoadComments
+LoadComments --> DisplayPost
+DisplayPost[Display post content and comments]
+
+DisplayPost --> PostAction{Choose interaction}
+PostAction -->|Upvote| Upvote
+PostAction -->|Comment| Comment
+PostAction -->|Share| Share
+PostAction -->|Save| Save
+PostAction -->|Back| BrowseAction
+
+Upvote[Register upvote]
+Upvote -->|Update| ContentDB
+Upvote --> DisplayPost
+
+Comment[/Submit comment text/]
+Comment --> ValidateComment{Valid content?}
+ValidateComment -->|Yes| StoreComment
+ValidateComment -->|No| CommentError
+StoreComment[Store new comment]
+StoreComment --> ContentDB
+StoreComment --> DisplayPost
+CommentError[Show validation error]
+CommentError --> DisplayPost
+
+Share[Generate share link]
+Share -->|Copy link| DisplayPost
+
+Save[Save post to profile]
+Save -->|Update| UserDB
+Save --> DisplayPost
+
+subgraph Account_Access ["Authentication and Account Management"]
+LoginPage[Open login page]
+EnterCredentials[/Enter username and password/]
+ValidateUser{Credentials valid?}
+CreateSession[Create user session]
+AuthError[Display authentication error]
+RegisterPage[Open registration page]
+SubmitRegistration[/Submit registration form/]
+CreateAccount[Create new account record]
+EndSession[Log out user]
+end
+
+HomeChoice -->|Login| LoginPage
+LoginPage --> EnterCredentials
+EnterCredentials --> ValidateUser
+ValidateUser -->|Yes| CreateSession
+ValidateUser -->|No| AuthError
+CreateSession --> UserDB
+CreateSession --> PersonalizedFeed
+AuthError --> LoginPage
+
+HomeChoice -->|Register| RegisterPage
+RegisterPage --> SubmitRegistration
+SubmitRegistration --> CreateAccount
+CreateAccount --> UserDB
+CreateAccount --> CreateSession
+
+PersonalizedFeed --> EndSession
+EndSession -->|Clear session| UserDB
+EndSession --> PublicFeed
+
+subgraph Community_Exploration ["Subreddit and Search Exploration"]
+SearchBar[/Enter search query/]
+ProcessSearch[Process search request]
+SearchResults[Display search results]
+SelectSubreddit{Open subreddit?}
+SubredditPage[[Render Subreddit Page]]
+FilterPosts[Apply sorting and filters]
+JoinCommunity{Join subreddit?}
+JoinAction[Add subscription]
+end
+
+BrowseAction --> SearchBar
+SearchBar --> ProcessSearch
+ProcessSearch -->|Query| ContentDB
+ProcessSearch --> SearchResults
+SearchResults --> SelectSubreddit
+SelectSubreddit -->|Yes| SubredditPage
+SelectSubreddit -->|No| BrowseAction
+
+SubredditPage --> FilterPosts
+FilterPosts -->|Apply| ContentDB
+FilterPosts --> SubredditPage
+
+SubredditPage --> JoinCommunity
+JoinCommunity -->|Yes| JoinAction
+JoinCommunity -->|No| SubredditPage
+JoinAction --> UserDB
+JoinAction --> SubredditPage
+
+BrowseAction --> AdTrigger{Ad slot available?}
+AdTrigger -->|Yes| LoadAd
+AdTrigger -->|No| BrowseAction
+LoadAd[Request advertisement]
+LoadAd --> AdDB
+AdDB -->|Serve ad| LoadAd
+LoadAd --> BrowseAction
+
+BrowseAction --> ExitChoice{Exit platform?}
+ExitChoice -->|Yes| End
+ExitChoice -->|No| Idle
+Idle --> BrowseAction

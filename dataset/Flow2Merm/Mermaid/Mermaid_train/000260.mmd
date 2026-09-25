@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start flatten function"]) --> B[/"Input mixed nested tuple 'test_tuple'"/]
+    B --> C["Iterate over each element 'tup' in 'test_tuple'"]
+    C --> D{"Is 'tup' a tuple?"}
+    D -->|Yes| E["Flatten 'tup' recursively"]
+    E --> C
+    D -->|No| F[/"Yield 'tup'"/]
+    F --> C
+    C --> G(["End flatten function and return all elements in a flat structure"])
+
+    H(["Start count_element_freq function"]) --> I[/"Input mixed nested tuple 'test_tuple'"/]
+    I --> J["Initialize empty dictionary 'res'"]
+    J --> K["Flatten 'test_tuple' and iterate over each element 'ele'"]
+    K --> L{"Is 'ele' not in 'res'?"}
+    L -->|Yes| M["Add 'ele' to 'res' with count of 0"]
+    M --> N
+    L -->|No| N["Increment the count of 'ele' in 'res' by 1"]
+    N --> K
+    K --> O[/"Return 'res' as the frequency dictionary"/]
+    O --> P(["End count_element_freq function"])

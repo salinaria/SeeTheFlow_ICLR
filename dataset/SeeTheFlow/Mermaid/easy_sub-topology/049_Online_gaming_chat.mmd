@@ -1,0 +1,49 @@
+flowchart TD
+
+Start([Start])
+Empty1([Empty1])
+End([End])
+SessionDB[(SessionDB)]
+RoomDB[(RoomDB)]
+StoreMessageDB[(StoreMessageDB)]
+
+Start -- Initialize session --> Empty1
+Empty1 -- Open platform --> LoginPage[/LoginPage/]
+
+subgraph Authentication Phase
+LoginPage -->|e| EnterCredentials[EnterCredentials]
+EnterCredentials --> AuthService[[AuthService]]
+AuthService -- Validate credentials --> AuthDecision{AuthDecision}
+AuthDecision -- Valid --> Lobby[Lobby]
+AuthDecision -- Invalid --> ErrorMsg[ErrorMsg]
+ErrorMsg --> LoginPage
+end
+
+AuthService --> SessionDB
+
+subgraph Room Management
+Lobby --> SelectRoom[SelectRoom]
+Lobby --> CreateRoom[CreateRoom]
+CreateRoom --> RoomDB
+SelectRoom --> ConnectChatServer[ConnectChatServer]
+CreateRoom -- Room created --> ConnectChatServer
+ConnectChatServer --> ConnectionDecision{ConnectionDecision}
+ConnectionDecision -- Connected --> ChatInterface[ChatInterface]
+ConnectionDecision -- Failed --> Lobby
+end
+
+subgraph Messaging and Moderation
+ChatInterface -- User starts typing --> TypeMessage[TypeMessage]
+TypeMessage --> SendMessage[SendMessage]
+SendMessage --> ModerationService[[ModerationService]]
+ModerationService -- Scan content --> ModerationDecision{ModerationDecision}
+ModerationDecision -- Approved --> StoreMessageDB
+ModerationDecision -- Rejected --> ChatInterface
+StoreMessageDB --> BroadcastMessage[BroadcastMessage]
+BroadcastMessage -- Deliver to participants --> ReceiveMessage[/ReceiveMessage/]
+ReceiveMessage --> ChatInterface
+ChatInterface --> ReportUser[ReportUser]
+ReportUser -- Submit report --> ModerationService
+end
+
+ChatInterface --> End

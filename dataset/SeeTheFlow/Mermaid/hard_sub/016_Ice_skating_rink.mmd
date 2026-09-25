@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Stadiums])
+Empty1([ ])
+End([Stadiums])
+
+CustomerDB[(Customer Database)]
+PaymentGateway[(Payment Gateway)]
+FeedbackDB[(Feedback Repository)]
+
+Start --> Empty1
+Empty1 --> MarketingCampaign[Launch seasonal marketing campaign]
+MarketingCampaign --> OnlineBooking[/Online booking request/]
+MarketingCampaign --> WalkIn[/Walk-in customer inquiry/]
+
+OnlineBooking -- Submit details --> CheckAvailability[Check slot availability]
+WalkIn -- Request session --> CheckAvailability
+CheckAvailability --> SlotAvailable{Is slot available?}
+
+SlotAvailable -- No --> OfferAlternatives[Offer alternative time slots]
+OfferAlternatives --> OnlineBooking
+
+SlotAvailable -- Yes --> ConfirmReservation[Confirm reservation details]
+ConfirmReservation --> PaymentProcess[Process payment]
+PaymentProcess --> PaymentGateway
+PaymentGateway -- Approved --> PaymentSuccess{Payment successful?}
+PaymentGateway -- Declined --> PaymentSuccess
+
+PaymentSuccess -- No --> OfferAlternatives
+PaymentSuccess -- Yes --> SendConfirmation[/Send booking confirmation/]
+SendConfirmation --> IssueTicket[Issue digital or printed ticket]
+IssueTicket --> CustomerDB
+
+IssueTicket --> Arrival[Customer arrives at rink]
+Arrival --> TicketScan[Scan entry ticket]
+TicketScan --> ValidTicket{Valid ticket?}
+
+ValidTicket -- No --> DenyEntry[Politely deny entry]
+ValidTicket -- Yes --> WaiverDesk[Direct to waiver desk]
+
+WaiverDesk --> SignedWaiver{Waiver signed?}
+SignedWaiver -- No --> ProvideWaiverForm[Provide liability waiver form]
+ProvideWaiverForm --> SignedWaiver
+SignedWaiver -- Yes --> EquipmentRental[[Equipment Rental Process]]
+
+EquipmentRental --> AssignLocker[Assign locker and wristband]
+AssignLocker --> OpenSession[Allow access to ice rink]
+
+subgraph Ice Rink Preparation
+IceInspection[Inspect ice surface quality]
+ResurfaceIce[Resurface ice with Zamboni]
+ZamboniMaintenance[Perform Zamboni maintenance]
+TemperatureCheck[Monitor ice temperature]
+SafetyCheck[Conduct safety inspection]
+OpenSession
+end
+
+IceInspection --> ResurfaceIce
+ResurfaceIce --> TemperatureCheck
+TemperatureCheck -- Within range --> SafetyCheck
+TemperatureCheck -- Out of range --> ZamboniMaintenance
+ZamboniMaintenance --> ResurfaceIce
+SafetyCheck -- Approved --> OpenSession
+
+subgraph Skating Session Operations
+MonitorCrowd[Monitor crowd density]
+EnforceRules[Enforce rink safety rules]
+IncidentOccur{Incident detected?}
+FirstAid[Provide first aid assistance]
+RecordIncident[Log incident report]
+Announcements[Make public announcements]
+MusicSystem[Control background music]
+LightingControl[Adjust lighting levels]
+end
+
+OpenSession --> MonitorCrowd
+MonitorCrowd --> EnforceRules
+EnforceRules --> IncidentOccur
+IncidentOccur -- Yes --> FirstAid
+FirstAid --> RecordIncident
+RecordIncident --> CustomerDB
+IncidentOccur -- No --> Announcements
+Announcements --> MusicSystem
+MusicSystem --> LightingControl
+
+subgraph Facility and Administration
+MaintainHVAC[Maintain HVAC systems]
+CleanFacilities[Clean common areas]
+InventoryCheck[Check equipment inventory]
+OrderSupplies[Order necessary supplies]
+StaffScheduling[Prepare staff schedule]
+PayrollProcess[Process payroll]
+end
+
+MaintainHVAC --> CleanFacilities
+CleanFacilities --> InventoryCheck
+InventoryCheck -- Low stock --> OrderSupplies
+InventoryCheck -- पर्याप्त --> StaffScheduling
+StaffScheduling --> PayrollProcess
+
+MonitorCrowd --> EndSession{Session time over?}
+EndSession -- No --> MonitorCrowd
+EndSession -- Yes --> CollectFeedback[/Collect customer feedback/]
+CollectFeedback --> FeedbackDB
+FeedbackDB --> AnalyticsReport[Generate performance analytics]
+AnalyticsReport --> ManagementReview[Management performance review]
+ManagementReview --> CloseRink[Close daily operations]
+CloseRink --> End

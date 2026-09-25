@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+PaymentGateway[(PaymentGateway)]
+WarrantyDB[(WarrantyDB)]
+
+Start --> BrowseTrigger
+BrowseTrigger[BrowseTrigger] --> NeedsAssessment
+
+subgraph Research and Planning
+NeedsAssessment[NeedsAssessment]
+BudgetCheck[BudgetCheck]
+EnergyReview[EnergyReview]
+FeatureList[FeatureList]
+BrandResearch[BrandResearch]
+ReadReviews[/ReadReviews/]
+CompareModels[[CompareModels]]
+DecisionReady{DecisionReady}
+NeedsAssessment --> BudgetCheck
+BudgetCheck --> EnergyReview
+EnergyReview --> FeatureList
+FeatureList --> BrandResearch
+BrandResearch --> ReadReviews
+ReadReviews --> CompareModels
+CompareModels --> DecisionReady
+DecisionReady -- No --> BrandResearch
+end
+
+DecisionReady -- Yes --> VisitStore
+
+subgraph Shopping and Evaluation
+VisitStore[VisitStore]
+CheckAvailability[/CheckAvailability/]
+InventoryDB --> CheckAvailability
+AvailabilityDecision{AvailabilityDecision}
+RequestAssistance[RequestAssistance]
+DemoProduct[[DemoProduct]]
+EvaluateOptions[EvaluateOptions]
+PriceMatch{PriceMatch}
+ApplyDiscount[ApplyDiscount]
+AddToCart[AddToCart]
+VisitStore --> CheckAvailability
+CheckAvailability --> AvailabilityDecision
+AvailabilityDecision -- No --> BrowseAlternatives
+AvailabilityDecision -- Yes --> RequestAssistance
+RequestAssistance --> DemoProduct
+DemoProduct --> EvaluateOptions
+EvaluateOptions --> PriceMatch
+PriceMatch -- Yes --> ApplyDiscount
+PriceMatch -- No --> AddToCart
+ApplyDiscount --> AddToCart
+end
+
+BrowseAlternatives[BrowseAlternatives]
+BrowseAlternatives --> CompareModels
+
+subgraph Checkout and Fulfillment
+ProceedCheckout[ProceedCheckout]
+EnterDetails[/EnterDetails/]
+CustomerDB --> EnterDetails
+SelectDelivery[SelectDelivery]
+WarrantyOffer[WarrantyOffer]
+WarrantyDecision{WarrantyDecision}
+ProcessPayment[[ProcessPayment]]
+PaymentGateway --> ProcessPayment
+PaymentStatus{PaymentStatus}
+ScheduleDelivery[ScheduleDelivery]
+UpdateInventory[UpdateInventory]
+GenerateInvoice[/GenerateInvoice/]
+RegisterWarranty[RegisterWarranty]
+AddToCart --> ProceedCheckout
+ProceedCheckout --> EnterDetails
+EnterDetails --> SelectDelivery
+SelectDelivery --> WarrantyOffer
+WarrantyOffer --> WarrantyDecision
+WarrantyDecision -- Yes --> RegisterWarranty
+WarrantyDecision -- No --> ProcessPayment
+RegisterWarranty --> WarrantyDB
+RegisterWarranty --> ProcessPayment
+ProcessPayment --> PaymentStatus
+PaymentStatus -- Approved --> ScheduleDelivery
+PaymentStatus -- Declined --> EnterDetails
+ScheduleDelivery --> UpdateInventory
+UpdateInventory --> InventoryDB
+UpdateInventory --> GenerateInvoice
+GenerateInvoice --> End
+end

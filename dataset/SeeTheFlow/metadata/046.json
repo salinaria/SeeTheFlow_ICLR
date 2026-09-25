@@ -1,0 +1,72 @@
+{
+  "index": 46,
+  "context": "First date",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([First Date Begins])\n    B([ ])\n    C[Confirm date details and time]\n    D[/Exchange messages to align expectations/]\n    E{Mutual interest confirmed?}\n    F[Select venue]\n    G[[Plan Date Logistics]]\n    H[(Venue Options Database)]\n    I[/Make reservation or booking/]\n    J{Reservation confirmed?}\n    K[Prepare outfit and personal grooming]\n    L[Travel to venue]\n    M{Arrive on time?}\n    N[Send update about delay]\n    O([ ])\n    P[Meet and greet warmly]\n    Q{Conversation flowing naturally?}\n    R[Ask open-ended questions and listen actively]\n    S[Share personal stories appropriately]\n    T{Positive chemistry observed?}\n    U[Discuss potential next meeting]\n    V[Politely close the evening]\n    W([Date Ends])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> V\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- Confirmed --> K\n    J -- Failed --> F\n    K --> L\n    L --> M\n    M -- Yes --> O\n    M -- No --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q -- Yes --> R\n    Q -- No --> S\n    R --> T\n    S --> T\n    T -- Strong --> U\n    T -- Weak --> V\n    U --> W\n    V --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([First Date Begins])\nProfileDB[(Personal Preferences)]\nChemistryScore[(Connection Log)]\nTransition([ ])\n\nStart --> ProfileDB\nStart -- Initial contact made --> Arrival[/Confirm time and place/]\nArrival --> Transition\n\nsubgraph Preparation Phase\n    A1[Choose venue aligned with shared interests]\n    A2[/Confirm reservation details/]\n    A3[Plan conversation topics]\n    A4{Is outfit appropriate?}\n    A5[Adjust attire and grooming]\n    A6[[Review Date Plan]]\nend\n\nTransition --> A1\nA1 --> A2\nA2 -- Reservation confirmed --> A3\nA3 --> A4\nA4 -- No --> A5\nA4 -- Yes --> A6\nA5 --> A6\n\nsubgraph Meeting Phase\n    B1([Meet at location])\n    B2[Warm greeting and eye contact]\n    B3{Is the other person comfortable?}\n    B4[Engage in light conversation]\n    B5[/Order food or drinks/]\n    B6{Conversation flowing?}\n    B7[Switch topic gracefully]\nend\n\nA6 --> B1\nB1 --> B2\nB2 --> B3\nB3 -- Yes --> B4\nB3 -- No --> B7\nB4 --> B5\nB5 --> B6\nB6 -- No --> B7\nB6 -- Yes --> C1\n\nsubgraph Evaluation Phase\n    C1[Share personal stories authentically]\n    C2{Mutual interest detected?}\n    C3[Discuss future activities]\n    C4[Politely close the meeting]\nend\n\nB7 --> C1\nC1 --> C2\nC2 -- Yes --> C3\nC2 -- No --> C4\nC3 --> ChemistryScore\nC4 --> ChemistryScore\n\nChemistryScore --> FollowUp[/Send follow-up message/]\nFollowUp --> End([Date Concludes])",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start First Date]) --> B[Confirm date, time, and location]\nB -- Details verified --> C[/Send confirmation message/]\nC --> D{Response received?}\nD -- Yes --> E[Log confirmation]\nD -- No --> F[Send polite follow-up]\nF --> G{Reply after follow-up?}\nG -- Yes --> E\nG -- No --> H[Reschedule or cancel plans]\nH --> I([ ])\nE --> J[Choose appropriate outfit]\nJ --> K[/Check weather forecast/]\nK -- Weather suitable --> L[Finalize outfit selection]\nK -- Weather issue --> M[Adjust outfit plan]\nL --> N[[Personal grooming routine]]\nM --> N\nN --> O[Leave home with buffer time]\nO --> P{Arrived on time?}\nP -- Yes --> Q[Enter venue calmly]\nP -- No --> R[/Notify about delay/]\nR --> Q\nQ --> S([ ])\nS --> T[Warm greeting and introduction]\nT --> U{Positive first impression?}\nU -- Yes --> V[Engage in light conversation]\nU -- No --> W[Adjust tone and body language]\nW --> V\nV --> X[/Order food or drinks/]\nX --> Y{Shared interests discovered?}\nY -- Yes --> Z[Deepen discussion on common topics]\nY -- No --> AA[Explore new neutral topics]\nZ --> AB[(Conversation Notes)]\nAA --> AB\nAB --> AC{Conversation flowing naturally?}\nAC -- Yes --> AD[Suggest future activity]\nAC -- No --> AE[[Apply active listening technique]]\nAE --> AD\nAD --> AF{Mutual interest in second date?}\nAF -- Yes --> AG[/Exchange availability details/]\nAF -- No --> AH[Express appreciation politely]\nAG --> AI[Plan tentative next meeting]\nAH --> AJ([End Date Respectfully])\nAI --> AJ\nAJ --> AK([ ])\nAK --> AL[Send follow-up message later]\nAL --> AM{Response positive?}\nAM -- Yes --> AN[(Update Relationship Status)]\nAM -- No --> AO[Archive contact respectfully]\nAN --> AP([End])\nAO --> AP",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([First Date Initiated])\nEnd([Date Concluded])\nTransition1([ ])\nTransition2([ ])\n\nProfileDB[(Personal Preferences)]\nVenueDB[(Venue Options Database)]\n\nStart --> ProfileDB\nProfileDB --> A1\nTransition1 --> B1\nC5 --> Transition2\nTransition2 --> End\n\nsubgraph Preparation Phase\nA1[Confirm interest and availability]\nA2[/Propose date idea and time/]\nA3{Is the other person available?}\nA4[Adjust schedule]\nA5[Select suitable venue]\nA6[/Make reservation or booking/]\nA7[[Check dress code and grooming plan]]\nA8[Prepare conversation topics]\nA9{Transportation arranged?}\nA10[Book ride or plan route]\n\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A5\nA3 -- No --> A4\nA4 --> A2\nA5 --> VenueDB\nVenueDB --> A6\nA6 --> A7\nA7 --> A8\nA8 --> A9\nA9 -- No --> A10\nA9 -- Yes --> B1\nA10 --> B1\nend\n\nsubgraph Arrival and First Impression\nB1[Arrive at venue]\nB2{On time?}\nB3[Send polite update message]\nB4[Warm greeting and smile]\nB5[/Offer compliment or kind remark/]\nB6{Positive response?}\nB7[Adjust tone and pace]\nB8[[Order food or drinks]]\n\nB1 --> B2\nB2 -- Late --> B3\nB2 -- On time --> B4\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 -- Yes --> B8\nB6 -- No --> B7\nB7 --> B8\nend\n\nsubgraph Conversation and Connection\nC1[Engage in meaningful conversation]\nC2[/Active listening and eye contact/]\nC3{Shared interests discovered?}\nC4[Explore common topics deeper]\nC5[Respect differences gracefully]\nC6[[Monitor body language cues]]\nC7{Comfort level high?}\nC8[Suggest short walk or dessert]\nC9[Maintain polite interaction]\n\nB8 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- No --> C5\nC4 --> C6\nC5 --> C6\nC6 --> C7\nC7 -- Yes --> C8\nC7 -- No --> C9\nC8 --> D1\nC9 --> D1\nend\n\nD1[Discuss future plans lightly]\nD2{Mutual interest in second date?}\nD3[/Express appreciation clearly/]\nD4[Politely close the evening]\nD5[[Send follow-up message later]]\n\nD1 --> D2\nD2 -- Yes --> D3\nD2 -- No --> D4\nD3 --> D5\nD4 --> D5\nD5 --> C5\nC5 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 46,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nStart([First Date Process Begins])\nEmptyStart([ ])\nDefineIntent[Clarify your intention for the date]\nGoalsDB[(Personal Goals Log)]\nReviewProfile[Review their interests and background]\nAttractionCheck{Mutual interest confirmed?}\nStopNoInterest([End politely before planning])\nChooseVenue[Select a suitable venue]\nVenueOptionsIO[/Research venue options online/]\nBudgetCheck{Within budget?}\nAdjustBudget[Adjust plan to fit budget]\nScheduleCheck{Schedules aligned?}\nProposeDate[Send date proposal message]\nWaitResponse[Await response patiently]\nResponseDecision{Positive response?}\nConfirmDetails[Confirm time, place, and logistics]\nEndNo([Graceful exit after decline])\nCalendarDB[(Shared Calendar)]\nPrepareOutfit[Choose appropriate outfit]\nOutfitDecision{Outfit suitable?}\nGrooming[Complete grooming routine]\nTravelPlan[Plan transportation route]\nTransportIO[/Check traffic and transit updates/]\nArrivalDecision{Arrive on time?}\nWaitArrival[Wait calmly at venue]\nGreeting[Offer warm greeting and smile]\nIceBreaker[Initiate light conversation]\nConversationFlow[[Manage conversation flow]]\nCommonInterests[Discuss shared interests]\nOrderFood[Place order if applicable]\nFoodDecision{Dietary preferences confirmed?}\nActiveListen[Practice active listening]\nPhoneCheckDecision{Phone distraction occurs?}\nRefocus[Refocus attention respectfully]\nBillDecision{Ready to request bill?}\nPaymentProcess[Handle payment smoothly]\nFeedbackDecision{Mutual interest for second date?}\nPlanNextDate[Discuss potential next meeting]\nPoliteClose[Close date with appreciation]\nFollowUpMessage[/Send follow-up message later/]\nEndSuccess([Connection established])\nEndNeutral([No spark but respectful close])\nEndFail([Date ended awkwardly])\nEmptyEnd([ ])\n\nStart --> EmptyStart\nEmptyStart --> DefineIntent\nDefineIntent --> GoalsDB\nGoalsDB --> ReviewProfile\nReviewProfile --> AttractionCheck\nAttractionCheck -- No --> StopNoInterest\nAttractionCheck -- Yes --> ChooseVenue\nChooseVenue --> VenueOptionsIO\nVenueOptionsIO --> BudgetCheck\nBudgetCheck -- No --> AdjustBudget\nAdjustBudget --> ScheduleCheck\nBudgetCheck -- Yes --> ScheduleCheck\nScheduleCheck -- No --> ProposeDate\nScheduleCheck -- Yes --> ProposeDate\nProposeDate --> WaitResponse\nWaitResponse --> ResponseDecision\nResponseDecision -- No --> EndNo\nResponseDecision -- Yes --> ConfirmDetails\nConfirmDetails --> CalendarDB\nCalendarDB --> PrepareOutfit\nPrepareOutfit --> OutfitDecision\nOutfitDecision -- No --> PrepareOutfit\nOutfitDecision -- Yes --> Grooming\nGrooming --> TravelPlan\nTravelPlan --> TransportIO\nTransportIO --> ArrivalDecision\nArrivalDecision -- No --> WaitArrival\nArrivalDecision -- Yes --> Greeting\nWaitArrival --> Greeting\nGreeting --> IceBreaker\nIceBreaker --> ConversationFlow\nConversationFlow --> CommonInterests\nCommonInterests --> OrderFood\nOrderFood --> FoodDecision\nFoodDecision -- No --> ActiveListen\nFoodDecision -- Yes --> ActiveListen\nActiveListen --> PhoneCheckDecision\nPhoneCheckDecision -- Yes --> Refocus\nPhoneCheckDecision -- No --> BillDecision\nRefocus --> BillDecision\nBillDecision -- Yes --> PaymentProcess\nBillDecision -- Not yet --> ActiveListen\nPaymentProcess --> FeedbackDecision\nFeedbackDecision -- Yes --> PlanNextDate\nFeedbackDecision -- Unsure --> PoliteClose\nFeedbackDecision -- No --> PoliteClose\nPlanNextDate --> FollowUpMessage\nPoliteClose --> FollowUpMessage\nFollowUpMessage -- Positive reply --> EndSuccess\nFollowUpMessage -- Neutral reply --> EndNeutral\nFollowUpMessage -- No reply --> EndFail\nEndSuccess --> EmptyEnd\nEndNeutral --> EmptyEnd\nEndFail --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([First Date Initiated])\nEnd([Date Concluded])\nExitPositive([Potential Relationship])\nExitNeutral([No Further Action])\nMemoryDB[(Shared Memories Log)]\nFeedbackDB[(Personal Reflection Notes)]\nTransition1([ ])\nTransition2([ ])\n\nStart --> Transition1\n\n%% Phase 1: Preparation\nsubgraph Preparation Phase\nA1[/Receive date invitation or match confirmation/]\nA2{Interested in proceeding?}\nA3[Send confirmation message]\nA4[Politely decline invitation]\nA5[[Select venue and time]]\nA6[/Check calendar availability/]\nA7{Schedule conflict?}\nA8[Propose alternative schedule]\nA9[Confirm final plan]\nA10[[Plan outfit and appearance]]\nA11[Prepare conversation topics]\nA12[/Review profile or prior chats/]\nA13[Personal grooming routine]\nA14([Ready for date])\nend\n\nTransition1 --> A1\nA1 --> A2\nA2 -- Yes --> A3\nA2 -- No --> A4\nA4 --> ExitNeutral\nA3 --> A6\nA6 --> A7\nA7 -- Yes --> A8\nA7 -- No --> A5\nA8 --> A5\nA5 --> A9\nA9 --> A10\nA10 --> A13\nA13 --> A11\nA11 --> A12\nA12 --> A14\nA14 --> Transition2\n\n%% Phase 2: Meeting and Interaction\nsubgraph Date Interaction\nB1([Arrive at venue])\nB2{Arrived on time?}\nB3[Send delay notification]\nB4[/Greet with smile and eye contact/]\nB5[Initiate light conversation]\nB6{Conversation flowing naturally?}\nB7[Ask open ended questions]\nB8[Adjust topic based on response]\nB9[[Active listening routine]]\nB10[/Order food or drinks/]\nB11{Shared interests discovered?}\nB12[Explore common topics deeper]\nB13[Respect differences politely]\nB14{Observe body language comfort?}\nB15[Maintain comfortable boundaries]\nB16[Adjust tone and pace]\nB17[Share personal story appropriately]\nB18[(Bill Processing)]\nB19{Split or single payment?}\nB20[Agree on payment method]\nB21([Wrap up conversation])\nend\n\nTransition2 --> B1\nB1 --> B2\nB2 -- No --> B3\nB2 -- Yes --> B4\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 -- No --> B7\nB6 -- Yes --> B10\nB7 --> B8\nB8 --> B9\nB9 --> B10\nB10 --> B11\nB11 -- Yes --> B12\nB11 -- No --> B13\nB12 --> B14\nB13 --> B14\nB14 -- Comfortable --> B17\nB14 -- Uncertain --> B15\nB15 --> B16\nB16 --> B18\nB17 --> B18\nB18 --> B19\nB19 --> B20\nB20 --> B21\n\n%% Phase 3: Post-Date Evaluation\nsubgraph Follow Up and Reflection\nC1([Say goodbye])\nC2{Express interest in seeing again?}\nC3[Send follow up message within 24 hours]\nC4[Thank them and close politely]\nC5{Receive positive response?}\nC6[Schedule second date]\nC7[Accept mutual closure]\nC8[[Self reflection routine]]\nC9[/Record key impressions/]\nC10[Assess compatibility and values]\nC11{Personal interest sustained?}\nend\n\nB21 --> C1\nC1 --> C2\nC2 -- Yes --> C3\nC2 -- No --> C4\nC3 --> C5\nC5 -- Yes --> C6\nC5 -- No --> C7\nC4 --> C8\nC6 --> MemoryDB\nC7 --> FeedbackDB\nMemoryDB --> C8\nC8 --> C9\nC9 --> C10\nC10 --> C11\nC11 -- Yes --> ExitPositive\nC11 -- No --> ExitNeutral\n\nExitPositive --> End\nExitNeutral --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 54,
+        "edges": 61,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

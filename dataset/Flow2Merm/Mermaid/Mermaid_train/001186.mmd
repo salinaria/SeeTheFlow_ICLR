@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input 'a' and 'b'"/]
+    B --> C["Set 'sum' to 0"]
+    C --> D["Set 'i' to the value of 'a'"]
+    E{"'i' <= 'b'?"} -->|"No"| K[/"Output 'sum'"/]
+    D --> E
+    E -->|"Yes"| F{"'i' mod 2 != 0?"}
+    F -->|"Yes"| G["'sum' = 'sum' + 'i'"]
+    G --> H["Increment 'i' by 1"]
+    H --> E
+    F -->|"No"| I["Increment 'i' by 1"]
+    I --> E
+    K --> J(["End"])

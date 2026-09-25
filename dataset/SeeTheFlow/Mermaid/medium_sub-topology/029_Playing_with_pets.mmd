@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+ProfileDB[(ProfileDB)]
+HealthLog[(HealthLog)]
+
+Start --> CheckWeather{CheckWeather}
+CheckWeather -- No --> AdjustPlan[AdjustPlan]
+AdjustPlan --> Pause
+Pause --> CheckWeather
+CheckWeather -- Yes --> ReviewProfile[/ReviewProfile/]
+ReviewProfile --> ProfileDB
+ProfileDB --> PrepareArea
+
+subgraph Preparation Phase
+PrepareArea[PrepareArea]
+RemoveHazards[RemoveHazards]
+SelectToys[SelectToys]
+SafetyCheck[[SafetyCheck]]
+GatherSupplies[/GatherSupplies/]
+ConfirmEnergy{ConfirmEnergy}
+LowEnergy[LowEnergy]
+HighEnergy[HighEnergy]
+PrepareArea --> RemoveHazards
+RemoveHazards --> SelectToys
+SelectToys --> SafetyCheck
+SafetyCheck --> GatherSupplies
+GatherSupplies --> ConfirmEnergy
+ConfirmEnergy -- Low --> LowEnergy
+ConfirmEnergy -- High --> HighEnergy
+end
+
+LowEnergy --> StartInteraction
+HighEnergy --> StartInteraction
+
+subgraph Active Play Phase
+StartInteraction[StartInteraction]
+ObserveBehavior[ObserveBehavior]
+ChooseGame{ChooseGame}
+FetchGame[FetchGame]
+TugGame[TugGame]
+ChaseGame[ChaseGame]
+TrainingDrill[[TrainingDrill]]
+HydrationBreak[/HydrationBreak/]
+MonitorStress{MonitorStress}
+CalmPet[CalmPet]
+RewardPet[/RewardPet/]
+StartInteraction --> ObserveBehavior
+ObserveBehavior --> ChooseGame
+ChooseGame -- Fetch --> FetchGame
+ChooseGame -- Tug --> TugGame
+ChooseGame -- Chase --> ChaseGame
+FetchGame --> MonitorStress
+TugGame --> MonitorStress
+ChaseGame --> MonitorStress
+MonitorStress -- Yes --> CalmPet
+CalmPet --> HydrationBreak
+MonitorStress -- No --> RewardPet
+RewardPet --> TrainingDrill
+TrainingDrill --> HydrationBreak
+HydrationBreak --> ContinuePlay{ContinuePlay}
+ContinuePlay -- Yes --> ObserveBehavior
+ContinuePlay -- No --> EndPlay
+end
+
+subgraph Closing Phase
+EndPlay[EndPlay]
+CoolDown[CoolDown]
+FinalCheck{FinalCheck}
+LogActivity[/LogActivity/]
+StoreToys[StoreToys]
+ProvideAffection[ProvideAffection]
+EndPlay --> CoolDown
+CoolDown --> FinalCheck
+FinalCheck -- Issue found --> LogActivity
+FinalCheck -- No issues --> StoreToys
+LogActivity --> HealthLog
+StoreToys --> ProvideAffection
+ProvideAffection --> HealthLog
+end
+
+HealthLog --> End

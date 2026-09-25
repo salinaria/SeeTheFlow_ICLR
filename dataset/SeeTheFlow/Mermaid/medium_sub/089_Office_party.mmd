@@ -1,0 +1,96 @@
+flowchart TD
+
+START([Office Party Idea Proposed])
+END([Event Closed Successfully])
+VOID([ ])
+
+BUDGETDB[(Budget Database)]
+VENDORDb[(Vendor Records)]
+FEEDBACKDB[(Feedback Repository)]
+
+IDEA[/Collect party theme suggestions from staff/]
+APPROVAL{Management approval granted?}
+REVISE[Revise proposal and adjust scope]
+ARCHIVE[Archive proposal for future review]
+
+START --> IDEA
+IDEA --> APPROVAL
+APPROVAL -- Yes --> BUDGETDB
+APPROVAL -- No --> REVISE
+REVISE --> APPROVAL
+REVISE -- Rejected again --> ARCHIVE
+ARCHIVE --> VOID
+
+subgraph Planning Phase
+    BUDGET[Define budget limits]
+    ESTIMATE[Estimate total event cost]
+    COSTCHK{Within approved budget?}
+    ADJUST[Adjust catering or venue options]
+    TEAM[Assign organizing committee]
+    SCHEDULE[Set date and time]
+    VENUE[Research and shortlist venues]
+    AVAIL{Preferred venue available?}
+    BOOK[Confirm and book venue]
+    ALT[Select alternative venue]
+end
+
+BUDGETDB --> BUDGET
+BUDGET --> ESTIMATE
+ESTIMATE --> COSTCHK
+COSTCHK -- No --> ADJUST
+ADJUST --> ESTIMATE
+COSTCHK -- Yes --> TEAM
+TEAM --> SCHEDULE
+SCHEDULE --> VENUE
+VENUE --> AVAIL
+AVAIL -- Yes --> BOOK
+AVAIL -- No --> ALT
+ALT --> BOOK
+
+subgraph Coordination Phase
+    CATER[Select catering service]
+    MENU[/Finalize food and beverage menu/]
+    ENTERTAIN[[Arrange entertainment program]]
+    INVITE[Prepare guest list]
+    SEND[/Send digital invitations/]
+    RSVP[/Track RSVP responses/]
+    RSVPCHK{Minimum attendance confirmed?}
+    REMIND[Send reminder emails]
+end
+
+BOOK --> VENDORDb
+VENDORDb --> CATER
+CATER --> MENU
+BOOK --> ENTERTAIN
+TEAM --> INVITE
+INVITE --> SEND
+SEND --> RSVP
+RSVP --> RSVPCHK
+RSVPCHK -- No --> REMIND
+REMIND --> RSVP
+RSVPCHK -- Yes --> ENTERTAIN
+
+subgraph Event Day Execution
+    SETUP[Prepare venue and decorations]
+    CHECKIN[/Register attendees at entrance/]
+    OPENING[Deliver welcome speech]
+    ACTIVITIES[Run games and team activities]
+    DINNER[Serve dinner and refreshments]
+    MONITOR{Issues during event?}
+    RESOLVE[Resolve issues immediately]
+    CLOSE[Thank participants and close event]
+end
+
+BOOK --> SETUP
+SETUP --> CHECKIN
+CHECKIN --> OPENING
+OPENING --> ACTIVITIES
+ACTIVITIES --> DINNER
+DINNER --> MONITOR
+MONITOR -- Yes --> RESOLVE
+RESOLVE --> MONITOR
+MONITOR -- No --> CLOSE
+
+CLOSE --> FEEDBACKDB
+FEEDBACKDB --> END
+END --> VOID

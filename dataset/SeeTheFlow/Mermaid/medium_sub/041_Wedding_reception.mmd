@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Wedding Reception Begins])
+End([Reception Concludes])
+Transition([ ])
+GuestDB[(Guest List Database)]
+
+Start --> ArrivalCheck
+ArrivalCheck -->|Guest arrives| WelcomeDesk
+ArrivalCheck -->|No show| UpdateRSVP
+UpdateRSVP --> GuestDB
+GuestDB --> SeatingPlan
+
+subgraph Guest_Arrival_and_Welcome
+ArrivalCheck{Is guest on the list?}
+WelcomeDesk[Welcome guests and confirm attendance]
+UpdateRSVP[Record attendance status]
+SeatingPlan[Assign table based on seating chart]
+EscortGuests[Escort guests to their tables]
+GiftCollection[/Collect and log gifts/]
+CoatCheck[/Provide coat check service/]
+LateArrival{Is guest arriving late?}
+HandleLate[Assist late guest discreetly]
+end
+
+WelcomeDesk -->|Confirmed| GiftCollection
+WelcomeDesk -->|Not found| ArrivalCheck
+GiftCollection --> CoatCheck
+CoatCheck --> SeatingPlan
+SeatingPlan --> EscortGuests
+EscortGuests --> Transition
+EscortGuests -->|Late arrival| LateArrival
+LateArrival -->|Yes| HandleLate
+LateArrival -->|No| Transition
+HandleLate --> Transition
+
+subgraph Dining_and_Service
+GrandEntrance[Announce wedding party entrance]
+CoupleEntrance[Introduce the newlyweds]
+FirstDance[[Coordinate first dance routine]]
+Blessing[Offer welcome speech and blessing]
+DinnerService[Serve plated dinner or buffet]
+DietCheck{Special dietary requests?}
+ServeSpecial[Provide special meal]
+BarOpen[Open bar service]
+MonitorService[Monitor guest satisfaction]
+KitchenSync[[Coordinate with kitchen team]]
+end
+
+Transition --> GrandEntrance
+GrandEntrance --> CoupleEntrance
+CoupleEntrance --> FirstDance
+FirstDance --> Blessing
+Blessing --> DinnerService
+DinnerService -->|During service| DietCheck
+DietCheck -->|Yes| ServeSpecial
+DietCheck -->|No| BarOpen
+ServeSpecial --> BarOpen
+BarOpen --> MonitorService
+MonitorService -->|Issues detected| KitchenSync
+MonitorService -->|All good| Toasts
+KitchenSync --> DinnerService
+
+subgraph Entertainment_and_Activities
+Toasts[Invite speeches and toasts]
+CakeCutting[Organize cake cutting ceremony]
+BouquetToss[Coordinate bouquet toss]
+OpenDance[Open dance floor]
+Games[[Run planned reception games]]
+PhotoSession[/Capture formal and candid photos/]
+MusicControl[Manage playlist and sound levels]
+EnergyCheck{Is energy level dropping?}
+EngageCrowd[Encourage guests to join dance floor]
+end
+
+Toasts --> CakeCutting
+CakeCutting --> PhotoSession
+PhotoSession --> BouquetToss
+BouquetToss --> OpenDance
+OpenDance --> MusicControl
+MusicControl --> EnergyCheck
+EnergyCheck -->|Yes| EngageCrowd
+EnergyCheck -->|No| OpenDance
+EngageCrowd --> Games
+Games --> OpenDance
+
+OpenDance -->|Reception winding down| FarewellPrep
+MonitorService --> Toasts
+
+FarewellPrep[Prepare farewell line]
+FinalThanks[Couple thanks guests personally]
+VendorSettlement[/Settle vendor payments/]
+FeedbackLog[/Collect guest feedback/]
+
+FarewellPrep --> FinalThanks
+FinalThanks --> VendorSettlement
+VendorSettlement -->|Payments completed| FeedbackLog
+FeedbackLog --> End

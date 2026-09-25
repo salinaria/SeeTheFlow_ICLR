@@ -1,0 +1,117 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Exit([Exit])
+DB[(DB)]
+InsuranceDB[(InsuranceDB)]
+
+Start --> CheckIn
+
+%% Intake and Registration
+subgraph Intake and Registration
+CheckIn[CheckIn]
+Consent[/Consent/]
+InsuranceCheck{InsuranceCheck}
+Copay[/Copay/]
+UpdateEHR[UpdateEHR]
+CreateVisit[[CreateVisit]]
+EndIntake([EndIntake])
+end
+
+CheckIn --> Consent
+Consent --> InsuranceCheck
+InsuranceCheck -- Yes --> Copay
+InsuranceCheck -- No --> ResolveInsurance
+ResolveInsurance[ResolveInsurance]
+ResolveInsurance --> InsuranceCheck
+Copay --> UpdateEHR
+UpdateEHR --> CreateVisit
+CreateVisit --> EndIntake
+UpdateEHR --> DB
+InsuranceCheck -- Query --> InsuranceDB
+
+%% Clinical Assessment
+subgraph Clinical Assessment
+Escort[Escort]
+Subjective[/Subjective/]
+History[History]
+PainScale[/PainScale/]
+Objective[Objective]
+RedFlags{RedFlags}
+ReferOut[ReferOut]
+AssessmentNote[[AssessmentNote]]
+Diagnosis[Diagnosis]
+Goals[Goals]
+EndAssess([EndAssess])
+end
+
+EndIntake --> Escort
+Escort --> Subjective
+Subjective --> History
+History --> PainScale
+PainScale --> Objective
+Objective --> RedFlags
+RedFlags -- Yes --> ReferOut
+RedFlags -- No --> Diagnosis
+ReferOut --> DB
+Diagnosis --> Goals
+Goals --> AssessmentNote
+AssessmentNote --> DB
+AssessmentNote --> EndAssess
+
+%% Treatment Planning and Intervention
+subgraph Treatment and Intervention
+Plan[[Plan]]
+ApprovePlan{ApprovePlan}
+ModifyPlan[ModifyPlan]
+WarmUp[WarmUp]
+ManualTherapy[ManualTherapy]
+Modalities[Modalities]
+TherEx[TherEx]
+Tolerance{Tolerance}
+AdjustIntensity[AdjustIntensity]
+Education[/Education/]
+HEP[/HEP/]
+ProgressNote[[ProgressNote]]
+EndTreat([EndTreat])
+end
+
+EndAssess --> Plan
+Plan --> ApprovePlan
+ApprovePlan -- No --> ModifyPlan
+ModifyPlan --> ApprovePlan
+ApprovePlan -- Yes --> WarmUp
+WarmUp --> ManualTherapy
+ManualTherapy --> Modalities
+Modalities --> TherEx
+TherEx --> Tolerance
+Tolerance -- No --> AdjustIntensity
+AdjustIntensity --> TherEx
+Tolerance -- Yes --> Education
+Education --> HEP
+HEP --> ProgressNote
+ProgressNote --> DB
+ProgressNote --> EndTreat
+
+%% Checkout and Follow Up
+subgraph Checkout and Follow Up
+Reassess[/Reassess/]
+Schedule[/Schedule/]
+Billing[Billing]
+SubmitClaim[[SubmitClaim]]
+ProvideReceipt[/ProvideReceipt/]
+EndCheckout([EndCheckout])
+end
+
+EndTreat --> Reassess
+Reassess --> Schedule
+Schedule --> Billing
+Billing --> SubmitClaim
+SubmitClaim -- Electronic submission --> InsuranceDB
+SubmitClaim --> ProvideReceipt
+ProvideReceipt --> EndCheckout
+
+EndCheckout --> End
+End --> Exit

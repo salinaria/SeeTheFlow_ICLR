@@ -1,0 +1,62 @@
+flowchart TD
+
+    Start([Start])
+    End([End])
+    ExitEmpty([ExitEmpty])
+    Records[(Records)]
+
+    Start --> PreCheck
+
+    subgraph Preparation Phase
+        PreCheck[PreCheck]
+        Materials[/Materials/]
+        Schedule[Schedule]
+        TrainerAssign[TrainerAssign]
+        PreCheck -- Approved --> Materials
+        PreCheck -- Missing info --> ExitEmpty
+        Materials --> Schedule
+        Schedule --> TrainerAssign
+    end
+
+    TrainerAssign --> TheoryIntro
+
+    subgraph Theory and Demonstration
+        TheoryIntro[TheoryIntro]
+        ChainSurvival[ChainSurvival]
+        DemoCPR[DemoCPR]
+        AEDIntro[/AEDIntro/]
+        TheoryIntro --> ChainSurvival
+        ChainSurvival --> DemoCPR
+        DemoCPR -- Includes AED --> AEDIntro
+    end
+
+    AEDIntro --> PracticeStart
+
+    subgraph Practical Skills Development
+        PracticeStart[PracticeStart]
+        SkillModule[[SkillModule]]
+        CompressionCheck{CompressionCheck}
+        Feedback[Feedback]
+        PracticeStart --> SkillModule
+        SkillModule --> CompressionCheck
+        CompressionCheck -- No --> Feedback
+        Feedback --> PracticeStart
+        CompressionCheck -- Yes --> ScenarioDrill
+        ScenarioDrill[ScenarioDrill]
+    end
+
+    ScenarioDrill --> WrittenTest
+
+    subgraph Evaluation and Certification
+        WrittenTest[/WrittenTest/]
+        PracticalExam[PracticalExam]
+        PassDecision{PassDecision}
+        IssueCert[IssueCert]
+        WrittenTest --> PracticalExam
+        PracticalExam --> PassDecision
+        PassDecision -- Pass --> IssueCert
+        PassDecision -- Fail --> PracticeStart
+    end
+
+    IssueCert --> Records
+    Records --> End

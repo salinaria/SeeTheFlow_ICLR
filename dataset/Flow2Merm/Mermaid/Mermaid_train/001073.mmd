@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input the value of n"/]
+    B --> C["Initialize the loop to find divisors"]
+    C --> D{"Check if n is divisible by i"}
+    D -->|Yes| E[/"Yield i as a divisor"/]
+    E --> F{"Check if i squared is not equal to n"}
+    F -->|No| C
+    F -->|Yes| G[/"Yield n / i as a divisor"/]
+    G --> C
+    D -->|No| C
+    C --> H{"Loop until all divisors are checked"}
+    H -->|End Loop| I(["End"])

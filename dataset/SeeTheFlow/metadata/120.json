@@ -1,0 +1,72 @@
+{
+  "index": 120,
+  "context": "Courtroom trial",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Trial Initiated]) \n    B[/Case filing submitted to court clerk/]\n    C[Pre-trial conference scheduled]\n    D{Has the defendant entered a plea?}\n    E[Plea: Guilty]\n    F[Plea: Not Guilty]\n    G{Is a jury required?}\n    H[Jury selection process]\n    I[Bench trial confirmed]\n    J[Opening statements delivered]\n    K[Prosecution presents evidence]\n    L[(Evidence Repository)]\n    M[Witness testimony recorded]\n    N[Cross-examination conducted]\n    O[Defense presents case]\n    P[[Jury deliberation procedure]] \n    Q{Verdict reached?}\n    R[Sentencing hearing scheduled]\n    S[Case closed and judgment entered]\n    T([ ])\n\n    A --> B\n    B -->|File accepted| C\n    C --> D\n    D -->|Yes| E\n    D -->|No plea entered| F\n    E -->|Admits guilt| R\n    F --> G\n    G -->|Yes| H\n    G -->|No| I\n    H --> J\n    I --> J\n    J --> K\n    K -->|Submit exhibits| L\n    K --> M\n    M --> N\n    N -->|After cross| O\n    O -->|Defense rests| P\n    P --> Q\n    Q -->|Yes| R\n    Q -->|No unanimous decision| P\n    R -->|Sentence imposed| S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    Start([Court session begins])\n    End([Verdict finalized and court adjourned])\n    Archive[(Case Records Database)]\n    PublicRecord[/Publish verdict to public record/]\n    EmptyEnd([ ])\n\n    Start --> ClerkCall\n    ClerkCall -- Case confirmed --> JudgeEntry\n    JudgeEntry --> ChargesRead\n    ChargesRead -- Defendant responds --> PleaDecision\n    PleaDecision -- Guilty --> Sentencing\n    PleaDecision -- Not guilty --> TrialProceed\n    PleaDecision -- Plea bargain --> PleaReview\n    PleaReview -- Approved --> Sentencing\n    PleaReview -- Rejected --> TrialProceed\n\n    subgraph Pre-Trial Procedures\n        ClerkCall[Clerk calls the court to order]\n        JudgeEntry[Judge enters and opens proceedings]\n        ChargesRead[/Read formal charges aloud/]\n        PleaDecision{How does the defendant plead?}\n        PleaReview[[Review plea agreement]]\n    end\n\n    subgraph Trial Proceedings\n        TrialProceed[Begin evidentiary phase]\n        ProsecutionCase[Prosecution presents evidence and witnesses]\n        DefenseCase[Defense presents evidence and witnesses]\n        CrossExam[[Conduct cross-examination]]\n        Objection{Is there a legal objection?}\n        JudgeRuling[Judge rules on objection]\n    end\n\n    subgraph Deliberation and Verdict\n        ClosingArgs[Attorneys deliver closing arguments]\n        JuryCharge[Judge instructs the jury]\n        JuryDeliberation[[Jury deliberates privately]]\n        Verdict{Is the defendant guilty?}\n        Sentencing[Judge determines appropriate sentence]\n    end\n\n    TrialProceed --> ProsecutionCase\n    ProsecutionCase --> CrossExam\n    CrossExam --> DefenseCase\n    DefenseCase --> Objection\n    Objection -- Yes --> JudgeRuling\n    JudgeRuling -- Sustained or Overruled --> DefenseCase\n    Objection -- No --> ClosingArgs\n    DefenseCase --> ClosingArgs\n    ClosingArgs --> JuryCharge\n    JuryCharge --> JuryDeliberation\n    JuryDeliberation --> Verdict\n    Verdict -- Guilty --> Sentencing\n    Verdict -- Not Guilty --> End\n    Sentencing --> PublicRecord\n    PublicRecord --> Archive\n    Archive --> End\n    End --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Court session begins])\nB[Clerk calls the case]\nC[/Case file submitted/]\nD[(Evidence repository)]\nE[Judge reviews procedural status]\nF{Are all parties present?}\nG[Issue bench warrant]\nH[Proceed with trial]\nI[/Swear in jury panel/]\nJ{Jury selection challenged?}\nK[Conduct voir dire questioning]\nL[Finalize jury]\nM[[Opening statements procedure]]\nN[Prosecution presents opening argument]\nO[Defense presents opening argument]\nP[[Witness examination cycle]]\nQ[Call prosecution witness]\nR[/Submit physical evidence/]\nS{Objection raised?}\nT[Judge rules on objection]\nU[Cross examination by defense]\nV{Motion to dismiss?}\nW[Judge evaluates motion]\nX[Defense presents case]\nY[Closing arguments delivered]\nZ[[Jury deliberation process]]\nAA{Verdict reached?}\nAB[/Read verdict in court/]\nAC{Guilty verdict?}\nAD[Sentencing hearing scheduled]\nAE[Defendant released]\nAF[(Court record archive)]\nAG([ ])\nAH([Court session adjourned])\n\nA -- Session opens --> B\nB -- Case announced --> C\nC -- Recorded --> D\nD --> E\nE -- Check attendance --> F\nF -- No --> G\nG --> AG\nAG --> AH\nF -- Yes --> H\nH -- Jury phase --> I\nI --> J\nJ -- Yes --> K\nK --> L\nJ -- No --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nT --> U\nS -- No --> U\nU --> V\nV -- Yes --> W\nW -- Granted --> AE\nW -- Denied --> X\nV -- No --> X\nX --> Y\nY -- Instruct jury --> Z\nZ --> AA\nAA -- No --> Z\nAA -- Yes --> AB\nAB --> AC\nAC -- Yes --> AD\nAC -- No --> AE\nAD --> AF\nAE --> AF\nAF --> AH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Court session begins])\nEnd([Verdict enforced and case closed])\nArchive[(Case Records Database)]\nPublicExit([ ])\nMediaNotice[/Public announcement of verdict/]\n\nStart --> ClerkCall\n\nsubgraph Pre-Trial Procedures\nClerkCall[Clerk calls the case to order]\nAppearances[/Parties announce appearances/]\nJuryCheck{Is this a jury trial?}\nJudgeIntro[Judge outlines courtroom procedures]\nPleaConfirm{Is plea already entered?}\nEnterPlea[/Defendant enters plea/]\nPreMotions[[Resolve pre-trial motions]]\nAdmitEvidence{Is evidence admissible?}\nExcludeEvidence[Evidence excluded from record]\nApproveEvidence[Evidence approved for trial]\nend\n\nClerkCall --> Appearances\nAppearances --> JuryCheck\nJuryCheck -- Yes --> JurySelect\nJuryCheck -- No --> JudgeIntro\nPleaConfirm -- No plea --> EnterPlea\nPleaConfirm -- Plea exists --> PreMotions\n\nsubgraph Jury Management\nJurySelect[[Conduct voir dire]]\nJurorChallenge{Any juror challenged?}\nReplaceJuror[Replace challenged juror]\nSwearJury[Swear in selected jury]\nend\n\nJurySelect --> JurorChallenge\nJurorChallenge -- Yes --> ReplaceJuror\nJurorChallenge -- No --> SwearJury\nReplaceJuror --> JurySelect\nSwearJury --> JudgeIntro\n\nJudgeIntro --> PleaConfirm\nEnterPlea --> PreMotions\nPreMotions --> AdmitEvidence\nAdmitEvidence -- No --> ExcludeEvidence\nAdmitEvidence -- Yes --> ApproveEvidence\nApproveEvidence --> OpeningStatements\nExcludeEvidence --> OpeningStatements\n\nsubgraph Trial Proceedings\nOpeningStatements[Attorneys deliver opening statements]\nProsecutionCase[[Prosecution presents case-in-chief]]\nCrossExam1[Defense cross-examines witnesses]\nDefenseCase[[Defense presents evidence]]\nCrossExam2[Prosecution cross-examines defense witnesses]\nRebuttal{Rebuttal evidence needed?}\nClosingArguments[Attorneys deliver closing arguments]\nJuryInstructions[/Judge instructs jury on the law/]\nend\n\nOpeningStatements --> ProsecutionCase\nProsecutionCase --> CrossExam1\nCrossExam1 --> DefenseCase\nDefenseCase --> CrossExam2\nCrossExam2 --> Rebuttal\nRebuttal -- Yes --> ProsecutionCase\nRebuttal -- No --> ClosingArguments\nClosingArguments --> JuryInstructions\n\nsubgraph Deliberation and Verdict\nJuryDeliberation[[Jury deliberates privately]]\nVerdictReached{Has jury reached verdict?}\nHungJury[Declare mistrial]\nReadVerdict[/Verdict read in open court/]\nSentencingPhase{Is defendant guilty?}\nSentencingHearing[[Conduct sentencing hearing]]\nAcquittalRelease[Defendant released]\nend\n\nJuryInstructions --> JuryDeliberation\nJuryDeliberation --> VerdictReached\nVerdictReached -- No --> HungJury\nVerdictReached -- Yes --> ReadVerdict\nHungJury --> End\nReadVerdict --> SentencingPhase\nSentencingPhase -- Guilty --> SentencingHearing\nSentencingPhase -- Not guilty --> AcquittalRelease\nAcquittalRelease --> Archive\nSentencingHearing --> Archive\n\nArchive --> MediaNotice\nMediaNotice --> PublicExit\nPublicExit --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Trial Process Begins])\nB[Case called to order]\nC[/Court docket information/]\nD[Judge enters courtroom]\nE[All parties stand]\nF[Judge confirms case identity]\nG{Are all parties present?}\nH[Issue bench warrant]\nI[Proceed with available parties]\nJ[Read charges aloud]\nK[/Defendant plea/]\nL{Plea type?}\nM[Enter guilty plea]\nN[Enter not guilty plea]\nO[[Plea agreement review]]\nP{Judge accepts plea?}\nQ[Schedule sentencing hearing]\nR[Set trial date]\nS[Pre-trial motions hearing]\nT[[Motion evaluation]]\nU{Motion granted?}\nV[Adjust scope of trial]\nW[Finalize witness list]\nX[(Evidence repository)]\nY[Select jury pool]\nZ[Conduct voir dire]\nAA{Jurors qualified?}\nAB[Dismiss biased jurors]\nAC[Swear in jury panel]\nAD[Opening statements]\nAE[Prosecution presents case]\nAF[/Submit evidence/]\nAG[Defense cross-examines witness]\nAH[Defense presents case]\nAI{Rebuttal needed?}\nAJ[Prosecution rebuttal]\nAK[Closing arguments]\nAL[Judge instructs jury]\nAM[Deliberation phase]\nAN{Unanimous verdict?}\nAO[/Return verdict/]\nAP{Guilty verdict?}\nAQ[Enter conviction]\nAR[Schedule sentencing]\nAS[Announce acquittal]\nAT([Case Closed])\nAU([ ])\nAV([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- No --> H\nG -- Yes --> I\nH --> AT\nI --> J\nJ --> K\nK --> L\nL -- Guilty --> M\nL -- Not Guilty --> N\nM --> O\nO --> P\nP -- Accepted --> Q\nP -- Rejected --> R\nQ --> AT\nN --> R\nR --> S\nS --> T\nT --> U\nU -- Granted --> V\nU -- Denied --> W\nV --> W\nW --> Y\nY --> Z\nZ --> AA\nAA -- No --> AB\nAA -- Yes --> AC\nAB --> Z\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> X\nX --> AG\nAG --> AE\nAE --> AH\nAH --> AI\nAI -- Yes --> AJ\nAI -- No --> AK\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN -- No --> AM\nAN -- Yes --> AO\nAO --> AP\nAP -- Guilty --> AQ\nAP -- Not Guilty --> AS\nAQ --> AR\nAR --> AT\nAS --> AT\nAT --> AU\nAU --> AV",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 56,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Trial Process Begins])\nZ([Case Closed])\nDB1[(Court Case Database)]\nDB2[(Evidence Repository)]\nLOG[/Court Record Log/]\nEXIT([ ])\n\nA --> B\nZ --> EXIT\n\n%% Pre-Trial Phase\nsubgraph Pre-Trial Phase\nB[Case Filing]\nC[/Complaint Submitted by Plaintiff/]\nD[Clerk reviews submission for completeness]\nE{Jurisdiction valid?}\nF[Assign case number]\nG[(Docket Registry)]\nH[Notify defendant]\nI[/Summons Issued/]\nJ{Defendant responds?}\nK[Enter default judgment request]\nL[Schedule preliminary hearing]\nM[[Pre-trial Conference]]\nN[Discuss settlement options]\nO{Settlement reached?}\nP[Record settlement agreement]\nQ[Proceed to trial scheduling]\nend\n\nB --> C\nC --> D\nD --> E\nE -- Yes --> F\nE -- No --> LOG\nLOG --> C\nF --> G\nG --> H\nH --> I\nI --> J\nJ -- No response --> K\nJ -- Response filed --> L\nK --> DB1\nL --> M\nM --> N\nN --> O\nO -- Yes --> P\nO -- No --> Q\nP --> DB1\nQ --> DB1\n\n%% Trial Preparation Phase\nsubgraph Trial Preparation\nR[Discovery process begins]\nS[/Exchange of Evidence/]\nT[Submit witness list]\nU[[Evidence Review Procedure]]\nV{Evidence admissible?}\nW[File motion to suppress]\nX[Approve evidence for trial]\nY[(Evidence Repository)]\nAA[Prepare opening statements]\nAB[Finalize jury selection list]\nAC{Jury required?}\nAD[Initiate jury summons]\nAE[Confirm bench trial]\nend\n\nDB1 --> R\nQ --> R\nR --> S\nS --> T\nT --> U\nU --> V\nV -- No --> W\nV -- Yes --> X\nW --> DB1\nX --> Y\nY --> AA\nAA --> AC\nAC -- Yes --> AD\nAC -- No --> AE\nAD --> AB\nAE --> AB\n\n%% Courtroom Proceedings\nsubgraph Courtroom Proceedings\nBA([Court in Session])\nBB[Judge enters courtroom]\nBC[/Call to Order/]\nBD[Opening statements presented]\nBE[Plaintiff presents evidence]\nBF[Defense cross-examines witness]\nBG[Defense presents evidence]\nBH[Plaintiff cross-examines defense witness]\nBI{Rebuttal needed?}\nBJ[Present rebuttal evidence]\nBK[Closing arguments delivered]\nBL[[Jury Instructions]]\nBM{Jury deliberation outcome}\nBN[Announce verdict in court]\nBO[/Record Verdict/]\nBP{Post-trial motions filed?}\nBQ[Hear post-trial motions]\nBR{Appeal submitted?}\nBS[Transfer to appellate court]\nBT[Finalize judgment]\nend\n\nAB --> BA\nBA --> BB\nBB --> BC\nBC --> BD\nBD --> BE\nBE --> BF\nBF --> BG\nBG --> BH\nBH --> BI\nBI -- Yes --> BJ\nBI -- No --> BK\nBJ --> BK\nBK --> BL\nBL --> BM\nBM -- Guilty or Liable --> BN\nBM -- Not Guilty or Not Liable --> BN\nBN --> BO\nBO --> BP\nBP -- Yes --> BQ\nBP -- No --> BR\nBQ --> BR\nBR -- Yes --> BS\nBR -- No --> BT\nBS --> DB1\nBT --> Z\nBO --> LOG",
+      "validation": {
+        "ok": true,
+        "nodes": 54,
+        "edges": 64,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

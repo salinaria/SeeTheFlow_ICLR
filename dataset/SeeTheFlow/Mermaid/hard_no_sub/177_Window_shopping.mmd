@@ -1,0 +1,93 @@
+flowchart TD
+S([Start Window Shopping]) 
+ET1([ ])
+E([End Visit])
+
+A1[Notice free time during the day]
+A2[Decide to explore retail area]
+A3[Travel to shopping district]
+A4[Enter the mall entrance]
+A5[Walk through main corridor]
+A6[Observe storefront displays]
+A7[Check promotional posters]
+A8[Compare price tags visually]
+A9[Pick up an item to inspect]
+A10[Return item to shelf]
+A11[Continue browsing aisles]
+A12[Pause for refreshments]
+A13[Scroll phone for reviews]
+A14[Take photos of interesting products]
+A15[Chat with sales associate]
+A16[Try product sample]
+A17[Check wallet balance]
+A18[Leave the store]
+A19[Reflect on favorite items]
+A20[Exit shopping district]
+
+D1{Is there enough time available?}
+D2{Attracted by a display?}
+D3{Need more product details?}
+D4{Price within budget range?}
+D5{Feeling purchase intent?}
+D6{Store crowded?}
+D7{Hungry or tired?}
+D8{Found preferred item?}
+
+IO1[/Store directory map/]
+IO2[/Displayed price information/]
+IO3[/Customer reviews online/]
+IO4[/Wallet balance details/]
+
+DB1[(Product Catalog Database)]
+DB2[(Promotions Database)]
+
+SR1[[Evaluate Product Features]]
+SR2[[Assess Personal Budget]]
+SR3[[Capture Product Photo]]
+
+S --> A1
+A1 --> D1
+D1 -- Yes --> A2
+D1 -- No --> E
+A2 --> A3
+A3 --> A4
+A4 --> IO1
+IO1 --> A5
+A5 --> A6
+A6 --> D2
+D2 -- Yes --> A9
+D2 -- No --> A11
+A9 --> IO2
+IO2 --> D4
+D4 -- Within budget --> SR2
+D4 -- Too expensive --> A10
+SR2 --> IO4
+IO4 --> D5
+D5 -- Just browsing --> A10
+D5 -- Interested --> SR1
+SR1 --> DB1
+DB1 --> A13
+A13 --> IO3
+IO3 --> D3
+D3 -- Need clarification --> A15
+D3 -- Sufficient info --> D8
+A15 --> A16
+A16 --> D8
+D8 -- Not suitable --> A10
+D8 -- पसंद --> SR3
+SR3 --> A14
+A14 --> DB2
+DB2 --> A8
+A8 --> A10
+A10 --> D6
+D6 -- Crowded --> A11
+D6 -- Comfortable --> D7
+A11 --> D7
+D7 -- Need break --> A12
+D7 -- Continue browsing --> A6
+A12 --> A17
+A17 --> A18
+A18 --> A19
+A19 --> A20
+A20 --> ET1
+ET1 --> E

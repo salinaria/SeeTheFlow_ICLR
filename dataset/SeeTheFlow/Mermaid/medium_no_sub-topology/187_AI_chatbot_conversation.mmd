@@ -1,0 +1,76 @@
+flowchart TD
+Start([Start])
+UserInput[/UserInput/]
+ChannelCheck{ChannelCheck}
+AuthCheck{AuthCheck}
+AuthProcess[AuthProcess]
+AuthDB[(AuthDB)]
+AuthDecision{AuthDecision}
+SessionCreate[SessionCreate]
+SessionStore[(SessionStore)]
+NLUProcess[[NLUProcess]]
+IntentModel[[IntentModel]]
+EntityModel[[EntityModel]]
+ContextDB[(ContextDB)]
+ConfidenceCheck{ConfidenceCheck}
+ClarifyPrompt[ClarifyPrompt]
+UserClarification[/UserClarification/]
+KnowledgeBase[(KnowledgeBase)]
+RetrievalProcess[[RetrievalProcess]]
+PolicyCheck[[PolicyCheck]]
+EscalationDecision{EscalationDecision}
+Handoff[Handoff]
+AgentQueue[(AgentQueue)]
+ResponseDraft[ResponseDraft]
+SafetyFilter[[SafetyFilter]]
+ComplianceDB[(ComplianceDB)]
+SafetyDecision{SafetyDecision}
+ResponseRefine[ResponseRefine]
+LogConversation[LogConversation]
+AnalyticsDB[(AnalyticsDB)]
+FeedbackRequest[FeedbackRequest]
+UserFeedback[/UserFeedback/]
+FeedbackStore[(FeedbackStore)]
+End([End])
+Empty([Empty])
+
+Start --> UserInput
+UserInput --> ChannelCheck
+ChannelCheck -- Yes --> AuthCheck
+ChannelCheck -- No --> End
+AuthCheck -- Yes --> SessionCreate
+AuthCheck -- No --> AuthProcess
+AuthProcess --> AuthDB
+AuthDB --> AuthDecision
+AuthDecision -- Success --> SessionCreate
+AuthDecision -- Failure --> End
+SessionCreate --> SessionStore
+SessionStore --> NLUProcess
+NLUProcess --> IntentModel
+NLUProcess --> EntityModel
+IntentModel --> ConfidenceCheck
+EntityModel --> ContextDB
+ContextDB --> ConfidenceCheck
+ConfidenceCheck -- High --> RetrievalProcess
+ConfidenceCheck -- Low --> ClarifyPrompt
+ClarifyPrompt --> UserClarification
+UserClarification -- New input --> NLUProcess
+RetrievalProcess --> KnowledgeBase
+KnowledgeBase --> PolicyCheck
+PolicyCheck --> EscalationDecision
+EscalationDecision -- Yes --> Handoff
+Handoff --> AgentQueue
+AgentQueue --> LogConversation
+EscalationDecision -- No --> ResponseDraft
+ResponseDraft --> SafetyFilter
+SafetyFilter --> ComplianceDB
+ComplianceDB --> SafetyDecision
+SafetyDecision -- Approved --> ResponseRefine
+SafetyDecision -- Rejected --> ResponseDraft
+ResponseRefine --> LogConversation
+LogConversation --> AnalyticsDB
+AnalyticsDB --> FeedbackRequest
+FeedbackRequest --> UserFeedback
+UserFeedback --> FeedbackStore
+FeedbackStore --> End
+End --> Empty

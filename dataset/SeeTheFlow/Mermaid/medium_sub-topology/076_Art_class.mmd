@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Archive[(Archive)]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+A7[[A7]] 
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- Yes --> A5
+A4 -- No --> A3
+A5 --> A6
+A6 --> A7
+end
+
+subgraph Instruction Phase
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[[B6]]
+B7[B7]
+B8{B8}
+
+A7 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B5
+end
+
+subgraph Creation and Review Phase
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[[C6]]
+C7[C7]
+C8[/C8/]
+C9[(C9)]
+C10{C10}
+
+B8 -- No --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C6
+C4 --> C5
+C5 --> C1
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- Yes --> C1
+end
+
+C10 -- No --> D1
+
+D1[D1]
+D2[/D2/]
+D3[D3]
+D4[[D4]]
+D5{D5}
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- No --> D4
+D5 -- Yes --> Archive
+Archive --> End

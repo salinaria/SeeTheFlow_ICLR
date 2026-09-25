@@ -1,0 +1,56 @@
+flowchart TD
+
+    Start([Client Seeks Legal Assistance])
+    End([Case Closed])
+    ExitEmpty([ ])
+    CaseDB[(Case Management Database)]
+    DocRepo[(Document Repository)]
+    NotifyCourt[/Send Court Notification/]
+
+    Start --> IntakeForm
+    IntakeForm --> EligibilityCheck
+    EligibilityCheck -- Eligible --> OpenCase
+    EligibilityCheck -- Not Eligible --> ReferOut
+    ReferOut --> ExitEmpty
+    OpenCase --> CaseDB
+    CaseDB --> AssignAttorney
+    AssignAttorney --> ConflictCheck
+    ConflictCheck -- Conflict Found --> Reassign
+    ConflictCheck -- No Conflict --> ScheduleConsult
+    ScheduleConsult --> ClientMeeting
+    ClientMeeting --> CaseStrategy
+    CaseStrategy --> DocCollection
+    DocCollection --> DocRepo
+    DocRepo --> PrepareFiling
+    PrepareFiling -- Approved --> NotifyCourt
+    PrepareFiling -- Needs Revision --> CaseStrategy
+    NotifyCourt --> CourtDecision
+    CourtDecision -- Favorable Outcome --> CloseCase
+    CourtDecision -- Unfavorable Outcome --> AppealDecision
+    AppealDecision -- Proceed --> PrepareFiling
+    AppealDecision -- Decline --> CloseCase
+    CloseCase --> End
+
+    subgraph Client Intake and Eligibility
+        IntakeForm[/Client submits intake form/]
+        EligibilityCheck{Financial and legal eligibility verified?}
+        ReferOut[Provide referral to external services]
+    end
+
+    subgraph Case Preparation and Assignment
+        OpenCase[Create new case file]
+        AssignAttorney[Assign staff attorney]
+        ConflictCheck{Conflict of interest present?}
+        Reassign[Reassign to different attorney]
+        ScheduleConsult[Book initial consultation]
+        ClientMeeting[Conduct detailed client interview]
+    end
+
+    subgraph Legal Work and Resolution
+        CaseStrategy[[Develop legal strategy]]
+        DocCollection[Collect evidence and documents]
+        PrepareFiling[[Draft and review legal filings]]
+        CourtDecision{Court ruling received?}
+        AppealDecision{File an appeal?}
+        CloseCase[Archive file and notify client]
+    end

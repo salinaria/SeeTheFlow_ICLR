@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+E1([E1])
+ManualDB[(ManualDB)]
+PartsInventory[(PartsInventory)]
+
+Start --> E1
+E1 --> IntakeNote[/IntakeNote/]
+IntakeNote --> ManualDB
+ManualDB --> ReviewGuide[ReviewGuide]
+ReviewGuide --> DiagnoseStart{DiagnoseStart}
+
+subgraph Preparation Phase
+    A1[A1]
+    A2[A2]
+    A3[/A3/]
+    A4[A4]
+    A5[A5]
+    A6[[A6]]
+    A7{A7}
+    A8[A8]
+    A9[A9]
+    A10[A10]
+end
+
+subgraph Diagnosis Phase
+    B1[B1]
+    B2{B2}
+    B3[B3]
+    B4{B4}
+    B5[B5]
+    B6{B6}
+    B7[B7]
+    B8{B8}
+    B9[/B9/]
+end
+
+subgraph Repair and Validation Phase
+    C1[[C1]]
+    C2[[C2]]
+    C3[[C3]]
+    C4[[C4]]
+    C5[[C5]]
+    C6[C6]
+    C7[C7]
+    C8[C8]
+    C9{C9}
+    C10[C10]
+    C11{C11}
+    C12[C12]
+    C13[/C13/]
+end
+
+DiagnoseStart -- Yes --> A1
+DiagnoseStart -- No --> Abort
+
+A1 --> A2
+A2 --> A3
+A3 --> A6
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A9
+A8 --> A9
+A9 --> A10
+A10 --> B1
+
+B1 --> B2
+B2 -- Yes --> B7
+B2 -- No --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B9
+B5 --> B6
+B6 -- Yes --> PartsInventory
+B6 -- No --> B9
+PartsInventory --> C4
+
+B7 --> B8
+B8 -- Yes --> C1
+B8 -- No --> B9
+
+B9 --> C5
+
+C1 --> C6
+C2 --> C6
+C3 --> C6
+C4 --> C6
+C5 --> C6
+
+B4 -- Clogged --> C3
+B6 -- Damaged --> C4
+B8 -- Loose --> C1
+
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- Yes --> B9
+C9 -- No --> C10
+C10 --> C11
+C11 -- No --> B9
+C11 -- Yes --> C12
+C12 --> C13
+C13 --> End

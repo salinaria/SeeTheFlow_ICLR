@@ -1,0 +1,74 @@
+flowchart TD
+A([Consultation Request Received])
+B[/Client submits intake form online/]
+C[Review submitted information for completeness]
+D{Is intake form complete?}
+E[Request missing details from client]
+F([ ])
+G[Schedule initial consultation session]
+H[/Send appointment confirmation and reminders/]
+I[(Client Records Database)]
+J[Retrieve client history]
+K{Existing client?}
+L[Create new client profile]
+M[[Conduct comprehensive nutrition assessment]]
+N[Measure anthropometrics and vitals]
+O[/Collect dietary recall and lifestyle data/]
+P{Any medical conditions reported?}
+Q[Request medical clearance if required]
+R[[Analyze nutritional status and risks]]
+S[Identify nutrition goals]
+T{Are goals realistic and measurable?}
+U[Refine goals collaboratively with client]
+V[Develop personalized meal plan]
+W[/Provide educational materials and resources/]
+X[Explain plan and behavioral strategies in detail]
+Y{Client agrees with plan?}
+Z[Adjust plan based on feedback]
+AA[(Meal Plan Repository)]
+AB[Document plan in system]
+AC[Schedule follow-up session]
+AD{Follow-up needed?}
+AE[[Monitor progress and adherence]]
+AF[Update plan according to outcomes]
+AG([Consultation Closed])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> C
+D -- Yes --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K -- No --> L
+K -- Yes --> M
+L --> M
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> R
+R --> S
+S --> T
+T -- No --> U
+T -- Yes --> V
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- No --> Z
+Y -- Yes --> AB
+Z --> V
+V --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- Yes --> AE
+AD -- No --> AG
+AE --> AF
+AF --> AG

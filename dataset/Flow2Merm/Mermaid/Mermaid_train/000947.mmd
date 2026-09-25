@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept 's' as the input string"/]
+    B --> C[/"Accept 'n' as the length of the input string"/]
+    C --> D["Initialize 'count' to 0"]
+    D --> E["Initialize 'sum' to 0"]
+    E --> F["Create dictionary 'mp' with defaultdict"]
+    F --> G["Update 'mp' with key-value pair of 0 mapped to 1"]
+    G --> H{"For each character 'i' in 's'"}
+    H -->|Yes| I["Update 'sum' with digit value of 's[i]'"]
+    I --> J["Increment 'count' by 'mp[sum - (i + 1)]'"]
+    J --> K["Increment 'mp[sum - (i + 1)]' by 1"]
+    K --> L{"i < n-1"}
+    L -->|Yes| H
+    L -->|No| M[/"Return the value of 'count'"/]
+    M --> N(["End"])

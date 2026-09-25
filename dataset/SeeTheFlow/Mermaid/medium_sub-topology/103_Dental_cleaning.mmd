@@ -1,0 +1,90 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+FollowUp([FollowUp])
+PatientDB[(PatientDB)]
+InsuranceDB[(InsuranceDB)]
+
+Start --> CheckIn
+
+subgraph Administrative Phase
+    CheckIn[CheckIn]
+    UpdateInfo[/UpdateInfo/]
+    VerifyInsurance{VerifyInsurance}
+    CoPay[/CoPay/]
+    Consent[Consent]
+    RecordUpdate[RecordUpdate]
+end
+
+CheckIn --> UpdateInfo
+UpdateInfo --> VerifyInsurance
+VerifyInsurance -- Yes --> CoPay
+VerifyInsurance -- No --> RecordUpdate
+CoPay --> Consent
+Consent --> RecordUpdate
+RecordUpdate --> PatientDB
+VerifyInsurance -- Check policy --> InsuranceDB
+
+subgraph Clinical Assessment
+    SeatPatient[SeatPatient]
+    Vitals[/Vitals/]
+    ReviewHistory[ReviewHistory]
+    Exam[[Exam]]
+    XrayDecision{XrayDecision}
+    TakeXray[/TakeXray/]
+    Diagnose[Diagnose]
+end
+
+PatientDB --> SeatPatient
+RecordUpdate --> SeatPatient
+SeatPatient --> Vitals
+Vitals --> ReviewHistory
+ReviewHistory --> Exam
+Exam --> XrayDecision
+XrayDecision -- Yes --> TakeXray
+XrayDecision -- No --> Diagnose
+TakeXray --> Diagnose
+Diagnose --> PatientDB
+
+subgraph Cleaning Procedure
+    PreRinse[PreRinse]
+    Scale[Scale]
+    Ultrasonic[[Ultrasonic]]
+    HandScale[HandScale]
+    Polish[Polish]
+    Floss[Floss]
+    FluorideDecision{FluorideDecision}
+    ApplyFluoride[/ApplyFluoride/]
+    PostRinse[PostRinse]
+end
+
+Diagnose --> PreRinse
+PreRinse --> Scale
+Scale --> Ultrasonic
+Ultrasonic --> HandScale
+HandScale --> Polish
+Polish --> Floss
+Floss --> FluorideDecision
+FluorideDecision -- Yes --> ApplyFluoride
+FluorideDecision -- No --> PostRinse
+ApplyFluoride --> PostRinse
+
+subgraph Post Treatment and Education
+    HomeCare[HomeCare]
+    ProductRecommend[/ProductRecommend/]
+    NextVisit{NextVisit}
+    Schedule[/Schedule/]
+    Billing[Billing]
+end
+
+PostRinse --> HomeCare
+HomeCare --> ProductRecommend
+ProductRecommend --> NextVisit
+NextVisit -- Yes --> Schedule
+NextVisit -- Later --> Billing
+Schedule --> Billing
+Billing --> PatientDB
+Billing --> FollowUp
+FollowUp --> End

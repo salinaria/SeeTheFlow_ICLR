@@ -1,0 +1,131 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C([C])
+D([D])
+E[(E)]
+F[/F/]
+
+A -->|e| G
+C -->|e| H
+Z -->|e| F
+Y --> E
+E -->|e| D
+
+%% Planning and Preparation
+subgraph Planning and Preparation
+G[G]
+H[H]
+I{I}
+J[J]
+K[K]
+L[/L/]
+M{M}
+N[N]
+O[O]
+P[(P)]
+Q[Q]
+R[/R/]
+S[[S]]
+T[T]
+
+G --> H
+H --> I
+I -- Yes --> J
+I -- No --> K
+K --> H
+J --> L
+L --> M
+M -- Approved --> N
+M -- Rejected --> L
+N --> O
+O --> P
+O -->|e| Q
+Q --> R
+R --> S
+S --> T
+T -->|e| B
+end
+
+%% Registration and Training
+subgraph Registration and Training
+U[U]
+V[/V/]
+W[(W)]
+X{X}
+Y[Y]
+Z[Z]
+AA[[AA]]
+AB[AB]
+AC[AC]
+AD{AD}
+AE[AE]
+AF[AF]
+
+U --> V
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> Z
+Y --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- Valid --> AE
+AD -- Missing --> AF
+AF --> AD
+AE -->|e| B
+end
+
+%% Event Day Operations
+subgraph Event Day Operations
+AG([AG])
+AH[AH]
+AI[AI]
+AJ{AJ}
+AK[AK]
+AL[AL]
+AM[/AM/]
+AN[AN]
+AO[[AO]]
+AP[AP]
+AQ{AQ}
+AR[AR]
+AS[AS]
+AT[AT]
+AU{AU}
+AV[AV]
+AW[AW]
+AX[AX]
+AY[/AY/]
+AZ([AZ])
+
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AL
+AL --> AI
+AK --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ -- Unsafe --> AR
+AQ -- Safe --> AS
+AR --> AQ
+AS --> AT
+AT --> AU
+AU -- Yes --> AV
+AU -- No --> AW
+AV --> AW
+AW --> AX
+AX --> AY
+AY --> AZ
+AZ -->|e| Y
+end
+
+B -->|e| AG
+D -->([ ])

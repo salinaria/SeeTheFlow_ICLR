@@ -1,0 +1,100 @@
+flowchart TD
+    A([Start Babysitting Process])
+    B([ ])
+    C[Receive babysitting request from parents]
+    D[/Collect child details and schedule/]
+    E{Availability confirmed?}
+    F[Decline request politely]
+    G[Confirm booking with parents]
+    H[/Send confirmation message/]
+    I[(Client Records)]
+    J[Update booking calendar]
+    K[[Pre-Visit Preparation]]
+    L[Review child profile and special needs]
+    M[Pack activity kit and essentials]
+    N{Transportation arranged?}
+    O[Arrange transport to client home]
+    P[Travel to client location]
+    Q([Arrival Transition])
+    R[Meet parents and children]
+    S[/Gather emergency contacts and rules/]
+    T[(Emergency Contacts DB)]
+    U{Special instructions provided?}
+    V[Clarify dietary and medical needs]
+    W[Supervise children actively]
+    X[Engage in educational activities]
+    Y[Prepare snacks or meals]
+    Z{Allergy concerns?}
+    AA[Follow allergy protocol]
+    AB[Monitor bedtime routine]
+    AC{Child asleep?}
+    AD[Continue calming activities]
+    AE[House tidy up]
+    AF[/Send status update to parents/]
+    AG{Emergency occurs?}
+    AH[[Emergency Response Procedure]]
+    AI[Contact parents immediately]
+    AJ[Call emergency services]
+    AK[Document incident details]
+    AL[(Incident Log)]
+    AM[Parents return home]
+    AN[Provide verbal summary]
+    AO[/Issue payment request/]
+    AP[(Payment Records)]
+    AQ{Payment received?}
+    AR[Send payment reminder]
+    AS[Confirm receipt and thank parents]
+    AT([End Babysitting Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    E -- Yes --> G
+    F --> AT
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N -- No --> O
+    N -- Yes --> P
+    O --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T --> U
+    U -- Yes --> V
+    U -- No --> W
+    V --> W
+    W --> X
+    X --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    Z -- No --> AB
+    AA --> AB
+    AB --> AC
+    AC -- No --> AD
+    AC -- Yes --> AE
+    AD --> AB
+    AE --> AF
+    AF --> AG
+    AG -- Yes --> AH
+    AG -- No --> AM
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AK --> AL
+    AL --> AM
+    AM --> AN
+    AN --> AO
+    AO --> AP
+    AP --> AQ
+    AQ -- No --> AR
+    AQ -- Yes --> AS
+    AR --> AS
+    AS --> AT

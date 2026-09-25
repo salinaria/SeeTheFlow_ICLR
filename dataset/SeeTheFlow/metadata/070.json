@@ -1,0 +1,72 @@
+{
+  "index": 70,
+  "context": "Thesis defense",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Thesis Defense Process Begins])\nB[Confirm thesis submission eligibility]\nC{All academic requirements completed?}\nD[/Submit thesis document to graduate office/]\nE[(University Thesis Repository)]\nF[Assign examination committee]\nG[[Schedule defense session]]\nH[/Send invitations and agenda to stakeholders/]\nI([ ])\nJ[Prepare presentation and supporting materials]\nK[Deliver oral presentation to committee]\nL{Did committee request clarifications?}\nM[Respond to questions and provide evidence]\nN[Committee deliberates privately]\nO{Defense outcome approved?}\nP[Record decision in academic system]\nQ[(Academic Records Database)]\nR[/Communicate results to candidate/]\nS{Revisions required?}\nT[[Complete required revisions]]\nU[/Resubmit revised thesis document/]\nV([Thesis Defense Process Completed])\n\nA --> B\nB --> C\nC -- Yes --> D\nC -- No --> V\nD --> E\nE --> F\nF --> G\nG --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- Yes --> M\nL -- No --> N\nM --> N\nN --> O\nO -- Approved --> P\nO -- Conditional --> S\nO -- Rejected --> V\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> V\nT --> U\nU -- Resubmitted --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Thesis Defense Process Begins])\nB[(University Academic Records)]\nC([Degree Awarded])\nD([Defense Closed Without Approval])\nE([ ])\n\nA --> E\nE --> F\n\n%% Phase 1: Preparation\nsubgraph Preparation Phase\nF[Submit final thesis manuscript to committee]\nG[/Distribute thesis copies to examiners/]\nH[[Schedule defense session]]\nI[Confirm examiner availability]\nJ{All examiners confirmed?}\nK[Reschedule defense date]\nL[Publish official defense announcement]\nend\n\nF -->|Manuscript received| G\nG --> H\nH --> I\nI --> J\nJ -- No --> K\nK --> H\nJ -- Yes --> L\nL -->|Announcement published| M\n\n%% Phase 2: Defense Session\nsubgraph Defense Session\nM[Open defense session]\nN[Candidate presents research findings]\nO[/Presentation slides displayed/]\nP[Committee questions candidate]\nQ{Satisfactory answers?}\nR[Committee deliberation]\nS[[Record evaluation report]]\nend\n\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- No --> R\nQ -- Yes --> R\nR --> S\nS -->|Evaluation submitted| T\n\n%% Phase 3: Outcome and Follow-up\nsubgraph Outcome and Revision\nT{Approved by committee?}\nU[Request minor revisions]\nV[Request major revisions]\nW[Submit revised thesis]\nX{Revisions accepted?}\nY[Final approval granted]\nend\n\nT -- Minor revisions --> U\nT -- Major revisions --> V\nT -- Approved without changes --> Y\nU --> W\nV --> W\nW --> X\nX -- Yes --> Y\nX -- No --> V\nY -->|Update academic records| B\nB --> C\nT -- Rejected --> D",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Thesis Defense Process Begins])\nB([ ])\nC[Student submits thesis manuscript to department]\nD[/Submission Form and Documents/]\nE[(University Thesis Repository)]\nF[Administrative staff verify document completeness]\nG{Submission complete and formatted correctly?}\nH[Return thesis to student for corrections]\nI[Student revises manuscript based on feedback]\nJ[[Plagiarism Check Procedure]]\nK[/Plagiarism Report/]\nL{Similarity index within acceptable threshold?}\nM[Request detailed revisions and justification]\nN[Approve thesis for defense scheduling]\nO[(Defense Schedule Database)]\nP[Assign examination committee members]\nQ{Committee members confirmed availability?}\nR[Reschedule defense date]\nS[Send official defense invitations]\nT[/Defense Announcement Notice/]\nU[Prepare presentation slides and summary]\nV[Conduct pre-defense rehearsal session]\nW{Student ready for formal defense?}\nX[Provide coaching and additional practice]\nY([ ])\nZ([Defense Day Commences])\nAA[Committee reviews thesis prior to session]\nAB[Student delivers oral presentation]\nAC[/Presentation Slides/]\nAD[Committee conducts questioning session]\nAE{Did student adequately answer questions?}\nAF[Committee deliberates privately]\nAG[(Evaluation Records)]\nAH{Final decision reached?}\nAI[Request major revisions and second defense]\nAJ[Approve with minor corrections]\nAK[Approve without corrections]\nAL[/Official Defense Report/]\nAM[(University Academic Archive)]\nAN([Thesis Defense Process Completed])\n\nA --> B\nB --> C\nC --> D -- Submit documents -->\nD --> E\nE --> F\nF --> G\nG -- No --> H\nH --> I\nI --> C -- Resubmission -->\nG -- Yes --> J\nJ --> K\nK --> L\nL -- No --> M\nM --> I -- Revise manuscript -->\nL -- Yes --> N\nN --> O\nO --> P\nP --> Q\nQ -- No --> R\nR --> O -- Update schedule -->\nQ -- Yes --> S\nS --> T\nT --> U\nU --> V\nV --> W\nW -- No --> X\nX --> V -- Additional practice -->\nW -- Yes --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AF\nAE -- Yes --> AF\nAF --> AG\nAG --> AH\nAH -- Major revisions --> AI\nAH -- Minor corrections --> AJ\nAH -- Approved --> AK\nAI --> AL\nAJ --> AL\nAK --> AL\nAL --> AM\nAM --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Thesis Defense Process Begins])\nPolicyDB[(University Regulations Database)]\nArchiveDB[(Thesis Archive Repository)]\nEnd([Degree Awarded and Process Closed])\n\nStart --> Proposal\nPolicyDB --> Eligibility\n\nsubgraph Preparation Phase\nProposal[Submit final thesis manuscript]\nEligibility{Eligibility confirmed?}\nReviseEnrollment[Resolve enrollment or credit issues]\nSupervisorApproval[Supervisor approves readiness]\nScheduleRequest[/Submit defense scheduling form/]\nCommitteeNomination[Nominate examination committee]\nCommitteeApproval{Committee approved by graduate school?}\nLogistics[Arrange room, date, and equipment]\nCandidateNotify[/Send formal defense invitation/]\nDryRun[[Conduct rehearsal presentation]]\nReadyCheck{Candidate ready for defense?}\nPrepComplete([ ])\nend\n\nProposal --> Eligibility\nEligibility -- No --> ReviseEnrollment\nReviseEnrollment --> Eligibility\nEligibility -- Yes --> SupervisorApproval\nSupervisorApproval --> ScheduleRequest\nScheduleRequest --> CommitteeNomination\nCommitteeNomination --> CommitteeApproval\nCommitteeApproval -- No --> CommitteeNomination\nCommitteeApproval -- Yes --> Logistics\nLogistics --> CandidateNotify\nCandidateNotify --> DryRun\nDryRun --> ReadyCheck\nReadyCheck -- No --> DryRun\nReadyCheck -- Yes --> PrepComplete\n\nPrepComplete --> DefenseStart\n\nsubgraph Defense Session\nDefenseStart([Defense session opens])\nOpeningRemarks[Chair introduces committee and candidate]\nCandidatePresentation[Deliver thesis presentation]\nQASession[Committee questions and discussion]\nAudienceQuestions{Are there audience questions?}\nAudienceDiscussion[Facilitate audience discussion]\nClosedDeliberation[[Committee private deliberation]]\nEvaluationForm[/Complete evaluation reports/]\nDecisionPoint{Is thesis accepted?}\nSessionClose([ ])\nend\n\nDefenseStart --> OpeningRemarks\nOpeningRemarks --> CandidatePresentation\nCandidatePresentation --> QASession\nQASession --> AudienceQuestions\nAudienceQuestions -- Yes --> AudienceDiscussion\nAudienceQuestions -- No --> ClosedDeliberation\nAudienceDiscussion --> ClosedDeliberation\nClosedDeliberation --> EvaluationForm\nEvaluationForm --> DecisionPoint\n\nsubgraph Post-Defense Actions\nMinorRevisions[Address minor revisions]\nMajorRevisions[Complete major revisions]\nRevisionReview{Revisions approved?}\nFinalSubmission[/Submit final corrected thesis/]\nArchiveUpload[Upload thesis to repository]\nDegreeRecommendation[Recommend degree conferral]\nProcessClosure([ ])\nend\n\nDecisionPoint -- Pass with minor revisions --> MinorRevisions\nDecisionPoint -- Pass with major revisions --> MajorRevisions\nDecisionPoint -- Fail --> ReviseEnrollment\nMinorRevisions --> FinalSubmission\nMajorRevisions --> RevisionReview\nRevisionReview -- Approved --> FinalSubmission\nRevisionReview -- Not approved --> MajorRevisions\nFinalSubmission --> ArchiveUpload\nArchiveUpload --> ArchiveDB\nArchiveUpload --> DegreeRecommendation\nDegreeRecommendation --> ProcessClosure\nProcessClosure --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Thesis Defense Process Begins])\nB([ ])\nC[Confirm eligibility for defense submission]\nD{All academic requirements completed?}\nE[Resolve outstanding academic issues]\nF[Submit formal defense request]\nG[/Upload thesis manuscript to portal/]\nH[(University Academic Records Database)]\nI[Administrative compliance review]\nJ{Submission complete and formatted correctly?}\nK[Return thesis for corrections]\nL[Approve thesis for examination]\nM[[Appoint examination committee]] \nN[(Committee Assignment Database)]\nO[Schedule defense date and venue]\nP[/Send defense invitations to committee and candidate/]\nQ{All committee members confirm availability?}\nR[Adjust schedule and resend invitations]\nS[Publish defense announcement]\nT[Prepare presentation slides and materials]\nU[[Conduct pre-defense rehearsal]]\nV{Rehearsal satisfactory?}\nW[Refine presentation based on feedback]\nX([ ])\nY[Defense session opens]\nZ[Candidate presents research findings]\nAA[/Display slides and supporting data/]\nAB[Committee questions candidate]\nAC[Candidate responds to questions]\nAD{Committee satisfied with responses?}\nAE[Extended questioning session]\nAF[Close public session]\nAG[[Private committee deliberation]]\nAH{Decision reached?}\nAI[Continue deliberation]\nAJ[Record final decision]\nAK[(Defense Outcome Repository)]\nAL{Outcome type?}\nAM[Approve without revisions]\nAN[Approve with minor revisions]\nAO[Major revisions required]\nAP[Fail defense]\nAQ[/Communicate results to candidate/]\nAR[Submit revised thesis document]\nAS{Revisions approved by supervisor?}\nAT[Request additional corrections]\nAU[(Final Thesis Archive)]\nAV[Issue official graduation clearance]\nAW([Thesis Defense Process Ends])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> C\nD -- Yes --> F\nF --> G\nG --> H\nH --> I\nI --> J\nJ -- No --> K\nK --> G\nJ -- Yes --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- No --> R\nR --> P\nQ -- Yes --> S\nS --> T\nT --> U\nU --> V\nV -- No --> W\nW --> U\nV -- Yes --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAE --> AC\nAD -- Yes --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AI\nAI --> AG\nAH -- Yes --> AJ\nAJ --> AK\nAK --> AL\nAL -- Approved without revisions --> AM\nAL -- Minor revisions --> AN\nAL -- Major revisions --> AO\nAL -- Fail --> AP\nAM --> AQ\nAN --> AQ\nAO --> AQ\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS -- No --> AT\nAT --> AR\nAS -- Yes --> AU\nAU --> AV\nAV --> AW",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 58,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Thesis Defense Process Begins])\nTrigger[/Student submits intent to defend/]\nPolicyDB[(University Regulations Database)]\nArchiveDB[(Thesis Archive Repository)]\nEnd([Degree Awarded and Process Closed])\nVoid1([ ])\nVoid2([ ])\n\nStart --> Trigger\nTrigger -- Verify rules --> PolicyDB\nPolicyDB --> Void1\nVoid1 --> A1\n\nsubgraph Preparation Phase\nA1[Confirm eligibility requirements]\nA2{Eligibility confirmed?}\nA3[Resolve missing credits or documents]\nA4[Select thesis committee members]\nA5[/Submit proposed committee list/]\nA6{Committee approved?}\nA7[Revise committee composition]\nA8[[Schedule defense date]]\nA9[/Reserve defense venue and equipment/]\nA10[Distribute thesis to reviewers]\nA11[(Plagiarism Check System)] \nA12{Similarity index acceptable?}\nA13[Revise thesis for compliance]\nA14[Finalize presentation slides]\nA15[Send official defense invitation]\nend\n\nVoid1 --> A1\nA1 --> A2\nA2 -- No --> A3\nA3 --> A1\nA2 -- Yes --> A4\nA4 --> A5\nA5 --> A6\nA6 -- No --> A7\nA7 --> A4\nA6 -- Yes --> A8\nA8 --> A9\nA9 --> A10\nA10 --> A11\nA11 --> A12\nA12 -- No --> A13\nA13 --> A10\nA12 -- Yes --> A14\nA14 --> A15\nA15 --> Void2\n\nsubgraph Review and Pre-Defense Evaluation\nB1[Collect preliminary reviewer reports]\nB2{Major revisions required?}\nB3[Implement major revisions]\nB4[Resubmit revised thesis]\nB5{Ready for defense?}\nB6[Approve defense readiness]\nB7[/Notify candidate of approval/]\nend\n\nVoid2 --> B1\nB1 --> B2\nB2 -- Yes --> B3\nB3 --> B4\nB4 --> B1\nB2 -- No --> B5\nB5 -- Confirmed --> B6\nB6 --> B7\n\nsubgraph Defense Day Execution\nC1([Defense session starts])\nC2[Chair opens the session]\nC3[Candidate presents research findings]\nC4[/Audience and committee questions/]\nC5[Candidate responds to questions]\nC6{Committee satisfied?}\nC7[Private committee deliberation]\nC8{Decision outcome}\nC9[Announce pass]\nC10[Announce conditional pass]\nC11[Announce fail]\nC12([Session closed])\nend\n\nB7 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nC6 -- Proceed --> C7\nC7 --> C8\nC8 -- Pass --> C9\nC8 -- Conditional --> C10\nC8 -- Fail --> C11\nC9 --> C12\nC10 --> C12\nC11 --> C12\n\nsubgraph Post-Defense Processing\nD1{Corrections required?}\nD2[Complete required revisions]\nD3[/Submit final corrected thesis/]\nD4[[Final approval by supervisor]]\nD5{Supervisor approves?}\nD6[Upload final thesis to archive]\nD7[/Process graduation paperwork/]\nD8[(Graduation Records Database)]\nD9[Issue official diploma]\nend\n\nC12 --> D1\nD1 -- Yes --> D2\nD2 --> D3\nD3 --> D4\nD4 --> D5\nD5 -- No --> D2\nD5 -- Yes --> D6\nD1 -- No corrections --> D6\nD6 --> ArchiveDB\nD6 --> D7\nD7 --> D8\nD8 --> D9\nD9 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 58,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,49 @@
+flowchart TD
+    Start([Start])
+    T1([T1])
+    CheckSchedule[CheckSchedule]
+    D1{D1}
+    PlanTasks[PlanTasks]
+    QuickResponse[QuickResponse]
+    WorkspaceSetup[WorkspaceSetup]
+    D2{D2}
+    ITSupport[[ITSupport]]
+    CloudFiles[(CloudFiles)]
+    AccessFiles[/AccessFiles/]
+    DeepWork[DeepWork]
+    D3{D3}
+    JoinMeeting[[JoinMeeting]]
+    NotesDB[(NotesDB)]
+    DocumentNotes[/DocumentNotes/]
+    Break[Break]
+    ProgressReview[ProgressReview]
+    D4{D4}
+    WrapUp[WrapUp]
+    T2([T2])
+    End([End])
+
+    Start --> T1
+    T1 --> CheckSchedule
+    CheckSchedule --> D1
+    D1 -- Yes --> QuickResponse
+    D1 -- No --> PlanTasks
+    QuickResponse -- After triage --> PlanTasks
+    PlanTasks -- Plan ready --> WorkspaceSetup
+    WorkspaceSetup --> D2
+    D2 -- No --> ITSupport
+    ITSupport -- Resolved --> WorkspaceSetup
+    D2 -- Yes --> CloudFiles
+    CloudFiles --> AccessFiles
+    AccessFiles -- Files loaded --> DeepWork
+    DeepWork --> D3
+    D3 -- Yes --> JoinMeeting
+    JoinMeeting --> DocumentNotes
+    D3 -- No --> DocumentNotes
+    DocumentNotes --> NotesDB
+    NotesDB --> Break
+    Break -- Refreshed --> ProgressReview
+    ProgressReview --> D4
+    D4 -- No --> DeepWork
+    D4 -- Yes --> WrapUp
+    WrapUp --> T2
+    T2 --> End

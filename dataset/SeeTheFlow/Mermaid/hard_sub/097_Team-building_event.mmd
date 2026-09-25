@@ -1,0 +1,131 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Team-building initiative triggered])
+B[/Executive vision and objectives document/]
+C[(HR Database)]
+D[(Budget System)]
+E([Event successfully closed])
+F([ ])
+G([Project canceled])
+
+A --> B
+B --> C
+C --> D
+D --> H
+
+%% Planning Phase
+subgraph Planning Phase
+H[Appoint event coordinator]
+I[Define clear team-building goals]
+J{Are objectives measurable?}
+K[Refine success criteria]
+L[Set preliminary budget]
+M{Budget approved?}
+N[Adjust budget proposal]
+O[Select preferred event date]
+P{Date conflict detected?}
+Q[Reschedule proposed date]
+R[Create high-level project timeline]
+S[[Risk assessment workshop]]
+T[(Risk Register)]
+end
+
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+K --> L
+L --> M
+M -- No --> N
+N --> L
+M -- Yes --> O
+O --> P
+P -- Yes --> Q
+Q --> O
+P -- No --> R
+R --> S
+S --> T
+
+%% Vendor and Logistics Phase
+subgraph Vendor and Logistics
+U[Identify potential venues]
+V[/Request proposals from vendors/]
+W{Vendor within budget?}
+X[Shortlist vendors]
+Y[Negotiate contracts]
+Z[[Legal contract review]]
+AA{Contract approved?}
+AB[Revise contract terms]
+AC[Confirm venue booking]
+AD[Arrange catering services]
+AE[Plan team activities]
+AF[/Send invitations to employees/]
+AG{Minimum attendance confirmed?}
+AH[Promote event internally]
+AI[(Vendor Database)]
+end
+
+T --> U
+U --> V
+V --> W
+W -- Yes --> X
+W -- No --> V
+X --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> Y
+AA -- Yes --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- No --> AH
+AH --> AF
+AG -- Yes --> AI
+
+%% Execution Phase
+subgraph Event Execution
+AJ[Prepare event materials and kits]
+AK[Conduct facilitator briefing]
+AL{All logistics ready?}
+AM[Resolve last-minute issues]
+AN([Event day kickoff])
+AO[Run team-building activities]
+AP[/Collect real-time feedback/]
+AQ{Issues during event?}
+AR[Implement contingency plan]
+AS[Close activities and thank participants]
+AT[[Post-event evaluation meeting]]
+AU[/Distribute satisfaction survey/]
+AV[(Feedback Repository)]
+AW{Overall satisfaction positive?}
+AX[Document lessons learned]
+AY[Plan improvement actions]
+end
+
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- No --> AM
+AM --> AL
+AL -- Yes --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ -- Yes --> AR
+AR --> AO
+AQ -- No --> AS
+AS --> AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW -- Yes --> AX
+AW -- No --> AY
+AX --> E
+AY --> E
+
+M -- Rejected twice --> G
+E --> F
+G --> F

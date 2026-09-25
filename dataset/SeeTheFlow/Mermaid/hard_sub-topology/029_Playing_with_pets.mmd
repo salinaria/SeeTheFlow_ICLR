@@ -1,0 +1,101 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C{C}
+D[(D)]
+E([E])
+F([F])
+G[/G/]
+H[(H)]
+
+A --> B
+B --> C
+C -- No --> E
+C -- Yes --> I
+A --> D
+G --> H
+
+subgraph Preparation Phase
+I[I]
+J{J}
+K[K]
+L[/L/]
+M{M}
+N[N]
+O[[O]]
+P([P])
+Q[Q]
+R[R]
+
+I --> J
+J -- No --> E
+J -- Yes --> K
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> O
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+end
+
+subgraph Engagement Phase
+S[S]
+T{T}
+U[U]
+V[V]
+W[[W]]
+X[/X/]
+Y{Y}
+Z[Z]
+AA[AA]
+AB([AB])
+AC[AC]
+AD{AD}
+
+S --> T
+T -- No --> U
+T -- Yes --> AC
+U --> V
+V --> T
+AC --> AD
+AD -- Yes --> Z
+AD -- No --> Y
+Y -- Yes --> Z
+Y -- No --> W
+W --> X
+X --> AB
+Z --> AA
+AA --> S
+end
+
+subgraph Closing Phase
+AE[AE]
+AF{AF}
+AG[AG]
+AH[/AH/]
+AI{AI}
+AJ[[AJ]]
+AK[AK]
+AL([AL])
+AM[AM]
+
+AE --> AF
+AF -- No --> AE
+AF -- Yes --> AG
+AG --> AH
+AH --> AI
+AI -- Yes --> AJ
+AI -- No --> AK
+AJ --> AK
+AK --> AL
+AL --> AM
+end
+
+S --> AE
+AM --> G
+G --> E

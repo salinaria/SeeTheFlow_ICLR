@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+Trigger[/Trigger/]
+DB[(DB)]
+
+Start --> Trigger
+Trigger --> DB
+
+subgraph Pre-Filing Assessment
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5{A5}
+A6[[A6]]
+A7[A7]
+A8[/A8/]
+end
+
+Trigger -- Intake --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> Void
+A3 -- Yes --> A4
+A4 --> A5
+A5 -- No --> Void
+A5 -- Yes --> A6
+A6 --> A7
+A7 --> A8
+A8 -- Confirmed --> DB
+
+subgraph Drafting and Filing
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[[B4]]
+B5[B5]
+B6[/B6/]
+B7{B7}
+B8[(B8)]
+end
+
+A8 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B1
+B3 -- Yes --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Rejected --> B1
+B7 -- Accepted --> B8
+B8 --> DB
+
+subgraph Service of Process
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5{C5}
+C6[[C6]]
+end
+
+B7 -- Accepted --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C1
+C3 -- Yes --> C4
+C4 --> C5
+C5 -- No response --> C6
+C5 -- Response filed --> DB
+C6 --> DB
+
+DB --> End
+Void --> End

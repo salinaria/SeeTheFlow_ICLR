@@ -1,0 +1,107 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Passenger arrives at border control])
+End([Cleared to enter or exit country])
+Hold([ ])
+ImmDB[(Immigration Database)]
+WatchDB[(Watchlist Database)]
+VisaDB[(Visa Records Database)]
+BiometricDB[(Biometric Database)]
+AirlineAPI[[Airline Manifest Service]]
+SecurityAlert[[Security Response Unit]]
+
+Start --> QueueArea
+QueueArea[Join passport control queue]
+QueueArea --> OfficerCall
+OfficerCall[Proceed to assigned counter]
+
+%% Primary Inspection Subgraph
+subgraph Primary Inspection Phase
+CheckDoc[/Collect passport and travel documents/]
+ScanPassport[Scan passport MRZ]
+ReadChip[[Read embedded chip data]]
+ValidateFormat{Is passport format valid?}
+CheckExpiry{Passport expired?}
+VisaCheck[/Verify visa or entry permit/]
+PurposeAsk[Ask purpose of travel]
+CapturePhoto[/Capture live facial image/]
+BiometricMatch{Biometric match successful?}
+WatchlistScreen[Run watchlist screening]
+WatchHit{Match found in watchlist?}
+StampPassport[Stamp passport]
+PrimaryClearance[Primary clearance granted]
+end
+
+OfficerCall --> CheckDoc
+CheckDoc --> ScanPassport
+ScanPassport --> ReadChip
+ReadChip --> ValidateFormat
+ValidateFormat -- No --> Hold
+ValidateFormat -- Yes --> CheckExpiry
+CheckExpiry -- Yes --> Hold
+CheckExpiry -- No --> VisaCheck
+VisaCheck --> VisaDB
+VisaCheck --> PurposeAsk
+PurposeAsk --> CapturePhoto
+CapturePhoto --> BiometricMatch
+BiometricMatch -- No --> Hold
+BiometricMatch -- Yes --> WatchlistScreen
+WatchlistScreen --> WatchDB
+WatchlistScreen --> WatchHit
+WatchHit -- Yes --> SecondaryReferral
+WatchHit -- No --> StampPassport
+StampPassport --> PrimaryClearance
+
+%% Secondary Inspection Subgraph
+subgraph Secondary Inspection Phase
+SecondaryReferral[Refer traveler to secondary inspection]
+Interview[Conduct detailed interview]
+CollectEvidence[/Collect supporting documents/]
+LuggageCheck[Inspect luggage if required]
+SecurityQuestionnaire[/Administer security questionnaire/]
+DatabaseDeepCheck[Perform deep database queries]
+FraudCheck[[Document fraud analysis]]
+RiskAssessment{Risk level acceptable?}
+SupervisorReview[Supervisor reviews findings]
+DecisionApprove{Approve entry?}
+DetainProcess[Initiate detention process]
+DenyEntry[Issue refusal of entry]
+end
+
+Hold --> SecondaryReferral
+SecondaryReferral --> Interview
+Interview --> CollectEvidence
+CollectEvidence --> LuggageCheck
+LuggageCheck --> SecurityQuestionnaire
+SecurityQuestionnaire --> DatabaseDeepCheck
+DatabaseDeepCheck --> ImmDB
+DatabaseDeepCheck --> FraudCheck
+FraudCheck --> RiskAssessment
+RiskAssessment -- High --> SupervisorReview
+RiskAssessment -- Low --> DecisionApprove
+SupervisorReview --> DecisionApprove
+DecisionApprove -- No --> DenyEntry
+DecisionApprove -- Yes --> PrimaryClearance
+DenyEntry --> DetainProcess
+DetainProcess --> SecurityAlert
+
+%% Exit and Logging Subgraph
+subgraph Exit and Logging
+LogEntry[/Record entry transaction/]
+UpdateMovement[[Update movement history]]
+NotifyAirline[/Send status to airline/]
+OpenGate[Open automated gate]
+ExitBorder([Traveler exits control area])
+end
+
+PrimaryClearance --> LogEntry
+LogEntry --> UpdateMovement
+UpdateMovement --> ImmDB
+UpdateMovement --> NotifyAirline
+NotifyAirline --> AirlineAPI
+NotifyAirline --> OpenGate
+OpenGate --> ExitBorder
+ExitBorder --> End
+
+SecurityAlert --> End

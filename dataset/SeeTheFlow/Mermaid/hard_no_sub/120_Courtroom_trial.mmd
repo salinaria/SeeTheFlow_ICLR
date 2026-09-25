@@ -1,0 +1,106 @@
+flowchart TD
+A([Trial Process Begins])
+B[Case called to order]
+C[/Court docket information/]
+D[Judge enters courtroom]
+E[All parties stand]
+F[Judge confirms case identity]
+G{Are all parties present?}
+H[Issue bench warrant]
+I[Proceed with available parties]
+J[Read charges aloud]
+K[/Defendant plea/]
+L{Plea type?}
+M[Enter guilty plea]
+N[Enter not guilty plea]
+O[[Plea agreement review]]
+P{Judge accepts plea?}
+Q[Schedule sentencing hearing]
+R[Set trial date]
+S[Pre-trial motions hearing]
+T[[Motion evaluation]]
+U{Motion granted?}
+V[Adjust scope of trial]
+W[Finalize witness list]
+X[(Evidence repository)]
+Y[Select jury pool]
+Z[Conduct voir dire]
+AA{Jurors qualified?}
+AB[Dismiss biased jurors]
+AC[Swear in jury panel]
+AD[Opening statements]
+AE[Prosecution presents case]
+AF[/Submit evidence/]
+AG[Defense cross-examines witness]
+AH[Defense presents case]
+AI{Rebuttal needed?}
+AJ[Prosecution rebuttal]
+AK[Closing arguments]
+AL[Judge instructs jury]
+AM[Deliberation phase]
+AN{Unanimous verdict?}
+AO[/Return verdict/]
+AP{Guilty verdict?}
+AQ[Enter conviction]
+AR[Schedule sentencing]
+AS[Announce acquittal]
+AT([Case Closed])
+AU([ ])
+AV([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G -- No --> H
+G -- Yes --> I
+H --> AT
+I --> J
+J --> K
+K --> L
+L -- Guilty --> M
+L -- Not Guilty --> N
+M --> O
+O --> P
+P -- Accepted --> Q
+P -- Rejected --> R
+Q --> AT
+N --> R
+R --> S
+S --> T
+T --> U
+U -- Granted --> V
+U -- Denied --> W
+V --> W
+W --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AA -- Yes --> AC
+AB --> Z
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> X
+X --> AG
+AG --> AE
+AE --> AH
+AH --> AI
+AI -- Yes --> AJ
+AI -- No --> AK
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN -- No --> AM
+AN -- Yes --> AO
+AO --> AP
+AP -- Guilty --> AQ
+AP -- Not Guilty --> AS
+AQ --> AR
+AR --> AT
+AS --> AT
+AT --> AU
+AU --> AV

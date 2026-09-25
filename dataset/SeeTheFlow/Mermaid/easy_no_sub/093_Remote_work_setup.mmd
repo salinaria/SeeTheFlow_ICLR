@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Remote Work Request Initiated])
+    AssessRole[Evaluate the employee role for remote suitability]
+    RoleEligible{Is the role eligible for remote work?}
+    ApproveRequest[Approve remote work arrangement]
+    DeclineRequest[Decline request and notify employee]
+    EmptyEnd([ ])
+    DefineRequirements[Define technical and workspace requirements]
+    HardwareInventory[(IT Asset Inventory)]
+    ProvisionHardware[Provision laptop and peripherals]
+    ShipEquipment[Ship equipment to employee address]
+    SetupWorkspace[Employee sets up dedicated workspace at home]
+    InternetCheck{Is internet speed and stability adequate?}
+    UpgradeInternet[Upgrade or troubleshoot internet service]
+    InstallTools[Install collaboration and productivity tools]
+    AccessSystems[/Request system and VPN access/]
+    SecurityConfig[[Configure security policies and endpoint protection]]
+    SecurityDB[(Security Compliance Log)]
+    TrainingSession[/Attend remote work and security training/]
+    GoLive[Employee begins remote operations]
+    MonitorPerformance[Monitor productivity and communication cadence]
+    PerformanceOK{Performance meets expectations?}
+    OptimizeSetup[Adjust goals, tools, or support plan]
+    End([Remote Work Fully Operational])
+
+    Start -- Initiate --> AssessRole
+    AssessRole --> RoleEligible
+    RoleEligible -- Yes --> ApproveRequest
+    RoleEligible -- No --> DeclineRequest
+    DeclineRequest --> EmptyEnd
+    ApproveRequest -- Confirmed --> DefineRequirements
+    DefineRequirements --> HardwareInventory
+    HardwareInventory -- In Stock --> ProvisionHardware
+    HardwareInventory -- Out of Stock --> ProvisionHardware
+    ProvisionHardware -- Ready --> ShipEquipment
+    ShipEquipment -- Delivered --> SetupWorkspace
+    SetupWorkspace --> InternetCheck
+    InternetCheck -- Stable --> InstallTools
+    InternetCheck -- Unstable --> UpgradeInternet
+    UpgradeInternet --> InstallTools
+    InstallTools --> AccessSystems
+    AccessSystems --> SecurityConfig
+    SecurityConfig --> SecurityDB
+    SecurityDB -- Logged --> TrainingSession
+    TrainingSession --> GoLive
+    GoLive --> MonitorPerformance
+    MonitorPerformance --> PerformanceOK
+    PerformanceOK -- Meets Targets --> End
+    PerformanceOK -- Below Targets --> OptimizeSetup
+    OptimizeSetup --> MonitorPerformance

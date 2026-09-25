@@ -1,0 +1,72 @@
+{
+  "index": 119,
+  "context": "First aid scenario",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nS([First Aid Incident Begins])\nSceneSafe[Ensure the scene is safe for rescuers and victim]\nD1{Is the environment safe?}\nPPE[Put on personal protective equipment]\nApproach[Approach the victim carefully]\nCheckResponse[Check responsiveness by tapping and shouting]\nD2{Is the victim responsive?}\nCallEMS[/Call emergency services and request AED/]\nAirway[Open airway using head tilt chin lift]\nD3{Is airway clear?}\nRecoveryPos[Place victim in recovery position]\nCheckBreathing[Assess breathing for up to 10 seconds]\nD4{Is the victim breathing normally?}\nCPR[[Perform high quality CPR]]\nAED[Retrieve and power on AED]\nD5{Shock advised?}\nShock[Deliver defibrillation shock]\nContinueCPR[Resume CPR immediately for 2 minutes]\nBleedingCheck[Check for severe bleeding]\nD6{Is there life threatening bleeding?}\nControlBleed[Apply direct pressure or tourniquet]\nMonitor[Continuously monitor vital signs]\nIO[/Gather victim information and symptoms/]\nSub[[Perform secondary survey]]\nRecord[(Incident Log)]\nHandover[Provide structured handover to EMS]\nE0([ ])\nEnd([First Aid Process Complete])\n\nS --> SceneSafe\nSceneSafe --> D1\nD1 -- No --> PPE\nPPE --> SceneSafe\nD1 -- Yes --> Approach\nApproach --> CheckResponse\nCheckResponse --> D2\nD2 -- Yes --> BleedingCheck\nD2 -- No --> CallEMS\nCallEMS --> Airway\nAirway --> D3\nD3 -- Obstructed --> Airway\nD3 -- Clear --> CheckBreathing\nCheckBreathing --> D4\nD4 -- Yes --> RecoveryPos\nD4 -- No --> CPR\nCPR --> AED\nAED --> D5\nD5 -- Yes --> Shock\nD5 -- No --> ContinueCPR\nShock --> ContinueCPR\nContinueCPR -- After 2 minutes --> D5\nBleedingCheck --> D6\nD6 -- Yes --> ControlBleed\nD6 -- No --> Monitor\nControlBleed --> Monitor\nRecoveryPos --> Monitor\nMonitor --> IO\nIO --> Sub\nSub --> Record\nRecord --> Handover\nHandover --> E0\nE0 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 33,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Emergency Occurs])\nEnd([Patient Handover Complete])\nEmpty([ ])\nEMSDB[(Emergency Services Log)]\n\nStart --> SceneSafe\n\nsubgraph Scene_Assessment [Scene Assessment Phase]\nSceneSafe{Is the scene safe?}\nSecureArea[Ensure personal and bystander safety]\nCallHelp[/Call emergency services/]\nInfoProvide[/Provide location and incident details/]\nDangerPersist{Ongoing danger present?}\nRetreat[Move to a safe location]\nend\n\nsubgraph Primary_Assessment [Primary Assessment Phase]\nCheckResponse[Assess responsiveness]\nResponsive{Is the person responsive?}\nOpenAirway[Open airway using head tilt chin lift]\nCheckBreathing{Normal breathing detected?}\nRecoveryPos[Place in recovery position]\nNoBreathing[Begin CPR immediately]\nAttachAED[[Apply AED device]]\nend\n\nsubgraph Secondary_Care [Secondary Care and Monitoring]\nControlBleed[Control severe bleeding]\nApplyPressure[Apply direct pressure to wound]\nTreatShock[Keep patient warm and calm]\nMonitorVitals[Monitor breathing and pulse]\nWaitEMS[Continue care until EMS arrives]\nend\n\nSceneSafe -- No --> SecureArea\nSceneSafe -- Yes --> CheckResponse\nSecureArea --> DangerPersist\nDangerPersist -- Yes --> Retreat\nDangerPersist -- No --> CallHelp\nRetreat --> CallHelp\nCallHelp --> InfoProvide\nInfoProvide --> EMSDB\nInfoProvide --> CheckResponse\n\nCheckResponse --> Responsive\nResponsive -- Yes --> RecoveryPos\nResponsive -- No --> OpenAirway\nOpenAirway --> CheckBreathing\nCheckBreathing -- Yes --> RecoveryPos\nCheckBreathing -- No --> NoBreathing\nNoBreathing --> AttachAED\nAttachAED -- Shock advised --> NoBreathing\nAttachAED -- No shock --> MonitorVitals\n\nRecoveryPos --> ControlBleed\nNoBreathing --> ControlBleed\nControlBleed --> ApplyPressure\nApplyPressure --> TreatShock\nTreatShock --> MonitorVitals\nMonitorVitals --> WaitEMS\nWaitEMS --> End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([First Aid Incident Occurs])\nB([ ])\nC[Ensure scene safety]\nD{Is the scene safe?}\nE[Remove hazards if possible]\nF[Do not approach and wait for professionals]\nG[Assess responsiveness]\nH{Is the person responsive?}\nI[Call emergency services]\nJ[/Provide location and incident details/]\nK[Open airway]\nL[Check breathing for 10 seconds]\nM{Is the person breathing normally?}\nN[Place in recovery position]\nO[Monitor vital signs continuously]\nP[Begin CPR immediately]\nQ[[Perform 30 chest compressions]]\nR[[Provide 2 rescue breaths]]\nS{Is AED available?}\nT[Retrieve AED device]\nU[[Apply AED pads and follow prompts]]\nV[(Incident Report Database)]\nW[/Record time and actions taken/]\nX[Control severe bleeding]\nY{Is there severe bleeding?}\nZ[Apply direct pressure to wound]\nAA[Use bandage or cloth dressing]\nAB{Has bleeding stopped?}\nAC[Continue monitoring until help arrives]\nAD([Handover to medical professionals])\nAE([End of First Aid Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nD -- Yes --> G\nE --> G\nG --> H\nH -- No response --> I\nH -- Responsive --> X\nI --> J\nJ --> K\nK --> L\nL --> M\nM -- Yes --> N\nM -- No --> P\nN --> O\nO -- Condition worsens --> P\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> Q\nT --> U\nU -- Shock advised --> P\nU -- No shock --> Q\nX --> Y\nY -- Yes --> Z\nY -- No --> G\nZ --> AA\nAA --> AB\nAB -- No --> Z\nAB -- Yes --> AC\nAC --> W\nP --> W\nN --> W\nW --> V\nV --> AD\nAD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 38,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nSTART([Emergency Occurs])\nBYSTANDER[/Bystander notices an injured person/]\nASSESS_SCENE{Is the scene safe?}\nUNSAFE_ACTION[Move to a safe location]\nCALL_EMS_GLOBAL[[Activate Emergency Response System]]\nEMS_DB[(Emergency Services Database)]\nEND_SAFE([Situation Resolved])\nEMPTY_END([ ])\n\nSTART --> BYSTANDER\nBYSTANDER --> ASSESS_SCENE\nASSESS_SCENE -- No --> UNSAFE_ACTION\nUNSAFE_ACTION --> CALL_EMS_GLOBAL\nASSESS_SCENE -- Yes --> CHECK_RESPONSE\n\nsubgraph Initial_Assessment [Initial Patient Assessment]\nCHECK_RESPONSE[Check responsiveness]\nSHOUT_HELP[Call for nearby assistance]\nOPEN_AIRWAY[Open airway using head tilt chin lift]\nCHECK_BREATHING{Is the person breathing normally?}\nRECOVERY_POS[Place in recovery position]\nMONITOR[Monitor breathing continuously]\nNO_BREATHING[Identify absent or abnormal breathing]\nend\n\nCHECK_RESPONSE --> SHOUT_HELP\nSHOUT_HELP --> OPEN_AIRWAY\nOPEN_AIRWAY --> CHECK_BREATHING\nCHECK_BREATHING -- Yes --> RECOVERY_POS\nRECOVERY_POS --> MONITOR\nCHECK_BREATHING -- No --> NO_BREATHING\n\nsubgraph Emergency_Response [Emergency Response Actions]\nCALL_EMS[Call emergency number]\nPROVIDE_INFO[/Provide location and condition details/]\nDISPATCH{Was dispatch confirmed?}\nSTART_CPR[[Perform CPR procedure]]\nATTACH_AED[Attach AED device]\nAED_ANALYZE{Shock advised?}\nDELIVER_SHOCK[Deliver shock]\nRESUME_CPR[Resume chest compressions]\nCONTINUE_UNTIL[Continue until help arrives]\nend\n\nNO_BREATHING --> CALL_EMS\nCALL_EMS --> PROVIDE_INFO\nPROVIDE_INFO --> DISPATCH\nDISPATCH -- Yes --> START_CPR\nDISPATCH -- No --> CALL_EMS\nSTART_CPR --> ATTACH_AED\nATTACH_AED --> AED_ANALYZE\nAED_ANALYZE -- Yes --> DELIVER_SHOCK\nAED_ANALYZE -- No --> RESUME_CPR\nDELIVER_SHOCK --> RESUME_CPR\nRESUME_CPR --> CONTINUE_UNTIL\nCONTINUE_UNTIL --> HANDOVER\n\nsubgraph Secondary_Care [Secondary Care and Support]\nCONTROL_BLEED[Apply direct pressure to bleeding]\nUSE_BANDAGE[Apply sterile bandage]\nTREAT_SHOCK[Keep person warm and calm]\nREASSESS[[Reassess vital signs]]\nDOCUMENT[/Record incident details/]\nend\n\nMONITOR -- Condition worsens --> CALL_EMS\nMONITOR -- Stable --> CONTROL_BLEED\nCONTROL_BLEED --> USE_BANDAGE\nUSE_BANDAGE --> TREAT_SHOCK\nTREAT_SHOCK --> REASSESS\nREASSESS --> DOCUMENT\n\nHANDOVER[Transfer care to professionals]\nHANDOVER --> EMS_DB\nEMS_DB --> DOCUMENT\nDOCUMENT --> END_SAFE\nEND_SAFE --> EMPTY_END",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Emergency Detected])\nB[Ensure personal and scene safety]\nC{Is the scene safe?}\nD[Remove hazards if possible]\nE[Put on protective gloves]\nF[Approach the victim carefully]\nG[Check responsiveness by tapping and shouting]\nH{Is the victim responsive?}\nI[Ask about symptoms and pain]\nJ[Shout for nearby assistance]\nK[Call emergency medical services]\nL[(EMS Contact Log)]\nM[/Provide exact location and details/]\nN[Open the airway using head tilt chin lift]\nO[Check breathing for up to 10 seconds]\nP{Is the victim breathing normally?}\nQ[Place in recovery position]\nR[Monitor vital signs continuously]\nS[(Vital Signs Record)]\nT[[Perform CPR cycle]]\nU[Attach AED pads to bare chest]\nV{Is an AED available?}\nW[Retrieve AED device]\nX{Is AED ready for analysis?}\nY[Follow AED voice prompts]\nZ{Is shock advised?}\nAA[Deliver shock safely]\nAB[Continue CPR immediately]\nAC{Is there a pulse?}\nAD[Provide rescue breaths]\nAE{Is there severe bleeding?}\nAF[Apply direct pressure to wound]\nAG{Is a tourniquet required?}\nAH[Apply tourniquet above wound]\nAI{Is fracture suspected?}\nAJ[Immobilize injured area]\nAK[Apply splint to limb]\nAL[Treat for shock symptoms]\nAM[Cover victim with blanket]\nAN[/Provide structured handover report/]\nAO([Patient transferred to EMS])\nAP([ ])\n\nA --> B\nB --> C\nC -- No --> D\nC -- Yes --> E\nD --> E\nE --> F\nF --> G\nG --> H\nH -- Yes --> I\nH -- No --> J\nJ --> K\nK --> L\nL --> M\nI --> N\nM --> N\nN --> O\nO --> P\nP -- Yes --> Q\nP -- No --> T\nQ --> R\nR --> S\nS --> AE\nT --> V\nV -- Yes --> U\nV -- No --> W\nW --> U\nU --> X\nX -- Yes --> Y\nX -- No --> U\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AB\nAA --> AB\nAB --> AC\nAC -- Yes --> R\nAC -- No --> T\nT --> AD\nAD --> AC\nAE -- Yes --> AF\nAE -- No --> AI\nAF --> AG\nAG -- Yes --> AH\nAG -- No --> AI\nAH --> AI\nAI -- Yes --> AJ\nAI -- No --> AL\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AO\nAO --> AP",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 52,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([First Aid Incident Occurs])\nB{Is the scene safe?}\nC([ ])\nZ([Casualty Stabilized and Transferred])\nDB[(Incident Record Database)]\nEMS[[Call Emergency Services]]\nSUP[[Consult Medical Supervisor]]\n\nA --> B\nB -- No --> C\nC --> EMS\nB -- Yes --> D\n\nsubgraph Scene_Management [\"Scene Assessment and Control\"]\nD[Ensure personal safety]\nE[Put on protective gloves]\nF[Check for hazards]\nG{Hazard present?}\nH[Remove or isolate hazard]\nI[Establish safe perimeter]\nJ[/Request bystander assistance/]\nK[Assign someone to call EMS]\nL[Control crowd calmly]\nend\n\nD --> E\nE --> F\nF --> G\nG -- Yes --> H\nH --> I\nG -- No --> I\nI --> J\nJ --> K\nK --> L\nL --> M\n\nsubgraph Primary_Assessment [\"Primary Medical Assessment\"]\nM[Approach casualty and introduce yourself]\nN{Is the casualty responsive?}\nO[Check airway]\nP[Open airway using head tilt chin lift]\nQ{Is breathing normal?}\nR[Check pulse]\nS{Pulse detected?}\nT[Begin CPR]\nU[/Retrieve AED device/]\nV[[Apply AED and follow prompts]]\nW[Place casualty in recovery position]\nend\n\nM --> N\nN -- No --> O\nN -- Yes --> X\nO --> P\nP --> Q\nQ -- No --> T\nQ -- Yes --> R\nR --> S\nS -- No --> T\nS -- Yes --> W\nT --> U\nU --> V\nV --> EMS\nW --> X\n\nsubgraph Secondary_Care [\"Secondary Assessment and Ongoing Care\"]\nX[Conduct head to toe examination]\nY[/Ask about symptoms and allergies/]\nAA[Control bleeding with pressure]\nAB{Severe bleeding?}\nAC[Apply bandage]\nAD[Immobilize suspected fractures]\nAE[Monitor vital signs continuously]\nAF{Condition worsening?}\nAG[[Prepare for rapid transport]]\nAH[Provide reassurance]\nAI[Document findings]\nend\n\nX --> Y\nY --> AA\nAA --> AB\nAB -- Yes --> AC\nAC --> AD\nAB -- No --> AD\nAD --> AE\nAE --> AF\nAF -- Yes --> AG\nAG --> EMS\nAF -- No --> AH\nAH --> AI\nAI --> DB\nEMS --> DB\nDB --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 43,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

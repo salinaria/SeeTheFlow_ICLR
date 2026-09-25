@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Stadiums])
+End([Competition Concluded])
+Transition([ ])
+
+RegistrationDB[(Player Registration Database)]
+ResultsDB[(Match Results Database)]
+
+Start --> OpenReg[Open player registration portal]
+OpenReg -->|Store entries| RegistrationDB
+RegistrationDB --> VerifyDocs[Verify eligibility documents]
+VerifyDocs --> Eligibility{Eligible players?}
+Eligibility -- No --> RejectEntry[Notify rejection and refund fees]
+Eligibility -- Yes --> ConfirmEntry[Confirm participation]
+ConfirmEntry --> Transition
+
+subgraph Tournament_Planning
+DrawSetup[Create tournament draw]
+SeedPlayers[Seed top-ranked players]
+ScheduleMatches[Prepare match schedule]
+AllocateCourts[Assign courts and officials]
+NotifyPlayers[/Send match schedule to players/]
+end
+
+Transition --> DrawSetup
+DrawSetup --> SeedPlayers
+SeedPlayers --> ScheduleMatches
+ScheduleMatches --> AllocateCourts
+AllocateCourts --> NotifyPlayers
+
+subgraph Match_Execution
+CallMatch[Call players to court]
+EquipmentCheck[[Inspect rackets and shuttlecocks]]
+WarmUp[Allow warm-up session]
+StartMatch[Start match play]
+ScorePoint[Update score after each rally]
+GameEnd{Game finished?}
+RecordScore[/Enter score into system/]
+UploadResults[[Publish live results online]]
+end
+
+NotifyPlayers -->|Match day arrives| CallMatch
+CallMatch --> EquipmentCheck
+EquipmentCheck --> WarmUp
+WarmUp --> StartMatch
+StartMatch --> ScorePoint
+ScorePoint --> GameEnd
+GameEnd -- No -->|Continue rally| ScorePoint
+GameEnd -- Yes --> RecordScore
+RecordScore -->|Save| ResultsDB
+ResultsDB --> UploadResults
+
+subgraph Finals_and_Awards
+CheckBracket[Evaluate tournament bracket]
+FinalMatch{Final match reached?}
+ConductFinal[Conduct championship match]
+PrepareCeremony[Organize award ceremony]
+AwardPrizes[Present medals and trophies]
+end
+
+UploadResults --> CheckBracket
+CheckBracket --> FinalMatch
+FinalMatch -- No --> CallMatch
+FinalMatch -- Yes --> ConductFinal
+ConductFinal --> PrepareCeremony
+PrepareCeremony --> AwardPrizes
+AwardPrizes --> End

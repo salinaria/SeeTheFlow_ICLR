@@ -1,0 +1,59 @@
+graph RL
+    N0([start])
+    N1[[Adventure Sports Booking]]
+    N2[Destination Selection]
+    N3[/Photo Capture/]
+    N4[Passport Renewal Assistance]
+    N5([end])
+    S0(( ))
+    S1(( ))
+    M1(( ))
+    subgraph Loyalty Program Enrollment
+        nest0_0[Group Tour Coordination]
+        nest0_1[/Language Translation Service/]
+        nest0_2{Duty_Free Shopping}
+    end
+    N0 --> |yes| N1
+    N1 --> N2
+    N2 --> |no| N3
+    N3 -.-> N4
+    N4 -.-> N5
+    nest0_0 --> nest0_1
+    nest0_1 --> nest0_2
+    N4 --> nest0_0
+    nest0_2 -.-> N5
+    N0 --> S0
+    S0 --> |no| N2
+    S0 --> N5
+    S0 -.-> |yes| N3
+    N1 --> S1
+    S1 -.-> |yes| N4
+    S1 -.-> N3
+    N1 -.-> M1
+    N0 --> M1
+    N2 -.-> M1
+    M1 -.-> N4
+    style S0 fill:#B3E5FC,stroke:#03A9F4
+    style S1 fill:#F6F6F6,stroke:#CFCFCF
+    style M1 fill:#B3E5FC,stroke:#03A9F4
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFC2C2,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#CFCFCF,stroke-width:2px,fill:none;

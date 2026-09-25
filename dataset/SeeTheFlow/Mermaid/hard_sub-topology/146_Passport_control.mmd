@@ -1,0 +1,107 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Hold([Hold])
+ImmDB[(ImmDB)]
+WatchDB[(WatchDB)]
+VisaDB[(VisaDB)]
+BiometricDB[(BiometricDB)]
+AirlineAPI[[AirlineAPI]]
+SecurityAlert[[SecurityAlert]]
+
+Start --> QueueArea
+QueueArea[QueueArea]
+QueueArea --> OfficerCall
+OfficerCall[OfficerCall]
+
+%% Primary Inspection Subgraph
+subgraph Primary Inspection Phase
+CheckDoc[/CheckDoc/]
+ScanPassport[ScanPassport]
+ReadChip[[ReadChip]]
+ValidateFormat{ValidateFormat}
+CheckExpiry{CheckExpiry}
+VisaCheck[/VisaCheck/]
+PurposeAsk[PurposeAsk]
+CapturePhoto[/CapturePhoto/]
+BiometricMatch{BiometricMatch}
+WatchlistScreen[WatchlistScreen]
+WatchHit{WatchHit}
+StampPassport[StampPassport]
+PrimaryClearance[PrimaryClearance]
+end
+
+OfficerCall --> CheckDoc
+CheckDoc --> ScanPassport
+ScanPassport --> ReadChip
+ReadChip --> ValidateFormat
+ValidateFormat -- No --> Hold
+ValidateFormat -- Yes --> CheckExpiry
+CheckExpiry -- Yes --> Hold
+CheckExpiry -- No --> VisaCheck
+VisaCheck --> VisaDB
+VisaCheck --> PurposeAsk
+PurposeAsk --> CapturePhoto
+CapturePhoto --> BiometricMatch
+BiometricMatch -- No --> Hold
+BiometricMatch -- Yes --> WatchlistScreen
+WatchlistScreen --> WatchDB
+WatchlistScreen --> WatchHit
+WatchHit -- Yes --> SecondaryReferral
+WatchHit -- No --> StampPassport
+StampPassport --> PrimaryClearance
+
+%% Secondary Inspection Subgraph
+subgraph Secondary Inspection Phase
+SecondaryReferral[SecondaryReferral]
+Interview[Interview]
+CollectEvidence[/CollectEvidence/]
+LuggageCheck[LuggageCheck]
+SecurityQuestionnaire[/SecurityQuestionnaire/]
+DatabaseDeepCheck[DatabaseDeepCheck]
+FraudCheck[[FraudCheck]]
+RiskAssessment{RiskAssessment}
+SupervisorReview[SupervisorReview]
+DecisionApprove{DecisionApprove}
+DetainProcess[DetainProcess]
+DenyEntry[DenyEntry]
+end
+
+Hold --> SecondaryReferral
+SecondaryReferral --> Interview
+Interview --> CollectEvidence
+CollectEvidence --> LuggageCheck
+LuggageCheck --> SecurityQuestionnaire
+SecurityQuestionnaire --> DatabaseDeepCheck
+DatabaseDeepCheck --> ImmDB
+DatabaseDeepCheck --> FraudCheck
+FraudCheck --> RiskAssessment
+RiskAssessment -- High --> SupervisorReview
+RiskAssessment -- Low --> DecisionApprove
+SupervisorReview --> DecisionApprove
+DecisionApprove -- No --> DenyEntry
+DecisionApprove -- Yes --> PrimaryClearance
+DenyEntry --> DetainProcess
+DetainProcess --> SecurityAlert
+
+%% Exit and Logging Subgraph
+subgraph Exit and Logging
+LogEntry[/LogEntry/]
+UpdateMovement[[UpdateMovement]]
+NotifyAirline[/NotifyAirline/]
+OpenGate[OpenGate]
+ExitBorder([ExitBorder])
+end
+
+PrimaryClearance --> LogEntry
+LogEntry --> UpdateMovement
+UpdateMovement --> ImmDB
+UpdateMovement --> NotifyAirline
+NotifyAirline --> AirlineAPI
+NotifyAirline --> OpenGate
+OpenGate --> ExitBorder
+ExitBorder --> End
+
+SecurityAlert --> End

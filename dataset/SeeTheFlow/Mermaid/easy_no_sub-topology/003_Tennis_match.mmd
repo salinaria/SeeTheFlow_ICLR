@@ -1,0 +1,49 @@
+flowchart TD
+    Start([Start])
+    Arrival([Arrival])
+    CheckIn[CheckIn]
+    RegDB[(RegDB)]
+    WarmUp[WarmUp]
+    Toss[[Toss]]
+    CoinData[/CoinData/]
+    TossDecision{TossDecision}
+    FirstServer[FirstServer]
+    SetPlay[SetPlay]
+    GamePoint[GamePoint]
+    PointWon?{Point won?}
+    UpdateScore[UpdateScore]
+    ScoreDB[(ScoreDB)]
+    SetWon?{Set decided?}
+    Tiebreak[[Tiebreak]]
+    MedicalTimeout[MedicalTimeout]
+    MatchPoint?{Match point reached?}
+    Victory[Victory]
+    End([End])
+    Exit([Exit])
+
+    Start --> Arrival
+    Arrival --> CheckIn
+    CheckIn -- Player details --> RegDB
+    RegDB --> WarmUp
+    WarmUp -- Ready --> Toss
+    Toss --> CoinData
+    CoinData -- Coin result --> TossDecision
+    TossDecision -- Serve --> FirstServer
+    TossDecision -- Receive --> FirstServer
+    FirstServer --> SetPlay
+    SetPlay -- Rally begins --> GamePoint
+    GamePoint --> PointWon?
+    PointWon? -- Yes --> UpdateScore
+    PointWon? -- No --> SetPlay
+    UpdateScore --> ScoreDB
+    ScoreDB -- Scores synced --> SetWon?
+    SetWon? -- Tie --> Tiebreak
+    SetWon? -- Set secured --> MatchPoint?
+    SetWon? -- Continue --> SetPlay
+    Tiebreak --> MatchPoint?
+    MatchPoint? -- Yes --> Victory
+    MatchPoint? -- No --> SetPlay
+    SetPlay -- Injury --> MedicalTimeout
+    MedicalTimeout -- Resume --> SetPlay
+    Victory --> End
+    End --> Exit

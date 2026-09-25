@@ -1,0 +1,67 @@
+flowchart TD
+A([Employee identifies need for overtime])
+B[Review workload and deadlines]
+C{Is overtime necessary?}
+D[Complete overtime request form]
+E[/Submit request to supervisor/]
+F{Supervisor available?}
+G[Discuss justification and expected hours]
+H{Approved by supervisor?}
+I[Revise request with additional details]
+J([Overtime request declined])
+K[/Forward request to HR/]
+L{Budget available?}
+M[Allocate overtime budget]
+N[Notify employee of budget issue]
+O([Process paused])
+P[[Record overtime authorization]]
+Q[(HR database)]
+R[Schedule overtime in time tracking system]
+S[[Update payroll parameters]]
+T[(Payroll system)]
+U[Employee performs overtime work]
+V[/Log actual hours worked/]
+W{Hours exceed approved limit?}
+X[Request additional approval]
+Y{Additional approval granted?}
+Z[Adjust payroll calculation]
+AA[Generate overtime compensation]
+AB[/Send payment confirmation/]
+AC([Overtime process completed])
+AD([ ])
+
+A --> B
+B --> C
+C -- No --> J
+C -- Yes --> D
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> G
+G --> H
+H -- No --> I
+I -- Resubmitted --> E
+H -- Yes --> K
+K --> L
+L -- No --> N
+N -- Escalated --> O
+O --> AD
+L -- Yes --> M
+M -- Budget confirmed --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V -- Review --> W
+W -- Yes --> X
+X --> Y
+Y -- No --> Z
+Y -- Yes --> Z
+W -- No --> AA
+Z -- Adjusted --> AA
+AA -- Processed --> AB
+AB --> AC
+J --> AD
+AC --> AD

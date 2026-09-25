@@ -1,0 +1,120 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Citizen decides to visit tax office])
+END([Visit completed])
+EXIT([ ])
+DB_MAIN[(Taxpayer Records Database)]
+DB_PAYMENT[(Payment Processing System)]
+
+START --> PREP_CHECK
+
+%% Preparation Phase
+subgraph Preparation Phase
+PREP_CHECK{Determine purpose of visit}
+INFO_SEARCH[Review official tax office website]
+DOC_LIST[Check required documents list]
+FORM_DOWNLOAD[/Download necessary forms/]
+FILL_FORM[Complete tax forms accurately]
+COLLECT_DOCS[Gather identification and receipts]
+COPY_DOCS[Make photocopies of documents]
+APPT_DECIDE{Is appointment required}
+BOOK_APPT[[Schedule appointment online]]
+CONFIRM_APPT[/Receive appointment confirmation/]
+WALKIN_DECISION{Choose walk-in visit}
+PREP_COMPLETE[Preparation completed]
+end
+
+PREP_CHECK -- General inquiry --> INFO_SEARCH
+PREP_CHECK -- Filing or payment --> DOC_LIST
+INFO_SEARCH --> DOC_LIST
+DOC_LIST --> FORM_DOWNLOAD
+FORM_DOWNLOAD --> FILL_FORM
+FILL_FORM --> COLLECT_DOCS
+COLLECT_DOCS --> COPY_DOCS
+COPY_DOCS --> APPT_DECIDE
+APPT_DECIDE -- Yes --> BOOK_APPT
+BOOK_APPT --> CONFIRM_APPT
+CONFIRM_APPT --> PREP_COMPLETE
+APPT_DECIDE -- No --> WALKIN_DECISION
+WALKIN_DECISION --> PREP_COMPLETE
+
+PREP_COMPLETE --> ARRIVAL
+
+%% Arrival and Registration
+subgraph Arrival and Registration
+ARRIVAL[Arrive at tax office building]
+SECURITY_CHECK[Pass security screening]
+RECEPTION[Approach reception desk]
+CHECKIN[/Provide ID and appointment details/]
+QUEUE_TICKET[/Receive queue number/]
+WAIT_AREA[Wait in designated seating area]
+NUMBER_CALL{Is number called}
+ASSIGN_OFFICER[Assigned to tax officer]
+end
+
+ARRIVAL --> SECURITY_CHECK
+SECURITY_CHECK --> RECEPTION
+RECEPTION --> CHECKIN
+CHECKIN --> QUEUE_TICKET
+QUEUE_TICKET --> WAIT_AREA
+WAIT_AREA --> NUMBER_CALL
+NUMBER_CALL -- No --> WAIT_AREA
+NUMBER_CALL -- Yes --> ASSIGN_OFFICER
+
+ASSIGN_OFFICER --> SERVICE_START
+
+%% Service Processing
+subgraph Service Processing
+SERVICE_START[[Begin consultation session]]
+VERIFY_ID[/Officer verifies identity/]
+ACCESS_RECORDS[Retrieve taxpayer file]
+DATA_REVIEW{Are records accurate}
+UPDATE_INFO[Update personal information]
+SUBMIT_DOCS[/Submit forms and documents/]
+DOC_VALIDATION{Are documents complete}
+REQUEST_MISSING[Request additional documentation]
+CALCULATE_TAX[Calculate tax liability]
+TAX_DUE{Is tax payment required}
+PAYMENT_PROCESS[[Process payment]]
+ISSUE_RECEIPT[/Generate official receipt/]
+PROVIDE_GUIDANCE[Provide compliance guidance]
+CASE_CLOSE[Close service case]
+end
+
+SERVICE_START --> VERIFY_ID
+VERIFY_ID --> ACCESS_RECORDS
+ACCESS_RECORDS --> DB_MAIN
+DB_MAIN --> DATA_REVIEW
+DATA_REVIEW -- No --> UPDATE_INFO
+UPDATE_INFO --> SUBMIT_DOCS
+DATA_REVIEW -- Yes --> SUBMIT_DOCS
+SUBMIT_DOCS --> DOC_VALIDATION
+DOC_VALIDATION -- Incomplete --> REQUEST_MISSING
+REQUEST_MISSING --> SUBMIT_DOCS
+DOC_VALIDATION -- Complete --> CALCULATE_TAX
+CALCULATE_TAX --> TAX_DUE
+TAX_DUE -- Yes --> PAYMENT_PROCESS
+PAYMENT_PROCESS --> DB_PAYMENT
+DB_PAYMENT --> ISSUE_RECEIPT
+ISSUE_RECEIPT --> PROVIDE_GUIDANCE
+TAX_DUE -- No --> PROVIDE_GUIDANCE
+PROVIDE_GUIDANCE --> CASE_CLOSE
+
+CASE_CLOSE --> FEEDBACK
+
+%% Exit Phase
+subgraph Exit and Follow-up
+FEEDBACK{Provide service feedback}
+SURVEY[/Complete satisfaction survey/]
+FOLLOWUP_INFO[Receive follow-up instructions]
+EXIT_BUILDING[Leave the tax office premises]
+end
+
+CASE_CLOSE -- Offer survey --> FEEDBACK
+FEEDBACK -- Yes --> SURVEY
+FEEDBACK -- No --> FOLLOWUP_INFO
+SURVEY --> FOLLOWUP_INFO
+FOLLOWUP_INFO --> EXIT_BUILDING
+EXIT_BUILDING --> END
+END --> EXIT

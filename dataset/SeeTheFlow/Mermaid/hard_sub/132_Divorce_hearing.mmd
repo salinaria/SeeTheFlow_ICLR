@@ -1,0 +1,134 @@
+flowchart TD
+
+%% Global Nodes Outside Subgraphs
+A([Divorce Hearing Initiated])
+B[/Petition for Divorce Filed/]
+C[(Case Management System)]
+D[Case number assigned]
+E([ ])
+F([Divorce Decree Issued])
+G[(Court Records Archive)]
+H([Case Closed])
+
+A -->|Petition submitted| B
+B --> C
+C -->|Record created| D
+D --> E
+
+%% Pre-Hearing Preparation
+subgraph Pre_Hearing_Preparation [Pre-Hearing Preparation Phase]
+
+P1[Serve divorce papers to respondent]
+P2{Was respondent properly served?}
+P3[Reschedule service attempt]
+P4[/Proof of service filed/]
+P5[(Service Log Database)]
+P6[Respondent files response]
+P7{Is response filed on time?}
+P8[Mark as contested case]
+P9[Mark as uncontested case]
+P10[[Schedule hearing date]]
+P11[/Send hearing notice to both parties/]
+P12[Confirm attendance availability]
+
+end
+
+E --> P1
+P1 --> P2
+P2 -- No --> P3
+P3 --> P1
+P2 -- Yes --> P4
+P4 --> P5
+P5 --> P6
+P6 --> P7
+P7 -- Late --> P8
+P7 -- On time --> P8
+P7 -- No response --> P9
+P8 --> P10
+P9 --> P10
+P10 --> P11
+P11 --> P12
+
+%% Court Hearing Proceedings
+subgraph Court_Hearing [Court Hearing Proceedings]
+
+H1([Hearing Day Begins])
+H2[Verify identities of both parties]
+H3{Are both parties present?}
+H4[Proceed with joint hearing]
+H5[Proceed in absence of respondent]
+H6[Review petition details]
+H7[/Submit financial disclosures/]
+H8[(Evidence Repository)]
+H9[Examine submitted evidence]
+H10{Are there minor children involved?}
+H11[[Child custody evaluation]]
+H12[Review parenting plan]
+H13{Is settlement agreement reached?}
+H14[Record settlement terms]
+H15[Conduct trial examination]
+H16[Hear witness testimonies]
+H17{Is additional evidence required?}
+H18[Request additional documentation]
+H19[Close evidentiary phase]
+H20[Judge deliberates]
+
+end
+
+P12 --> H1
+H1 --> H2
+H2 --> H3
+H3 -- Yes --> H4
+H3 -- No --> H5
+H4 --> H6
+H5 --> H6
+H6 --> H7
+H7 --> H8
+H8 --> H9
+H9 --> H10
+H10 -- Yes --> H11
+H11 --> H12
+H10 -- No --> H13
+H12 --> H13
+H13 -- Yes --> H14
+H13 -- No --> H15
+H15 --> H16
+H16 --> H17
+H17 -- Yes --> H18
+H18 --> H16
+H17 -- No --> H19
+H14 --> H19
+H19 --> H20
+
+%% Judgment and Post-Hearing
+subgraph Judgment_and_Post_Hearing [Judgment and Post-Hearing Actions]
+
+J1{Is divorce granted?}
+J2[Prepare written judgment]
+J3[/Notify parties of decision/]
+J4[[Calculate alimony and support]]
+J5[(Financial Orders Database)]
+J6[Issue custody order]
+J7[Update civil status records]
+J8{Is appeal filed?}
+J9[Forward case to appellate court]
+J10([ ])
+
+end
+
+H20 --> J1
+J1 -- Yes --> J2
+J1 -- No --> J3
+J2 --> J4
+J4 --> J5
+J2 --> J6
+J6 --> J7
+J3 --> J8
+J2 --> J3
+J7 --> J8
+J8 -- Yes --> J9
+J8 -- No --> F
+J9 --> J10
+J10 --> G
+F --> G
+G --> H

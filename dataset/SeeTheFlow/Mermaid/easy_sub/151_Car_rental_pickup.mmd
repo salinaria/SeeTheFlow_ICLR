@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([Customer arrives at rental counter])
+End([Rental pickup completed])
+Void([ ])
+ReservationDB[(Reservation Database)]
+PaymentDB[(Payment Authorization System)]
+
+Start --> A1
+
+subgraph Arrival and Check-in
+A1[/Present booking reference and ID/]
+A2[Locate reservation in system]
+A3{Reservation found?}
+A4[Create walk-in rental record]
+A5[[Verify customer profile]]
+A6{Valid driver license?}
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A5
+A3 -- No reservation --> A4
+A4 --> A5
+A5 --> A6
+A2 -- Query --> ReservationDB
+
+subgraph Documentation and Payment
+B1[/Collect payment method/]
+B2{Card approved?}
+B3[Place security deposit hold]
+B4[[Run fraud and blacklist check]]
+B5{Additional driver?}
+B6[Add driver to agreement]
+end
+
+A6 -- Valid --> B1
+A6 -- Invalid --> Void
+B1 --> B2
+B2 -- Approved --> B3
+B2 -- Declined --> Void
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B6
+B5 -- No --> C1
+B1 -- Authorization request --> PaymentDB
+
+subgraph Vehicle Handover
+C1[Assign available vehicle]
+C2[/Print rental agreement/]
+C3{Customer signs agreement?}
+C4[Conduct vehicle inspection with customer]
+C5[Hand over keys and exit instructions]
+end
+
+B6 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Signed --> C4
+C3 -- Refused --> Void
+C4 --> C5
+C5 --> End
+C4 -- Damage noted --> C5

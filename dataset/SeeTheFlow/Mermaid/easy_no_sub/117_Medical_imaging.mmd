@@ -1,0 +1,46 @@
+flowchart TD
+    A([Patient arrives for imaging])
+    B[Verify patient identity and request details]
+    C[/Imaging order form/]
+    D{Order complete and valid?}
+    E[Request clarification from referring physician]
+    F([ ])
+    G[Schedule imaging appointment]
+    H[/Patient preparation instructions/]
+    I{Special preparation required?}
+    J[Perform fasting or contrast preparation]
+    K[Register patient in radiology system]
+    L[(Radiology Information System)]
+    M[[Calibrate imaging modality]]
+    N[Acquire diagnostic images]
+    O{Image quality acceptable?}
+    P[Repeat acquisition if necessary]
+    Q[/Image dataset/]
+    R[(PACS Archive)]
+    S[[Radiologist interpretation]]
+    T[/Diagnostic report/]
+    U([End of imaging workflow])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F --> C
+    D -- Yes --> G
+    G --> H
+    H --> I
+    I -- Yes --> J
+    I -- No --> K
+    J --> K
+    K -- Data stored --> L
+    L --> M
+    M -- Calibration complete --> N
+    N --> O
+    O -- No --> P
+    P --> N
+    O -- Yes --> Q
+    Q --> R
+    R -- Images available --> S
+    S --> T
+    T --> U

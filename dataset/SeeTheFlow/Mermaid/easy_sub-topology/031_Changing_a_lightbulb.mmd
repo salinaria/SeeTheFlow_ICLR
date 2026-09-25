@@ -1,0 +1,61 @@
+flowchart TD
+
+Start([Start])
+End([End])
+T0([T0])
+
+Start --> T0
+T0 --> CheckNeed{CheckNeed}
+
+CheckNeed -- No --> End
+CheckNeed -- Yes --> PrepStart
+
+subgraph Preparation Phase
+PrepStart[PrepStart]
+PowerOff{PowerOff}
+CutBreaker[CutBreaker]
+GatherTools[/GatherTools/]
+CheckBulbType[CheckBulbType]
+RetrieveBulb[(RetrieveBulb)]
+end
+
+PrepStart --> PowerOff
+PowerOff -- No --> CutBreaker
+PowerOff -- Yes --> GatherTools
+CutBreaker --> GatherTools
+GatherTools --> CheckBulbType
+CheckBulbType --> RetrieveBulb
+
+subgraph Removal Phase
+PositionLadder[PositionLadder]
+ClimbUp[ClimbUp]
+TestStability{TestStability}
+AdjustLadder[AdjustLadder]
+RemoveBulb[[RemoveBulb]]
+DisposeBulb[/DisposeBulb/]
+end
+
+RetrieveBulb --> PositionLadder
+PositionLadder --> ClimbUp
+ClimbUp --> TestStability
+TestStability -- No --> AdjustLadder
+AdjustLadder --> ClimbUp
+TestStability -- Yes --> RemoveBulb
+RemoveBulb --> DisposeBulb
+
+subgraph Installation and Testing
+InstallBulb[[InstallBulb]]
+DescendLadder[DescendLadder]
+RestorePower[RestorePower]
+TestLight{TestLight}
+Troubleshoot[Troubleshoot]
+end
+
+DisposeBulb --> InstallBulb
+InstallBulb --> DescendLadder
+DescendLadder --> RestorePower
+RestorePower --> TestLight
+TestLight -- Yes --> End
+TestLight -- No --> Troubleshoot
+Troubleshoot -- Retry --> InstallBulb
+Troubleshoot -- Unresolved --> End

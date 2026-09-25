@@ -1,0 +1,83 @@
+flowchart TD
+A([Start VR Session])
+B[/Select VR game title/]
+C[Launch VR platform]
+D{Headset powered on?}
+E[Power on headset]
+F{Battery sufficient?}
+G[Charge headset battery]
+H[[Run device diagnostics]]
+I{Controllers connected?}
+J[Pair controllers]
+K[/Load user profile/]
+L[(User Settings Database)]
+M[Calibrate play area boundaries]
+N{Play area safe?}
+O[Clear obstacles from space]
+P[[Initialize game engine]]
+Q[Adjust graphics and audio settings]
+R{Internet required?}
+S[/Check network connection/]
+T{Connection stable?}
+U[Resolve network issues]
+V[Start selected VR game]
+W[Complete tutorial or skip]
+X{Multiplayer mode?}
+Y[/Matchmaking request/]
+Z[(Game Servers)]
+AA[Enter immersive gameplay]
+AB{Low performance detected?}
+AC[Optimize performance settings]
+AD{User wants to quit?}
+AE[Save game progress]
+AF[(Cloud Save Storage)]
+AG[Remove headset safely]
+AH([End VR Session])
+AI([ ])
+AJ[Display health and safety reminder]
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> F
+E --> F
+F -- No --> G
+F -- Yes --> H
+G --> H
+H --> I
+I -- No --> J
+I -- Yes --> K
+J --> K
+K --> L
+L --> M
+M --> N
+N -- No --> O
+N -- Yes --> P
+O --> M
+P --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> V
+S --> T
+T -- No --> U
+T -- Yes --> V
+U --> S
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> AA
+Y --> Z
+Z -- Match Found --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AD
+AC --> AA
+AA --> AD
+AD -- Yes --> AE
+AD -- No --> AA
+AE --> AF
+AF --> AG
+AG --> AJ
+AJ --> AH
+AH --> AI

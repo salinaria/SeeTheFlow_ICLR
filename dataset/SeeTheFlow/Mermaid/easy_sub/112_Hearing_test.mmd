@@ -1,0 +1,70 @@
+flowchart TD
+
+    Start([Patient arrives for hearing evaluation])
+    End([Hearing test process completed])
+    ExitEmpty([ ])
+    DB[(Audiology Records Database)]
+
+    Start --> Intake
+
+    subgraph Patient Intake and Preparation
+        Intake[/Collect patient history and symptoms/]
+        VerifyID[Verify patient identity]
+        Otoscopy[Perform otoscopic examination]
+        Obstruction{Ear canal obstruction detected?}
+        ClearEar[Remove obstruction or reschedule]
+        Consent[/Obtain informed consent/]
+    end
+
+    Intake --> VerifyID
+    VerifyID --> Otoscopy
+    Otoscopy --> Obstruction
+    Obstruction -- Yes --> ClearEar
+    Obstruction -- No --> Consent
+    ClearEar --> Consent
+
+    Consent --> BoothSetup
+
+    subgraph Equipment Setup and Calibration
+        BoothSetup[Prepare soundproof booth]
+        PositionPatient[Seat patient and position headphones]
+        Calibration[[Run equipment calibration routine]]
+        CalibOK{Calibration within acceptable range?}
+        Troubleshoot[Adjust or service audiometer]
+    end
+
+    BoothSetup --> PositionPatient
+    PositionPatient --> Calibration
+    Calibration --> CalibOK
+    CalibOK -- No --> Troubleshoot
+    Troubleshoot --> Calibration
+    CalibOK -- Yes --> PureTone
+
+    subgraph Audiometric Testing
+        PureTone[Conduct pure tone audiometry]
+        ToneResponse{Patient responds to tones?}
+        RecordThresholds[/Record hearing thresholds/]
+        SpeechTest[Perform speech audiometry]
+        Tympanometry[Conduct tympanometry test]
+        Reliable{Results reliable and consistent?}
+    end
+
+    PureTone --> ToneResponse
+    ToneResponse -- Yes --> RecordThresholds
+    ToneResponse -- No --> PositionPatient
+    RecordThresholds --> SpeechTest
+    SpeechTest --> Tympanometry
+    Tympanometry --> Reliable
+    Reliable -- No --> PureTone
+    Reliable -- Yes --> SaveResults
+
+    SaveResults[/Enter results into system/] --> DB
+    DB --> Interpretation[Analyze audiogram and findings]
+    Interpretation --> Diagnosis{Hearing loss detected?}
+
+    Diagnosis -- Yes --> TreatmentPlan[Discuss treatment or referral plan]
+    Diagnosis -- No --> PreventiveAdvice[Provide preventive care advice]
+
+    TreatmentPlan --> End
+    PreventiveAdvice --> End
+    End --> ExitEmpty

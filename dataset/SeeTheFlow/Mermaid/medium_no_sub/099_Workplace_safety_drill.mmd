@@ -1,0 +1,74 @@
+flowchart TD
+    Start([Workplace Safety Drill Initiated])
+    PlanReview[Review the existing emergency response plan]
+    SafetyCommittee[[Safety Committee Coordination]]
+    RiskAssessment[Conduct a comprehensive hazard assessment]
+    ApprovePlan{Is the drill plan adequate?}
+    RevisePlan[Revise procedures based on identified gaps]
+    NotifyStaff[/Notify all employees and contractors/]
+    TrainingSession[Provide safety briefing and role assignments]
+    AttendanceLog[(Attendance Records)]
+    EquipmentCheck[Inspect alarms, exits, and safety equipment]
+    EquipOK{Equipment fully operational?}
+    FixIssues[Resolve identified equipment deficiencies]
+    EmergencyServicesNotify[/Inform local emergency services/]
+    DrillSchedule[(Drill Schedule Database)]
+    AnnounceDrill[Announce drill date and expectations]
+    ConductDrill[[Execute Safety Drill]]
+    AlarmTrigger[Activate fire alarm system]
+    Evacuate[Employees evacuate to designated exits]
+    AssemblyPoint[Gather at assigned assembly points]
+    Headcount[Supervisors perform headcount]
+    MissingPersons{Any personnel unaccounted for?}
+    SearchRescue[Initiate internal search protocol]
+    MedicalAid[Provide first aid if required]
+    DrillComplete[Confirm drill completion status]
+    CollectFeedback[Collect feedback from participants]
+    FeedbackForms[/Distribute and receive evaluation forms/]
+    IncidentReport[Document observations and response times]
+    UpdateProcedures[Update emergency procedures as needed]
+    ManagementReview[[Management Review Meeting]]
+    LessonsLearned[Summarize lessons learned]
+    ContinuousImprove[Implement continuous improvement actions]
+    ArchiveRecords[Archive drill documentation]
+    Database[(Safety Management System)]
+    End([Drill Process Closed])
+    BufferEmpty([ ])
+
+    Start -- Initiate --> PlanReview
+    PlanReview -- Assign team --> SafetyCommittee
+    SafetyCommittee -- Assess hazards --> RiskAssessment
+    RiskAssessment -- Plan adequate? --> ApprovePlan
+    ApprovePlan -- Approved --> NotifyStaff
+    ApprovePlan -- Not approved --> RevisePlan
+    RevisePlan --> SafetyCommittee
+    NotifyStaff -- Notification sent --> TrainingSession
+    TrainingSession --> AttendanceLog
+    AttendanceLog -- Logged --> EquipmentCheck
+    EquipmentCheck --> EquipOK
+    EquipOK -- Yes --> EmergencyServicesNotify
+    EquipOK -- No --> FixIssues
+    FixIssues -- Resolved --> EquipmentCheck
+    EmergencyServicesNotify -- Authorities informed --> DrillSchedule
+    DrillSchedule -- Date confirmed --> AnnounceDrill
+    AnnounceDrill --> ConductDrill
+    ConductDrill -- Drill day --> AlarmTrigger
+    AlarmTrigger --> Evacuate
+    Evacuate --> AssemblyPoint
+    AssemblyPoint --> Headcount
+    Headcount --> MissingPersons
+    MissingPersons -- Yes --> SearchRescue
+    SearchRescue --> MedicalAid
+    MedicalAid --> DrillComplete
+    MissingPersons -- No --> DrillComplete
+    DrillComplete -- Drill finished --> CollectFeedback
+    CollectFeedback --> FeedbackForms
+    FeedbackForms --> IncidentReport
+    IncidentReport -- Findings logged --> UpdateProcedures
+    UpdateProcedures --> ManagementReview
+    ManagementReview -- Reviewed --> LessonsLearned
+    LessonsLearned -- Insights captured --> ContinuousImprove
+    ContinuousImprove --> ArchiveRecords
+    ArchiveRecords --> Database
+    Database -- Records stored --> End
+    End --> BufferEmpty

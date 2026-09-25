@@ -1,0 +1,92 @@
+flowchart TD
+
+Start([Bootcamp Journey Begins])
+End([Program Completed])
+Transition1([ ])
+AlumniDB[(Alumni Database)]
+LearningPlatform[(Learning Platform)]
+Certificate[/Digital Certificate/]
+
+Start --> Transition1
+Transition1 --> Inquiry[/Prospective student submits inquiry/]
+Inquiry --> CRM[(Admissions Database)]
+CRM --> ScreeningCall[Schedule screening call]
+ScreeningCall --> Decision1{Meets basic requirements?}
+Decision1 -- No --> RejectionEmail[/Send polite rejection email/]
+RejectionEmail --> End
+Decision1 -- Yes --> TechnicalTest[Send technical assessment]
+TechnicalTest --> SubmitTest[/Candidate submits test results/]
+SubmitTest --> EvaluateTest[Review assessment performance]
+EvaluateTest --> Decision2{Pass assessment?}
+Decision2 -- No --> Feedback[/Provide improvement feedback/]
+Feedback --> End
+Decision2 -- Yes --> OfferLetter[/Issue admission offer/]
+
+subgraph Enrollment Phase
+Payment[Process tuition payment]
+PaymentPlan{Needs installment plan?}
+InstallmentSetup[Configure payment schedule]
+ConfirmSeat[Confirm seat in cohort]
+OnboardingEmail[/Send onboarding instructions/]
+AccountSetup[Create student platform account]
+AccessPlatform[[Provision platform access]]
+end
+
+OfferLetter --> Payment
+Payment --> PaymentPlan
+PaymentPlan -- Yes --> InstallmentSetup
+PaymentPlan -- No --> ConfirmSeat
+InstallmentSetup --> ConfirmSeat
+ConfirmSeat --> OnboardingEmail
+OnboardingEmail --> AccountSetup
+AccountSetup --> AccessPlatform
+AccessPlatform --> LearningPlatform
+
+subgraph Training Phase
+Orientation[Conduct orientation session]
+Curriculum[[Deliver structured curriculum modules]]
+DailyStandup[Daily standup meetings]
+ProjectWork[Build practical projects]
+CodeReview[[Perform code reviews]]
+MentorSupport[Provide mentor guidance]
+Assessment[Run module assessments]
+PerformanceCheck{Satisfactory progress?}
+RemedialPlan[Assign remedial support plan]
+Capstone[Develop final capstone project]
+FinalDemo[/Present capstone demo day/]
+end
+
+LearningPlatform --> Orientation
+Orientation --> Curriculum
+Curriculum --> DailyStandup
+DailyStandup --> ProjectWork
+ProjectWork --> CodeReview
+CodeReview --> MentorSupport
+MentorSupport --> Assessment
+Assessment --> PerformanceCheck
+PerformanceCheck -- No --> RemedialPlan
+RemedialPlan --> ProjectWork
+PerformanceCheck -- Yes --> Capstone
+Capstone --> FinalDemo
+
+subgraph Career Services Phase
+CareerWorkshop[Conduct career workshops]
+ResumeReview[[Review and refine resume]]
+MockInterview[Simulate technical interviews]
+JobMatching[Match with hiring partners]
+InterviewProcess[/Attend employer interviews/]
+OfferDecision{Receive job offer?}
+NegotiationSupport[Provide salary negotiation support]
+end
+
+FinalDemo --> CareerWorkshop
+CareerWorkshop --> ResumeReview
+ResumeReview --> MockInterview
+MockInterview --> JobMatching
+JobMatching --> InterviewProcess
+InterviewProcess --> OfferDecision
+OfferDecision -- No --> MockInterview
+OfferDecision -- Yes --> NegotiationSupport
+NegotiationSupport --> Certificate
+Certificate --> AlumniDB
+AlumniDB --> End

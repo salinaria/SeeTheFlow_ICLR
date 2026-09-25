@@ -1,0 +1,98 @@
+flowchart TD
+A([Start Disciplinary Process])
+B[Incident reported by employee or manager]
+C[/Receive complaint details/]
+D[(Case Records Database)]
+E[Log case in system]
+F{Is complaint valid?}
+G[Close case with explanation]
+H([ ])
+I[Appoint investigating officer]
+J[[Conduct preliminary investigation]]
+K[/Collect witness statements/]
+L[/Gather evidence and documents/]
+M[(Evidence Repository)]
+N[Review investigation findings]
+O{Is there sufficient evidence?}
+P[Notify employee of allegations]
+Q[/Send written notice of meeting/]
+R[Schedule disciplinary meeting]
+S[Prepare meeting agenda]
+T[[Consult HR for compliance]]
+U{Employee requests representation?}
+V[Confirm representative attendance]
+W[Proceed without representative]
+X([ ])
+Y[Open disciplinary meeting]
+Z[Explain allegations clearly]
+AA[/Employee response and explanation/]
+AB[Review presented evidence]
+AC{New evidence introduced?}
+AD[Adjourn meeting for review]
+AE[[Evaluate all information]]
+AF{Policy violation confirmed?}
+AG[Determine appropriate sanction]
+AH[(HR Policy Database)]
+AI[Consider mitigating factors]
+AJ{Is termination required?}
+AK[Approve termination decision]
+AL[Issue warning or lesser sanction]
+AM[/Prepare outcome letter/]
+AN[Communicate decision to employee]
+AO{Employee appeals?}
+AP[[Initiate appeal process]]
+AQ[Close case and archive documents]
+AR[(Archive Database)]
+AS([End Process])
+
+A --> B
+B --> C
+C --> D
+D -->|Recorded| E
+E --> F
+F -->|No| G
+F -->|Yes| I
+G --> H
+H --> AS
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O -->|No| G
+O -->|Yes| P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U -->|Yes| V
+U -->|No| W
+V --> X
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -->|Yes| AD
+AC -->|No| AE
+AD --> AE
+AE --> AF
+AF -->|No| AQ
+AF -->|Yes| AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -->|Yes| AK
+AJ -->|No| AL
+AK --> AM
+AL --> AM
+AM --> AN
+AN --> AO
+AO -->|Yes| AP
+AO -->|No| AQ
+AP --> AQ
+AQ --> AR
+AR --> AS

@@ -1,0 +1,74 @@
+flowchart TD
+
+%% Independent Nodes
+START([Patient Arrives])
+END([Exam Completed])
+EMR[(Electronic Medical Record)]
+EXIT([ ])
+
+START -->|Check-in| REG
+EMR -->|Retrieve history| HIST
+PLAN --> END
+END --> EXIT
+
+subgraph Reception and Intake
+    REG[Verify patient identity and appointment]
+    DEMO[/Collect demographics and insurance information/]
+    HIST[Review medical and ocular history]
+    CONSENT{Consent forms signed?}
+    UPDATE[Update patient record]
+end
+
+REG --> DEMO
+DEMO --> HIST
+HIST --> CONSENT
+CONSENT -- No --> UPDATE
+UPDATE --> CONSENT
+CONSENT -- Yes --> VITALS
+
+subgraph Preliminary Assessment
+    VITALS[/Measure visual acuity and vital signs/]
+    AUTOREF[[Perform automated refraction]]
+    IOP[Measure intraocular pressure]
+    DILATE{Is dilation required?}
+    DROPS[Administer dilating drops]
+    WAIT[Allow time for dilation]
+end
+
+VITALS --> AUTOREF
+AUTOREF --> IOP
+IOP --> DILATE
+DILATE -- Yes --> DROPS
+DROPS --> WAIT
+WAIT --> EXAM
+DILATE -- No --> EXAM
+
+subgraph Clinical Examination
+    EXAM[[Comprehensive eye examination]]
+    SLIT[Slit lamp evaluation]
+    RETINA[Retinal examination]
+    FIND{Abnormal findings?}
+    TESTS[[Order additional diagnostic tests]]
+    DX[Establish diagnosis]
+end
+
+EXAM --> SLIT
+SLIT --> RETINA
+RETINA --> FIND
+FIND -- Yes --> TESTS
+TESTS --> DX
+FIND -- No --> DX
+
+subgraph Treatment and Counseling
+    PLAN[Develop management plan]
+    RX[/Prescribe glasses or medication/]
+    EDUCATE[Provide patient education]
+    FOLLOW[Schedule follow-up appointment]
+end
+
+DX --> PLAN
+PLAN --> RX
+PLAN -->|If needed| FOLLOW
+RX --> EDUCATE
+EDUCATE --> FOLLOW
+FOLLOW -->|Document visit| EMR

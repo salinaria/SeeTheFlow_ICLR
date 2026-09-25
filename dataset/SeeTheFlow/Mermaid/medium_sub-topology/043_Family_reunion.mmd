@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+InitialContact[/InitialContact/]
+DecisionAttend{DecisionAttend}
+RSVPForm[RSVPForm]
+SaveRSVP[SaveRSVP]
+ReunionDB[(ReunionDB)]
+PlanningKickoff[[PlanningKickoff]]
+Transition([Transition])
+
+subgraph Pre-Event Planning
+VenueSearch[VenueSearch]
+BudgetDraft[BudgetDraft]
+BudgetApprove{BudgetApprove}
+AdjustBudget[AdjustBudget]
+SendInvites[/SendInvites/]
+CollectPreferences[/CollectPreferences/]
+ConfirmVendors[ConfirmVendors]
+CreateAgenda[CreateAgenda]
+VolunteerAssign[VolunteerAssign]
+end
+
+subgraph Event Day Activities
+WelcomeDesk[WelcomeDesk]
+CheckInGuests[/CheckInGuests/]
+NameTags[NameTags]
+OpeningSpeech[OpeningSpeech]
+GroupPhoto[[GroupPhoto]]
+MealService[MealService]
+GamesActivities[GamesActivities]
+FeedbackCollect[/FeedbackCollect/]
+IssueResolution{IssueResolution}
+ResolveIssues[ResolveIssues]
+end
+
+subgraph Post-Event Wrap-Up
+Cleanup[Cleanup]
+ExpenseReview[ExpenseReview]
+SharePhotos[/SharePhotos/]
+ThankYouNotes[ThankYouNotes]
+FeedbackReview[FeedbackReview]
+ArchiveRecords[ArchiveRecords]
+end
+
+End([End])
+
+Start --> InitialContact
+InitialContact --> DecisionAttend
+DecisionAttend -- Yes --> RSVPForm
+DecisionAttend -- No --> Transition
+RSVPForm --> SaveRSVP
+SaveRSVP --> ReunionDB
+SaveRSVP --> PlanningKickoff
+PlanningKickoff --> VenueSearch
+VenueSearch --> BudgetDraft
+BudgetDraft --> BudgetApprove
+BudgetApprove -- No --> AdjustBudget
+AdjustBudget --> BudgetDraft
+BudgetApprove -- Yes --> SendInvites
+SendInvites --> CollectPreferences
+CollectPreferences --> ConfirmVendors
+ConfirmVendors --> CreateAgenda
+CreateAgenda --> VolunteerAssign
+VolunteerAssign --> WelcomeDesk
+WelcomeDesk --> CheckInGuests
+CheckInGuests --> NameTags
+NameTags --> OpeningSpeech
+OpeningSpeech --> GroupPhoto
+GroupPhoto --> MealService
+MealService --> GamesActivities
+GamesActivities --> FeedbackCollect
+FeedbackCollect --> IssueResolution
+IssueResolution -- Yes --> ResolveIssues
+IssueResolution -- No --> Cleanup
+ResolveIssues --> Cleanup
+Cleanup --> ExpenseReview
+ExpenseReview --> FeedbackReview
+FeedbackReview --> SharePhotos
+SharePhotos --> ThankYouNotes
+ThankYouNotes --> ArchiveRecords
+ArchiveRecords --> ReunionDB
+ArchiveRecords --> End
+Transition --> End

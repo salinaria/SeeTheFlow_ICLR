@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+ProductDB[(ProductDB)]
+OrderDB[(OrderDB)]
+
+Start --> NeedIdentify
+
+subgraph Research and Planning
+    NeedIdentify[NeedIdentify]
+    BudgetSet[BudgetSet]
+    SearchOnline[/SearchOnline/]
+    VisitStore[/VisitStore/]
+    CompareOptions[CompareOptions]
+    CheckReviews[[CheckReviews]]
+    DecisionModel{DecisionModel}
+end
+
+subgraph Evaluation and Selection
+    VerifyStock[/VerifyStock/]
+    StockDecision{StockDecision}
+    ReviewWarranty[ReviewWarranty]
+    EvaluateEnergy[EvaluateEnergy]
+    FinalDecision{FinalDecision}
+end
+
+subgraph Purchase and Fulfillment
+    AddToCart[AddToCart]
+    CheckoutProcess[[CheckoutProcess]]
+    PaymentInput[/PaymentInput/]
+    PaymentDecision{PaymentDecision}
+    GenerateOrder[GenerateOrder]
+    ArrangeDelivery[ArrangeDelivery]
+end
+
+Start --> NeedIdentify
+NeedIdentify --> BudgetSet
+BudgetSet --> SearchOnline
+SearchOnline --> CompareOptions
+SearchOnline -->|e| VisitStore
+VisitStore --> CompareOptions
+CompareOptions --> CheckReviews
+CheckReviews --> DecisionModel
+DecisionModel -- No --> SearchOnline
+DecisionModel -- Yes --> VerifyStock
+
+VerifyStock --> ProductDB
+ProductDB --> StockDecision
+StockDecision -- No --> SearchOnline
+StockDecision -- Yes --> ReviewWarranty
+ReviewWarranty --> EvaluateEnergy
+EvaluateEnergy --> FinalDecision
+FinalDecision -- No --> CompareOptions
+FinalDecision -- Yes --> AddToCart
+
+AddToCart --> CheckoutProcess
+CheckoutProcess --> PaymentInput
+PaymentInput --> PaymentDecision
+PaymentDecision -- Failed --> PaymentInput
+PaymentDecision -- Approved --> GenerateOrder
+GenerateOrder --> OrderDB
+GenerateOrder --> ArrangeDelivery
+ArrangeDelivery --> End
+End --> Exit

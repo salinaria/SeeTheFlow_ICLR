@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Presentation Request Received])
+End([Presentation Closed])
+Empty([ ])
+
+Archive[(Presentation Repository)]
+FeedbackDB[(Feedback Database)]
+
+Start --> A1
+
+subgraph Preparation Phase
+    A1[Clarify presentation objectives with stakeholders]
+    A2[/Collect audience and context information/]
+    A3{Objectives clearly defined?}
+    A4[Refine scope and success criteria]
+    A5[[Develop presentation outline]] 
+end
+
+subgraph Content Development
+    B1[Create compelling slide content]
+    B2[/Gather data, visuals, and references/]
+    B3[(Research Data Sources)]
+    B4{Content aligned with objectives?}
+    B5[Revise messaging and visuals]
+    B6[[Design visual slide deck]]
+end
+
+subgraph Delivery and Follow Up
+    C1[Rehearse delivery and timing]
+    C2{Ready for live delivery?}
+    C3[Deliver business presentation]
+    C4[/Collect audience questions and feedback/]
+    C5{Follow up required?}
+    C6[Send summary and action items]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A5
+A3 -- Yes --> A5
+A5 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B6
+B4 -- Yes --> B6
+
+B6 --> C1
+C1 --> C2
+C2 -- Not Yet --> C1
+C2 -- Yes --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> End
+C6 --> FeedbackDB
+C4 --> Archive
+Archive --> End
+FeedbackDB --> Empty
+Empty --> End

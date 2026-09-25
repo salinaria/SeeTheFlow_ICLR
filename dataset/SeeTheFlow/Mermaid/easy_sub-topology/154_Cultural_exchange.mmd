@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+GlobalPolicy[/GlobalPolicy/]
+FeedbackLoop([FeedbackLoop])
+
+Start --> Proposal
+GlobalPolicy -- Influences --> Proposal
+
+Proposal[/Proposal/]
+Review{Review}
+Archive <-->|e| Proposal
+
+subgraph Planning Phase
+    PartnerSearch[PartnerSearch]
+    PartnerAgreement[[PartnerAgreement]]
+    BudgetPlan[BudgetPlan]
+    RiskAssess{RiskAssess}
+    SchedulePlan[SchedulePlan]
+end
+
+subgraph Preparation Phase
+    ParticipantSelect[ParticipantSelect]
+    OrientationSession[OrientationSession]
+    VisaProcess[/VisaProcess/]
+    LogisticsArrange[LogisticsArrange]
+end
+
+subgraph Exchange Implementation
+    OpeningEvent[OpeningEvent]
+    CulturalActivities[CulturalActivities]
+    MonitorProgress[[MonitorProgress]]
+    IssueCheck{IssueCheck}
+    ConflictResolution[ConflictResolution]
+end
+
+Proposal --> Review
+Review -- Approved --> PartnerSearch
+Review -- Rejected --> End
+
+PartnerSearch --> PartnerAgreement
+PartnerAgreement --> BudgetPlan
+BudgetPlan --> RiskAssess
+RiskAssess -- Yes --> SchedulePlan
+RiskAssess -- No --> Proposal
+
+SchedulePlan --> ParticipantSelect
+ParticipantSelect --> OrientationSession
+OrientationSession --> VisaProcess
+VisaProcess -- Documents ready --> LogisticsArrange
+LogisticsArrange --> OpeningEvent
+
+OpeningEvent --> CulturalActivities
+CulturalActivities --> MonitorProgress
+MonitorProgress --> IssueCheck
+IssueCheck -- Yes --> ConflictResolution
+IssueCheck -- No --> FeedbackCollection
+
+ConflictResolution --> MonitorProgress
+
+FeedbackCollection[/FeedbackCollection/]
+FeedbackCollection --> Archive
+FeedbackCollection --> ImpactAssess
+
+ImpactAssess[ImpactAssess]
+ImpactAssess -- Positive results --> End
+ImpactAssess -- Improvements needed --> Proposal
+
+End --> FeedbackLoop

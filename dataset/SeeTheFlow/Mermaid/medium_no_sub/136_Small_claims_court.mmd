@@ -1,0 +1,78 @@
+flowchart TD
+A([Start Small Claims Process])
+B[Assess the nature of the dispute]
+C{Is the claim within small claims limit?}
+D[Confirm court jurisdiction]
+E[Gather contracts, receipts, and evidence]
+F[Calculate total damages]
+G[/Prepare complaint form/]
+H[File claim with court clerk]
+I[/Pay filing fee/]
+J{Request fee waiver?}
+K[Submit fee waiver application]
+L{Fee waiver approved?}
+M[(Case Management System)]
+N[Clerk reviews submitted documents]
+O{Are documents complete?}
+P[Serve defendant with notice]
+Q{Was service successful?}
+R[/Defendant files response/]
+S{Did defendant respond on time?}
+T[[Conduct mediation session]]
+U{Was settlement reached?}
+V[Prepare for court hearing]
+W[Present case before judge]
+X{Judge rules in favor of plaintiff?}
+Y[(Judgment Registry)]
+Z[Notify parties of judgment]
+AA{Is an appeal filed?}
+AB[File notice of appeal]
+AC[[Initiate enforcement procedures]]
+AD[/Collect payment from defendant/]
+AE{Was payment received?}
+AF[Close case and archive records]
+AG([End of Process])
+AH([ ])
+
+A --> B
+B --> C
+C -- Yes --> D
+C -- No --> AG
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J -- Yes --> K
+J -- No --> N
+K --> L
+L -- Approved --> N
+L -- Denied --> I
+H --> M
+N --> O
+O -- Complete --> P
+O -- Incomplete --> G
+P --> Q
+Q -- Yes --> R
+Q -- No --> P
+R --> S
+S -- Yes --> T
+S -- No --> V
+T --> U
+U -- Settled --> AF
+U -- Not Settled --> V
+V --> W
+W --> X
+X -- Plaintiff Wins --> Y
+X -- Defendant Wins --> Z
+Y --> Z
+Z --> AA
+AA -- Yes --> AB
+AA -- No --> AC
+AB --> AH
+AC --> AD
+AD --> AE
+AE -- Paid --> AF
+AE -- Unpaid --> AC
+AF --> AG

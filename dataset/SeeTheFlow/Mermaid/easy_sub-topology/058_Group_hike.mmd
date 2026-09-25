@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+WeatherDB[(WeatherDB)]
+
+Start --> PlanKickoff
+PlanKickoff --> RouteSelect
+
+subgraph Planning Phase
+PlanKickoff[PlanKickoff]
+RouteSelect[RouteSelect]
+PermitCheck{PermitCheck}
+ApplyPermit[ApplyPermit]
+ConfirmPermit[/ConfirmPermit/]
+GearList[GearList]
+RiskPlan[[RiskPlan]]
+end
+
+RouteSelect --> PermitCheck
+PermitCheck -- Yes --> ApplyPermit
+PermitCheck -- No --> GearList
+ApplyPermit --> ConfirmPermit
+ConfirmPermit -- Approved --> GearList
+ConfirmPermit -- Rejected --> RouteSelect
+GearList --> RiskPlan
+
+RiskPlan --> WeatherReview
+
+subgraph Pre-Hike Coordination
+WeatherReview[WeatherReview]
+CheckWeather[/CheckWeather/]
+ParticipantBrief[ParticipantBrief]
+CollectRSVP[/CollectRSVP/]
+MedicalCheck{MedicalCheck}
+AdjustPlan[AdjustPlan]
+FinalizeHeadcount[FinalizeHeadcount]
+end
+
+WeatherReview --> CheckWeather
+CheckWeather --> WeatherDB
+WeatherDB -- Forecast data --> CheckWeather
+CheckWeather --> WeatherReview
+WeatherReview -- Severe weather --> RouteSelect
+WeatherReview -- Conditions acceptable --> ParticipantBrief
+ParticipantBrief --> CollectRSVP
+CollectRSVP --> MedicalCheck
+MedicalCheck -- Yes --> AdjustPlan
+MedicalCheck -- No --> FinalizeHeadcount
+AdjustPlan --> FinalizeHeadcount
+
+FinalizeHeadcount --> Transition
+Transition --> Arrival
+
+subgraph Hike Execution
+Arrival[Arrival]
+SafetyTalk[SafetyTalk]
+StartHike[[StartHike]]
+TrailDecision{TrailDecision}
+TakeBreak[TakeBreak]
+Emergency{Emergency}
+ProvideAid[ProvideAid]
+CallSupport[/CallSupport/]
+ResumeHike[ResumeHike]
+ReturnTrail[ReturnTrail]
+end
+
+Arrival --> SafetyTalk
+SafetyTalk --> StartHike
+StartHike --> TrailDecision
+TrailDecision -- Yes --> TakeBreak
+TrailDecision -- No --> ReturnTrail
+TakeBreak --> Emergency
+Emergency -- Yes --> ProvideAid
+ProvideAid --> CallSupport
+Emergency -- No --> ResumeHike
+CallSupport --> ReturnTrail
+ResumeHike --> TrailDecision
+ReturnTrail --> End

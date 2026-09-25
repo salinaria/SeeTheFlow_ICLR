@@ -1,0 +1,72 @@
+{
+  "index": 92,
+  "context": "Daily standup",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nS([Daily Standup Begins])\nA1[Prepare agenda and confirm participants]\nA2[Review sprint board]\nDB1[(Metrics Repository)]\nIO1[/Collect key updates from tracking tools/]\nP1[Team assembles in meeting space]\nSR1[[Facilitate daily standup routine]]\nP2[Each member shares progress, plans, and blockers]\nD1{Any blockers raised?}\nIO2[/Document blockers and impacted tasks/]\nP3[Assign owner for each blocker]\nD2{Requires escalation?}\nP4[Escalate issue to leadership]\nDB2[(Parking Lot Log)]\nD3{Within allocated time?}\nP5[Confirm next steps and commitments]\nIO3[/Share summarized action items with team/]\nE([Standup Concludes])\nTempty([ ])\n\nS -- Trigger --> A1\nA1 -- Agenda ready --> A2\nA2 --> DB1\nDB1 -- Metrics loaded --> IO1\nIO1 --> P1\nP1 -- Meeting started --> SR1\nSR1 --> P2\nP2 --> D1\nD1 -- Yes --> IO2\nD1 -- No --> D3\nIO2 --> P3\nP3 --> D2\nD2 -- Escalate --> P4\nD2 -- Log only --> DB2\nP4 --> DB2\nDB2 --> D3\nD3 -- Within time --> P5\nD3 -- Exceeds time --> DB2\nP5 --> IO3\nIO3 -- Summary shared --> E\nE --> Tempty",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Daily Standup Begins])\nCalendarDB[(Team Calendar Database)]\nEnd([Standup Concludes])\nEmptyEnd([ ])\n\nStart --> CalendarDB\nCalendarDB -->|Meeting time reached| PrepCheck\n\nsubgraph Preparation Phase\n    PrepCheck{All required participants available?}\n    SendReminder[/Send reminder notification/]\n    WaitParticipants[Wait for missing participants]\n    OpenBoard[[Open task board subroutine]]\n    ReviewAgenda[Review standup agenda and goals]\nend\n\nPrepCheck -- No --> SendReminder\nSendReminder --> WaitParticipants\nWaitParticipants -->|Participants joined| PrepCheck\nPrepCheck -- Yes --> OpenBoard\nOpenBoard --> ReviewAgenda\n\nReviewAgenda --> UpdatesStart\n\nsubgraph Team Updates Round\n    UpdatesStart[Begin round robin updates]\n    MemberUpdate[/Each member shares progress, plans, blockers/]\n    CaptureNotes[Document key updates]\n    BlockerCheck{Any blockers raised?}\n    LogBlocker[(Blocker Log Database)]\n    ContinueRound[Proceed to next member]\nend\n\nUpdatesStart --> MemberUpdate\nMemberUpdate --> CaptureNotes\nCaptureNotes --> BlockerCheck\nBlockerCheck -- Yes --> LogBlocker\nLogBlocker -->|Logged successfully| ContinueRound\nBlockerCheck -- No --> ContinueRound\nContinueRound -->|More members remaining| MemberUpdate\nContinueRound -->|All members done| ReviewBlockers\n\nsubgraph Alignment and Closure\n    ReviewBlockers[Review logged blockers]\n    AssignOwner{Owner assigned for each blocker?}\n    AssignAction[Assign action items]\n    ConfirmCommitments[/Confirm today's commitments/]\n    SummarizeMeeting[[Summarize decisions and next steps]]\nend\n\nReviewBlockers --> AssignOwner\nAssignOwner -- No --> AssignAction\nAssignAction --> AssignOwner\nAssignOwner -- Yes --> ConfirmCommitments\nConfirmCommitments --> SummarizeMeeting\nSummarizeMeeting -->|Meeting summary shared| End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Daily Standup Begins])\nB([ ])\nC[Team members join the meeting room or call]\nD[/Attendance sheet/]\nE{Is quorum met?}\nF[Wait for remaining members]\nG[Start time confirmed]\nH[[Facilitator opens session]]\nI[Review meeting agenda]\nJ[/Sprint board/]\nK[(Task Database)]\nL[Discuss progress since last standup]\nM[Progress Update]\nN{Any blockers reported?}\nO[Capture blocker details]\nP[/Blocker Log/]\nQ[[Assign follow-up actions]]\nR[Discuss today's priorities]\nS[Priority Alignment]\nT{Scope change required?}\nU[Escalate scope change]\nV[[Update sprint backlog]]\nW[(Sprint Backlog)]\nX[Summarize commitments]\nY[/Meeting notes/]\nZ{Time exceeded?}\nAA[Schedule follow-up discussion]\nAB[Confirm next standup time]\nAC([Standup Concludes])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> C\nE -- Yes --> G\nG --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> R\nO --> P\nP --> Q\nQ -- Assigned --> R\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> X\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AB\nAA --> AB\nAB --> AC",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 32,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Daily Standup Triggered])\nCalendar[/Calendar Reminder/]\nTeamDB[(Team Roster Database)]\nBoardDB[(Task Board Database)]\nEnd([Standup Completed])\nEmptyEnd([ ])\n\nStart --> Calendar\nCalendar -->|Notification sent| StartCheck{Team available?}\nStartCheck -- No --> Reschedule[Reschedule meeting]\nReschedule --> End\nStartCheck -- Yes --> LoadTeam[Retrieve team list]\nLoadTeam --> TeamDB\nTeamDB --> ConfirmQuorum{Quorum met?}\nConfirmQuorum -- No --> NotifyAbsence[Notify missing members]\nNotifyAbsence --> ProceedPartial[Proceed with available members]\nConfirmQuorum -- Yes --> ProceedPartial\n\nProceedPartial --> OpenMeeting\n\nsubgraph Preparation Phase\nOpenMeeting([Open virtual or physical room])\nSetTimer[Set 15 minute timebox]\nReviewBoard[[Load active sprint board]]\nFetchTasks[/Pull current tasks/]\nSyncBoard[Sync board state]\nCheckImpediments{Impediments logged?}\nLogStart[Record attendance]\nend\n\nOpenMeeting --> SetTimer\nSetTimer --> ReviewBoard\nReviewBoard --> FetchTasks\nFetchTasks --> BoardDB\nBoardDB --> SyncBoard\nSyncBoard --> CheckImpediments\nCheckImpediments -- Yes --> NoteExisting[Highlight existing blockers]\nCheckImpediments -- No --> ContinueFlow[Continue without blockers]\nNoteExisting --> LogStart\nContinueFlow --> LogStart\n\nsubgraph Team Updates\nMemberQueue[Create speaking order]\nMemberUpdate[[Each member shares update]]\nYesterday[Report yesterday progress]\nToday[Outline today plan]\nBlockers{Any new blockers?}\nCaptureBlocker[/Log new blocker/]\nUpdateBoard[Update task status]\nTimeCheck{Within timebox?}\nend\n\nLogStart --> MemberQueue\nMemberQueue --> MemberUpdate\nMemberUpdate --> Yesterday\nYesterday --> Today\nToday --> Blockers\nBlockers -- Yes --> CaptureBlocker\nBlockers -- No --> UpdateBoard\nCaptureBlocker --> UpdateBoard\nUpdateBoard --> TimeCheck\nTimeCheck -- Yes --> MemberQueue\nTimeCheck -- No --> Escalate[Park discussion offline]\n\nsubgraph Wrap Up\nSummarize[Summarize key points]\nAssignFollowup[[Assign follow up actions]]\nConfirmNext[Confirm next standup time]\nCloseMeeting([Close meeting])\nend\n\nEscalate --> Summarize\nTimeCheck -->|All members done| Summarize\nSummarize --> AssignFollowup\nAssignFollowup --> ConfirmNext\nConfirmNext --> CloseMeeting\nCloseMeeting --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nS1([Daily Standup Begins])\nA1[Prepare a focused agenda for the team]\nA2[Review sprint board]\nD1[/Collect latest progress metrics/]\nDB1[(Metrics Repository)]\nA3[Identify blockers from previous day]\nA4[Update personal task status]\nA5[Join virtual or physical meeting room]\nD2{Is quorum met?}\nA6[Confirm attendee availability]\nA7[Reschedule meeting]\nE1([ ])\nA8[Open the standup session]\nA9[Reiterate sprint goal and priorities]\nA10[Facilitate round robin updates]\nD3[/Developer update input/]\nD4[/QA update input/]\nD5[/Operations update input/]\nA11[Capture new risks and impediments]\nDB2[(Risk Log)]\nD6{Need deep dive discussion?}\nA12[Schedule follow up session]\nP1[[Deep Dive Review Subroutine]]\nD7[/Add topic to parking lot/]\nD8{Is time nearly exhausted?}\nA13[Adjust pace of discussion]\nA14[Encourage concise updates]\nA15[Review active impediments]\nA16[Assign owner to each blocker]\nD9{Owner confirmed?}\nA17[Escalate unresolved impediment]\nP2[[Escalation Procedure]]\nA18[Summarize key actions and owners]\nD10{All commitments clear?}\nA19[Close the meeting positively]\nS2([Standup Complete])\nD11[/Request quick feedback/]\nP3[[Continuous Improvement Routine]]\nA20[Archive meeting notes]\nDB3[(Standup Archive Database)]\n\nS1 --> A1\nA1 --> A2\nA2 --> D1\nD1 -- Store metrics --> DB1\nDB1 --> A3\nA3 --> A4\nA4 --> A5\nA5 --> D2\nD2 -- Yes --> A6\nD2 -- No --> A7\nA7 --> E1\nA6 --> A8\nA8 --> A9\nA9 --> A10\nA10 -- Collect input --> D3\nA10 -- Collect input --> D4\nA10 -- Collect input --> D5\nD3 --> A11\nD4 --> A11\nD5 --> A11\nA11 -- Log risk --> DB2\nDB2 --> D6\nD6 -- Yes --> A12\nD6 -- No --> D7\nA12 --> P1\nP1 --> D7\nD7 --> D8\nD8 -- Yes --> A13\nD8 -- No --> A15\nA13 --> A14\nA14 --> A15\nA15 --> A16\nA16 --> D9\nD9 -- Yes --> A18\nD9 -- No --> A17\nA17 --> P2\nP2 -- Escalated --> A18\nA18 --> D10\nD10 -- Yes --> A19\nD10 -- No --> A18\nA19 --> D11\nD11 --> P3\nP3 --> A20\nA20 -- Store notes --> DB3\nDB3 --> S2",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 45,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Daily Standup Trigger])\nB[(Team Task Board Database)]\nC[(Impediment Log Database)]\nD([Standup Completed])\nE([ ])\nF[/Calendar Reminder/]\nG[/Video Conference Link/]\n\nA -->|Scheduled time reached| F\nF --> G\nG --> H\n\n%% Preparation Phase\nsubgraph Preparation Phase\nH([Start Standup])\nI[Facilitator opens meeting room]\nJ{Are all core members present?}\nK[Wait briefly for late members]\nL[/Collect attendance status/]\nM[Review sprint goal]\nN[Display task board]\nO[[Sync Task Board Data]]\nP[Clarify meeting timebox]\nQ{Is quorum met?}\nR[Reschedule meeting]\nS([Abort Session])\n\nH --> I\nI --> L\nL --> J\nJ -- No --> K\nK --> Q\nQ -- No --> R\nR --> S\nQ -- Yes --> M\nJ -- Yes --> M\nM --> N\nN --> O\nO --> P\nend\n\nP --> T\n\n%% Team Updates Phase\nsubgraph Team Updates\nT[Invite first speaker]\nU{More team members to report?}\nV[/State yesterday progress/]\nW[/Describe today's plan/]\nX[/Raise blockers if any/]\nY{Any impediments raised?}\nZ[Log impediment]\nAA[(Impediment Log Database)]\nAB[Discuss quick clarifications]\nAC{Discussion exceeding timebox?}\nAD[Park topic for offline follow up]\nAE[Update task status]\nAF[[Update Board Entry]]\nAG[Confirm understanding]\nAH[Next speaker]\n\nT --> U\nU -- Yes --> V\nV --> W\nW --> X\nX --> Y\nY -- Yes --> Z\nZ --> AA\nY -- No --> AE\nZ --> AB\nAB --> AC\nAC -- Yes --> AD\nAC -- No --> AE\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> U\nU -- No --> AI\nend\n\n%% Closing Phase\nsubgraph Closing and Alignment\nAI[Review key impediments]\nAJ[Assign owners to blockers]\nAK{Any critical risks identified?}\nAL[Escalate to project manager]\nAM[[Create Follow Up Meeting]]\nAN[Summarize commitments clearly]\nAO[/Confirm next standup time/]\nAP[Capture meeting notes]\nAQ[(Team Task Board Database)]\nAR[Thank participants]\nAS([End Standup])\n\nAI --> AJ\nAJ --> AK\nAK -- Yes --> AL\nAL --> AM\nAK -- No --> AN\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nend\n\nAI -->|After last speaker| AI\nAS --> D\nD --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 48,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

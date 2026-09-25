@@ -1,0 +1,92 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+
+StudentDB[(StudentDB)]
+ScheduleDB[(ScheduleDB)]
+NotesDB[(NotesDB)]
+
+Start --> RequestForm[/RequestForm/]
+RequestForm --> ScheduleDB
+ScheduleDB --> CheckAvailability{CheckAvailability}
+
+CheckAvailability -- Yes --> ConfirmSlot[ConfirmSlot]
+CheckAvailability -- No --> ProposeNewTime[ProposeNewTime]
+
+ProposeNewTime --> ParentDecision{ParentDecision}
+ParentDecision -- Yes --> ConfirmSlot
+ParentDecision -- No --> End
+
+ConfirmSlot --> SendConfirmation[/SendConfirmation/]
+SendConfirmation --> Transition1
+Transition1 --> PreparationStart([PreparationStart])
+
+subgraph PreMeeting Preparation
+PrepReview[PrepReview]
+PrepBehavior[PrepBehavior]
+PrepCollect[/PrepCollect/]
+PrepNotes[PrepNotes]
+PrepConsult[[PrepConsult]]
+PrepNeedSupport{PrepNeedSupport}
+PrepInviteSupport[PrepInviteSupport]
+PrepFinalize[PrepFinalize]
+end
+
+PreparationStart --> PrepReview
+PrepReview --> StudentDB
+StudentDB --> PrepBehavior
+PrepBehavior --> PrepCollect
+PrepCollect --> PrepNotes
+PrepNotes --> PrepConsult
+PrepConsult --> PrepNeedSupport
+PrepNeedSupport -- Yes --> PrepInviteSupport
+PrepNeedSupport -- No --> PrepFinalize
+PrepInviteSupport --> PrepFinalize
+PrepFinalize --> MeetingStart([MeetingStart])
+
+subgraph Meeting Discussion
+GreetParent[GreetParent]
+ExplainProgress[ExplainProgress]
+ShareBehavior[ShareBehavior]
+ParentInput[/ParentInput/]
+ClarifyQuestions{ClarifyQuestions}
+AddressConcerns[AddressConcerns]
+ActionPlan[[ActionPlan]]
+AgreeGoals[AgreeGoals]
+DocumentNotes[/DocumentNotes/]
+end
+
+MeetingStart --> GreetParent
+GreetParent --> ExplainProgress
+ExplainProgress --> ShareBehavior
+ShareBehavior --> ParentInput
+ParentInput --> ClarifyQuestions
+ClarifyQuestions -- Yes --> AddressConcerns
+ClarifyQuestions -- No --> ActionPlan
+AddressConcerns --> ActionPlan
+ActionPlan --> AgreeGoals
+AgreeGoals --> DocumentNotes
+DocumentNotes --> NotesDB
+NotesDB --> FollowUpStart([FollowUpStart])
+
+subgraph PostMeeting Follow Up
+SendSummary[/SendSummary/]
+ImplementPlan[ImplementPlan]
+MonitorProgress[MonitorProgress]
+FollowUpCheck{FollowUpCheck}
+AdjustPlan[AdjustPlan]
+ScheduleNext[[ScheduleNext]]
+CloseProcess[CloseProcess]
+end
+
+FollowUpStart --> SendSummary
+SendSummary --> ImplementPlan
+ImplementPlan --> MonitorProgress
+MonitorProgress --> FollowUpCheck
+FollowUpCheck -- Yes --> CloseProcess
+FollowUpCheck -- No --> AdjustPlan
+AdjustPlan --> ScheduleNext
+ScheduleNext --> End
+CloseProcess --> End

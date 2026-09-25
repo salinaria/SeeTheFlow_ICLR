@@ -1,0 +1,61 @@
+flowchart TD
+A([Start Competition Day]) --> B[Open venue and unlock facilities]
+B --> C[/Athlete arrivals and check-in/]
+C --> D{Are credentials valid?}
+D -- Yes --> E[Issue access badges]
+D -- No --> F[Resolve registration issues]
+F --> C
+E --> G[(Registration Database)]
+G --> H[Assign heats and lanes]
+H --> I[/Publish heat sheets/]
+I --> J[Prepare pool and timing systems]
+J --> K{Is equipment inspection passed?}
+K -- Yes --> L[Confirm race schedule]
+K -- No --> M[Repair or recalibrate equipment]
+M --> J
+L --> N([ ])
+N --> O[Call first event to marshaling area]
+O --> P{All swimmers present?}
+P -- Yes --> Q[Escort swimmers to starting blocks]
+P -- No --> R[Announce missing athlete]
+R --> S{Grace period exceeded?}
+S -- No --> P
+S -- Yes --> T[Mark as DNS]
+Q --> U[[Start race procedure]]
+U --> V[Sound start signal]
+V --> W[/Capture race time data/]
+W --> X[(Timing System Database)]
+X --> Y{Any false start detected?}
+Y -- Yes --> Z[Disqualify offending swimmer]
+Z --> AA[/Notify officials and athlete/]
+AA --> AB[Update results system]
+Y -- No --> AC[Allow race to continue]
+AC --> AD[Monitor turns and finishes]
+AD --> AE[/Record final times/]
+AE --> AF[(Results Database)]
+AF --> AG{Record broken?}
+AG -- Yes --> AH[Validate record documentation]
+AH --> AI[[Submit record for approval]]
+AI --> AJ{Record approved?}
+AJ -- Yes --> AK[Announce new record]
+AJ -- No --> AL[Maintain existing record]
+AG -- No --> AM[Confirm official results]
+AK --> AN([ ])
+AL --> AN
+AM --> AN
+AN --> AO[Publish results to scoreboard]
+AO --> AP[/Distribute results to teams/]
+AP --> AQ{Protest filed?}
+AQ -- Yes --> AR[Review protest with jury]
+AR --> AS{Protest upheld?}
+AS -- Yes --> AT[Amend official results]
+AS -- No --> AU[Reject protest]
+AT --> AV[Update final standings]
+AU --> AV
+AQ -- No --> AV
+AV --> AW[[Conduct medal ceremony]]
+AW --> AX[Present medals and awards]
+AX --> AY[/Capture media and reports/]
+AY --> AZ[(Event Archive Database)]
+AZ --> BA[Close competition session]
+BA --> BB([End Competition Day])

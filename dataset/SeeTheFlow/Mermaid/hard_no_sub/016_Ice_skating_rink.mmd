@@ -1,0 +1,67 @@
+flowchart TD
+A([Stadiums]) --> B([ ])
+B --> C[Open facility for daily operations]
+C --> D[/Capture online and walk-in bookings/]
+D --> E{Ice slot available?}
+E -- Yes --> F[Reserve session]
+E -- No --> G[Offer alternative time slots]
+G --> D
+F --> H[/Process payment/]
+H --> I{Payment approved?}
+I -- Approved --> J[Issue digital ticket]
+I -- Declined --> K[Notify payment failure]
+K --> H
+J --> L[(Booking Database)]
+L --> M[Update rink schedule]
+M --> N[[Prepare ice surface]]
+N --> O[Inspect refrigeration system]
+O --> P{Temperature within range?}
+P -- Yes --> Q[Maintain ice quality]
+P -- No --> R[Adjust cooling parameters]
+R --> O
+Q --> S[Clean and resurface ice]
+S --> T([ ])
+T --> U[Open entry gates]
+U --> V[/Scan tickets at entrance/]
+V --> W{Valid ticket?}
+W -- Valid --> X[Allow rink access]
+W -- Invalid --> Y[Redirect to service desk]
+Y --> Z[[Resolve ticket issue]]
+Z --> V
+X --> AA[Provide skate rental]
+AA --> AB[/Collect rental details/]
+AB --> AC[(Rental Inventory DB)]
+AC --> AD{Skate size available?}
+AD -- Yes --> AE[Assign skates]
+AD -- No --> AF[Offer alternative size]
+AF --> AD
+AE --> AG[Collect safety waiver]
+AG --> AH{Waiver signed?}
+AH -- Yes --> AI[Grant rink entry]
+AH -- No --> AJ[Restrict participation]
+AI --> AK[Monitor skater activity]
+AK --> AL{Accident detected?}
+AL -- No --> AM[Continue supervision]
+AL -- Yes --> AN[[Initiate first aid protocol]]
+AN --> AO[/Record incident report/]
+AO --> AP[(Incident Log)]
+AM --> AQ{Session time ended?}
+AQ -- No --> AK
+AQ -- Yes --> AR[Announce session closure]
+AR --> AS[Guide skaters to exit]
+AS --> AT[Collect returned skates]
+AT --> AU{Equipment damaged?}
+AU -- No --> AV[Sanitize and store equipment]
+AU -- Yes --> AW[Send skates for repair]
+AW --> AX[(Maintenance Records)]
+AV --> AY[Update rental inventory]
+AY --> AZ[Close daily transactions]
+AZ --> BA[/Generate financial report/]
+BA --> BB[(Accounting System)]
+BB --> BC[Review operational metrics]
+BC --> BD{Maintenance required?}
+BD -- Yes --> BE[[Schedule maintenance team]]
+BD -- No --> BF[Confirm readiness for next day]
+BE --> BG[Perform equipment servicing]
+BG --> BF
+BF --> BH([Stadiums])

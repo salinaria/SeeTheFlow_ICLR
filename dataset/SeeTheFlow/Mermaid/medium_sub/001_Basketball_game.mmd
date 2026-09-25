@@ -1,0 +1,93 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+StatsDB[(Game Statistics Database)]
+RefSystem[[Instant Replay Review]]
+TicketSystem[[Ticket Validation Service]]
+
+Start --> GateOpen
+GateOpen --> TicketCheck
+TicketCheck -- Valid --> EntryAllowed
+TicketCheck -- Invalid --> DenyEntry
+DenyEntry --> End
+EntryAllowed --> Transition
+Transition --> WarmupStart
+StatsDB --> PostGameReport
+PostGameReport --> End
+
+subgraph Pre_Game_Preparation
+GateOpen[Open arena gates and prepare facilities]
+TicketCheck[/Scan spectator tickets/]
+EntryAllowed[Allow fan entry to seating areas]
+DenyEntry[Reject invalid ticket holders]
+WarmupStart[Teams begin coordinated warm up drills]
+RosterConfirm[Confirm official team rosters]
+EquipmentCheck[Inspect balls, hoops, and shot clocks]
+RefBriefing[Officials review rules and assignments]
+NationalAnthem[Perform national anthem ceremony]
+TipOffReady{Are both teams ready for tip off?}
+end
+
+WarmupStart --> RosterConfirm
+RosterConfirm --> EquipmentCheck
+EquipmentCheck --> RefBriefing
+RefBriefing --> NationalAnthem
+NationalAnthem --> TipOffReady
+TipOffReady -- Yes --> TipOff
+TipOffReady -- No --> WarmupStart
+
+subgraph Game_Play
+TipOff[Execute opening tip off]
+Possession{Which team gains possession?}
+OffensePlay[Run offensive strategy]
+DefenseSetup[Set up defensive formation]
+ShotAttempt[Player attempts a field goal]
+ScoreUpdate[/Update scoreboard points/]
+MissedShot[Rebound after missed attempt]
+FoulCheck{Foul committed?}
+FreeThrows[Conduct free throw attempts]
+TimeoutCall[Coach calls timeout]
+QuarterEnd{Quarter time expired?}
+OvertimeCheck{Is the game tied?}
+end
+
+TipOff --> Possession
+Possession -- Home --> OffensePlay
+Possession -- Away --> OffensePlay
+OffensePlay --> DefenseSetup
+DefenseSetup --> ShotAttempt
+ShotAttempt -- Scored --> ScoreUpdate
+ShotAttempt -- Missed --> MissedShot
+MissedShot --> Possession
+ScoreUpdate --> FoulCheck
+FoulCheck -- Yes --> FreeThrows
+FoulCheck -- No --> QuarterEnd
+FreeThrows --> ScoreUpdate
+QuarterEnd -- No --> Possession
+QuarterEnd -- Yes --> OvertimeCheck
+OvertimeCheck -- Yes --> TipOff
+OvertimeCheck -- No --> FinalBuzzer
+
+subgraph Post_Game_Process
+FinalBuzzer[Sound final buzzer]
+Handshake[Teams display sportsmanship handshake]
+StatCollection[/Collect detailed player statistics/]
+DataStorage[Store results in database]
+PostGameReport[Generate performance analytics report]
+PressConference[Conduct media press conference]
+end
+
+FinalBuzzer --> Handshake
+Handshake --> StatCollection
+StatCollection --> DataStorage
+DataStorage -- Save --> StatsDB
+StatsDB -- Retrieve --> PostGameReport
+PostGameReport --> PressConference
+PressConference --> End
+
+FoulCheck -- Disputed --> RefSystem
+RefSystem -- Decision --> ScoreUpdate
+TicketCheck -- System Check --> TicketSystem
+TicketSystem -- Response --> EntryAllowed

@@ -1,0 +1,72 @@
+{
+  "index": 131,
+  "context": "License renewal",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([License Holder Initiates Renewal])\n    B[Access renewal portal and review requirements]\n    C[/Enter updated personal and license information/]\n    D{Is all required data provided?}\n    E[Display missing information notice]\n    F[/Upload supporting documents/]\n    G[(Document Repository)]\n    H{Are documents valid and complete?}\n    I[Notify applicant to correct documents]\n    J[[Compliance Verification]]\n    K{Compliance approved?}\n    L[Calculate renewal fees]\n    M[/Present payment options/]\n    N{Payment successful?}\n    O[(Payment Records)]\n    P[[Issue Renewed License]]\n    Q[/Send confirmation and digital license/]\n    R([Renewal Completed])\n    S([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> C\n    D -- Yes --> F\n    F --> G\n    G --> H\n    H -- No --> I\n    I --> F\n    H -- Yes --> J\n    J --> K\n    K -- Rejected --> E\n    K -- Approved --> L\n    L --> M\n    M --> N\n    N -- No --> M\n    N -- Yes --> O\n    O --> P\n    P --> Q\n    Q -- Confirmation sent --> R\n    R --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start License Renewal])\nEnd([License Active])\nVoid([ ])\nLicenseDB[(License Database)]\n\nStart --> CheckEligibility\n\nCheckEligibility{Is license eligible for renewal?}\nCheckEligibility -- No --> NotifyIneligible\nCheckEligibility -- Yes --> CreateApplication\n\nNotifyIneligible[/Send ineligibility notice/]\nNotifyIneligible --> End\n\nsubgraph Application_Submission [Application Submission Phase]\nCreateApplication[Create renewal application]\nUploadDocs[/Upload required documents/]\nValidateDocs{Are documents complete?}\nSaveDraft[[Save application draft]]\nSubmitApp[Submit renewal request]\nIncompleteNotice[/Request missing information/]\nend\n\nCreateApplication --> UploadDocs\nUploadDocs --> ValidateDocs\nValidateDocs -- No --> IncompleteNotice\nIncompleteNotice --> SaveDraft\nSaveDraft --> UploadDocs\nValidateDocs -- Yes --> SubmitApp\nSubmitApp --> RecordApplication\n\nRecordApplication[Record application in system]\nRecordApplication --> LicenseDB\n\nsubgraph Review_and_Verification [Review and Verification Phase]\nAssignOfficer[Assign reviewing officer]\nReviewDetails[Review application details]\nBackgroundCheck[[Run compliance verification]]\nComplianceOK{Compliance verified?}\nRequestClarification[/Request clarification from applicant/]\nend\n\nRecordApplication --> AssignOfficer\nAssignOfficer --> ReviewDetails\nReviewDetails --> BackgroundCheck\nBackgroundCheck --> ComplianceOK\nComplianceOK -- No --> RequestClarification\nRequestClarification --> ReviewDetails\nComplianceOK -- Yes --> FeeAssessment\n\nsubgraph Payment_and_Issuance [Payment and Issuance Phase]\nFeeAssessment[Calculate renewal fees]\nSendInvoice[/Issue payment invoice/]\nPaymentReceived{Payment confirmed?}\nGenerateLicense[[Generate renewed license]]\nUpdateStatus[Update license status to active]\nSendConfirmation[/Send renewal confirmation/]\nend\n\nFeeAssessment --> SendInvoice\nSendInvoice --> PaymentReceived\nPaymentReceived -- No --> Void\nPaymentReceived -- Yes --> GenerateLicense\nGenerateLicense --> UpdateStatus\nUpdateStatus --> LicenseDB\nUpdateStatus --> SendConfirmation\nSendConfirmation --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start])\nB[Receive renewal notification from licensing system]\nC[/Applicant submits renewal application online/]\nD[Validate submission completeness]\nE{Application complete?}\nF[/Request missing information from applicant/]\nG[Update application record]\nH[(License Database)]\nI[Check outstanding fees]\nJ{Fees paid?}\nK[/Notify applicant of pending fees/]\nL[Record payment transaction]\nM[(Payment Database)]\nN[Verify continuing education credits]\nO{Credits sufficient?}\nP[/Inform applicant of credit deficiency/]\nQ[Schedule compliance review]\nR[[Conduct compliance audit]]\nS{Compliance passed?}\nT[Issue corrective action notice]\nU[Receive corrective action evidence]\nV[[Review corrective evidence]]\nW{Risk assessment required?}\nX[[Perform risk assessment]]\nY{Risk acceptable?}\nZ[Approve license renewal]\nAA[/Generate renewed license document/]\nAB[(Document Repository)]\nAC[Send renewal confirmation to applicant]\nAD([End])\nAE([ ])\nAF[Archive previous license version]\nAG[(Audit Log Database)]\nAH[Close renewal case in system]\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> AE\nAE --> C\nE -- Yes --> G\nG --> H\nG --> I\nI --> J\nJ -- No --> K\nK --> AE\nAE --> C\nJ -- Yes --> L\nL --> M\nL --> N\nN --> O\nO -- No --> P\nP --> AE\nAE --> C\nO -- Yes --> Q\nQ --> R\nR --> S\nS -- No --> T\nT --> U\nU --> V\nV --> S\nS -- Yes --> W\nW -- Yes --> X\nX --> Y\nY -- No --> T\nY -- Yes --> Z\nW -- No --> Z\nZ --> AA\nAA --> AB\nAA --> AF\nAF --> AG\nZ --> AC\nAC --> AH\nAH --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([License Renewal Triggered])\nEnd([Renewal Completed])\nAbort([ ])\nLicenseDB[(License Database)]\nPaymentDB[(Payment Records)]\nAuditLog[(Audit Log Storage)]\n\nStart --> CheckEligibility\n\nsubgraph Application Preparation\n    CheckEligibility[Verify license eligibility status]\n    EligibilityValid{Is license eligible for renewal?}\n    NotifyIneligible[/Send ineligibility notification/]\n    CreateApplication[Create renewal application record]\n    CollectDocuments[/Applicant uploads required documents/]\n    DocumentChecklist[Validate document completeness]\n    DocsComplete{All required documents provided?}\n    SaveDraft[Save application draft]\nend\n\nCheckEligibility --> EligibilityValid\nEligibilityValid -- No --> NotifyIneligible\nNotifyIneligible --> Abort\nEligibilityValid -- Yes --> CreateApplication\nCreateApplication --> CollectDocuments\nCollectDocuments --> DocumentChecklist\nDocumentChecklist --> DocsComplete\nDocsComplete -- No --> SaveDraft\nSaveDraft --> CollectDocuments\nDocsComplete -- Yes --> SubmitApplication\n\nsubgraph Review and Verification\n    SubmitApplication[Submit renewal request]\n    LogSubmission[[Register submission in tracking system]]\n    AssignOfficer[Assign review officer]\n    BackgroundCheck[[Run compliance and background checks]]\n    ComplianceClear{Compliance check passed?}\n    RequestClarification[/Request additional clarification/]\n    ReceiveClarification[/Receive applicant response/]\n    FinalReview[Perform final review assessment]\n    ApprovalDecision{Approve renewal?}\nend\n\nSubmitApplication --> LogSubmission\nLogSubmission --> AssignOfficer\nAssignOfficer --> BackgroundCheck\nBackgroundCheck --> ComplianceClear\nComplianceClear -- No --> RequestClarification\nRequestClarification --> ReceiveClarification\nReceiveClarification --> FinalReview\nComplianceClear -- Yes --> FinalReview\nFinalReview --> ApprovalDecision\n\nsubgraph Payment and Issuance\n    GenerateInvoice[Generate renewal invoice]\n    SendInvoice[/Send payment instructions/]\n    ReceivePayment[/Receive renewal fee payment/]\n    PaymentConfirmed{Payment confirmed?}\n    IssueLicense[[Issue renewed license certificate]]\n    UpdateRegistry[Update license registry]\n    SendConfirmation[/Send renewal confirmation notice/]\nend\n\nApprovalDecision -- No --> NotifyIneligible\nApprovalDecision -- Yes --> GenerateInvoice\nGenerateInvoice --> SendInvoice\nSendInvoice --> ReceivePayment\nReceivePayment --> PaymentConfirmed\nPaymentConfirmed -- No --> SendInvoice\nPaymentConfirmed -- Yes --> IssueLicense\nIssueLicense --> UpdateRegistry\nUpdateRegistry --> LicenseDB\nReceivePayment --> PaymentDB\nIssueLicense --> SendConfirmation\nSendConfirmation --> End\n\nLogSubmission --> AuditLog\nFinalReview --> AuditLog\nUpdateRegistry --> AuditLog",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 35,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([License Renewal Start])\n    B[Receive renewal reminder notification]\n    C{Is license eligible for renewal?}\n    D[Notify applicant of ineligibility]\n    E([ ])\n    F[Access online renewal portal]\n    G[/Enter login credentials/]\n    H{Authentication successful?}\n    I[/Complete multi-factor authentication/]\n    J{MFA verified?}\n    K[Display user dashboard]\n    L[Select renewal application]\n    M[/Review renewal requirements and checklist/]\n    N[/Upload required documents/]\n    O{Are all documents complete?}\n    P[Save application as draft]\n    Q[/Submit renewal application/]\n    R[/Pay renewal fee/]\n    S{Payment processed successfully?}\n    T[Generate payment invoice]\n    U[(Payment Records Database)]\n    V[[Conduct compliance review]]\n    W{Is compliance review approved?}\n    X[[Request technical inspection]]\n    Y[/Schedule inspection appointment/]\n    Z{Did inspection pass?}\n    AA[(Inspection Records Database)]\n    AB[Calculate outstanding penalties]\n    AC{Are there outstanding dues?}\n    AD[/Notify applicant of outstanding dues/]\n    AE[/Receive outstanding payment/]\n    AF[(Financial Records Database)]\n    AG[Issue renewed license]\n    AH[(License Registry Database)]\n    AI[/Send digital renewal certificate/]\n    AJ[Archive renewal case]\n    AK[/Send satisfaction survey/]\n    AL([License Renewal Completed])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    D --> E\n    E --> AL\n    C -- Yes --> F\n    F --> G\n    G --> H\n    H -- No --> G\n    H -- Yes --> I\n    I --> J\n    J -- No --> I\n    J -- Yes --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O -- No --> P\n    P --> N\n    O -- Yes --> Q\n    Q --> R\n    R --> S\n    S -- No --> R\n    S -- Yes --> T\n    T --> U\n    U --> V\n    V --> W\n    W -- No --> AB\n    W -- Yes --> X\n    X --> Y\n    Y --> Z\n    Z -- No --> X\n    Z -- Yes --> AA\n    AA --> AB\n    AB --> AC\n    AC -- Yes --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AC -- No --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 45,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([License Renewal Triggered])\nEnd([Renewal Process Closed])\nArchiveDB[(License Archive Database)]\nNotificationSystem[[Notification Service]]\nPaymentGateway[[Payment Gateway]]\nAuditLog[(Audit Log Database)]\nExitEmpty([ ])\n\nStart --> A1\n\nsubgraph Applicant Interaction\nA1[/Access renewal portal/]\nA2[Enter license number]\nA3[System retrieves license record]\nA4[(License Records Database)]\nA5{Is license eligible for renewal?}\nA6[Display ineligibility reason]\nA7([End Session])\nA8[Show renewal application form]\nA9[Applicant updates personal details]\nA10[Upload supporting documents]\nA11{All mandatory fields completed?}\nA12[Prompt user to complete missing data]\nA13[Submit renewal request]\nend\n\nsubgraph Administrative Review\nB1[[Validate submitted information]]\nB2{Are documents authentic?}\nB3[Request additional clarification]\nB4[/Send clarification request/]\nB5{Response received on time?}\nB6[Mark application as incomplete]\nB7[Forward application to reviewer]\nB8[[Conduct compliance assessment]]\nB9{Compliance issues found?}\nB10[Prepare rejection notice]\nB11[Approve renewal request]\nB12[(Compliance Rules Database)]\nend\n\nsubgraph Payment and Issuance\nC1[/Generate renewal invoice/]\nC2[Applicant reviews fees]\nC3{Payment successful?}\nC4[Notify payment failure]\nC5[[Process payment transaction]]\nC6[Generate renewed license document]\nC7[(License Generation System)]\nC8[/Send renewed license to applicant/]\nC9[Update license status to active]\nC10[(Financial Records Database)]\nend\n\n%% Flow Connections with Labels\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA3 --> A5\nA5 -- No --> A6\nA6 --> A7\nA5 -- Yes --> A8\nA8 --> A9\nA9 --> A10\nA10 --> A11\nA11 -- No --> A12\nA12 --> A9\nA11 -- Yes --> A13\nA13 --> B1\n\nB1 --> B12\nB1 --> B2\nB2 -- No --> B3\nB3 --> B4\nB4 --> NotificationSystem\nNotificationSystem -- Request sent --> B5\nB5 -- No --> B6\nB6 --> End\nB5 -- Yes --> B7\nB2 -- Yes --> B7\nB7 --> B8\nB8 --> B9\nB9 -- Yes --> B10\nB10 --> NotificationSystem\nB10 --> End\nB9 -- No --> B11\nB11 --> C1\n\nC1 --> C2\nC2 --> C5\nC5 --> PaymentGateway\nPaymentGateway --> C3\nC3 -- No --> C4\nC4 --> NotificationSystem\nC4 --> C2\nC3 -- Yes --> C6\nC6 --> C7\nC6 --> C9\nC9 --> ArchiveDB\nC6 --> C8\nC8 --> NotificationSystem\nC5 --> C10\nC10 --> AuditLog\nC9 --> End\n\nEnd --> ExitEmpty",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 49,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

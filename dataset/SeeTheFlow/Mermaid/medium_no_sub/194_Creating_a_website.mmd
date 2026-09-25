@@ -1,0 +1,87 @@
+flowchart TD
+
+A([Project Initiation])
+B[Define website vision and measurable goals]
+C[/Gather stakeholder requirements/]
+D{Are requirements clear and approved?}
+E[Conduct discovery workshops]
+F[Create project scope document]
+G{Scope approved?}
+H[Revise scope and clarify constraints]
+I[Select technology stack]
+J{Custom build or CMS?}
+K[Configure CMS platform]
+L[Set up custom development environment]
+M[(Project Repository)]
+N[Design information architecture]
+O[Create wireframes for key pages]
+P{Wireframes approved?}
+Q[Refine layouts based on feedback]
+R[Produce high fidelity UI design]
+S[/Collect brand assets and content/]
+T{Design approved?}
+U[Adjust visual elements and branding]
+V[[Develop frontend components]] 
+W[[Implement backend logic]]
+X[(Application Database)]
+Y[/Integrate APIs and third party services/]
+Z{All features implemented?}
+AA[Perform functional testing]
+AB{Bugs detected?}
+AC[Fix defects and refactor code]
+AD[/Conduct user acceptance testing/]
+AE{Client approval received?}
+AF[Prepare hosting environment]
+AG[Deploy to production server]
+AH{Deployment successful?}
+AI[Rollback and resolve deployment issues]
+AJ[Monitor performance and security]
+AK([Website Live])
+AL([ ])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> C
+D -- Yes --> F
+F --> G
+G -- No --> H
+H --> F
+G -- Yes --> I
+I --> J
+J -- CMS --> K
+J -- Custom --> L
+K --> M
+L --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+Q --> O
+P -- Yes --> R
+R --> S
+S --> T
+T -- No --> U
+U --> R
+T -- Yes --> V
+V --> W
+W --> X
+W --> Y
+Y --> Z
+Z -- No --> V
+Z -- Yes --> AA
+AA --> AB
+AB -- Yes --> AC
+AC --> AA
+AB -- No --> AD
+AD --> AE
+AE -- No --> V
+AE -- Yes --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AI
+AI --> AG
+AH -- Yes --> AJ
+AJ --> AK
+AK --> AL

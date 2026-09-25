@@ -1,0 +1,79 @@
+flowchart TD
+
+A([A])
+B([B])
+C[C]
+D[/D/]
+E[(E)]
+F{F}
+G[G]
+H[/H/]
+I[[I]]
+J{J}
+K[K]
+L([L])
+M[M]
+N{N}
+O[/O/]
+P[P]
+Q[(Q)]
+R[[R]]
+S[S]
+T[/T/]
+U{U}
+V[[V]]
+W{W}
+X[X]
+Y[Y]
+Z[/Z/]
+AA[[AA]]
+AB[(AB)]
+AC[AC]
+AD[/AD/]
+AE[AE]
+AF{AF}
+AG[/AG/]
+AH[[AH]]
+AI[AI]
+AJ([AJ])
+
+A --> B
+B --> C
+C --> D -- Request data --> E
+D --> F
+F -- No --> G
+G --> H
+H --> I -- Authenticate -->
+I --> J
+J -- No --> G
+J -- Yes --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> R
+P --> Q -- Store room -->
+Q --> R
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+U -- No --> Y
+V --> W
+W -- Violation --> X
+W -- Clean --> Y
+X --> S
+Y --> Z
+Z --> AA -- Send payload -->
+AA --> AB -- Persist message -->
+AA --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> T
+AG --> AH
+AH --> AI
+AI --> S
+S --> AJ -- User exits -->

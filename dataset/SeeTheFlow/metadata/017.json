@@ -1,0 +1,72 @@
+{
+  "index": 17,
+  "context": "Rock climbing",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    ST([Start Rock Climbing Journey])\n    TR1([ ])\n    A1[Assess personal fitness and experience level]\n    D1{Is climber medically fit?}\n    A2[Consult healthcare professional]\n    DB1[(Medical Records)]\n    A3[Select climbing type: indoor, outdoor, bouldering]\n    IO1[/Review weather and route information/]\n    D2{Weather and conditions safe?}\n    A4[Reserve gym slot or obtain permits]\n    DB2[(Route Database)]\n    SR1[[Conduct safety briefing and partner check]]\n    A5[Inspect harness, ropes, carabiners]\n    D3{Equipment in good condition?}\n    A6[Replace or repair faulty gear]\n    A7[Warm up and stretch major muscle groups]\n    A8[Begin ascent following planned route]\n    D4{Reach anchor or top safely?}\n    A9[Execute controlled descent or rappel]\n    A10[Log climb details and performance notes]\n    END([End Climbing Session])\n\n    ST --> TR1\n    TR1 --> A1\n    A1 --> D1\n    D1 -- No --> A2\n    A2 --> DB1\n    DB1 -- Updated --> D1\n    D1 -- Yes --> A3\n    A3 --> IO1\n    IO1 --> D2\n    D2 -- Switch to indoor --> A4\n    D2 -- Yes --> A4\n    A4 --> DB2\n    DB2 -- Route Selected --> SR1\n    SR1 --> A5\n    A5 --> D3\n    D3 -- No --> A6\n    A6 -- Reinspect --> A5\n    D3 -- Yes --> A7\n    A7 --> A8\n    A8 --> D4\n    D4 -- Controlled Descent --> A9\n    D4 -- Yes --> A9\n    A9 --> A10\n    A10 --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n    Start([Stadiums])\n    End([Stadiums])\n    Transition([ ])\n    LogDB[(Climb Log Database)]\n\n    Start -->|Initiate session| A1\n    A3 -->|Conditions unsafe| End\n    C5 -->|Route completed| D1\n    D3 -->|Stored| End\n\n    subgraph Preparation Phase\n        A1[Assess climbing objectives and personal readiness]\n        A2[/Check weather and route conditions/]\n        A3{Safe to proceed?}\n        A4[Select climbing gear]\n        A5[[Inspect and fit equipment properly]]\n    end\n\n    subgraph Approach and Setup\n        B1[Travel to climbing site]\n        B2[Approach route base]\n        B3{Lead or Top-rope?}\n        B4[Build anchor system]\n        B5[[Tie-in and safety check]]\n    end\n\n    subgraph Climbing Execution\n        C1[Begin ascent]\n        C2[/Monitor grip and footholds/]\n        C3{Fatigue or risk detected?}\n        C4[Execute controlled descent]\n        C5[Reach summit or anchor]\n        C6[Communicate with belayer]\n    end\n\n    subgraph Post-Climb Review\n        D1[Descend and clear route]\n        D2[/Record climb details/]\n        D3[[Analyze performance and lessons learned]]\n    end\n\n    A1 --> A2\n    A2 --> A3\n    A3 -->|Yes| A4\n    A4 --> A5\n    A5 -->|Gear secured| B1\n\n    B1 --> B2\n    B2 --> B3\n    B3 -->|Lead| B4\n    B3 -->|Top-rope| B5\n    B4 --> B5\n    B5 -->|Safety confirmed| C1\n\n    C1 --> C2\n    C2 --> C3\n    C3 -->|Yes| C4\n    C3 -->|No| C5\n    C4 --> Transition\n    Transition --> D1\n    C5 -->|Stable stance| C6\n    C6 --> D1\n\n    D1 --> D2\n    D2 --> LogDB\n    LogDB --> D3\n    D3 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Climbing Journey])\nB[/Collect climber profile and goals/]\nC[Assess physical fitness and experience]\nD{Is climber medically fit?}\nE[Obtain medical clearance]\nF[(Medical Records)]\nG[Select climbing discipline]\nH{Indoor or Outdoor?}\nI[Choose climbing gym]\nJ[Research outdoor crag]\nK[/Check weather forecast/]\nL{Weather safe?}\nM[Reschedule climbing day]\nN[Inspect climbing gear thoroughly]\nO[(Gear Inventory)]\nP{Gear in good condition?}\nQ[Replace or repair equipment]\nR[[Conduct safety briefing]]\nS[Warm up and stretch muscles]\nT{Belay partner assigned?}\nU[Assign certified belayer]\nV[Put on harness and helmet]\nW[/Tie proper climbing knot/]\nX{Knot secure?}\nY[Retie knot correctly]\nZ[Begin climbing route]\nAA{Reach next anchor?}\nAB[Clip quickdraw and rope]\nAC[Continue ascent carefully]\nAD{Reached top?}\nAE[Secure anchor and prepare descent]\nAF[Lower climber safely]\nAG[Log climb performance]\nAH[(Climb Log Database)]\nAI([Climb Completed])\nAJ([ ])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nF --> G\nD -- Yes --> G\nG --> H\nH -- Indoor --> I\nH -- Outdoor --> J\nJ --> K\nK --> L\nL -- No --> M\nM --> AJ\nL -- Yes --> N\nI --> N\nN --> O\nO --> P\nP -- No --> Q\nQ --> N\nP -- Yes --> R\nR --> S\nS --> T\nT -- No --> U\nU --> V\nT -- Yes --> V\nV --> W\nW --> X\nX -- No --> Y\nY --> W\nX -- Yes --> Z\nZ --> AA\nAA -- Yes --> AB\nAB --> AC\nAA -- No --> AC\nAC --> AD\nAD -- No --> AA\nAD -- Yes --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 43,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Climbing Journey])\nEnd([Climb Completed])\nTransition1([ ])\nLogDB[(Climbing Log Database)]\n\nStart --> A1\nA5 -- Approved --> B1\nA5 -- Not suitable --> A2\nB4 -- Yes --> B5\nB4 -- No --> B6\nC3 -- Correct --> C4\nC3 -- Incorrect --> C2\nC6 -- Secure --> C7\nC6 -- Unsafe --> C5\nD3 -- Yes --> D4\nD3 -- No --> D5\nD6 -- Success --> D7\nD6 -- Fall --> D8\nD8 --> C5\nD7 --> E1\nE3 -- Logged --> End\nE3 -- Retry planned --> A1\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB5 --> C1\nB6 --> C1\nC1 --> C2\nC2 --> C3\nC4 --> C5\nC5 --> C6\nC7 --> D1\nD1 --> D2\nD2 --> D3\nD4 --> D6\nD5 --> D6\nD7 --> Transition1\nTransition1 --> E1\nE1 --> E2\nE2 --> E3\nE3 --> LogDB\n\nsubgraph Preparation Phase\nA1[Research climbing styles and locations]\nA2[Select indoor gym or outdoor crag]\nA3[/Review weather and access conditions/]\nA4[Assess personal fitness level]\nA5{Is the route appropriate for skill level?}\nend\n\nsubgraph Gear and Safety Setup\nB1[Gather essential climbing equipment]\nB2[/Inspect harness, rope, and hardware/]\nB3[[Tie-in and partner safety check]]\nB4{Is all equipment functioning properly?}\nB5[Proceed with selected protection system]\nB6[Replace or repair faulty gear]\nend\n\nsubgraph Climbing Execution\nC1[Approach the base of the route]\nC2[Plan sequence of hand and foot movements]\nC3{Body position balanced?}\nC4[Adjust stance and grip technique]\nC5[Clip quickdraws or place protection]\nC6{Protection secure?}\nC7[Continue upward progression]\nD1[Maintain steady breathing and focus]\nD2[Communicate with belayer clearly]\nD3{Reached crux section?}\nD4[Apply advanced movement techniques]\nD5[Climb using efficient basic technique]\nD6{Reached anchor or top?}\nD7[Secure anchor and call off belay]\nD8[Fall and rely on belay system]\nend\n\nsubgraph Post Climb Activities\nE1[Lower safely to the ground]\nE2[/Record performance notes and feedback/]\nE3[[Analyze performance and recovery needs]]\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 40,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Stadiums])\n    T1([ ])\n    A1[Research climbing styles and locations]\n    A2[Select climbing discipline]\n    D1{Experience level sufficient?}\n    A3[Attend introductory course]\n    A4[Choose outdoor crag or indoor gym]\n    IO1[/Review weather and route information/]\n    DB1[(Guidebook Database)]\n    A5[Inspect personal gear]\n    A6[Gear Check]\n    D2{All equipment certified and undamaged?}\n    A7[Replace or repair faulty gear]\n    A8[Pack rope, harness, shoes, helmet]\n    A9[Travel to climbing site]\n    T2([ ])\n    A10[Warm up and stretch major muscle groups]\n    A11[Buddy Check]\n    D3{Partner ready and briefed?}\n    A12[Clarify communication signals]\n    A13[Assess route difficulty and anchors]\n    IO2[/Read route topo and safety notices/]\n    A14[Tie figure eight follow through knot]\n    A15[Harness Secured]\n    D4{Knot and harness double checked?}\n    A16[Correct knot or harness fit]\n    A17[Belayer sets up belay device]\n    A18[[Belay System Setup]]\n    D5{Belay device threaded correctly?}\n    A19[Re-thread device properly]\n    A20[Climber begins ascent]\n    A21[Maintain three points of contact]\n    D6{Stable handhold and foothold available?}\n    A22[Search for alternative holds]\n    A23[Clip quickdraw to protection bolt]\n    A24[Clipping Technique]\n    D7{Rope clipped correctly?}\n    A25[Reclip to avoid back clipping]\n    A26[Communicate with belayer clearly]\n    IO3[/Call out climbing commands/]\n    D8{Reached anchor safely?}\n    A27[Build or inspect anchor system]\n    A28[[Anchor Equalization]]\n    D9{Anchor secure and redundant?}\n    A29[Rebuild anchor with proper redundancy]\n    A30[Thread rope through anchor]\n    A31[Prepare for descent]\n    D10{Top rope or lead descent?}\n    A32[Lower climber under tension]\n    A33[Rappel using device]\n    A34[Descend in controlled manner]\n    A35[Log climb details and performance]\n    DB2[(Climbing Log Database)]\n    End([Stadiums])\n\n    Start --> T1\n    T1 --> A1\n    A1 --> A2\n    A2 --> D1\n    D1 -- No --> A3\n    D1 -- Yes --> A4\n    A3 --> A4\n    A4 --> IO1\n    IO1 --> DB1\n    DB1 --> A5\n    A5 --> A6\n    A6 --> D2\n    D2 -- No --> A7\n    D2 -- Yes --> A8\n    A7 --> A8\n    A8 --> A9\n    A9 --> T2\n    T2 --> A10\n    A10 --> A11\n    A11 --> D3\n    D3 -- No --> A12\n    D3 -- Yes --> A13\n    A12 --> A13\n    A13 --> IO2\n    IO2 --> A14\n    A14 --> A15\n    A15 --> D4\n    D4 -- No --> A16\n    D4 -- Yes --> A17\n    A16 --> A17\n    A17 --> A18\n    A18 --> D5\n    D5 -- No --> A19\n    D5 -- Yes --> A20\n    A19 --> A20\n    A20 --> A21\n    A21 --> D6\n    D6 -- No --> A22\n    D6 -- Yes --> A23\n    A22 --> A23\n    A23 --> A24\n    A24 --> D7\n    D7 -- No --> A25\n    D7 -- Yes --> A26\n    A25 --> A26\n    A26 --> IO3\n    IO3 --> D8\n    D8 -- No --> A21\n    D8 -- Yes --> A27\n    A27 --> A28\n    A28 --> D9\n    D9 -- No --> A29\n    D9 -- Yes --> A30\n    A29 --> A30\n    A30 --> A31\n    A31 --> D10\n    D10 -- Top Rope --> A32\n    D10 -- Lead Rappel --> A33\n    A32 --> A34\n    A33 --> A34\n    A34 --> A35\n    A35 --> DB2\n    DB2 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 54,
+        "edges": 63,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Climbing Session Begins])\nEnd([Climb Completed and Logged])\nPause([ ])\nGlobalDB[(Climber Log Database)]\nWeatherAPI[(Weather Data Service)]\nEmergencyContact[/Emergency Contact Info/]\n\nStart --> GearCheck\nStart --> WeatherCheck\nGearCheck -->|Data Saved| GlobalDB\nWeatherCheck -->|Conditions Retrieved| WeatherAPI\n\nsubgraph Preparation Phase\n    GearCheck[Inspect harness, shoes, rope, and helmet]\n    PackBag[Pack essential climbing equipment]\n    RouteSelect[/Choose climbing route guide/]\n    SkillAssess{Is the route within skill level?}\n    WarmUp[Perform mobility and finger warm-up]\n    Hydrate[/Drink water and prepare nutrition/]\n    PartnerCheck[Confirm belayer readiness]\n    SafetyBrief[[Review safety protocols]]\n    RiskEval{Any visible hazards?}\n    AdjustPlan[Modify plan based on risk]\nend\n\nsubgraph Climbing Execution\n    TieIn[Secure figure-eight knot]\n    BelaySetup[Set up belay device]\n    FinalCheck{Partner safety check passed?}\n    StartClimb[Begin ascending the wall]\n    FootPlacement[Maintain precise footwork]\n    HandGrip[Use efficient grip technique]\n    ClipBolt[Clip quickdraw to bolt]\n    StablePos{Stable position achieved?}\n    RestPoint[Shake out arms and rest]\n    SlipEvent{Did a slip occur?}\n    FallManage[[Execute controlled fall procedure]]\n    ContinueClimb[Resume climbing rhythm]\n    ReachTop[Reach anchor point]\n    AnchorSecure[Secure anchor system]\n    CallOffBelay[/Signal belayer to lower/]\nend\n\nsubgraph Post Climb Review\n    LowerDown[Descend safely to ground]\n    Untie[Untie and clear rope]\n    CoolDown[Stretch and cool down muscles]\n    PerformanceLog[/Record climb performance/]\n    Reflect[Evaluate strengths and weaknesses]\n    InjuryCheck{Any injury detected?}\n    FirstAid[[Apply first aid protocol]]\n    PlanNext[Plan next training objective]\nend\n\nWeatherCheck[/Check weather conditions/]\nWeatherDecision{Weather safe for climbing?}\nAbort[Abort outdoor climb]\nIndoorOption[Move session to indoor gym]\n\nStart --> WeatherDecision\nWeatherDecision -->|Unsafe| Abort\nWeatherDecision -->|Safe| GearCheck\nAbort --> IndoorOption\nIndoorOption --> GearCheck\n\nGearCheck -->|All gear ready| PackBag\nPackBag --> RouteSelect\nRouteSelect --> SkillAssess\nSkillAssess -->|No| AdjustPlan\nSkillAssess -->|Yes| WarmUp\nAdjustPlan --> WarmUp\nWarmUp --> Hydrate\nHydrate --> PartnerCheck\nPartnerCheck --> SafetyBrief\nSafetyBrief --> RiskEval\nRiskEval -->|Hazard Found| AdjustPlan\nRiskEval -->|Clear| TieIn\n\nTieIn --> BelaySetup\nBelaySetup --> FinalCheck\nFinalCheck -->|Fail| TieIn\nFinalCheck -->|Pass| StartClimb\n\nStartClimb --> FootPlacement\nFootPlacement --> HandGrip\nHandGrip --> ClipBolt\nClipBolt --> StablePos\nStablePos -->|No| SlipEvent\nStablePos -->|Yes| ContinueClimb\nSlipEvent -->|Yes| FallManage\nSlipEvent -->|No| ContinueClimb\nFallManage --> ContinueClimb\nContinueClimb --> RestPoint\nRestPoint --> ReachTop\nReachTop --> AnchorSecure\nAnchorSecure --> CallOffBelay\nCallOffBelay --> LowerDown\n\nLowerDown --> Untie\nUntie --> CoolDown\nCoolDown --> PerformanceLog\nPerformanceLog -->|Saved| GlobalDB\nPerformanceLog --> Reflect\nReflect --> InjuryCheck\nInjuryCheck -->|Yes| FirstAid\nInjuryCheck -->|No| PlanNext\nFirstAid --> PlanNext\nPlanNext --> End\n\nEnd --> Pause\nEmergencyContact --> FirstAid",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 51,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

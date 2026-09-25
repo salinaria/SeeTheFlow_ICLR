@@ -1,0 +1,92 @@
+flowchart TD
+A([Start Learning Session])
+B[/Student logs into platform/]
+C{Authentication valid?}
+D[Display personalized dashboard]
+E([ ])
+F[Show login error message]
+G{New learner?}
+H[Collect learner profile details]
+I[/Enter goals and preferences/]
+J[Create learner profile record]
+K[(Learner Database)]
+L[Load existing profile data]
+M[Analyze learning history and performance trends]
+N[[Generate adaptive learning path]]
+O[Present recommended lesson options]
+P{Learner selects suggested lesson?}
+Q[Load selected lesson content]
+R[Search alternative topics]
+S[/Display multimedia lesson materials/]
+T[Track engagement metrics]
+U{Is learner actively participating?}
+V[Send motivational prompt]
+W[Continue lesson delivery]
+X[[Run interactive quiz module]]
+Y[/Capture quiz responses/]
+Z{Quiz passed?}
+AA[Provide positive reinforcement feedback]
+AB[Offer remediation resources]
+AC[[Adjust difficulty level]]
+AD[(Progress Database)]
+AE[Update progress records]
+AF{More topics in module?}
+AG[Unlock next lesson]
+AH[Suggest revision session]
+AI[/Collect learner feedback/]
+AJ[Analyze feedback sentiment]
+AK{Feedback indicates confusion?}
+AL[Schedule tutor intervention session]
+AM[[Notify human tutor]]
+AN[Generate performance summary report]
+AO[/Display progress dashboard/]
+AP([End Session])
+
+A --> B
+B --> C
+C -- Yes --> D
+C -- No --> F
+F --> E
+E --> B
+D --> G
+G -- Yes --> H
+G -- No --> L
+H --> I
+I --> J
+J --> K
+K --> N
+L --> M
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+R --> O
+Q --> S
+S --> T
+T --> U
+U -- No --> V
+U -- Yes --> W
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AB
+AA --> AC
+AB --> AC
+AC --> AE
+AE --> AD
+AD --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AG --> O
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AN
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP

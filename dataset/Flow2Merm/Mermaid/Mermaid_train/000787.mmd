@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive 'pwd' as the password input for unlocking."/]
+    B --> C["Check if the data store is encrypted."]
+    C --> D{"Is the data store encrypted?"}
+    D -->|"Yes"| E[/"Attempt to unlock the data store using the provided password ('pwd')."/]
+    E --> F(["End"])
+    D -->|"No"| G[/"Do nothing as the data store is not encrypted."/]
+    G --> F

@@ -1,0 +1,44 @@
+flowchart TD
+    A([Patient Arrives]) 
+    B[/Collect patient information and reason for visit/]
+    C[(Patient Records Database)]
+    D[Review medical history and prior notes]
+    E{Is patient new?}
+    F[Create new patient profile]
+    G[Update existing profile]
+    H[[Comprehensive Health Assessment]]
+    I[Perform posture and mobility examination]
+    J[/Record examination findings/]
+    K{Are red flags detected?}
+    L[Refer to appropriate healthcare provider]
+    M([ ])
+    N[Discuss findings and explain diagnosis]
+    O{Patient consents to treatment?}
+    P[[Chiropractic Adjustment Procedure]]
+    Q[Provide therapeutic exercises and advice]
+    R[/Schedule follow-up appointment/]
+    S[(Billing System)]
+    T([Session Complete])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> G
+    F --> H
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- Yes --> L
+    K -- No --> N
+    L --> M
+    M --> T
+    N --> O
+    O -- Approved --> P
+    O -- Declined --> R
+    P --> Q
+    Q --> R
+    R -- Update invoice --> S
+    S --> T

@@ -1,0 +1,70 @@
+flowchart TD
+    A([Customer arrives at rental counter])
+    B{Is there an existing reservation?}
+    C[/Capture reservation number and ID/]
+    D[(Reservation database)]
+    E{Reservation located?}
+    F[Create new booking for walk-in customer]
+    G[(Customer profile database)]
+    H[Verify driver license and eligibility]
+    I[/Scan driver license/]
+    J{Is license valid and unexpired?}
+    K[/Collect payment method details/]
+    L{Payment authorization approved?}
+    M[Offer insurance options and coverage details]
+    N{Insurance accepted?}
+    O[Add selected insurance to contract]
+    P[[Assign available vehicle]]
+    Q{Vehicle available in reserved category?}
+    R[Offer vehicle upgrade or alternative]
+    S{Upgrade accepted?}
+    T[Update rental agreement details]
+    U[/Print rental contract/]
+    V[/Obtain customer signature/]
+    W[Collect security deposit]
+    X[Issue vehicle keys and documents]
+    Y[Provide pickup location and directions]
+    Z[Record vehicle pickup in system]
+    AA([ ])
+    AB([Rental process completed])
+    AC[Cancel booking and inform customer]
+    AD[Request alternative payment method]
+    AE[Escalate to supervisor for exception handling]
+
+    A --> B
+    B -- Yes --> C
+    B -- No --> F
+    C --> D
+    D --> E
+    E -- Found --> H
+    E -- Not Found --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J -- Valid --> K
+    J -- Invalid --> AE
+    K --> L
+    L -- Approved --> M
+    L -- Declined --> AD
+    AD --> K
+    M --> N
+    N -- Yes --> O
+    N -- No --> P
+    O --> P
+    P --> Q
+    Q -- Available --> T
+    Q -- Not Available --> R
+    R --> S
+    S -- Accepted --> T
+    S -- Declined --> AC
+    T --> U
+    U --> V
+    V -- Signed --> W
+    V -- Refused --> AC
+    W --> X
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA --> AB
+    AE --> AC

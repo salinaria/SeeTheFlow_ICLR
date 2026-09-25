@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept an array 'arr' and its length 'n'"/]
+    B --> C["Initialize 'ans' to 0 and 'count' to 0"]
+    C --> D["Sort the array 'arr'"]
+    D --> E["Initialize an empty list 'v'"]
+    E --> F{"Iterate through the sorted array"}
+    F -->|"For each element"| G{"Check if current element != previous element"}
+    G -->|"Yes"| H["Append current element to 'v'"]
+    H --> I["Continue to the next element"]
+    G -->|"No"| I
+    I --> J{"Check if end of array reached"}
+    J -->|"Yes"| K["Iterate through the list 'v'"]
+    J -->|"No"| F
+    K --> L{"Check if current index > 0 and element is consecutive"}
+    L -->|"Yes"| M["Increment 'count' by 1"]
+    M --> N["Update 'ans' with max of 'ans' and 'count'"]
+    N --> K
+    L -->|"No"| O["Reset 'count' to 1"]
+    O --> N
+    K -->|"End of list reached"| P[/"Return 'ans' as the length of the longest consecutive subsequence"/]
+    P --> Q(["End"])

@@ -1,0 +1,56 @@
+flowchart TD
+    Start([Start])
+    Arrive[Arrive]
+    SecurityCheck{SecurityCheck}
+    SecurityClear[SecurityClear]
+    SecurityIssue[SecurityIssue]
+    TakeTicket[TakeTicket]
+    TicketSystem[(TicketSystem)]
+    WaitCall[WaitCall]
+    WaitingSlot([WaitingSlot])
+    CounterAvailable{CounterAvailable}
+    ApproachCounter[ApproachCounter]
+    SubmitDocs[/SubmitDocs/]
+    ClerkReview[ClerkReview]
+    DocsComplete{DocsComplete}
+    RequestMoreDocs[RequestMoreDocs]
+    ProvideAdditionalDocs[/ProvideAdditionalDocs/]
+    TaxSystem[(TaxSystem)]
+    CalculateLiability[CalculateLiability]
+    PaymentRequired{PaymentRequired}
+    ProcessPayment[[ProcessPayment]]
+    PaymentGateway[(PaymentGateway)]
+    IssueReceipt[/IssueReceipt/]
+    ArchiveRecord[(ArchiveRecord)]
+    CloseVisit[CloseVisit]
+    End([End])
+
+    Start --> Arrive
+    Arrive --> SecurityCheck
+    SecurityCheck -- Yes --> SecurityClear
+    SecurityCheck -- No --> TakeTicket
+    SecurityClear --> TakeTicket
+    SecurityClear -- Issue found --> SecurityIssue
+    SecurityIssue --> SecurityCheck
+    TakeTicket --> TicketSystem
+    TicketSystem --> WaitCall
+    WaitCall --> WaitingSlot
+    WaitingSlot --> CounterAvailable
+    CounterAvailable -- Yes --> ApproachCounter
+    CounterAvailable -- No --> WaitCall
+    ApproachCounter --> SubmitDocs
+    SubmitDocs --> ClerkReview
+    ClerkReview --> DocsComplete
+    DocsComplete -- No --> RequestMoreDocs
+    RequestMoreDocs --> ProvideAdditionalDocs
+    ProvideAdditionalDocs -- Resubmitted --> ClerkReview
+    DocsComplete -- Yes --> TaxSystem
+    TaxSystem --> CalculateLiability
+    CalculateLiability --> PaymentRequired
+    PaymentRequired -- Yes --> ProcessPayment
+    ProcessPayment --> PaymentGateway
+    PaymentGateway -- Success --> IssueReceipt
+    PaymentRequired -- No --> IssueReceipt
+    IssueReceipt --> ArchiveRecord
+    ArchiveRecord --> CloseVisit
+    CloseVisit --> End

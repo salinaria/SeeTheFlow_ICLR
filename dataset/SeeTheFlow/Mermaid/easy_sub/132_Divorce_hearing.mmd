@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Divorce Hearing Initiated])
+End([Case Closed])
+Empty([ ])
+
+CaseDB[(Court Case Database)]
+
+Start --> Filing
+
+subgraph Pre-Hearing Preparation
+Filing[/Petition for divorce submitted/]
+ClerkReview[Clerk reviews filing for completeness]
+Complete{Documents complete?}
+RequestInfo[Request missing information]
+ScheduleHearing[Schedule court hearing date]
+NotifyParties[/Send hearing notices to both parties/]
+UpdateDB[[Update case record]]
+end
+
+Filing --> ClerkReview
+ClerkReview --> Complete
+Complete -- No --> RequestInfo
+RequestInfo --> Filing
+Complete -- Yes --> ScheduleHearing
+ScheduleHearing --> NotifyParties
+NotifyParties --> UpdateDB
+UpdateDB -- Record saved --> CaseDB
+
+subgraph Courtroom Proceedings
+CheckIn[Parties check in with court clerk]
+CallCase[Case called before judge]
+Appear{Both parties present?}
+ProceedDefault[Proceed by default rules]
+OpeningStatements[Opening statements presented]
+EvidenceReview[[Review submitted evidence]]
+WitnessTestimony[Witness testimony]
+SettlementCheck{Settlement reached?}
+end
+
+NotifyParties --> CheckIn
+CheckIn --> CallCase
+CallCase --> Appear
+Appear -- No --> ProceedDefault
+Appear -- Yes --> OpeningStatements
+OpeningStatements --> EvidenceReview
+EvidenceReview --> WitnessTestimony
+WitnessTestimony --> SettlementCheck
+
+subgraph Judicial Determination
+Deliberation[Judge deliberates on issues]
+CustodyDecision[Determine custody and support]
+AssetDivision[Divide marital assets]
+IssueRuling[/Court issues divorce decree/]
+RecordJudgment[[Enter judgment into system]]
+end
+
+SettlementCheck -- Yes --> IssueRuling
+SettlementCheck -- No --> Deliberation
+ProceedDefault --> Deliberation
+Deliberation --> CustodyDecision
+CustodyDecision --> AssetDivision
+AssetDivision --> IssueRuling
+IssueRuling --> RecordJudgment
+RecordJudgment -- Judgment recorded --> CaseDB
+RecordJudgment --> End
+End --> Empty

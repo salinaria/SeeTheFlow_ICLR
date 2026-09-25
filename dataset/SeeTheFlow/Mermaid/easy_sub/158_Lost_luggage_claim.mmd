@@ -1,0 +1,69 @@
+flowchart TD
+
+START([Passenger reports missing baggage])
+END([Claim closed])
+VOID([ ])
+
+BAGDB[(Baggage Tracking Database)]
+CLAIMDB[(Claims Management Database)]
+
+START --> R1
+
+subgraph Intake and Registration
+R1[/Receive lost luggage report from passenger/]
+R2[Verify passenger identity and flight details]
+R3{Is baggage tag available?}
+R4[/Collect baggage description and contact information/]
+R5[Create claim file in system]
+R6[[Generate Property Irregularity Report]]
+end
+
+R1 --> R2
+R2 --> R3
+R3 -- Yes --> R5
+R3 -- No --> R4
+R4 --> R5
+R5 --> R6
+R5 -->|Store claim| CLAIMDB
+
+subgraph Tracing and Investigation
+T1[Search baggage tracking system]
+T2{Bag located in network?}
+T3[Arrange delivery to passenger address]
+T4[Notify passenger about delivery timeline]
+T5[Escalate to central tracing team]
+T6[[Coordinate with partner airlines]]
+end
+
+R6 --> T1
+T1 -->|Query record| BAGDB
+T1 --> T2
+T2 -- Yes --> T3
+T3 --> T4
+T2 -- No --> T5
+T5 --> T6
+
+subgraph Resolution and Compensation
+C1{Was baggage recovered within policy timeframe?}
+C2[Confirm receipt with passenger]
+C3[/Collect receipts and supporting documents/]
+C4[Assess compensation eligibility]
+C5{Compensation approved?}
+C6[Issue payment to passenger]
+C7[Send denial explanation]
+end
+
+T4 --> C1
+T6 --> C1
+C1 -- Yes --> C2
+C1 -- No --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Approved --> C6
+C5 -- Rejected --> C7
+C6 -->|Update record| CLAIMDB
+C2 --> END
+C6 --> END
+C7 --> END
+
+END --> VOID

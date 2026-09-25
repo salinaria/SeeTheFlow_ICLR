@@ -1,0 +1,116 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Dinner Party Idea Arises])
+END([Memorable Evening Concludes])
+TRANSITION1([ ])
+GUESTDB[(Guest Preferences Database)]
+RECIPEDB[(Recipe Collection Database)]
+BUDGETFILE[(Budget Tracker)]
+FEEDBACK[/Guest Feedback Forms/]
+
+START --> TRANSITION1
+TRANSITION1 --> VISION
+
+%% Planning Phase
+subgraph Planning Phase
+VISION[Define the purpose and desired atmosphere for the dinner]
+DATE[Select Date]
+TIME[Set Time]
+BUDGET[Estimate Budget]
+THEME{Is there a theme?}
+THEMEDECIDE[Choose Theme]
+GUESTLIST[Draft Guest List]
+DIETCHECK[Review dietary restrictions]
+INVITES[/Send Invitations/]
+RSVP[/Track RSVPs/]
+HEADCOUNT{Enough confirmations?}
+PLANOK[[Finalize Event Plan]]
+end
+
+VISION --> DATE
+DATE --> TIME
+TIME --> BUDGET
+BUDGET -->|Log expenses| BUDGETFILE
+BUDGET --> THEME
+THEME -- Yes --> THEMEDECIDE
+THEME -- No --> GUESTLIST
+THEMEDECIDE --> GUESTLIST
+GUESTLIST -->|Store names| GUESTDB
+GUESTLIST --> DIETCHECK
+DIETCHECK --> INVITES
+INVITES --> RSVP
+RSVP --> HEADCOUNT
+HEADCOUNT -- No --> GUESTLIST
+HEADCOUNT -- Yes --> PLANOK
+
+PLANOK --> MENU
+
+%% Preparation Phase
+subgraph Preparation Phase
+MENU[Design the full dinner menu]
+RECIPECHECK{New recipes required?}
+RESEARCH[Research and test recipes]
+SHOPLIST[Create Shopping List]
+PANTRYCHECK[Check Pantry Inventory]
+GROCERY[/Purchase Groceries/]
+CLEAN[Deep Clean Home]
+TABLESET[Set Table Arrangement]
+DECORATE[Arrange Decorations]
+MUSIC[Prepare Music Playlist]
+COOKPREP[Pre-cook and marinate ingredients]
+EQUIPCHECK{All equipment available?}
+RENT[[Arrange Equipment Rental]]
+PREPREADY[[Preparation Complete]]
+end
+
+MENU -->|Consult| RECIPEDB
+MENU --> RECIPECHECK
+RECIPECHECK -- Yes --> RESEARCH
+RECIPECHECK -- No --> SHOPLIST
+RESEARCH --> SHOPLIST
+SHOPLIST --> PANTRYCHECK
+PANTRYCHECK --> GROCERY
+GROCERY -->|Update costs| BUDGETFILE
+GROCERY --> CLEAN
+CLEAN --> TABLESET
+TABLESET --> DECORATE
+DECORATE --> MUSIC
+MUSIC --> COOKPREP
+COOKPREP --> EQUIPCHECK
+EQUIPCHECK -- No --> RENT
+EQUIPCHECK -- Yes --> PREPREADY
+RENT --> PREPREADY
+
+PREPREADY --> EVENTSTART
+
+%% Event Execution Phase
+subgraph Event Execution
+EVENTSTART([Guests Begin to Arrive])
+WELCOME[Welcome Guests Warmly]
+DRINKS[/Serve Welcome Drinks/]
+APPETIZER[Serve Appetizers]
+MAINCOURSE[Serve Main Course]
+DESSERT[Present Dessert]
+CONVERSE[Engage in meaningful conversation]
+ISSUE{Any issues arise?}
+RESOLVE[Handle issues discreetly]
+ENTERTAIN[[Facilitate Entertainment or Activities]]
+CLOSING[Thank Guests for Attending]
+end
+
+EVENTSTART --> WELCOME
+WELCOME --> DRINKS
+DRINKS --> APPETIZER
+APPETIZER --> MAINCOURSE
+MAINCOURSE --> DESSERT
+DESSERT --> CONVERSE
+CONVERSE --> ISSUE
+ISSUE -- Yes --> RESOLVE
+ISSUE -- No --> ENTERTAIN
+RESOLVE --> ENTERTAIN
+ENTERTAIN --> CLOSING
+
+CLOSING --> FEEDBACK
+FEEDBACK -->|Collect insights| GUESTDB
+FEEDBACK --> END

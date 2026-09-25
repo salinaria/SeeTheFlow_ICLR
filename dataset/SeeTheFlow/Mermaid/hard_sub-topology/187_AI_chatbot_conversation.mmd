@@ -1,0 +1,117 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([Abort])
+UserDevice[/UserDevice/]
+Internet[/Internet/]
+ChatbotPlatform[ChatbotPlatform]
+ConversationDB[(ConversationDB)]
+UserProfileDB[(UserProfileDB)]
+AnalyticsDB[(AnalyticsDB)]
+ModelRegistry[(ModelRegistry)]
+
+Start --> UserDevice
+UserDevice -- Message payload --> Internet
+Internet --> ChatbotPlatform
+ChatbotPlatform --> ConversationDB
+ChatbotPlatform --> UserProfileDB
+
+%% Subgraph 1: User Interaction Layer
+subgraph User_Interaction_Layer [User_Interaction_Layer]
+UI1[UI1]
+UI2[/UI2/]
+UI3[UI3]
+UI4{UI4}
+UI5[UI5]
+UI6[UI6]
+UI7[UI7]
+UI8{UI8}
+UI9[UI9]
+UI10[[UI10]]
+end
+
+ChatbotPlatform --> UI1
+UI1 --> UI2
+UI2 --> UI3
+UI3 --> UI4
+UI4 -- No --> UI5
+UI4 -- Yes --> UI6
+UI6 --> UI7
+UI7 --> UI8
+UI8 -- No --> UI9
+UI8 -- Yes --> UI10
+UI9 --> UI10
+UI5 -- User responds --> UI1
+
+%% Subgraph 2: Natural Language Understanding
+subgraph Natural_Language_Understanding [Natural_Language_Understanding]
+NLU1[NLU1]
+NLU2[NLU2]
+NLU3[NLU3]
+NLU4{NLU4}
+NLU5[NLU5]
+NLU6[NLU6]
+NLU7{NLU7}
+NLU8[NLU8]
+NLU9[[NLU9]]
+NLU10[NLU10]
+NLU11[/NLU11/]
+end
+
+UI10 --> NLU1
+NLU1 --> NLU2
+NLU2 --> NLU9
+NLU9 --> NLU3
+NLU3 --> NLU4
+NLU4 -- No --> NLU5
+NLU4 -- Yes --> NLU6
+NLU6 --> NLU7
+NLU7 -- No --> NLU8
+NLU7 -- Yes --> NLU10
+NLU10 --> NLU11
+NLU11 --> ConversationDB
+NLU8 -- User provides data --> UI1
+
+%% Subgraph 3: Response Generation and Delivery
+subgraph Response_Generation_and_Delivery [Response_Generation_and_Delivery]
+RG1[RG1]
+RG2{RG2}
+RG3[[RG3]]
+RG4[/RG4/]
+RG5[RG5]
+RG6[[RG6]]
+RG7{RG7}
+RG8[RG8]
+RG9[RG9]
+RG10[/RG10/]
+RG11[RG11]
+RG12[[RG12]]
+end
+
+NLU10 --> RG1
+RG1 --> RG2
+RG2 -- Yes --> RG3
+RG2 -- No --> RG5
+RG3 --> RG4
+RG4 --> RG5
+RG5 --> RG6
+RG6 --> RG7
+RG7 -- Yes --> RG8
+RG7 -- No --> RG9
+RG8 --> RG9
+RG9 --> RG10
+RG10 --> RG11
+RG11 --> RG12
+RG12 --> ConversationDB
+
+RG6 --> ModelRegistry
+RG3 -- Data error --> RG5
+
+RG11 -- Delivered --> End
+RG7 -- Severe violation --> Abort
+
+RG12 --> AnalyticsDB
+End --> AnalyticsDB
+Abort --> AnalyticsDB

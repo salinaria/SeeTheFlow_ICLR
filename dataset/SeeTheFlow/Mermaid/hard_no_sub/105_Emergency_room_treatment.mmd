@@ -1,0 +1,102 @@
+flowchart TD
+    Start([Patient arrives at emergency department])
+    AmbulanceArrival[Arrival by ambulance]
+    WalkInArrival[Walk-in arrival]
+    TriageNurseAssess[The triage nurse performs rapid assessment]
+    ImmediateLifeThreat{Immediate life threat present?}
+    ActivateResusTeam[[Activate resuscitation protocol]]
+    MoveToResusBay[Transfer patient to resuscitation bay]
+    RegisterPatient[Register patient demographics]
+    CreateEHR[/Enter patient data into system/]
+    RecordVitals[/Record vital signs/]
+    HighPriority{High acuity level?}
+    AssignESILevel[Assign ESI level]
+    WaitInLobby[Patient waits in lobby]
+    MonitorWaiting[Monitor waiting patients periodically]
+    BedAvailable{Treatment bed available?}
+    MoveToTreatmentRoom[Escort patient to treatment room]
+    PrimarySurvey[Perform primary survey]
+    AirwayCompromised{Airway compromised?}
+    SecureAirway[[Perform airway management]]
+    BreathingIssue{Breathing inadequate?}
+    ProvideOxygen[Provide oxygen therapy]
+    CirculationIssue{Circulation unstable?}
+    EstablishIV[Establish IV access]
+    ControlBleeding[Control external bleeding]
+    CardiacArrest{Cardiac arrest detected?}
+    StartCPR[[Initiate CPR protocol]]
+    ReturnOfSpontaneous{Return of spontaneous circulation?}
+    NotifyFamily[/Notify family of critical status/]
+    SecondarySurvey[Conduct secondary assessment]
+    OrderLabs[/Order laboratory tests/]
+    OrderImaging[/Request diagnostic imaging/]
+    LabResultsDB[(Laboratory Results Database)]
+    ImagingResultsDB[(Imaging Archive)]
+    CriticalResults{Critical results identified?}
+    ConsultSpecialist[[Request specialist consultation]]
+    AdministerMedication[Administer prescribed medication]
+    ResponseAdequate{Patient response adequate?}
+    PrepareDischarge[Prepare discharge documentation]
+    ProvideInstructions[/Provide discharge instructions/]
+    AdmitHospital[Admit patient to hospital]
+    TransferICU[Transfer to intensive care unit]
+    EndDischarge([Patient discharged safely])
+    EndAdmission([Patient admitted for ongoing care])
+    Empty1([ ])
+    Empty2([ ])
+
+    Start --> AmbulanceArrival
+    Start --> WalkInArrival
+    AmbulanceArrival --> TriageNurseAssess
+    WalkInArrival --> TriageNurseAssess
+    TriageNurseAssess --> ImmediateLifeThreat
+    ImmediateLifeThreat -- Yes --> ActivateResusTeam
+    ActivateResusTeam --> MoveToResusBay
+    MoveToResusBay --> PrimarySurvey
+    ImmediateLifeThreat -- No --> RegisterPatient
+    RegisterPatient --> CreateEHR
+    CreateEHR --> RecordVitals
+    RecordVitals --> HighPriority
+    HighPriority -- Yes --> AssignESILevel
+    HighPriority -- No --> AssignESILevel
+    AssignESILevel --> BedAvailable
+    BedAvailable -- No --> WaitInLobby
+    WaitInLobby --> MonitorWaiting
+    MonitorWaiting --> BedAvailable
+    BedAvailable -- Yes --> MoveToTreatmentRoom
+    MoveToTreatmentRoom --> PrimarySurvey
+    PrimarySurvey --> AirwayCompromised
+    AirwayCompromised -- Yes --> SecureAirway
+    AirwayCompromised -- No --> BreathingIssue
+    SecureAirway --> BreathingIssue
+    BreathingIssue -- Yes --> ProvideOxygen
+    BreathingIssue -- No --> CirculationIssue
+    ProvideOxygen --> CirculationIssue
+    CirculationIssue -- Yes --> EstablishIV
+    CirculationIssue -- No --> CardiacArrest
+    EstablishIV --> ControlBleeding
+    ControlBleeding --> CardiacArrest
+    CardiacArrest -- Yes --> StartCPR
+    CardiacArrest -- No --> SecondarySurvey
+    StartCPR --> ReturnOfSpontaneous
+    ReturnOfSpontaneous -- No --> StartCPR
+    ReturnOfSpontaneous -- Yes --> NotifyFamily
+    NotifyFamily --> SecondarySurvey
+    SecondarySurvey --> OrderLabs
+    SecondarySurvey --> OrderImaging
+    OrderLabs --> LabResultsDB
+    OrderImaging --> ImagingResultsDB
+    LabResultsDB --> CriticalResults
+    ImagingResultsDB --> CriticalResults
+    CriticalResults -- Yes --> ConsultSpecialist
+    CriticalResults -- No --> AdministerMedication
+    ConsultSpecialist --> AdministerMedication
+    AdministerMedication --> ResponseAdequate
+    ResponseAdequate -- Yes --> PrepareDischarge
+    ResponseAdequate -- No --> AdmitHospital
+    PrepareDischarge --> ProvideInstructions
+    ProvideInstructions --> EndDischarge
+    AdmitHospital --> TransferICU
+    TransferICU --> EndAdmission
+    EndDischarge --> Empty1
+    EndAdmission --> Empty2

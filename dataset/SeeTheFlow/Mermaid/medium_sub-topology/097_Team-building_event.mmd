@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+FeedbackDB[(FeedbackDB)]
+Trigger([Trigger])
+
+Start --> Idea
+Trigger --> Idea
+
+subgraph Planning Phase
+    Idea[Idea]
+    BudgetCheck{BudgetCheck}
+    BudgetRevise[BudgetRevise]
+    ApproveBudget[ApproveBudget]
+    FormCommittee[FormCommittee]
+    SelectDate[SelectDate]
+    IdentifyVenue[IdentifyVenue]
+    VenueAvailable{VenueAvailable}
+    NegotiateVenue[NegotiateVenue]
+    ConfirmVenue[ConfirmVenue]
+    RiskPlan[[RiskPlan]]
+    VendorList[/VendorList/]
+    SelectVendor[SelectVendor]
+end
+
+subgraph Preparation Phase
+    AnnounceEvent[AnnounceEvent]
+    RegistrationOpen[/RegistrationOpen/]
+    TrackRSVP[(TrackRSVP)]
+    RSVPCheck{RSVPCheck}
+    ReminderSend[ReminderSend]
+    FinalAgenda[FinalAgenda]
+    MaterialsPrep[MaterialsPrep]
+    LogisticsPlan[[LogisticsPlan]]
+    ConfirmVendors[ConfirmVendors]
+end
+
+subgraph Event Execution
+    SetupVenue[SetupVenue]
+    WelcomeSpeech[WelcomeSpeech]
+    RunActivities[RunActivities]
+    MonitorEngagement{MonitorEngagement}
+    AdjustActivities[AdjustActivities]
+    LunchBreak[LunchBreak]
+    CaptureMoments[/CaptureMoments/]
+    CollectFeedback[/CollectFeedback/]
+end
+
+subgraph Post Event Review
+    AnalyzeFeedback[AnalyzeFeedback]
+    ReportCreate[ReportCreate]
+    LessonsLearned[[LessonsLearned]]
+    ImprovementPlan[ImprovementPlan]
+end
+
+Idea --> BudgetCheck
+BudgetCheck -- No --> BudgetRevise
+BudgetRevise --> BudgetCheck
+BudgetCheck -- Yes --> ApproveBudget
+ApproveBudget --> FormCommittee
+FormCommittee --> SelectDate
+SelectDate --> IdentifyVenue
+IdentifyVenue --> VenueAvailable
+VenueAvailable -- No --> IdentifyVenue
+VenueAvailable -- Yes --> NegotiateVenue
+NegotiateVenue --> ConfirmVenue
+ConfirmVenue --> RiskPlan
+RiskPlan --> VendorList
+VendorList --> SelectVendor
+SelectVendor --> AnnounceEvent
+
+AnnounceEvent --> RegistrationOpen
+RegistrationOpen --> TrackRSVP
+TrackRSVP --> RSVPCheck
+RSVPCheck -- No --> ReminderSend
+ReminderSend --> TrackRSVP
+RSVPCheck -- Yes --> FinalAgenda
+FinalAgenda --> MaterialsPrep
+MaterialsPrep --> LogisticsPlan
+LogisticsPlan --> ConfirmVendors
+ConfirmVendors --> SetupVenue
+
+SetupVenue --> WelcomeSpeech
+WelcomeSpeech --> RunActivities
+RunActivities --> MonitorEngagement
+MonitorEngagement -- No --> AdjustActivities
+AdjustActivities --> RunActivities
+MonitorEngagement -- Yes --> LunchBreak
+LunchBreak --> CaptureMoments
+CaptureMoments --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB --> AnalyzeFeedback
+AnalyzeFeedback --> ReportCreate
+ReportCreate --> LessonsLearned
+LessonsLearned --> ImprovementPlan
+ImprovementPlan --> Archive
+Archive --> End
+End --> Trigger

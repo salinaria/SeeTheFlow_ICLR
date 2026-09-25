@@ -1,0 +1,72 @@
+{
+  "index": 20,
+  "context": "Cooking in the kitchen",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Cooking Process])\n    B[/Gather recipe requirements/]\n    C[Wash hands and prepare workspace]\n    D{Ingredients available?}\n    E[Purchase missing ingredients]\n    F[(Ingredient Inventory)]\n    G[Preheat oven or stove]\n    H[[Prepare Ingredients Subroutine]]\n    I[Chop and measure ingredients]\n    J{All ingredients prepared?}\n    K[Adjust seasoning and portions]\n    L[Begin cooking process]\n    M[/Monitor temperature and time/]\n    N{Food cooked properly?}\n    O[Continue cooking and adjust heat]\n    P[Plate the dish attractively]\n    Q[[Clean Kitchen Subroutine]]\n    R([ ])\n    S([End Cooking Process])\n\n    A --> B\n    B -- Check stock --> D\n    D -- No --> E\n    E --> F\n    F --> G\n    D -- Yes --> G\n    G --> H\n    H -- Execute --> I\n    I --> J\n    J -- No --> K\n    K --> I\n    J -- Yes --> L\n    L --> M\n    M --> N\n    N -- No --> O\n    O --> M\n    N -- Yes --> P\n    P --> Q\n    Q -- Cleanup done --> R\n    R --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 20,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Cooking])\nTrigger[/Hunger or meal schedule/]\nRecipeDB[(Recipe Database)]\nEnd([Meal Served])\nTransition([ ])\n\nStart --> Trigger\nTrigger -- Need meal --> SelectRecipe\nTrigger -- Special occasion --> RecipeDB\n\nSelectRecipe[/Choose recipe/]\nRecipeDB -- Fetch recipe --> SelectRecipe\n\nsubgraph Planning and Preparation\n    CheckIngredients[Review available ingredients in pantry and fridge]\n    IngredientsOK{All ingredients available?}\n    ShoppingList[/Create missing items list/]\n    Shop[Purchase missing ingredients]\n    PrepStation[Prepare workstation]\nend\n\nSelectRecipe --> CheckIngredients\nCheckIngredients --> IngredientsOK\nIngredientsOK -- No --> ShoppingList\nShoppingList --> Shop\nShop --> PrepStation\nIngredientsOK -- Yes --> PrepStation\n\nsubgraph Ingredient Preparation\n    Wash[Wash produce thoroughly]\n    Chop[Chop vegetables and proteins]\n    Measure[/Measure ingredients accurately/]\n    Preheat[Preheat oven or pan]\nend\n\nPrepStation --> Wash\nWash --> Chop\nChop --> Measure\nMeasure --> Preheat\n\nsubgraph Cooking Process\n    Cook[[Execute cooking steps]]\n    Monitor[Monitor texture and aroma]\n    Adjust{Adjust seasoning?}\n    Season[Add spices or salt]\n    Plate[Plate the dish attractively]\nend\n\nPreheat --> Cook\nCook --> Monitor\nMonitor --> Adjust\nAdjust -- Yes --> Season\nSeason --> Monitor\nAdjust -- No --> Plate\n\nPlate --> Transition\nTransition --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Cooking Process])\nB([ ])\nC[/Review recipe instructions/]\nD[Gather ingredients from storage]\nE[(Pantry Inventory)]\nF{Are all ingredients available?}\nG[Create missing items list]\nH[/Go shopping for ingredients/]\nI[[Restock pantry database]]\nJ[Wash and prepare vegetables thoroughly]\nK[Measure ingredients precisely]\nL[Preheat oven or stove]\nM{Is special equipment required?}\nN[Retrieve required tools]\nO[[Calibrate kitchen equipment]]\nP[Mix ingredients in correct order]\nQ{Does mixture meet consistency requirements?}\nR[Adjust seasoning or texture]\nS[Heat pan with appropriate oil]\nT[Cook ingredients according to recipe]\nU{Is food cooked properly?}\nV[Continue cooking and monitor closely]\nW[Plate the dish attractively]\nX[/Serve meal to guests/]\nY{Is presentation satisfactory?}\nZ[Add garnish and final touches]\nAA[(Recipe Notes Database)]\nAB[Clean used utensils and surfaces]\nAC[[Store leftovers safely]]\nAD([End Cooking Process])\n\nA --> B\nB --> C\nC -- Review complete --> D\nD --> E\nE --> F\nF -- No --> G\nG --> H\nH -- After purchase --> I\nI --> J\nF -- Yes --> J\nJ --> K\nK --> L\nL --> M\nM -- Yes --> N\nN --> O\nO --> P\nM -- No --> P\nP --> Q\nQ -- No --> R\nR --> P\nQ -- Yes --> S\nS --> T\nT --> U\nU -- No --> V\nV --> T\nU -- Yes --> W\nW --> Y\nY -- No --> Z\nZ --> W\nY -- Yes --> X\nX --> AA\nAA --> AB\nAB -- Cleanup done --> AC\nAC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Cooking Process])\nEnd([Meal Completed])\nEmptyA([ ])\nEmptyB([ ])\nRecipeDB[(Recipe Database)]\nInventoryDB[(Inventory Storage)]\n\nStart --> EmptyA\nEmptyA --> MenuPlan[Plan the desired meal based on preferences]\nMenuPlan -- Retrieve recipe --> RecipeDB\nMenuPlan --> CheckInventory[Verify ingredient availability]\nCheckInventory -- Query stock --> InventoryDB\nCheckInventory --> IngredientsAvailable{All ingredients available?}\n\nIngredientsAvailable -- No --> CreateShoppingList[Create missing ingredient list]\nCreateShoppingList --> GoShopping[[Procure ingredients from store]]\nGoShopping -- Items purchased --> UpdateInventory[Update pantry records]\nUpdateInventory --> InventoryDB\nIngredientsAvailable -- Yes --> WashHands[Wash hands thoroughly before handling food]\nUpdateInventory --> WashHands\n\nsubgraph Preparation Phase\nWashHands --> PreheatOven[Preheat oven to required temperature]\nPreheatOven --> PrepareIngredients[Prepare all ingredients carefully]\nPrepareIngredients --> ChopVegetables[Chop vegetables evenly]\nPrepareIngredients --> MarinateProtein[Marinate protein with spices]\nPrepareIngredients --> MeasureSpices[Measure spices accurately]\nChopVegetables --> CleanAsYouGo[Maintain a clean workspace]\nMarinateProtein --> CleanAsYouGo\nMeasureSpices --> CleanAsYouGo\nend\n\nsubgraph Cooking Phase\nCleanAsYouGo --> HeatPan[Heat pan to cooking temperature]\nHeatPan --> CookProtein[Cook protein until safe internal temperature]\nCookProtein --> StirIngredients[Combine and stir all components]\nStirIngredients --> TasteDish{Is seasoning balanced?}\nTasteDish -- No --> AdjustSeasoning[Adjust seasoning and flavor profile]\nAdjustSeasoning --> StirIngredients\nTasteDish -- Yes --> PlateDish[Plate the dish attractively]\nend\n\nsubgraph Post Cooking and Cleanup\nPlateDish --> ServeMeal[Serve meal while hot]\nServeMeal --> StoreLeftovers{Are there leftovers?}\nStoreLeftovers -- Yes --> StoreFood[Store leftovers in containers]\nStoreLeftovers -- No --> DiscardWaste[Discard food scraps responsibly]\nStoreFood --> TurnOffAppliances[Turn off stove and appliances]\nDiscardWaste --> TurnOffAppliances\nTurnOffAppliances --> FinalClean[Perform final kitchen cleaning]\nFinalClean --> EmptyB\nend\n\nEmptyB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 36,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Cooking Process])\n    B([ ])\n    C[/Collect recipe requirements/]\n    D[Review the full recipe carefully]\n    E{All ingredients available?}\n    F[/Create shopping list/]\n    G[Go to grocery store]\n    H[/Purchase missing ingredients/]\n    I[(Pantry Inventory Database)]\n    J[Store ingredients properly]\n    K[Wash hands thoroughly]\n    L[Sanitize work surfaces]\n    M[Gather required tools]\n    N{Special equipment needed?}\n    O[[Setup Food Processor]]\n    P[[Preheat Oven Module]]\n    Q[Preheat oven]\n    R[Measure ingredients precisely]\n    S[/Measured quantities/]\n    T[Chop vegetables]\n    U[Prepare proteins]\n    V{Marinate required?}\n    W[Marinate ingredients]\n    X[Heat cooking pan]\n    Y[Add oil or butter]\n    Z[Cook main ingredients]\n    AA{Food browning correctly?}\n    BB[Adjust heat level]\n    CC[Stir ingredients evenly]\n    DD{Liquid required?}\n    EE[/Add water or stock/]\n    FF[Simmer dish]\n    GG{Dish fully cooked?}\n    HH[Check internal temperature]\n    II[(Temperature Log)]\n    JJ[Turn off heat]\n    KK[Plate the dish attractively]\n    LL[Add garnishes]\n    MM[/Serve meal/]\n    NN([End Cooking Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    G --> H\n    H --> J\n    E -- Yes --> K\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N -- Yes --> O\n    O --> P\n    N -- No --> Q\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U --> V\n    V -- Yes --> W\n    V -- No --> X\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- No --> BB\n    BB --> CC\n    AA -- Yes --> CC\n    CC --> DD\n    DD -- Yes --> EE\n    EE --> FF\n    DD -- No --> FF\n    FF --> GG\n    GG -- No --> HH\n    HH --> II\n    II --> FF\n    GG -- Yes --> JJ\n    JJ --> KK\n    KK --> LL\n    LL --> MM\n    MM --> NN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Start Cooking])\nEnd([Meal Completed])\nPause([ ])\nRecipeDB[(Recipe Database)]\nInventoryDB[(Inventory Stock)]\nTimerSystem[[Timer Service]]\nCleanupService[[Cleaning Routine]]\n\nStart --> -- Initiate --> DecideMeal\nPause --> -- Resume --> ContinueCooking\nContinueCooking --> End\n\nDecideMeal{Choose a recipe?}\nDecideMeal --> -- Select existing --> RetrieveRecipe\nDecideMeal --> -- Create new --> PlanMeal\n\nRetrieveRecipe[/Load recipe details/]\nPlanMeal[Outline desired dish and flavors]\nRetrieveRecipe --> RecipeDB\nRecipeDB --> -- Data fetched --> ReviewRecipe\nPlanMeal --> ReviewRecipe\n\nReviewRecipe[Carefully read the full recipe instructions]\nReviewRecipe --> CheckIngredients\n\nCheckIngredients{All ingredients available?}\nCheckIngredients --> -- Yes --> GatherIngredients\nCheckIngredients --> -- No --> CreateShoppingList\n\nCreateShoppingList[/Prepare shopping list/]\nCreateShoppingList --> PurchaseItems\nPurchaseItems[Buy missing ingredients]\nPurchaseItems --> InventoryDB\nInventoryDB --> -- Updated --> GatherIngredients\n\nsubgraph Preparation Phase\nGatherIngredients[Collect all required ingredients]\nWashProduce[Wash vegetables and fruits thoroughly]\nMeasureIngredients[Measure precise quantities]\nChopIngredients[Chop, slice, and dice components]\nMarinateFood[Marinate proteins if required]\nPreheatAppliance[Preheat oven or pan]\nPrepComplete([ ])\nend\n\nGatherIngredients --> WashProduce\nWashProduce --> MeasureIngredients\nMeasureIngredients --> ChopIngredients\nChopIngredients --> -- If required --> MarinateFood\nChopIngredients --> -- Skip --> PreheatAppliance\nMarinateFood --> PreheatAppliance\nPreheatAppliance --> PrepComplete\n\nsubgraph Cooking Phase\nHeatOil[Heat oil in pan]\nAddIngredients[Add ingredients in sequence]\nStirFood[Stir and monitor texture]\nAdjustSeasoning[Adjust seasoning to taste]\nMonitorTimer[Track cooking time]\nCheckDoneness{Is food cooked properly?}\nContinueHeating[Continue heating process]\nRemoveFromHeat[Remove food from heat]\nRestFood[Allow dish to rest briefly]\nCookingComplete([ ])\nend\n\nPrepComplete --> HeatOil\nHeatOil --> AddIngredients\nAddIngredients --> StirFood\nStirFood --> AdjustSeasoning\nAdjustSeasoning --> MonitorTimer\nMonitorTimer --> TimerSystem\nTimerSystem --> -- Alert --> CheckDoneness\nCheckDoneness --> -- No --> ContinueHeating\nContinueHeating --> StirFood\nCheckDoneness --> -- Yes --> RemoveFromHeat\nRemoveFromHeat --> RestFood\nRestFood --> CookingComplete\n\nsubgraph Plating and Serving\nSelectPlates[Select appropriate serving plates]\nPlateDish[Plate the dish attractively]\nGarnishDish[Add final garnishes]\nServeMeal[Serve meal to guests]\nCollectFeedback[/Gather feedback/]\nServingComplete([ ])\nend\n\nCookingComplete --> SelectPlates\nSelectPlates --> PlateDish\nPlateDish --> GarnishDish\nGarnishDish --> ServeMeal\nServeMeal --> CollectFeedback\nCollectFeedback --> -- Positive --> ServingComplete\nCollectFeedback --> -- Improvements noted --> ReviewRecipe\n\nServingComplete --> Cleanup\n\nCleanup[Clean kitchen surfaces and tools]\nCleanup --> CleanupService\nCleanupService --> -- Finished --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 59,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

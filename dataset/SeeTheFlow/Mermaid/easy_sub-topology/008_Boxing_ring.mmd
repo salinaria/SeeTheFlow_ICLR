@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+RulesDB[(RulesDB)]
+ScoreDB[(ScoreDB)]
+
+Start --> CheckEvent
+CheckEvent{CheckEvent}
+CheckEvent -- Yes --> SetupRing
+CheckEvent -- No --> End
+
+SetupRing[SetupRing]
+SetupRing --> InspectRing
+InspectRing{InspectRing}
+InspectRing -- Approved --> RegisterFighters
+InspectRing -- Failed --> SetupRing
+
+RegisterFighters[/RegisterFighters/]
+RegisterFighters --> MedicalCheck
+MedicalCheck{MedicalCheck}
+MedicalCheck -- Yes --> WeighIn
+MedicalCheck -- No --> End
+
+WeighIn[/WeighIn/]
+WeighIn --> StoreRecords
+StoreRecords --> RulesDB
+RulesDB --> Transition
+
+subgraph Pre_Fight_Preparation
+CornerAssign[CornerAssign]
+RefBrief[[RefBrief]]
+GearCheck[GearCheck]
+FightReady{FightReady}
+CornerAssign --> RefBrief
+RefBrief --> GearCheck
+GearCheck --> FightReady
+FightReady -- Ready --> RingWalk
+FightReady -- Not ready --> GearCheck
+end
+
+Transition --> CornerAssign
+
+subgraph Live_Bout_Management
+RingWalk[RingWalk]
+StartRound[[StartRound]]
+MonitorAction[MonitorAction]
+Knockdown{Knockdown}
+Count[/Count/]
+ScoreRound[ScoreRound]
+RingWalk --> StartRound
+StartRound --> MonitorAction
+MonitorAction --> Knockdown
+Knockdown -- Yes --> Count
+Knockdown -- No --> ScoreRound
+Count --> MonitorAction
+MonitorAction -- Round ends --> ScoreRound
+ScoreRound --> ScoreDB
+end
+
+subgraph Post_Fight_Process
+FinalBell[FinalBell]
+CollectCards[/CollectCards/]
+Decision{Decision}
+Announce[[Announce]]
+MedicalReview[MedicalReview]
+FinalBell --> CollectCards
+CollectCards --> Decision
+Decision -- Yes --> Announce
+Decision -- Draw --> Announce
+Announce --> MedicalReview
+end
+
+ScoreDB --> FinalBell
+MedicalReview --> End

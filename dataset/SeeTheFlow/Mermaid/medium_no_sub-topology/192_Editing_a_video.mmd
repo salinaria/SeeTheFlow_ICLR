@@ -1,0 +1,74 @@
+flowchart TD
+    Start([Start])
+    DefineGoals[DefineGoals]
+    CollectFootage[/CollectFootage/]
+    ImportMedia[ImportMedia]
+    MediaStorage[(MediaStorage)]
+    OrganizeClips[OrganizeClips]
+    ReviewClips[ReviewClips]
+    Usable{Usable}
+    LogIssues[LogIssues]
+    RequestMissing[RequestMissing]
+    AllAssetsReady{AllAssetsReady}
+    CreateProject[CreateProject]
+    SetupTimeline[SetupTimeline]
+    RoughCut[RoughCut]
+    StoryFlow{StoryFlow}
+    AdjustSequence[AdjustSequence]
+    AddBroll[AddBroll]
+    FineCut[FineCut]
+    AddTransitions[AddTransitions]
+    ColorCorrection[ColorCorrection]
+    AudioEdit[AudioEdit]
+    CleanAudio[[CleanAudio]]
+    SoundTrackSelect[SoundTrackSelect]
+    GraphicsTitles[GraphicsTitles]
+    ClientReview{ClientReview}
+    ExportSettings[ExportSettings]
+    RenderVideo[RenderVideo]
+    RenderSuccess{RenderSuccess}
+    FixErrors[FixErrors]
+    FinalOutput[/FinalOutput/]
+    ArchiveProject[ArchiveProject]
+    BackupStorage[(BackupStorage)]
+    End([End])
+    EmptyEnd([EmptyEnd])
+
+    Start --> DefineGoals
+    DefineGoals --> CollectFootage
+    CollectFootage --> ImportMedia
+    ImportMedia --> MediaStorage
+    MediaStorage --> OrganizeClips
+    OrganizeClips --> ReviewClips
+    ReviewClips --> Usable
+    Usable -- No --> LogIssues
+    LogIssues --> RequestMissing
+    RequestMissing --> AllAssetsReady
+    Usable -- Yes --> AllAssetsReady
+    AllAssetsReady -- No --> CollectFootage
+    AllAssetsReady -- Yes --> CreateProject
+    CreateProject --> SetupTimeline
+    SetupTimeline --> RoughCut
+    RoughCut --> StoryFlow
+    StoryFlow -- No --> AdjustSequence
+    AdjustSequence --> AddBroll
+    AddBroll --> FineCut
+    StoryFlow -- Yes --> FineCut
+    FineCut --> AddTransitions
+    AddTransitions --> ColorCorrection
+    ColorCorrection --> AudioEdit
+    AudioEdit --> CleanAudio
+    CleanAudio --> SoundTrackSelect
+    SoundTrackSelect --> GraphicsTitles
+    GraphicsTitles --> ClientReview
+    ClientReview -- Revisions Required --> AdjustSequence
+    ClientReview -- Approved --> ExportSettings
+    ExportSettings --> RenderVideo
+    RenderVideo --> RenderSuccess
+    RenderSuccess -- No --> FixErrors
+    FixErrors --> RenderVideo
+    RenderSuccess -- Yes --> FinalOutput
+    FinalOutput --> ArchiveProject
+    ArchiveProject --> BackupStorage
+    BackupStorage --> End
+    End --> EmptyEnd

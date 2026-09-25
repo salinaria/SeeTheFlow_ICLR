@@ -1,0 +1,42 @@
+flowchart TD
+Start([Start])
+Intro[Intro]
+Attendance[/Attendance/]
+Materials[Materials]
+SupplyCheck{SupplyCheck}
+AltPlan[AltPlan]
+Setup[Setup]
+Transition([Transition])
+Demo[[Demo]]
+Clarify[Clarify]
+Guided[Guided]
+Create[Create]
+TimeCheck{TimeCheck}
+Refine[Refine]
+CritiquePrep[CritiquePrep]
+Critique[Critique]
+Portfolio[(Portfolio)]
+Cleanup[[Cleanup]]
+End([End])
+
+Start --> Intro
+Intro -- Attendance confirmed --> Attendance
+Attendance --> Materials
+Materials -- Supplies missing --> SupplyCheck
+SupplyCheck -- Available --> Setup
+SupplyCheck -- Out of stock --> AltPlan
+AltPlan --> Setup
+Setup --> Transition
+Transition --> Demo
+Demo -- Students attentive --> Guided
+Demo -- Need clarification --> Clarify
+Clarify --> Guided
+Guided --> Create
+Create -- Review progress --> TimeCheck
+TimeCheck -- Yes --> Refine
+TimeCheck -- No --> Cleanup
+Refine --> CritiquePrep
+CritiquePrep --> Critique
+Critique -- Feedback recorded --> Portfolio
+Portfolio --> Cleanup
+Cleanup -- Area spotless --> End

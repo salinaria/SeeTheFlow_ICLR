@@ -1,0 +1,61 @@
+flowchart TD
+
+Start([Streaming Session Begins])
+End([Stream Ended])
+Empty([ ])
+
+ViewerDB[(Viewer Analytics DB)]
+StreamArchive[(Stream Archive Storage)]
+
+Start --> CheckSetup
+
+subgraph Pre-Streaming Preparation
+    CheckSetup[Verify hardware and internet connection]
+    GameSelect[/Select game title/]
+    ConfigureSettings[Adjust resolution, bitrate, and overlays]
+    AuthPlatform[[Authenticate with streaming platform]]
+    ReadyCheck{Is everything configured properly?}
+    FixIssues[Resolve technical issues]
+end
+
+CheckSetup --> GameSelect
+GameSelect --> ConfigureSettings
+ConfigureSettings --> AuthPlatform
+AuthPlatform --> ReadyCheck
+ReadyCheck -- No --> FixIssues
+FixIssues --> ConfigureSettings
+ReadyCheck -- Yes --> LaunchGame
+
+subgraph Live Streaming Operations
+    LaunchGame[Launch the game]
+    CaptureFeed[[Initialize capture software]]
+    GoLive[/Start live broadcast/]
+    StableConnection{Is stream stable?}
+    MonitorChat[Engage with viewers and moderate chat]
+    AdjustStream[Optimize bitrate or resolution]
+end
+
+LaunchGame --> CaptureFeed
+CaptureFeed --> GoLive
+GoLive --> StableConnection
+StableConnection -- Yes --> MonitorChat
+StableConnection -- No --> AdjustStream
+AdjustStream --> StableConnection
+MonitorChat --> ViewerDB
+
+subgraph Post-Streaming Activities
+    EndSession[/Stop live broadcast/]
+    SaveRecording[Save stream recording]
+    EditHighlights[[Create highlight clips]]
+    PublishContent[Publish replay and clips]
+end
+
+MonitorChat -- When finished --> EndSession
+EndSession --> SaveRecording
+SaveRecording --> StreamArchive
+SaveRecording --> EditHighlights
+EditHighlights --> PublishContent
+PublishContent --> End
+
+ViewerDB --> Empty
+Empty --> End

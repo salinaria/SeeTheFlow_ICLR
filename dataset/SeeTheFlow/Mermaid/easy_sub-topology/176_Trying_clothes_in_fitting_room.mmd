@@ -1,0 +1,74 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abandon([Abandon])
+
+StoreDB[(StoreDB)]
+
+Start --> Browse
+
+subgraph Selection Phase
+Browse[Browse]
+PickItems[PickItems]
+CheckSize[/CheckSize/]
+DecisionSize{DecisionSize}
+RequestAssist[[RequestAssist]]
+AltChoice[AltChoice]
+AddToCart[AddToCart]
+end
+
+Browse --> PickItems
+PickItems --> CheckSize
+CheckSize --> DecisionSize
+DecisionSize -- Yes --> AddToCart
+DecisionSize -- No --> RequestAssist
+RequestAssist --> AltChoice
+AltChoice --> AddToCart
+
+AddToCart --> FittingQueue
+
+subgraph Fitting Room Process
+FittingQueue[FittingQueue]
+RoomReady{RoomReady}
+AssignRoom[[AssignRoom]]
+EnterRoom[EnterRoom]
+TryClothes[TryClothes]
+MirrorCheck[/MirrorCheck/]
+FitDecision{FitDecision}
+KeepItem[KeepItem]
+RejectItem[RejectItem]
+end
+
+FittingQueue --> RoomReady
+RoomReady -- Available --> AssignRoom
+RoomReady -- Not available --> FittingQueue
+AssignRoom --> EnterRoom
+EnterRoom --> TryClothes
+TryClothes --> MirrorCheck
+MirrorCheck --> FitDecision
+FitDecision -- Yes --> KeepItem
+FitDecision -- No --> RejectItem
+
+KeepItem --> ExitRoom
+RejectItem --> ExitRoom
+
+subgraph Post Fitting Actions
+ExitRoom[ExitRoom]
+ReturnItems[/ReturnItems/]
+ProceedCheckout[ProceedCheckout]
+PaymentProcess[[PaymentProcess]]
+PaymentApproved{PaymentApproved}
+end
+
+ExitRoom --> ReturnItems
+ExitRoom --> ProceedCheckout
+ProceedCheckout --> PaymentProcess
+PaymentProcess --> PaymentApproved
+PaymentApproved -- Approved --> End
+PaymentApproved -- Declined --> ProceedCheckout
+
+ReturnItems --> StoreDB
+StoreDB --> End
+RejectItem -- All rejected --> Abandon
+Abandon --> End

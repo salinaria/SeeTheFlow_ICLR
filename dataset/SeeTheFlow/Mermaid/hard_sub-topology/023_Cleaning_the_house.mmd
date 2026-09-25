@@ -1,0 +1,103 @@
+flowchart TD
+
+%% مستقل nodes
+Start([Start])
+Trigger[/Trigger/]
+SuppliesDB[(SuppliesDB)]
+ChecklistDB[(ChecklistDB)]
+End([End])
+Pause([Pause])
+Review{Review}
+Log[/Log/]
+
+Start --> Trigger
+Trigger --> Pause
+Pause --> Plan
+SuppliesDB -->|e| Gather
+ChecklistDB -->|e| Plan
+Review -- Yes --> End
+Review -- No --> Plan
+End --> Log
+
+%% Planning Phase
+subgraph Planning Phase
+Plan[Plan]
+Assess[Assess]
+Priority{Priority}
+Gather[Gather]
+Restock[Restock]
+Schedule[Schedule]
+Delegate{Delegate}
+Assign[Assign]
+Prepare[[Prepare]]
+Ready([Ready])
+end
+
+Pause --> Plan
+Plan --> Assess
+Assess --> Priority
+Priority -- Yes --> Schedule
+Priority -- No --> Schedule
+Schedule --> Delegate
+Delegate -- Yes --> Assign
+Delegate -- No --> Gather
+Assign --> Gather
+Gather -->|e| Restock
+Restock --> Prepare
+Gather -->|e| Prepare
+Prepare --> Ready
+
+%% Room Cleaning Phase
+subgraph Room Cleaning Phase
+RoomSelect{RoomSelect}
+Declutter[Declutter]
+Trash[/Trash/]
+Dust[Dust]
+Wipe[Wipe]
+Vacuum[Vacuum]
+Mop[Mop]
+Windows[Windows]
+Disinfect[Disinfect]
+Inspect{Inspect}
+CompleteRoom([CompleteRoom])
+end
+
+Ready --> RoomSelect
+RoomSelect --> Declutter
+Declutter --> Trash
+Trash --> Dust
+Dust --> Wipe
+Wipe --> Vacuum
+Vacuum --> Mop
+Mop --> Windows
+Windows --> Disinfect
+Disinfect --> Inspect
+Inspect -- Yes --> CompleteRoom
+Inspect -- No --> Dust
+CompleteRoom -->|e| RoomSelect
+CompleteRoom -->|e| Finalize
+
+%% Finishing Phase
+subgraph Finishing Phase
+Finalize[Finalize]
+Laundry[[Laundry]]
+Refresh[/Refresh/]
+Air[Air]
+Dispose[Dispose]
+FinalCheck[FinalCheck]
+Satisfaction{Satisfaction}
+TouchUp[TouchUp]
+CloseOut([CloseOut])
+end
+
+RoomSelect -- No rooms left --> Finalize
+Finalize --> Laundry
+Laundry --> Refresh
+Refresh --> Air
+Air --> Dispose
+Dispose --> FinalCheck
+FinalCheck --> Satisfaction
+Satisfaction -- Yes --> CloseOut
+Satisfaction -- No --> TouchUp
+TouchUp --> FinalCheck
+CloseOut --> Review

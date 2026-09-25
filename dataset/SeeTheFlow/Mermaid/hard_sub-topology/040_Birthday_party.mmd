@@ -1,0 +1,107 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+ArchiveDB[(ArchiveDB)]
+GuestDB[(GuestDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> Transition1
+Transition1 --> Vision
+
+Vision[Vision]
+Vision --> BudgetCheck{BudgetCheck}
+
+BudgetCheck -- Yes --> LoadBudget[/LoadBudget/]
+BudgetCheck -- No --> SetBudget[SetBudget]
+
+LoadBudget --> BudgetDB
+SetBudget --> BudgetDB
+BudgetDB --> GuestEstimate[GuestEstimate]
+
+GuestEstimate --> GuestDB
+GuestDB --> VenueDecision{VenueDecision}
+
+subgraph Planning Phase
+ThemeSelect[ThemeSelect]
+DateSelect[DateSelect]
+VenueSearch[VenueSearch]
+VenueBook[[VenueBook]]
+HomePrep[HomePrep]
+VendorList[VendorList]
+SendSaveDate[/SendSaveDate/]
+TrackRSVP[/TrackRSVP/]
+RSVPReview{RSVPReview}
+AdjustPlan[AdjustPlan]
+end
+
+VenueDecision -- External venue --> VenueSearch
+VenueDecision -- Home party --> HomePrep
+
+VenueSearch --> VenueBook
+VenueBook --> ThemeSelect
+HomePrep --> ThemeSelect
+
+ThemeSelect --> DateSelect
+DateSelect --> SendSaveDate
+SendSaveDate --> TrackRSVP
+TrackRSVP --> GuestDB
+TrackRSVP --> RSVPReview
+RSVPReview -- Low attendance --> AdjustPlan
+RSVPReview -- Good attendance --> VendorList
+AdjustPlan --> VendorList
+
+subgraph Preparation Phase
+CateringChoice[CateringChoice]
+CakeOrder[[CakeOrder]]
+DecorPlan[DecorPlan]
+BuyDecor[/BuyDecor/]
+EntertainmentBook[[EntertainmentBook]]
+MusicSetup[MusicSetup]
+GiftRegistry[/GiftRegistry/]
+LogisticsPlan[LogisticsPlan]
+ConfirmVendors{ConfirmVendors}
+FollowUp[FollowUp]
+end
+
+VendorList --> CateringChoice
+CateringChoice --> CakeOrder
+CakeOrder --> DecorPlan
+DecorPlan --> BuyDecor
+BuyDecor --> EntertainmentBook
+EntertainmentBook --> MusicSetup
+MusicSetup --> LogisticsPlan
+LogisticsPlan --> ConfirmVendors
+ConfirmVendors -- No --> FollowUp
+FollowUp --> ConfirmVendors
+ConfirmVendors -- Yes --> GiftRegistry
+
+subgraph Event Day Execution
+SetupVenue[SetupVenue]
+VendorArrival[/VendorArrival/]
+GuestArrival[/GuestArrival/]
+HostActivities[HostActivities]
+ServeFood[ServeFood]
+CakeMoment[CakeMoment]
+CaptureMemories[/CaptureMemories/]
+IssueCheck{IssueCheck}
+ResolveIssue[ResolveIssue]
+ClosingSpeech[ClosingSpeech]
+Cleanup[Cleanup]
+end
+
+GiftRegistry --> SetupVenue
+SetupVenue --> VendorArrival
+VendorArrival --> GuestArrival
+GuestArrival --> HostActivities
+HostActivities --> ServeFood
+ServeFood --> CakeMoment
+CakeMoment --> CaptureMemories
+CaptureMemories --> IssueCheck
+IssueCheck -- Yes --> ResolveIssue
+ResolveIssue --> HostActivities
+IssueCheck -- No --> ClosingSpeech
+ClosingSpeech --> Cleanup
+Cleanup --> ArchiveDB
+ArchiveDB --> End

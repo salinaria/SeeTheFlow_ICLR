@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+Inspiration[/Inspiration/]
+BudgetDB[(BudgetDB)]
+InventoryDB[(InventoryDB)]
+End([End])
+Transition1([Transition1])
+
+Start --> Inspiration
+Start --> BudgetDB
+Start --> InventoryDB
+
+%% Planning Phase
+subgraph Planning Phase
+    Vision[Vision]
+    GuestList[GuestList]
+    SpaceReview[SpaceReview]
+    BudgetCheck{BudgetCheck}
+    AdjustBudget[AdjustBudget]
+    CreateList[CreateList]
+    Timeline[Timeline]
+end
+
+Inspiration --> Vision
+Vision --> SpaceReview
+SpaceReview --> GuestList
+GuestList --> CreateList
+CreateList --> Timeline
+BudgetDB --> BudgetCheck
+BudgetCheck -- No --> AdjustBudget
+AdjustBudget --> BudgetDB
+BudgetCheck -- Yes --> CreateList
+InventoryDB --> CreateList
+
+%% Procurement Phase
+subgraph Procurement and Preparation
+    ReviewInventory[ReviewInventory]
+    ConditionCheck{ConditionCheck}
+    RepairItems[RepairItems]
+    DiscardItems[DiscardItems]
+    ShoppingList[/ShoppingList/]
+    Shop[Shop]
+    DeliveryCheck{DeliveryCheck}
+    ResolveOrder[[ResolveOrder]]
+    StoreSupplies[StoreSupplies]
+end
+
+CreateList --> ReviewInventory
+ReviewInventory --> ConditionCheck
+ConditionCheck -- Yes --> RepairItems
+ConditionCheck -- No --> DiscardItems
+RepairItems --> ShoppingList
+DiscardItems --> ShoppingList
+ShoppingList --> Shop
+Shop --> DeliveryCheck
+DeliveryCheck -- No --> ResolveOrder
+ResolveOrder --> Shop
+DeliveryCheck -- Yes --> StoreSupplies
+StoreSupplies --> Transition1
+
+%% Setup and Installation
+subgraph Setup and Installation
+    PrepSpace[PrepSpace]
+    InstallLights[InstallLights]
+    LightTest{LightTest}
+    ReplaceBulbs[ReplaceBulbs]
+    PositionTree[PositionTree]
+    HangOrnaments[HangOrnaments]
+    ArrangeTable[ArrangeTable]
+    OutdoorSetup[OutdoorSetup]
+    SafetyCheck{SafetyCheck}
+    SecureItems[SecureItems]
+end
+
+Transition1 --> PrepSpace
+PrepSpace --> InstallLights
+InstallLights --> LightTest
+LightTest -- No --> ReplaceBulbs
+ReplaceBulbs --> InstallLights
+LightTest -- Yes --> PositionTree
+PositionTree --> HangOrnaments
+HangOrnaments --> ArrangeTable
+ArrangeTable --> OutdoorSetup
+OutdoorSetup --> SafetyCheck
+SafetyCheck -- No --> SecureItems
+SecureItems --> SafetyCheck
+SafetyCheck -- Yes --> End

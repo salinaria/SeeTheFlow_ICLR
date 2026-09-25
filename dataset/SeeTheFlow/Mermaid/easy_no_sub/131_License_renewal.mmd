@@ -1,0 +1,43 @@
+flowchart TD
+    A([License Holder Initiates Renewal])
+    B[Access renewal portal and review requirements]
+    C[/Enter updated personal and license information/]
+    D{Is all required data provided?}
+    E[Display missing information notice]
+    F[/Upload supporting documents/]
+    G[(Document Repository)]
+    H{Are documents valid and complete?}
+    I[Notify applicant to correct documents]
+    J[[Compliance Verification]]
+    K{Compliance approved?}
+    L[Calculate renewal fees]
+    M[/Present payment options/]
+    N{Payment successful?}
+    O[(Payment Records)]
+    P[[Issue Renewed License]]
+    Q[/Send confirmation and digital license/]
+    R([Renewal Completed])
+    S([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> C
+    D -- Yes --> F
+    F --> G
+    G --> H
+    H -- No --> I
+    I --> F
+    H -- Yes --> J
+    J --> K
+    K -- Rejected --> E
+    K -- Approved --> L
+    L --> M
+    M --> N
+    N -- No --> M
+    N -- Yes --> O
+    O --> P
+    P --> Q
+    Q -- Confirmation sent --> R
+    R --> S

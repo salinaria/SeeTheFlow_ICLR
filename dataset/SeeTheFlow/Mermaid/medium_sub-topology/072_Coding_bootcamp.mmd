@@ -1,0 +1,92 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+AlumniDB[(AlumniDB)]
+LearningPlatform[(LearningPlatform)]
+Certificate[/Certificate/]
+
+Start --> Transition1
+Transition1 --> Inquiry[/Inquiry/]
+Inquiry --> CRM[(CRM)]
+CRM --> ScreeningCall[ScreeningCall]
+ScreeningCall --> Decision1{Decision1}
+Decision1 -- No --> RejectionEmail[/RejectionEmail/]
+RejectionEmail --> End
+Decision1 -- Yes --> TechnicalTest[TechnicalTest]
+TechnicalTest --> SubmitTest[/SubmitTest/]
+SubmitTest --> EvaluateTest[EvaluateTest]
+EvaluateTest --> Decision2{Decision2}
+Decision2 -- No --> Feedback[/Feedback/]
+Feedback --> End
+Decision2 -- Yes --> OfferLetter[/OfferLetter/]
+
+subgraph Enrollment Phase
+Payment[Payment]
+PaymentPlan{PaymentPlan}
+InstallmentSetup[InstallmentSetup]
+ConfirmSeat[ConfirmSeat]
+OnboardingEmail[/OnboardingEmail/]
+AccountSetup[AccountSetup]
+AccessPlatform[[AccessPlatform]]
+end
+
+OfferLetter --> Payment
+Payment --> PaymentPlan
+PaymentPlan -- Yes --> InstallmentSetup
+PaymentPlan -- No --> ConfirmSeat
+InstallmentSetup --> ConfirmSeat
+ConfirmSeat --> OnboardingEmail
+OnboardingEmail --> AccountSetup
+AccountSetup --> AccessPlatform
+AccessPlatform --> LearningPlatform
+
+subgraph Training Phase
+Orientation[Orientation]
+Curriculum[[Curriculum]]
+DailyStandup[DailyStandup]
+ProjectWork[ProjectWork]
+CodeReview[[CodeReview]]
+MentorSupport[MentorSupport]
+Assessment[Assessment]
+PerformanceCheck{PerformanceCheck}
+RemedialPlan[RemedialPlan]
+Capstone[Capstone]
+FinalDemo[/FinalDemo/]
+end
+
+LearningPlatform --> Orientation
+Orientation --> Curriculum
+Curriculum --> DailyStandup
+DailyStandup --> ProjectWork
+ProjectWork --> CodeReview
+CodeReview --> MentorSupport
+MentorSupport --> Assessment
+Assessment --> PerformanceCheck
+PerformanceCheck -- No --> RemedialPlan
+RemedialPlan --> ProjectWork
+PerformanceCheck -- Yes --> Capstone
+Capstone --> FinalDemo
+
+subgraph Career Services Phase
+CareerWorkshop[CareerWorkshop]
+ResumeReview[[ResumeReview]]
+MockInterview[MockInterview]
+JobMatching[JobMatching]
+InterviewProcess[/InterviewProcess/]
+OfferDecision{OfferDecision}
+NegotiationSupport[NegotiationSupport]
+end
+
+FinalDemo --> CareerWorkshop
+CareerWorkshop --> ResumeReview
+ResumeReview --> MockInterview
+MockInterview --> JobMatching
+JobMatching --> InterviewProcess
+InterviewProcess --> OfferDecision
+OfferDecision -- No --> MockInterview
+OfferDecision -- Yes --> NegotiationSupport
+NegotiationSupport --> Certificate
+Certificate --> AlumniDB
+AlumniDB --> End

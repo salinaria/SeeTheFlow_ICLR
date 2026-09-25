@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+ScoreDB[(ScoreDB)]
+StatsDB[(StatsDB)]
+
+Start --> CheckSchedule
+CheckSchedule[CheckSchedule] --> ConfirmPlayers
+ConfirmPlayers{ConfirmPlayers}
+ConfirmPlayers -- No --> WalkoverProcess
+ConfirmPlayers -- Yes --> Warmup
+
+WalkoverProcess[WalkoverProcess] --> UpdateScoreWalkover
+UpdateScoreWalkover[/UpdateScoreWalkover/]
+UpdateScoreWalkover --> ScoreDB
+ScoreDB --> End
+
+subgraph Pre-Match Preparation
+Warmup[Warmup]
+EquipmentCheck[EquipmentCheck]
+CoinToss[[CoinToss]]
+SelectSide{SelectSide}
+AssignServe[AssignServe]
+ChairUmpire[ChairUmpire]
+LineJudges[LineJudges]
+SystemCheck[/SystemCheck/]
+Warmup --> EquipmentCheck
+EquipmentCheck --> CoinToss
+CoinToss --> SelectSide
+SelectSide -- Serve --> AssignServe
+SelectSide -- Receive --> AssignServe
+AssignServe --> ChairUmpire
+ChairUmpire --> LineJudges
+LineJudges --> SystemCheck
+end
+
+SystemCheck --> Transition
+Transition --> StartMatch
+
+subgraph Match Play
+StartMatch[StartMatch]
+PointRally[PointRally]
+FaultCheck{FaultCheck}
+SecondServe[SecondServe]
+DoubleFault[DoubleFault]
+RallyOutcome{RallyOutcome}
+AwardPoint[AwardPoint]
+GamePointCheck{GamePointCheck}
+UpdateGame[UpdateGame]
+SetPointCheck{SetPointCheck}
+UpdateSet[UpdateSet]
+TiebreakCheck{TiebreakCheck}
+PlayTiebreak[[PlayTiebreak]]
+MatchPointCheck{MatchPointCheck}
+StartMatch --> FaultCheck
+FaultCheck -- Fault --> SecondServe
+FaultCheck -- In --> PointRally
+SecondServe --> FaultCheck
+SecondServe -- Double Fault --> DoubleFault
+DoubleFault --> AwardPoint
+PointRally --> RallyOutcome
+RallyOutcome -- Yes --> AwardPoint
+RallyOutcome -- No --> PointRally
+AwardPoint --> GamePointCheck
+GamePointCheck -- Yes --> UpdateGame
+GamePointCheck -- No --> FaultCheck
+UpdateGame --> SetPointCheck
+SetPointCheck -- Yes --> UpdateSet
+SetPointCheck -- No --> FaultCheck
+UpdateSet --> TiebreakCheck
+TiebreakCheck -- Yes --> PlayTiebreak
+TiebreakCheck -- No --> MatchPointCheck
+PlayTiebreak --> UpdateSet
+MatchPointCheck -- No --> FaultCheck
+end
+
+subgraph Changeovers and Medical
+Changeover[Changeover]
+Hydration[/Hydration/]
+InjuryCheck{InjuryCheck}
+MedicalTimeout[[MedicalTimeout]]
+ResumePlay[ResumePlay]
+UpdateSet --> Changeover
+Changeover --> Hydration
+Hydration --> InjuryCheck
+InjuryCheck -- Yes --> MedicalTimeout
+InjuryCheck -- No --> ResumePlay
+MedicalTimeout --> ResumePlay
+ResumePlay --> MatchPointCheck
+end
+
+MatchPointCheck -- Yes --> FinalHandshake
+FinalHandshake[FinalHandshake]
+CrowdAcknowledge[CrowdAcknowledge]
+RecordFinalScore[/RecordFinalScore/]
+ArchiveStats[[ArchiveStats]]
+FinalHandshake --> CrowdAcknowledge
+CrowdAcknowledge --> RecordFinalScore
+RecordFinalScore --> ScoreDB
+RecordFinalScore --> StatsDB
+StatsDB --> ArchiveStats
+ArchiveStats --> End

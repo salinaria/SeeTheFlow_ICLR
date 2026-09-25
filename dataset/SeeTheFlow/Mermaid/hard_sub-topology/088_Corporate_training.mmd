@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Global Independent Nodes
+A([A])
+B[(B)]
+C[(C)]
+D([D])
+E([E])
+F[/F/]
+G{G}
+H[/H/]
+
+A --> F
+F --> G
+G -- Yes --> H
+G -- No --> I
+H --> I
+I[I] --> J
+
+%% Needs Analysis Subgraph
+subgraph Needs_Analysis_Phase [Needs_Analysis_Phase]
+J[J]
+K[/K/]
+L[L]
+M{M}
+N[N]
+O[[O]]
+P[/P/]
+Q[Q]
+R{R}
+S[S]
+end
+
+I --> J
+J --> K
+K --> L
+L --> M
+M -- No --> S
+S --> J
+M -- Yes --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R -- Approved --> T
+R -- Rejected --> S
+
+%% Design and Development Subgraph
+subgraph Design_and_Development [Design_and_Development]
+T[T]
+U{U}
+V[V]
+W[W]
+X[X]
+Y[[Y]]
+Z[/Z/]
+AA[AA]
+AB[AB]
+AC{AC}
+AD[AD]
+AE[AE]
+end
+
+T --> U
+U -- Internal --> V
+U -- External --> W
+V --> X
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AD --> Y
+AC -- Yes --> AE
+AE --> B
+
+%% Delivery and Evaluation Subgraph
+subgraph Delivery_and_Evaluation [Delivery_and_Evaluation]
+AF[AF]
+AG[/AG/]
+AH{AH}
+AI[AI]
+AJ[AJ]
+AK[[AK]]
+AL[/AL/]
+AM[AM]
+AN{AN}
+AO[AO]
+AP[AP]
+AQ[/AQ/]
+AR[AR]
+AS{AS}
+AT[AT]
+AU[AU]
+end
+
+B --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AI
+AI --> AF
+AH -- Yes --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- No --> AP
+AP --> AM
+AO --> AQ
+AQ --> AR
+AR --> AS
+AS -- No --> AT
+AT --> AU
+AU --> AE
+AS -- Yes --> AV
+
+%% Closing and Records
+AV[AV] --> C
+C --> AW[AW]
+AW --> D
+D --> E

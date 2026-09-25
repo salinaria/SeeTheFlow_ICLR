@@ -1,0 +1,49 @@
+flowchart TD
+    Start([Start home office day])
+    T1([ ])
+    CheckSchedule[Review calendar and priorities]
+    D1{Urgent tasks identified?}
+    PlanTasks[Create task plan for the day]
+    QuickResponse[Address urgent emails and messages]
+    WorkspaceSetup[Prepare dedicated workspace]
+    D2{All tools functioning?}
+    ITSupport[[Contact IT support]]
+    CloudFiles[(Cloud storage)]
+    AccessFiles[/Access project files/]
+    DeepWork[Perform focused work sessions]
+    D3{Meeting scheduled now?}
+    JoinMeeting[[Join virtual meeting]]
+    NotesDB[(Notes repository)]
+    DocumentNotes[/Record key decisions and actions/]
+    Break[Take short wellness break]
+    ProgressReview[Evaluate progress against plan]
+    D4{Goals achieved for today?}
+    WrapUp[Organize files and update task tracker]
+    T2([ ])
+    End([End workday])
+
+    Start --> T1
+    T1 --> CheckSchedule
+    CheckSchedule --> D1
+    D1 -- Yes --> QuickResponse
+    D1 -- No --> PlanTasks
+    QuickResponse -- After triage --> PlanTasks
+    PlanTasks -- Plan ready --> WorkspaceSetup
+    WorkspaceSetup --> D2
+    D2 -- No --> ITSupport
+    ITSupport -- Resolved --> WorkspaceSetup
+    D2 -- Yes --> CloudFiles
+    CloudFiles --> AccessFiles
+    AccessFiles -- Files loaded --> DeepWork
+    DeepWork --> D3
+    D3 -- Yes --> JoinMeeting
+    JoinMeeting --> DocumentNotes
+    D3 -- No --> DocumentNotes
+    DocumentNotes --> NotesDB
+    NotesDB --> Break
+    Break -- Refreshed --> ProgressReview
+    ProgressReview --> D4
+    D4 -- No --> DeepWork
+    D4 -- Yes --> WrapUp
+    WrapUp --> T2
+    T2 --> End

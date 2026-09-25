@@ -1,0 +1,18 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive two sorted arrays arr1 and arr2, their sizes m and n, and k-th position k"/]
+    B --> C["Initialize new array sorted1 with size m + n"]
+    C --> D["Initialize counters i, j, d to 0"]
+    D --> E{"i < m AND j < n"}
+    E -->|Yes| F{"arr1[i] < arr2[j]"}
+    F -->|Yes| G["Assign arr1[i] to sorted1[d], increment i and d"]
+    G --> H{"i < m AND j < n"}
+    F -->|No| I["Assign arr2[j] to sorted1[d], increment j and d"]
+    I --> H
+    E -->|No| J{"i < m"}
+    J -->|Yes| K["Assign arr1[i] to sorted1[d], increment i and d"]
+    K --> J
+    J -->|No| L{"j < n"}
+    L -->|Yes| M["Assign arr2[j] to sorted1[d], increment j and d"]
+    M --> L
+    L -->|No| N[/"Return element at k-th position in sorted1[k - 1]"/]
+    N --> O(["End"])

@@ -1,0 +1,72 @@
+{
+  "index": 130,
+  "context": "Arrest procedure",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Arrest Process Begins])\nB[Officer observes suspicious activity in public area]\nC{Probable cause established?}\nD[Insufficient grounds]\nE[Approach suspect and identify as law enforcement]\nF[Identity Check]\nG[/Request identification documents/]\nH{Valid ID provided?}\nI[Detain for verification]\nJ[[Run warrant check procedure]] \nK[(Criminal Records Database)]\nL{Active warrant found?}\nM[Inform suspect of reason for arrest]\nN[Miranda Warning]\nO[/Read rights and confirm understanding/]\nP{Suspect resists?}\nQ[Apply reasonable restraint techniques]\nR[Handcuff and search for weapons]\nS[(Evidence Log)]\nT[[Transport to detention facility]]\nU([Booking and custody transfer complete])\nV([ ])\n\nA --> B\nB --> C\nC -- No --> D\nD --> V\nC -- Yes --> E\nE --> F\nF --> G\nG --> H\nH -- No --> I\nH -- Yes --> J\nI --> J\nJ --> K\nK --> L\nL -- No warrant --> V\nL -- Warrant confirmed --> M\nM --> N\nN --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nQ --> R\nR --> S\nS -- Evidence recorded --> T\nT --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Arrest Triggered])\nEnd([Case Handover or Release])\nVoid([ ])\n\nWarrantDB[(Warrant Database)]\nCustodyDB[(Custody Records)]\n\nStart --> Report[/Receive complaint or observe incident/]\nReport --> Assess{Is there probable cause?}\nAssess -- No --> Void\nVoid --> End\nAssess -- Yes --> Dispatch[Notify dispatch and request backup]\nDispatch --> WarrantCheck[/Run warrant and identity check/]\nWarrantCheck --> WarrantDB\nWarrantDB --> Confirm{Active warrant found?}\n\nsubgraph Pre-Arrest Assessment\nRightsReview[Review legal grounds for arrest]\nRiskEval[Evaluate threat and flight risk]\nSupervisorNotify[[Notify supervising officer]]\nConfirm -- Yes --> RightsReview\nConfirm -- No --> RightsReview\nRightsReview --> RiskEval\nRiskEval --> SupervisorNotify\nend\n\nSupervisorNotify --> Approach[Approach suspect safely]\n\nsubgraph Arrest Execution\nIdentify[Identify as law enforcement officer]\nInform[Inform suspect of reason for arrest]\nCompliance{Is suspect compliant?}\nRestrain[Apply restraints]\nForce[[Use of force protocol]]\nSearch[Conduct safety search]\nSeize[/Secure evidence and personal property/]\nIdentify --> Inform\nInform --> Compliance\nCompliance -- Yes --> Restrain\nCompliance -- No --> Force\nForce --> Restrain\nRestrain --> Search\nSearch --> Seize\nend\n\nApproach --> Identify\n\nsubgraph Post-Arrest Processing\nTransport[Transport to detention facility]\nBooking[/Collect biometrics and personal data/]\nMedical{Medical attention required?}\nMedicalCare[[Provide medical evaluation]]\nStatement[Document arrest report]\nUpdateDB[/Update custody records/]\nTransport --> Booking\nBooking --> Medical\nMedical -- Yes --> MedicalCare\nMedical -- No --> Statement\nMedicalCare --> Statement\nStatement --> UpdateDB\nUpdateDB --> CustodyDB\nend\n\nSeize --> Transport\nCustodyDB --> End\nBooking -- Data verified --> Statement\nSearch -- Contraband found --> Seize\nRiskEval -- High risk --> Dispatch",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA1([Arrest procedure begins]) \nA2[/Incident details received from public or officer/]\nA3[Record initial complaint]\nA4{Is there probable cause?}\nA5[Identify suspect and location]\nA6[Collect additional information]\nA7{Warrant required?}\nA8([ ])\nA9[[Operational planning]]\nA10{Is suspect present?}\nA11[Approach and identify as law enforcement]\nA12[Conduct surveillance]\nA13[Establish control of the scene]\nA14{Is suspect resisting?}\nA15[Apply reasonable force]\nA16[Secure suspect with restraints]\nA17[Search incident to arrest]\nA18[(Evidence log)]\nA19[No contraband located]\nA20[Transport to police station]\nA21[/Advise suspect of legal rights/]\nA22{Prosecutor approves charges?}\nA23[File formal charges]\nA24[Release individual]\nA25[[Court intake processing]]\nA26[(Custody records)]\nA27{Bail decision}\nA28[Release on bail]\nA29[Detain in custody]\nA30([Arrest procedure completed])\n\nA1 -- Incident reported --> A2\nA2 -- Report received --> A3\nA3 -- Preliminary review --> A4\nA4 -- Yes --> A5\nA4 -- No --> A6\nA6 --> A7\nA7 -- Warrant issued --> A5\nA7 -- Denied --> A8\nA5 --> A9\nA9 --> A10\nA10 -- Yes --> A11\nA10 -- No --> A12\nA11 --> A13\nA12 --> A13\nA13 --> A14\nA14 -- Resistance --> A15\nA14 -- Compliant --> A16\nA15 --> A16\nA16 --> A17\nA17 -- Evidence found --> A18\nA17 -- None --> A19\nA18 --> A20\nA19 --> A20\nA20 --> A21\nA21 --> A22\nA22 -- Charges approved --> A23\nA22 -- Released --> A24\nA23 --> A25\nA25 --> A26\nA26 --> A27\nA27 -- Bail granted --> A28\nA27 -- Remand --> A29\nA28 --> A30\nA29 --> A30",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Arrest Process Initiated])\nENDPROC([Arrest Procedure Concluded])\nVOID([ ])\nWARRANTDB[(Warrant Database)]\nRECORDSYS[(Records Management System)]\nPROSDB[(Prosecution Database)]\n\nSTART --> TRIGGER\nVOID --> START\n\n%% Phase 1: Pre-Arrest Assessment\nsubgraph Pre-Arrest Assessment\n    TRIGGER[Incident reported or officer observes violation]\n    VERIFY[Verify legal grounds]\n    PC{Probable cause established?}\n    CHECKWARRANT[/Check active warrant/]\n    WARRANTFOUND{Valid warrant located?}\n    IDENTIFY[Confirm suspect identity]\n    RISK[Assess threat level]\n    BACKUP{Backup required?}\n    CALLBACKUP[Request additional units]\n    PLAN[Plan safe approach]\nend\n\nTRIGGER --> VERIFY\nVERIFY --> PC\nPC -- No --> ENDPROC\nPC -- Yes --> CHECKWARRANT\nCHECKWARRANT --> WARRANTDB\nWARRANTDB -- Match found --> WARRANTFOUND\nWARRANTDB -- No match --> IDENTIFY\nWARRANTFOUND -- Yes --> IDENTIFY\nWARRANTFOUND -- No --> IDENTIFY\nIDENTIFY --> RISK\nRISK --> BACKUP\nBACKUP -- Yes --> CALLBACKUP\nBACKUP -- No --> PLAN\nCALLBACKUP --> PLAN\n\n%% Phase 2: Arrest Execution\nsubgraph Arrest Execution\n    APPROACH[Approach suspect safely]\n    ANNOUNCE[Announce authority and intent]\n    COMPLY{Suspect complies?}\n    RESTRAIN[Apply restraints]\n    FORCE[[Use of force protocol]]\n    SEARCH[Conduct lawful search]\n    SEIZE[/Collect evidence/]\n    RIGHTS[Read legal rights]\nend\n\nPLAN --> APPROACH\nAPPROACH --> ANNOUNCE\nANNOUNCE --> COMPLY\nCOMPLY -- Yes --> RESTRAIN\nCOMPLY -- No --> FORCE\nFORCE --> RESTRAIN\nRESTRAIN --> SEARCH\nSEARCH --> SEIZE\nSEIZE --> RIGHTS\n\n%% Phase 3: Post-Arrest Processing\nsubgraph Post-Arrest Processing\n    TRANSPORT[Transport to facility]\n    BOOKING[Perform booking procedure]\n    BIOMETRIC[/Capture fingerprints and photo/]\n    MEDICAL{Medical attention needed?}\n    PROVIDECARE[Arrange medical evaluation]\n    INVENTORY[Inventory personal property]\n    REPORT[Complete arrest report]\n    FILECASE[[Submit case file]]\nend\n\nRIGHTS --> TRANSPORT\nTRANSPORT --> BOOKING\nBOOKING --> BIOMETRIC\nBIOMETRIC --> MEDICAL\nMEDICAL -- Yes --> PROVIDECARE\nMEDICAL -- No --> INVENTORY\nPROVIDECARE --> INVENTORY\nINVENTORY --> REPORT\nREPORT --> RECORDSYS\nRECORDSYS --> FILECASE\nFILECASE --> PROSDB\nPROSDB -- Filed --> ENDPROC\nPROSDB -- Rejected --> VOID",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nS1([Arrest process initiated]) \nA1[Receive complaint or observe offense]\nD1{Is there a valid arrest warrant?}\nA2[Verify warrant authenticity and scope]\nA3[Establish probable cause based on facts]\nD2{Probable cause confirmed?}\nA4[Conduct risk and safety assessment]\nA5[Develop operational arrest plan]\nA6[Brief arrest team on roles and rules]\nA7[Prepare restraints and safety equipment]\nA8[Dispatch units to target location]\nD3{Suspect located?}\nA9[Approach location using tactical awareness]\nD4{Immediate threat detected?}\nA10[Request backup units]\nA11[Secure perimeter]\nA12[Announce identity and intent to arrest]\nD5{Does the suspect comply?}\nA13[Issue clear verbal commands]\nA14[Apply control techniques]\nA15[Use proportionate force]\nA16[Restrain suspect with handcuffs]\nA17[Search for weapons and evidence]\nD6{Contraband discovered?}\nA18[Seize and label evidence]\nDB1[(Evidence log database)]\nA19[Inform suspect of legal rights]\nA20[Transport suspect to facility]\nA21[Complete booking procedure]\nIO1[/Capture biometric data/]\nDB2[(Criminal records database)]\nA22[Conduct medical screening]\nD7{Medical attention required?}\nA23[Provide or arrange medical care]\nA24[Conduct post-arrest interview]\nIO2[/Document statement/]\nA25[Prepare comprehensive arrest report]\nDB3[(Case management system)]\nA26[Notify prosecuting authority]\nD8{Are charges approved?}\nA27[File formal charges]\nA28[Release suspect with documentation]\nE1([Arrest procedure completed])\nE2([ ])\n\nS1 --> A1\nA1 --> D1\nD1 -- Yes --> A2\nD1 -- No --> A3\nA2 --> A4\nA3 --> D2\nD2 -- Yes --> A4\nD2 -- No --> E2\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 --> D3\nD3 -- Yes --> A9\nD3 -- No --> A8\nA9 --> D4\nD4 -- Yes --> A10\nD4 -- No --> A12\nA10 --> A11\nA11 --> A12\nA12 --> D5\nD5 -- Yes --> A16\nD5 -- No --> A13\nA13 --> A14\nA14 --> A15\nA15 --> A16\nA16 --> A17\nA17 --> D6\nD6 -- Yes --> A18\nD6 -- No --> A19\nA18 --> DB1\nDB1 --> A19\nA19 --> A20\nA20 --> A21\nA21 --> IO1\nIO1 --> DB2\nDB2 --> A22\nA22 --> D7\nD7 -- Yes --> A23\nD7 -- No --> A24\nA23 --> A24\nA24 --> IO2\nIO2 --> A25\nA25 --> DB3\nDB3 --> A26\nA26 --> D8\nD8 -- Approved --> A27\nD8 -- Rejected --> A28\nA27 --> E1\nA28 --> E1",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Arrest Triggered])\nEnd([Case Closed])\nVoid([ ])\n\nWarrantDB[(Warrant Database)]\nRecordsDB[(Criminal Records)]\nEvidenceDB[(Evidence Repository)]\n\nTip[/Complaint or Observation/]\nDispatch[/Dispatch Information/]\n\nStart --> Tip\nTip --> Dispatch\nDispatch -- Check records --> WarrantDB\nDispatch -- Query history --> RecordsDB\n\nsubgraph Pre-Arrest Assessment\n    A1[Receive incident details from dispatch]\n    A2[Verify jurisdiction]\n    A3{Is there a valid warrant?}\n    A4[Confirm suspect identity]\n    A5{Is probable cause established?}\n    A6[Request backup if risk identified]\n    A7[Plan safe approach]\n    A8[[Risk Assessment Procedure]]\n    A9[/Officer notes/]\nend\n\nDispatch --> A1\nA1 --> A2\nA2 --> A3\nWarrantDB -- Match found --> A3\nA3 -- Yes --> A4\nA3 -- No warrant --> A5\nA4 --> A6\nA5 -- Yes --> A6\nA5 -- No --> End\nA6 --> A8\nA8 --> A7\nA7 --> A9\n\nsubgraph Field Engagement\n    B1[Arrive at location]\n    B2{Is suspect present?}\n    B3[Identify as law enforcement]\n    B4[Issue lawful commands]\n    B5{Is suspect compliant?}\n    B6[Apply restraint techniques]\n    B7[Use reasonable force if required]\n    B8{Is force escalating?}\n    B9[[Use of Force Review]]\n    B10[Secure suspect in handcuffs]\n    B11[Conduct safety pat-down]\n    B12[/Seized items inventory/]\nend\n\nA9 --> B1\nB1 --> B2\nB2 -- No --> End\nB2 -- Yes --> B3\nB3 --> B4\nB4 --> B5\nB5 -- Yes --> B10\nB5 -- No --> B6\nB6 --> B8\nB8 -- Yes --> B7\nB8 -- No --> B10\nB7 --> B9\nB9 --> B10\nB10 --> B11\nB11 --> B12\nB12 --> EvidenceDB\n\nsubgraph Custody Processing\n    C1[Transport suspect to station]\n    C2[Log arrival time]\n    C3[[Booking Procedure]]\n    C4[Photograph and fingerprint suspect]\n    C5[/Personal information form/]\n    C6{Any outstanding warrants?}\n    C7[Medical screening]\n    C8{Medical emergency?}\n    C9[Provide medical attention]\n    C10[Place in holding cell]\n    C11[Prepare arrest report]\n    C12[[Supervisor Review]]\nend\n\nB11 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nRecordsDB --> C6\nC6 -- Yes --> C11\nC6 -- No --> C7\nC7 --> C8\nC8 -- Yes --> C9\nC8 -- No --> C10\nC9 --> C10\nC10 --> C11\nC11 --> C12\n\nsubgraph Judicial Outcome\n    D1[Notify prosecutor]\n    D2{Eligible for bail?}\n    D3[Set bail conditions]\n    D4[Schedule court appearance]\n    D5[Release on bail]\n    D6[Transfer to detention facility]\nend\n\nC12 --> D1\nD1 --> D2\nD2 -- Yes --> D3\nD2 -- No --> D6\nD3 --> D4\nD4 --> D5\nD5 --> End\nD6 --> End\n\nEnd --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 56,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

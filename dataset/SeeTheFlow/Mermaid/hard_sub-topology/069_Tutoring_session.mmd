@@ -1,0 +1,115 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+DB[(DB)]
+MatchEngine[[MatchEngine]]
+PrepTransition([PrepTransition])
+End([End])
+
+Start --> Trigger
+Trigger -- Store request --> DB
+DB --> MatchEngine
+MatchEngine -- Find available tutor --> PrepTransition
+
+subgraph PreSessionPreparation [PreSessionPreparation]
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[/A6/]
+A7{A7}
+A8[A8]
+A9[A9]
+A10[[A10]]
+A11[(A11)]
+A12[A12]
+end
+
+PrepTransition --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A7 -- Yes --> A9
+A8 --> A5
+A9 --> A10
+A10 -- Fetch content --> A11
+A11 --> A12
+
+subgraph LiveSessionExecution [LiveSessionExecution]
+B1([B1])
+B2[B2]
+B3[/B3/]
+B4{B4}
+B5[B5]
+B6[B6]
+B7[B7]
+B8[/B8/]
+B9{B9}
+B10[B10]
+B11[B11]
+B12[[B12]]
+B13{B13}
+B14[B14]
+B15[B15]
+B16[B16]
+B17([B17])
+end
+
+A12 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B6
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 -- No --> B10
+B9 -- Yes --> B11
+B10 --> B11
+B11 --> B12
+B12 --> B13
+B13 -- No --> B14
+B13 -- Yes --> B15
+B14 --> B15
+B15 --> B16
+B16 --> B17
+
+subgraph PostSessionFollowUp [PostSessionFollowUp]
+C1[C1]
+C2[/C2/]
+C3[(C3)]
+C4[C4]
+C5[/C5/]
+C6{C6}
+C7[C7]
+C8[[C8]]
+C9[/C9/]
+C10{C10}
+C11[C11]
+C12([C12])
+end
+
+B17 --> C1
+C1 --> C2
+C2 -- Save data --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- No --> C11
+C10 -- Yes --> C12
+C11 --> C12
+C12 --> End

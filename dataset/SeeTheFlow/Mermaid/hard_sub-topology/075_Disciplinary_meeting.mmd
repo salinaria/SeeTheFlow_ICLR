@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+Log[(Log)]
+NotifyHR[NotifyHR]
+PreCheck{PreCheck}
+AdminLeave[AdminLeave]
+NoLeave[NoLeave]
+Transition1([Transition1])
+
+Start --> Trigger
+Trigger --> Log
+Trigger --> NotifyHR
+NotifyHR --> PreCheck
+PreCheck -- Yes --> AdminLeave
+PreCheck -- No --> NoLeave
+AdminLeave --> Transition1
+NoLeave --> Transition1
+
+subgraph Case_Preparation [Case_Preparation]
+    AssignInvestigator[AssignInvestigator]
+    PlanInvestigation[PlanInvestigation]
+    CollectEvidence[CollectEvidence]
+    InterviewWitnesses[InterviewWitnesses]
+    InterviewEmployee[InterviewEmployee]
+    EvidenceReview{EvidenceReview}
+    RequestMoreInfo[RequestMoreInfo]
+    CloseNoCase[CloseNoCase]
+    InvestigationReport[[InvestigationReport]]
+    StoreEvidence[(StoreEvidence)]
+end
+
+Transition1 --> AssignInvestigator
+AssignInvestigator --> PlanInvestigation
+PlanInvestigation --> CollectEvidence
+CollectEvidence --> StoreEvidence
+CollectEvidence --> InterviewWitnesses
+InterviewWitnesses --> InterviewEmployee
+InterviewEmployee --> EvidenceReview
+EvidenceReview -- No --> RequestMoreInfo
+RequestMoreInfo --> CollectEvidence
+EvidenceReview -- Yes --> InvestigationReport
+EvidenceReview -- Unsubstantiated --> CloseNoCase
+
+CloseNoCase --> Log
+
+subgraph Meeting_Preparation [Meeting_Preparation]
+    ReviewFindings[ReviewFindings]
+    DeterminePolicy[/DeterminePolicy/]
+    PolicyBreach{PolicyBreach}
+    DraftNotice[DraftNotice]
+    ScheduleMeeting[ScheduleMeeting]
+    SendInvite[/SendInvite/]
+    EmployeeResponse{EmployeeResponse}
+    RescheduleMeeting[RescheduleMeeting]
+    ConfirmPanel[ConfirmPanel]
+end
+
+InvestigationReport --> ReviewFindings
+ReviewFindings --> DeterminePolicy
+DeterminePolicy --> PolicyBreach
+PolicyBreach -- No --> CloseNoCase
+PolicyBreach -- Yes --> DraftNotice
+DraftNotice --> ScheduleMeeting
+ScheduleMeeting --> SendInvite
+SendInvite --> EmployeeResponse
+EmployeeResponse -- No --> RescheduleMeeting
+RescheduleMeeting --> ScheduleMeeting
+EmployeeResponse -- Yes --> ConfirmPanel
+
+subgraph Disciplinary_Meeting [Disciplinary_Meeting]
+    OpenMeeting([OpenMeeting])
+    PresentAllegations[PresentAllegations]
+    EmployeeStatement[/EmployeeStatement/]
+    ClarifyQuestions[ClarifyQuestions]
+    AdjournDeliberation([AdjournDeliberation])
+    EvaluateFacts[EvaluateFacts]
+    DecideOutcome{DecideOutcome}
+    NoAction[NoAction]
+    VerbalWarning[VerbalWarning]
+    WrittenWarning[WrittenWarning]
+    FinalWarning[FinalWarning]
+    Termination[Termination]
+    DocumentDecision[[DocumentDecision]]
+    UpdateRecords[(UpdateRecords)]
+    CommunicateOutcome[/CommunicateOutcome/]
+    AppealOption{AppealOption}
+    AppealProcess[[AppealProcess]]
+end
+
+ConfirmPanel --> OpenMeeting
+OpenMeeting --> PresentAllegations
+PresentAllegations --> EmployeeStatement
+EmployeeStatement --> ClarifyQuestions
+ClarifyQuestions --> AdjournDeliberation
+AdjournDeliberation --> EvaluateFacts
+EvaluateFacts --> DecideOutcome
+DecideOutcome -- No --> NoAction
+DecideOutcome -- Minor --> VerbalWarning
+DecideOutcome -- Moderate --> WrittenWarning
+DecideOutcome -- Serious --> FinalWarning
+DecideOutcome -- Gross --> Termination
+
+NoAction --> DocumentDecision
+VerbalWarning --> DocumentDecision
+WrittenWarning --> DocumentDecision
+FinalWarning --> DocumentDecision
+Termination --> DocumentDecision
+
+DocumentDecision --> UpdateRecords
+UpdateRecords --> CommunicateOutcome
+CommunicateOutcome --> AppealOption
+AppealOption -- Yes --> AppealProcess
+AppealOption -- No --> End([End])
+
+AppealProcess --> End

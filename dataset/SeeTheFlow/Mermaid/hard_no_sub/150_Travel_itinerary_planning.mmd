@@ -1,0 +1,114 @@
+flowchart TD
+A([Travel Planning Start]) 
+B([ ]) 
+C[Define travel purpose and expectations]
+D[Trip Goals]
+E[/Collect traveler preferences/]
+F[(Customer Profile DB)]
+G[Analyze budget constraints]
+H{Budget sufficient?}
+I[Adjust budget or expectations]
+J[Preliminary Budget]
+K[Select destination options]
+L{Destination decided?}
+M[Research destinations in detail]
+N[(Destination Database)]
+O[Compare climate and seasonality]
+P{Suitable season?}
+Q[Revise travel dates]
+R[Travel Dates]
+S[Search transportation options]
+T[/Flight and transport results/]
+U{Preferred option available?}
+V[Modify transport criteria]
+W[Reserve transportation]
+X[[Process Payment]]
+Y{Payment successful?}
+Z[Resolve payment issues]
+AA[(Payment Records)]
+AB[Search accommodation options]
+AC[/Available hotels and rentals/]
+AD{Accommodation meets criteria?}
+AE[Refine accommodation filters]
+AF[Book accommodation]
+AG[(Booking Records)]
+AH[Plan daily activities and tours]
+AI[/Activity options/]
+AJ{Activities aligned with goals?}
+AK[Adjust activity selection]
+AL[Create detailed itinerary document]
+AM[[Review Itinerary]]
+AN{Client approval received?}
+AO[Revise itinerary based on feedback]
+AP[Confirm all reservations]
+AQ[(Confirmed Reservations DB)]
+AR[Prepare travel documents and visas]
+AS{Visa required?}
+AT[Apply for visa]
+AU[/Visa status update/]
+AV[Arrange travel insurance]
+AW[(Insurance Policy DB)]
+AX[Send final itinerary package]
+AY[/Final itinerary document/]
+AZ([Travel Ready])
+BA([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E -- Store data --> F
+F --> G
+G --> H
+H -- No --> I
+I --> J
+J --> K
+H -- Yes --> K
+K --> L
+L -- No --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+Q --> R
+R --> S
+P -- Yes --> S
+S --> T
+T --> U
+U -- No --> V
+V --> S
+U -- Yes --> W
+W --> X
+X --> Y
+Y -- No --> Z
+Z --> X
+Y -- Yes --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AB
+AD -- Yes --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- No --> AK
+AK --> AH
+AJ -- Yes --> AL
+AL --> AM
+AM --> AN
+AN -- No --> AO
+AO --> AL
+AN -- Yes --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS -- Yes --> AT
+AT --> AU
+AU --> AV
+AS -- No --> AV
+AV --> AW
+AW --> AX
+AX --> AY
+AY --> AZ
+AZ --> BA

@@ -1,0 +1,72 @@
+flowchart TD
+    Start([Start])
+    End([End])
+    Transition([Transition])
+    ResultsDB[(ResultsDB)]
+    RecordsDB[(RecordsDB)]
+
+    Start --> RegistrationOpen
+
+    subgraph Registration and Seeding
+        RegistrationOpen[RegistrationOpen]
+        CollectEntries[/CollectEntries/]
+        ValidateEntries{ValidateEntries}
+        ConfirmAthletes[ConfirmAthletes]
+        RejectEntries[RejectEntries]
+        CreateHeats[[CreateHeats]]
+    end
+
+    RegistrationOpen --> CollectEntries
+    CollectEntries --> ValidateEntries
+    ValidateEntries -- Yes --> ConfirmAthletes
+    ValidateEntries -- No --> RejectEntries
+    RejectEntries --> CollectEntries
+    ConfirmAthletes --> CreateHeats
+    CreateHeats -- Heat list ready --> Transition
+
+    Transition --> WarmUp
+
+    subgraph Pre-Race Preparation
+        WarmUp[WarmUp]
+        LaneAssignment[LaneAssignment]
+        OfficialsBrief[OfficialsBrief]
+        EquipmentCheck{EquipmentCheck}
+        FixIssues[FixIssues]
+    end
+
+    WarmUp --> LaneAssignment
+    LaneAssignment --> OfficialsBrief
+    OfficialsBrief --> EquipmentCheck
+    EquipmentCheck -- No --> FixIssues
+    FixIssues --> EquipmentCheck
+    EquipmentCheck -- Yes --> ReadyToStart
+
+    subgraph Race Execution
+        ReadyToStart[ReadyToStart]
+        StartSignal[StartSignal]
+        MonitorRace[MonitorRace]
+        FalseStart{FalseStart}
+        RestartRace[RestartRace]
+        FinishRace[FinishRace]
+        CaptureTimes[/CaptureTimes/]
+    end
+
+    ReadyToStart --> StartSignal
+    StartSignal --> MonitorRace
+    MonitorRace --> FalseStart
+    FalseStart -- Yes --> RestartRace
+    RestartRace --> ReadyToStart
+    FalseStart -- No --> FinishRace
+    FinishRace --> CaptureTimes
+    CaptureTimes -- Store results --> ResultsDB
+
+    ResultsDB --> VerifyRecords{VerifyRecords}
+    VerifyRecords -- Yes --> RecordsDB
+    VerifyRecords -- No --> PublishResults
+
+    PublishResults[PublishResults]
+    AwardCeremony[[AwardCeremony]]
+
+    RecordsDB --> PublishResults
+    PublishResults --> AwardCeremony
+    AwardCeremony --> End

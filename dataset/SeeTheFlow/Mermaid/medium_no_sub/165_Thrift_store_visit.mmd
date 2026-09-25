@@ -1,0 +1,82 @@
+flowchart TD
+    A([Start Thrift Store Visit])
+    B[Arrive at store location]
+    C[/Check store hours online/]
+    D{Store open?}
+    E[Wait until opening time]
+    F[Enter the store]
+    G[/Review promotional signs/]
+    H[Grab shopping cart or basket]
+    I[Browse clothing racks]
+    J[Scan home goods section]
+    K[Inspect electronics shelf]
+    L{Item condition acceptable?}
+    M[Place item in cart]
+    N[Return item to shelf]
+    O{Looking for specific item?}
+    P[/Ask staff for assistance/]
+    Q[[Check backroom inventory]] 
+    R[(Inventory Database)]
+    S{Item found?}
+    T[Proceed to fitting room]
+    U{Fits well?}
+    V[Add to final selection]
+    W[Remove from selection]
+    X[Review cart contents carefully]
+    Y{Stay within budget?}
+    Z[Remove lowest priority item]
+    AA[Head to checkout counter]
+    AB[/Provide loyalty phone number/]
+    AC[[Process Payment]]
+    AD[(Sales Record Database)]
+    AE{Payment approved?}
+    AF[Resolve payment issue]
+    AG[/Receive receipt/]
+    AH[Exit store with purchases]
+    AI([End Visit])
+    AJ([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> D
+    D -- Yes --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> L
+    J --> L
+    K --> L
+    I -- Continue browsing --> J
+    J -- Explore more --> K
+    L -- Yes --> M
+    L -- No --> N
+    M --> O
+    N --> O
+    O -- Yes --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- Found --> T
+    S -- Not found --> I
+    O -- No --> X
+    T --> U
+    U -- Yes --> V
+    U -- No --> W
+    V --> X
+    W --> X
+    X --> Y
+    Y -- Over budget --> Z
+    Z --> X
+    Y -- Within budget --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE -- Approved --> AG
+    AE -- Declined --> AF
+    AF --> AC
+    AG --> AH
+    AH --> AI
+    AI --> AJ

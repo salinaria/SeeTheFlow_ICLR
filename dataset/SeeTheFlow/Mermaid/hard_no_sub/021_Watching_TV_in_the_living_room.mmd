@@ -1,0 +1,100 @@
+flowchart TD
+A([Start Watching TV Session])
+B[Enter the living room and look around]
+C{Is the TV area ready?}
+D[Clear clutter from coffee table]
+E[Adjust curtains for lighting comfort]
+F([ ])
+G[Pick up the remote control]
+H{Is the remote working?}
+I[Replace remote batteries]
+J[[Test Remote Signal]]
+K[Power On TV]
+L[/TV Status Display/]
+M{Did the TV power on?}
+N[Check power cable connection]
+O[Inspect wall outlet supply]
+P[[Reset Power Strip]]
+Q[(Streaming Service Account Database)]
+R[Open smart TV home screen]
+S{Internet connected?}
+T[Restart WiFi router]
+U[[Run Network Diagnostics]]
+V[/Available Networks List/]
+W[Select streaming application]
+X{Subscription active?}
+Y[(User Subscription Records)]
+Z[Log into streaming account]
+AA[Browse content catalog]
+AB[/Search Input Field/]
+AC{Search or browse?}
+AD[Type movie title]
+AE[Scroll through recommendations]
+AF{Content found?}
+AG[Select desired title]
+AH[/Content Details Page/]
+AI{Ready to play?}
+AJ[Adjust volume level]
+AK[Dim room lights]
+AL[Press Play]
+AM[[Buffer and Load Stream]]
+AN{Playback successful?}
+AO[Display error message]
+AP[Check internet speed]
+AQ[[Reconnect Stream]]
+AR[Enjoy watching the show]
+AS([End Viewing Session])
+
+A --> B
+B --> C
+C -- No --> D
+C -- Yes --> F
+D --> E
+E --> F
+F --> G
+G --> H
+H -- No --> I
+H -- Yes --> K
+I --> J
+J -- Success --> K
+J -- Fail --> G
+K --> L
+L --> M
+M -- No --> N
+M -- Yes --> R
+N --> O
+O --> P
+P --> K
+R --> S
+S -- No --> T
+S -- Yes --> W
+T --> U
+U --> V
+V --> S
+W --> X
+X -- No --> Z
+X -- Yes --> AA
+Z --> Q
+Q --> AA
+AA --> AB
+AB --> AC
+AC -- Search --> AD
+AC -- Browse --> AE
+AD --> AF
+AE --> AF
+AF -- No --> AA
+AF -- Yes --> AG
+AG --> AH
+AH --> AI
+AI -- Not Yet --> AJ
+AI -- Ready --> AL
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN -- No --> AO
+AN -- Yes --> AR
+AO --> AP
+AP --> AQ
+AQ --> AM
+AR --> AS

@@ -1,0 +1,92 @@
+flowchart TD
+
+Start([Customer arrives at rental location])
+End([Vehicle pickup completed])
+Void([ ])
+
+DB_Reservations[(Reservation Database)]
+DB_Vehicles[(Fleet Inventory Database)]
+DB_Payments[(Payment Gateway)]
+DB_Contracts[(Rental Contract Archive)]
+
+Start --> Checkin
+Checkin[Welcome customer and initiate check-in]
+
+Checkin -->|Retrieve booking| DB_Reservations
+DB_Reservations --> VerifyRes
+
+VerifyRes{Is valid reservation found?}
+VerifyRes -- No --> WalkIn
+VerifyRes -- Yes --> ConfirmDetails
+
+WalkIn[Create new walk-in booking]
+WalkIn -->|Store booking| DB_Reservations
+WalkIn --> ConfirmDetails
+
+subgraph Identity_and_Eligibility [Identity and Eligibility Verification]
+IDRequest[/Request driver's license and ID/]
+IDScan[[Scan and validate documents]]
+AgeCheck{Meets age and license rules?}
+PolicyCheck[[Review rental eligibility policies]]
+ApprovalNote[Record verification status]
+end
+
+ConfirmDetails[Review booking details with customer]
+ConfirmDetails --> IDRequest
+IDRequest --> IDScan
+IDScan --> AgeCheck
+AgeCheck -- No --> DenyRental
+AgeCheck -- Yes --> PolicyCheck
+PolicyCheck -->|Eligible| ApprovalNote
+PolicyCheck -->|Not eligible| DenyRental
+
+DenyRental[Politely decline rental and explain reason]
+DenyRental --> End
+
+subgraph Vehicle_Assignment [Vehicle Assignment and Preparation]
+SelectVehicle[Assign reserved vehicle class]
+CheckAvailability{Vehicle available in lot?}
+UpgradeOffer[Offer upgrade or alternative]
+FetchVehicle[[Retrieve vehicle from parking area]]
+InspectVehicle[Perform pre-rental inspection]
+FuelCheck[/Record fuel and mileage/]
+CleanConfirm[Confirm vehicle cleanliness]
+end
+
+ApprovalNote --> SelectVehicle
+SelectVehicle -->|Query fleet| DB_Vehicles
+DB_Vehicles --> CheckAvailability
+CheckAvailability -- No --> UpgradeOffer
+UpgradeOffer --> SelectVehicle
+CheckAvailability -- Yes --> FetchVehicle
+FetchVehicle --> InspectVehicle
+InspectVehicle --> FuelCheck
+FuelCheck --> CleanConfirm
+
+subgraph Payment_and_Contract [Payment and Contract Processing]
+ExplainCharges[Explain rates, fees, and deposit]
+PaymentMethod[/Collect payment method/]
+PreAuth[[Authorize security deposit]]
+PaymentApproved{Payment authorized?}
+GenerateContract[[Generate rental agreement]]
+SignContract[/Capture customer signature/]
+StoreContract[Archive signed agreement]
+end
+
+CleanConfirm --> ExplainCharges
+ExplainCharges --> PaymentMethod
+PaymentMethod -->|Send authorization| DB_Payments
+DB_Payments --> PreAuth
+PreAuth --> PaymentApproved
+PaymentApproved -- No --> PaymentMethod
+PaymentApproved -- Yes --> GenerateContract
+GenerateContract --> SignContract
+SignContract --> StoreContract
+StoreContract -->|Save record| DB_Contracts
+
+StoreContract --> HandoverKeys
+HandoverKeys[Hand over keys and rental documents]
+HandoverKeys --> ProvideDirections
+ProvideDirections[Provide vehicle location and exit directions]
+ProvideDirections --> End
+End --> Void

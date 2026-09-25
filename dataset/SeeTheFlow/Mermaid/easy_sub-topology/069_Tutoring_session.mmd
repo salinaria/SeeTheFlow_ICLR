@@ -1,0 +1,71 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C[(C)]
+Z([Z])
+T([T])
+
+A -->|e| D
+Z --> T
+
+%% Phase 1: Preparation
+subgraph Preparation Phase
+D[/D/]
+E[E]
+F{F}
+G[G]
+H[[H]]
+I[/I/]
+end
+
+D --> E
+E --> F
+F -- Yes --> G
+F -- No --> H
+H -->|e| I
+G --> I
+I -->|e| J
+
+E -->|e| B
+
+%% Phase 2: Session Execution
+subgraph Live Tutoring Session
+J([J])
+K[K]
+L[/L/]
+M{M}
+N[N]
+O[[O]]
+P[/P/]
+end
+
+J --> K
+K --> L
+L -->|e| C
+L --> M
+M -- No --> N
+N --> O
+O --> P
+P --> M
+M -- Yes --> Q
+
+%% Phase 3: Evaluation and Follow-up
+subgraph Evaluation and Follow-up
+Q[Q]
+R[/R/]
+S{S}
+U[U]
+V[/V/]
+W[W]
+end
+
+Q --> R
+R --> S
+S -- Yes --> U
+S -- No --> V
+U -->|e| V
+V --> W
+W -->|e| B
+W --> Z

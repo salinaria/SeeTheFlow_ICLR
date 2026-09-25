@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([User initiates video call])
+End([Call session closed])
+Idle([ ])
+CallLogDB[(Call Records Database)]
+
+Start --> PrepCheck
+Start -- User taps call button --> Idle
+
+subgraph Preparation Phase
+PrepCheck{Is user authenticated?}
+Login[/Enter credentials/]
+AuthService[[Validate identity service]]
+AuthOK[Authentication confirmed]
+AuthFail[Authentication failed]
+DeviceCheck[Verify camera and microphone access]
+Permissions{Permissions granted?}
+GrantAccess[/Request device permissions/]
+ReadyState[Client ready for signaling]
+end
+
+PrepCheck -- No --> Login
+PrepCheck -- Yes --> DeviceCheck
+Login --> AuthService
+AuthService -- Success --> AuthOK
+AuthService -- Error --> AuthFail
+AuthFail --> End
+AuthOK --> DeviceCheck
+DeviceCheck --> Permissions
+Permissions -- No --> GrantAccess
+Permissions -- Yes --> ReadyState
+GrantAccess --> ReadyState
+
+subgraph Signaling and Session Setup
+CreateSession[Create call session]
+SignalServer[[Signal server negotiation]]
+SendInvite[/Send call invitation/]
+InviteDecision{Recipient accepts call?}
+IncomingAlert[Display incoming call screen]
+AcceptCall[User accepts call]
+RejectCall[User declines call]
+SessionEstablished[Session established]
+end
+
+ReadyState --> CreateSession
+CreateSession --> SignalServer
+SignalServer --> SendInvite
+SendInvite --> IncomingAlert
+IncomingAlert --> InviteDecision
+InviteDecision -- Yes --> AcceptCall
+InviteDecision -- No --> RejectCall
+RejectCall --> End
+AcceptCall --> SessionEstablished
+
+subgraph Media Exchange
+InitMedia[Initialize media engine]
+OpenStreams[Open audio and video streams]
+EncodeMedia[Encode outgoing media]
+TransmitMedia[/Transmit RTP packets/]
+ReceiveMedia[/Receive incoming packets/]
+DecodeMedia[Decode incoming media]
+RenderMedia[Render video and audio to user]
+ConnectionStable{Is connection stable?}
+ReconnectAttempt[[Attempt reconnection]]
+end
+
+SessionEstablished --> InitMedia
+InitMedia --> OpenStreams
+OpenStreams --> EncodeMedia
+EncodeMedia --> TransmitMedia
+TransmitMedia --> ReceiveMedia
+ReceiveMedia --> DecodeMedia
+DecodeMedia --> RenderMedia
+RenderMedia --> ConnectionStable
+ConnectionStable -- Yes --> RenderMedia
+ConnectionStable -- No --> ReconnectAttempt
+ReconnectAttempt -- Success --> OpenStreams
+ReconnectAttempt -- Failure --> End
+
+subgraph Call Termination and Logging
+UserEnds{User ends call?}
+TerminateSignal[/Send termination signal/]
+CloseStreams[Close media streams]
+SaveLog[Store call metadata]
+Cleanup[Release device resources]
+end
+
+RenderMedia --> UserEnds
+UserEnds -- Yes --> TerminateSignal
+UserEnds -- No --> RenderMedia
+TerminateSignal --> CloseStreams
+CloseStreams --> SaveLog
+SaveLog --> CallLogDB
+CallLogDB --> Cleanup
+Cleanup --> End

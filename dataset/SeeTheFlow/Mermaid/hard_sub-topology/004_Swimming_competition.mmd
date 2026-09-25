@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+ResultsDB[(ResultsDB)]
+AthleteDB[(AthleteDB)]
+TimingSystemDB[(TimingSystemDB)]
+PublishResults[/PublishResults/]
+
+Start --> Transition1
+Transition1 --> CheckSchedule
+CheckSchedule[CheckSchedule]
+CheckSchedule -->|e| OpenGates
+CheckSchedule -->|e| AnnounceDelay
+AnnounceDelay[AnnounceDelay]
+AnnounceDelay --> OpenGates
+
+OpenGates[OpenGates]
+OpenGates --> VerifySystems
+VerifySystems[[VerifySystems]]
+VerifySystems -->|e| WarmupStart
+VerifySystems -->|e| TechFix
+TechFix[TechFix]
+TechFix --> VerifySystems
+
+subgraph Registration and Seeding
+    AthleteArrival[AthleteArrival]
+    CheckInDesk[CheckInDesk]
+    ValidateEntry{ValidateEntry}
+    UpdateAthleteDB[/UpdateAthleteDB/]
+    AssignHeats[AssignHeats]
+    SeedHeats[[SeedHeats]]
+    PrintHeatSheets[/PrintHeatSheets/]
+    AthleteArrival --> CheckInDesk
+    CheckInDesk --> ValidateEntry
+    ValidateEntry -->|e| UpdateAthleteDB
+    ValidateEntry -->|e| ResolveIssue
+    ResolveIssue[ResolveIssue]
+    ResolveIssue --> ValidateEntry
+    UpdateAthleteDB --> AssignHeats
+    AssignHeats --> SeedHeats
+    SeedHeats --> PrintHeatSheets
+end
+
+subgraph Pre Race Preparation
+    WarmupStart[WarmupStart]
+    LaneAssignment[LaneAssignment]
+    MarshalCall[MarshalCall]
+    EquipmentCheck[EquipmentCheck]
+    ReadyCheck{ReadyCheck}
+    WarmupStart --> LaneAssignment
+    LaneAssignment --> MarshalCall
+    MarshalCall --> EquipmentCheck
+    EquipmentCheck --> ReadyCheck
+    ReadyCheck -->|e| AnnounceMissing
+    AnnounceMissing[AnnounceMissing]
+    AnnounceMissing --> ReadyCheck
+end
+
+subgraph Race Execution
+    TakePositions[TakePositions]
+    StarterCommand[StarterCommand]
+    FalseStartCheck{FalseStartCheck}
+    RecallRace[RecallRace]
+    StartSignal[StartSignal]
+    SwimRace[SwimRace]
+    TurnJudging[TurnJudging]
+    FinishTouch[FinishTouch]
+    CaptureTime[/CaptureTime/]
+    TakePositions --> StarterCommand
+    StarterCommand --> FalseStartCheck
+    FalseStartCheck -->|e| RecallRace
+    RecallRace --> StarterCommand
+    FalseStartCheck -->|e| StartSignal
+    StartSignal --> SwimRace
+    SwimRace --> TurnJudging
+    TurnJudging --> FinishTouch
+    FinishTouch --> CaptureTime
+end
+
+subgraph Post Race Processing
+    ValidateTimes{ValidateTimes}
+    ReviewVideo[[ReviewVideo]]
+    ApproveResults[ApproveResults]
+    UpdateResultsDB[/UpdateResultsDB/]
+    AwardCeremony[AwardCeremony]
+    CaptureTime --> ValidateTimes
+    ValidateTimes -->|e| ReviewVideo
+    ReviewVideo --> ApproveResults
+    ValidateTimes -->|e| ApproveResults
+    ApproveResults --> UpdateResultsDB
+    UpdateResultsDB --> AwardCeremony
+end
+
+PrintHeatSheets --> AthleteArrival
+PrintHeatSheets --> WarmupStart
+ReadyCheck -->|e| TakePositions
+AwardCeremony --> PublishResults
+PublishResults --> ResultsDB
+UpdateAthleteDB --> AthleteDB
+UpdateResultsDB --> ResultsDB
+CaptureTime --> TimingSystemDB
+AwardCeremony --> End

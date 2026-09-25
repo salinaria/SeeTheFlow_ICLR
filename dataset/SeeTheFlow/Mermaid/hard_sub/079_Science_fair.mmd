@@ -1,0 +1,111 @@
+flowchart TD
+
+Start([Science Fair Initiated])
+End([Science Fair Closed])
+Archive[(Event Archive Database)]
+Website[/Public Science Fair Website/]
+EmailSystem[/Email Notification System/]
+BudgetDB[(Budget Database)]
+EmptyEnd([ ])
+
+Start --> Announcement
+Announcement[Announce science fair to schools and community]
+Announcement -- Publish --> Website
+Announcement --> OpenRegistration
+
+OpenRegistration[Open project registration portal]
+OpenRegistration --> RegistrationForm
+RegistrationForm[/Submit registration form/]
+RegistrationForm --> ValidateForm
+ValidateForm{Form complete and eligible?}
+ValidateForm -- No --> RequestCorrection
+RequestCorrection[Request missing information]
+RequestCorrection --> RegistrationForm
+ValidateForm -- Yes --> StoreApplication
+StoreApplication[(Applications Database)]
+StoreApplication --> SendConfirmation
+SendConfirmation[/Send confirmation email/]
+SendConfirmation --> EmailSystem
+EmailSystem --> PlanningKickoff
+
+subgraph Planning Phase
+Kickoff[[Organize planning committee]]
+DefineTheme[Define annual theme and categories]
+SetBudget[Prepare detailed budget plan]
+ApproveBudget{Budget approved?}
+ReviseBudget[Revise allocations]
+BookVenue[Reserve venue and date]
+ArrangeLogistics[Arrange tables, power supply, and safety]
+ConfirmVendors{Vendors confirmed?}
+NegotiateVendors[Negotiate contracts]
+FinalizeSchedule[Publish event schedule]
+end
+
+PlanningKickoff --> Kickoff
+Kickoff --> DefineTheme
+DefineTheme --> SetBudget
+SetBudget --> BudgetDB
+SetBudget --> ApproveBudget
+ApproveBudget -- No --> ReviseBudget
+ReviseBudget --> SetBudget
+ApproveBudget -- Yes --> BookVenue
+BookVenue --> ArrangeLogistics
+ArrangeLogistics --> ConfirmVendors
+ConfirmVendors -- No --> NegotiateVendors
+NegotiateVendors --> ConfirmVendors
+ConfirmVendors -- Yes --> FinalizeSchedule
+
+subgraph Participant Preparation
+AssignMentors[Assign mentors to participants]
+ConductWorkshops[Conduct project development workshops]
+SafetyGuidelines[/Distribute safety guidelines/]
+ProjectDevelopment[Students develop scientific projects]
+ProgressReview{Project meets criteria?}
+ProvideFeedback[Provide improvement feedback]
+FinalizeProject[Finalize experiment and display board]
+SubmitAbstract[/Submit final abstract/]
+end
+
+FinalizeSchedule --> AssignMentors
+AssignMentors --> ConductWorkshops
+ConductWorkshops --> SafetyGuidelines
+SafetyGuidelines --> ProjectDevelopment
+ProjectDevelopment --> ProgressReview
+ProgressReview -- No --> ProvideFeedback
+ProvideFeedback --> ProjectDevelopment
+ProgressReview -- Yes --> FinalizeProject
+FinalizeProject --> SubmitAbstract
+SubmitAbstract --> StoreAbstracts
+StoreAbstracts[(Abstracts Database)]
+
+subgraph Event Day Operations
+SetupBooths[Set up booths and registration desk]
+ParticipantCheckIn[/Participants check in/]
+JudgeBriefing[[Brief judges on evaluation criteria]]
+ProjectEvaluation[Judges evaluate projects]
+ScoreEntry[/Enter scores into system/]
+ScoreValidation{Scores verified?}
+ResolveDiscrepancy[Resolve scoring discrepancies]
+AudienceVoting[/Collect audience choice votes/]
+AwardCalculation[Calculate winners and rankings]
+AwardCeremony([Award Ceremony Conducted])
+end
+
+StoreAbstracts --> SetupBooths
+SetupBooths --> ParticipantCheckIn
+ParticipantCheckIn --> JudgeBriefing
+JudgeBriefing --> ProjectEvaluation
+ProjectEvaluation --> ScoreEntry
+ScoreEntry --> ScoreValidation
+ScoreValidation -- No --> ResolveDiscrepancy
+ResolveDiscrepancy --> ScoreEntry
+ScoreValidation -- Yes --> AwardCalculation
+AudienceVoting --> AwardCalculation
+AwardCalculation --> AwardCeremony
+
+AwardCeremony -- Announce winners --> Website
+AwardCeremony --> FeedbackCollection
+FeedbackCollection[/Collect feedback from participants/]
+FeedbackCollection --> Archive
+Archive --> End
+End --> EmptyEnd

@@ -1,0 +1,108 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start Car Buying Journey])
+End([Purchase Completed])
+Exit([ ])
+MarketDB[(Market Listings Database)]
+CreditDB[(Credit Bureau Database)]
+DMVDB[(Vehicle Registration Database)]
+
+Start --> A1
+End --> Exit
+
+subgraph Planning and Budgeting
+A1[Clarify transportation needs and preferences]
+A2[Define budget range]
+A3[/Estimate total cost of ownership/]
+A4[Research financing options]
+A5{Is financing required?}
+A6[Check credit score]
+A7[/Review credit report details/]
+A8[[Improve Credit Profile]] 
+A9[Set maximum purchase price]
+A10{Budget realistic?}
+end
+
+subgraph Research and Selection
+B1[Search available vehicles]
+B2[/Filter by price, model, mileage/]
+B3[Compare vehicle features]
+B4[Review reliability ratings]
+B5[Check market value]
+B6{Vehicle matches criteria?}
+B7[Shortlist vehicle]
+B8[[Contact Seller]]
+B9[/Request vehicle history report/]
+B10{History clean?}
+B11[Schedule test drive]
+B12[Evaluate performance and comfort]
+B13{Satisfied with condition?}
+end
+
+subgraph Negotiation and Closing
+C1[Negotiate purchase price]
+C2{Price acceptable?}
+C3[Apply for loan]
+C4[/Submit financing documents/]
+C5{Loan approved?}
+C6[Review sales contract carefully]
+C7{Contract terms correct?}
+C8[Arrange insurance coverage]
+C9[/Transfer payment/]
+C10[Sign ownership documents]
+C11[[Register Vehicle]]
+C12[Take delivery of car]
+end
+
+%% Planning Flow
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A6
+A5 -- No --> A9
+A6 --> A7
+A7 --> CreditDB
+CreditDB --> A8
+A8 -- Improved --> A9
+A9 --> A10
+A10 -- Yes --> B1
+A10 -- No --> A2
+
+%% Research Flow
+B1 --> MarketDB
+MarketDB --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- Yes --> B7
+B6 -- No --> B1
+B7 --> B8
+B8 --> B9
+B9 --> B10
+B10 -- Yes --> B11
+B10 -- No --> B1
+B11 --> B12
+B12 --> B13
+B13 -- Yes --> C1
+B13 -- No --> B1
+
+%% Negotiation Flow
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> B1
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> A4
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C6
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 --> DMVDB
+DMVDB --> C12
+C12 --> End

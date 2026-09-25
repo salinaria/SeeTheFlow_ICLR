@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start])
+Calendar[/Calendar/]
+Transition([Transition])
+End([End])
+
+ProjectRepo[(ProjectRepo)]
+
+Start -->|e| Calendar
+Calendar --> Transition
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+end
+
+Transition --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+
+subgraph Discussion Phase
+B1([B1])
+B2[B2]
+B3[/B3/]
+B4{B4}
+B5[B5]
+B6[[B6]]
+B7[B7]
+end
+
+A6 -->|e| B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B6
+B6 --> B7
+B4 -- Yes --> B7
+
+subgraph Wrap-Up Phase
+C1[C1]
+C2[/C2/]
+C3[C3]
+C4{C4}
+C5[C5]
+C6[C6]
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> ProjectRepo
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 -->|e| C6
+C6 --> End

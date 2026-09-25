@@ -1,0 +1,125 @@
+flowchart TD
+A([Start Tutoring Session]) 
+B([ ]) 
+C[/Student submits tutoring request/]
+D[Capture basic request details]
+E{Is the student registered?}
+F[Prompt student to create an account]
+G[/Collect registration information/]
+H[Validate registration data]
+I[(Student Database)]
+J[Store new student record]
+K[[Authenticate User]]
+L{Authentication successful?}
+M[Grant platform access]
+N[Notify login failure]
+O([ ])
+P[Review subject and topic needs]
+Q{Is tutor already assigned?}
+R[Search tutor database]
+S[(Tutor Database)]
+T[Match tutor based on expertise]
+U{Tutor available at requested time?}
+V[Propose alternative schedule]
+W[/Send schedule options to student/]
+X{Student accepts proposed time?}
+Y[Confirm session schedule]
+Z[(Session Schedule Database)]
+AA[Send session confirmation]
+AB[Prepare learning materials]
+AC[[Generate Session Plan]]
+AD[/Upload materials to platform/]
+AE{Session time reached?}
+AF([ ])
+AG[Start virtual meeting room]
+AH[/Log session start time/]
+AI[Deliver lesson content]
+AJ[Engage student with exercises]
+AK{Does student understand the topic?}
+AL[Provide additional explanation]
+AM[Assign practice problems]
+AN[Review student responses]
+AO{Are answers correct?}
+AP[Provide corrective feedback]
+AQ[Reinforce key concepts]
+AR[Summarize session outcomes]
+AS[/Record session notes/]
+AT[(Session Records Database)]
+AU{Assign homework?}
+AV[/Send homework assignment/]
+AW[Schedule next session]
+AX{Student requests follow-up?}
+AY[Update future session plan]
+AZ[Process payment]
+BA[(Payment Database)]
+BB{Payment successful?}
+BC[Send payment receipt]
+BD[Notify payment issue]
+BE([End Tutoring Session])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+G --> H
+H --> J
+J --> I
+I --> K
+E -- Yes --> K
+K --> L
+L -- Yes --> M
+L -- No --> N
+N --> O
+M --> O
+O --> P
+P --> Q
+Q -- No --> R
+R --> S
+S --> T
+T --> U
+Q -- Yes --> U
+U -- No --> V
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> V
+U -- Yes --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- Yes --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -- No --> AL
+AL --> AM
+AK -- Yes --> AM
+AM --> AN
+AN --> AO
+AO -- No --> AP
+AP --> AQ
+AO -- Yes --> AQ
+AQ --> AR
+AR --> AS
+AS --> AT
+AT --> AU
+AU -- Yes --> AV
+AU -- No --> AW
+AV --> AW
+AW --> AX
+AX -- Yes --> AY
+AX -- No --> AZ
+AY --> AZ
+AZ --> BA
+BA --> BB
+BB -- Success --> BC
+BB -- Failure --> BD
+BC --> BE
+BD --> BE

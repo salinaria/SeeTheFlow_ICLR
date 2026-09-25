@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([Match Day Begins])
+Schedule[(Official Score Database)]
+Start --> Schedule
+
+subgraph Pre_Bout_Preparation [Pre-Bout Preparation]
+    Arrival[Players arrive at piste and report to referee]
+    EquipmentCheck[Inspect weapons and protective gear]
+    ReadyDecision{All equipment valid?}
+    FixIssues[Correct or replace faulty equipment]
+    Warmup[Short warm-up and test touches]
+end
+
+Schedule --> Arrival
+Arrival --> EquipmentCheck
+EquipmentCheck --> ReadyDecision
+ReadyDecision -- No --> FixIssues
+FixIssues --> EquipmentCheck
+ReadyDecision -- Yes --> Warmup
+
+subgraph Bout_Execution [Bout Execution]
+    EnGarde[Referee calls en garde]
+    StartCommand[Issue fence command]
+    Exchange[Active fencing exchange]
+    TouchDecision{Valid touch scored?}
+    RecordTouch[/Referee records touch/]
+    ScoreUpdate[Update scoreboard]
+    TimeCheck{Time expired or max score reached?}
+end
+
+Warmup --> EnGarde
+EnGarde --> StartCommand
+StartCommand --> Exchange
+Exchange --> TouchDecision
+TouchDecision -- Yes --> RecordTouch
+RecordTouch --> ScoreUpdate
+ScoreUpdate --> TimeCheck
+TouchDecision -- No --> Exchange
+TimeCheck -- No --> EnGarde
+
+subgraph Review_and_Control [Review and Control]
+    Appeal{Coach requests video review?}
+    VideoReview[[Video Review Procedure]]
+    ConfirmDecision[Confirm or overturn touch]
+end
+
+ScoreUpdate --> Appeal
+Appeal -- Yes --> VideoReview
+VideoReview --> ConfirmDecision
+ConfirmDecision --> ScoreUpdate
+Appeal -- No --> TimeCheck
+
+EndBout([Bout Concludes])
+Results[/Publish final score/]
+Archive[(Official Score Database)]
+Transition([ ])
+
+TimeCheck -- Yes --> EndBout
+EndBout --> Results
+Results --> Archive
+Archive --> Transition
+Transition --> ([ ])

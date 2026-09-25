@@ -1,0 +1,91 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Juror Summons Issued])
+END([Jury Service Completed])
+EXIT([ ])
+DBVOTER[(Voter Registration Database)]
+DBDMV[(Driver License Database)]
+
+START --> DBVOTER
+START --> DBDMV
+
+%% Phase 1: Summons and Qualification
+subgraph Summons_and_Qualification [Summons and Qualification Phase]
+
+A1[Receive jury summons by mail]
+A2[/Complete juror questionnaire/]
+A3{Are you eligible for service?}
+A4[Submit disqualification reason]
+A5[Confirm availability for reporting date]
+A6[[Clerk reviews responses]]
+A7{Excuse or defer granted?}
+A8[Receive reporting instructions]
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 -- Approved --> EXIT
+A7 -- Denied --> A8
+
+end
+
+%% Phase 2: Reporting and Selection
+subgraph Reporting_and_Selection [Reporting and Jury Selection]
+
+B1[Report to courthouse]
+B2[/Check in with jury staff/]
+B3[Attend juror orientation session]
+B4{Assigned to a courtroom?}
+B5[Wait in jury assembly room]
+B6[[Conduct voir dire examination]]
+B7{Selected as juror?}
+B8[Return to assembly pool]
+
+A8 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B4
+B6 --> B7
+B7 -- Not selected --> B8
+B7 -- Selected --> C1
+
+end
+
+%% Phase 3: Trial and Deliberation
+subgraph Trial_and_Deliberation [Trial and Deliberation Phase]
+
+C1[Take juror oath]
+C2[Listen to opening statements and evidence]
+C3[/Review exhibits and testimony/]
+C4{Are there questions for the judge?}
+C5[Submit written question]
+C6[Receive legal instructions]
+C7[[Deliberate with fellow jurors]]
+C8{Reach unanimous verdict?}
+C9[/Complete verdict form/]
+C10[Announce verdict in court]
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- No --> C7
+C8 -- Yes --> C9
+C9 --> C10
+
+end
+
+C10 --> END
+END --> EXIT

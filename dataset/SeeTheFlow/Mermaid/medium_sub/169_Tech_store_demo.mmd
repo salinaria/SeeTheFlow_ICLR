@@ -1,0 +1,139 @@
+flowchart TD
+
+Start([Customer Enters Store])
+End([Customer Leaves Store])
+Idle([ ])
+CRM[(Customer CRM Database)]
+InventoryDB[(Inventory Database)]
+FeedbackDB[(Feedback Repository)]
+
+Start --> Welcome
+Welcome[Greeter welcomes customer and offers assistance]
+Welcome --> NeedHelp{Does the customer want assistance?}
+
+NeedHelp -- Yes --> AssignRep
+NeedHelp -- No --> Browse
+
+AssignRep[Assign sales representative]
+AssignRep --> ProfileCheck
+
+subgraph Customer_Engagement [Customer Engagement Phase]
+ProfileCheck{Existing customer profile?}
+ProfileCheck -- Yes --> RetrieveProfile
+ProfileCheck -- No --> CreateProfile
+
+RetrieveProfile[/Load customer preferences/]
+CreateProfile[/Capture new customer details/]
+RetrieveProfile --> CRM
+CreateProfile --> CRM
+
+RetrieveProfile --> DiscoverNeeds
+CreateProfile --> DiscoverNeeds
+
+DiscoverNeeds[Discuss needs and intended use]
+DiscoverNeeds --> RecommendZone
+
+RecommendZone{Product category identified?}
+RecommendZone -- Yes --> MoveToSection
+RecommendZone -- No --> GeneralOverview
+
+GeneralOverview[Provide store overview]
+GeneralOverview --> MoveToSection
+
+MoveToSection[Guide customer to relevant section]
+end
+
+Browse[Customer explores products independently]
+Browse --> AssistTrigger{Customer requests help?}
+AssistTrigger -- Yes --> AssignRep
+AssistTrigger -- No --> Observe
+
+Observe[Monitor browsing behavior respectfully]
+Observe --> DemoOffer{Offer live demo?}
+
+subgraph Product_Demonstration [Product Demonstration Phase]
+DemoOffer -- Yes --> SetupDemo
+DemoOffer -- No --> FeatureExplain
+
+SetupDemo[[Prepare demo device and environment]]
+SetupDemo --> CheckStock
+
+CheckStock[/Verify item availability/]
+CheckStock --> InventoryDB
+CheckStock --> StockAvailable{Item in stock?}
+
+StockAvailable -- Yes --> RunDemo
+StockAvailable -- No --> OfferAlternative
+
+RunDemo[Demonstrate product features and benefits]
+RunDemo --> HandsOn
+
+HandsOn[Allow customer hands-on experience]
+HandsOn --> AnswerQuestions
+
+AnswerQuestions[Address technical and pricing questions]
+AnswerQuestions --> InterestLevel
+
+FeatureExplain[Explain core specifications]
+FeatureExplain --> InterestLevel
+
+OfferAlternative[Suggest similar available products]
+OfferAlternative --> RunDemo
+
+InterestLevel{Customer interested in purchase?}
+end
+
+InterestLevel -- Yes --> CheckoutProcess
+InterestLevel -- No --> CaptureFeedback
+
+subgraph Transaction [Transaction and Closing]
+CheckoutProcess[[Initiate POS transaction]]
+CheckoutProcess --> PaymentMethod
+
+PaymentMethod{Select payment method}
+PaymentMethod -- Card --> ProcessCard
+PaymentMethod -- Cash --> AcceptCash
+PaymentMethod -- Financing --> FinancingFlow
+
+ProcessCard[/Process card payment/]
+AcceptCash[/Receive cash and confirm/]
+FinancingFlow[[Run financing approval workflow]]
+
+ProcessCard --> PaymentSuccess
+AcceptCash --> PaymentSuccess
+FinancingFlow --> ApprovalResult{Financing approved?}
+
+ApprovalResult -- Yes --> PaymentSuccess
+ApprovalResult -- No --> PaymentFailure
+
+PaymentFailure[Inform customer and suggest alternatives]
+PaymentFailure --> PaymentMethod
+
+PaymentSuccess[Confirm successful transaction]
+PaymentSuccess --> UpdateInventory
+
+UpdateInventory[/Deduct item from stock/]
+UpdateInventory --> InventoryDB
+UpdateInventory --> PrintReceipt
+
+PrintReceipt[/Generate and hand receipt/]
+PrintReceipt --> OfferWarranty
+
+OfferWarranty{Offer extended warranty?}
+OfferWarranty -- Accepted --> AddWarranty
+OfferWarranty -- Declined --> ThankCustomer
+
+AddWarranty[Add warranty to transaction]
+AddWarranty --> ThankCustomer
+
+ThankCustomer[Thank customer and provide support info]
+end
+
+CaptureFeedback[/Collect feedback on experience/]
+CaptureFeedback --> FeedbackDB
+CaptureFeedback --> ThankVisitor
+
+ThankVisitor[Invite customer to return]
+ThankVisitor --> End
+
+ThankCustomer --> End

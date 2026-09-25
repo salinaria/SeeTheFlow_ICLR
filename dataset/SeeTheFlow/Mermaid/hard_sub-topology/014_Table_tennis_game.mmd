@@ -1,0 +1,114 @@
+flowchart TD
+
+START([START])
+END([END])
+TRANS1([TRANS1])
+TRANS2([TRANS2])
+
+SCORE_DB[(SCORE_DB)]
+PLAYER_DB[(PLAYER_DB)]
+
+START --> TRANS1
+TRANS2 --> END
+
+subgraph Pre-Match Preparation
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+A7[/A7/]
+A8{A8}
+A9[A9]
+A10[A10]
+A11[[A11]]
+A12[A12]
+A13[/A13/]
+
+A1 --> A2
+A2 --> PLAYER_DB
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A3
+A4 -- Yes --> A6
+A6 --> A7
+A7 --> A8
+A8 -- Serve --> A9
+A8 -- Receive --> A10
+A9 --> A11
+A10 --> A11
+A11 --> A12
+A12 --> A13
+end
+
+subgraph Game Play Sequence
+B1[B1]
+B2[B2]
+B3{B3}
+B4[B4]
+B5[B5]
+B6{B6}
+B7[B7]
+B8{B8}
+B9[B9]
+B10[/B10/]
+B11{B11}
+B12[B12]
+B13[B13]
+B14{B14}
+B15[B15]
+B16[[B16]]
+B17{B17}
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B4 --> B10
+B5 --> B6
+B6 -- No --> B9
+B6 -- Yes --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B7
+B9 --> B10
+B10 --> SCORE_DB
+B10 --> B11
+B11 -- No --> B13
+B13 --> B2
+B11 -- Yes --> B12
+B10 --> B14
+B14 -- Yes --> B15
+B15 --> B2
+B14 -- No --> B17
+B17 -- Yes --> B16
+B16 --> B9
+B17 -- No --> B11
+end
+
+subgraph Match Conclusion
+C1{C1}
+C2[C2]
+C3[/C3/]
+C4[C4]
+C5[C5]
+C6[[C6]]
+C7[/C7/]
+
+B12 --> C1
+C1 -- No --> TRANS2
+C1 -- Yes --> C2
+C2 --> C3
+C3 --> SCORE_DB
+C2 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> SCORE_DB
+C7 --> TRANS2
+end
+
+A13 --> B1
+TRANS1 --> A1

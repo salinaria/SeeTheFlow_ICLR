@@ -1,0 +1,136 @@
+flowchart TD
+
+Start([Report Request Received])
+End([Report Approved and Distributed])
+Empty([ ])
+
+Repo[(Knowledge Repository)]
+TemplateDB[(Template Library)]
+ArchiveDB[(Report Archive)]
+
+Start -->|Trigger| A1
+Start --> Repo
+Start --> TemplateDB
+
+subgraph Initiation and Planning
+A1[Clarify report purpose and audience]
+A2{Is scope clearly defined?}
+A3[Define scope statement]
+A4[Identify stakeholders]
+A5[/Collect initial requirements/]
+A6[Set timeline and milestones]
+A7[Select report format]
+A8[[Use standard template]]
+A9[Create project outline]
+A10[Risk assessment]
+A11{Risks acceptable?}
+A12[Adjust scope or timeline]
+end
+
+A1 --> A2
+A2 -- No --> A3
+A2 -- Yes --> A4
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -->|Load template| A9
+A9 --> A10
+A10 --> A11
+A11 -- No --> A12
+A12 --> A6
+A11 -- Yes --> B1
+
+subgraph Research and Data Collection
+B1[Identify data sources]
+B2[/Request data from stakeholders/]
+B3[Gather quantitative data]
+B4[Conduct interviews]
+B5[Review existing documents]
+B6[(Data Repository)]
+B7[Validate data accuracy]
+B8{Data complete?}
+B9[Request missing information]
+B10[Organize data into categories]
+B11[Analyze trends and insights]
+B12[[Perform statistical analysis]]
+end
+
+Repo --> B5
+B2 --> B6
+B3 --> B6
+B4 --> B6
+B5 --> B6
+B1 --> B2
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B9 --> B2
+B8 -- Yes --> B10
+B10 --> B11
+B11 --> B12
+B12 --> C1
+
+subgraph Drafting and Structuring
+C1[Draft executive summary]
+C2[Write introduction section]
+C3[Describe methodology]
+C4[Present findings]
+C5[Insert charts and tables]
+C6[/Create visualizations/]
+C7[Develop discussion section]
+C8[Formulate conclusions]
+C9[Provide recommendations]
+C10{Meets objectives?}
+C11[Revise content alignment]
+C12[Ensure logical flow]
+C13[[Run grammar and style check]]
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- No --> C11
+C11 --> C4
+C10 -- Yes --> C12
+C12 --> C13
+C13 --> D1
+
+subgraph Review and Finalization
+D1[Internal peer review]
+D2{Feedback received?}
+D3[/Collect review comments/]
+D4[Incorporate revisions]
+D5[Quality assurance check]
+D6{Compliance met?}
+D7[Address compliance gaps]
+D8[Finalize formatting]
+D9[[Obtain formal approval]]
+D10{Approved?}
+D11[Make final adjustments]
+end
+
+D1 --> D2
+D2 -- Yes --> D3
+D2 -- No --> D1
+D3 --> D4
+D4 --> D5
+D5 --> D6
+D6 -- No --> D7
+D7 --> D4
+D6 -- Yes --> D8
+D8 --> D9
+D9 --> D10
+D10 -- No --> D11
+D11 --> D4
+D10 -- Yes --> ArchiveDB
+
+ArchiveDB -->|Store final version| End
+End --> Empty

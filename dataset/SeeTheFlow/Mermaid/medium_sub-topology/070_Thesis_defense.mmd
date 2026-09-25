@@ -1,0 +1,87 @@
+flowchart TD
+
+Start([Start])
+PolicyDB[(PolicyDB)]
+ArchiveDB[(ArchiveDB)]
+End([End])
+
+Start --> Proposal
+PolicyDB --> Eligibility
+
+subgraph Preparation Phase
+Proposal[Proposal]
+Eligibility{Eligibility}
+ReviseEnrollment[ReviseEnrollment]
+SupervisorApproval[SupervisorApproval]
+ScheduleRequest[/ScheduleRequest/]
+CommitteeNomination[CommitteeNomination]
+CommitteeApproval{CommitteeApproval}
+Logistics[Logistics]
+CandidateNotify[/CandidateNotify/]
+DryRun[[DryRun]]
+ReadyCheck{ReadyCheck}
+PrepComplete([PrepComplete])
+end
+
+Proposal --> Eligibility
+Eligibility -- No --> ReviseEnrollment
+ReviseEnrollment --> Eligibility
+Eligibility -- Yes --> SupervisorApproval
+SupervisorApproval --> ScheduleRequest
+ScheduleRequest --> CommitteeNomination
+CommitteeNomination --> CommitteeApproval
+CommitteeApproval -- No --> CommitteeNomination
+CommitteeApproval -- Yes --> Logistics
+Logistics --> CandidateNotify
+CandidateNotify --> DryRun
+DryRun --> ReadyCheck
+ReadyCheck -- No --> DryRun
+ReadyCheck -- Yes --> PrepComplete
+
+PrepComplete --> DefenseStart
+
+subgraph Defense Session
+DefenseStart([DefenseStart])
+OpeningRemarks[OpeningRemarks]
+CandidatePresentation[CandidatePresentation]
+QASession[QASession]
+AudienceQuestions{AudienceQuestions}
+AudienceDiscussion[AudienceDiscussion]
+ClosedDeliberation[[ClosedDeliberation]]
+EvaluationForm[/EvaluationForm/]
+DecisionPoint{DecisionPoint}
+SessionClose([SessionClose])
+end
+
+DefenseStart --> OpeningRemarks
+OpeningRemarks --> CandidatePresentation
+CandidatePresentation --> QASession
+QASession --> AudienceQuestions
+AudienceQuestions -- Yes --> AudienceDiscussion
+AudienceQuestions -- No --> ClosedDeliberation
+AudienceDiscussion --> ClosedDeliberation
+ClosedDeliberation --> EvaluationForm
+EvaluationForm --> DecisionPoint
+
+subgraph Post-Defense Actions
+MinorRevisions[MinorRevisions]
+MajorRevisions[MajorRevisions]
+RevisionReview{RevisionReview}
+FinalSubmission[/FinalSubmission/]
+ArchiveUpload[ArchiveUpload]
+DegreeRecommendation[DegreeRecommendation]
+ProcessClosure([ProcessClosure])
+end
+
+DecisionPoint -- Pass with minor revisions --> MinorRevisions
+DecisionPoint -- Pass with major revisions --> MajorRevisions
+DecisionPoint -- Fail --> ReviseEnrollment
+MinorRevisions --> FinalSubmission
+MajorRevisions --> RevisionReview
+RevisionReview -- Approved --> FinalSubmission
+RevisionReview -- Not approved --> MajorRevisions
+FinalSubmission --> ArchiveUpload
+ArchiveUpload --> ArchiveDB
+ArchiveUpload --> DegreeRecommendation
+DegreeRecommendation --> ProcessClosure
+ProcessClosure --> End

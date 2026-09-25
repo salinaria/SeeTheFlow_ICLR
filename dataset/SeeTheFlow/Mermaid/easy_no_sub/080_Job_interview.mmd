@@ -1,0 +1,43 @@
+flowchart TD
+A([Start Application])
+B[/Submit application form/]
+C[(Applicant Tracking System)]
+D[HR reviews resume]
+E{Meets basic qualifications?}
+F[/Send rejection email/]
+G([End])
+H[Schedule interview]
+I[[Conduct interview panel]]
+J[/Collect interview feedback/]
+K[(Candidate Database)]
+L{Candidate suitable?}
+M[Perform background check]
+N{Background clear?}
+O[Prepare offer package]
+P[/Send offer letter/]
+Q{Offer accepted?}
+R[Notify hiring manager]
+S([Onboard new hire])
+T([ ])
+
+A -- Application received --> B
+B --> C
+C --> D
+D -- Screening complete --> E
+E -- No --> F
+F --> G
+E -- Yes --> H
+H -- Interview date confirmed --> I
+I --> J
+J --> K
+K --> L
+L -- No --> F
+L -- Yes --> M
+M --> N
+N -- No --> F
+N -- Yes --> O
+O --> P
+P --> Q
+Q -- No --> R
+R --> T
+Q -- Yes --> S

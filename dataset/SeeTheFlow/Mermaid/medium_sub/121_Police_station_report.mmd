@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Citizen Arrives at Police Station])
+AltStart([Online Report Request])
+End([Case Closed])
+EmptyEnd([ ])
+
+CitizenDB[(Citizen Records Database)]
+CaseDB[(Case Management System)]
+EvidenceDB[(Evidence Repository)]
+
+Start --> Reception
+AltStart -- Online submission --> OnlineForm
+OnlineForm[/Submit digital complaint form/] --> ValidateOnline
+ValidateOnline{Is information complete?}
+ValidateOnline -- No --> RequestMoreInfo
+ValidateOnline -- Yes --> CreateOnlineCase
+CreateOnlineCase --> CaseDB
+CreateOnlineCase --> AssignOfficer
+
+subgraph Intake Phase
+Reception[Receive citizen at front desk]
+ProvideForm[/Provide complaint form/]
+AssistCitizen[Guide citizen in completing form]
+CollectID[/Collect identification documents/]
+VerifyID{Is ID valid?}
+CreateCase[Register new case in system]
+GenerateCaseID[Generate case number]
+AssignOfficer[Assign investigating officer]
+NotifyOfficer[/Notify assigned officer/]
+RequestMoreInfo[Request additional details]
+OnlineForm[/Citizen fills online form/]
+end
+
+Reception --> ProvideForm
+ProvideForm --> AssistCitizen
+AssistCitizen --> CollectID
+CollectID --> VerifyID
+VerifyID -- No --> RequestMoreInfo
+VerifyID -- Yes --> CreateCase
+CreateCase --> GenerateCaseID
+GenerateCaseID --> CaseDB
+GenerateCaseID --> AssignOfficer
+AssignOfficer --> NotifyOfficer
+
+subgraph Investigation Phase
+InitialInterview[Conduct initial interview with complainant]
+RecordStatement[/Document official statement/]
+CollectEvidence[Collect submitted evidence]
+LogEvidence[Log evidence into repository]
+NeedInvestigation{Further investigation required?}
+FieldInvestigation[[Perform field investigation]]
+InterviewWitness[Interview witnesses]
+SuspectIdentified{Suspect identified?}
+IssueWarrant[[Request arrest warrant]]
+ArrestSuspect[Arrest suspect]
+CloseNoSuspect[Close case due to lack of suspect]
+end
+
+NotifyOfficer --> InitialInterview
+InitialInterview --> RecordStatement
+RecordStatement --> CitizenDB
+InitialInterview --> CollectEvidence
+CollectEvidence --> LogEvidence
+LogEvidence --> EvidenceDB
+LogEvidence --> NeedInvestigation
+NeedInvestigation -- Yes --> FieldInvestigation
+NeedInvestigation -- No --> ReviewCase
+FieldInvestigation --> InterviewWitness
+InterviewWitness --> SuspectIdentified
+SuspectIdentified -- Yes --> IssueWarrant
+SuspectIdentified -- No --> CloseNoSuspect
+IssueWarrant -- Approved --> ArrestSuspect
+ArrestSuspect --> UpdateCaseFile
+
+subgraph Review and Closure
+ReviewCase[Supervisor reviews case file]
+UpdateCaseFile[Update case records]
+PrepareReport[[Compile final investigation report]]
+SubmitProsecutor[/Forward report to prosecutor/]
+ProsecutorDecision{Prosecution approved?}
+ArchiveCase[Archive case documentation]
+end
+
+ReviewCase --> PrepareReport
+PrepareReport --> SubmitProsecutor
+SubmitProsecutor --> ProsecutorDecision
+ProsecutorDecision -- Yes --> ArchiveCase
+ProsecutorDecision -- No --> UpdateCaseFile
+ArchiveCase --> CaseDB
+ArchiveCase --> End
+CloseNoSuspect --> ArchiveCase
+UpdateCaseFile --> ReviewCase
+ArrestSuspect --> PrepareReport
+End --> EmptyEnd

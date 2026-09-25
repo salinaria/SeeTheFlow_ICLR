@@ -1,0 +1,134 @@
+flowchart TD
+
+Start([Book Club Journey Begins])
+End([Club Cycle Closed])
+Pause([ ])
+MainDB[(Member and Book Database)]
+ArchiveDB[(Historical Archive)]
+NotifySystem[[Notification Service]]
+PaymentGateway[[Payment Processor]]
+
+Start --> Pause
+Pause --> IntakeForm[/Member submits interest form/]
+IntakeForm -- Data captured --> MainDB
+
+subgraph Member_Onboarding [Member Onboarding and Engagement]
+
+A1[Review submitted application]
+A2{Is membership approved?}
+A3[Send welcome email with guidelines]
+A4[Request membership fee]
+A5{Payment successful?}
+A6[Activate member profile]
+A7[Grant platform access]
+A8[Schedule orientation session]
+A9[Conduct virtual orientation meeting]
+A10[Collect reading preferences survey]
+A11[Update member preferences]
+A12[Assign member ID]
+
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A12
+A3 --> A4
+A4 --> PaymentGateway
+PaymentGateway -- Success --> A5
+PaymentGateway -- Failure --> A5
+A5 -- Yes --> A6
+A5 -- No --> A4
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 -- Store data --> MainDB
+A6 --> A12
+A12 --> MainDB
+
+end
+
+subgraph Book_Selection [Book Selection and Planning]
+
+B1[Collect book suggestions from members]
+B2[/Submit proposed titles/]
+B3[Compile shortlist of books]
+B4{Are there at least three options?}
+B5[Open voting poll]
+B6[/Members cast votes/]
+B7[Count votes transparently]
+B8{Is there a tie?}
+B9[Facilitator makes final decision]
+B10[Announce selected book]
+B11[Create reading schedule]
+B12[Publish discussion questions]
+B13[Update reading calendar]
+B14[Order physical copies if needed]
+
+B1 --> B2
+B2 -- Save suggestions --> MainDB
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B1
+B5 --> B6
+B6 -- Record vote --> MainDB
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 --> B10
+B10 --> NotifySystem
+B10 --> B11
+B11 --> B12
+B12 --> B13
+B13 -- Update system --> MainDB
+B10 --> B14
+
+end
+
+subgraph Discussion_and_Activities [Discussion and Ongoing Activities]
+
+C1[Send meeting reminders]
+C2[/Reminder notification sent/]
+C3[Host monthly discussion session]
+C4{Minimum attendance reached?}
+C5[Facilitate structured discussion]
+C6[Encourage open reflections]
+C7[Document key insights]
+C8[/Upload session notes/]
+C9[Gather feedback survey]
+C10{Feedback positive?}
+C11[Identify improvement actions]
+C12[Plan social or themed event]
+C13[Execute community event]
+C14[Evaluate event success]
+C15{Continue next cycle?}
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C1
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Store notes --> ArchiveDB
+C3 --> C9
+C9 --> C10
+C10 -- Yes --> C12
+C10 -- No --> C11
+C11 --> C12
+C12 --> C13
+C13 --> C14
+C14 --> C15
+C15 -- Yes --> B1
+C15 -- No --> End
+
+end
+
+MainDB --> B1
+A7 -- Access granted --> B1
+B13 --> C1
+ArchiveDB --> C7
+NotifySystem --> C2
+End --> ArchiveDB

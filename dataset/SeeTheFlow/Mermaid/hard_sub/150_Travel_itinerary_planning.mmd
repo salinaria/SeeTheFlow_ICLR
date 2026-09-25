@@ -1,0 +1,134 @@
+flowchart TD
+
+%% Independent Nodes
+A([Travel planning request received])
+B[/Client provides preferences and constraints/]
+C[(Traveler Profile Database)]
+D[(Vendor API Aggregator)]
+E[[Send notification service]]
+F([Trip confirmed and documented])
+G([ ])
+
+A --> B
+B --> C
+C -->|Profile loaded| H
+F --> G
+
+%% Research and Discovery Phase
+subgraph Research and Discovery
+H[Analyze travel goals and constraints]
+I{Is destination predefined?}
+J[Suggest potential destinations]
+K[/Collect budget range and dates/]
+L[Estimate total budget]
+M{Budget sufficient?}
+N[Adjust expectations or dates]
+O[Select destination]
+P[Identify visa and entry rules]
+Q[/Check passport validity/]
+R{Documents valid?}
+S[Advise document renewal]
+T[Outline high level itinerary]
+U[[Risk assessment routine]]
+end
+
+H --> I
+I -->|No| J
+I -->|Yes| O
+J --> O
+O --> K
+K --> L
+L --> M
+M -->|No| N
+N --> L
+M -->|Yes| P
+P --> Q
+Q --> R
+R -->|No| S
+S --> T
+R -->|Yes| T
+T --> U
+
+%% Booking and Reservations
+subgraph Booking and Reservations
+V[Search transportation options]
+W[/Compare flight and rail prices/]
+X{Best option available?}
+Y[Select preferred transport]
+Z[(Airline and Rail Inventory)]
+AA[Reserve transportation tickets]
+AB{Reservation confirmed?}
+AC[Retry with alternative provider]
+AD[Search accommodation]
+AE[/Review ratings and amenities/]
+AF{Meets quality standards?}
+AG[Select accommodation]
+AH[(Hotel and Rental Inventory)]
+AI[Book accommodation]
+AJ{Room confirmed?}
+AK[Escalate to manual booking]
+end
+
+U --> V
+V --> W
+W --> X
+X -->|Yes| Y
+X -->|No| V
+Y --> Z
+Z --> AA
+AA --> AB
+AB -->|No| AC
+AC --> V
+AB -->|Yes| AD
+AD --> AE
+AE --> AF
+AF -->|No| AD
+AF -->|Yes| AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -->|No| AK
+AK --> AD
+AJ -->|Yes| AL
+
+%% Finalization and Preparation
+subgraph Finalization and Preparation
+AL[Plan daily activities]
+AM[/Reserve tours and attractions/]
+AN{Tickets required in advance?}
+AO[Prebook attraction tickets]
+AP[Arrange local transportation]
+AQ[Purchase travel insurance]
+AR{Insurance approved?}
+AS[Resolve coverage issues]
+AT[Compile master itinerary document]
+AU[[Quality review checklist]]
+AV[/Share draft itinerary with client/]
+AW{Client approves plan?}
+AX[Incorporate client feedback]
+AY[Process payments]
+AZ{Payment successful?}
+BA[Resolve payment failure]
+end
+
+AL --> AM
+AM --> AN
+AN -->|Yes| AO
+AN -->|No| AP
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR -->|No| AS
+AS --> AQ
+AR -->|Yes| AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW -->|No| AX
+AX --> AT
+AW -->|Yes| AY
+AY --> AZ
+AZ -->|No| BA
+BA --> AY
+AZ -->|Yes| E
+E --> F

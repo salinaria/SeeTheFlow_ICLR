@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive a list called 'numbers'"/]
+    B --> C{"Is the list 'numbers' shorter than 2 elements?"}
+    C -->|Yes| D[/"Return nothing, as there cannot be a second smallest element."/]
+    D --> E(["End"])
+    C -->|No| F{"Does the list have exactly 2 elements and are they equal?"}
+    F -->|Yes| G[/"Return nothing, as both elements are the same and there's no second smallest."/]
+    G --> E
+    F -->|No| H["Initialize an empty set called 'dup_items'"]
+    H --> I["Initialize an empty list called 'uniq_items'"]
+    I --> J{"Loop through each element 'x' in 'numbers'"}
+    J -->|For each 'x'| K{"Is 'x' not in 'dup_items'?"}
+    K -->|Yes| L["Add 'x' to the 'uniq_items' list"]
+    L --> M["Add 'x' to the 'dup_items' set"]
+    M --> J
+    K -->|No| J
+    J --> N["Sort the list 'uniq_items' in ascending order"]
+    N --> O{"Is the length of 'uniq_items' greater than 1?"}
+    O -->|Yes| P[/"Return the second element in 'uniq_items'"/]
+    P --> E
+    O -->|No| Q[/"Return nothing, as there are not enough unique elements to determine a second smallest."/]
+    Q --> E

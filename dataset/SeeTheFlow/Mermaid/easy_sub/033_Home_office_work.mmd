@@ -1,0 +1,57 @@
+flowchart TD
+
+Start([Workday Begins])
+End([Workday Completed])
+Cloud[(Cloud Storage)]
+HRSystem[(HR System Database)]
+Transition([ ])
+
+Start --> Transition
+Transition --> A1
+
+subgraph Preparation Phase
+    A1[Review calendar and task list]
+    A2[/Check emails and messages/]
+    A3{Urgent requests?}
+    A4[Prioritize critical tasks]
+    A5[Plan daily schedule]
+end
+
+subgraph Work Execution
+    B1[[Join virtual meeting]]
+    B2[Develop project deliverables]
+    B3[/Upload files to cloud drive/]
+    B4{Need collaboration?}
+    B5[[Collaborate via chat or call]]
+    B6[Document progress notes]
+end
+
+subgraph Monitoring and Support
+    C1{System or network issue?}
+    C2[Contact IT support]
+    C3[[Troubleshoot connectivity]]
+    C4[/Log work hours/]
+    C5[Submit daily status update]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A5
+A5 --> B1
+B1 --> B2
+B2 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B6
+B5 --> B6
+B6 --> B3
+B3 --> Cloud
+B2 --> C1
+C1 -- Yes --> C2
+C2 --> C3
+C3 -- Resolved --> B2
+C1 -- No --> C4
+C4 --> HRSystem
+C4 --> C5
+C5 --> End

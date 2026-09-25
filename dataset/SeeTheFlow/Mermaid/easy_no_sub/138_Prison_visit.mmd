@@ -1,0 +1,46 @@
+flowchart TD
+A([Visit process begins])
+B[/Submit visit request form/]
+C[Verify visitor identity documents]
+D{Is visitor approved?}
+E[(Visitor database)]
+F[Schedule visit date and time]
+G[/Send confirmation notice/]
+H{Special security restrictions?}
+I[[Conduct background check]]
+J[Add visitor to approved list]
+K([ ])
+L[Visitor arrives at facility]
+M[/Present identification at reception/]
+N[Screen personal belongings]
+O{Prohibited items found?}
+P[Store items in locker]
+Q[Escort visitor to visiting area]
+R[Monitor visit session]
+S{Violation observed?}
+T[Terminate visit and report incident]
+U([Visit process ends])
+
+A --> B
+B -- Received --> C
+C -- Review complete --> D
+D -- No --> K
+D -- Yes --> E
+E --> I
+I --> H
+H -- Yes --> I
+H -- No --> J
+J --> F
+F -- Confirmed --> G
+G --> L
+L --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+P --> Q
+Q --> R
+R -- During visit --> S
+S -- Yes --> T
+S -- No --> U
+T --> U

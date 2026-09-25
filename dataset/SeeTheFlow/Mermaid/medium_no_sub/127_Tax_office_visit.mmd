@@ -1,0 +1,76 @@
+flowchart TD
+    A([Start Visit])
+    B[Enter tax office and approach reception]
+    C[Take queue number]
+    D[Wait in seating area]
+    E{Is number called?}
+    F[Proceed to assigned counter]
+    G[/Provide identification documents/]
+    H{Is ID valid?}
+    I[[Access tax management system]]
+    J[(Taxpayer Database)]
+    K[Retrieve taxpayer record]
+    L{Record found?}
+    M[Create new taxpayer record]
+    N[Update personal information]
+    O[/Submit service request/]
+    P{Request type?}
+    Q[Income tax filing]
+    R[Payment processing]
+    S{Select payment method}
+    T[Cash desk transaction]
+    U[Card terminal payment]
+    V[Process payment in system]
+    W{Payment successful?}
+    X[Issue official receipt]
+    Y[/Print receipt copy/]
+    Z[Provide receipt to taxpayer]
+    AA{Need follow up appointment?}
+    AB[Book appointment slot]
+    AC[(Appointment Schedule DB)]
+    AD[Confirm booking details]
+    AE[Close service case]
+    AF[Exit office]
+    AG([End Visit])
+    AH([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> D
+    F --> G
+    G --> H
+    H -- Valid --> I
+    H -- Invalid --> G
+    I --> J
+    J --> K
+    K --> L
+    L -- Found --> N
+    L -- Not Found --> M
+    M --> O
+    N --> O
+    O --> P
+    P -- Filing --> Q
+    P -- Payment --> R
+    Q --> R
+    R --> S
+    S -- Cash --> T
+    S -- Card --> U
+    T --> V
+    U --> V
+    V --> W
+    W -- Success --> X
+    W -- Failure --> R
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA -- Yes --> AB
+    AA -- No --> AE
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AH

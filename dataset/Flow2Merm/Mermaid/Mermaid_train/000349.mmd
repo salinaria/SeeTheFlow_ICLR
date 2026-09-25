@@ -1,0 +1,24 @@
+flowchart TD
+    A(["Start"]) --> B["Prepare Environment"]
+    B --> C{"Check software availability"}
+    C -->|"Yes"| D["Gather secret files"]
+    C -->|"No"| Z(["End - Necessary tools missing"])
+    D --> E["Select innocent image"]
+    E --> F["Place secret files in a folder"]
+    F --> G["Place image in parent directory"]
+    G --> H["Open terminal or command prompt"]
+    H --> I["Change directory to parent directory"]
+    I --> J["Enter password for compression"]
+    J --> K{"Operating system is Unix?"}
+    K -->|"Yes"| L["Use 'rar' command for Unix"]
+    K -->|"No"| M["Use compression tool for Windows"]
+    L --> N["Use 'cat' command to concatenate files"]
+    M --> O["Use 'type' command to concatenate files"]
+    N --> P["Create new image with hidden files"]
+    O --> P
+    P --> Q(["End - Hidden File Image Created"])
+    Q --> R["Rename image extension to RAR"]
+    R --> S["Open archive manager"]
+    S --> T["Enter password for extraction"]
+    T --> U["Extract secret files"]
+    U --> V(["End - Secret Files Accessed"])

@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+ArchiveDB[(ArchiveDB)]
+StreamDB[(StreamDB)]
+
+Start --> RegOpen
+
+subgraph Pre_Ceremony_Preparation
+RegOpen[RegOpen]
+GradList[/GradList/]
+VerifyReq{VerifyReq}
+ClearanceDB[(ClearanceDB)]
+ApproveGrad[ApproveGrad]
+HoldNotify[HoldNotify]
+FinalizeProgram[FinalizeProgram]
+PrintMaterials[PrintMaterials]
+AssignSeats[AssignSeats]
+TechRehearsal[[TechRehearsal]]
+ConfirmVendors[ConfirmVendors]
+
+RegOpen --> GradList
+GradList --> VerifyReq
+VerifyReq -- Yes --> ApproveGrad
+VerifyReq -- No --> HoldNotify
+ApproveGrad --> ClearanceDB
+ClearanceDB --> FinalizeProgram
+FinalizeProgram --> PrintMaterials
+PrintMaterials --> AssignSeats
+AssignSeats --> TechRehearsal
+TechRehearsal --> ConfirmVendors
+HoldNotify -- Resolved --> ApproveGrad
+end
+
+ConfirmVendors --> GuestArrival
+
+subgraph Ceremony_Execution
+GuestArrival[GuestArrival]
+CheckInDesk[/CheckInDesk/]
+SecurityCheck{SecurityCheck}
+DenyEntry[DenyEntry]
+SeatGuests[SeatGuests]
+ProcessionStart[ProcessionStart]
+NationalAnthem[NationalAnthem]
+OpeningSpeech[OpeningSpeech]
+DegreeConferral[[DegreeConferral]]
+NameAnnouncement[/NameAnnouncement/]
+CertificateHandover[CertificateHandover]
+PhotoCapture[PhotoCapture]
+LiveStream[/LiveStream/]
+AudienceApplause[AudienceApplause]
+
+GuestArrival --> CheckInDesk
+CheckInDesk --> SecurityCheck
+SecurityCheck -- No --> DenyEntry
+SecurityCheck -- Yes --> SeatGuests
+SeatGuests --> ProcessionStart
+ProcessionStart --> NationalAnthem
+NationalAnthem --> OpeningSpeech
+OpeningSpeech --> DegreeConferral
+DegreeConferral --> NameAnnouncement
+NameAnnouncement --> CertificateHandover
+CertificateHandover --> PhotoCapture
+PhotoCapture --> AudienceApplause
+DegreeConferral --> LiveStream
+LiveStream --> StreamDB
+end
+
+AudienceApplause --> ClosingPhase
+
+subgraph Post_Ceremony_Activities
+ClosingPhase[ClosingPhase]
+Recessional[Recessional]
+CollectFeedback[/CollectFeedback/]
+UpdateRecords[UpdateRecords]
+IssueTranscripts[[IssueTranscripts]]
+ArchiveDocs[ArchiveDocs]
+CelebrateReception[CelebrateReception]
+
+ClosingPhase --> Recessional
+Recessional --> Transition
+Transition --> CollectFeedback
+CollectFeedback --> UpdateRecords
+UpdateRecords --> IssueTranscripts
+IssueTranscripts --> ArchiveDocs
+ArchiveDocs --> ArchiveDB
+ArchiveDocs --> CelebrateReception
+CelebrateReception --> End
+end

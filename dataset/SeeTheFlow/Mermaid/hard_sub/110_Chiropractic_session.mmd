@@ -1,0 +1,128 @@
+flowchart TD
+
+Start([Chiropractic Session Begins])
+AppointmentRequest[/Patient requests appointment/]
+EmergencyCheck{Emergency symptoms reported?}
+ReferER[Refer patient to emergency care]
+ScheduleVisit[Schedule clinic visit]
+PatientDB[(Patient Records Database)]
+InsuranceDB[(Insurance Provider Database)]
+End([Session Closed])
+EmptyEnd([ ])
+FeedbackDB[(Patient Feedback Repository)]
+
+Start --> AppointmentRequest
+AppointmentRequest --> EmergencyCheck
+EmergencyCheck -- Yes --> ReferER
+EmergencyCheck -- No --> ScheduleVisit
+ReferER --> End
+ScheduleVisit --> PatientDB
+ScheduleVisit --> InsuranceDB
+
+subgraph Intake Phase
+CheckIn[Patient checks in at reception]
+VerifyIdentity[Confirm identity with official ID]
+UpdateContact[Update contact information]
+CollectForms[/Collect intake and health history forms/]
+ConsentSigned[Signed informed consent]
+InsuranceVerification[[Verify insurance eligibility]]
+CoverageDecision{Coverage active?}
+CopayCollect[/Collect copay or deposit/]
+IntakeComplete[Mark intake complete]
+end
+
+ScheduleVisit --> CheckIn
+CheckIn --> VerifyIdentity
+VerifyIdentity --> UpdateContact
+UpdateContact --> CollectForms
+CollectForms --> ConsentSigned
+ConsentSigned --> InsuranceVerification
+InsuranceVerification --> CoverageDecision
+CoverageDecision -- Yes --> CopayCollect
+CoverageDecision -- No --> CopayCollect
+CopayCollect --> IntakeComplete
+InsuranceVerification --> InsuranceDB
+
+subgraph Clinical Assessment
+InitialInterview[Discuss chief complaint and goals]
+ReviewHistory[Review medical history]
+PainScale[/Record pain score and symptoms/]
+RedFlags[Screen for red flags]
+RedFlagDecision{Any red flags identified?}
+OrderImaging[[Order diagnostic imaging]]
+ImagingResults[/Receive imaging results/]
+PhysicalExam[Perform physical examination]
+ROMTest[Assess range of motion]
+OrthoTests[Orthopedic tests]
+NeuroTests[Neurological assessment]
+AssessmentSummary[Summarize clinical findings]
+DiagnosisDecision{Chiropractic diagnosis confirmed?}
+end
+
+IntakeComplete --> InitialInterview
+InitialInterview --> ReviewHistory
+ReviewHistory --> PainScale
+PainScale --> RedFlags
+RedFlags --> RedFlagDecision
+RedFlagDecision -- Yes --> OrderImaging
+OrderImaging --> ImagingResults
+ImagingResults --> DiagnosisDecision
+RedFlagDecision -- No --> PhysicalExam
+PhysicalExam --> ROMTest
+ROMTest --> OrthoTests
+OrthoTests --> NeuroTests
+NeuroTests --> AssessmentSummary
+AssessmentSummary --> DiagnosisDecision
+DiagnosisDecision -- No --> ReferER
+DiagnosisDecision -- Yes --> ExplainFindings
+
+subgraph Treatment and Intervention
+ExplainFindings[Explain findings to the patient]
+TreatmentPlan[[Develop personalized treatment plan]]
+ConsentTreatment[Obtain treatment consent]
+Contraindications[Check contraindications]
+ContraDecision{Any contraindications?}
+PerformAdjustment[Perform chiropractic adjustment]
+SoftTissue[Apply soft tissue techniques]
+Modalities[Apply therapeutic modalities]
+Reassess[Reassess mobility and pain]
+ProgressDecision{Improvement observed?}
+HomeExercises[/Provide home exercise instructions/]
+end
+
+ExplainFindings --> TreatmentPlan
+TreatmentPlan --> ConsentTreatment
+ConsentTreatment --> Contraindications
+Contraindications --> ContraDecision
+ContraDecision -- Yes --> TreatmentPlan
+ContraDecision -- No --> PerformAdjustment
+PerformAdjustment --> SoftTissue
+SoftTissue --> Modalities
+Modalities --> Reassess
+Reassess --> ProgressDecision
+ProgressDecision -- Yes --> HomeExercises
+ProgressDecision -- No --> TreatmentPlan
+
+subgraph Billing and Follow-Up
+DocumentVisit[Document visit details]
+CodeServices[Assign billing codes]
+SubmitClaim[/Submit insurance claim/]
+PaymentDecision{Insurance approved?}
+CollectPayment[/Collect outstanding balance/]
+ScheduleNext[Schedule follow-up visit]
+ProvideReceipt[/Provide receipt to patient/]
+FeedbackRequest[/Request patient feedback/]
+end
+
+HomeExercises --> DocumentVisit
+DocumentVisit --> CodeServices
+CodeServices --> SubmitClaim
+SubmitClaim --> PaymentDecision
+PaymentDecision -- Yes --> ScheduleNext
+PaymentDecision -- No --> CollectPayment
+CollectPayment --> ScheduleNext
+ScheduleNext --> ProvideReceipt
+ProvideReceipt --> FeedbackRequest
+FeedbackRequest --> FeedbackDB
+ScheduleNext --> End
+End --> EmptyEnd

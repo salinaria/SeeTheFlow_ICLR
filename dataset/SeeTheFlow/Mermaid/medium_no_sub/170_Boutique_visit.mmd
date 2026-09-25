@@ -1,0 +1,70 @@
+flowchart TD
+    A([Customer Arrives at Boutique])
+    B([ ])
+    C[Observe storefront display and promotions]
+    D{Interested in entering?}
+    E[Enter boutique]
+    F[Walk away from store]
+    G[/View promotional signage/]
+    H[Store Promotions DB]
+    I[Browse sections]
+    J{Need assistance?}
+    K[Request stylist support]
+    L[Continue independent browsing]
+    M[[Provide personalized styling session]]
+    N[Try selected items in fitting room]
+    O{Items fit well?}
+    P[Select items for purchase]
+    Q[Return items to rack]
+    R[/Check price and discounts/]
+    S[(Inventory System)]
+    T{Stock available?}
+    U[Reserve items]
+    V[Notify out-of-stock]
+    W{Customer wants alternatives?}
+    X[Suggest alternative products]
+    Y[Proceed to checkout counter]
+    Z[[Process payment transaction]]
+    AA{Payment approved?}
+    AB[/Issue receipt/]
+    AC[(Sales Records DB)]
+    AD[Package items neatly]
+    AE[Thank customer and invite return]
+    AF([Visit Completed])
+
+    A --> C
+    C --> G
+    G --> H
+    H --> D
+    D -- Yes --> E
+    D -- No --> F
+    F --> B
+    E --> I
+    I --> J
+    J -- Yes --> K
+    J -- No --> L
+    K --> M
+    M --> N
+    L --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> Q
+    Q --> I
+    P --> R
+    R --> S
+    S --> T
+    T -- Available --> U
+    T -- Not Available --> V
+    V --> W
+    W -- Yes --> X
+    W -- No --> I
+    X --> N
+    U --> Y
+    Y --> Z
+    Z --> AA
+    AA -- Approved --> AB
+    AA -- Declined --> Z
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE --> AF

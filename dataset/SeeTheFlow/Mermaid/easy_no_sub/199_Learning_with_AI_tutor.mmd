@@ -1,0 +1,44 @@
+flowchart TD
+A([Start learning session])
+B[Open learning goal and schedule]
+C[/Student inputs goals and constraints/]
+D[(Learner profile database)]
+E[[Initialize AI tutor engine]]
+F{Is prior knowledge available?}
+G[/Diagnostic assessment responses/]
+H[[Run adaptive assessment]]
+I[Generate personalized learning plan]
+J[(Content and progress repository)]
+K[Deliver lesson with explanations and examples]
+L{Does learner understand?}
+M[/Learner questions and feedback/]
+N[[Provide hints, feedback, and remediation]]
+O[Practice activities and exercises]
+P{Mastery achieved?}
+Q[Update mastery scores and analytics]
+T[Schedule next session and reminders]
+R([Session completed])
+S([ ])
+
+A -- Begin --> B
+B --> C
+C -- Store --> D
+D -- Load --> E
+E --> F
+F -- Yes --> H
+F -- No --> G
+G -- Analyze --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L -- Yes --> O
+L -- No --> M
+M --> N
+N -- Retry --> K
+O --> P
+P -- Yes --> Q
+P -- No --> K
+Q -- Plan --> T
+T --> R
+R --> S

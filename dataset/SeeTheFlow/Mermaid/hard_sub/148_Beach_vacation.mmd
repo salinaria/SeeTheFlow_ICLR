@@ -1,0 +1,120 @@
+flowchart TD
+
+Start([Start Beach Vacation Planning])
+Inspiration[/Gather travel inspiration online/]
+BudgetDB[(Budget Records)]
+MemoryDB[(Travel Memories Database)]
+End([Vacation Completed])
+Empty([ ])
+
+Start --> Inspiration
+Inspiration -- Ideas saved --> MemoryDB
+MemoryDB --> DecideDestination
+Start -- Begin planning --> DecideDestination
+
+DecideDestination{Choose a beach destination?}
+
+subgraph Planning and Preparation
+Research[Research beach destinations thoroughly]
+CompareCosts[Compare travel and accommodation costs]
+CheckWeather[/Review seasonal weather forecast/]
+SetBudget[Define overall vacation budget]
+CreateChecklist[Create packing and task checklist]
+BookFlight[[Book Flight Tickets]]
+ReserveHotel[[Reserve Beachfront Hotel]]
+ArrangeTransport[Arrange airport transfers]
+TravelInsurance[Purchase travel insurance policy]
+ConfirmBookings[/Receive booking confirmations/]
+PackLuggage[Pack beachwear and essentials]
+SecureHome[Secure home before departure]
+PrintDocs[Print travel documents]
+end
+
+DecideDestination -- Yes --> Research
+DecideDestination -- No --> Inspiration
+Research --> CompareCosts
+CompareCosts --> CheckWeather
+CheckWeather --> SetBudget
+SetBudget --> BudgetDB
+SetBudget --> CreateChecklist
+CreateChecklist --> BookFlight
+BookFlight -- Payment approved --> ReserveHotel
+ReserveHotel --> ArrangeTransport
+ArrangeTransport --> TravelInsurance
+TravelInsurance --> ConfirmBookings
+ConfirmBookings --> PrintDocs
+PrintDocs --> PackLuggage
+PackLuggage --> SecureHome
+
+subgraph Travel and Arrival
+GoAirport[Travel to departure airport]
+CheckIn[/Complete airport check-in/]
+Security[Pass through security screening]
+BoardFlight[Board the airplane]
+Fly[Enjoy the flight]
+Arrive[Arrive at beach destination]
+Immigration[/Clear immigration control/]
+CollectBags[Collect checked luggage]
+MeetTransfer[Meet transport driver]
+CheckInHotel[Check into hotel]
+end
+
+SecureHome --> GoAirport
+GoAirport --> CheckIn
+CheckIn -- Boarding pass issued --> Security
+Security --> BoardFlight
+BoardFlight --> Fly
+Fly --> Arrive
+Arrive --> Immigration
+Immigration -- Cleared --> CollectBags
+CollectBags --> MeetTransfer
+MeetTransfer --> CheckInHotel
+
+subgraph Beach Activities and Leisure
+Unpack[Unpack and settle into room]
+ExploreBeach[Explore the beach area]
+Swim[Swim in the ocean]
+Sunbathe[Relax under the sun]
+WaterSports[[Participate in water sports]]
+LocalCuisine[Try local seafood cuisine]
+Sightseeing[Visit nearby attractions]
+EveningWalk[Take sunset beach walk]
+CapturePhotos[/Capture vacation photos/]
+RelaxSpa[Enjoy spa and wellness session]
+end
+
+CheckInHotel --> Unpack
+Unpack --> ExploreBeach
+ExploreBeach --> Swim
+Swim --> Sunbathe
+Sunbathe --> WaterSports
+WaterSports -- Adventure complete --> LocalCuisine
+LocalCuisine --> Sightseeing
+Sightseeing --> EveningWalk
+EveningWalk --> CapturePhotos
+CapturePhotos --> RelaxSpa
+RelaxSpa --> MemoryDB
+
+subgraph Return and Closure
+PackReturn[Pack belongings for return]
+CheckOut[Complete hotel checkout]
+TravelAirport[Travel to return airport]
+ReturnFlight[Board return flight]
+ArriveHome[Arrive back home]
+UnpackHome[Unpack and do laundry]
+ShareStories[Share stories with friends]
+Feedback[/Write travel review online/]
+FeedbackDB[(Customer Feedback Database)]
+end
+
+RelaxSpa --> PackReturn
+PackReturn --> CheckOut
+CheckOut -- Bill settled --> TravelAirport
+TravelAirport --> ReturnFlight
+ReturnFlight --> ArriveHome
+ArriveHome --> UnpackHome
+UnpackHome --> ShareStories
+ShareStories --> Feedback
+Feedback --> FeedbackDB
+FeedbackDB --> End
+End --> Empty

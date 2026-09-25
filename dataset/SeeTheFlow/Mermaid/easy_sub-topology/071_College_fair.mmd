@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+CRM[(CRM)]
+
+Start --> PlanKickoff
+Transition --> End
+
+subgraph Strategic_Planning [Strategic_Planning]
+PlanKickoff[PlanKickoff]
+SetBudget[SetBudget]
+FormCommittee[FormCommittee]
+SelectDate[SelectDate]
+BudgetApproved{BudgetApproved}
+RiskPlan[[RiskPlan]]
+PlanKickoff --> SetBudget
+SetBudget --> BudgetApproved
+BudgetApproved -- Approved --> FormCommittee
+BudgetApproved -- Revisions Required --> SetBudget
+FormCommittee --> SelectDate
+SelectDate --> RiskPlan
+end
+
+subgraph Exhibitor_Student_Engagement [Exhibitor_Student_Engagement]
+InviteColleges[InviteColleges]
+ConfirmBooths[/ConfirmBooths/]
+BoothLayout[BoothLayout]
+OpenRegistration[OpenRegistration]
+StoreRegistrations[/StoreRegistrations/]
+CapacityCheck{CapacityCheck}
+InviteColleges --> ConfirmBooths
+ConfirmBooths --> BoothLayout
+OpenRegistration --> StoreRegistrations
+StoreRegistrations --> CapacityCheck
+CapacityCheck -- No --> OpenRegistration
+end
+
+subgraph Event_Execution [Event_Execution]
+SetupVenue[SetupVenue]
+CheckInDesk[/CheckInDesk/]
+LiveSupport[[LiveSupport]]
+ConductSessions[ConductSessions]
+FeedbackForm[/FeedbackForm/]
+IssueLog[(IssueLog)]
+SetupVenue --> CheckInDesk
+CheckInDesk --> ConductSessions
+ConductSessions --> FeedbackForm
+CheckInDesk -- Issues Reported --> LiveSupport
+LiveSupport -- Log Entry --> IssueLog
+end
+
+subgraph Post_Event_Activities [Post_Event_Activities]
+AnalyzeData[AnalyzeData]
+SendFollowUps[SendFollowUps]
+EvaluateSuccess{EvaluateSuccess}
+ReportResults[[ReportResults]]
+ArchiveData[(ArchiveData)]
+AnalyzeData --> SendFollowUps
+SendFollowUps --> EvaluateSuccess
+EvaluateSuccess -- Yes --> ReportResults
+EvaluateSuccess -- No --> RiskPlan
+ReportResults --> ArchiveData
+end
+
+RiskPlan --> InviteColleges
+BoothLayout --> SetupVenue
+CapacityCheck -- Yes --> SetupVenue
+StoreRegistrations --> CRM
+FeedbackForm --> AnalyzeData
+ArchiveData --> Transition

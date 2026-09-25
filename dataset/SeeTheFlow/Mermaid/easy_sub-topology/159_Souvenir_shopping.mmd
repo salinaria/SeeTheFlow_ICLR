@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+CustomerDB[(CustomerDB)]
+
+Start --> Need{Need}
+Need -- Clear --> Research
+Need -- Not clear --> Clarify[Clarify]
+Clarify --> Research
+
+subgraph Planning and Research
+Research[Research]
+Sources[/Sources/]
+BudgetCheck{BudgetCheck}
+Shortlist[Shortlist]
+Research --> Sources
+Sources --> BudgetCheck
+BudgetCheck -- Yes --> Shortlist
+BudgetCheck -- No --> Research
+end
+
+Shortlist --> StoreSelect
+
+subgraph Store Selection
+StoreSelect[StoreSelect]
+Compare{Compare}
+VisitStore[VisitStore]
+StoreDB[(StoreDB)]
+StoreSelect --> Compare
+Compare -- Best option found --> VisitStore
+Compare -- Unsure --> StoreSelect
+VisitStore --> StoreDB
+end
+
+StoreDB --> Evaluate
+
+subgraph Product Evaluation
+Evaluate[Evaluate]
+Authentic{Authentic}
+CheckReviews[/CheckReviews/]
+Negotiate[[Negotiate]]
+Evaluate --> Authentic
+Authentic -- Yes --> Negotiate
+Authentic -- No --> CheckReviews
+CheckReviews --> Evaluate
+end
+
+Negotiate -- Agreed --> Payment
+Negotiate -- Declined --> VisitStore
+
+Payment[/Payment/]
+PaymentMethod{PaymentMethod}
+Receipt[/Receipt/]
+Wrap[Wrap]
+Feedback[[Feedback]]
+
+Payment --> PaymentMethod
+PaymentMethod -- Yes --> Receipt
+PaymentMethod -- No --> Abort
+Receipt --> Wrap
+Wrap --> Feedback
+Feedback --> CustomerDB
+CustomerDB --> End

@@ -1,0 +1,72 @@
+{
+  "index": 177,
+  "context": "Window shopping",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B[Notice free time and desire to explore stores]\n    C[Define browsing intent]\n    D{Select shopping channel?}\n    E[Visit physical mall]\n    F[Open shopping websites]\n    G[/View storefront displays/]\n    H[/Scroll through product listings/]\n    I{Attractive item found?}\n    J[Examine product details carefully]\n    K[[Compare options and alternatives]] \n    L[(Price and promotion database)]\n    M{Within budget range?}\n    N[Add item to wishlist]\n    O[Take photo or save link]\n    P{Feeling purchase impulse?}\n    Q[Reflect on actual need and value]\n    R[Continue browsing other stores]\n    S([ ])\n    T([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- In-store --> E\n    D -- Online --> F\n    E --> G\n    F --> H\n    G --> I\n    H --> I\n    I -- Yes --> J\n    I -- No --> R\n    J --> K\n    K --> L\n    L --> M\n    M -- Affordable --> N\n    M -- Too expensive --> R\n    N --> O\n    O --> P\n    P -- Strong impulse --> Q\n    P -- Just browsing --> R\n    Q -- Decide not to buy --> R\n    Q -- Decide to purchase later --> S\n    R --> T\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Window Shopping])\nEnd([End Visit])\nExitEmpty([ ])\n\nCustomerProfile[(Customer Preferences DB)]\nStorePolicy[(Store Policies DB)]\n\nStart --> ObserveWindow\nObserveWindow[/Notice attractive storefront display/]\nObserveWindow --> EnterDecision\n\nEnterDecision{Enter the store?}\nEnterDecision -- Yes --> EnterStore\nEnterDecision -- No --> WalkAway\nWalkAway[Continue walking along the street]\nWalkAway --> ExitEmpty\n\nsubgraph In-Store Exploration\n    EnterStore[Step inside the store]\n    BrowseSections[Browse different sections]\n    ViewProduct[/Examine product details and price tags/]\n    CompareOptions[[Compare alternatives]]\n    CheckPrice{Is price acceptable?}\n    NoteItem[Make mental note of interesting item]\n    TakePhoto[/Capture photo for later reference/]\nend\n\nsubgraph Social and Assistance\n    AskStaff[Ask staff for information]\n    StaffResponse[/Receive product explanation/]\n    TrySample[Try sample or demo product]\n    EvaluateNeed{Is there a real need?}\nend\n\nsubgraph Exit and Reflection\n    ReflectVisit[Reflect on impressions]\n    SavePreference[Update preferences]\n    FutureVisit{Return later to purchase?}\nend\n\nEnterStore --> BrowseSections\nBrowseSections --> ViewProduct\nViewProduct --> CompareOptions\nCompareOptions --> CheckPrice\nCheckPrice -- Affordable --> EvaluateNeed\nCheckPrice -- Too expensive --> NoteItem\nNoteItem --> TakePhoto\nTakePhoto --> ReflectVisit\n\nEvaluateNeed -- Yes --> AskStaff\nEvaluateNeed -- No --> ReflectVisit\nAskStaff --> StaffResponse\nStaffResponse --> TrySample\nTrySample --> ReflectVisit\n\nReflectVisit --> SavePreference\nSavePreference --> CustomerProfile\nCustomerProfile --> FutureVisit\nFutureVisit -- Yes --> End\nFutureVisit -- No --> ExitEmpty\n\nStorePolicy --> AskStaff",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start Window Shopping])\n    DefineIntent[Clarify browsing purpose and expectations]\n    CheckTime{Is there enough free time?}\n    ChooseLocation[Select mall or online platform]\n    BrowseOnline[Open shopping website or app]\n    TravelStore[Travel to selected store]\n    EnterStore[Enter the store environment]\n    NoticeDisplays[Observe window displays and promotions]\n    EvaluateMood{Interested in current theme?}\n    WindowBrowseLoop[Walk past shelves and displays]\n    ViewItem[Examine a specific product]\n    ReadTag[/Read price and product details/]\n    CompareItems[Compare alternatives mentally]\n    LikeItem{Attracted to the item?}\n    CapturePhoto[Take photo for reference]\n    SaveWishlist[/Add item to wishlist/]\n    CheckPrice[Assess perceived value]\n    BudgetDecision{Within budget range?}\n    AskStaff[Request additional information]\n    ReceiveInfo[/Receive product explanation/]\n    StoreDatabase[(Product Catalog Database)]\n    PromotionData[/Review current promotions/]\n    TrySample[[Experience demo or sample]]\n    SocialShare[Share find with friend]\n    ContinueBrowsing{Continue browsing?}\n    ExitStore[Leave the store or close website]\n    ReflectExperience[Reflect on overall impressions]\n    MarketingDB[(Customer Insight Database)]\n    End([End Window Shopping])\n    Empty([ ])\n\n    Start --> DefineIntent\n    DefineIntent --> CheckTime\n    CheckTime -- Yes --> ChooseLocation\n    CheckTime -- No --> End\n    ChooseLocation -- Online --> BrowseOnline\n    ChooseLocation -- Physical Store --> TravelStore\n    TravelStore --> EnterStore\n    BrowseOnline --> NoticeDisplays\n    EnterStore --> NoticeDisplays\n    NoticeDisplays --> EvaluateMood\n    EvaluateMood -- Engaged --> WindowBrowseLoop\n    EvaluateMood -- Not Interested --> ExitStore\n    WindowBrowseLoop --> ViewItem\n    ViewItem --> ReadTag\n    ReadTag --> CompareItems\n    CompareItems --> LikeItem\n    LikeItem -- Yes --> CheckPrice\n    LikeItem -- No --> ContinueBrowsing\n    CheckPrice --> BudgetDecision\n    BudgetDecision -- Affordable --> TrySample\n    BudgetDecision -- Too Expensive --> CapturePhoto\n    TrySample --> AskStaff\n    AskStaff --> ReceiveInfo\n    ReceiveInfo --> StoreDatabase\n    StoreDatabase --> PromotionData\n    PromotionData --> BudgetDecision\n    CapturePhoto --> SaveWishlist\n    SaveWishlist --> SocialShare\n    SocialShare --> ContinueBrowsing\n    ContinueBrowsing -- Yes --> WindowBrowseLoop\n    ContinueBrowsing -- No --> ExitStore\n    ExitStore --> ReflectExperience\n    ReflectExperience --> MarketingDB\n    MarketingDB --> End\n    End --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Start Window Shopping])\nEND([End Visit])\nEXIT_EMPTY([ ])\nDB_CUSTOMER[(Customer Profile DB)]\nDB_PRODUCTS[(Product Catalog)]\nEXT_TRIGGER[/Seasonal Promotion Banner/]\n\nSTART --> EXT_TRIGGER\nEXT_TRIGGER -- Attracts attention --> OBSERVE_WINDOW\nOBSERVE_WINDOW --> ENTER_DECISION\n\n%% Storefront Observation (Outside Subgraphs)\nOBSERVE_WINDOW[Observe storefront display and themes]\nENTER_DECISION{Enter store?}\nENTER_DECISION -- Yes --> ENTER_STORE\nENTER_DECISION -- No --> WALK_AWAY\nWALK_AWAY[Continue walking in mall]\nWALK_AWAY --> END\n\n%% Subgraph 1: In-Store Exploration\nsubgraph InStoreExploration [In-Store Exploration Phase]\n\nENTER_STORE[Walk into the store environment]\nSTORE_AMBIENCE[/Music, lighting, and layout cues/]\nBROWSE_SECTION[Browse featured sections]\nCHECK_PRICE_TAG[/Read price tags/]\nSCAN_QR[[Scan QR for product details]]\nVIEW_DETAILS[Examine product specifications carefully]\nINTEREST_DECISION{Interested in item?}\nTRY_PRODUCT[[Try demo or sample product]]\nCOMPARE_OPTIONS[Compare alternatives on shelf]\nNOTE_ITEM[Remember preferred item]\nSAVE_WISHLIST[/Add item to wishlist app/]\n\nENTER_STORE --> STORE_AMBIENCE\nSTORE_AMBIENCE --> BROWSE_SECTION\nBROWSE_SECTION --> CHECK_PRICE_TAG\nCHECK_PRICE_TAG --> SCAN_QR\nSCAN_QR -- Fetch data --> DB_PRODUCTS\nDB_PRODUCTS -- Return info --> VIEW_DETAILS\nVIEW_DETAILS --> INTEREST_DECISION\nINTEREST_DECISION -- Yes --> TRY_PRODUCT\nINTEREST_DECISION -- No --> COMPARE_OPTIONS\nTRY_PRODUCT --> NOTE_ITEM\nCOMPARE_OPTIONS --> NOTE_ITEM\nNOTE_ITEM --> SAVE_WISHLIST\n\nend\n\n%% Subgraph 2: Social and Cognitive Evaluation\nsubgraph EvaluationPhase [Evaluation and Social Interaction]\n\nASK_STAFF[Ask staff about features or discounts]\nSTAFF_RESPONSE[/Receive product explanation/]\nCHECK_REVIEWS[[Check online reviews]]\nACCESS_DB[(Review Database)]\nPRICE_EVAL{Price acceptable?}\nBUDGET_CHECK{Within budget?}\nEMOTIONAL_RESPONSE[Feel excitement or hesitation]\nDELAY_DECISION[Decide to postpone purchase]\nSHARE_FRIEND[/Send product link to friend/]\n\nASK_STAFF --> STAFF_RESPONSE\nSTAFF_RESPONSE --> PRICE_EVAL\nCHECK_REVIEWS --> ACCESS_DB\nACCESS_DB --> PRICE_EVAL\nPRICE_EVAL -- Fair --> BUDGET_CHECK\nPRICE_EVAL -- Too high --> DELAY_DECISION\nBUDGET_CHECK -- Yes --> EMOTIONAL_RESPONSE\nBUDGET_CHECK -- No --> DELAY_DECISION\nEMOTIONAL_RESPONSE --> SHARE_FRIEND\nSHARE_FRIEND --> DELAY_DECISION\n\nend\n\n%% Subgraph 3: Exit or Purchase Consideration\nsubgraph ExitOrPurchase [Exit or Purchase Consideration]\n\nFINAL_DECISION{Proceed to buy?}\nGO_TO_COUNTER[Approach checkout counter]\nQUEUE[/Wait in line/]\nCOMPLETE_PURCHASE[[Process payment transaction]]\nSAVE_PROFILE[Update customer preferences]\nLEAVE_STORE[Leave store without buying]\n\nFINAL_DECISION -- Yes --> GO_TO_COUNTER\nFINAL_DECISION -- No --> LEAVE_STORE\nGO_TO_COUNTER --> QUEUE\nQUEUE --> COMPLETE_PURCHASE\nCOMPLETE_PURCHASE -- Success --> SAVE_PROFILE\nSAVE_PROFILE --> DB_CUSTOMER\nLEAVE_STORE --> EXIT_EMPTY\n\nend\n\nSAVE_WISHLIST --> CHECK_REVIEWS\nDELAY_DECISION --> FINAL_DECISION\nNOTE_ITEM --> ASK_STAFF\nEMOTIONAL_RESPONSE --> FINAL_DECISION\nSAVE_PROFILE --> END\nEXIT_EMPTY --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 41,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nS([Start Window Shopping]) \nET1([ ])\nE([End Visit])\n\nA1[Notice free time during the day]\nA2[Decide to explore retail area]\nA3[Travel to shopping district]\nA4[Enter the mall entrance]\nA5[Walk through main corridor]\nA6[Observe storefront displays]\nA7[Check promotional posters]\nA8[Compare price tags visually]\nA9[Pick up an item to inspect]\nA10[Return item to shelf]\nA11[Continue browsing aisles]\nA12[Pause for refreshments]\nA13[Scroll phone for reviews]\nA14[Take photos of interesting products]\nA15[Chat with sales associate]\nA16[Try product sample]\nA17[Check wallet balance]\nA18[Leave the store]\nA19[Reflect on favorite items]\nA20[Exit shopping district]\n\nD1{Is there enough time available?}\nD2{Attracted by a display?}\nD3{Need more product details?}\nD4{Price within budget range?}\nD5{Feeling purchase intent?}\nD6{Store crowded?}\nD7{Hungry or tired?}\nD8{Found preferred item?}\n\nIO1[/Store directory map/]\nIO2[/Displayed price information/]\nIO3[/Customer reviews online/]\nIO4[/Wallet balance details/]\n\nDB1[(Product Catalog Database)]\nDB2[(Promotions Database)]\n\nSR1[[Evaluate Product Features]]\nSR2[[Assess Personal Budget]]\nSR3[[Capture Product Photo]]\n\nS --> A1\nA1 --> D1\nD1 -- Yes --> A2\nD1 -- No --> E\nA2 --> A3\nA3 --> A4\nA4 --> IO1\nIO1 --> A5\nA5 --> A6\nA6 --> D2\nD2 -- Yes --> A9\nD2 -- No --> A11\nA9 --> IO2\nIO2 --> D4\nD4 -- Within budget --> SR2\nD4 -- Too expensive --> A10\nSR2 --> IO4\nIO4 --> D5\nD5 -- Just browsing --> A10\nD5 -- Interested --> SR1\nSR1 --> DB1\nDB1 --> A13\nA13 --> IO3\nIO3 --> D3\nD3 -- Need clarification --> A15\nD3 -- Sufficient info --> D8\nA15 --> A16\nA16 --> D8\nD8 -- Not suitable --> A10\nD8 -- पसंद --> SR3\nSR3 --> A14\nA14 --> DB2\nDB2 --> A8\nA8 --> A10\nA10 --> D6\nD6 -- Crowded --> A11\nD6 -- Comfortable --> D7\nA11 --> D7\nD7 -- Need break --> A12\nD7 -- Continue browsing --> A6\nA12 --> A17\nA17 --> A18\nA18 --> A19\nA19 --> A20\nA20 --> ET1\nET1 --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Begin Window Shopping])\nEnd([Leave Shopping Area])\nImpulse([ ])\nCustomerDB[(Customer Memory Database)]\nStoreDB[(Store Catalog Database)]\n\nStart --> A1\nStart -- Casual interest --> A2\n\nA1[Notice free time during the day]\nA2[Walk past retail area]\nA2 --> A3\nA3{Attracted by storefront display?}\n\nA3 -- Yes --> B1\nA3 -- No --> A4\nA4[Continue walking along corridor]\nA4 --> A5{Another store catches attention?}\nA5 -- Yes --> B1\nA5 -- No --> End\n\nsubgraph Pre_Visit_Context\nP1[Check personal mood and energy]\nP2[/Observe promotions and signage/]\nP3[Assess available time window]\nP4{Enough time to browse?}\nP5[Proceed casually without rush]\nP6[Decide to postpone visit]\nend\n\nA1 --> P1\nP1 --> P2\nP2 --> P3\nP3 --> P4\nP4 -- Yes --> P5\nP4 -- No --> P6\nP6 --> End\nP5 --> B1\n\nsubgraph Store_Entry_and_Exploration\nB1[Approach storefront window]\nB2[/Scan featured products visually/]\nB3{Interesting items spotted?}\nB4[Enter store premises]\nB5[Stay outside and keep observing]\nB6[Walk through main aisle]\nB7[Browse category sections]\nB8[/Pick up product for closer look/]\nB9{Check price tag acceptable?}\nB10[Return item to shelf]\nB11[Compare with nearby alternatives]\nB12[[Request product details from staff]]\nB13[/Listen to explanation and features/]\nB14{Still interested after details?}\nB15[Thank staff and continue browsing]\nend\n\nB1 --> B2\nB2 --> B3\nB3 -- Yes --> B4\nB3 -- No --> B5\nB5 --> A4\nB4 --> B6\nB6 --> B7\nB7 --> B8\nB8 --> B9\nB9 -- Too high --> B10\nB9 -- Reasonable --> B11\nB10 --> B7\nB11 --> B12\nB12 --> B13\nB13 --> B14\nB14 -- No --> B15\nB15 --> B7\n\nsubgraph Evaluation_and_Decision\nC1[Visualize using the product]\nC2{Need the product now?}\nC3[Decide not to purchase today]\nC4[Consider future purchase]\nC5[/Take photo or note product name/]\nC6[[Check online reviews on phone]]\nC7{Reviews positive?}\nC8[Shortlist item mentally]\nC9[Exit store without buying]\nend\n\nB14 -- Yes --> C1\nC1 --> C2\nC2 -- No --> C4\nC2 -- Yes --> C6\nC4 --> C5\nC5 --> C9\nC6 --> C7\nC7 -- Positive --> C8\nC7 -- Negative --> C3\nC3 --> C9\nC8 --> C9\n\nB2 --> StoreDB\nC5 --> CustomerDB\nC9 --> Impulse\nImpulse -- Continue browsing --> A4\nImpulse -- End visit --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 49,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

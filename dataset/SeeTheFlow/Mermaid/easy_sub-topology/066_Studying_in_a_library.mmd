@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start]) 
+End([End])
+Transition([Transition])
+
+LibraryDB[(LibraryDB)]
+
+Start --> EntranceCheck{EntranceCheck}
+EntranceCheck -- No --> End
+EntranceCheck -- Yes --> StoreBelongings[/StoreBelongings/]
+StoreBelongings --> Transition
+
+subgraph Preparation Phase
+    ChooseSeat[ChooseSeat]
+    SetupDesk[SetupDesk]
+    DefineGoals[/DefineGoals/]
+    PlanSession[[PlanSession]]
+    ReadyCheck{ReadyCheck}
+end
+
+Transition --> ChooseSeat
+ChooseSeat --> SetupDesk
+SetupDesk --> DefineGoals
+DefineGoals --> PlanSession
+PlanSession --> ReadyCheck
+ReadyCheck -- No --> AccessCatalog[/AccessCatalog/]
+ReadyCheck -- Yes --> StudyStart([StudyStart])
+
+AccessCatalog --> LibraryDB
+LibraryDB -- Results found --> RetrieveBooks[RetrieveBooks]
+LibraryDB -- No results --> AskLibrarian[[AskLibrarian]]
+AskLibrarian --> RetrieveBooks
+RetrieveBooks --> StudyStart
+
+subgraph Focused Study Cycle
+    ActiveReading[ActiveReading]
+    NoteTaking[/NoteTaking/]
+    PracticeTasks[PracticeTasks]
+    UnderstandingCheck{UnderstandingCheck}
+    ShortBreak[ShortBreak]
+end
+
+StudyStart --> ActiveReading
+ActiveReading --> NoteTaking
+NoteTaking --> PracticeTasks
+PracticeTasks --> UnderstandingCheck
+UnderstandingCheck -- No --> ReviewMaterial[[ReviewMaterial]]
+ReviewMaterial --> ActiveReading
+UnderstandingCheck -- Yes --> ShortBreak
+ShortBreak --> SessionComplete{SessionComplete}
+
+SessionComplete -- No --> ActiveReading
+SessionComplete -- Yes --> FinalizeNotes[/FinalizeNotes/]
+
+subgraph Closure Phase
+    OrganizeMaterials[OrganizeMaterials]
+    ReturnBooks[/ReturnBooks/]
+    ClearDesk[ClearDesk]
+end
+
+FinalizeNotes --> OrganizeMaterials
+OrganizeMaterials --> ReturnBooks
+ReturnBooks --> ClearDesk
+ClearDesk --> End

@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+HistoryDB[(HistoryDB)]
+SupportDB[(SupportDB)]
+
+Start --> PrepareIntent
+PrepareIntent[PrepareIntent]
+PrepareIntent --> ChooseSetting
+
+subgraph Preparation Phase
+ChooseSetting[ChooseSetting]
+ChooseSetting --> TimingCheck{TimingCheck}
+
+TimingCheck -- No --> Reschedule[/Reschedule/]
+Reschedule --> Pause
+Pause --> ChooseSetting
+
+TimingCheck -- Yes --> EmotionalReadiness[EmotionalReadiness]
+EmotionalReadiness --> ReadyDecision{ReadyDecision}
+
+ReadyDecision -- No --> SeekSupport[[SeekSupport]]
+SeekSupport --> EmotionalReadiness
+ReadyDecision -- Yes --> OpenConversation
+end
+
+OpenConversation[OpenConversation]
+OpenConversation --> subgraph Dialogue Phase
+
+subgraph Dialogue Phase
+ExpressFeelings[ExpressFeelings]
+ExpressFeelings --> AvoidBlame[AvoidBlame]
+
+AvoidBlame --> PartnerReaction{PartnerReaction}
+
+PartnerReaction -- Calm --> DiscussLogistics[DiscussLogistics]
+PartnerReaction -- Angry --> Deescalate[[Deescalate]]
+Deescalate --> DiscussLogistics
+PartnerReaction -- Emotional --> ProvideSpace[ProvideSpace]
+ProvideSpace --> DiscussLogistics
+
+DiscussLogistics --> ClosureCheck{ClosureCheck}
+ClosureCheck -- No --> ClarifyPoints[ClarifyPoints]
+ClarifyPoints --> ClosureCheck
+ClosureCheck -- Yes --> EndTalk[/EndTalk/]
+end
+
+EndTalk --> PostConversation
+PostConversation[PostConversation]
+PostConversation --> UpdateRecords[/UpdateRecords/]
+UpdateRecords --> HistoryDB
+PostConversation --> InformNetwork[InformNetwork]
+InformNetwork --> SupportDB
+
+HistoryDB --> Reflection[[Reflection]]
+SupportDB --> Reflection
+Reflection --> HealingPlan[HealingPlan]
+HealingPlan --> End

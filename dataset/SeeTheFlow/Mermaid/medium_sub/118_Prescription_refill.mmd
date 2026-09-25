@@ -1,0 +1,101 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Prescription refill requested])
+END([Refill completed])
+ABORT([ ])
+PATIENTDB[(Patient Records Database)]
+RXDB[(Prescription Database)]
+PAYDB[(Billing Database)]
+INSDB[(Insurance Database)]
+
+START -->|Request received| R1
+END --> ABORT
+
+subgraph Request_Intake["Request Intake and Validation"]
+R1[/Receive refill request via portal, phone, or in person/]
+R2[Capture patient identifiers]
+R3{Identity verified?}
+R4[Authenticate patient credentials]
+R5[Log refill request]
+R6[/Collect medication name and prescription number/]
+R7{Prescription found?}
+end
+
+subgraph Clinical_Review["Clinical Review and Authorization"]
+C1[Retrieve prescription details]
+C2{Refills remaining?}
+C3{Prescription expired?}
+C4[[Contact prescriber for authorization]]
+C5{Prescriber approved?}
+C6[Update prescription record]
+C7[Reject refill request]
+end
+
+subgraph Fulfillment_and_Billing["Fulfillment and Billing"]
+F1[Queue prescription for filling]
+F2[[Drug utilization review]]
+F3{Clinical issues detected?}
+F4[Resolve drug therapy problem]
+F5[Prepare medication]
+F6[/Generate prescription label/]
+F7[Pharmacist final verification]
+F8{Verification successful?}
+F9[Process insurance claim]
+F10{Insurance approved?}
+F11[Notify patient of delay or denial]
+F12[Collect payment]
+F13[Dispense medication to patient]
+F14[Update inventory levels]
+F15[Archive transaction record]
+end
+
+%% Connections Intake
+R1 --> R2
+R2 --> R3
+R3 -- No --> R4
+R4 -->|Credentials valid| R5
+R3 -- Yes --> R5
+R5 --> R6
+R6 --> R7
+R7 -- No --> C7
+R7 -- Yes --> C1
+
+%% Database Links
+C1 --> RXDB
+R2 --> PATIENTDB
+F9 --> INSDB
+F12 --> PAYDB
+C6 --> RXDB
+
+%% Clinical Review Connections
+C1 --> C2
+C2 -- No --> C4
+C2 -- Yes --> C3
+C3 -- Yes --> C4
+C3 -- No --> F1
+C4 --> C5
+C5 -- Denied --> C7
+C5 -- Approved --> C6
+C6 -->|Authorization recorded| F1
+C7 -->|Notify patient| END
+
+%% Fulfillment Connections
+F1 --> F2
+F2 --> F3
+F3 -- Yes --> F4
+F4 --> F2
+F3 -- No --> F5
+F5 --> F6
+F6 --> F7
+F7 --> F8
+F8 -- No --> F5
+F8 -- Yes --> F9
+F9 --> F10
+F10 -- No --> F11
+F11 --> END
+F10 -- Yes --> F12
+F12 --> F13
+F13 --> F14
+F14 --> F15
+F15 -->|Refill closed successfully| END

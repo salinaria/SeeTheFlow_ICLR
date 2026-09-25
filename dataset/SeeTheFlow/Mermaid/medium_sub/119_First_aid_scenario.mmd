@@ -1,0 +1,79 @@
+flowchart TD
+
+START([Emergency Occurs])
+BYSTANDER[/Bystander notices an injured person/]
+ASSESS_SCENE{Is the scene safe?}
+UNSAFE_ACTION[Move to a safe location]
+CALL_EMS_GLOBAL[[Activate Emergency Response System]]
+EMS_DB[(Emergency Services Database)]
+END_SAFE([Situation Resolved])
+EMPTY_END([ ])
+
+START --> BYSTANDER
+BYSTANDER --> ASSESS_SCENE
+ASSESS_SCENE -- No --> UNSAFE_ACTION
+UNSAFE_ACTION --> CALL_EMS_GLOBAL
+ASSESS_SCENE -- Yes --> CHECK_RESPONSE
+
+subgraph Initial_Assessment [Initial Patient Assessment]
+CHECK_RESPONSE[Check responsiveness]
+SHOUT_HELP[Call for nearby assistance]
+OPEN_AIRWAY[Open airway using head tilt chin lift]
+CHECK_BREATHING{Is the person breathing normally?}
+RECOVERY_POS[Place in recovery position]
+MONITOR[Monitor breathing continuously]
+NO_BREATHING[Identify absent or abnormal breathing]
+end
+
+CHECK_RESPONSE --> SHOUT_HELP
+SHOUT_HELP --> OPEN_AIRWAY
+OPEN_AIRWAY --> CHECK_BREATHING
+CHECK_BREATHING -- Yes --> RECOVERY_POS
+RECOVERY_POS --> MONITOR
+CHECK_BREATHING -- No --> NO_BREATHING
+
+subgraph Emergency_Response [Emergency Response Actions]
+CALL_EMS[Call emergency number]
+PROVIDE_INFO[/Provide location and condition details/]
+DISPATCH{Was dispatch confirmed?}
+START_CPR[[Perform CPR procedure]]
+ATTACH_AED[Attach AED device]
+AED_ANALYZE{Shock advised?}
+DELIVER_SHOCK[Deliver shock]
+RESUME_CPR[Resume chest compressions]
+CONTINUE_UNTIL[Continue until help arrives]
+end
+
+NO_BREATHING --> CALL_EMS
+CALL_EMS --> PROVIDE_INFO
+PROVIDE_INFO --> DISPATCH
+DISPATCH -- Yes --> START_CPR
+DISPATCH -- No --> CALL_EMS
+START_CPR --> ATTACH_AED
+ATTACH_AED --> AED_ANALYZE
+AED_ANALYZE -- Yes --> DELIVER_SHOCK
+AED_ANALYZE -- No --> RESUME_CPR
+DELIVER_SHOCK --> RESUME_CPR
+RESUME_CPR --> CONTINUE_UNTIL
+CONTINUE_UNTIL --> HANDOVER
+
+subgraph Secondary_Care [Secondary Care and Support]
+CONTROL_BLEED[Apply direct pressure to bleeding]
+USE_BANDAGE[Apply sterile bandage]
+TREAT_SHOCK[Keep person warm and calm]
+REASSESS[[Reassess vital signs]]
+DOCUMENT[/Record incident details/]
+end
+
+MONITOR -- Condition worsens --> CALL_EMS
+MONITOR -- Stable --> CONTROL_BLEED
+CONTROL_BLEED --> USE_BANDAGE
+USE_BANDAGE --> TREAT_SHOCK
+TREAT_SHOCK --> REASSESS
+REASSESS --> DOCUMENT
+
+HANDOVER[Transfer care to professionals]
+HANDOVER --> EMS_DB
+EMS_DB --> DOCUMENT
+DOCUMENT --> END_SAFE
+END_SAFE --> EMPTY_END

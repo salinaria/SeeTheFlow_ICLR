@@ -1,0 +1,95 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Labor Begins])
+B{Emergency condition detected?}
+C([Birth Completed])
+D[(Electronic Medical Record)]
+E[/Patient admission details/]
+F([ ])
+
+A -->|Onset of contractions| E
+E --> D
+A --> B
+B -- Yes --> ER
+B -- No --> T1
+
+%% Subgraph 1: Admission and Assessment
+subgraph Admission and Initial Assessment
+T1[Patient arrives at maternity unit]
+T2[/Collect vital signs and history/]
+T3[Perform physical examination]
+T4{Is labor confirmed?}
+T5[Provide discharge instructions]
+T6[[Initiate Labor Protocol]]
+T7[(Labor Progress Log)]
+end
+
+T1 --> T2
+T2 --> T3
+T3 --> T4
+T4 -- No --> T5
+T4 -- Yes --> T6
+T6 --> T7
+T2 --> D
+T5 --> F
+
+%% Subgraph 2: First Stage Labor Management
+subgraph First Stage Labor
+L1[Monitor contraction pattern]
+L2[Assess cervical dilation]
+L3{Adequate labor progress?}
+L4[Encourage mobility and hydration]
+L5[/Administer analgesia/]
+L6[[Augmentation Procedure]]
+L7[(Medication Record)]
+end
+
+T6 --> L1
+L1 --> L2
+L2 --> L3
+L3 -- Yes --> L4
+L3 -- No --> L6
+L4 --> L5
+L5 --> L7
+L6 -->|Oxytocin started| L7
+L7 --> D
+
+%% Subgraph 3: Second and Third Stage Delivery
+subgraph Delivery and Immediate Care
+D1{Fully dilated?}
+D2[Guide maternal pushing efforts]
+D3[Prepare sterile field]
+D4[Deliver baby]
+D5[/Record time of birth/]
+D6[Assess newborn condition]
+D7{Newborn stable?}
+D8[[Neonatal Resuscitation]]
+D9[Deliver placenta]
+D10[Inspect for perineal tears]
+D11[Initiate skin to skin contact]
+end
+
+L2 --> D1
+D1 -- No --> L1
+D1 -- Yes --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 --> D
+D4 --> D6
+D6 --> D7
+D7 -- No --> D8
+D7 -- Yes --> D11
+D8 --> D11
+D4 --> D9
+D9 --> D10
+D11 --> C
+
+%% Emergency Path
+ER[Activate obstetric emergency team]
+ER -->|Immediate transfer| CS
+CS[[Emergency Cesarean Section]]
+CS --> D5
+CS --> D6
+CS --> C

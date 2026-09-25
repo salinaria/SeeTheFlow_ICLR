@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive `list1`"/]
+    B --> C["Initialize `maxi` to -100000"]
+    C --> D{"Iterate over each sublist `x` in `list1`"}
+    D -->|"For each sublist"| E["Initialize sum of sublist `x` to 0"]
+    E --> F{"Iterate over each element `y` in sublist `x`"}
+    F -->|"For each element"| G["Add `y` to current sublist sum"]
+    G --> H{"Check if current sublist sum is greater than `maxi`"}
+    H -->|"Yes"| I["Update `maxi` to current sublist sum"]
+    I --> F
+    H -->|"No"| J["Continue to the next sublist"]
+    J --> D
+    D -->|"No more sublists"| K[/"Return `maxi`"/]
+    K --> L(["End"])

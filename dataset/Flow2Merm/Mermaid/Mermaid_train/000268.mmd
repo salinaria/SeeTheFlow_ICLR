@@ -1,0 +1,18 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input n and k"/]
+    B --> C["Create a 2D list P with dimensions (n + 1) x (k + 1)"]
+    C --> D{"i = 0 to n"}
+    D -->|"i Loop Start"| E{"j = 0 to min(i, k)"}
+    E -->|"j Loop Start"| F{"j == 0?"}
+    F -->|"Yes"| G["Set P[i][j] to 1"]
+    G --> H{"j < k?"}
+    F -->|"No"| I["Calculate P[i][j]"]
+    I --> H
+    H -->|"Yes"| J["Set P[i][j + 1] to 0"]
+    J --> K{"j Loop End"}
+    H -->|"No"| K
+    K -->|"Back to j Loop"| E
+    E -->|"i Loop End"| L{"i Loop End"}
+    L -->|"Back to i Loop"| D
+    D -->|"End Loop"| M[/"Output P[n][k]"/]
+    M --> N(["End"])

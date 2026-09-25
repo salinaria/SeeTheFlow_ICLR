@@ -1,0 +1,46 @@
+flowchart TD
+A([Open Reddit Platform])
+B[/Load homepage request/]
+C[(User Database)]
+D{Logged in?}
+E[Display personalized home feed]
+F[Show popular posts]
+G[/Enter search query/]
+H{Search or browse subreddit?}
+I[Browse subreddit list]
+J[[Fetch Subreddit Data]] 
+K[(Posts Database)]
+L[Render post list]
+M{Select a post?}
+N[View post details]
+O[/Submit vote or comment/]
+P{Interaction successful?}
+Q[Update post score and comments]
+R[[Moderation and ranking engine]]
+S([End Session])
+T([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+E --> L
+F --> L
+L --> H
+H -- Search --> G
+H -- Browse --> I
+G --> J
+I --> J
+J --> K
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> T
+N --> O
+O --> P
+P -- Success --> Q
+P -- Error --> N
+Q --> R
+R --> L
+L --> S

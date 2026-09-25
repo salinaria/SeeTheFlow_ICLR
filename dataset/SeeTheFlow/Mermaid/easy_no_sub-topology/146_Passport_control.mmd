@@ -1,0 +1,48 @@
+flowchart TD
+    A([A])
+    B[B]
+    C[/C/]
+    D[D]
+    E[/E/]
+    F[(F)]
+    G[G]
+    H{H}
+    I[[I]]
+    J[(J)]
+    K{K}
+    L[L]
+    M[(M)]
+    N{N}
+    O[O]
+    P[[P]]
+    Q[Q]
+    R[(R)]
+    S([S])
+    T([T])
+    U([U])
+    
+    A --> B
+    B --> C
+    C -- Documents received --> D
+    D --> G
+    G --> E
+    E --> F
+    F -- Data retrieved --> H
+    D --> I
+    I -- Fraud check result --> H
+    H -- Valid --> J
+    H -- Invalid --> O
+    J --> K
+    K -- Approved --> L
+    K -- Rejected --> O
+    L --> M
+    M -- Match score returned --> N
+    N -- Yes --> Q
+    N -- No --> O
+    O --> P
+    P -- Escalation outcome --> Q
+    Q --> R
+    R --> S
+    O -- Entry denied --> T
+    S --> U
+    T --> U

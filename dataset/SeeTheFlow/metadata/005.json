@@ -1,0 +1,72 @@
+{
+  "index": 5,
+  "context": "Gym workout",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Workout Session])\n    B([ ])\n    C{Active membership valid?}\n    D[Purchase day pass at front desk]\n    E[/Scan membership card/]\n    F[(Member Database)]\n    G{Access granted?}\n    H[Enter locker room]\n    I[/Store belongings in locker/]\n    J[[Perform dynamic warm-up routine]]\n    K{Hydration level adequate?}\n    L[Drink water and reassess]\n    M[(Workout Plan Repository)]\n    N[Select training routine]\n    O[[Execute exercise sets and reps]]\n    P{Maintain proper form?}\n    Q[Adjust posture and reduce weight]\n    R[/Log completed set in app/]\n    S{Any pain or injury detected?}\n    T[Seek trainer assistance]\n    U[[Complete cooldown and stretching]]\n    V[Shower and change clothes]\n    W([ ])\n    X([End Session])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    C -- Yes --> E\n    D --> E\n    E --> F\n    F --> G\n    G -- Approved --> H\n    G -- Denied --> D\n    H --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    K -- Yes --> M\n    L --> K\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> Q\n    P -- Yes --> R\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> U\n    T --> U\n    U --> V\n    V --> W\n    W --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 28,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    %% Independent Global Nodes\n    A([Start Workout Day])\n    Z([End Session])\n    DB[(Workout Log Database)]\n    T([ ])\n\n    A --> B[/Review workout plan on mobile app/]\n\n    %% Preparation Phase\n    subgraph Preparation Phase\n        B --> C{Membership card available?}\n        C -- No --> D[Request assistance at front desk]\n        C -- Yes --> E[Scan access card at entrance]\n        D --> E\n        E --> F{Access granted?}\n        F -- No --> G[Resolve access issue]\n        F -- Yes --> H[Enter locker room]\n        H --> I[Change into workout clothes]\n        I --> J[/Store belongings in locker/]\n        J --> K([ ])\n    end\n\n    K --> L[Walk to training area]\n\n    %% Warm-Up Phase\n    subgraph Warm-Up Phase\n        L --> M[Light cardio warm-up]\n        M --> N[Dynamic stretching routine]\n        N --> O{Body feels ready?}\n        O -- No --> P[Extend warm-up duration]\n        O -- Yes --> Q[[Activate muscle groups]]\n        P --> N\n    end\n\n    Q --> R([ ])\n\n    %% Strength Training Phase\n    subgraph Strength Training\n        R --> S[Load weights according to plan]\n        S --> U[Perform strength sets]\n        U --> V{Proper form maintained?}\n        V -- No --> W[Reduce weight and adjust posture]\n        V -- Yes --> X[Complete planned repetitions]\n        W --> U\n        X --> Y[/Hydrate between sets/]\n        Y --> AA{More exercises scheduled?}\n        AA -- Yes --> S\n        AA -- No --> AB[[Core workout routine]]\n    end\n\n    AB --> AC([ ])\n\n    %% Cool Down Phase\n    subgraph Recovery Phase\n        AC --> AD[Gradually lower heart rate]\n        AD --> AE[Static stretching]\n        AE --> AF[/Log workout details/]\n        AF --> DB\n        DB --> AG{Performance goals met?}\n        AG -- Yes --> AH[Plan progression for next session]\n        AG -- No --> AI[Adjust future training load]\n        AH --> AJ([ ])\n        AI --> AJ\n    end\n\n    AJ --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 40,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Workout Day])\nB[/Check gym schedule and availability/]\nC{Gym open?}\nD([ ])\nE[Travel to gym location]\nF[/Scan membership card/]\nG{Membership valid?}\nH[Update membership status]\nI[(Member Database)]\nJ[[Resolve access issue]]\nK([ ])\nL[Enter locker room]\nM[Store belongings securely]\nN[/Review training plan/]\nO[(Workout History DB)]\nP{Specific goal today?}\nQ[Select strength program]\nR[Select cardio routine]\nS[[Dynamic warm-up routine]]\nT[Prepare equipment and area]\nU{Equipment available?}\nV[Wait or modify exercise]\nW[Perform main workout sets]\nX[/Log reps and weights/]\nY{Proper form maintained?}\nZ[[Consult trainer guidance]]\nAA[Adjust technique and load]\nAB{Energy level adequate?}\nAC[Continue planned sets]\nAD[Reduce intensity]\nAE[[Cool-down and stretching]]\nAF[/Hydrate and record notes/]\nAG[(Progress Database)]\nAH[Shower and change]\nAI([End Workout])\nA --> B\nB -- Schedule confirmed --> C\nC -- Yes --> D\nC -- No --> AI\nD --> E\nE --> F\nF -- Access attempt --> G\nG -- Valid --> K\nG -- Invalid --> H\nH --> I\nI --> J\nJ -- Resolved --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP -- Strength focus --> Q\nP -- Cardio focus --> R\nQ --> S\nR --> S\nS --> T\nT --> U\nU -- Available --> W\nU -- Not available --> V\nV --> W\nW --> X\nX --> Y\nY -- Yes --> AB\nY -- No --> Z\nZ --> AA\nAA --> AB\nAB -- Strong --> AC\nAB -- Fatigued --> AD\nAC --> AE\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> AI",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 40,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Begin Gym Workout])\nEnd([Workout Complete])\nTransition1([ ])\nTransition2([ ])\nDB[(Workout Log Database)]\n\nStart --> Transition1\nTransition1 --> A1\n\nsubgraph Preparation Phase\nA1[Arrive at gym facility]\nA2[/Scan membership card/]\nA3{Membership valid?}\nA4[Resolve access issue at front desk]\nA5[Enter training area]\nA6[Store belongings in locker]\nA7[/Fill water bottle/]\nA8[Review today's workout plan]\nA9[(Training History Records)]\nA10[[Load Personalized Program]]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA3 -- Yes --> A5\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 --> A10\nA10 --> A9\nA9 --> Transition2\n\nTransition2 --> B1\n\nsubgraph Warm-Up Routine\nB1[Start light cardio warm-up]\nB2{Heart rate elevated?}\nB3[Increase treadmill intensity gradually]\nB4[Perform dynamic stretching movements]\nB5[[Mobility Drill Sequence]]\nB6[/Hydrate briefly/]\nend\n\nB1 --> B2\nB2 -- No --> B3\nB2 -- Yes --> B4\nB3 --> B2\nB4 --> B5\nB5 --> B6\nB6 --> C1\n\nsubgraph Strength Training\nC1[Select first exercise]\nC2[/Adjust equipment settings/]\nC3[Perform set with proper form]\nC4{Maintain correct technique?}\nC5[Reduce weight to prevent injury]\nC6[Complete planned repetitions]\nC7{More sets remaining?}\nC8[/Rest for 60 to 90 seconds/]\nC9[[Log Set Performance]]\nC10[(Performance Metrics)]\nend\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- No --> C5\nC4 -- Yes --> C6\nC5 --> C6\nC6 --> C7\nC7 -- Yes --> C8\nC7 -- No --> C9\nC8 --> C3\nC9 --> C10\nC10 --> D1\n\nD1[Begin cool-down process]\nD2[/Slow walking or cycling/]\nD3[Static stretching for major muscles]\nD4{Feeling excessive fatigue?}\nD5[Consult trainer for guidance]\nD6[Wipe down equipment]\nD7[/Update workout summary/]\n\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 -- Yes --> D5\nD4 -- No --> D6\nD5 --> D6\nD6 --> D7\nD7 -- Save --> DB\nDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Workout Day])\n    B([ ])\n    C[Review today's fitness schedule and goals]\n    D[(Schedule Database)]\n    E{Active membership valid?}\n    F[Renew gym membership]\n    G[/Enter payment details/]\n    H[(Payment Records)]\n    I[Scan access card at entrance]\n    J{Access granted?}\n    K[Access denied assistance]\n    L[Enter gym facility]\n    M{Locker available?}\n    N[Assign locker]\n    O[(Locker Registry)]\n    P[Change into workout clothes]\n    Q([ ])\n    R[[Warm-up Routine Module]]\n    S[Perform dynamic warm-up exercises]\n    T[/Record body metrics/]\n    U{Energy level sufficient?}\n    V[Adjust workout intensity]\n    W[[Strength Training Plan]]\n    X[(Exercise Library)]\n    Y[Execute planned exercise set]\n    Z[/Track reps and weights/]\n    AA[(Workout Log Database)]\n    AB[Take scheduled rest period]\n    AC[Hydration status check]\n    AD{Need water break?}\n    AE[Drink water]\n    AF[Monitor for injury symptoms]\n    AG{Injury detected?}\n    AH[Provide first aid response]\n    AI[[Consult Trainer Support]]\n    AJ[Modify workout plan]\n    AK[[Cardio Session]]\n    AL[Perform cardio routine]\n    AM[Cool down phase]\n    AN[Complete stretching exercises]\n    AO[/Generate workout summary/]\n    AP[(Progress Database)]\n    AQ{Shower before leaving?}\n    AR[Take shower]\n    AS([End Workout])\n\n    A --> B\n    B --> C\n    C -->|Load plan| D\n    D --> E\n    E -->|No| F\n    F --> G\n    G -->|Process payment| H\n    H --> I\n    E -->|Yes| I\n    I --> J\n    J -->|No| K\n    K -->|Resolve issue| I\n    J -->|Yes| L\n    L --> M\n    M -->|Yes| N\n    N --> O\n    O --> P\n    M -->|No| P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -->|No| V\n    V --> W\n    U -->|Yes| W\n    W -->|Load exercises| X\n    X --> Y\n    Y --> Z\n    Z -->|Save set data| AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD -->|Yes| AE\n    AE --> AF\n    AD -->|No| AF\n    AF --> AG\n    AG -->|Yes| AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AG -->|No| AK\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO -->|Store results| AP\n    AP --> AQ\n    AQ -->|Yes| AR\n    AR --> AS\n    AQ -->|No| AS",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Workout Day Begins])\nEnd([Session Complete])\nTransition1([ ])\nUserProfile[(Member Database)]\nProgressLog[(Workout Logs)]\nMusicPlaylist[/Select playlist/]\nHydrationReminder[/Hydration status/]\nExitGym([Leave Gym Facility])\n\nStart --> CheckSchedule\nCheckSchedule[/Review today's plan/]\nCheckSchedule -->|Plan found| EnterGym\nCheckSchedule -->|No plan| CreatePlan\n\nCreatePlan[[Design workout routine]]\nCreatePlan --> EnterGym\n\nEnterGym[Scan membership card]\nEnterGym -->|Access granted| LockerRoom\nEnterGym -->|Access denied| ExitGym\n\nLockerRoom[Store belongings securely]\nLockerRoom --> Transition1\nTransition1 --> WarmupStart\n\nsubgraph Preparation Phase\nWarmupStart([Begin Warm-up])\nDynamicStretch[Perform dynamic stretches]\nLightCardio[Light treadmill jog]\nMobilityDrills[Hip and shoulder mobility]\nCheckHydration{Properly hydrated?}\nDrinkWater[Drink water]\nWarmupComplete([Warm-up complete])\n\nWarmupStart --> DynamicStretch\nDynamicStretch --> LightCardio\nLightCardio --> MobilityDrills\nMobilityDrills --> CheckHydration\nCheckHydration -->|No| DrinkWater\nDrinkWater --> WarmupComplete\nCheckHydration -->|Yes| WarmupComplete\nend\n\nWarmupComplete --> LoadProfile\nLoadProfile[/Retrieve training history/]\nLoadProfile --> UserProfile\nUserProfile --> PlanReview\n\nsubgraph Strength Training Phase\nPlanReview[Review target muscle groups]\nSelectExercise[[Select primary lift]]\nCheckEquipment{Equipment available?}\nWaitEquipment[Wait or adjust plan]\nAdjustExercise[[Modify exercise selection]]\nSetupWeights[Load appropriate weight]\nPerformSet[Execute controlled repetitions]\nLogReps[/Record reps and weight/]\nRestTimer[Start rest timer]\nNextSet{More sets remaining?}\nStrengthComplete([Strength block done])\n\nPlanReview --> SelectExercise\nSelectExercise --> CheckEquipment\nCheckEquipment -->|No| WaitEquipment\nWaitEquipment --> AdjustExercise\nAdjustExercise --> SetupWeights\nCheckEquipment -->|Yes| SetupWeights\nSetupWeights --> PerformSet\nPerformSet --> LogReps\nLogReps --> RestTimer\nRestTimer --> NextSet\nNextSet -->|Yes| PerformSet\nNextSet -->|No| StrengthComplete\nend\n\nStrengthComplete --> CardioDecision\n\nsubgraph Conditioning Phase\nCardioDecision{Include cardio today?}\nChooseMachine[[Select cardio machine]]\nStartCardio[Begin interval session]\nMonitorHeart[/Monitor heart rate/]\nTargetZone{Within target zone?}\nAdjustIntensity[Increase or decrease speed]\nContinueCardio[Maintain steady pace]\nCardioComplete([Cardio finished])\n\nCardioDecision -->|Yes| ChooseMachine\nChooseMachine --> StartCardio\nStartCardio --> MonitorHeart\nMonitorHeart --> TargetZone\nTargetZone -->|No| AdjustIntensity\nAdjustIntensity --> ContinueCardio\nTargetZone -->|Yes| ContinueCardio\nContinueCardio --> CardioComplete\nCardioDecision -->|No| CardioComplete\nend\n\nCardioComplete --> CoolDown\n\nsubgraph Recovery Phase\nCoolDown([Start cool down])\nSlowWalk[Gradually lower heart rate]\nStaticStretch[Hold static stretches]\nBreathingExercise[Practice deep breathing]\nRecoveryCheck{Any pain or discomfort?}\nInjuryProtocol[[Initiate recovery protocol]]\nRecoveryComplete([Recovery done])\n\nCoolDown --> SlowWalk\nSlowWalk --> StaticStretch\nStaticStretch --> BreathingExercise\nBreathingExercise --> RecoveryCheck\nRecoveryCheck -->|Yes| InjuryProtocol\nInjuryProtocol --> RecoveryComplete\nRecoveryCheck -->|No| RecoveryComplete\nend\n\nRecoveryComplete --> SaveProgress\nSaveProgress[/Update workout log/]\nSaveProgress --> ProgressLog\nProgressLog --> HydrationReminder\nHydrationReminder --> Shower\nShower[Shower and change clothes]\nShower --> ExitGym\nExitGym --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 54,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

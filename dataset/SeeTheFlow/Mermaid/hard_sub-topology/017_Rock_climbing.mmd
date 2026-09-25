@@ -1,0 +1,113 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+GlobalDB[(GlobalDB)]
+WeatherAPI[(WeatherAPI)]
+EmergencyContact[/EmergencyContact/]
+
+Start --> GearCheck
+Start --> WeatherCheck
+GearCheck -->|e| GlobalDB
+WeatherCheck -->|e| WeatherAPI
+
+subgraph Preparation Phase
+    GearCheck[GearCheck]
+    PackBag[PackBag]
+    RouteSelect[/RouteSelect/]
+    SkillAssess{SkillAssess}
+    WarmUp[WarmUp]
+    Hydrate[/Hydrate/]
+    PartnerCheck[PartnerCheck]
+    SafetyBrief[[SafetyBrief]]
+    RiskEval{RiskEval}
+    AdjustPlan[AdjustPlan]
+end
+
+subgraph Climbing Execution
+    TieIn[TieIn]
+    BelaySetup[BelaySetup]
+    FinalCheck{FinalCheck}
+    StartClimb[StartClimb]
+    FootPlacement[FootPlacement]
+    HandGrip[HandGrip]
+    ClipBolt[ClipBolt]
+    StablePos{StablePos}
+    RestPoint[RestPoint]
+    SlipEvent{SlipEvent}
+    FallManage[[FallManage]]
+    ContinueClimb[ContinueClimb]
+    ReachTop[ReachTop]
+    AnchorSecure[AnchorSecure]
+    CallOffBelay[/CallOffBelay/]
+end
+
+subgraph Post Climb Review
+    LowerDown[LowerDown]
+    Untie[Untie]
+    CoolDown[CoolDown]
+    PerformanceLog[/PerformanceLog/]
+    Reflect[Reflect]
+    InjuryCheck{InjuryCheck}
+    FirstAid[[FirstAid]]
+    PlanNext[PlanNext]
+end
+
+WeatherCheck[/WeatherCheck/]
+WeatherDecision{WeatherDecision}
+Abort[Abort]
+IndoorOption[IndoorOption]
+
+Start --> WeatherDecision
+WeatherDecision -->|e| Abort
+WeatherDecision -->|e| GearCheck
+Abort --> IndoorOption
+IndoorOption --> GearCheck
+
+GearCheck -->|e| PackBag
+PackBag --> RouteSelect
+RouteSelect --> SkillAssess
+SkillAssess -->|e| AdjustPlan
+SkillAssess -->|e| WarmUp
+AdjustPlan --> WarmUp
+WarmUp --> Hydrate
+Hydrate --> PartnerCheck
+PartnerCheck --> SafetyBrief
+SafetyBrief --> RiskEval
+RiskEval -->|e| AdjustPlan
+RiskEval -->|e| TieIn
+
+TieIn --> BelaySetup
+BelaySetup --> FinalCheck
+FinalCheck -->|e| TieIn
+FinalCheck -->|e| StartClimb
+
+StartClimb --> FootPlacement
+FootPlacement --> HandGrip
+HandGrip --> ClipBolt
+ClipBolt --> StablePos
+StablePos -->|e| SlipEvent
+StablePos -->|e| ContinueClimb
+SlipEvent -->|e| FallManage
+SlipEvent -->|e| ContinueClimb
+FallManage --> ContinueClimb
+ContinueClimb --> RestPoint
+RestPoint --> ReachTop
+ReachTop --> AnchorSecure
+AnchorSecure --> CallOffBelay
+CallOffBelay --> LowerDown
+
+LowerDown --> Untie
+Untie --> CoolDown
+CoolDown --> PerformanceLog
+PerformanceLog -->|e| GlobalDB
+PerformanceLog --> Reflect
+Reflect --> InjuryCheck
+InjuryCheck -->|e| FirstAid
+InjuryCheck -->|e| PlanNext
+FirstAid --> PlanNext
+PlanNext --> End
+
+End --> Pause
+EmergencyContact --> FirstAid

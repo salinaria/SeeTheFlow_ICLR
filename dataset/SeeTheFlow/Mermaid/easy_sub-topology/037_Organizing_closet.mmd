@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+InventoryDB[(InventoryDB)]
+DonationCenter[(DonationCenter)]
+
+Start --> AssessSpace
+AssessSpace -->|e| Transition
+Transition --> SortItems
+
+subgraph Preparation Phase
+    AssessSpace[AssessSpace]
+    GatherSupplies[GatherSupplies]
+    SetGoals[/SetGoals/]
+end
+
+subgraph Sorting and Decision Phase
+    SortItems[SortItems]
+    Categorize[Categorize]
+    KeepDecision{KeepDecision}
+    ConditionCheck{ConditionCheck}
+    DonateItems[DonateItems]
+    DiscardItems[DiscardItems]
+    KeepItems[KeepItems]
+end
+
+subgraph Arrangement Phase
+    CleanCloset[CleanCloset]
+    PlanLayout[[PlanLayout]]
+    InstallOrganizers[InstallOrganizers]
+    ArrangeClothes[ArrangeClothes]
+    StoreAccessories[StoreAccessories]
+    UpdateInventory[/UpdateInventory/]
+end
+
+AssessSpace --> GatherSupplies
+GatherSupplies --> SetGoals
+SetGoals -->|e| SortItems
+
+SortItems --> Categorize
+Categorize --> KeepDecision
+KeepDecision -- Yes --> KeepItems
+KeepDecision -- No --> ConditionCheck
+ConditionCheck -- Yes --> DonateItems
+ConditionCheck -- No --> DiscardItems
+
+DonateItems -->|e| DonationCenter
+DiscardItems --> CleanCloset
+KeepItems --> CleanCloset
+DonationCenter --> CleanCloset
+
+CleanCloset --> PlanLayout
+PlanLayout --> InstallOrganizers
+InstallOrganizers --> ArrangeClothes
+ArrangeClothes --> StoreAccessories
+StoreAccessories --> UpdateInventory
+UpdateInventory --> InventoryDB
+InventoryDB -->|e| End

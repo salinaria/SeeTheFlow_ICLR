@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+MemoryDB[(MemoryDB)]
+
+Start --> DecideGroup
+
+DecideGroup{DecideGroup}
+DecideGroup -- Yes --> CreateChat
+DecideGroup -- No --> End
+
+CreateChat[CreateChat]
+CreateChat --> CollectResponses[/CollectResponses/]
+CollectResponses --> CheckInterest{CheckInterest}
+CheckInterest -- No --> Reschedule
+CheckInterest -- Yes --> Transition1
+
+Reschedule[Reschedule]
+Reschedule --> CollectResponses
+
+subgraph Planning Phase
+    SelectDate[SelectDate]
+    ChooseLocation[ChooseLocation]
+    WeatherCheck[/WeatherCheck/]
+    PrepareChecklist[[PrepareChecklist]]
+    BudgetReview[BudgetReview]
+    ConfirmPlan[ConfirmPlan]
+end
+
+Transition1 --> SelectDate
+SelectDate --> ChooseLocation
+ChooseLocation --> WeatherCheck
+WeatherCheck -- Bad weather --> ChooseLocation
+WeatherCheck -- Clear forecast --> PrepareChecklist
+PrepareChecklist --> BudgetReview
+BudgetReview --> ConfirmPlan
+
+subgraph Preparation Phase
+    AssignItems[AssignItems]
+    BuySupplies[BuySupplies]
+    PackItems[PackItems]
+    ChargeDevices[ChargeDevices]
+    TravelPlan[/TravelPlan/]
+end
+
+ConfirmPlan --> AssignItems
+AssignItems --> BuySupplies
+BuySupplies --> PackItems
+PackItems --> ChargeDevices
+ChargeDevices --> TravelPlan
+
+subgraph Picnic Day Activities
+    ArriveLocation([ArriveLocation])
+    SetupArea[SetupArea]
+    FoodSetup[FoodSetup]
+    EatAndChat[EatAndChat]
+    PlayGames[PlayGames]
+    CaptureMoments[/CaptureMoments/]
+    CleanUp[CleanUp]
+end
+
+TravelPlan --> ArriveLocation
+ArriveLocation --> SetupArea
+SetupArea --> FoodSetup
+FoodSetup --> EatAndChat
+EatAndChat --> PlayGames
+PlayGames --> CaptureMoments
+CaptureMoments --> CleanUp
+
+CleanUp -- Area clean --> StoreMemories
+StoreMemories[[StoreMemories]]
+StoreMemories --> MemoryDB
+MemoryDB --> End

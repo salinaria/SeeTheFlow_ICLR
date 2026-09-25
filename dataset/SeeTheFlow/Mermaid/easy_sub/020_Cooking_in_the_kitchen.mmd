@@ -1,0 +1,59 @@
+flowchart TD
+
+Start([Start Cooking])
+Trigger[/Hunger or meal schedule/]
+RecipeDB[(Recipe Database)]
+End([Meal Served])
+Transition([ ])
+
+Start --> Trigger
+Trigger -- Need meal --> SelectRecipe
+Trigger -- Special occasion --> RecipeDB
+
+SelectRecipe[/Choose recipe/]
+RecipeDB -- Fetch recipe --> SelectRecipe
+
+subgraph Planning and Preparation
+    CheckIngredients[Review available ingredients in pantry and fridge]
+    IngredientsOK{All ingredients available?}
+    ShoppingList[/Create missing items list/]
+    Shop[Purchase missing ingredients]
+    PrepStation[Prepare workstation]
+end
+
+SelectRecipe --> CheckIngredients
+CheckIngredients --> IngredientsOK
+IngredientsOK -- No --> ShoppingList
+ShoppingList --> Shop
+Shop --> PrepStation
+IngredientsOK -- Yes --> PrepStation
+
+subgraph Ingredient Preparation
+    Wash[Wash produce thoroughly]
+    Chop[Chop vegetables and proteins]
+    Measure[/Measure ingredients accurately/]
+    Preheat[Preheat oven or pan]
+end
+
+PrepStation --> Wash
+Wash --> Chop
+Chop --> Measure
+Measure --> Preheat
+
+subgraph Cooking Process
+    Cook[[Execute cooking steps]]
+    Monitor[Monitor texture and aroma]
+    Adjust{Adjust seasoning?}
+    Season[Add spices or salt]
+    Plate[Plate the dish attractively]
+end
+
+Preheat --> Cook
+Cook --> Monitor
+Monitor --> Adjust
+Adjust -- Yes --> Season
+Season --> Monitor
+Adjust -- No --> Plate
+
+Plate --> Transition
+Transition --> End

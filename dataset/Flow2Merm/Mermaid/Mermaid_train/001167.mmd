@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input the three numbers: a, b, c"/]
+    B --> C{"Is a > b?"}
+    C -->|Yes| D{"Is a < c?"}
+    C -->|No| E{"Is a > c?"}
+
+    D -->|Yes| F[/"Set median to a"/]
+    D -->|No| G{"Is b > c?"}
+    E -->|Yes| F
+    E -->|No| H{"Is b < c?"}
+
+    G -->|Yes| I[/"Set median to c"/]
+    G -->|No| J[/"Set median to b"/]
+    H -->|Yes| J
+    H -->|No| I
+
+    F --> K[/"Return the value of median"/]
+    J --> K
+    I --> K
+    K --> L(["End"])

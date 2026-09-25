@@ -1,0 +1,120 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+Database[(Database)]
+EmergencyPlan[[EmergencyPlan]]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Pre_Assembly_Preparation
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+A7[A7]
+A8[/A8/]
+A9[A9]
+A10[A10]
+A11{A11}
+A12[A12]
+A13[A13]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 -- No --> A12
+A11 -- Yes --> A13
+A12 --> A13
+A13 --> Database
+Database -->|e| B1
+
+subgraph Student_Assembly_Formation
+B1[B1]
+B2[B2]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[/B6/]
+B7[B7]
+B8([B8])
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B4 --> B5
+B5 --> B6
+B6 -->|e| Database
+B5 --> B7
+B7 --> B8
+B8 --> C1
+
+subgraph Assembly_Program_Execution
+C1[C1]
+C2[C2]
+C3[C3]
+C4[C4]
+C5[/C5/]
+C6[C6]
+C7{C7}
+C8[C8]
+C9[C9]
+C10{C10}
+C11[[C11]]
+C12[C12]
+C13([C13])
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> C9
+C9 --> C10
+C10 -- Yes --> C11
+C10 -- No --> C12
+C11 -->|e| C12
+C12 --> C13
+C13 --> Transition2
+
+Transition2 --> D1
+
+subgraph Assembly_Closure
+D1[D1]
+D2[D2]
+D3{D3}
+D4[D4]
+D5[D5]
+D6[/D6/]
+D7[D7]
+end
+
+D1 --> D2
+D2 --> D3
+D3 -- No --> D4
+D3 -- Yes --> D5
+D4 --> D5
+D5 --> D6
+D6 -->|e| Database
+D5 --> D7
+D7 --> End

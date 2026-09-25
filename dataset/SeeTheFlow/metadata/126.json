@@ -1,0 +1,72 @@
+{
+  "index": 126,
+  "context": "Notary signing",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Notary Signing Process])\n    B[Receive signing request from client]\n    C[/Collect identification documents/]\n    D{Identity verified?}\n    E[Verify identity and legal capacity]\n    F[Reject request and notify client]\n    G[Schedule appointment]\n    H[/Send appointment confirmation/]\n    I[Prepare notarial documents]\n    J[[Review Legal Compliance]]\n    K{Documents compliant?}\n    L[Revise documents with corrections]\n    M[(Client Records Database)]\n    N[Client arrives for signing]\n    O{All parties present?}\n    P[Explain document terms and obligations clearly]\n    Q{Client agrees to terms?}\n    R[Witness signing of documents]\n    S[/Capture signatures and thumbprints/]\n    T[(Notarial Register)]\n    U[Issue certified copies]\n    V([End Process])\n    W([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    E --> G\n    F --> V\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    L --> I\n    K -- Yes --> M\n    M --> N\n    N --> O\n    O -- No --> W\n    W --> V\n    O -- Yes --> P\n    P --> Q\n    Q -- Declines --> V\n    Q -- Agrees --> R\n    R --> S\n    S --> T\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Signing Request Initiated])\nB[(Document Repository)]\nC[(Client Records Database)]\nD([Notary Signing Completed])\nE([ ])\n\nA -->|New case| F\nD --> E\n\n%% Preparation Phase\nsubgraph Preparation Phase\nF[/Client submits identification and documents/]\nG[Create signing case file]\nH{Are documents complete?}\nI[Request missing information]\nJ[[Pre-signing compliance review]]\nK[(Audit Log Database)]\nend\n\nF --> G\nG --> H\nH -- No --> I\nI -->|Resubmitted| F\nH -- Yes --> J\nJ --> K\n\n%% Verification Phase\nsubgraph Identity and Document Verification\nL[Verify government-issued ID]\nM{Identity valid?}\nN[Reject signing request]\nO[/Capture biometric or signature sample/]\nP{Document authenticity confirmed?}\nend\n\nJ --> L\nL --> M\nM -- No --> N\nM -- Yes --> O\nO --> P\nP -- No --> N\n\n%% Signing Session\nsubgraph Notary Signing Session\nQ([Signing session started])\nR[Explain document terms to signer]\nS{Signer understands and agrees?}\nT[Apply official notary seal]\nU[/Collect physical or digital signature/]\nV[[Register notarization record]]\nend\n\nP -- Yes --> Q\nQ --> R\nR --> S\nS -- No --> N\nS -- Yes --> U\nU --> T\nT --> V\nV -->|Store record| B\nV -->|Update client file| C\nV --> D",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Notary Signing Process])\nB[Client requests notarization service]\nC[/Receive documents and identification/]\nD{Are documents complete?}\nE[Request missing documents]\nF([ ])\nG[Create appointment record]\nH[(Client Records Database)]\nI[Schedule signing appointment]\nJ[/Send appointment confirmation/]\nK{Client confirms appointment?}\nL[Reschedule appointment]\nM[Prepare notarial certificate]\nN[[Verify Identity Procedure]] \nO{Is identification valid?}\nP[Reject notarization request]\nQ([End Process])\nR[Review document for compliance]\nS{Document compliant with law?}\nT[Explain issues to client]\nU[Collect signatures from parties]\nV[/Capture signature and thumbprint/]\nW[(Audit Log Database)]\nX[Affix notary seal and signature]\nY[Collect notary fee]\nZ[/Issue receipt to client/]\nAA[[Record Notarial Act]]\nAB[(Notarial Register Database)]\nAC[Securely archive documents]\nAD([Signing Completed])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nF --> C\nD -- Yes --> G\nG --> H\nH --> I\nI --> J\nJ --> K\nK -- No --> L\nL --> I\nK -- Yes --> M\nM --> N\nN --> O\nO -- No --> P\nP --> Q\nO -- Yes --> R\nR --> S\nS -- No --> T\nT --> Q\nS -- Yes --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 32,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Notary Signing Process])\nEnd([Signing Completed])\nAbort([Process Terminated])\nVoid([ ])\n\nClientDB[(Client Records Database)]\nDocRepo[(Document Repository)]\nAuditLog[(Audit Trail Archive)]\n\nStart --> IntakeForm\nStart -- Trigger request --> ClientDB\n\nsubgraph PreSigning Preparation\n    IntakeForm[/Receive signing request form/]\n    VerifyIdentity[Verify client identity documents]\n    IDCheck{Identity valid?}\n    KYCCheck[Perform compliance screening]\n    ComplianceOK{Compliance cleared?}\n    DraftDocs[Prepare draft agreement]\n    ReviewDraft[[Legal review subroutine]]\n    SendPreview[/Send draft to parties/]\n    ConfirmMeeting[Schedule signing appointment]\nend\n\nsubgraph Signing Session\n    CheckIn[Client check-in at office]\n    ReconfirmID[Reconfirm identity in person]\n    CapacityCheck{Client has legal capacity?}\n    ExplainTerms[Explain document terms clearly]\n    ConsentConfirm{Client agrees to terms?}\n    ExecuteSign[Witness signatures]\n    ApplySeal[Affix notary seal and stamp]\n    CollectFees[/Collect notarization fees/]\nend\n\nsubgraph PostSigning Processing\n    RecordEntry[Create notarial record entry]\n    ScanDocs[/Scan and digitize signed documents/]\n    StorePhysical[Store original in secure archive]\n    UpdateRegistry[[Update official registry]]\n    IssueCopies[/Issue certified copies/]\n    NotifyParties[Send completion notification]\nend\n\nIntakeForm --> VerifyIdentity\nVerifyIdentity --> IDCheck\nIDCheck -- Yes --> KYCCheck\nIDCheck -- No --> Abort\nKYCCheck --> ComplianceOK\nComplianceOK -- Approved --> DraftDocs\nComplianceOK -- Rejected --> Abort\nDraftDocs --> ReviewDraft\nReviewDraft -- Approved --> SendPreview\nReviewDraft -- Revisions required --> DraftDocs\nSendPreview --> ConfirmMeeting\nConfirmMeeting -- Confirmed --> CheckIn\nConfirmMeeting -- Cancelled --> Abort\n\nCheckIn --> ReconfirmID\nReconfirmID --> CapacityCheck\nCapacityCheck -- Yes --> ExplainTerms\nCapacityCheck -- No --> Abort\nExplainTerms --> ConsentConfirm\nConsentConfirm -- Agrees --> ExecuteSign\nConsentConfirm -- Declines --> Abort\nExecuteSign --> ApplySeal\nApplySeal --> CollectFees\nCollectFees -- Payment received --> RecordEntry\nCollectFees -- Payment failed --> Void\n\nRecordEntry --> AuditLog\nRecordEntry --> ScanDocs\nScanDocs --> StorePhysical\nStorePhysical --> DocRepo\nScanDocs --> UpdateRegistry\nUpdateRegistry -- Success --> IssueCopies\nUpdateRegistry -- Error --> AuditLog\nIssueCopies --> NotifyParties\nNotifyParties --> ClientDB\nNotifyParties --> End\nAbort --> AuditLog\nVoid --> Abort",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Notary Signing Process])\n    B[/Receive notarization request from client/]\n    C[Capture client inquiry details in system]\n    D[[Create and open notary case file]]\n    E[Run conflict of interest check]\n    F{Conflict detected?}\n    G[Notify client of conflict and decline service]\n    H([End Process])\n    I[Schedule signing appointment]\n    J[/Send appointment confirmation to client/]\n    K[/Receive required documents from client/]\n    L[Verify identity documents]\n    M{ID valid and compliant?}\n    N[/Request additional identification documents/]\n    O[Update case file with verified ID]\n    P[Draft notarial deed or agreement]\n    Q[[Conduct internal legal review]]\n    R{Changes required?}\n    S[Revise document per legal feedback]\n    T[Approve final draft for signing]\n    U[/Prepare fee statement and cost breakdown/]\n    V{Client agrees to fees?}\n    W[Clarify fees and adjust statement if needed]\n    X[/Collect payment from client/]\n    Y[(Record payment in accounting system)]\n    Z[/Issue payment receipt/]\n    AA[Arrange required witnesses]\n    AB{Witnesses present?}\n    AC[Reschedule signing appointment]\n    AD([ ])\n    AE[Begin formal signing meeting]\n    AF[Explain document contents and implications]\n    AG{Client understands and consents?}\n    AH[Provide additional clarification]\n    AI[Obtain signatures from all parties]\n    AJ[Affix notary seal and signature]\n    AK[/Scan signed documents/]\n    AL[(Store digital copy in document database)]\n    AM[/Issue certified copies/]\n    AN[/Deliver copies to client and stakeholders/]\n    AO[Update public registry if applicable]\n    AP[(Archive physical file in records storage)]\n    AQ([End Notary Signing])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- Yes --> G\n    G --> H\n    F -- No --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M -- No --> N\n    N --> K\n    M -- Yes --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- Yes --> S\n    S --> P\n    R -- No --> T\n    T --> U\n    U --> V\n    V -- No --> W\n    W --> U\n    V -- Yes --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB -- No --> AC\n    AC --> AD\n    AD --> I\n    AB -- Yes --> AE\n    AE --> AF\n    AF --> AG\n    AG -- No --> AH\n    AH --> AF\n    AG -- Yes --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AP\n    AP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Signing Request Initiated])\nEnd([Notarial Process Completed])\nAbort([ ])\nArchiveDB[(Notarial Archive Database)]\nAuditDB[(Audit Log Repository)]\n\nStart --> IntakeForm\nStart --> ClientDB\n\nIntakeForm[/Client submits signing request form/]\nClientDB[(Client Records Database)]\nIntakeForm -->|Request received| ReviewRequest\nClientDB --> ReviewRequest\n\nReviewRequest[Preliminary review of documents]\nEligibilityCheck{Is signer eligible?}\nReviewRequest --> EligibilityCheck\n\nEligibilityCheck -- No --> RejectNotice\nEligibilityCheck -- Yes --> ScheduleMeeting\n\nRejectNotice[Notify client of rejection]\nRejectNotice --> Abort\n\nsubgraph Identity_Verification_Phase\nIDCheck[Verify government-issued ID]\nIDScan[/Scan and capture ID data/]\nIDDatabase[(Identity Verification System)]\nComparePhoto[Compare photo and physical appearance]\nWitnessCheck{Witness required?}\nAddWitness[Register witness details]\nWitnessID[Verify witness identification]\nComplianceCheck[[Run compliance screening]]\nFraudCheck{Fraud indicators detected?}\nEscalate[Escalate to compliance officer]\nClearToProceed[Identity verification cleared]\n\nIDCheck --> IDScan\nIDScan --> IDDatabase\nIDDatabase --> ComparePhoto\nComparePhoto --> WitnessCheck\nWitnessCheck -- Yes --> AddWitness\nWitnessCheck -- No --> ComplianceCheck\nAddWitness --> WitnessID\nWitnessID --> ComplianceCheck\nComplianceCheck --> FraudCheck\nFraudCheck -- Yes --> Escalate\nFraudCheck -- No --> ClearToProceed\nEscalate --> Abort\nend\n\nScheduleMeeting[Schedule signing appointment]\nScheduleMeeting -->|Confirmed date| MeetingReminder\nMeetingReminder[/Send appointment reminder/]\nMeetingReminder --> IDCheck\n\nClearToProceed --> DocumentReview\n\nsubgraph Document_Execution_Phase\nDocumentReview[Review document contents with signer]\nExplainTerms[Explain legal implications clearly]\nConsentCheck{Does signer confirm understanding?}\nRefuseProcess[Stop process due to lack of consent]\nCapacityCheck{Signer mentally competent?}\nSignatureAction[Signer applies signature]\nWitnessSign[Witness signs document]\nNotarySign[Notary signs and seals document]\nSealApply[/Apply official notary seal/]\nRecordEntry[Create notarial journal entry]\nJournalDB[(Notary Journal Database)]\nThumbprint[/Capture thumbprint if required/]\nCompleteExecution[Execution phase completed]\n\nDocumentReview --> ExplainTerms\nExplainTerms --> ConsentCheck\nConsentCheck -- No --> RefuseProcess\nConsentCheck -- Yes --> CapacityCheck\nCapacityCheck -- No --> RefuseProcess\nCapacityCheck -- Yes --> SignatureAction\nSignatureAction --> WitnessSign\nWitnessSign --> NotarySign\nNotarySign --> SealApply\nSealApply --> RecordEntry\nRecordEntry --> JournalDB\nRecordEntry --> Thumbprint\nThumbprint --> CompleteExecution\nRefuseProcess --> Abort\nend\n\nCompleteExecution --> PostProcessing\n\nsubgraph Post_Processing_and_Archiving\nPostProcessing[Finalize documentation package]\nGenerateCopy[/Generate certified copies/]\nFeeCalculation[Calculate notary fees]\nPaymentProcess[/Process payment transaction/]\nPaymentOK{Payment successful?}\nIssueReceipt[/Issue official receipt/]\nStoreArchive[Store signed documents securely]\nUpdateArchiveDB[Update archive system]\nLogAudit[Record transaction in audit log]\nCloseSession[Close client session]\n\nPostProcessing --> GenerateCopy\nGenerateCopy --> FeeCalculation\nFeeCalculation --> PaymentProcess\nPaymentProcess --> PaymentOK\nPaymentOK -- No --> PaymentProcess\nPaymentOK -- Yes --> IssueReceipt\nIssueReceipt --> StoreArchive\nStoreArchive --> UpdateArchiveDB\nUpdateArchiveDB --> ArchiveDB\nStoreArchive --> LogAudit\nLogAudit --> AuditDB\nLogAudit --> CloseSession\nend\n\nCloseSession --> End\nArchiveDB --> End\nAuditDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 53,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,74 @@
+flowchart TD
+
+Start([Customer enters store])
+End([Purchase completed or exit store])
+Abandon([ ])
+
+StoreDB[(Inventory System)]
+
+Start --> Browse
+
+subgraph Selection Phase
+Browse[Browse clothing racks]
+PickItems[Select garments to try]
+CheckSize[/Check size and color availability/]
+DecisionSize{Correct size available?}
+RequestAssist[[Request staff assistance]]
+AltChoice[Choose alternative size or style]
+AddToCart[Hold selected items]
+end
+
+Browse --> PickItems
+PickItems --> CheckSize
+CheckSize --> DecisionSize
+DecisionSize -- Yes --> AddToCart
+DecisionSize -- No --> RequestAssist
+RequestAssist --> AltChoice
+AltChoice --> AddToCart
+
+AddToCart --> FittingQueue
+
+subgraph Fitting Room Process
+FittingQueue[Wait for fitting room]
+RoomReady{Room available?}
+AssignRoom[[Assign fitting room]]
+EnterRoom[Enter fitting room]
+TryClothes[Try on garments]
+MirrorCheck[/Evaluate fit and appearance/]
+FitDecision{Does it fit well?}
+KeepItem[Keep item for purchase]
+RejectItem[Remove and set aside]
+end
+
+FittingQueue --> RoomReady
+RoomReady -- Available --> AssignRoom
+RoomReady -- Not available --> FittingQueue
+AssignRoom --> EnterRoom
+EnterRoom --> TryClothes
+TryClothes --> MirrorCheck
+MirrorCheck --> FitDecision
+FitDecision -- Yes --> KeepItem
+FitDecision -- No --> RejectItem
+
+KeepItem --> ExitRoom
+RejectItem --> ExitRoom
+
+subgraph Post Fitting Actions
+ExitRoom[Exit fitting room]
+ReturnItems[/Return unwanted items to rack/]
+ProceedCheckout[Proceed to checkout]
+PaymentProcess[[Process payment]]
+PaymentApproved{Payment successful?}
+end
+
+ExitRoom --> ReturnItems
+ExitRoom --> ProceedCheckout
+ProceedCheckout --> PaymentProcess
+PaymentProcess --> PaymentApproved
+PaymentApproved -- Approved --> End
+PaymentApproved -- Declined --> ProceedCheckout
+
+ReturnItems --> StoreDB
+StoreDB --> End
+RejectItem -- All rejected --> Abandon
+Abandon --> End

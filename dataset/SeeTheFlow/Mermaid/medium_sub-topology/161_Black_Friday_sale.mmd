@@ -1,0 +1,98 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C[(C)]
+D[(D)]
+E[(E)]
+Z([Z])
+Y([Y])
+
+A -->|e| F
+Z --> Y
+
+subgraph Strategic_Planning_Phase
+F[F]
+G[G]
+H[/H/]
+I{I}
+J[J]
+K[K]
+L[[L]]
+M[M]
+end
+
+subgraph Marketing_and_Promotion
+N[N]
+O[/O/]
+P{P}
+Q[Q]
+R[R]
+S[S]
+T[[T]]
+U[U]
+end
+
+subgraph Sales_and_Order_Execution
+V([V])
+W{W}
+X[X]
+AA{AA}
+AB[/AB/]
+AC[AC]
+AD[(AD)]
+AE[[AE]]
+AF[AF]
+AG[AG]
+AH{AH}
+AI[AI]
+end
+
+%% Strategic Flow
+F --> G
+G --> H
+H --> I
+I -- No --> J
+I -- Yes --> K
+J --> K
+K --> L
+L -- Approved --> M
+M --> N
+
+%% Marketing Flow
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> R
+R --> S
+S --> T
+T --> U
+U -->|e| V
+
+%% Sales Flow
+V --> W
+W -- Yes --> X
+W -- No --> U
+X --> AA
+AA -- No --> X
+AA -- Yes --> AB
+AB --> AE
+AE -- Clear --> AC
+AE -- Flagged --> AA
+AC --> AD
+AD --> D
+AC --> AF
+AF --> AG
+AG --> AH
+AH -- Yes --> Z
+AH -- No --> AI
+AI --> D
+
+%% Data Connections
+V -->|e| B
+W -->|e| C
+AC -->|e| D
+D -->|e| E
+S -->|e| E

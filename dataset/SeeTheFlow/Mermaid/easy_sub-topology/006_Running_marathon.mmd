@@ -1,0 +1,73 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+RaceDB[(RaceDB)]
+
+Start --> A1
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4[[A4]]
+A5[A5]
+A6{A6}
+A7[A7]
+A8[A8]
+A9[(A9)]
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- Yes --> A7
+A6 -- No --> A8
+A7 --> A8
+A8 --> A9
+A9 --> RaceDB
+end
+
+A9 --> Transition
+
+subgraph Pre-Race Preparation
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[B6]
+Transition --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B6
+end
+
+B6 --> C1
+
+subgraph Race Execution
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[C5]
+C6{C6}
+C7[C7]
+C8[C8]
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- Wait --> C3
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> C8
+end
+
+C8 -- Final sprint --> End
+End -- Record results --> RaceDB

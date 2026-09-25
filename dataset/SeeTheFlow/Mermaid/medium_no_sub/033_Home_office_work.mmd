@@ -1,0 +1,78 @@
+flowchart TD
+A([Start Workday])
+B([ ])
+C[Prepare workspace and power on equipment]
+D[/Check internet connection/]
+E{Internet available?}
+F[Restart router]
+G[/Reconnect to network/]
+H{Connection restored?}
+I[Contact service provider]
+J[Open daily task planner]
+K[(Task Database)]
+L[Review priorities and deadlines]
+M{High priority tasks?}
+N[Focus mode]
+O[General tasks]
+P[[Project Management System]]
+Q[/Retrieve assigned tasks/]
+R[Execute assigned tasks efficiently]
+S{Need collaboration?}
+T[Schedule virtual meeting]
+U[/Join video conference/]
+V[Discuss progress and blockers]
+W[(Shared Drive)]
+X[/Upload updated files/]
+Y{Manager feedback required?}
+Z[Send status report]
+AA[/Receive feedback/]
+AB{Revisions requested?}
+AC[Revise deliverables]
+AD[Log completed tasks]
+AE[(Time Tracking System)]
+AF[Record work hours]
+AG{Workday complete?}
+AH[Plan tasks for tomorrow]
+AI([End Workday])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- Yes --> J
+E -- No --> F
+F --> G
+G --> H
+H -- Yes --> J
+H -- No --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> O
+N --> P
+O --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> W
+T --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> AD
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AD
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- No --> L
+AG -- Yes --> AH
+AH --> AI

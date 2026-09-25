@@ -1,0 +1,76 @@
+flowchart TD
+    Start([Picnic planning begins])
+    Empty1([ ])
+    CreateGroupChat[Create a group chat with friends]
+    GuestList[Define guest list]
+    ConfirmAvailability{Is everyone available on the proposed date?}
+    AdjustDate[Propose an alternative date]
+    SelectDate[Agree on a suitable date]
+    WeatherCheck{Is the weather forecast favorable?}
+    BackupPlan[Prepare indoor backup plan]
+    ChooseLocation[Select picnic location]
+    PermitNeeded{Is a park permit required?}
+    ApplyPermit[Submit permit application]
+    ReserveSpot[Reserve picnic spot]
+    PlanMenu[Design a balanced picnic menu]
+    CollectPreferences[/Collect food preferences/]
+    DietaryRestrictions[Review dietary restrictions]
+    GroceryList[Create grocery checklist]
+    EstimateCost[Estimate total cost]
+    BudgetDB[(Shared budget tracker)]
+    CostOK{Is the estimated cost within budget?}
+    CollectContributions[/Request contributions from friends/]
+    PurchaseSupplies[Purchase food and drinks]
+    EquipmentChecklist[[Verify equipment and supplies]]
+    PackItems[Pack food and gear safely]
+    TransportationPlan[Arrange transportation logistics]
+    CarAvailable{Is a car available for transport?}
+    ArrangeRideshare[Book rideshare or carpool]
+    DayOfReminder[/Send reminder with time and location/]
+    SetUpArea[Set up picnic area upon arrival]
+    EnjoyActivities[Enjoy food and group activities]
+    CleanUp[Clean the area responsibly]
+    RecordMemories[[Capture photos and shared moments]]
+    FeedbackDB[(Store photos and feedback)]
+    Empty2([ ])
+    End([Picnic successfully completed])
+
+    Start -- Initiate --> Empty1
+    Empty1 --> CreateGroupChat
+    CreateGroupChat --> GuestList
+    GuestList -- List finalized --> ConfirmAvailability
+    ConfirmAvailability -- Yes --> SelectDate
+    ConfirmAvailability -- No --> AdjustDate
+    AdjustDate --> SelectDate
+    SelectDate -- Date confirmed --> WeatherCheck
+    WeatherCheck -- Good forecast --> ChooseLocation
+    WeatherCheck -- Bad forecast --> BackupPlan
+    BackupPlan --> ChooseLocation
+    ChooseLocation -- Location selected --> PermitNeeded
+    PermitNeeded -- Yes --> ApplyPermit
+    ApplyPermit --> ReserveSpot
+    PermitNeeded -- No --> ReserveSpot
+    ReserveSpot -- Spot secured --> PlanMenu
+    PlanMenu --> CollectPreferences
+    CollectPreferences --> DietaryRestrictions
+    DietaryRestrictions --> GroceryList
+    GroceryList --> EstimateCost
+    EstimateCost -- Cost calculated --> BudgetDB
+    BudgetDB -- Budget reviewed --> CostOK
+    CostOK -- Within budget --> PurchaseSupplies
+    CostOK -- Over budget --> CollectContributions
+    CollectContributions --> PurchaseSupplies
+    PurchaseSupplies --> EquipmentChecklist
+    EquipmentChecklist --> PackItems
+    PackItems --> TransportationPlan
+    TransportationPlan -- Transport planned --> CarAvailable
+    CarAvailable -- Yes --> DayOfReminder
+    CarAvailable --> ArrangeRideshare
+    ArrangeRideshare --> DayOfReminder
+    DayOfReminder -- Reminder sent --> SetUpArea
+    SetUpArea --> EnjoyActivities
+    EnjoyActivities -- Event in progress --> CleanUp
+    CleanUp --> RecordMemories
+    RecordMemories --> FeedbackDB
+    FeedbackDB --> Empty2
+    Empty2 -- Closure --> End

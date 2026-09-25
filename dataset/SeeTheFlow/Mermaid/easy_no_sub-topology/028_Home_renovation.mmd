@@ -1,0 +1,52 @@
+flowchart TD
+    Start([Start])
+    Vision[Vision]
+    BudgetData[/BudgetData/]
+    SavingsDB[(SavingsDB)]
+    BudgetCheck{BudgetCheck}
+    Financing[[Financing]]
+    ScopeDoc[/ScopeDoc/]
+    DesignPhase[DesignPhase]
+    PermitDecision{PermitDecision}
+    PermitDocs[/PermitDocs/]
+    ContractorBids[ContractorBids]
+    SelectContractor{SelectContractor}
+    ContractSign[ContractSign]
+    MaterialsOrder[MaterialsOrder]
+    InventoryDB[(InventoryDB)]
+    Demolition[Demolition]
+    BuildWork[BuildWork]
+    Inspection{Inspection}
+    Rework[Rework]
+    FinalWalkthrough[FinalWalkthrough]
+    Handover[/Handover/]
+    Empty([Empty])
+    End([End])
+
+    Start -- Initiate --> Vision
+    Vision -- Outline goals --> BudgetData
+    BudgetData --> SavingsDB
+    SavingsDB --> BudgetCheck
+    BudgetCheck -- Approved --> ScopeDoc
+    BudgetCheck -- Insufficient --> Financing
+    Financing -- Secured --> ScopeDoc
+    Financing -- Denied --> End
+    ScopeDoc --> DesignPhase
+    DesignPhase --> PermitDecision
+    PermitDecision -- Required --> PermitDocs
+    PermitDecision -- Not Required --> ContractorBids
+    PermitDocs -- Submitted --> ContractorBids
+    ContractorBids --> SelectContractor
+    SelectContractor -- Selected --> ContractSign
+    SelectContractor -- Rebid --> ContractorBids
+    ContractSign -- Executed --> MaterialsOrder
+    MaterialsOrder --> InventoryDB
+    InventoryDB --> Demolition
+    Demolition --> BuildWork
+    BuildWork --> Inspection
+    Inspection -- Pass --> FinalWalkthrough
+    Inspection -- Fail --> Rework
+    Rework --> Inspection
+    FinalWalkthrough --> Handover
+    Handover --> Empty
+    Empty --> End

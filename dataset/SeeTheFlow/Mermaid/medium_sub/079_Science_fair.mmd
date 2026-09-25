@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Science Fair Initiative Begins])
+End([Event Closed])
+Archive([ ])
+CentralDB[(Science Fair Database)]
+PublicPortal[/Public Website and Registration Form/]
+
+Start --> Announce
+Start --> BudgetReview
+
+subgraph Planning and Preparation
+Announce[Publish event announcement and theme]
+BudgetReview[Define budget and funding sources]
+FormCommittee[Assemble organizing committee]
+AssignRoles[Assign roles and responsibilities]
+SecureVenue[Book venue and confirm date]
+InviteJudges[Invite qualified judges]
+OpenRegistration[Open participant registration]
+ReviewBudget{Is budget approved?}
+SponsorOutreach[[Engage sponsors and partners]]
+RiskPlan[Develop risk management plan]
+end
+
+subgraph Registration and Project Management
+SubmitProposal[/Participants submit project proposals/]
+ProposalDB[(Project Proposals Database)]
+Screening[Screen submissions for eligibility]
+EligibilityCheck{Meets eligibility criteria?}
+NotifyAcceptance[Send acceptance notification]
+NotifyRejection[Send rejection notice]
+AssignBooth[Allocate booth and resources]
+MentorSupport[[Provide mentoring sessions]]
+end
+
+subgraph Event Execution
+SetupBooths[Prepare booths and technical setup]
+OpeningCeremony[Conduct opening ceremony]
+ProjectDisplay[Students present projects]
+JudgeEvaluation[[Judging and scoring process]]
+ScoreDB[(Scores Database)]
+ScoreCheck{Are scores complete?}
+AwardCeremony[Announce winners and distribute awards]
+CollectFeedback[/Collect feedback from participants and visitors/]
+CloseCeremony[Deliver closing remarks]
+end
+
+Start --> Announce
+Announce --> FormCommittee
+FormCommittee --> AssignRoles
+AssignRoles --> BudgetReview
+BudgetReview --> ReviewBudget
+ReviewBudget -- Approved --> SecureVenue
+ReviewBudget -- Not Approved --> SponsorOutreach
+SponsorOutreach -- Funding Secured --> SecureVenue
+SponsorOutreach -- Insufficient Funds --> BudgetReview
+SecureVenue --> InviteJudges
+InviteJudges --> OpenRegistration
+OpenRegistration -- Registration Live --> PublicPortal
+PublicPortal --> SubmitProposal
+SubmitProposal --> ProposalDB
+ProposalDB --> Screening
+Screening --> EligibilityCheck
+EligibilityCheck -- Yes --> NotifyAcceptance
+EligibilityCheck -- No --> NotifyRejection
+NotifyAcceptance --> AssignBooth
+AssignBooth --> MentorSupport
+MentorSupport --> SetupBooths
+SetupBooths --> OpeningCeremony
+OpeningCeremony --> ProjectDisplay
+ProjectDisplay --> JudgeEvaluation
+JudgeEvaluation --> ScoreDB
+ScoreDB --> ScoreCheck
+ScoreCheck -- Complete --> AwardCeremony
+ScoreCheck -- Incomplete --> JudgeEvaluation
+AwardCeremony --> CollectFeedback
+CollectFeedback --> CloseCeremony
+CloseCeremony --> End
+CloseCeremony --> Archive

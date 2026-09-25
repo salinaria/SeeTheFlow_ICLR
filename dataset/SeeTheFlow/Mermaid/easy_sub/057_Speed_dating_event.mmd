@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Event Begins])
+End([Event Concludes])
+Buffer([ ])
+MatchesDB[(Matches Database)]
+FeedbackDB[(Feedback Records)]
+
+Start --> Buffer
+Buffer --> RegOpen
+
+subgraph Registration Phase
+    RegOpen[Open participant check-in desk]
+    CollectInfo[/Collect participant details and preferences/]
+    VerifyID{Valid ID provided?}
+    IssueBadge[Print badge and assign ID number]
+    RejectEntry[Politely deny entry]
+    UpdateDB[[Store participant profile]]
+end
+
+RegOpen --> CollectInfo
+CollectInfo --> VerifyID
+VerifyID -- Yes --> IssueBadge
+VerifyID -- No --> RejectEntry
+IssueBadge --> UpdateDB
+UpdateDB -- Saved --> MatchesDB
+
+subgraph Event Preparation
+    ArrangeSeating[Arrange tables and rotation numbers]
+    BriefParticipants[Explain rules and rotation process]
+    AssignTables[[Generate initial seating plan]]
+end
+
+MatchesDB --> AssignTables
+AssignTables --> ArrangeSeating
+ArrangeSeating --> BriefParticipants
+
+subgraph Speed Dating Rounds
+    StartRounds[Begin timed conversations]
+    Timer{Time expired?}
+    RotateParticipants[Rotate to next table]
+    RecordInterest[/Mark interest on scorecard/]
+    ContinueRounds{More rounds scheduled?}
+end
+
+BriefParticipants --> StartRounds
+StartRounds --> Timer
+Timer -- Yes --> RecordInterest
+Timer -- No --> StartRounds
+RecordInterest --> RotateParticipants
+RotateParticipants --> ContinueRounds
+ContinueRounds -- Yes --> StartRounds
+ContinueRounds -- No --> CollectCards
+
+CollectCards[Collect all scorecards]
+ProcessMatches[[Run mutual match algorithm]]
+NotifyMatches[/Send match results via email/]
+CollectFeedback[/Gather participant feedback forms/]
+
+ContinueRounds -->|All rounds done| CollectCards
+CollectCards --> ProcessMatches
+ProcessMatches -- Matches found --> MatchesDB
+ProcessMatches --> NotifyMatches
+NotifyMatches --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB --> End

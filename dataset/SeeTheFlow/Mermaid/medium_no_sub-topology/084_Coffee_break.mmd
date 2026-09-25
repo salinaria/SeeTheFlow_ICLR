@@ -1,0 +1,74 @@
+flowchart TD
+    Start([Start])
+    DecideNeed[DecideNeed]
+    CheckSchedule[CheckSchedule]
+    IsTimeAvailable{IsTimeAvailable}
+    NotifyTeam[/NotifyTeam/]
+    WalkToKitchen[WalkToKitchen]
+    CheckMachineStatus[[CheckMachineStatus]]
+    MachineWorking{MachineWorking}
+    FillWater[FillWater]
+    RefillBeans[RefillBeans]
+    PowerOnMachine[PowerOnMachine]
+    HeatUp[HeatUp]
+    SelectBeverage[/SelectBeverage/]
+    ChooseType{ChooseType}
+    BrewCoffee[BrewCoffee]
+    PrepareTea[PrepareTea]
+    DispenseCup[DispenseCup]
+    AddCondiments[AddCondiments]
+    NeedSnack{NeedSnack}
+    SelectSnack[/SelectSnack/]
+    CheckPaymentMethod[CheckPaymentMethod]
+    PaymentRequired{PaymentRequired}
+    ProcessPayment[ProcessPayment]
+    PaymentSystem[(PaymentSystem)]
+    RecordTransaction[RecordTransaction]
+    TakeBreakArea[TakeBreakArea]
+    EnjoyBeverage[EnjoyBeverage]
+    CleanUpDecision{CleanUpDecision}
+    DisposeWaste[DisposeWaste]
+    WashCup[WashCup]
+    ReturnToWork[ReturnToWork]
+    LogBreak[/LogBreak/]
+    End([End])
+    Empty([Empty])
+
+    Start --> DecideNeed
+    DecideNeed --> CheckSchedule
+    CheckSchedule --> IsTimeAvailable
+    IsTimeAvailable -- No --> Empty
+    IsTimeAvailable -- Yes --> NotifyTeam
+    NotifyTeam --> WalkToKitchen
+    WalkToKitchen --> CheckMachineStatus
+    CheckMachineStatus --> MachineWorking
+    MachineWorking -- No --> FillWater
+    FillWater --> RefillBeans
+    RefillBeans --> PowerOnMachine
+    PowerOnMachine --> HeatUp
+    HeatUp --> SelectBeverage
+    MachineWorking -- Yes --> SelectBeverage
+    SelectBeverage --> ChooseType
+    ChooseType -- Coffee --> BrewCoffee
+    ChooseType -- Tea --> PrepareTea
+    BrewCoffee --> DispenseCup
+    PrepareTea --> DispenseCup
+    DispenseCup --> AddCondiments
+    AddCondiments --> NeedSnack
+    NeedSnack -- Yes --> SelectSnack
+    NeedSnack -- No --> CheckPaymentMethod
+    SelectSnack --> CheckPaymentMethod
+    CheckPaymentMethod --> PaymentRequired
+    PaymentRequired -- Yes --> ProcessPayment
+    PaymentRequired -- No --> TakeBreakArea
+    ProcessPayment --> PaymentSystem
+    PaymentSystem --> RecordTransaction
+    RecordTransaction --> TakeBreakArea
+    TakeBreakArea --> EnjoyBeverage
+    EnjoyBeverage --> CleanUpDecision
+    CleanUpDecision -- Yes --> DisposeWaste
+    DisposeWaste --> WashCup
+    WashCup --> ReturnToWork
+    CleanUpDecision -- No --> ReturnToWork
+    ReturnToWork --> LogBreak
+    LogBreak --> End

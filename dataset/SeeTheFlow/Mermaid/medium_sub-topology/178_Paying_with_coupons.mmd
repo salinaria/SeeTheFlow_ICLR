@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+CouponDB[(CouponDB)]
+OrderDB[(OrderDB)]
+PaymentGateway[(PaymentGateway)]
+NotificationService[[NotificationService]]
+
+Start --> BrowseCart
+BrowseCart[BrowseCart]
+BrowseCart --> EnterCoupon
+
+subgraph Coupon_Entry_and_Validation [Coupon_Entry_and_Validation]
+EnterCoupon[/EnterCoupon/]
+AutoApply[/AutoApply/]
+SelectMethod{SelectMethod}
+ValidateFormat[ValidateFormat]
+CheckExistence[CheckExistence]
+FetchCouponData[/FetchCouponData/]
+CheckExpiry{CheckExpiry}
+CheckUsageLimit{CheckUsageLimit}
+CheckEligibility{CheckEligibility}
+MarkInvalid[MarkInvalid]
+MarkExpired[MarkExpired]
+MarkIneligible[MarkIneligible]
+ReserveCoupon[[ReserveCoupon]]
+end
+
+EnterCoupon --> SelectMethod
+AutoApply --> SelectMethod
+SelectMethod -- Yes --> ValidateFormat
+SelectMethod -- No --> ProceedWithoutCoupon
+ValidateFormat -- Valid --> CheckExistence
+ValidateFormat -- Invalid --> MarkInvalid
+CheckExistence -->|e| FetchCouponData
+CheckExistence -->|e| MarkInvalid
+FetchCouponData --> CheckExpiry
+CheckExpiry -- No --> CheckUsageLimit
+CheckExpiry -- Yes --> MarkExpired
+CheckUsageLimit -- No --> CheckEligibility
+CheckUsageLimit -- Yes --> MarkInvalid
+CheckEligibility -- Yes --> ReserveCoupon
+CheckEligibility -- No --> MarkIneligible
+
+subgraph Discount_Application [Discount_Application]
+ProceedWithoutCoupon[ProceedWithoutCoupon]
+ApplyDiscount[ApplyDiscount]
+RecalculateTotal[RecalculateTotal]
+UpdateOrder[/UpdateOrder/]
+DisplaySavings[DisplaySavings]
+ConfirmProceed{ConfirmProceed}
+end
+
+ReserveCoupon --> ApplyDiscount
+ApplyDiscount --> RecalculateTotal
+RecalculateTotal --> UpdateOrder
+UpdateOrder --> DisplaySavings
+DisplaySavings --> ConfirmProceed
+ProceedWithoutCoupon --> ConfirmProceed
+ConfirmProceed -- No --> Abort
+ConfirmProceed -- Yes --> InitiatePayment
+
+subgraph Payment_Processing [Payment_Processing]
+InitiatePayment[InitiatePayment]
+SendToGateway[/SendToGateway/]
+AuthorizePayment{AuthorizePayment}
+HandleFailure[HandleFailure]
+RetryOption{RetryOption}
+CapturePayment[CapturePayment]
+UpdateOrderStatus[UpdateOrderStatus]
+ReleaseCoupon[[ReleaseCoupon]]
+end
+
+InitiatePayment --> SendToGateway
+SendToGateway --> PaymentGateway
+PaymentGateway --> AuthorizePayment
+AuthorizePayment -- No --> HandleFailure
+HandleFailure --> RetryOption
+RetryOption -- Yes --> InitiatePayment
+RetryOption -- No --> Abort
+AuthorizePayment -- Yes --> CapturePayment
+CapturePayment --> UpdateOrderStatus
+UpdateOrderStatus -->|e| ReleaseCoupon
+ReleaseCoupon --> CouponDB
+UpdateOrderStatus --> OrderDB
+ReleaseCoupon --> NotificationService
+NotificationService --> End

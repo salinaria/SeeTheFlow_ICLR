@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+PolicyDB[(PolicyDB)]
+TicketDB[(TicketDB)]
+
+Start --> HRNotify[HRNotify]
+HRNotify --> PolicyCheck{PolicyCheck}
+PolicyCheck -- No --> DenyAccess[DenyAccess]
+DenyAccess --> End
+PolicyCheck -- Yes --> CreateTicket[CreateTicket]
+CreateTicket --> TicketDB
+CreateTicket --> AssignIT[AssignIT]
+
+subgraph Preparation Phase
+ManagerApproval[ManagerApproval]
+RiskAssessment[RiskAssessment]
+AssetCheck[AssetCheck]
+AgreementForm[/AgreementForm/]
+EmployeeSign[EmployeeSign]
+ManagerApproval --> RiskAssessment
+RiskAssessment -->|e| AssetCheck
+RiskAssessment -->|e| EscalateSecurity[EscalateSecurity]
+EscalateSecurity --> RiskAssessment
+AssetCheck -->|e| AgreementForm
+AssetCheck -->|e| ProcureDevice[ProcureDevice]
+ProcureDevice --> AssetCheck
+AgreementForm --> EmployeeSign
+end
+
+AssignIT --> ManagerApproval
+EmployeeSign --> UpdatePolicyDB[UpdatePolicyDB]
+UpdatePolicyDB --> PolicyDB
+
+subgraph Technical Setup
+ProvisionDevice[ProvisionDevice]
+ConfigureVPN[ConfigureVPN]
+CreateAccounts[CreateAccounts]
+AccessMatrix{AccessMatrix}
+GrantAccess[GrantAccess]
+MFASetup[MFASetup]
+SecurityTraining[[SecurityTraining]]
+TestConnection[TestConnection]
+IssueFound{IssueFound}
+ResolveIssue[ResolveIssue]
+ProvisionDevice --> ConfigureVPN
+ConfigureVPN --> CreateAccounts
+CreateAccounts --> AccessMatrix
+AccessMatrix -- No --> GrantAccess
+AccessMatrix -- Yes --> SpecialApproval[SpecialApproval]
+SpecialApproval --> GrantAccess
+GrantAccess --> MFASetup
+MFASetup --> SecurityTraining
+SecurityTraining --> TestConnection
+TestConnection --> IssueFound
+IssueFound -- Yes --> ResolveIssue
+ResolveIssue --> TestConnection
+end
+
+UpdatePolicyDB --> ProvisionDevice
+
+subgraph Enablement and Support
+ShipDevice[/ShipDevice/]
+ConfirmReceipt[ConfirmReceipt]
+OrientationSession[OrientationSession]
+ProvideGuidelines[/ProvideGuidelines/]
+ScheduleCheckIn[ScheduleCheckIn]
+PerformanceReview{PerformanceReview}
+CoachingPlan[CoachingPlan]
+ShipDevice --> ConfirmReceipt
+ConfirmReceipt --> OrientationSession
+OrientationSession --> ProvideGuidelines
+ProvideGuidelines --> ScheduleCheckIn
+ScheduleCheckIn --> PerformanceReview
+PerformanceReview -- No --> CoachingPlan
+CoachingPlan --> ScheduleCheckIn
+end
+
+TestConnection -- Successful --> ShipDevice
+PerformanceReview -- Yes --> End
+End --> Void

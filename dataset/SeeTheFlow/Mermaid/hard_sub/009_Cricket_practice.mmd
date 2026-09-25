@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition1([ ])
+Transition2([ ])
+PlayerDB[(Player Performance Database)]
+InjuryLog[(Injury Records)]
+GearStore[(Equipment Inventory)]
+
+Start --> Transition1
+Transition1 --> A1
+A30 --> Transition2
+Transition2 --> End
+
+subgraph Preparation Phase
+A1[Players arrive at practice ground]
+A2[/Register attendance/]
+A3{All players present?}
+A4[Notify absentees and adjust plan]
+A5[Distribute training kits]
+A6{Equipment sufficient?}
+A7[Request additional gear]
+A8[Inspect pitch conditions]
+A9{Pitch safe for drills?}
+A10[Modify session layout]
+A11[[Assign practice roles]]
+A12[Brief team on objectives]
+A13[/Hydration check/]
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A5 --> A6
+A6 -- No --> A7
+A6 -- Yes --> A8
+A7 --> A8
+A8 --> A9
+A9 -- Unsafe --> A10
+A9 -- Safe --> A11
+A10 --> A11
+A11 --> A12
+A12 --> A13
+end
+
+subgraph Warm Up and Fitness
+A14[Light jogging around boundary]
+A15[Dynamic stretching routine]
+A16{Any discomfort reported?}
+A17[Adjust intensity immediately]
+A18[Agility ladder drills]
+A19[Short sprint intervals]
+A20[/Record fitness metrics/]
+A21[[Core strength circuit]]
+
+A13 --> A14
+A14 --> A15
+A15 --> A16
+A16 -- Yes --> A17
+A16 -- No --> A18
+A17 --> A18
+A18 --> A19
+A19 --> A20
+A20 --> A21
+end
+
+subgraph Skill Development
+A22[Net batting practice]
+A23{Batsman timing consistent?}
+A24[Provide technical feedback]
+A25[Focused bowling drills]
+A26{Line and length accurate?}
+A27[Correct bowling action]
+A28[Fielding catch practice]
+A29[Run out simulation]
+A30[Practice match scenario]
+A31[/Update performance stats/]
+A32[[Video analysis review]]
+
+A21 --> A22
+A22 --> A23
+A23 -- No --> A24
+A23 -- Yes --> A25
+A24 --> A25
+A25 --> A26
+A26 -- No --> A27
+A26 -- Yes --> A28
+A27 --> A28
+A28 --> A29
+A29 --> A30
+A30 --> A31
+A31 --> A32
+end
+
+subgraph Recovery and Review
+A33[Cool down stretching]
+A34{Any injuries observed?}
+A35[Provide first aid support]
+A36[/Log injury details/]
+A37[Team debrief discussion]
+A38{Goals achieved today?}
+A39[Plan corrective actions]
+A40[Schedule next session]
+
+A32 --> A33
+A33 --> A34
+A34 -- Yes --> A35
+A34 -- No --> A37
+A35 --> A36
+A36 --> InjuryLog
+InjuryLog --> A37
+A37 --> A38
+A38 -- No --> A39
+A38 -- Yes --> A40
+A39 --> A40
+end
+
+A2 --> PlayerDB
+A31 --> PlayerDB
+A6 -- Stock check --> GearStore
+A40 --> End

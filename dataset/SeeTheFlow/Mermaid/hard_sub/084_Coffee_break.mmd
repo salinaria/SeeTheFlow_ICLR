@@ -1,0 +1,135 @@
+flowchart TD
+
+Start([Start Coffee Break])
+Trigger[/Break notification received/]
+CalendarDB[(Calendar System)]
+EnergyDB[(Energy Log Database)]
+End([End Coffee Break])
+Abort([ ])
+ResumeWork([Resume Work])
+
+Start --> Trigger
+Trigger --> CalendarDB
+CalendarDB -->|Break scheduled| CheckAvailability
+CalendarDB -->|No break planned| Abort
+
+CheckAvailability{Is workload manageable?}
+CheckAvailability -->|Yes| PrepareToPause
+CheckAvailability -->|No| PostponeDecision
+PostponeDecision[Delay break by 15 minutes]
+PostponeDecision --> ResumeWork
+
+PrepareToPause[Wrap up current task responsibly]
+PrepareToPause --> SaveProgress
+SaveProgress[[Save Work Session]]
+SaveProgress --> NotifyTeam
+NotifyTeam[/Set status to Away/]
+NotifyTeam --> EnergyCheck
+
+EnergyCheck{Feeling low energy?}
+EnergyCheck -->|Yes| StrongCoffeeOption
+EnergyCheck -->|No| StandardCoffeeOption
+
+StrongCoffeeOption[Select strong brew]
+StandardCoffeeOption[Select regular brew]
+
+StrongCoffeeOption --> GoToKitchen
+StandardCoffeeOption --> GoToKitchen
+
+GoToKitchen[Walk to kitchen area]
+GoToKitchen --> CleanCupCheck
+
+subgraph Preparation Phase
+    CleanCupCheck{Is cup clean?}
+    CleanCupCheck -->|No| WashCup
+    CleanCupCheck -->|Yes| FillWater
+
+    WashCup[Wash the cup thoroughly]
+    WashCup --> FillWater
+
+    FillWater[/Fill kettle with water/]
+    FillWater --> BoilWater
+
+    BoilWater[Turn on kettle]
+    BoilWater --> WaitBoil
+
+    WaitBoil[[Wait until water boils]]
+    WaitBoil --> SelectCoffee
+
+    SelectCoffee{Grounds or capsule?}
+    SelectCoffee -->|Grounds| AddGrounds
+    SelectCoffee -->|Capsule| InsertCapsule
+
+    AddGrounds[Measure coffee grounds]
+    AddGrounds --> BrewCoffee
+
+    InsertCapsule[Insert coffee capsule]
+    InsertCapsule --> BrewCoffee
+
+    BrewCoffee[[Brew coffee]]
+end
+
+BrewCoffee --> PourCoffee
+PourCoffee[/Pour coffee into cup/]
+PourCoffee --> AddExtras
+
+subgraph Customization Phase
+    AddExtras{Add milk or sugar?}
+    AddExtras -->|Milk| AddMilk
+    AddExtras -->|Sugar| AddSugar
+    AddExtras -->|No extras| StirCoffee
+
+    AddMilk[Pour milk]
+    AddMilk --> StirCoffee
+
+    AddSugar[Add sugar]
+    AddSugar --> StirCoffee
+
+    StirCoffee[Stir the coffee]
+end
+
+StirCoffee --> ChooseSpot
+
+subgraph Break Experience
+    ChooseSpot{Where to enjoy coffee?}
+    ChooseSpot -->|Desk| SitDesk
+    ChooseSpot -->|Lounge| SitLounge
+    ChooseSpot -->|Outdoor| SitOutdoor
+
+    SitDesk[Return to desk calmly]
+    SitLounge[Go to lounge area]
+    SitOutdoor[Step outside for fresh air]
+
+    SitDesk --> RelaxMoment
+    SitLounge --> RelaxMoment
+    SitOutdoor --> RelaxMoment
+
+    RelaxMoment[[Enjoy coffee mindfully]]
+    RelaxMoment --> Reflect
+
+    Reflect[Reflect on current priorities]
+    Reflect --> SocialCheck
+
+    SocialCheck{Colleague nearby?}
+    SocialCheck -->|Yes| SmallTalk
+    SocialCheck -->|No| QuietTime
+
+    SmallTalk[Engage in light conversation]
+    SmallTalk --> FinishDrink
+
+    QuietTime[Enjoy quiet personal time]
+    QuietTime --> FinishDrink
+
+    FinishDrink[Finish the coffee]
+end
+
+FinishDrink --> DisposeWaste
+DisposeWaste[/Dispose grounds or capsule/]
+DisposeWaste --> CleanArea
+CleanArea[Clean preparation area]
+CleanArea --> LogEnergy
+
+LogEnergy[/Record refreshed feeling/]
+LogEnergy --> EnergyDB
+EnergyDB -->|Entry stored| ResumeWork
+ResumeWork --> End

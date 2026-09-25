@@ -1,0 +1,103 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C{C}
+D([D])
+E[(E)]
+F([F])
+
+A --> B
+B --> C
+C -- Yes --> G
+C -- No --> D
+D --> B
+
+%% Registration and Intake
+subgraph Registration and Intake
+G[G]
+H[/H/]
+I{I}
+J[J]
+K[(K)]
+L[[L]]
+M[M]
+N{N}
+O[O]
+P[P]
+Q[/Q/]
+end
+
+G --> H
+H --> I
+I -- Valid --> J
+I -- Invalid --> O
+O --> N
+N -- Completed --> J
+N -- Pending --> O
+J --> K
+K --> L
+L --> M
+M --> P
+P --> Q
+Q --> R
+
+%% Clinical Assessment
+subgraph Clinical Assessment
+R[R]
+S[/S/]
+T[T]
+U{U}
+V[V]
+W[[W]]
+X[/X/]
+Y[/Y/]
+Z{Z}
+AA[[AA]]
+AB[AB]
+end
+
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+U -- No --> W
+V --> W
+W --> X
+W --> Y
+X --> AC
+Y --> AC
+W --> Z
+Z -- Yes --> AA
+Z -- No --> AB
+AA --> AB
+
+%% Diagnostics and Review
+subgraph Diagnostics and Review
+AC[/AC/]
+AD[(AD)]
+AE[AE]
+AF{AF}
+AG[AG]
+AH[AH]
+AI[[AI]]
+AJ[[AJ]]
+AK[AK]
+AL[/AL/]
+end
+
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AG --> AI
+AG --> AJ
+AH --> AJ
+AI --> AK
+AJ --> AK
+AK --> AL
+AL --> E
+AB --> E
+E --> F

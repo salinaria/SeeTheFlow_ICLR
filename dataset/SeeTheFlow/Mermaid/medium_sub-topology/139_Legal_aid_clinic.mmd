@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+
+ClientDB[(ClientDB)]
+CaseDB[(CaseDB)]
+PartnerDB[(PartnerDB)]
+
+Start --> IntakeForm
+Start -- Emergency walk-in --> ConflictCheck
+
+IntakeForm[/IntakeForm/]
+Hotline[/Hotline/]
+IntakeForm --> ConflictCheck
+Hotline --> ConflictCheck
+
+ConflictCheck{ConflictCheck}
+ConflictCheck -- Yes --> DeclineCase
+ConflictCheck -- No --> CreateRecord
+
+DeclineCase[DeclineCase]
+DeclineCase --> ExitEmpty
+
+CreateRecord[CreateRecord]
+CreateRecord --> ClientDB
+CreateRecord --> EligibilityReview
+
+subgraph Intake_and_Eligibility [Intake_and_Eligibility]
+EligibilityReview[EligibilityReview]
+IncomeVerify[/IncomeVerify/]
+ResidencyCheck[ResidencyCheck]
+EligibilityDecision{EligibilityDecision}
+PartialEligibility{PartialEligibility}
+CreateCaseFile[CreateCaseFile]
+CloseIneligible[CloseIneligible]
+
+EligibilityReview --> IncomeVerify
+IncomeVerify --> ResidencyCheck
+ResidencyCheck --> EligibilityDecision
+EligibilityDecision -- No --> CloseIneligible
+EligibilityDecision -- Yes --> CreateCaseFile
+EligibilityDecision -- Partial --> PartialEligibility
+PartialEligibility -- Approved --> CreateCaseFile
+PartialEligibility -- Denied --> CloseIneligible
+end
+
+CloseIneligible --> ExitEmpty
+CreateCaseFile --> CaseDB
+CreateCaseFile --> AssignAttorney
+
+subgraph Case_Preparation [Case_Preparation]
+AssignAttorney[AssignAttorney]
+AssignVolunteer[[AssignVolunteer]]
+InitialConsult[[InitialConsult]]
+DefineStrategy[DefineStrategy]
+UrgencyCheck{UrgencyCheck}
+PrepareDocs[PrepareDocs]
+RequestEvidence[/RequestEvidence/]
+
+AssignAttorney --> InitialConsult
+AssignVolunteer --> InitialConsult
+InitialConsult --> DefineStrategy
+DefineStrategy --> UrgencyCheck
+UrgencyCheck -- Yes --> PrepareDocs
+UrgencyCheck -- No --> RequestEvidence
+RequestEvidence --> PrepareDocs
+end
+
+PrepareDocs --> FileDocuments
+FileDocuments[/FileDocuments/]
+FileDocuments --> CourtDecision
+
+subgraph Representation_and_Followup [Representation_and_Followup]
+CourtDecision{CourtDecision}
+NegotiateSettlement[NegotiateSettlement]
+Hearing[[Hearing]]
+OutcomeReview[OutcomeReview]
+AppealDecision{AppealDecision}
+CloseCaseFile[CloseCaseFile]
+
+CourtDecision -- Hearing scheduled --> Hearing
+CourtDecision -- Settlement option --> NegotiateSettlement
+Hearing --> OutcomeReview
+NegotiateSettlement --> OutcomeReview
+OutcomeReview --> AppealDecision
+AppealDecision -- Yes --> PrepareDocs
+AppealDecision -- No --> CloseCaseFile
+end
+
+CloseCaseFile --> CaseDB
+CloseCaseFile --> End
+
+DefineStrategy -- External support needed --> ReferPartner
+ReferPartner[ReferPartner]
+ReferPartner --> PartnerDB
+ReferPartner --> ExitEmpty

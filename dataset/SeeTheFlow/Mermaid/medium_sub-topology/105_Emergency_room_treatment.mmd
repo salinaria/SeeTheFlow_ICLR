@@ -1,0 +1,114 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Exit([Exit])
+EHR[(EHR)]
+LabDB[(LabDB)]
+ImagingDB[(ImagingDB)]
+NotifyPrimary[/NotifyPrimary/]
+
+Start --> TriageEntry
+
+%% Triage and Registration
+subgraph Triage_and_Registration [Triage_and_Registration]
+TriageEntry[TriageEntry]
+Register[/Register/]
+CreateChart[[CreateChart]]
+TriageAssess[TriageAssess]
+SeverityCheck{SeverityCheck}
+AssignLevel[AssignLevel]
+FastTrack{FastTrack}
+FastTrackCare[FastTrackCare]
+QueueBed[QueueBed]
+CriticalAlert[[CriticalAlert]]
+end
+
+TriageEntry --> Register
+Register --> CreateChart
+CreateChart --> EHR
+CreateChart --> TriageAssess
+TriageAssess --> SeverityCheck
+SeverityCheck -- Yes --> CriticalAlert
+SeverityCheck -- No --> AssignLevel
+AssignLevel --> FastTrack
+FastTrack -- Yes --> FastTrackCare
+FastTrack -- No --> QueueBed
+
+%% Immediate Critical Care
+subgraph Resuscitation [Resuscitation]
+ResusRoom[ResusRoom]
+PrimarySurvey[PrimarySurvey]
+Airway{Airway}
+SecureAirway[SecureAirway]
+Breathing{Breathing}
+SupportBreathing[SupportBreathing]
+Circulation{Circulation}
+ControlBleeding[ControlBleeding]
+Stabilized{Stabilized}
+end
+
+CriticalAlert --> ResusRoom
+ResusRoom --> PrimarySurvey
+PrimarySurvey --> Airway
+Airway -- Yes --> SecureAirway
+Airway -- No --> Breathing
+SecureAirway --> Breathing
+Breathing -- No --> SupportBreathing
+Breathing -- Yes --> Circulation
+SupportBreathing --> Circulation
+Circulation -- No --> ControlBleeding
+Circulation -- Yes --> Stabilized
+ControlBleeding --> Stabilized
+Stabilized -- Yes --> DiagnosticEntry
+Stabilized -- No --> PrimarySurvey
+
+%% Diagnostics and Treatment
+subgraph Diagnostics_and_Treatment [Diagnostics_and_Treatment]
+DiagnosticEntry[DiagnosticEntry]
+HistoryExam[HistoryExam]
+OrderLabs[/OrderLabs/]
+OrderImaging[/OrderImaging/]
+PerformLabs[[PerformLabs]]
+PerformImaging[[PerformImaging]]
+ReviewResults[ReviewResults]
+Diagnosis{Diagnosis}
+ConsultSpecialist[[ConsultSpecialist]]
+TreatmentPlan[TreatmentPlan]
+AdministerTreatment[AdministerTreatment]
+ResponseCheck{ResponseCheck}
+end
+
+QueueBed --> DiagnosticEntry
+FastTrackCare --> DiagnosticEntry
+DiagnosticEntry --> HistoryExam
+HistoryExam --> OrderLabs
+HistoryExam --> OrderImaging
+OrderLabs --> PerformLabs
+PerformLabs --> LabDB
+OrderImaging --> PerformImaging
+PerformImaging --> ImagingDB
+PerformLabs --> ReviewResults
+PerformImaging --> ReviewResults
+ReviewResults --> Diagnosis
+Diagnosis -- No --> ConsultSpecialist
+ConsultSpecialist --> TreatmentPlan
+Diagnosis -- Yes --> TreatmentPlan
+TreatmentPlan --> AdministerTreatment
+AdministerTreatment --> ResponseCheck
+ResponseCheck -- No --> TreatmentPlan
+ResponseCheck -- Yes --> Disposition
+
+%% Disposition
+Disposition{Disposition}
+AdmitPatient[AdmitPatient]
+PrepareDischarge[PrepareDischarge]
+
+ResponseCheck --> Disposition
+Disposition -- Yes --> AdmitPatient
+Disposition -- No --> PrepareDischarge
+AdmitPatient --> End
+PrepareDischarge --> NotifyPrimary
+NotifyPrimary --> End
+End --> Exit

@@ -1,0 +1,59 @@
+flowchart TD
+
+Start([Daily Standup Begins])
+CalendarDB[(Team Calendar Database)]
+End([Standup Concludes])
+EmptyEnd([ ])
+
+Start --> CalendarDB
+CalendarDB -->|Meeting time reached| PrepCheck
+
+subgraph Preparation Phase
+    PrepCheck{All required participants available?}
+    SendReminder[/Send reminder notification/]
+    WaitParticipants[Wait for missing participants]
+    OpenBoard[[Open task board subroutine]]
+    ReviewAgenda[Review standup agenda and goals]
+end
+
+PrepCheck -- No --> SendReminder
+SendReminder --> WaitParticipants
+WaitParticipants -->|Participants joined| PrepCheck
+PrepCheck -- Yes --> OpenBoard
+OpenBoard --> ReviewAgenda
+
+ReviewAgenda --> UpdatesStart
+
+subgraph Team Updates Round
+    UpdatesStart[Begin round robin updates]
+    MemberUpdate[/Each member shares progress, plans, blockers/]
+    CaptureNotes[Document key updates]
+    BlockerCheck{Any blockers raised?}
+    LogBlocker[(Blocker Log Database)]
+    ContinueRound[Proceed to next member]
+end
+
+UpdatesStart --> MemberUpdate
+MemberUpdate --> CaptureNotes
+CaptureNotes --> BlockerCheck
+BlockerCheck -- Yes --> LogBlocker
+LogBlocker -->|Logged successfully| ContinueRound
+BlockerCheck -- No --> ContinueRound
+ContinueRound -->|More members remaining| MemberUpdate
+ContinueRound -->|All members done| ReviewBlockers
+
+subgraph Alignment and Closure
+    ReviewBlockers[Review logged blockers]
+    AssignOwner{Owner assigned for each blocker?}
+    AssignAction[Assign action items]
+    ConfirmCommitments[/Confirm today's commitments/]
+    SummarizeMeeting[[Summarize decisions and next steps]]
+end
+
+ReviewBlockers --> AssignOwner
+AssignOwner -- No --> AssignAction
+AssignAction --> AssignOwner
+AssignOwner -- Yes --> ConfirmCommitments
+ConfirmCommitments --> SummarizeMeeting
+SummarizeMeeting -->|Meeting summary shared| End
+End --> EmptyEnd

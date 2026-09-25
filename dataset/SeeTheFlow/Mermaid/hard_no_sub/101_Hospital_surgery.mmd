@@ -1,0 +1,106 @@
+flowchart TD
+Start([Surgery Process Begins])
+PatientArrives[/Patient arrives at hospital admission desk/]
+PreReg[Confirm pre-registration details]
+CheckIn[Complete check-in formalities]
+InsuranceVerify[/Verify insurance information/]
+CoverageValid{Is insurance coverage valid?}
+UpdateInfo[Collect updated billing information]
+ConsentForm[/Provide surgical consent documents/]
+ConsentSigned{Consent signed?}
+PreOpNurseAssess[Conduct preoperative nursing assessment]
+Vitals[/Record baseline vital signs/]
+Allergies[/Document allergies and medications/]
+NPOConfirm{NPO status confirmed?}
+LabsReview[Review laboratory and imaging results]
+LabsDB[(Clinical Results Database)]
+LabsOk{Are results within acceptable range?}
+AnesthesiaEval[[Perform anesthesia evaluation]]
+ASAClass[Assign ASA classification]
+RiskAcceptable{Is surgical risk acceptable?}
+ScheduleOR[Schedule operating room and team]
+ORReady{Is operating room ready?}
+TransportPatient[Transport patient to operating room]
+TimeOut[[Conduct surgical time-out]]
+SiteConfirmed{Correct patient and site confirmed?}
+AnesthesiaInduction[Induce anesthesia]
+AirwaySecure{Is airway secured?}
+PositionPatient[Position patient appropriately]
+SterilePrep[Perform sterile skin preparation]
+Incision[Make surgical incision]
+ProcedurePerform[[Perform surgical procedure]]
+Complication{Any intraoperative complications?}
+ManageComplication[[Initiate complication management protocol]]
+CloseIncision[Close surgical incision]
+CountInstruments[/Perform instrument and sponge count/]
+CountsCorrect{Counts correct?}
+TransferPACU[Transfer patient to recovery unit]
+PACUMonitor[/Monitor vital signs in PACU/]
+Stable{Is patient stable?}
+PainControl[Administer pain management]
+DischargeCriteria{Meets discharge criteria?}
+TransferWard[Transfer to inpatient ward]
+DischargeHome[Discharge patient home]
+PostOpInstructions[/Provide postoperative instructions/]
+BillingProcess[Process surgical billing]
+ClaimsSubmit[/Submit insurance claim/]
+End([Surgery Process Completed])
+Empty([ ])
+
+Start --> PatientArrives
+PatientArrives --> PreReg
+PreReg --> CheckIn
+CheckIn --> InsuranceVerify
+InsuranceVerify --> CoverageValid
+CoverageValid -- Yes --> ConsentForm
+CoverageValid -- No --> UpdateInfo
+UpdateInfo --> ConsentForm
+ConsentForm --> ConsentSigned
+ConsentSigned -- Yes --> PreOpNurseAssess
+ConsentSigned -- No --> Empty
+PreOpNurseAssess --> Vitals
+Vitals --> Allergies
+Allergies --> NPOConfirm
+NPOConfirm -- Yes --> LabsReview
+NPOConfirm -- No --> Empty
+LabsReview --> LabsDB
+LabsDB --> LabsOk
+LabsOk -- Acceptable --> AnesthesiaEval
+LabsOk -- Abnormal --> ManageComplication
+AnesthesiaEval --> ASAClass
+ASAClass --> RiskAcceptable
+RiskAcceptable -- Yes --> ScheduleOR
+RiskAcceptable -- No --> Empty
+ScheduleOR --> ORReady
+ORReady -- Ready --> TransportPatient
+ORReady -- Delayed --> ScheduleOR
+TransportPatient --> TimeOut
+TimeOut --> SiteConfirmed
+SiteConfirmed -- Confirmed --> AnesthesiaInduction
+SiteConfirmed -- Mismatch --> Empty
+AnesthesiaInduction --> AirwaySecure
+AirwaySecure -- Secured --> PositionPatient
+AirwaySecure -- Failed --> ManageComplication
+PositionPatient --> SterilePrep
+SterilePrep --> Incision
+Incision --> ProcedurePerform
+ProcedurePerform --> Complication
+Complication -- Yes --> ManageComplication
+Complication -- No --> CloseIncision
+ManageComplication --> CloseIncision
+CloseIncision --> CountInstruments
+CountInstruments --> CountsCorrect
+CountsCorrect -- Correct --> TransferPACU
+CountsCorrect -- Incorrect --> ManageComplication
+TransferPACU --> PACUMonitor
+PACUMonitor --> Stable
+Stable -- Stable --> PainControl
+Stable -- Unstable --> ManageComplication
+PainControl --> DischargeCriteria
+DischargeCriteria -- Meets criteria --> DischargeHome
+DischargeCriteria -- Requires admission --> TransferWard
+TransferWard --> BillingProcess
+DischargeHome --> PostOpInstructions
+PostOpInstructions --> BillingProcess
+BillingProcess --> ClaimsSubmit
+ClaimsSubmit --> End

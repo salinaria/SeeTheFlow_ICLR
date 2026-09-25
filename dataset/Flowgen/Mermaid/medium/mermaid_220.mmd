@@ -1,0 +1,80 @@
+graph BT
+    N0([Mechanical Design Integration])
+    N1(Sensor Integration)
+    N2{Manufacturing Process Planning}
+    N3[/Actuator Control/]
+    N4[Regulatory Compliance]
+    N5(Assembly Line Optimization)
+    N6(Microcontroller Programming)
+    N7[(Documentation)]
+    N8([Environmental Testing])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Enclosure Design
+        nest0_0[(Quality Control)]
+        nest0_1(High_Speed Digital Design)
+        nest0_2(Test Fixture Design)
+    end
+    N0 -.-> N1
+    N1 --> |designs for high speed| N2
+    N2 -.-> |tests hardware| N3
+    N3 --> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 -.-> N8
+    nest0_0 --> |ensures quality| nest0_1
+    nest0_1 --> nest0_2
+    N3 --> |protects IPs| nest0_0
+    nest0_2 --> |optimizes for low power| N1
+    N2 -.-> S0
+    S0 -.-> |programs microcontrollers| N6
+    S0 -.-> N5
+    N1 -.-> |oversees manufacturing| M0
+    N2 --> M0
+    N5 -.-> M0
+    M0 -.-> N7
+    N0 -.-> M1
+    N2 -.-> M1
+    N1 -.-> M1
+    M1 --> N5
+    style N0 fill:#FFCDD2,stroke:#F44336
+    style N1 fill:#FFCDD2,stroke:#F44336
+    style N2 fill:#FFCDD2,stroke:#F44336
+    style N3 fill:#FFCDD2,stroke:#F44336
+    style N4 fill:#BBDEFB,stroke:#2196F3
+    style N5 fill:#BBDEFB,stroke:#2196F3
+    style N6 fill:#BBDEFB,stroke:#2196F3
+    style N7 fill:#FFCDD2,stroke:#F44336
+    style N8 fill:#FFCDD2,stroke:#F44336
+    style S0 fill:#BBDEFB,stroke:#2196F3
+    style M0 fill:#BBDEFB,stroke:#2196F3
+    style M1 fill:#BBDEFB,stroke:#2196F3
+    style nest0_0 fill:#FFCDD2,stroke:#F44336
+    style nest0_1 fill:#FFCDD2,stroke:#F44336
+    style nest0_2 fill:#F0F0F0,stroke:#D2D2D2
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#F44336,stroke-width:2px,fill:none;

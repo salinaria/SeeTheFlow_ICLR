@@ -1,0 +1,46 @@
+flowchart TD
+    A([Start Meeting Process])
+    B[Identify need for teacher-parent meeting]
+    C{Is meeting requested?}
+    D[/Receive meeting request form/]
+    E[Schedule meeting date and time]
+    F[(Student Records Database)]
+    G[Review academic and behavior records]
+    H[[Prepare performance summary report]] 
+    I[/Send meeting confirmation to parent/]
+    J{Parent confirms attendance?}
+    K[Reschedule meeting]
+    L([ ])
+    M[Conduct meeting discussion]
+    N[Discuss student strengths and concerns in detail]
+    O{Agree on action plan?}
+    P[Define improvement plan]
+    Q[/Document meeting notes/]
+    R[(Meeting Documentation Archive)]
+    S[Follow-up actions assigned]
+    T([End Meeting Process])
+
+    A --> B
+    B --> C
+    C -- Yes --> D
+    C -- No --> T
+    D --> E
+    E --> I
+    E --> G
+    G --> F
+    G --> H
+    H --> I
+    I --> J
+    J -- No --> K
+    K --> L
+    L --> E
+    J -- Yes --> M
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> M
+    P --> Q
+    Q --> R
+    P --> S
+    S -- Follow-up scheduled --> T
+    R -- Archived --> T

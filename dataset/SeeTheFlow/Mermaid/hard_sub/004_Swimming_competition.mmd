@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Competition Day Begins])
+End([Event Concludes])
+Transition1([ ])
+ResultsDB[(Results Database)]
+AthleteDB[(Athlete Registry)]
+TimingSystemDB[(Timing Archive)]
+PublishResults[/Publish Official Results/]
+
+Start --> Transition1
+Transition1 --> CheckSchedule
+CheckSchedule[Review daily event schedule]
+CheckSchedule -->|Confirmed| OpenGates
+CheckSchedule -->|Delayed| AnnounceDelay
+AnnounceDelay[Inform teams about schedule change]
+AnnounceDelay --> OpenGates
+
+OpenGates[Open venue for teams and officials]
+OpenGates --> VerifySystems
+VerifySystems[[Initialize timing and scoring systems]]
+VerifySystems -->|Systems Ready| WarmupStart
+VerifySystems -->|Error| TechFix
+TechFix[Technical troubleshooting]
+TechFix --> VerifySystems
+
+subgraph Registration and Seeding
+    AthleteArrival[Swimmers arrive at venue]
+    CheckInDesk[Check in athletes]
+    ValidateEntry{Registration valid?}
+    UpdateAthleteDB[/Update athlete status/]
+    AssignHeats[Generate heat assignments]
+    SeedHeats[[Seeding algorithm]]
+    PrintHeatSheets[/Distribute heat sheets/]
+    AthleteArrival --> CheckInDesk
+    CheckInDesk --> ValidateEntry
+    ValidateEntry -->|Yes| UpdateAthleteDB
+    ValidateEntry -->|No| ResolveIssue
+    ResolveIssue[Resolve registration issue]
+    ResolveIssue --> ValidateEntry
+    UpdateAthleteDB --> AssignHeats
+    AssignHeats --> SeedHeats
+    SeedHeats --> PrintHeatSheets
+end
+
+subgraph Pre Race Preparation
+    WarmupStart[Open warm up pool]
+    LaneAssignment[Assign lanes]
+    MarshalCall[Call swimmers to marshalling area]
+    EquipmentCheck[Inspect swimsuits and caps]
+    ReadyCheck{All swimmers present?}
+    WarmupStart --> LaneAssignment
+    LaneAssignment --> MarshalCall
+    MarshalCall --> EquipmentCheck
+    EquipmentCheck --> ReadyCheck
+    ReadyCheck -->|No| AnnounceMissing
+    AnnounceMissing[Announce missing swimmer]
+    AnnounceMissing --> ReadyCheck
+end
+
+subgraph Race Execution
+    TakePositions[Swimmers take positions]
+    StarterCommand[Starter gives command]
+    FalseStartCheck{False start detected?}
+    RecallRace[Recall race]
+    StartSignal[Start signal issued]
+    SwimRace[Swim race distance]
+    TurnJudging[Monitor turns and strokes]
+    FinishTouch[Touchpad records finish]
+    CaptureTime[/Capture race times/]
+    TakePositions --> StarterCommand
+    StarterCommand --> FalseStartCheck
+    FalseStartCheck -->|Yes| RecallRace
+    RecallRace --> StarterCommand
+    FalseStartCheck -->|No| StartSignal
+    StartSignal --> SwimRace
+    SwimRace --> TurnJudging
+    TurnJudging --> FinishTouch
+    FinishTouch --> CaptureTime
+end
+
+subgraph Post Race Processing
+    ValidateTimes{Any timing discrepancy?}
+    ReviewVideo[[Video review process]]
+    ApproveResults[Approve race results]
+    UpdateResultsDB[/Store results in system/]
+    AwardCeremony[Conduct medal ceremony]
+    CaptureTime --> ValidateTimes
+    ValidateTimes -->|Yes| ReviewVideo
+    ReviewVideo --> ApproveResults
+    ValidateTimes -->|No| ApproveResults
+    ApproveResults --> UpdateResultsDB
+    UpdateResultsDB --> AwardCeremony
+end
+
+PrintHeatSheets --> AthleteArrival
+PrintHeatSheets --> WarmupStart
+ReadyCheck -->|Yes| TakePositions
+AwardCeremony --> PublishResults
+PublishResults --> ResultsDB
+UpdateAthleteDB --> AthleteDB
+UpdateResultsDB --> ResultsDB
+CaptureTime --> TimingSystemDB
+AwardCeremony --> End

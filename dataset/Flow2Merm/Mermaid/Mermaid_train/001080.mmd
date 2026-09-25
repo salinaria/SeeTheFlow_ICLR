@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B["Define function find_longest_repeating_subseq(str)"]
+    B --> C[/"Take string str as input"/]
+    C --> D["Set n equal to the length of str"]
+    D --> E["Initialize a 2D list dp with dimensions (n + 1) x (n + 1) filled with zeros"]
+    E --> F["Loop through i from 1 to n (inclusive)"]
+    F --> G["Loop through j from 1 to n (inclusive)"]
+    G --> H{"Check if str[i - 1] is equal to str[j - 1] and i is not equal to j"}
+    H -->|Yes| I["Set dp[i][j] to 1 + dp[i - 1][j - 1]"]
+    I --> J["End of inner loop"]
+    H -->|No| K["Set dp[i][j] to the maximum of dp[i][j - 1] and dp[i - 1][j]"]
+    K --> J
+    J --> L{"Check if j less than or equal to n"}
+    L -->|Yes| G
+    L -->|No| M["End of outer loop"]
+    M --> N{"Check if i less than or equal to n"}
+    N -->|Yes| F
+    N -->|No| O[/"Return dp[n][n]"/]
+    O --> P(["End"])

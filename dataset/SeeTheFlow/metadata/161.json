@@ -1,0 +1,72 @@
+{
+  "index": 161,
+  "context": "Black Friday sale",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Black Friday Campaign Initiation])\n    B[Define sales objectives and revenue targets]\n    C[Set KPIs]\n    D[/Collect historical sales data/]\n    E[(Sales Database)]\n    F[Analyze trends and forecast demand]\n    G{Inventory sufficient?}\n    H[Replenish stock and confirm supplier capacity]\n    I[Lock inventory]\n    J[[Configure eCommerce Platform]]\n    K[Update pricing rules and discount engine]\n    L[/Publish marketing emails and ads/]\n    M[Launch Campaign]\n    N{Customer places order?}\n    O[/Capture order details/]\n    P[(Order Database)]\n    Q{Payment approved?}\n    R[[Process Payment Gateway]]\n    S[Send confirmation and fulfillment request]\n    T[Arrange shipping and notify customer]\n    U([Sale Completed])\n    V([ ])\n    W[Log payment failure and notify customer]\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G -- No --> H\n    G -- Yes --> I\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> V\n    O --> P\n    P --> Q\n    Q -- Approved --> R\n    Q -- Declined --> W\n    R --> S\n    S --> T\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Black Friday Campaign Initiated])\nEnd([Sale Closed and Reports Archived])\nVoid([ ])\n\nCustomerDB[(Customer Database)]\nInventoryDB[(Inventory Database)]\nOrderDB[(Order Repository)]\n\nStart --> PlanKickoff\n\nsubgraph Strategic_Planning [Strategic Planning Phase]\nPlanKickoff[Define revenue targets and campaign scope]\nMarketAnalysis[/Collect last year's sales data/]\nSegmentAudience[Segment customers]\nSetDiscounts[Configure discount rules]\nBudgetApproval{Is budget approved?}\nRiskReview[[Conduct risk assessment]]\nend\n\nPlanKickoff --> MarketAnalysis\nMarketAnalysis --> SegmentAudience\nSegmentAudience --> SetDiscounts\nSetDiscounts --> BudgetApproval\nBudgetApproval -- No --> PlanKickoff\nBudgetApproval -- Yes --> RiskReview\nRiskReview --> InventorySync\n\nsubgraph Technical_Preparation [Technical & Inventory Preparation]\nInventorySync[Sync inventory levels]\nLoadTest[[Perform load testing]]\nFixBugs[Resolve critical defects]\nStockDecision{Sufficient stock available?}\nReplenishStock[Trigger supplier replenishment]\nend\n\nInventorySync --> InventoryDB\nInventoryDB --> StockDecision\nStockDecision -- No --> ReplenishStock\nReplenishStock --> InventorySync\nStockDecision -- Yes --> LoadTest\nLoadTest --> FixBugs\nFixBugs --> MarketingLaunch\n\nsubgraph Marketing_and_Launch [Marketing & Live Operations]\nMarketingLaunch[Launch email and ad campaigns]\nOpenSale([Open website for Black Friday])\nTrafficMonitor[/Monitor real-time traffic/]\nCheckoutProcess[[Process customer checkout]]\nPaymentDecision{Payment successful?}\nSendConfirmation[Send order confirmation email]\nHandleFailure[Notify customer of payment failure]\nend\n\nMarketingLaunch --> OpenSale\nOpenSale -- Traffic spikes --> TrafficMonitor\nTrafficMonitor --> CheckoutProcess\nCheckoutProcess --> PaymentDecision\nPaymentDecision -- Yes --> SendConfirmation\nPaymentDecision -- No --> HandleFailure\nSendConfirmation --> OrderDB\nHandleFailure --> CheckoutProcess\n\nOpenSale --> CustomerDB\nOrderDB --> Reporting\nCustomerDB --> Reporting\n\nReporting[Generate performance reports]\nReporting --> End\nEnd --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Black Friday Campaign Initiation])\n    B[Define sales objectives and revenue targets]\n    C[Set KPIs]\n    D[Analyze last year performance data]\n    E[(Sales Data Warehouse)]\n    F[Identify high demand products]\n    G{Is inventory sufficient?}\n    H[Replenish stock with suppliers]\n    I[Approve product list]\n    J[/Upload promotional pricing sheet/]\n    K[Update pricing engine]\n    L[(Product Catalog DB)]\n    M[[Configure discount rules engine]]\n    N[Design marketing creatives and banners]\n    O[/Publish campaign assets to website/]\n    P[Schedule email campaigns]\n    Q[Launch paid ads]\n    R{Are systems load tested?}\n    S[[Execute performance testing suite]]\n    T{Test results acceptable?}\n    U[Optimize infrastructure scaling]\n    V[(Server Monitoring Logs)]\n    W([ ])\n    X[Open sale to customers]\n    Y{Customer places order?}\n    Z[/Capture order details/]\n    AA[(Order Management DB)]\n    AB{Payment authorized?}\n    AC[/Send payment request to gateway/]\n    AD[Confirm order and generate invoice]\n    AE[Notify warehouse for fulfillment]\n    AF[[Pack and ship process]]\n    AG[/Send shipping confirmation email/]\n    AH{Return or refund requested?}\n    AI[Process refund transaction]\n    AJ[Update financial records]\n    AK([Black Friday Sale Closed])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G -- No --> H\n    G -- Yes --> I\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> S\n    R -- Yes --> X\n    S --> T\n    T -- Fail --> U\n    T -- Pass --> X\n    U --> V\n    V --> R\n    X --> Y\n    Y -- Yes --> Z\n    Y -- No --> W\n    Z --> AA\n    AA --> AC\n    AC --> AB\n    AB -- Authorized --> AD\n    AB -- Declined --> Y\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH -- Yes --> AI\n    AH -- No --> AJ\n    AI --> AJ\n    AJ --> AK",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Black Friday Campaign Trigger])\nB[(Customer Database)]\nC[(Product Catalog DB)]\nD[(Order Database)]\nE[(Analytics Warehouse)]\nZ([Sale Closed])\nY([ ])\n\nA -->|Initiate campaign| F\nZ --> Y\n\nsubgraph Strategic_Planning_Phase\nF[Define campaign objectives and revenue targets]\nG[Analyze previous year performance]\nH[/Collect market trends and demand signals/]\nI{Are inventory levels sufficient?}\nJ[Increase procurement quantities]\nK[Approve promotional budget]\nL[[Legal and compliance review]]\nM[Finalize discount strategy]\nend\n\nsubgraph Marketing_and_Promotion\nN[Design email and social creatives]\nO[/Upload campaign assets to platform/]\nP{Segment customers?}\nQ[Create targeted customer segments]\nR[Schedule email campaigns]\nS[Launch paid advertisements]\nT[[Influencer partnership activation]]\nU[Publish website banners]\nend\n\nsubgraph Sales_and_Order_Execution\nV([Customer visits website])\nW{Product in stock?}\nX[Add item to cart]\nAA{Checkout successful?}\nAB[/Process payment gateway/]\nAC[Generate order confirmation]\nAD[(Reserve inventory)]\nAE[[Fraud detection check]]\nAF[Send confirmation email]\nAG[Arrange shipping and fulfillment]\nAH{Delivery completed?}\nAI[Initiate return workflow]\nend\n\n%% Strategic Flow\nF --> G\nG --> H\nH --> I\nI -- No --> J\nI -- Yes --> K\nJ --> K\nK --> L\nL -- Approved --> M\nM --> N\n\n%% Marketing Flow\nN --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nQ --> R\nR --> S\nS --> T\nT --> U\nU -->|Campaign live| V\n\n%% Sales Flow\nV --> W\nW -- Yes --> X\nW -- No --> U\nX --> AA\nAA -- No --> X\nAA -- Yes --> AB\nAB --> AE\nAE -- Clear --> AC\nAE -- Flagged --> AA\nAC --> AD\nAD --> D\nAC --> AF\nAF --> AG\nAG --> AH\nAH -- Yes --> Z\nAH -- No --> AI\nAI --> D\n\n%% Data Connections\nV -->|Retrieve customer data| B\nW -->|Check availability| C\nAC -->|Store order record| D\nD -->|Sync sales data| E\nS -->|Send performance metrics| E",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Black Friday Campaign Starts])\nB([ ])\nC[Define campaign objectives and revenue targets]\nD[Set KPIs]\nE[Analyze last year's performance data]\nF[(Sales Data Warehouse)]\nG[Forecast demand by category]\nH{Is forecast aligned with targets?}\nI[Adjust revenue expectations]\nJ[Approve sales forecast]\nK[Negotiate supplier discounts]\nL[[Vendor Negotiation Process]]\nM{Are supplier terms approved?}\nN[Revise supplier agreements]\nO[Lock supplier contracts]\nP[Plan inventory allocation]\nQ[(Inventory Database)]\nR{Is inventory sufficient?}\nS[Trigger replenishment orders]\nT[/Send purchase orders/]\nU[Confirm inbound shipments]\nV[Prepare warehouse capacity]\nW[[Warehouse Preparation Checklist]]\nX[Configure ecommerce platform promotions]\nY[Set discount rules]\nZ{Are discount rules validated?}\nAA[Fix pricing configuration]\nAB[Activate promo engine]\nAC[Design marketing creatives]\nAD[/Publish email and social campaigns/]\nAE{Is approval received from marketing head?}\nAF[Revise campaign materials]\nAG[Schedule campaign launch]\nAH([Go Live])\nAI[/Customers place orders/]\nAJ{Is website performance stable?}\nAK[Scale cloud infrastructure]\nAL[(Order Management System)]\nAM[Process incoming orders]\nAN{Payment authorized?}\nAO[/Send payment failure notification/]\nAP[Confirm order and send receipt]\nAQ[Allocate stock to order]\nAR{Stock available?}\nAS[Notify out of stock and refund]\nAT[Generate picking list]\nAU[[Fulfillment Operations]]\nAV[Pack items]\nAW[/Dispatch shipment with carrier/]\nAX[/Send tracking details to customer/]\nAY{Delivery confirmed?}\nAZ[Handle delivery exceptions]\nBA[Collect customer feedback]\nBB[(Customer Feedback Database)]\nBC[Analyze campaign performance]\nBD{Did campaign meet revenue target?}\nBE[Document lessons learned]\nBF([Black Friday Campaign Closed])\n\nA --> B\nB --> C\nC --> D\nC --> E\nE --> F\nF --> G\nG --> H\nH -- No --> I\nH -- Yes --> J\nI --> J\nJ --> K\nK --> L\nL --> M\nM -- No --> N\nM -- Yes --> O\nN --> K\nO --> P\nP --> Q\nQ --> R\nR -- No --> S\nR -- Yes --> V\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ -- No --> AA\nZ -- Yes --> AB\nAA --> Y\nAB --> AC\nAC --> AE\nAE -- No --> AF\nAE -- Yes --> AG\nAF --> AC\nAG --> AD\nAD --> AH\nAH --> AI\nAI --> AJ\nAJ -- No --> AK\nAJ -- Yes --> AL\nAK --> AL\nAL --> AM\nAM --> AN\nAN -- No --> AO\nAN -- Yes --> AP\nAP --> AQ\nAQ --> AR\nAR -- No --> AS\nAR -- Yes --> AT\nAS --> BB\nAT --> AU\nAU --> AV\nAV --> AW\nAW --> AX\nAX --> AY\nAY -- No --> AZ\nAY -- Yes --> BA\nAZ --> BA\nBA --> BB\nBB --> BC\nBC --> BD\nBD -- No --> BE\nBD -- Yes --> BE\nBE --> BF",
+      "validation": {
+        "ok": true,
+        "nodes": 58,
+        "edges": 66,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% مستقل nodes خارج subgraphs\nSTART([Black Friday Campaign Triggered])\nEND([Sale Closed Successfully])\nABORT([Campaign Aborted])\nGLOBALDB[(Central Commerce Database)]\nANALYTICS[(Analytics Warehouse)]\nPAYMENTGW[(Payment Gateway)]\nSHIPAPI[(Shipping Provider API)]\nEMPTY([ ])\n\nSTART --> PL1\nEND --> ANALYTICS\nABORT --> ANALYTICS\nGLOBALDB --> INV1\nPAYMENTGW --> PAY6\nSHIPAPI --> FUL3\n\nsubgraph Planning Phase\nPL1[Define revenue targets and KPIs]\nPL2[Analyze last year performance]\nPL3[/Collect market trends data/]\nPL4{Are targets realistic?}\nPL5[Adjust pricing strategy]\nPL6[Approve promotional calendar]\nPL7[[Coordinate cross functional teams]]\nPL8[Lock campaign scope]\nPL1 --> PL2\nPL2 --> PL3\nPL3 --> PL4\nPL4 -- No --> PL5\nPL5 --> PL4\nPL4 -- Yes --> PL6\nPL6 --> PL7\nPL7 --> PL8\nend\n\nsubgraph Marketing and Traffic Generation\nM1[Segment customer database]\nM2[/Export email lists/]\nM3[Design ad creatives]\nM4{Creative approved?}\nM5[Revise messaging]\nM6[[Launch email campaigns]]\nM7[[Activate paid ads]]\nM8[Schedule social media posts]\nM9{Traffic spike detected?}\nM1 --> M2\nM2 --> M3\nM3 --> M4\nM4 -- No --> M5\nM5 --> M3\nM4 -- Yes --> M6\nM6 --> M7\nM7 --> M8\nM8 --> M9\nend\n\nsubgraph Website and Inventory Preparation\nINV1[Update product catalog]\nINV2[Sync warehouse quantities]\nINV3[(Inventory Database)]\nINV4{Stock sufficient?}\nINV5[Trigger urgent replenishment]\nWEB1[[Load testing routine]]\nWEB2{Site stable under load?}\nWEB3[Scale cloud infrastructure]\nWEB4[Enable countdown banners]\nINV1 --> INV2\nINV2 --> INV3\nINV3 --> INV4\nINV4 -- No --> INV5\nINV5 --> INV4\nINV4 -- Yes --> WEB1\nWEB1 --> WEB2\nWEB2 -- No --> WEB3\nWEB3 --> WEB2\nWEB2 -- Yes --> WEB4\nend\n\nsubgraph Order Processing and Fulfillment\nORD1[/Customer places order/]\nORD2{Payment authorized?}\nPAY6[[Process payment request]]\nORD3[Generate order confirmation]\nORD4[(Order Database)]\nFUL1[Allocate inventory]\nFUL2{Item available?}\nFUL3[[Create shipping label]]\nFUL4[/Send tracking email/]\nFUL5[Close order]\nORD1 --> ORD2\nORD2 -- Yes --> PAY6\nORD2 -- No --> EMPTY\nPAY6 -- Success --> ORD3\nPAY6 -- Failure --> ORD2\nORD3 --> ORD4\nORD4 --> FUL1\nFUL1 --> FUL2\nFUL2 -- No --> INV5\nFUL2 -- Yes --> FUL3\nFUL3 --> FUL4\nFUL4 --> FUL5\nend\n\nsubgraph Monitoring and Optimization\nMON1[Track real time sales]\nMON2[/Collect conversion metrics/]\nMON3{Conversion rate dropping?}\nMON4[Adjust homepage offers]\nMON5[Increase ad budget]\nMON6[[Fraud detection check]]\nMON7{Fraud detected?}\nMON8[Block suspicious transaction]\nMON1 --> MON2\nMON2 --> MON3\nMON3 -- Yes --> MON4\nMON4 --> MON5\nMON3 -- No --> MON6\nMON6 --> MON7\nMON7 -- Yes --> MON8\nMON7 -- No --> MON1\nend\n\nPL8 --> M1\nPL8 --> INV1\nM9 -- Yes --> MON1\nM9 -- No --> MON1\nWEB4 --> ORD1\nFUL5 --> MON1\nMON5 --> END\nMON8 --> ABORT",
+      "validation": {
+        "ok": true,
+        "nodes": 52,
+        "edges": 61,
+        "subgraphs": 5,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

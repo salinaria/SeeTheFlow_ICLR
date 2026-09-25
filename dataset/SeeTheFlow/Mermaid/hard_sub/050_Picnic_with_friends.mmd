@@ -1,0 +1,124 @@
+flowchart TD
+
+Start([Friends propose a picnic plan])
+Idea[/Share picnic idea in group chat/]
+Interest{Is everyone interested?}
+AltPlan[Suggest alternative activity]
+EndCancel([Plan canceled])
+Empty1([ ])
+
+WeatherAPI[(Weather Service)]
+CheckWeather[/Check weather forecast/]
+WeatherGood{Is the weather suitable?}
+Reschedule[Select a new date]
+ConfirmDate[Confirm final date]
+Empty2([ ])
+
+BudgetDB[(Shared Budget Sheet)]
+DiscussBudget[/Discuss budget and contributions/]
+BudgetOK{Is budget agreed?}
+AdjustPlan[Adjust food and activity scope]
+
+subgraph Planning and Coordination
+    GuestList[Create guest list]
+    SendInvites[/Send invitations/]
+    RSVP{Did guests confirm?}
+    Reminder[Send reminder message]
+    FinalHeadcount[Confirm final headcount]
+    ChooseLocation[Select picnic location]
+    PermitCheck{Is a permit required?}
+    ApplyPermit[[Submit park permit application]]
+    PermitApproved{Permit approved?}
+    ChooseBackup[Choose backup location]
+    ActivityPlan[Plan games and activities]
+    AssignRoles[Assign responsibilities]
+    TaskBoard[(Task Tracker)]
+end
+
+subgraph Preparation and Packing
+    ShoppingList[Prepare shopping list]
+    BuyFood[/Purchase food and drinks/]
+    DietaryCheck{Any dietary restrictions?}
+    SpecialItems[Add special dietary items]
+    PackFood[Pack food safely]
+    PackGear[Pack blankets and equipment]
+    CoolerPrep[[Prepare coolers with ice]]
+    TransportPlan[Arrange transportation]
+    Carpool{Is carpool organized?}
+    FuelCheck[/Check fuel and vehicle condition/]
+end
+
+subgraph Picnic Day Execution
+    ArrivePark[Arrive at location]
+    SetupArea[Set up blankets and tables]
+    FoodSafety{Food stored safely?}
+    ServeFood[Serve meals and snacks]
+    PlayGames[Run planned activities]
+    FreeTime[Relax and socialize]
+    CleanUp[Clean the area thoroughly]
+    WasteSort[/Separate trash and recyclables/]
+    LeaveSite[Leave the park]
+end
+
+Feedback[/Collect feedback from friends/]
+PhotoShare[/Share photos in group chat/]
+End([Picnic successfully completed])
+
+Start --> Idea
+Idea --> Interest
+Interest -- No --> AltPlan
+AltPlan --> EndCancel
+Interest -- Yes --> CheckWeather
+CheckWeather --> WeatherAPI
+WeatherAPI --> WeatherGood
+WeatherGood -- No --> Reschedule
+Reschedule --> ConfirmDate
+WeatherGood -- Yes --> ConfirmDate
+ConfirmDate --> Empty1
+Empty1 --> DiscussBudget
+DiscussBudget --> BudgetDB
+BudgetDB --> BudgetOK
+BudgetOK -- No --> AdjustPlan
+AdjustPlan --> DiscussBudget
+BudgetOK -- Yes --> GuestList
+GuestList --> SendInvites
+SendInvites --> RSVP
+RSVP -- No --> Reminder
+Reminder --> RSVP
+RSVP -- Yes --> FinalHeadcount
+FinalHeadcount --> ChooseLocation
+ChooseLocation --> PermitCheck
+PermitCheck -- Yes --> ApplyPermit
+ApplyPermit --> PermitApproved
+PermitApproved -- No --> ChooseBackup
+PermitApproved -- Yes --> ActivityPlan
+ChooseBackup --> ActivityPlan
+PermitCheck -- No --> ActivityPlan
+ActivityPlan --> AssignRoles
+AssignRoles --> TaskBoard
+TaskBoard --> ShoppingList
+ShoppingList --> DietaryCheck
+DietaryCheck -- Yes --> SpecialItems
+SpecialItems --> BuyFood
+DietaryCheck -- No --> BuyFood
+BuyFood --> PackFood
+PackFood --> CoolerPrep
+CoolerPrep --> PackGear
+PackGear --> TransportPlan
+TransportPlan --> Carpool
+Carpool -- No --> FuelCheck
+FuelCheck --> ArrivePark
+Carpool -- Yes --> ArrivePark
+ArrivePark --> SetupArea
+SetupArea --> FoodSafety
+FoodSafety -- No --> CoolerPrep
+FoodSafety -- Yes --> ServeFood
+ServeFood --> PlayGames
+PlayGames --> FreeTime
+FreeTime --> CleanUp
+CleanUp --> WasteSort
+WasteSort --> LeaveSite
+LeaveSite --> Empty2
+Empty2 --> PhotoShare
+PhotoShare --> Feedback
+Feedback --> End

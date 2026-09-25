@@ -1,0 +1,107 @@
+flowchart TD
+
+Start([Overtime Need Identified])
+Trigger[/Project deadline approaching/]
+PolicyDB[(Overtime Policy Database)]
+PayrollDB[(Payroll System)]
+TimeDB[(Time Tracking Database)]
+End([Overtime Process Closed])
+Archive([ ])
+
+Start --> Trigger
+Trigger -- Check policy --> PolicyDB
+PolicyDB --> A1
+
+subgraph Request_and_Approval [Request and Approval Phase]
+A1[Employee reviews workload and capacity]
+A2{Is overtime necessary?}
+A3[Discuss need with direct manager]
+A4[/Submit overtime request form/]
+A5{Manager approves request?}
+A6[Provide business justification]
+A7[Revise request details]
+A8[Reject overtime request]
+A9[[Escalate approval to senior manager]]
+A10{Senior manager approves?}
+A11[Final approval granted]
+A12[Notify employee of rejection]
+
+A1 --> A2
+A2 -- No --> A8
+A2 -- Yes --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A7
+A7 --> A6
+A6 --> A5
+A5 -- Yes --> A11
+A5 -- Escalate --> A9
+A9 --> A10
+A10 -- Approved --> A11
+A10 -- Denied --> A12
+A8 --> A12
+end
+
+subgraph Preparation_and_Execution [Preparation and Execution Phase]
+B1[Schedule overtime hours]
+B2[/Update shared team calendar/]
+B3{Resources available?}
+B4[Allocate tools and system access]
+B5[Resolve resource conflicts]
+B6[[Perform assigned overtime tasks]]
+B7[/Log hours in time tracking system/]
+B8{Issues encountered?}
+B9[Report issue to manager]
+B10[Apply corrective action]
+B11[Continue task execution]
+B12[Complete assigned work]
+
+A11 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B5
+B5 --> B3
+B3 -- Yes --> B4
+B4 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B9 --> B10
+B10 --> B11
+B11 --> B6
+B8 -- No --> B12
+end
+
+subgraph Compensation_and_Review [Compensation and Review Phase]
+C1[/Submit overtime hours for approval/]
+C2{Timesheet approved?}
+C3[Manager reviews logged hours]
+C4[Request correction from employee]
+C5[Approve timesheet]
+C6[[Calculate overtime pay]]
+C7[/Process payroll adjustment/]
+C8{Compliance check required?}
+C9[Conduct compliance audit]
+C10[Record overtime metrics]
+C11[Generate management report]
+C12[Store records for audit trail]
+
+B12 --> C1
+C1 --> C3
+C3 --> C2
+C2 -- No --> C4
+C4 --> C1
+C2 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 --> PayrollDB
+PayrollDB --> C8
+C8 -- Yes --> C9
+C8 -- No --> C10
+C9 --> C10
+C10 --> C11
+C11 --> C12
+C12 --> TimeDB
+TimeDB --> End
+C12 --> Archive
+A12 --> End

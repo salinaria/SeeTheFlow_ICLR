@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+ApplicationDB[(ApplicationDB)]
+TalentPool[(TalentPool)]
+EndSuccess([EndSuccess])
+EndReject([EndReject])
+EmptyNode([EmptyNode])
+
+Start --> ApplicationDB
+ApplicationDB -- Application selected --> HRScreen
+ApplicationDB -- Not shortlisted --> EndReject
+
+subgraph Preparation Phase
+HRScreen[HRScreen]
+Eligibility{Eligibility}
+ScheduleInterview[/ScheduleInterview/]
+PanelAssign[[PanelAssign]]
+CalendarSync[CalendarSync]
+HRScreen --> Eligibility
+Eligibility -- Yes --> ScheduleInterview
+Eligibility -- No --> EndReject
+ScheduleInterview --> PanelAssign
+PanelAssign --> CalendarSync
+end
+
+CalendarSync --> InterviewStart
+
+subgraph Interview Phase
+InterviewStart([InterviewStart])
+IntroStep[IntroStep]
+BehavioralQuestions[BehavioralQuestions]
+TechnicalAssessment[[TechnicalAssessment]]
+CandidateQuestions[/CandidateQuestions/]
+EvaluationForm[/EvaluationForm/]
+InterviewStart --> IntroStep
+IntroStep --> BehavioralQuestions
+BehavioralQuestions --> TechnicalAssessment
+TechnicalAssessment --> CandidateQuestions
+CandidateQuestions --> EvaluationForm
+end
+
+EvaluationForm --> HiringDecision
+
+subgraph Decision Phase
+HiringDecision{HiringDecision}
+ReferenceCheck[[ReferenceCheck]]
+OfferApproval{OfferApproval}
+PrepareOffer[/PrepareOffer/]
+SendOffer[/SendOffer/]
+HiringDecision -- Yes --> ReferenceCheck
+HiringDecision -- No --> TalentPool
+ReferenceCheck -- Positive --> OfferApproval
+ReferenceCheck -- Negative --> EndReject
+OfferApproval -- Approved --> PrepareOffer
+OfferApproval -- Rejected --> EndReject
+PrepareOffer --> SendOffer
+end
+
+SendOffer --> OfferResponse{OfferResponse}
+OfferResponse -- Yes --> EndSuccess
+OfferResponse -- No --> TalentPool
+TalentPool --> EmptyNode
+EmptyNode --> EndReject

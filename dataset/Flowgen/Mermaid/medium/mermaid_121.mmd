@@ -1,0 +1,57 @@
+graph TD
+    N0([start])
+    N1(Wind Speed and Direction)
+    N2[Meteorological Station Maintenance]
+    N3(Pollution Dispersion Modeling)
+    N4(Atmospheric Sounding)
+    N5[Atmospheric Data Collection]
+    N6(Air Quality Forecasting)
+    N7([end])
+    S0(( ))
+    M0(( ))
+    subgraph Severe Weather Warning
+        nest0_0[[Marine Weather Forecast]]
+        nest0_1[Temperature Monitoring]
+        nest0_2[Drought Monitoring]
+    end
+    N0 --> |no| N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> |no| N4
+    N4 --> |no| N5
+    N5 --> N6
+    N6 -.-> N7
+    nest0_0 --> nest0_1
+    nest0_1 --> nest0_2
+    N3 -.-> nest0_0
+    nest0_2 --> |yes| N6
+    N1 --> S0
+    S0 -.-> N5
+    S0 -.-> N4
+    S0 -.-> |no| N6
+    N3 -.-> M0
+    N4 --> M0
+    N1 -.-> M0
+    M0 -.-> N7
+    style S0 fill:#EDE7F6,stroke:#9575CD
+    style M0 fill:#E8EAF6,stroke:#5C6BC0
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#9575CD,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#9575CD,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#2196F3,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#2196F3,stroke-width:2px,fill:none;

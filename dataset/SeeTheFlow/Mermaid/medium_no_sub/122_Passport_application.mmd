@@ -1,0 +1,79 @@
+flowchart TD
+
+A([Start Passport Application])
+B[Access official passport portal]
+C[/Create user account/]
+D{Existing account?}
+E[Log into secure account]
+F[/Enter personal information/]
+G[/Provide citizenship details/]
+H{Eligible for passport?}
+I[Display ineligibility notice]
+J([End Application])
+K[/Upload identification documents/]
+L[/Upload passport photo/]
+M{Documents complete?}
+N[Request missing information]
+O[[Validate documents]]
+P{Verification successful?}
+Q[Schedule biometric appointment]
+R[/Select appointment date and location/]
+S[Attend biometric appointment]
+T[/Capture fingerprints and photo/]
+U[(Application database)]
+V[[Conduct background check]]
+W{Background clear?}
+X[Calculate application fee]
+Y[/Process payment/]
+Z{Payment approved?}
+AA[Issue payment receipt]
+AB[(Payment records database)]
+AC[[Produce passport booklet]]
+AD[/Notify applicant of status/]
+AE{Delivery method selected?}
+AF[Mail passport to applicant]
+AG[Collect passport in person]
+AH([Application Closed])
+AI([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+E --> F
+F --> G
+G --> H
+H -- No --> I
+I --> J
+H -- Yes --> K
+K --> L
+L --> M
+M -- No --> N
+N --> K
+M -- Yes --> O
+O --> P
+P -- Error --> N
+P -- Success --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V --> W
+W -- No --> I
+W -- Yes --> X
+X --> Y
+Y --> Z
+Z -- No --> Y
+Z -- Yes --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- Mail --> AF
+AE -- Pickup --> AG
+AF --> AH
+AG --> AH
+J --> AI
+AH --> AI

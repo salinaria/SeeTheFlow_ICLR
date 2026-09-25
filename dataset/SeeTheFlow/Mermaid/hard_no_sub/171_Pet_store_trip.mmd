@@ -1,0 +1,111 @@
+flowchart TD
+
+Start([Start pet store trip])
+CheckSupplies[Inspect pet supplies at home]
+NeedFood{Food running low?}
+NeedToys{Toys damaged or missing?}
+NeedMedication{Medication refill needed?}
+CreateList[Create detailed shopping list]
+ReviewBudget[Review monthly pet budget]
+BudgetOK{Is budget sufficient?}
+AdjustList[Adjust quantities to fit budget]
+SetBudget[Set spending limit]
+GrabWallet[Collect wallet and loyalty cards]
+CheckCash[/Check available cash/]
+EnoughCash{Enough cash available?}
+WithdrawCash[Withdraw additional cash]
+BankDB[(Bank account records)]
+PackBags[Bring reusable shopping bags]
+TravelStore[Drive to pet store]
+ArriveStore([Arrive at store])
+GetCart[Take shopping cart]
+NavigateAisles[Locate relevant aisles]
+FindFood[Select preferred pet food brand]
+FoodInStock{Food in stock?}
+AskStaff[Request assistance from staff]
+StaffAssist[[Employee inventory check]]
+AddFoodCart[Place food in cart]
+FindToys[Browse toy section]
+ComparePrices[/Compare prices and features/]
+ChooseToy[Select suitable toy]
+AddToyCart[Add toy to cart]
+VisitPharmacy[Go to in-store pharmacy]
+PrescriptionRequired{Prescription required?}
+VerifyPrescription[[Validate prescription details]]
+VetDB[(Veterinary records)]
+AddMedicationCart[Add medication to cart]
+ReviewCart[Review cart contents carefully]
+ApplyCoupons[/Scan discount coupons/]
+CouponValid{Coupons valid?}
+UpdateTotal[Recalculate total amount]
+CheckoutQueue[Join checkout line]
+WaitTurn[Wait for cashier availability]
+PaymentProcess[[Process payment transaction]]
+PaymentApproved{Payment approved?}
+PrintReceipt[/Print sales receipt/]
+SaveReceipt[Store receipt safely]
+ExitStore([Leave the store])
+TravelHome[Return home]
+UnloadItems[Unload purchased items]
+StoreItems[Organize items in storage]
+End([Pet store trip completed])
+EmptyEnd([ ])
+
+Start --> CheckSupplies
+CheckSupplies --> NeedFood
+NeedFood -- Yes --> CreateList
+NeedFood -- No --> NeedToys
+NeedToys -- Yes --> CreateList
+NeedToys -- No --> NeedMedication
+NeedMedication -- Yes --> CreateList
+NeedMedication -- No --> ReviewBudget
+CreateList --> ReviewBudget
+ReviewBudget --> BudgetOK
+BudgetOK -- No --> AdjustList
+AdjustList --> SetBudget
+BudgetOK -- Yes --> SetBudget
+SetBudget --> GrabWallet
+GrabWallet --> CheckCash
+CheckCash --> EnoughCash
+EnoughCash -- No --> WithdrawCash
+WithdrawCash --> BankDB
+BankDB --> PackBags
+EnoughCash -- Yes --> PackBags
+PackBags --> TravelStore
+TravelStore --> ArriveStore
+ArriveStore --> GetCart
+GetCart --> NavigateAisles
+NavigateAisles --> FindFood
+FindFood --> FoodInStock
+FoodInStock -- No --> AskStaff
+AskStaff --> StaffAssist
+StaffAssist -- Available --> AddFoodCart
+FoodInStock -- Yes --> AddFoodCart
+AddFoodCart --> FindToys
+FindToys --> ComparePrices
+ComparePrices --> ChooseToy
+ChooseToy --> AddToyCart
+AddToyCart --> VisitPharmacy
+VisitPharmacy --> PrescriptionRequired
+PrescriptionRequired -- Yes --> VerifyPrescription
+VerifyPrescription --> VetDB
+VetDB --> AddMedicationCart
+PrescriptionRequired -- No --> AddMedicationCart
+AddMedicationCart --> ReviewCart
+ReviewCart --> ApplyCoupons
+ApplyCoupons --> CouponValid
+CouponValid -- Invalid --> UpdateTotal
+CouponValid -- Valid --> UpdateTotal
+UpdateTotal --> CheckoutQueue
+CheckoutQueue --> WaitTurn
+WaitTurn --> PaymentProcess
+PaymentProcess --> PaymentApproved
+PaymentApproved -- No --> PaymentProcess
+PaymentApproved -- Yes --> PrintReceipt
+PrintReceipt --> SaveReceipt
+SaveReceipt --> ExitStore
+ExitStore --> TravelHome
+TravelHome --> UnloadItems
+UnloadItems --> StoreItems
+StoreItems --> End
+End --> EmptyEnd

@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty1([Empty1])
+
+DBStudents[(DBStudents)]
+DBPayments[(DBPayments)]
+
+Start --> Empty1
+Empty1 --> CheckSchedule{CheckSchedule}
+CheckSchedule -- Yes --> Reception
+CheckSchedule -- No --> End
+
+Reception[/Reception/]
+Reception --> VerifyMembership{VerifyMembership}
+
+VerifyMembership -- No --> Registration
+VerifyMembership -- Yes --> UniformCheck
+
+Registration[[Registration]]
+Registration --> DBStudents
+Registration --> PaymentProcess
+
+PaymentProcess[/PaymentProcess/]
+PaymentProcess --> DBPayments
+PaymentProcess -- Confirmed --> UniformCheck
+PaymentProcess -- Failed --> End
+
+subgraph Preparation Phase
+UniformCheck[UniformCheck]
+UniformCheck --> ReadyDecision{ReadyDecision}
+ReadyDecision -- No --> ProvideGuidance[ProvideGuidance]
+ProvideGuidance --> WarmUp
+ReadyDecision -- Yes --> WarmUp[WarmUp]
+WarmUp --> Stretching[Stretching]
+Stretching --> Empty2([Empty2])
+end
+
+Empty2 --> BasicsTraining
+
+subgraph Training Session
+BasicsTraining[BasicsTraining]
+BasicsTraining --> SkillLevel{SkillLevel}
+SkillLevel -- Beginner --> Kihon[Kihon]
+SkillLevel -- Advanced --> Kata[Kata]
+Kihon --> SparringPrep
+Kata --> SparringPrep
+SparringPrep[SparringPrep]
+SparringPrep --> Kumite[Kumite]
+Kumite --> InstructorFeedback[[InstructorFeedback]]
+InstructorFeedback --> ProgressUpdate[/ProgressUpdate/]
+ProgressUpdate --> DBStudents
+end
+
+subgraph Closing Activities
+CoolDown[CoolDown]
+CoolDown --> Meditation[Meditation]
+Meditation --> Announcements[/Announcements/]
+Announcements --> CleanDojo[CleanDojo]
+end
+
+BasicsTraining --> CoolDown
+CleanDojo --> VerifyNextClass{VerifyNextClass}
+VerifyNextClass -- Yes --> End
+VerifyNextClass -- No --> End

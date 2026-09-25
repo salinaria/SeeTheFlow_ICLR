@@ -1,0 +1,33 @@
+flowchart TD
+    A(["Is the game Buzzer Beater?"]) --> B["Earn 10+ stars"]
+    B --> C{"Earn between 5-65 stars"}
+    C -->|"No"| D1[/"Earn between 5-111 stars"/]
+    C -->|"Yes"| E{"Save up stars for new items"}
+    D1 --> F(["Is the game Type Boo?"])
+    E -->|"No"| D2[/"Earn the same number of stars as the number of fish caught"/]
+    E -->|"Yes"| G{"Is the game location known?"}
+    D2 --> F
+    G -->|"No"| D3[/"Earn between 5-60 stars"/]
+    G -->|"Yes"| H{"Determine the location of the games"}
+    D3 --> F
+    H -->|"No"| D4[/"Are there items available to sell?"/]
+    H -->|"Yes"| I{"Is the game Bubble Bug?"}
+    D4 --> F
+    I -->|"No"| D5[/"Is the user a non-member?"/]
+    I -->|"Yes"| J{"Premium members save up stars for monthly items"}
+    D5 --> F
+    J -->|"No"| D6[/"Earn more than 100,000 stars by selling items"/]
+    J -->|"Yes"| K["Go to the game's location"]
+    D6 --> F
+    K --> L{"Is the game Bobo Fish?"}
+    L -->|"No"| M["Is the game Boxy?"]
+    L -->|"Yes"| N[/"Identify the game to play"/]
+    M --> O["Look on the map for the game's location"]
+    N --> O
+    O --> P{"Is the game Candy Swap?"}
+    P -->|"No"| F
+    P -->|"Yes"| Q["Earn between 5-85 stars"]
+    Q --> R{"End"}
+    R -->|"No"| S[/"Start"/]
+    R -->|"Yes"| F
+    S --> F

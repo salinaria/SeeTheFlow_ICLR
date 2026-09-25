@@ -1,0 +1,97 @@
+flowchart TD
+
+A([Start Sink Repair]) 
+B([ ]) 
+C[Notice water leaking or draining slowly]
+D{Is there active water leakage?}
+E[Turn off water supply valves]
+F[Continue using sink carefully]
+G[/Collect initial observations/]
+H[(Maintenance Log)]
+I[Document issue details in log]
+J{Is drain clogged?}
+K[Clear visible debris from drain opening]
+L[[Use Plunger Procedure]]
+M{Did plunging restore flow?}
+N[Remove P-trap under sink]
+O[/Place bucket under trap/]
+P[Clean trap thoroughly]
+Q{Is blockage removed?}
+R[Reinstall P-trap securely]
+S{Is there still leakage?}
+T[Inspect faucet connections]
+U[Check supply lines]
+V{Are fittings loose?}
+W[Tighten fittings with wrench]
+X{Are washers worn out?}
+Y[Replace worn washers]
+Z[[Apply Plumber Tape]]
+AA{Leak resolved?}
+AB[Inspect sink basin for cracks]
+AC{Is basin damaged?}
+AD[Seal minor cracks with epoxy]
+AE[Recommend sink replacement]
+AF[/Test water flow/]
+AG{Is drainage normal?}
+AH[Run water for several minutes]
+AI[(Tool Inventory)]
+AJ[/Verify required tools available/]
+AK{Are tools missing?}
+AL[Acquire necessary tools]
+AM([ ])
+AN[Clean work area thoroughly]
+AO[Update maintenance record]
+AP([Repair Completed])
+
+A --> B
+B --> C
+C -->|Issue identified| G
+G --> H
+H --> I
+I --> D
+D -->|Yes| E
+D -->|No| F
+E --> J
+F --> J
+J -->|Yes| K
+J -->|No| S
+K --> L
+L --> M
+M -->|Yes| AF
+M -->|No| N
+N --> O
+O --> P
+P --> Q
+Q -->|Yes| R
+Q -->|No| L
+R --> S
+S -->|Yes| T
+S -->|No| AF
+T --> U
+U --> V
+V -->|Yes| W
+V -->|No| X
+W --> X
+X -->|Yes| Y
+X -->|No| Z
+Y --> Z
+Z --> AA
+AA -->|Yes| AF
+AA -->|No| AB
+AB --> AC
+AC -->|Yes| AD
+AC -->|No| AE
+AD --> AF
+AE --> AM
+AF --> AG
+AG -->|Yes| AH
+AG -->|No| J
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -->|Yes| AL
+AK -->|No| AN
+AL --> AN
+AN --> AO
+AO --> AP
+AM --> AO

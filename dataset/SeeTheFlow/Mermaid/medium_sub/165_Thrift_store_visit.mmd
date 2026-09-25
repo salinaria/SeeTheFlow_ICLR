@@ -1,0 +1,99 @@
+flowchart TD
+
+Start([Start thrift store visit])
+End([End visit])
+ExitEmpty([ ])
+InventoryDB[(Inventory Records)]
+LoyaltyDB[(Customer Loyalty Database)]
+
+Start --> PlanTrip
+PlanTrip[Plan thrift store trip and set budget]
+PlanTrip --> TravelStore
+TravelStore[Travel to thrift store location]
+TravelStore --> EnterStore
+EnterStore([Enter store])
+
+EnterStore --> BrowseStart
+
+subgraph Browsing Phase
+BrowseStart[Begin browsing sections]
+GetCart[/Pick up cart or basket/]
+BrowseStart --> GetCart
+GetCart --> SectionDecision
+SectionDecision{Looking for specific item?}
+SectionDecision -- Yes --> GoToSection
+SectionDecision -- No --> ExploreRandom
+GoToSection[Go to targeted section]
+ExploreRandom[Explore various aisles]
+GoToSection --> InspectItem
+ExploreRandom --> InspectItem
+InspectItem[Inspect item condition and price]
+InspectItem --> CheckFit
+CheckFit{Needs fitting?}
+CheckFit -- Yes --> FittingRoom
+CheckFit -- No --> EvaluatePrice
+FittingRoom[[Use fitting room]]
+FittingRoom --> EvaluatePrice
+EvaluatePrice{Price acceptable?}
+EvaluatePrice -- Yes --> AddToCart
+EvaluatePrice -- No --> ReturnItem
+AddToCart[Add item to cart]
+ReturnItem[Return item to rack]
+AddToCart --> ContinueBrowse
+ReturnItem --> ContinueBrowse
+ContinueBrowse{Continue browsing?}
+ContinueBrowse -- Yes --> SectionDecision
+ContinueBrowse -- No --> ProceedCheckout
+end
+
+ProceedCheckout --> CheckoutStart
+
+subgraph Checkout Process
+CheckoutStart[Proceed to checkout counter]
+QueueDecision{Is there a queue?}
+CheckoutStart --> QueueDecision
+QueueDecision -- Yes --> WaitLine
+QueueDecision -- No --> GreetCashier
+WaitLine[Wait in line]
+WaitLine --> GreetCashier
+GreetCashier[Cashier greets customer]
+ScanItems[/Scan selected items/]
+GreetCashier --> ScanItems
+ScanItems --> UpdateInventory
+UpdateInventory[[Update inventory system]]
+UpdateInventory --> InventoryDB
+ApplyDiscount{Eligible for discount?}
+ScanItems --> ApplyDiscount
+ApplyDiscount -- Yes --> ApplyLoyalty
+ApplyDiscount -- No --> PaymentStep
+ApplyLoyalty[[Apply loyalty benefits]]
+ApplyLoyalty --> LoyaltyDB
+ApplyLoyalty --> PaymentStep
+PaymentStep[/Process payment/]
+PaymentStep --> PaymentApproved
+PaymentApproved{Payment approved?}
+PaymentApproved -- No --> RetryPayment
+PaymentApproved -- Yes --> PrintReceipt
+RetryPayment[Retry or change payment method]
+RetryPayment --> PaymentStep
+PrintReceipt[/Print or email receipt/]
+PrintReceipt --> BagItems
+BagItems[Bag purchased items]
+BagItems --> CheckoutComplete
+CheckoutComplete([ ])
+end
+
+CheckoutComplete --> ExitStore
+ProceedCheckout -- Ready --> CheckoutStart
+
+subgraph Post Purchase
+ExitStore[Leave the store]
+ExitStore --> ReviewPurchase
+ReviewPurchase[Review purchases at home]
+ReviewPurchase --> KeepDecision
+KeepDecision{Keep all items?}
+KeepDecision -- Yes --> End
+KeepDecision -- No --> PlanReturn
+PlanReturn[Plan future return visit]
+PlanReturn --> End
+end

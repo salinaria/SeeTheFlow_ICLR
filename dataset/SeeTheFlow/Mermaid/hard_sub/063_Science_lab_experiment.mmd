@@ -1,0 +1,138 @@
+flowchart TD
+
+Start([Experiment Initiated])
+End([Experiment Completed])
+Abort([Experiment Aborted])
+Transition1([ ])
+Transition2([ ])
+
+ResearchDB[(Research Database)]
+InventoryDB[(Inventory System)]
+ResultsDB[(Experimental Results Repository)]
+
+Start --> Transition1
+Transition1 --> RQ
+ResultsDB --> End
+SafetyReview -- Critical issue --> Abort
+DataValidation -- Failed --> Abort
+
+subgraph Planning Phase
+RQ[Define the research question clearly]
+LiteratureReview[Conduct background literature review]
+Hypothesis[Formulate a testable hypothesis]
+Variables[Identify independent and dependent variables]
+RiskAssessment[Perform detailed risk assessment]
+SafetyReview{Are safety risks acceptable?}
+ProtocolDraft[Draft experimental protocol]
+PeerApproval[[Peer protocol review]]
+PlanApproved{Protocol approved?}
+RevisePlan[Revise protocol based on feedback]
+MaterialList[Prepare detailed materials list]
+BudgetCheck{Budget sufficient?}
+FundingRequest[/Submit funding request/]
+FundingApproved{Funding approved?}
+Schedule[Create experiment schedule]
+end
+
+subgraph Preparation Phase
+InventoryCheck[Check material availability]
+StockAvailable{All materials in stock?}
+OrderSupplies[/Order required supplies/]
+ReceiveSupplies[/Receive and inspect supplies/]
+EquipmentSetup[Set up laboratory equipment]
+Calibration[[Calibrate instruments]]
+CalibrationOK{Calibration within tolerance?}
+FixEquipment[Adjust or repair equipment]
+SafetyBriefing[Conduct team safety briefing]
+AssignRoles[Assign team responsibilities]
+end
+
+subgraph Execution Phase
+CollectBaseline[/Record baseline measurements/]
+RunExperiment[Execute experimental procedure]
+MonitorConditions[Monitor environmental conditions]
+DeviationCheck{Any procedural deviations?}
+CorrectProcedure[Apply corrective actions]
+CollectData[/Capture experimental data/]
+RepeatTrial{Additional trials required?}
+StoreSamples[Label and store samples properly]
+end
+
+subgraph Analysis and Reporting Phase
+DataCleaning[Clean and organize raw data]
+DataValidation{Is data complete and consistent?}
+StatAnalysis[[Perform statistical analysis]]
+InterpretResults[Interpret findings against hypothesis]
+HypothesisSupported{Hypothesis supported?}
+DocumentResults[Document detailed observations]
+GenerateReport[[Compile final report]]
+PeerReviewResults[[Independent results review]]
+PublishDecision{Ready for publication?}
+SubmitPublication[/Submit to scientific journal/]
+ArchiveData[/Archive validated datasets/]
+end
+
+RQ --> LiteratureReview
+LiteratureReview --> Hypothesis
+Hypothesis --> Variables
+Variables --> RiskAssessment
+RiskAssessment --> SafetyReview
+SafetyReview -- Yes --> ProtocolDraft
+SafetyReview -- No --> RevisePlan
+ProtocolDraft --> PeerApproval
+PeerApproval --> PlanApproved
+PlanApproved -- No --> RevisePlan
+RevisePlan --> ProtocolDraft
+PlanApproved -- Yes --> MaterialList
+MaterialList --> BudgetCheck
+BudgetCheck -- No --> FundingRequest
+FundingRequest --> FundingApproved
+FundingApproved -- Yes --> Schedule
+FundingApproved -- No --> Abort
+BudgetCheck -- Yes --> Schedule
+
+Schedule --> InventoryCheck
+InventoryCheck --> StockAvailable
+StockAvailable -- No --> OrderSupplies
+OrderSupplies --> ReceiveSupplies
+ReceiveSupplies --> EquipmentSetup
+StockAvailable -- Yes --> EquipmentSetup
+EquipmentSetup --> Calibration
+Calibration --> CalibrationOK
+CalibrationOK -- No --> FixEquipment
+FixEquipment --> Calibration
+CalibrationOK -- Yes --> SafetyBriefing
+SafetyBriefing --> AssignRoles
+
+AssignRoles --> CollectBaseline
+CollectBaseline --> RunExperiment
+RunExperiment --> MonitorConditions
+MonitorConditions --> DeviationCheck
+DeviationCheck -- Yes --> CorrectProcedure
+CorrectProcedure --> RunExperiment
+DeviationCheck -- No --> CollectData
+CollectData --> RepeatTrial
+RepeatTrial -- Yes --> RunExperiment
+RepeatTrial -- No --> StoreSamples
+
+StoreSamples --> DataCleaning
+DataCleaning --> DataValidation
+DataValidation -- Valid --> StatAnalysis
+DataValidation -- Failed --> DataCleaning
+StatAnalysis --> InterpretResults
+InterpretResults --> HypothesisSupported
+HypothesisSupported -- No --> DocumentResults
+HypothesisSupported -- Yes --> DocumentResults
+DocumentResults --> GenerateReport
+GenerateReport --> PeerReviewResults
+PeerReviewResults --> PublishDecision
+PublishDecision -- Yes --> SubmitPublication
+PublishDecision -- No --> ArchiveData
+SubmitPublication --> ArchiveData
+ArchiveData --> ResultsDB
+ResultsDB --> Transition2
+Transition2 --> End
+
+InventoryCheck --> InventoryDB
+LiteratureReview --> ResearchDB
+CollectData --> ResultsDB

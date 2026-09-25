@@ -1,0 +1,130 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start Pet Store Trip])
+END([Trip Complete])
+EMPTY([ ])
+BUDGETDB[(Budget Database)]
+INVENTORYDB[(Inventory Database)]
+LOYALTYDB[(Loyalty Database)]
+WEATHER[/Check weather conditions/]
+REMINDER[/Shopping reminder notification/]
+
+START --> REMINDER
+REMINDER -- Triggered --> PLAN1
+START --> WEATHER
+WEATHER -- Bad weather --> PLAN2
+WEATHER -- Clear --> PLAN1
+
+%% Planning Phase
+subgraph Planning Phase
+PLAN1[Review pet needs at home]
+PLAN2[Reschedule or confirm trip timing]
+LIST[/Create shopping list/]
+CHECKSUP{Supplies running low?}
+FOODCHK[Check pet food level]
+MEDCHK[Check medication supply]
+TOYCHK[Inspect toys and accessories]
+BUDGET[Set spending limit]
+ACCOUNT[[Open budgeting tool]]
+ENDPLAN[Finalize trip plan]
+
+PLAN1 --> CHECKSUP
+CHECKSUP -- Yes --> FOODCHK
+CHECKSUP -- No --> ENDPLAN
+FOODCHK --> MEDCHK
+MEDCHK --> TOYCHK
+TOYCHK --> LIST
+LIST --> BUDGET
+BUDGET --> ACCOUNT
+ACCOUNT --> BUDGETDB
+BUDGETDB -- Balance confirmed --> ENDPLAN
+PLAN2 --> ENDPLAN
+end
+
+ENDPLAN --> TRAVEL1
+
+%% Travel and Arrival
+subgraph Travel and Arrival
+TRAVEL1[Prepare for departure]
+TRANSPORT{Own car available?}
+CAR[Drive to store]
+BUS[Use public transport]
+PARK[Find parking spot]
+ENTER([Enter store])
+SANITIZE[Use hand sanitizer]
+GETCART[Take cart or basket]
+
+TRAVEL1 --> TRANSPORT
+TRANSPORT -- Yes --> CAR
+TRANSPORT -- No --> BUS
+CAR --> PARK
+PARK --> ENTER
+BUS --> ENTER
+ENTER --> SANITIZE
+SANITIZE --> GETCART
+end
+
+GETCART --> SHOP1
+
+%% Shopping Process
+subgraph In-Store Shopping
+SHOP1[Locate pet food aisle]
+STOCKCHK{Item in stock?}
+SCAN[/Scan price tag/]
+COMPARE[Compare brands and prices]
+ADD[Place item in cart]
+ALT[Ask staff for assistance]
+STAFF[[Consult store associate]]
+ACCESS[Visit accessories section]
+MEDSEC[Go to medication counter]
+LIVECHK{Interested in live pets?}
+PETVIEW[Observe animals]
+SUPPLIES[Select grooming supplies]
+UPDATEINV[[Update inventory system]]
+
+SHOP1 --> STOCKCHK
+STOCKCHK -- Yes --> SCAN
+STOCKCHK -- No --> ALT
+ALT --> STAFF
+STAFF --> UPDATEINV
+UPDATEINV --> INVENTORYDB
+SCAN --> COMPARE
+COMPARE --> ADD
+ADD --> ACCESS
+ACCESS --> SUPPLIES
+SUPPLIES --> MEDSEC
+MEDSEC --> LIVECHK
+LIVECHK -- Yes --> PETVIEW
+LIVECHK -- No --> CHECKOUT1
+PETVIEW --> CHECKOUT1
+end
+
+%% Checkout and Exit
+subgraph Checkout and Exit
+CHECKOUT1[Proceed to checkout counter]
+QUEUE{Long queue?}
+WAIT[Wait in line]
+SELF[Use self checkout]
+PAY[/Process payment/]
+PAYMENT{Payment approved?}
+RECEIPT[/Receive receipt/]
+POINTS[[Apply loyalty points]]
+EXITSTORE([Leave store])
+
+CHECKOUT1 --> QUEUE
+QUEUE -- Yes --> WAIT
+QUEUE -- No --> SELF
+WAIT --> PAY
+SELF --> PAY
+PAY --> PAYMENT
+PAYMENT -- Approved --> RECEIPT
+PAYMENT -- Declined --> PAY
+RECEIPT --> POINTS
+POINTS --> LOYALTYDB
+LOYALTYDB -- Points updated --> EXITSTORE
+EXITSTORE --> END
+end
+
+CHECKOUT1 --> EMPTY
+EMPTY --> END

@@ -1,0 +1,118 @@
+flowchart TD
+
+Start([Start Road Trip Planning])
+End([End of Journey])
+Abort([ ])
+TravelDB[(Travel Records Database)]
+WeatherAPI[(Weather Service)]
+BudgetDB[(Budget Tracker)]
+EmergencyContact[/Emergency Contacts/]
+
+Start --> Idea
+Idea[Define travel idea and goals] --> Companions
+Companions{Traveling with others?}
+Companions -- Yes --> AlignExpectations
+Companions -- No --> SoloPlan
+SoloPlan[Plan solo preferences] --> BudgetCheck
+AlignExpectations[Discuss expectations and roles] --> BudgetCheck
+
+subgraph Planning Phase
+DestinationResearch[Research destinations and attractions]
+SelectDestination{Destination selected?}
+SetBudget[Estimate total budget]
+BudgetCheck{Budget sufficient?}
+AdjustBudget[Adjust spending limits]
+CreateItinerary[Draft daily itinerary]
+BookLodging[[Reserve accommodations]]
+BookActivities[[Pre-book key activities]]
+CheckWeather[/Review seasonal weather forecast/]
+RoutePlanning[Map primary and backup routes]
+SavePlan[Store plan details]
+end
+
+Idea --> DestinationResearch
+DestinationResearch --> SelectDestination
+SelectDestination -- No --> DestinationResearch
+SelectDestination -- Yes --> SetBudget
+SetBudget --> BudgetCheck
+BudgetCheck -- No --> AdjustBudget
+AdjustBudget --> SetBudget
+BudgetCheck -- Yes --> CreateItinerary
+CreateItinerary --> BookLodging
+BookLodging --> BookActivities
+BookActivities --> CheckWeather
+CheckWeather --> RoutePlanning
+RoutePlanning --> SavePlan
+SavePlan --> TravelDB
+
+subgraph Preparation Phase
+VehicleCheck[Inspect vehicle condition]
+MaintenanceNeeded{Maintenance required?}
+PerformMaintenance[[Service vehicle]]
+PackLuggage[Pack essentials and clothing]
+PrepareDocuments[Gather IDs and insurance]
+DownloadMaps[/Download offline maps/]
+ChargeDevices[Charge electronics]
+LoadVehicle[Load luggage into vehicle]
+end
+
+TravelDB --> VehicleCheck
+VehicleCheck --> MaintenanceNeeded
+MaintenanceNeeded -- Yes --> PerformMaintenance
+MaintenanceNeeded -- No --> PackLuggage
+PerformMaintenance --> PackLuggage
+PackLuggage --> PrepareDocuments
+PrepareDocuments --> DownloadMaps
+DownloadMaps --> ChargeDevices
+ChargeDevices --> LoadVehicle
+
+subgraph Travel Phase
+Depart([Begin driving])
+FollowRoute[Follow planned route]
+TrafficCheck{Traffic delay?}
+Reroute[[Use alternate route]]
+FuelCheck{Fuel level low?}
+Refuel[Refuel vehicle]
+MealStop[Stop for meals]
+Sightseeing[Visit attractions]
+HotelCheckIn[Check into lodging]
+Rest[Rest and recharge]
+end
+
+LoadVehicle --> Depart
+Depart --> FollowRoute
+FollowRoute --> TrafficCheck
+TrafficCheck -- Yes --> Reroute
+TrafficCheck -- No --> FuelCheck
+Reroute --> FuelCheck
+FuelCheck -- Yes --> Refuel
+FuelCheck -- No --> MealStop
+Refuel --> MealStop
+MealStop --> Sightseeing
+Sightseeing --> HotelCheckIn
+HotelCheckIn --> Rest
+Rest --> WeatherReview
+
+WeatherReview[/Check live weather updates/]
+WeatherReview --> WeatherAPI
+WeatherAPI --> ContinueTrip
+ContinueTrip{Continue as planned?}
+ContinueTrip -- No --> Reroute
+ContinueTrip -- Yes --> FollowRoute
+
+Rest --> BudgetUpdate
+BudgetUpdate[Record daily expenses] --> BudgetDB
+BudgetDB --> ContinueTrip
+
+Rest --> EmergencyCheck
+EmergencyCheck{Emergency occurs?}
+EmergencyCheck -- Yes --> EmergencyContact
+EmergencyCheck -- No --> ContinueTrip
+
+ContinueTrip --> TripComplete
+TripComplete{Itinerary finished?}
+TripComplete -- No --> FollowRoute
+TripComplete -- Yes --> ReturnHome
+
+ReturnHome[Drive back home] --> End
+Abort --> End

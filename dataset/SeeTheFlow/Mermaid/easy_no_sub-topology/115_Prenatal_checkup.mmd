@@ -1,0 +1,41 @@
+flowchart TD
+START([START]) 
+REG[/REG/]
+HIST[HIST]
+VITALS[VITALS]
+RISK{RISK}
+ROUTINE[ROUTINE]
+HIGHPLAN[HIGHPLAN]
+LABORD[LABORD]
+LABS[[LABS]]
+LABRES[/LABRES/]
+ABN{ABN}
+TREAT[TREAT]
+SPEC[[SPEC]]
+EDU[EDU]
+FOLLOW[FOLLOW]
+SCHED[SCHED]
+DB[(DB)]
+END([END])
+EMPTY([EMPTY])
+
+START -- Patient arrives --> REG
+REG --> HIST
+HIST -- History recorded --> VITALS
+VITALS --> RISK
+RISK -- Low risk --> ROUTINE
+RISK -- High risk --> HIGHPLAN
+ROUTINE --> LABORD
+HIGHPLAN -- Enhanced protocol --> LABORD
+LABORD -- Samples collected --> LABS
+LABS --> LABRES
+LABRES --> ABN
+ABN -- Normal --> EDU
+ABN -- Abnormal --> TREAT
+TREAT -- Specialist needed --> SPEC
+SPEC --> FOLLOW
+EDU --> FOLLOW
+FOLLOW -- Next visit planned --> SCHED
+SCHED --> DB
+DB -- Records saved --> END
+END --> EMPTY

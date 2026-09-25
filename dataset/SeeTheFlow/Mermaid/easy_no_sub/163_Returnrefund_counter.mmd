@@ -1,0 +1,45 @@
+flowchart TD
+    A([Customer approaches return counter])
+    B[/Receive returned item and receipt/]
+    C[Inspect item condition and packaging]
+    D{Is proof of purchase valid?}
+    E{Return within policy window?}
+    F[Explain return policy and options clearly]
+    G([End transaction])
+    H[Check item eligibility in system]
+    I[(Sales Database)]
+    J{Item eligible for return?}
+    K[[Process Refund Transaction]]
+    L[[Issue Store Credit]]
+    M[/Select refund method/]
+    N{Original payment method available?}
+    O[Refund to original payment method]
+    P[Provide store credit card]
+    Q[(Inventory System)]
+    R[Update inventory records]
+    S[/Print refund receipt/]
+    T([ ])
+    
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> F
+    D -- Yes --> E
+    E -- No --> F
+    E -- Yes --> H
+    H --> I
+    I --> J
+    J -- No --> F
+    J -- Yes --> M
+    M --> N
+    N -- Yes --> O
+    N -- No --> P
+    O --> K
+    P --> L
+    K --> R
+    L --> R
+    R --> Q
+    Q --> S
+    S -- Receipt printed --> G
+    F -- Customer informed --> T
+    T --> G

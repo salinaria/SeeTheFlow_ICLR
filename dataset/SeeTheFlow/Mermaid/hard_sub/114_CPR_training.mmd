@@ -1,0 +1,114 @@
+flowchart TD
+
+START([CPR Training Triggered])
+END([Competent CPR Provider])
+EMPTY([ ])
+
+CERT_DB[(Certification Records Database)]
+EQUIP_DB[(Equipment Inventory Database)]
+
+START --> REG
+REG[/Register participant information/]
+REG --> CERT_DB
+CERT_DB -->|Verify existing status| ELIGIBLE{Valid prior certification?}
+
+ELIGIBLE -- Yes --> REFRESH
+ELIGIBLE -- No --> NEWCOURSE
+
+REFRESH[Enroll in refresher course]
+NEWCOURSE[Enroll in full CPR course]
+
+REFRESH --> ORIENT
+NEWCOURSE --> ORIENT
+
+subgraph Phase_1_Orientation_and_Preparation [Orientation and Preparation]
+ORIENT[Provide course overview and objectives]
+SCHEDULE[Confirm training schedule]
+MATERIALS[/Distribute manuals and guides/]
+PRETEST[Conduct baseline knowledge test]
+GOALS[Explain learning outcomes clearly]
+CONSENT[/Collect participant consent forms/]
+CHECKIN[Attendance check-in]
+ORIENT --> SCHEDULE
+SCHEDULE --> MATERIALS
+MATERIALS --> PRETEST
+PRETEST -->|Scores recorded| CERT_DB
+PRETEST --> GOALS
+GOALS --> CONSENT
+CONSENT --> CHECKIN
+end
+
+CHECKIN --> THEORY
+
+subgraph Phase_2_Theoretical_Instruction [Theoretical Instruction]
+THEORY[Deliver CPR theory session]
+ANATOMY[Explain heart and lung function]
+CHAIN[Introduce Chain of Survival]
+SAFETY[Scene safety principles]
+ASSESS[Teach victim assessment process]
+CALL[Activating emergency response system]
+AEDT[Automated External Defibrillator basics]
+QUIZ[Knowledge check quiz]
+REVIEW[[Review incorrect answers]]
+THEORY --> ANATOMY
+ANATOMY --> CHAIN
+CHAIN --> SAFETY
+SAFETY --> ASSESS
+ASSESS --> CALL
+CALL --> AEDT
+AEDT --> QUIZ
+QUIZ -->|Low score| REVIEW
+QUIZ -->|Pass| PRACTICE
+REVIEW --> THEORY
+end
+
+subgraph Phase_3_Practical_Skills_Training [Practical Skills Training]
+PRACTICE[Begin hands-on practice]
+DEMO[[Instructor demonstrates CPR sequence]]
+MANIKIN[/Assign manikin and AED trainer/]
+EQUIP_CHECK{Equipment available?}
+CHEST[Perform chest compressions]
+BREATH[Provide rescue breaths]
+CYCLE[Complete 30 to 2 cycle]
+AED_USE[Operate AED trainer device]
+ROTATE[Rotate roles within team]
+FEEDBACK[Instructor provides corrective feedback]
+REPEAT{Compression quality adequate?}
+PRACTICE --> DEMO
+DEMO --> MANIKIN
+MANIKIN --> EQUIP_CHECK
+EQUIP_CHECK -- No --> EQUIP_DB
+EQUIP_CHECK -- Yes --> CHEST
+EQUIP_DB -->|Restock| MANIKIN
+CHEST --> BREATH
+BREATH --> CYCLE
+CYCLE --> AED_USE
+AED_USE --> ROTATE
+ROTATE --> FEEDBACK
+FEEDBACK --> REPEAT
+REPEAT -- No --> CHEST
+REPEAT -- Yes --> SCENARIO
+end
+
+subgraph Phase_4_Assessment_and_Certification [Assessment and Certification]
+SCENARIO[Run full simulated cardiac arrest scenario]
+EVAL[[Formal skills evaluation]]
+PASS{Meets performance criteria?}
+REMEDIATE[Provide targeted remediation]
+REASSESS[Reassessment attempt]
+CERTIFY[/Issue digital certificate/]
+UPDATE_DB[Update certification records]
+FEEDBACK_FORM[/Collect course feedback/]
+SCENARIO --> EVAL
+EVAL --> PASS
+PASS -- No --> REMEDIATE
+REMEDIATE --> REASSESS
+REASSESS --> PASS
+PASS -- Yes --> CERTIFY
+CERTIFY --> UPDATE_DB
+UPDATE_DB --> CERT_DB
+CERTIFY --> FEEDBACK_FORM
+end
+
+FEEDBACK_FORM --> END
+END --> EMPTY

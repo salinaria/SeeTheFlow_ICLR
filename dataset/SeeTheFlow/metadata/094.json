@@ -1,0 +1,72 @@
+{
+  "index": 94,
+  "context": "Working overtime",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Overtime Process])\n    B[Employee identifies need to work beyond regular hours]\n    C{Is overtime pre-approved?}\n    D[Submit overtime request to supervisor]\n    E[/Overtime request form/]\n    F[[Review overtime justification]]\n    G{Is request justified?}\n    H[Approve overtime request]\n    I[Reject overtime request]\n    J[/Notify employee of decision/]\n    K([ ])\n    L[Perform assigned overtime tasks]\n    M[/Log actual hours worked/]\n    N[[Validate recorded hours]]\n    O{Are logged hours accurate?}\n    P[Correct timesheet entries]\n    Q[(Timesheet Database)]\n    R[[Calculate overtime compensation]]\n    S[/Payroll update/]\n    T{Is budget threshold exceeded?}\n    U[Escalate to management for review]\n    V([End Process])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    D --> E\n    E --> F\n    F --> G\n    G -- No --> I\n    G -- Yes --> H\n    I --> J\n    H --> J\n    J -- Rejected --> K\n    J -- Approved --> L\n    L --> M\n    M --> N\n    N --> O\n    O -- No --> P\n    P --> N\n    O -- Yes --> Q\n    Q --> R\n    R --> T\n    T -- Yes --> U\n    T -- No --> S\n    U --> S\n    S --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Overtime Process])\nTrigger[Operational need identified]\nCheckPolicy[[Review overtime policy]]\nEligible{Is employee eligible?}\nPayrollUpdate[Process overtime payment]\nOTDatabase[(Overtime Records Database)]\nEndSuccess([Overtime Completed])\nEndRejected([Request Closed])\nEmptyEnd([ ])\n\nStart --> Trigger\nTrigger --> CheckPolicy\nCheckPolicy --> Eligible\nEligible -- No --> EndRejected\nEligible -- Yes --> PrepareForm\n\nsubgraph Overtime Request Preparation\n    PrepareForm[Initiate overtime request form]\n    FillDetails[/Enter hours, reason, and project code/]\n    AttachDocs[/Upload supporting documents/]\n    SubmitRequest[Submit request to manager]\nend\n\nPrepareForm --> FillDetails\nFillDetails --> AttachDocs\nAttachDocs --> SubmitRequest\nSubmitRequest -- Submitted --> ManagerReview\n\nsubgraph Approval Workflow\n    ManagerReview[Manager reviews request]\n    Approved{Manager approval decision}\n    HRReview[[HR compliance validation]]\n    HRApproved{HR approval decision}\n    NotifyRejection[Notify employee of rejection]\nend\n\nManagerReview --> Approved\nApproved -- Reject --> NotifyRejection\nNotifyRejection --> EndRejected\nApproved -- Approve --> HRReview\nHRReview --> HRApproved\nHRApproved -- Not approved --> NotifyRejection\nHRApproved -- Approved --> ScheduleOT\n\nsubgraph Overtime Execution and Recording\n    ScheduleOT[Schedule approved overtime]\n    PerformWork[Employee performs overtime work]\n    LogHours[/Record actual hours worked/]\n    VerifyHours{Do logged hours match approval?}\nend\n\nScheduleOT --> PerformWork\nPerformWork --> LogHours\nLogHours --> VerifyHours\nVerifyHours -- No --> ManagerReview\nVerifyHours -- Yes --> PayrollUpdate\n\nPayrollUpdate -- Update records --> OTDatabase\nOTDatabase --> EndSuccess\nEndSuccess --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Employee identifies need for overtime])\nB[Review workload and deadlines]\nC{Is overtime necessary?}\nD[Complete overtime request form]\nE[/Submit request to supervisor/]\nF{Supervisor available?}\nG[Discuss justification and expected hours]\nH{Approved by supervisor?}\nI[Revise request with additional details]\nJ([Overtime request declined])\nK[/Forward request to HR/]\nL{Budget available?}\nM[Allocate overtime budget]\nN[Notify employee of budget issue]\nO([Process paused])\nP[[Record overtime authorization]]\nQ[(HR database)]\nR[Schedule overtime in time tracking system]\nS[[Update payroll parameters]]\nT[(Payroll system)]\nU[Employee performs overtime work]\nV[/Log actual hours worked/]\nW{Hours exceed approved limit?}\nX[Request additional approval]\nY{Additional approval granted?}\nZ[Adjust payroll calculation]\nAA[Generate overtime compensation]\nAB[/Send payment confirmation/]\nAC([Overtime process completed])\nAD([ ])\n\nA --> B\nB --> C\nC -- No --> J\nC -- Yes --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> G\nG --> H\nH -- No --> I\nI -- Resubmitted --> E\nH -- Yes --> K\nK --> L\nL -- No --> N\nN -- Escalated --> O\nO --> AD\nL -- Yes --> M\nM -- Budget confirmed --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT --> U\nU --> V\nV -- Review --> W\nW -- Yes --> X\nX --> Y\nY -- No --> Z\nY -- Yes --> Z\nW -- No --> AA\nZ -- Adjusted --> AA\nAA -- Processed --> AB\nAB --> AC\nJ --> AD\nAC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Overtime Need Identified])\nEnd([Overtime Process Closed])\nEmpty([ ])\nPayrollDB[(Payroll Records Database)]\nTimeDB[(Time Tracking Database)]\n\nStart --> A1\n\nsubgraph Request_and_Approval_Phase [Request and Approval Phase]\nA1[Employee recognizes additional workload requirement]\nA2[/Submit overtime request form/]\nA3[Manager reviews request]\nA4{Is overtime justified?}\nA5[Request additional clarification]\nA6[Update request details]\nA7[Approve overtime request]\nA8[Reject overtime request]\nA9[/Notify employee of decision/]\nA10[[Escalate to senior management]]\nend\n\nsubgraph Planning_and_Execution_Phase [Planning and Execution Phase]\nB1[Schedule overtime hours]\nB2[/Log planned hours in system/]\nB3[Employee performs assigned overtime work]\nB4[Supervisor monitors performance]\nB5{Were tasks completed successfully?}\nB6[Document incomplete tasks]\nB7[Extend overtime assignment]\nB8[Confirm task completion]\nB9[[Quality assurance review]]\nend\n\nsubgraph Compensation_and_Closure_Phase [Compensation and Closure Phase]\nC1[/Submit actual hours worked/]\nC2[Validate reported hours]\nC3{Are reported hours accurate?}\nC4[Request correction from employee]\nC5[Approve timesheet]\nC6[/Calculate overtime pay/]\nC7[Process payroll adjustment]\nC8[/Send payment confirmation/]\nC9[Archive overtime documentation]\nend\n\n%% Flow Connections\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A8\nA4 -- Yes --> A7\nA4 -- Need details --> A5\nA5 --> A6\nA6 --> A3\nA7 --> A9\nA8 --> A9\nA9 -- Approved --> B1\nA9 -- Rejected --> End\nA7 -- Escalation required --> A10\nA10 --> A7\n\nB1 --> B2\nB2 --> TimeDB\nB1 --> B3\nB3 --> B4\nB4 --> B5\nB5 -- No --> B6\nB6 --> B7\nB7 --> B3\nB5 -- Yes --> B8\nB8 --> B9\nB9 -- Passed --> C1\nB9 -- Failed --> B6\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C1\nC3 -- Yes --> C5\nC5 --> C6\nC6 --> PayrollDB\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> End\n\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Overtime Need Identified])\nB[Employee recognizes workload exceeds schedule]\nC{Is overtime necessary?}\nD[Adjust task priorities]\nE([End Without Overtime])\nF[Notify direct supervisor]\nG{Supervisor available?}\nH[Schedule discussion meeting]\nI[Send overtime request email]\nJ[/Submit overtime justification form/]\nK[Review workload details]\nL{Budget available?}\nM[Check department overtime budget]\nN[(Budget Database)]\nO{Policy compliance confirmed?}\nP[Review company overtime policy]\nQ[[HR Policy Guidance]]\nR{Health and safety risk?}\nS[Assess employee fatigue level]\nT[Reject overtime request]\nU[Approve overtime request]\nV[/Record approval in HR system/]\nW[(HR System Database)]\nX[Update project timeline]\nY[Notify payroll department]\nZ[(Payroll Database)]\nAA[Employee performs overtime work]\nAB[Track actual hours worked]\nAC[/Submit timesheet entry/]\nAD{Timesheet accurate?}\nAE[Correct timesheet errors]\nAF[[Payroll Processing]]\nAG{Payroll processed successfully?}\nAH[Issue overtime payment]\nAI[/Generate payslip/]\nAJ([Overtime Completed])\nAK([ ])\nAL[Manager documents decision rationale]\nAM[Archive approval records]\nAN[(Document Repository)]\nAO{Employee exceeds legal hour limits?}\nAP[Escalate to compliance officer]\nAQ[[Compliance Review]]\nAR{Compliance approved?}\nAS[Adjust overtime hours]\nAT[Confirm final payment details]\n\nA --> B\nB --> C\nC -- No --> D\nD --> E\nC -- Yes --> F\nF --> G\nG -- Yes --> H\nG -- No --> I\nH --> J\nI --> J\nJ --> K\nK --> L\nL -- Check records --> M\nM --> N\nN --> L\nL -- No --> T\nL -- Yes --> O\nO -- Review policy --> P\nP --> Q\nQ --> O\nO -- Non-compliant --> T\nO -- Compliant --> R\nR -- Risk identified --> S\nS --> AO\nAO -- Exceeds limit --> AP\nAP --> AQ\nAQ --> AR\nAR -- Rejected --> T\nAR -- Approved --> U\nAO -- Within limit --> U\nR -- No risk --> U\nT --> AL\nAL --> AM\nAM --> AN\nAN --> E\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAE --> AC\nAD -- Yes --> AF\nAF --> AG\nAG -- Error --> AT\nAT --> AF\nAG -- Success --> AH\nAH --> AI\nAI --> AJ\nAJ --> AK",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Overtime Need Identified])\nTrigger[/Project deadline approaching/]\nPolicyDB[(Overtime Policy Database)]\nPayrollDB[(Payroll System)]\nTimeDB[(Time Tracking Database)]\nEnd([Overtime Process Closed])\nArchive([ ])\n\nStart --> Trigger\nTrigger -- Check policy --> PolicyDB\nPolicyDB --> A1\n\nsubgraph Request_and_Approval [Request and Approval Phase]\nA1[Employee reviews workload and capacity]\nA2{Is overtime necessary?}\nA3[Discuss need with direct manager]\nA4[/Submit overtime request form/]\nA5{Manager approves request?}\nA6[Provide business justification]\nA7[Revise request details]\nA8[Reject overtime request]\nA9[[Escalate approval to senior manager]]\nA10{Senior manager approves?}\nA11[Final approval granted]\nA12[Notify employee of rejection]\n\nA1 --> A2\nA2 -- No --> A8\nA2 -- Yes --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A7\nA7 --> A6\nA6 --> A5\nA5 -- Yes --> A11\nA5 -- Escalate --> A9\nA9 --> A10\nA10 -- Approved --> A11\nA10 -- Denied --> A12\nA8 --> A12\nend\n\nsubgraph Preparation_and_Execution [Preparation and Execution Phase]\nB1[Schedule overtime hours]\nB2[/Update shared team calendar/]\nB3{Resources available?}\nB4[Allocate tools and system access]\nB5[Resolve resource conflicts]\nB6[[Perform assigned overtime tasks]]\nB7[/Log hours in time tracking system/]\nB8{Issues encountered?}\nB9[Report issue to manager]\nB10[Apply corrective action]\nB11[Continue task execution]\nB12[Complete assigned work]\n\nA11 --> B1\nB1 --> B2\nB2 --> B3\nB3 -- No --> B5\nB5 --> B3\nB3 -- Yes --> B4\nB4 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB9 --> B10\nB10 --> B11\nB11 --> B6\nB8 -- No --> B12\nend\n\nsubgraph Compensation_and_Review [Compensation and Review Phase]\nC1[/Submit overtime hours for approval/]\nC2{Timesheet approved?}\nC3[Manager reviews logged hours]\nC4[Request correction from employee]\nC5[Approve timesheet]\nC6[[Calculate overtime pay]]\nC7[/Process payroll adjustment/]\nC8{Compliance check required?}\nC9[Conduct compliance audit]\nC10[Record overtime metrics]\nC11[Generate management report]\nC12[Store records for audit trail]\n\nB12 --> C1\nC1 --> C3\nC3 --> C2\nC2 -- No --> C4\nC4 --> C1\nC2 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 --> PayrollDB\nPayrollDB --> C8\nC8 -- Yes --> C9\nC8 -- No --> C10\nC9 --> C10\nC10 --> C11\nC11 --> C12\nC12 --> TimeDB\nTimeDB --> End\nC12 --> Archive\nA12 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 50,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

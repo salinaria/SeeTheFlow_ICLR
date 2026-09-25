@@ -1,0 +1,92 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Start Marathon Journey])
+B[(Training Log Database)]
+C([Finish Line Celebration])
+D([ ])
+E[/Register for Official Marathon/]
+
+A --> D
+D --> E
+E -- Confirmation received --> B
+
+%% Preparation Phase
+subgraph Preparation Phase
+P1[Assess current fitness level]
+P2{Medical clearance required?}
+P3[/Schedule health check/]
+P4[Set realistic marathon goal]
+P5[[Create structured training plan]]
+P6[Purchase running shoes and gear]
+P7[(Nutrition Plan Database)]
+P8[Establish balanced diet]
+P9[Hydration strategy]
+P10{Injury detected?}
+end
+
+E --> P1
+P1 --> P2
+P2 -- Yes --> P3
+P2 -- No --> P4
+P3 --> P4
+P4 --> P5
+P5 -- Plan stored --> B
+P5 --> P6
+P6 --> P8
+P8 --> P7
+P8 --> P9
+P9 --> P10
+
+%% Training Phase
+subgraph Training Phase
+T1[Weekly mileage build-up]
+T2[Long endurance run]
+T3[Interval training session]
+T4[Strength conditioning]
+T5{Fatigue level high?}
+T6[Active recovery day]
+T7[[Monitor heart rate and pace]]
+T8[/Log training results/]
+T9[Adjust plan if needed]
+end
+
+P10 -- Yes --> T6
+P10 -- No --> T1
+T1 --> T2
+T2 --> T3
+T3 --> T4
+T4 --> T5
+T5 -- Yes --> T6
+T5 -- No --> T7
+T6 --> T7
+T7 --> T8
+T8 -- Data saved --> B
+T8 --> T9
+T9 --> T1
+
+%% Race Day Execution
+subgraph Race Day Execution
+R1[Pre-race warm-up routine]
+R2[/Consume pre-race nutrition/]
+R3{Weather conditions favorable?}
+R4[Adjust pacing strategy]
+R5[Maintain steady pace]
+R6[Hydrate at aid stations]
+R7{Energy crash?}
+R8[Use energy gel]
+R9[Final sprint push]
+end
+
+T9 -- Taper complete --> R1
+R1 --> R2
+R2 --> R3
+R3 -- No --> R4
+R3 -- Yes --> R5
+R4 --> R5
+R5 --> R6
+R6 --> R7
+R7 -- Yes --> R8
+R7 -- No --> R9
+R8 --> R9
+R9 --> C

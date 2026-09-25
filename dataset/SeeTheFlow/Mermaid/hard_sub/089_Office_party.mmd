@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Office party idea emerges])
+End([Event officially closed])
+Abort([ ])
+Archive[(Event Records Database)]
+BudgetDB[(Budget Database)]
+FeedbackDB[(Feedback Repository)]
+
+Start --> IdeaNote[/Collect initial expectations from leadership/]
+IdeaNote --> BudgetDB
+BudgetDB --> BudgetCheck{Budget available?}
+
+BudgetCheck -- No --> Abort
+BudgetCheck -- Yes --> PlanKickoff[Initiate planning process]
+
+PlanKickoff --> sub1A
+
+subgraph sub1A [Planning and Preparation]
+    Vision[Define event objectives and theme]
+    Scope[Outline scope]
+    GuestList[Draft guest list]
+    VenueSearch[Research venues]
+    VenueDecision{Venue suitable?}
+    BookVenue[Confirm venue booking]
+    CateringSelect[Select catering vendor]
+    MenuTasting[Conduct menu tasting session]
+    Entertainment[Book entertainment]
+    Agenda[Create event agenda]
+    RiskPlan[Prepare risk mitigation plan]
+    Approvals[[Management Approval Subroutine]]
+    ContractSign[Sign vendor contracts]
+    Deposit[Pay deposits]
+    SaveContracts[(Contracts Archive)]
+end
+
+PlanKickoff --> Vision
+Vision --> Scope
+Scope --> GuestList
+GuestList --> VenueSearch
+VenueSearch --> VenueDecision
+VenueDecision -- No --> VenueSearch
+VenueDecision -- Yes --> BookVenue
+BookVenue --> CateringSelect
+CateringSelect --> MenuTasting
+MenuTasting --> Entertainment
+Entertainment --> Agenda
+Agenda --> RiskPlan
+RiskPlan --> Approvals
+Approvals -- Approved --> ContractSign
+Approvals -- Revisions required --> Vision
+ContractSign --> Deposit
+Deposit --> SaveContracts
+Deposit --> BudgetDB
+
+subgraph sub2A [Communication and Logistics]
+    InviteDesign[Design invitations]
+    SendInvites[/Send invitations to employees/]
+    RSVPTrack[Track RSVPs]
+    RSVPDecision{RSVP deadline reached?}
+    Reminder[/Send reminder email/]
+    SeatingPlan[Create seating plan]
+    Logistics[Arrange transportation logistics]
+    Equipment[Confirm audio visual equipment]
+    Decor[Coordinate decorations]
+    StaffBrief[Conduct staff briefing session]
+    FinalChecklist[[Final readiness checklist]]
+end
+
+Deposit --> InviteDesign
+InviteDesign --> SendInvites
+SendInvites --> RSVPTrack
+RSVPTrack --> RSVPDecision
+RSVPDecision -- No --> Reminder
+Reminder --> RSVPTrack
+RSVPDecision -- Yes --> SeatingPlan
+SeatingPlan --> Logistics
+Logistics --> Equipment
+Equipment --> Decor
+Decor --> StaffBrief
+StaffBrief --> FinalChecklist
+FinalChecklist -- Complete --> sub3A
+FinalChecklist -- Issues found --> Logistics
+
+subgraph sub3A [Event Execution]
+    Setup[Prepare venue setup]
+    VendorArrival[/Vendors arrive on site/]
+    SoundCheck[Perform sound check]
+    GuestArrival[/Guests check in at reception/]
+    WelcomeSpeech[Deliver welcome speech]
+    Activities[Run planned activities]
+    MonitorEvent[Monitor event flow]
+    IssueDecision{Any critical issues?}
+    ResolveIssue[Resolve operational issue]
+    DinnerService[Serve dinner]
+    Awards[Present awards]
+    ClosingSpeech[Give closing remarks]
+    Teardown[Oversee teardown]
+end
+
+FinalChecklist --> Setup
+Setup --> VendorArrival
+VendorArrival --> SoundCheck
+SoundCheck --> GuestArrival
+GuestArrival --> WelcomeSpeech
+WelcomeSpeech --> Activities
+Activities --> MonitorEvent
+MonitorEvent --> IssueDecision
+IssueDecision -- Yes --> ResolveIssue
+ResolveIssue --> MonitorEvent
+IssueDecision -- No --> DinnerService
+DinnerService --> Awards
+Awards --> ClosingSpeech
+ClosingSpeech --> Teardown
+
+Teardown --> FeedbackForm[/Distribute feedback survey/]
+FeedbackForm --> CollectFeedback[Collect responses]
+CollectFeedback --> FeedbackDB
+CollectFeedback --> ReviewMeeting[Conduct post event review]
+ReviewMeeting --> BudgetReview[Analyze final expenses]
+BudgetReview --> BudgetDB
+BudgetReview --> Archive
+Archive --> End

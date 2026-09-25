@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept array, start, end as input"/]
+    B --> C{"Is 'start' > 'end'?"}
+    C -->|Yes| D[/"Return 'end + 1' as missing number"/]
+    C -->|No| E{"Is 'array[start]' != 'start'?"}
+    D --> F(["End"])
+    E -->|Yes| G[/"Return 'start' as missing number"/]
+    E -->|No| H["Calculate 'mid'"]
+    G --> F
+    H --> I{"Is 'array[mid]' == 'mid'?"}
+    I -->|Yes| J["Recursively call with 'mid + 1' to 'end'"]
+    I -->|No| K["Recursively call with 'start' to 'mid'"]
+    J --> L[/"Output missing number"/]
+    K --> L
+    L --> F

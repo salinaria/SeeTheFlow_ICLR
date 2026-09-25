@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+CancelEnd([CancelEnd])
+SystemDB[(SystemDB)]
+CalendarDB[(CalendarDB)]
+PaymentGateway[(PaymentGateway)]
+
+Start --> CheckChannel{CheckChannel}
+
+CheckChannel -- Online --> OnlineRequest[/OnlineRequest/]
+CheckChannel -- Phone --> PhoneCall[/PhoneCall/]
+CheckChannel -- Walk-in --> WalkIn[/WalkIn/]
+
+OnlineRequest --> CaptureDetails[CaptureDetails]
+PhoneCall --> CaptureDetails
+WalkIn --> CaptureDetails
+
+CaptureDetails --> SystemDB
+SystemDB --> CheckAvailability[[CheckAvailability]]
+
+subgraph Booking and Scheduling
+    CheckAvailability --> SlotAvailable{SlotAvailable}
+    SlotAvailable -- Yes --> ReserveSlot[ReserveSlot]
+    SlotAvailable -- No --> OfferAlternative[OfferAlternative]
+    OfferAlternative --> ClientDecision{ClientDecision}
+    ClientDecision -- Yes --> ReserveSlot
+    ClientDecision -- No --> CancelProcess[CancelProcess]
+    ReserveSlot --> UpdateCalendar[UpdateCalendar]
+    UpdateCalendar --> CalendarDB
+    CancelProcess --> CancelEnd
+end
+
+ReserveSlot --> ConfirmDetails[/ConfirmDetails/]
+
+subgraph Pre Appointment Preparation
+    ConfirmDetails --> ReminderSchedule[ReminderSchedule]
+    ReminderSchedule --> SendReminder[/SendReminder/]
+    SendReminder --> ClientConfirm{ClientConfirm}
+    ClientConfirm -- Yes --> PrepareStation[PrepareStation]
+    ClientConfirm -- No --> RescheduleOption{RescheduleOption}
+    RescheduleOption -- Yes --> CheckAvailability
+    RescheduleOption -- No --> CancelProcess2[CancelProcess2]
+    CancelProcess2 --> CalendarDB
+end
+
+PrepareStation --> ClientArrival([ClientArrival])
+
+subgraph Service Execution
+    ClientArrival --> CheckIn[/CheckIn/]
+    CheckIn --> Consultation[[Consultation]]
+    Consultation --> ServicePlan[ServicePlan]
+    ServicePlan --> PerformService[PerformService]
+    PerformService --> QualityCheck{QualityCheck}
+    QualityCheck -- Yes --> ProceedPayment
+    QualityCheck -- No --> AdjustService[AdjustService]
+    AdjustService --> QualityCheck
+end
+
+ProceedPayment[/ProceedPayment/] --> PaymentGateway
+PaymentGateway -- Approved --> IssueReceipt[/IssueReceipt/]
+PaymentGateway -- Declined --> RetryPayment{RetryPayment}
+RetryPayment -- Yes --> ProceedPayment
+RetryPayment -- No --> HoldExit[HoldExit]
+
+IssueReceipt --> RebookOffer{RebookOffer}
+RebookOffer -- Yes --> CheckAvailability
+RebookOffer -- No --> ThankClient[ThankClient]
+
+HoldExit --> ThankClient
+ThankClient --> End

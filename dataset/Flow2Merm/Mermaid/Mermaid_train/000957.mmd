@@ -1,0 +1,27 @@
+flowchart TD
+    A(["Start"]) --> B["Insert HTML code where a comment is needed"]
+    B --> C["Add comment tags `<!--` and `-->` around the comment text"]
+    C --> D[/"Comment is added to HTML code"/]
+    D --> E{"Is the comment tag formatted correctly?"}
+    E -->|Yes| F["Ensure no spaces within the comment tags"]
+    E -->|No| G["Correct the comment tag format"]
+    G --> F
+    F --> H[/"Comment tag is correctly formatted"/]
+    H --> I["Use the same comment tags to span across multiple lines for a long comment"]
+    I --> J[/"Multi-line comment added to the code"/]
+    J --> K["Comment out suspected buggy code"]
+    K --> L{"Is the bug gone after commenting out the code?"}
+    L -->|Yes| M["Identify the commented code as the cause"]
+    L -->|No| N["Continue searching for the bug in other parts of the code"]
+    N --> K
+    M --> O[/"Buggy code identified"/]
+    O --> P["Surround code with comment tags to hide it"]
+    P --> Q[/"Code is hidden and not executed"/]
+    Q --> R["Add comment tags around script code"]
+    R --> S[/"Script is hidden from unsupported browsers"/]
+    S --> T{"Does browser support the script?"}
+    T -->|Yes| U["Add `//` in the end comment tag"]
+    T -->|No| V["Leave script within comment tags"]
+    U --> W[/"Script runs on supported browsers"/]
+    V --> W
+    W --> X(["End"])

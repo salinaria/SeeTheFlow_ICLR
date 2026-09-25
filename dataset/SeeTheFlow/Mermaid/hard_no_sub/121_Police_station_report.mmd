@@ -1,0 +1,106 @@
+flowchart TD
+S([Citizen Arrives at Police Station])
+E([Case Closed])
+ET([ ])
+
+A1[Front desk officer greets citizen]
+A2[/Collect personal identification/]
+A3[Verify identity documents]
+D1{Are documents valid?}
+A4[Record visitor in station log]
+DB1[(Visitor Log Database)]
+A5[Understand purpose of visit]
+D2{Is this an emergency?}
+A6[Activate emergency response protocol]
+A7[Notify patrol units]
+A8[Provide immediate assistance]
+A9[Assign reporting officer]
+A10[[Open Incident Record]]
+DB2[(Incident Database)]
+A11[/Capture incident details/]
+A12[Document time and location]
+A13[Describe involved parties]
+A14[Summarize incident narrative]
+D3{Is there physical evidence?}
+A15[Collect physical evidence]
+A16[/Label and bag evidence/]
+DB3[(Evidence Storage Database)]
+A17[[Request forensic analysis]]
+D4{Are there witnesses?}
+A18[Identify witnesses]
+A19[/Record witness statements/]
+A20[Assess credibility]
+D5{Is medical attention required?}
+A21[Call medical services]
+A22[Document injuries]
+A23[Classify incident type]
+D6{Is crime confirmed?}
+A24[Assign case number]
+A25[Generate official report]
+A26[/Print report copy/]
+A27[Obtain citizen signature]
+D7{Supervisor approval required?}
+A28[[Submit for supervisor review]]
+D8{Approved by supervisor?}
+A29[Revise report as requested]
+A30[Finalize case file]
+DB4[(Case Archive Database)]
+A31[Provide copy to citizen]
+A32[Explain next steps]
+A33[Schedule follow up if needed]
+
+S --> A1
+A1 --> A2
+A2 --> A3
+A3 --> D1
+D1 -- Yes --> A4
+D1 -- No --> ET
+A4 --> DB1
+DB1 --> A5
+A5 --> D2
+D2 -- Emergency --> A6
+D2 -- Non emergency --> A9
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 --> DB2
+DB2 --> A11
+A11 --> A12
+A12 --> A13
+A13 --> A14
+A14 --> D3
+D3 -- Yes --> A15
+D3 -- No --> D4
+A15 --> A16
+A16 --> DB3
+DB3 --> A17
+A17 --> D4
+D4 -- Yes --> A18
+D4 -- No --> D5
+A18 --> A19
+A19 --> A20
+A20 --> D5
+D5 -- Yes --> A21
+D5 -- No --> A23
+A21 --> A22
+A22 --> A23
+A23 --> D6
+D6 -- Crime confirmed --> A24
+D6 -- No crime --> A25
+A24 --> A25
+A25 --> A26
+A26 --> A27
+A27 --> D7
+D7 -- Yes --> A28
+D7 -- No --> A30
+A28 --> D8
+D8 -- Approved --> A30
+D8 -- Revisions required --> A29
+A29 --> A28
+A30 --> DB4
+DB4 --> A31
+A31 --> A32
+A32 --> D6
+A32 --> A33
+A33 --> E

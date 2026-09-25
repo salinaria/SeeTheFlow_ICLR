@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Patient Arrives for Hearing Test])
+End([Test Process Completed])
+ExitEmpty([ ])
+
+EHR[(Electronic Health Record Database)]
+AudiogramDB[(Audiogram Results Database)]
+
+Start --> CheckIn
+CheckIn[Front desk verifies patient identity] --> IntakeForm
+IntakeForm[/Patient completes medical history form/]
+IntakeForm --> EHR
+EHR --> PreScreen
+
+subgraph Pre-Assessment Phase
+PreScreen[Clinician reviews medical and hearing history]
+PreScreen --> Symptoms{Any active ear pain or infection?}
+Symptoms -- Yes --> ReferPhysician[Refer patient to physician before testing]
+Symptoms -- No --> Otoscopy
+Otoscopy[Perform otoscopic ear examination]
+Otoscopy --> Obstruction{Obstruction or excessive wax detected?}
+Obstruction -- Yes --> WaxRemoval[[Cerumen removal procedure]]
+Obstruction -- No --> ExplainProcedure
+WaxRemoval --> ExplainProcedure
+ExplainProcedure[Explain hearing test procedure and obtain consent]
+ExplainProcedure --> ConsentSigned{Consent obtained?}
+ConsentSigned -- No --> ExitEmpty
+ConsentSigned -- Yes --> MoveBooth
+MoveBooth[Escort patient to soundproof booth]
+end
+
+MoveBooth --> EquipmentCheck
+
+subgraph Test Preparation
+EquipmentCheck[Calibrate audiometer and headphones]
+EquipmentCheck --> CalibrationOK{Calibration within limits?}
+CalibrationOK -- No --> Recalibrate[[Run calibration routine]]
+Recalibrate --> CalibrationOK
+CalibrationOK -- Yes --> PositionPatient
+PositionPatient[Position patient and fit transducers properly]
+PositionPatient --> Instruction[/Provide clear response instructions/]
+Instruction --> ReadyCheck{Patient understands instructions?}
+ReadyCheck -- No --> ReExplain[Clarify instructions again]
+ReExplain --> ReadyCheck
+ReadyCheck -- Yes --> StartAudiometry
+end
+
+subgraph Audiometric Evaluation
+StartAudiometry[[Pure Tone Audiometry Subroutine]]
+StartAudiometry --> AirTest[Measure air conduction thresholds]
+AirTest --> BoneNeeded{Air-bone gap suspected?}
+BoneNeeded -- Yes --> BoneTest[Measure bone conduction thresholds]
+BoneNeeded -- No --> SpeechTest
+BoneTest --> SpeechTest
+SpeechTest[Conduct speech reception threshold test]
+SpeechTest --> WordRec[Assess word recognition score]
+WordRec --> Reliability{Responses consistent and reliable?}
+Reliability -- No --> Reinstruct[Pause and reinstruct patient]
+Reinstruct --> AirTest
+Reliability -- Yes --> TympanometryCheck{Middle ear assessment required?}
+TympanometryCheck -- Yes --> Tympanometry[Perform tympanometry test]
+TympanometryCheck -- No --> CompileResults
+Tympanometry --> CompileResults
+CompileResults[Compile audiometric findings]
+CompileResults --> AudiogramDB
+end
+
+AudiogramDB --> Interpretation
+Interpretation[Interpret results and classify hearing level]
+Interpretation --> HearingLoss{Hearing loss detected?}
+HearingLoss -- No --> NormalCounsel[Inform patient of normal hearing status]
+HearingLoss -- Yes --> DiscussOptions[Discuss treatment or amplification options]
+
+NormalCounsel --> Document
+DiscussOptions --> Document
+Document[/Document results in health record/]
+Document --> EHR
+EHR --> End

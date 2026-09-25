@@ -1,0 +1,85 @@
+flowchart TD
+
+A([A])
+Z([Z])
+DB1[(DB1)]
+DB2[(DB2)]
+END([END])
+
+A --> B[/B/]
+B --> C[C]
+C --> D{D}
+D -- Yes --> E[E]
+D -- No --> F[F]
+E --> DB1
+F --> DB1
+DB1 --> G[G]
+
+subgraph Intake_and_Assessment [Intake_and_Assessment]
+H[H]
+I[I]
+J[J]
+K[/K/]
+L{L}
+M[M]
+N[N]
+end
+
+G --> H
+H --> I
+I --> J
+J --> L
+L -- Yes --> M
+L -- No --> N
+M --> N
+N --> K
+K --> DB2
+
+subgraph Clinical_Evaluation [Clinical_Evaluation]
+O[[O]]
+P[P]
+Q[Q]
+R{R}
+S[S]
+T[T]
+U{U}
+V[V]
+end
+
+K --> O
+O --> P
+P --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> T
+S --> DB2
+T --> U
+U -- Yes --> V
+U -- No --> W[W]
+V --> W
+
+subgraph Counseling_and_Tests [Counseling_and_Tests]
+X[/X/]
+Y[Y]
+AA[AA]
+AB{AB}
+AC[AC]
+AD[AD]
+end
+
+W --> X
+X --> Y
+Y --> AA
+AA --> DB2
+DB2 --> AB
+AB -- No --> AC
+AB -- Yes --> AE[AE]
+AC --> AD
+AE --> AF[[AF]]
+AD --> AF
+AF --> DB1
+
+DB1 --> AG[AG]
+AG --> AH[/AH/]
+AH --> Z
+Z --> END

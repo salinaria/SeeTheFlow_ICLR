@@ -1,0 +1,95 @@
+flowchart TD
+A([Start Update Process])
+B[Identify installed software version]
+C[/Collect system information/]
+D{Is update required?}
+E[Review release notes and changes]
+F[Check compatibility matrix]
+G{System compatible?}
+H[Notify incompatibility issue]
+I([ ])
+J[Create full system backup]
+K[(Backup Repository)]
+L[Verify backup integrity]
+M{Backup valid?}
+N[Resolve backup errors]
+O[[Notify stakeholders of planned update]]
+P[Schedule maintenance window]
+Q{User approval received?}
+R[Postpone update]
+S([ ])
+T[Download update package]
+U[/Validate package checksum/]
+V{Checksum valid?}
+W[Re-download package]
+X[(Vendor Update Server)]
+Y[Prepare deployment environment]
+Z[Stop dependent services]
+AA{Services stopped successfully?}
+AB[Force stop services]
+AC[Install update package]
+AD[[Run automated installation script]]
+AE{Installation successful?}
+AF[Rollback to previous version]
+AG[(System Logs Database)]
+AH[Restart services]
+AI{Services running normally?}
+AJ[Initiate troubleshooting procedure]
+AK[Perform smoke testing]
+AL[/Collect test results/]
+AM{Tests passed?}
+AN[Document issues detected]
+AO[Update system documentation]
+AP[Notify users of completion]
+AQ[Archive update artifacts]
+AR([End Update Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> I
+D -- Yes --> E
+E --> F
+F --> G
+G -- No --> H
+H --> S
+G -- Yes --> J
+J --> K
+K --> L
+L --> M
+M -- No --> N
+N --> J
+M -- Yes --> O
+O --> P
+P --> Q
+Q -- No --> R
+R --> S
+Q -- Yes --> T
+T --> X
+X --> U
+U --> V
+V -- No --> W
+W --> T
+V -- Yes --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> AC
+AA -- Yes --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AF
+AF --> AG
+AE -- Yes --> AH
+AH --> AI
+AI -- No --> AJ
+AJ --> AG
+AI -- Yes --> AK
+AK --> AL
+AL --> AM
+AM -- No --> AN
+AN --> AG
+AM -- Yes --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR

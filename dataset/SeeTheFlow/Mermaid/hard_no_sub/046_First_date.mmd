@@ -1,0 +1,100 @@
+flowchart TD
+Start([First Date Process Begins])
+EmptyStart([ ])
+DefineIntent[Clarify your intention for the date]
+GoalsDB[(Personal Goals Log)]
+ReviewProfile[Review their interests and background]
+AttractionCheck{Mutual interest confirmed?}
+StopNoInterest([End politely before planning])
+ChooseVenue[Select a suitable venue]
+VenueOptionsIO[/Research venue options online/]
+BudgetCheck{Within budget?}
+AdjustBudget[Adjust plan to fit budget]
+ScheduleCheck{Schedules aligned?}
+ProposeDate[Send date proposal message]
+WaitResponse[Await response patiently]
+ResponseDecision{Positive response?}
+ConfirmDetails[Confirm time, place, and logistics]
+EndNo([Graceful exit after decline])
+CalendarDB[(Shared Calendar)]
+PrepareOutfit[Choose appropriate outfit]
+OutfitDecision{Outfit suitable?}
+Grooming[Complete grooming routine]
+TravelPlan[Plan transportation route]
+TransportIO[/Check traffic and transit updates/]
+ArrivalDecision{Arrive on time?}
+WaitArrival[Wait calmly at venue]
+Greeting[Offer warm greeting and smile]
+IceBreaker[Initiate light conversation]
+ConversationFlow[[Manage conversation flow]]
+CommonInterests[Discuss shared interests]
+OrderFood[Place order if applicable]
+FoodDecision{Dietary preferences confirmed?}
+ActiveListen[Practice active listening]
+PhoneCheckDecision{Phone distraction occurs?}
+Refocus[Refocus attention respectfully]
+BillDecision{Ready to request bill?}
+PaymentProcess[Handle payment smoothly]
+FeedbackDecision{Mutual interest for second date?}
+PlanNextDate[Discuss potential next meeting]
+PoliteClose[Close date with appreciation]
+FollowUpMessage[/Send follow-up message later/]
+EndSuccess([Connection established])
+EndNeutral([No spark but respectful close])
+EndFail([Date ended awkwardly])
+EmptyEnd([ ])
+
+Start --> EmptyStart
+EmptyStart --> DefineIntent
+DefineIntent --> GoalsDB
+GoalsDB --> ReviewProfile
+ReviewProfile --> AttractionCheck
+AttractionCheck -- No --> StopNoInterest
+AttractionCheck -- Yes --> ChooseVenue
+ChooseVenue --> VenueOptionsIO
+VenueOptionsIO --> BudgetCheck
+BudgetCheck -- No --> AdjustBudget
+AdjustBudget --> ScheduleCheck
+BudgetCheck -- Yes --> ScheduleCheck
+ScheduleCheck -- No --> ProposeDate
+ScheduleCheck -- Yes --> ProposeDate
+ProposeDate --> WaitResponse
+WaitResponse --> ResponseDecision
+ResponseDecision -- No --> EndNo
+ResponseDecision -- Yes --> ConfirmDetails
+ConfirmDetails --> CalendarDB
+CalendarDB --> PrepareOutfit
+PrepareOutfit --> OutfitDecision
+OutfitDecision -- No --> PrepareOutfit
+OutfitDecision -- Yes --> Grooming
+Grooming --> TravelPlan
+TravelPlan --> TransportIO
+TransportIO --> ArrivalDecision
+ArrivalDecision -- No --> WaitArrival
+ArrivalDecision -- Yes --> Greeting
+WaitArrival --> Greeting
+Greeting --> IceBreaker
+IceBreaker --> ConversationFlow
+ConversationFlow --> CommonInterests
+CommonInterests --> OrderFood
+OrderFood --> FoodDecision
+FoodDecision -- No --> ActiveListen
+FoodDecision -- Yes --> ActiveListen
+ActiveListen --> PhoneCheckDecision
+PhoneCheckDecision -- Yes --> Refocus
+PhoneCheckDecision -- No --> BillDecision
+Refocus --> BillDecision
+BillDecision -- Yes --> PaymentProcess
+BillDecision -- Not yet --> ActiveListen
+PaymentProcess --> FeedbackDecision
+FeedbackDecision -- Yes --> PlanNextDate
+FeedbackDecision -- Unsure --> PoliteClose
+FeedbackDecision -- No --> PoliteClose
+PlanNextDate --> FollowUpMessage
+PoliteClose --> FollowUpMessage
+FollowUpMessage -- Positive reply --> EndSuccess
+FollowUpMessage -- Neutral reply --> EndNeutral
+FollowUpMessage -- No reply --> EndFail
+EndSuccess --> EmptyEnd
+EndNeutral --> EmptyEnd
+EndFail --> EmptyEnd

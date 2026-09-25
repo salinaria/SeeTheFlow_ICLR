@@ -1,0 +1,98 @@
+flowchart TD
+    A([Start Workout Day])
+    B([ ])
+    C[Review today's fitness schedule and goals]
+    D[(Schedule Database)]
+    E{Active membership valid?}
+    F[Renew gym membership]
+    G[/Enter payment details/]
+    H[(Payment Records)]
+    I[Scan access card at entrance]
+    J{Access granted?}
+    K[Access denied assistance]
+    L[Enter gym facility]
+    M{Locker available?}
+    N[Assign locker]
+    O[(Locker Registry)]
+    P[Change into workout clothes]
+    Q([ ])
+    R[[Warm-up Routine Module]]
+    S[Perform dynamic warm-up exercises]
+    T[/Record body metrics/]
+    U{Energy level sufficient?}
+    V[Adjust workout intensity]
+    W[[Strength Training Plan]]
+    X[(Exercise Library)]
+    Y[Execute planned exercise set]
+    Z[/Track reps and weights/]
+    AA[(Workout Log Database)]
+    AB[Take scheduled rest period]
+    AC[Hydration status check]
+    AD{Need water break?}
+    AE[Drink water]
+    AF[Monitor for injury symptoms]
+    AG{Injury detected?}
+    AH[Provide first aid response]
+    AI[[Consult Trainer Support]]
+    AJ[Modify workout plan]
+    AK[[Cardio Session]]
+    AL[Perform cardio routine]
+    AM[Cool down phase]
+    AN[Complete stretching exercises]
+    AO[/Generate workout summary/]
+    AP[(Progress Database)]
+    AQ{Shower before leaving?}
+    AR[Take shower]
+    AS([End Workout])
+
+    A --> B
+    B --> C
+    C -->|Load plan| D
+    D --> E
+    E -->|No| F
+    F --> G
+    G -->|Process payment| H
+    H --> I
+    E -->|Yes| I
+    I --> J
+    J -->|No| K
+    K -->|Resolve issue| I
+    J -->|Yes| L
+    L --> M
+    M -->|Yes| N
+    N --> O
+    O --> P
+    M -->|No| P
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T --> U
+    U -->|No| V
+    V --> W
+    U -->|Yes| W
+    W -->|Load exercises| X
+    X --> Y
+    Y --> Z
+    Z -->|Save set data| AA
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD -->|Yes| AE
+    AE --> AF
+    AD -->|No| AF
+    AF --> AG
+    AG -->|Yes| AH
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AG -->|No| AK
+    AK --> AL
+    AL --> AM
+    AM --> AN
+    AN --> AO
+    AO -->|Store results| AP
+    AP --> AQ
+    AQ -->|Yes| AR
+    AR --> AS
+    AQ -->|No| AS

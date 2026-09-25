@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Laundry Needed])
+ClothesHamper[/Collect clothes from hampers/]
+End([Clean Clothes Stored])
+Transition([ ])
+
+DetergentDB[(Detergent Inventory)]
+MachineStatusDB[(Machine Status Log)]
+
+Start --> ClothesHamper
+ClothesHamper --> Transition
+Transition --> SortColor
+
+subgraph Preparation Phase
+SortColor[Sort by color]
+SortFabric[Sort by fabric type]
+CheckPockets[Inspect and empty pockets]
+CloseZippers[Close zippers and buttons]
+Pretreat[[Apply stain treatment]]
+LoadBasket[/Place sorted piles into baskets/]
+
+SortColor --> SortFabric
+SortFabric --> CheckPockets
+CheckPockets --> CloseZippers
+CloseZippers --> Pretreat
+Pretreat -- Stains treated --> LoadBasket
+end
+
+LoadBasket --> CheckMachine
+
+subgraph Machine Setup
+CheckMachine{Is washing machine available?}
+WaitTurn[Wait until machine is free]
+OpenDoor[Open washer door]
+LoadDrum[Load clothes into drum]
+AddDetergent[/Add measured detergent/]
+SelectProgram[Choose wash program]
+SetTemperature[Adjust temperature]
+SetSpin[Adjust spin speed]
+
+CheckMachine -- No --> WaitTurn
+WaitTurn --> CheckMachine
+CheckMachine -- Yes --> OpenDoor
+OpenDoor --> LoadDrum
+LoadDrum --> AddDetergent
+AddDetergent -- Sufficient stock --> SelectProgram
+AddDetergent -- Low stock --> DetergentDB
+SelectProgram --> SetTemperature
+SetTemperature --> SetSpin
+end
+
+DetergentDB --> SelectProgram
+
+SetSpin --> StartWash
+
+subgraph Washing and Drying
+StartWash[[Run wash cycle]]
+MonitorCycle[Monitor cycle progress]
+CycleComplete{Cycle finished successfully?}
+HandleError[Resolve washing error]
+UnloadWasher[Remove wet clothes]
+LoadDryer[Transfer clothes to dryer]
+CleanLint[Clean lint filter]
+StartDry[[Run drying cycle]]
+DryComplete{Clothes completely dry?}
+ExtraDry[Run additional dry time]
+FoldClothes[Fold and organize clothes]
+
+StartWash --> MonitorCycle
+MonitorCycle --> CycleComplete
+CycleComplete -- No --> HandleError
+HandleError --> StartWash
+CycleComplete -- Yes --> UnloadWasher
+UnloadWasher --> LoadDryer
+LoadDryer --> CleanLint
+CleanLint --> StartDry
+StartDry --> DryComplete
+DryComplete -- No --> ExtraDry
+ExtraDry --> StartDry
+DryComplete -- Yes --> FoldClothes
+end
+
+FoldClothes --> StoreClothes[/Store in closets and drawers/]
+StoreClothes --> MachineStatusDB
+MachineStatusDB --> End

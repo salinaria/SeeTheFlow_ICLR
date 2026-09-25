@@ -1,0 +1,63 @@
+flowchart TD
+    A([Book Club Process Begins])
+    B([ ])
+    C[Define vision and reading goals for the club]
+    D[Create charter document]
+    E[/Collect member interest forms/]
+    F[(Member Database)]
+    G{Minimum members reached?}
+    H[Adjust recruitment strategy]
+    I[/Publish invitations and announcements/]
+    J[Register participants]
+    K[[Onboard New Members]]
+    L[Schedule first meeting]
+    M[/Send calendar invites/]
+    N{Venue confirmed?}
+    O[Book physical or virtual venue]
+    P[(Event Schedule Database)]
+    Q[Select first book title]
+    R[/Gather book suggestions/]
+    S{Vote completed?}
+    T[Announce selected book]
+    U[Members read the book independently]
+    V[[Prepare Discussion Guide]]
+    W[Host discussion meeting]
+    X[/Capture feedback and insights/]
+    Y[(Feedback Repository)]
+    Z{Continue next cycle?}
+    AA[Plan next reading cycle]
+    AB([ ])
+    AC([Book Club Session Closed])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Publish --> I
+    I --> E
+    E -- Store --> F
+    F --> G
+    G -- No --> H
+    H -- Retry --> I
+    G -- Yes --> J
+    J --> K
+    K -- Complete --> L
+    L --> M
+    M --> N
+    N -- No --> O
+    O -- Confirm --> P
+    N -- Yes --> P
+    P --> R
+    R --> S
+    S -- No --> R
+    S -- Yes --> Q
+    Q -- Announce --> T
+    T --> U
+    U -- After reading --> V
+    V --> W
+    W --> X
+    X -- Store --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    AA -- Restart cycle --> L
+    Z -- No --> AB
+    AB --> AC

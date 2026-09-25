@@ -1,0 +1,52 @@
+flowchart TD
+    Start([Start])
+    DefineObjectives[DefineObjectives]
+    BudgetApproval{BudgetApproval}
+    AdjustBudget[AdjustBudget]
+    BudgetDB[(BudgetDB)]
+    FormCommittee[FormCommittee]
+    VenueResearch[VenueResearch]
+    VenueDecision{VenueDecision}
+    CateringSelection[CateringSelection]
+    VendorContract[[VendorContract]]
+    SendInvites[/SendInvites/]
+    RSVPDB[(RSVPDB)]
+    RSVPCheck{RSVPCheck}
+    PromotionPush[PromotionPush]
+    EntertainmentPlan[EntertainmentPlan]
+    RiskAssessment{RiskAssessment}
+    MitigationPlan[MitigationPlan]
+    EventDayPrep[EventDayPrep]
+    RegistrationDesk[/RegistrationDesk/]
+    CollectFeedback[/CollectFeedback/]
+    AnalyzeFeedback[[AnalyzeFeedback]]
+    ArchiveDocs[(ArchiveDocs)]
+    End([End])
+    UnsuccessfulEnd([UnsuccessfulEnd])
+
+    Start -- Initiate planning --> DefineObjectives
+    DefineObjectives -- Objectives documented --> BudgetApproval
+    BudgetApproval -- Approved --> FormCommittee
+    BudgetApproval -- Rejected --> AdjustBudget
+    AdjustBudget --> BudgetApproval
+    AdjustBudget -- Budget exhausted --> UnsuccessfulEnd
+    FormCommittee -- Team assigned --> VenueResearch
+    VenueResearch --> VenueDecision
+    VenueDecision -- Suitable --> CateringSelection
+    VenueDecision -- Not suitable --> VenueResearch
+    CateringSelection --> VendorContract
+    VendorContract -- Signed --> SendInvites
+    SendInvites --> RSVPDB
+    RSVPDB --> RSVPCheck
+    RSVPCheck -- Low response --> PromotionPush
+    PromotionPush --> RSVPDB
+    RSVPCheck -- Adequate --> EntertainmentPlan
+    EntertainmentPlan --> RiskAssessment
+    RiskAssessment -- Risks identified --> MitigationPlan
+    RiskAssessment -- No major risks --> EventDayPrep
+    MitigationPlan --> EventDayPrep
+    EventDayPrep --> RegistrationDesk
+    RegistrationDesk --> CollectFeedback
+    CollectFeedback --> AnalyzeFeedback
+    AnalyzeFeedback --> ArchiveDocs
+    ArchiveDocs --> End

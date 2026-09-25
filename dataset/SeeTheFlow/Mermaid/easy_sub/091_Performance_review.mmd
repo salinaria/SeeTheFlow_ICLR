@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Performance Review Cycle Begins])
+Trigger[/Review cycle notification sent to organization/]
+HRDB[(HR Information System)]
+End([Review Process Closed])
+Archive([ ])
+
+Start --> Trigger
+Trigger -- Initiate cycle --> HRDB
+
+subgraph Planning Phase
+    A1[Define performance objectives and expectations]
+    A2[Goal Setting]
+    A3[/Employee submits proposed goals/]
+    A4{Manager approves goals?}
+    A5[Revise objectives based on feedback]
+    A6[[Confirm Final Goals]]
+end
+
+HRDB --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A3
+A4 -- Yes --> A6
+A6 -- Goals finalized --> B1
+
+subgraph Monitoring Phase
+    B1[Continuous performance tracking]
+    B2[/Collect peer and stakeholder feedback/]
+    B3[Document achievements and challenges]
+    B4{Performance issues identified?}
+    B5[[Initiate Performance Improvement Plan]]
+end
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B5 -- Improvement tracked --> C1
+B4 -- No --> C1
+
+subgraph Evaluation Phase
+    C1[Manager prepares performance assessment]
+    C2[/Employee submits self-assessment/]
+    C3{Ratings aligned?}
+    C4[Conduct review meeting and discuss gaps]
+    C5[[Finalize Performance Rating]]
+    C6[(Performance Records Database)]
+end
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C5
+C3 -- Yes --> C5
+C5 --> C6
+C6 -- Store results --> HRDB
+C6 --> End
+End --> Archive

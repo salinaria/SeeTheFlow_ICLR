@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+Intake[/Intake/]
+Approval{Approval}
+End([End])
+Abort([Abort])
+Hosting[(Hosting)]
+Repo[(Repo)]
+
+Start --> Intake
+Intake --> Approval
+Approval -- No --> Abort
+Approval -- Yes --> Hosting
+
+subgraph Planning and Strategy
+    Research[Research]
+    Personas[Personas]
+    Sitemap[Sitemap]
+    Features{Features}
+    Backlog[[Backlog]]
+end
+
+Intake --> Research
+Research --> Personas
+Personas --> Sitemap
+Sitemap --> Features
+Features -- Yes --> Backlog
+Features -- No --> Backlog
+
+subgraph Design and Content
+    Wireframes[Wireframes]
+    UIUX[UIUX]
+    ContentPlan[ContentPlan]
+    Assets[/Assets/]
+    DesignReview{DesignReview}
+end
+
+Backlog --> Wireframes
+Wireframes --> UIUX
+UIUX --> DesignReview
+DesignReview -- Revisions needed --> Wireframes
+DesignReview -- Approved --> ContentPlan
+ContentPlan --> Assets
+
+subgraph Development and Testing
+    SetupEnv[SetupEnv]
+    Frontend[Frontend]
+    Backend[Backend]
+    Database[(Database)]
+    Integrations[[Integrations]]
+    Testing{Testing}
+end
+
+Assets --> SetupEnv
+SetupEnv --> Repo
+Repo --> Frontend
+Repo --> Backend
+Backend --> Database
+Frontend --> Integrations
+Backend --> Integrations
+Integrations --> Testing
+Testing -- No --> Frontend
+Testing -- Yes --> Hosting
+
+Hosting --> End

@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept `str` as the input string and `x` as the character to count"/]
+    B --> C["Set `count` to 0"]
+    C --> D{"For `i` from 0 to length of `str`"}
+    D -->|"Yes"| E["If `str[i]` is `x`, increment `count`"]
+    E --> F["Continue to next iteration"]
+    F --> D
+    D -->|"No"| G[/"Set `n` to 10"/]
+    G --> H["Calculate `repetitions` as `n` divided by length of `str`"]
+    H --> I["Multiply `count` by `repetitions`"]
+    I --> J["Calculate `l` as `n` mod length of `str`"]
+    J --> K{"For `i` from 0 to `l`"}
+    K -->|"Yes"| L["If `str[i]` is `x`, increment `count`"]
+    L --> M["Continue to next iteration"]
+    M --> K
+    K -->|"No"| N[/"Return `count`"/]
+    N --> O(["End"])

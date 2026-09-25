@@ -1,0 +1,114 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C[(C)]
+D([D])
+E([E])
+F[/F/]
+G[/G/]
+
+A -->|e| F
+F --> G
+G --> H
+
+%% Preparation Phase
+subgraph Preparation Phase
+H([H])
+I[I]
+J{J}
+K[K]
+L[/L/]
+M[M]
+N[N]
+O[[O]]
+P[P]
+Q{Q}
+R[R]
+S([S])
+
+H --> I
+I --> L
+L --> J
+J -- No --> K
+K --> Q
+Q -- No --> R
+R --> S
+Q -- Yes --> M
+J -- Yes --> M
+M --> N
+N --> O
+O --> P
+end
+
+P --> T
+
+%% Team Updates Phase
+subgraph Team Updates
+T[T]
+U{U}
+V[/V/]
+W[/W/]
+X[/X/]
+Y{Y}
+Z[Z]
+AA[(AA)]
+AB[AB]
+AC{AC}
+AD[AD]
+AE[AE]
+AF[[AF]]
+AG[AG]
+AH[AH]
+
+T --> U
+U -- Yes --> V
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Z --> AA
+Y -- No --> AE
+Z --> AB
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> U
+U -- No --> AI
+end
+
+%% Closing Phase
+subgraph Closing and Alignment
+AI[AI]
+AJ[AJ]
+AK{AK}
+AL[AL]
+AM[[AM]]
+AN[AN]
+AO[/AO/]
+AP[AP]
+AQ[(AQ)]
+AR[AR]
+AS([AS])
+
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AL --> AM
+AK -- No --> AN
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+end
+
+AI -->|e| AI
+AS --> D
+D --> E

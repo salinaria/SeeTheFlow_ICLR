@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+LibraryDB[(LibraryDB)]
+SleepLogDB[(SleepLogDB)]
+
+Start --> PrepDecision
+Start --> LibraryDB
+
+PrepDecision{PrepDecision}
+
+PrepDecision -- No --> AdjustPillows
+PrepDecision -- Yes --> SelectBook
+
+AdjustPillows[AdjustPillows]
+AdjustLighting[AdjustLighting]
+SilencePhone[SilencePhone]
+PlaceBookmark[PlaceBookmark]
+Hydrate[/Hydrate/]
+
+AdjustPillows --> AdjustLighting
+AdjustLighting --> SilencePhone
+SilencePhone --> Hydrate
+Hydrate --> SelectBook
+
+subgraph Book_Selection_Phase [Book_Selection_Phase]
+
+SelectBook[SelectBook]
+BrowseShelf[/BrowseShelf/]
+CheckProgress{CheckProgress}
+OpenNewBook[OpenNewBook]
+ResumeBook[ResumeBook]
+LoadEReader[[LoadEReader]]
+SyncProgress[[SyncProgress]]
+
+SelectBook --> BrowseShelf
+BrowseShelf --> CheckProgress
+CheckProgress -- Yes --> ResumeBook
+CheckProgress -- No --> OpenNewBook
+OpenNewBook --> LoadEReader
+ResumeBook --> SyncProgress
+LoadEReader --> SyncProgress
+SyncProgress --> Pause
+
+end
+
+Pause --> ReadingLoop
+
+subgraph Reading_Phase [Reading_Phase]
+
+ReadingLoop[ReadingLoop]
+TrackTime[/TrackTime/]
+ComfortCheck{ComfortCheck}
+AdjustPosition[AdjustPosition]
+HighlightQuote[HighlightQuote]
+ReflectContent[ReflectContent]
+DrowsyCheck{DrowsyCheck}
+
+ReadingLoop --> TrackTime
+TrackTime --> ComfortCheck
+ComfortCheck -- No --> AdjustPosition
+ComfortCheck -- Yes --> HighlightQuote
+AdjustPosition --> HighlightQuote
+HighlightQuote --> ReflectContent
+ReflectContent --> DrowsyCheck
+DrowsyCheck -- No --> ReadingLoop
+
+end
+
+DrowsyCheck -- Yes --> CloseBook
+
+subgraph Closure_Phase [Closure_Phase]
+
+CloseBook[CloseBook]
+InsertBookmark[InsertBookmark]
+TurnOffLamp[TurnOffLamp]
+LogProgress[/LogProgress/]
+StoreBook[StoreBook]
+
+CloseBook --> InsertBookmark
+InsertBookmark --> TurnOffLamp
+TurnOffLamp --> LogProgress
+LogProgress --> SleepLogDB
+StoreBook --> End
+
+end
+
+CloseBook --> StoreBook
+SleepLogDB --> End

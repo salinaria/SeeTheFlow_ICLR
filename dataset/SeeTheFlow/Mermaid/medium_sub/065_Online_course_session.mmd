@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Online Session Triggered])
+End([Session Closed])
+Transition([ ])
+UserDB[(User Database)]
+ContentRepo[(Content Repository)]
+AnalyticsDB[(Analytics Database)]
+
+Start --> Transition
+Transition --> A1
+
+subgraph PreSessionPreparation [Pre-Session Preparation]
+A1[Access course dashboard]
+A2[/Enter login credentials/]
+A3{Are credentials valid?}
+A4[Display authentication error]
+A5[Load user profile and enrollments]
+A6[[Initialize session environment]]
+A7[Check device compatibility]
+A8{Device supported?}
+A9[Show compatibility guidance]
+A10[Open virtual classroom lobby]
+A11[/Notify instructor and participants/]
+end
+
+subgraph LiveSessionExecution [Live Session Execution]
+B1[Instructor starts live session]
+B2[[Activate video streaming service]]
+B3[/Stream audio and video/]
+B4[Display presentation slides]
+B5[Enable chat and reactions]
+B6{Participant asks question?}
+B7[Instructor responds verbally]
+B8[[Launch breakout rooms]]
+B9{Technical issue detected?}
+B10[Provide troubleshooting steps]
+B11[Record session content]
+B12[/Capture attendance data/]
+end
+
+subgraph PostSessionFollowUp [Post-Session Follow-Up]
+C1[End live broadcast]
+C2[[Process recording file]]
+C3[/Upload recording to repository/]
+C4[Send session summary email]
+C5[Collect participant feedback]
+C6{Feedback submitted?}
+C7[Store feedback results]
+C8[Generate analytics report]
+C9[Update course progress status]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A2
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A8 -- Yes --> A10
+A9 --> A10
+A10 --> A11
+A11 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- Yes --> B7
+B6 -- No --> B8
+B7 --> B8
+B8 --> B9
+B9 -- Yes --> B10
+B9 -- No --> B11
+B10 --> B11
+B11 --> B12
+B12 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 --> ContentRepo
+C1 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> AnalyticsDB
+C8 --> AnalyticsDB
+AnalyticsDB --> C9
+C9 --> UserDB
+C9 --> End

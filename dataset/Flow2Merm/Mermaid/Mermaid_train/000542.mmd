@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start"]) --> B["Check Hose Fitting"]
+    B --> C["Check Propane Level"]
+    C --> D["Open Valve"]
+    D --> E["Turn On First Burner"]
+    E --> F{"Is Igniter Button Working?"}
+    F -->|Yes| G["Press Igniter Button"]
+    G --> H[/"Gas is Ignited"/]
+    H --> I["Ignite Remaining Burners"]
+    F -->|No| J["Light Burner Manually"]
+    J --> K{"Did Burner Ignite Within Ten Seconds?"}
+    K -->|Yes| I
+    K -->|No| L["Turn off Gas"]
+    L --> M[/"Wait Before Retrying"/]
+    M --> F
+    I --> N{"Do New Burners Ignite From First Burner?"}
+    N -->|Yes| O["Heat Grill"]
+    O --> P[/"Grill Heated for Cooking"/]
+    N -->|No| Q["Press Igniter or Use Match"]
+    Q --> O
+    P --> R(["End"])

@@ -1,0 +1,111 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Transition([Transition])
+Weather[/Weather/]
+PolicyDB[(PolicyDB)]
+BookingDB[(BookingDB)]
+IncidentDB[(IncidentDB)]
+
+Start --> Weather
+Weather -- Suitable conditions --> Transition
+Weather -- Severe weather --> End
+Transition --> Entrance
+
+%% Customer Entry and Registration
+subgraph Visitor Experience
+Entrance[Entrance]
+TicketCounter[/TicketCounter/]
+ValidateBooking{ValidateBooking}
+CreateBooking[CreateBooking]
+IssueWristband[IssueWristband]
+BookingRecord[(BookingRecord)]
+LockerRental[LockerRental]
+SkateRentalDesk[SkateRentalDesk]
+SelectSize{SelectSize}
+ProvideSkates[ProvideSkates]
+AdjustSkates[[AdjustSkates]]
+SafetyBriefing[SafetyBriefing]
+AccessGate{AccessGate}
+DenyEntry[DenyEntry]
+AllowEntry[AllowEntry]
+end
+
+Transition --> Entrance
+Entrance --> TicketCounter
+TicketCounter --> ValidateBooking
+ValidateBooking -- Yes --> IssueWristband
+ValidateBooking -- No booking found --> CreateBooking
+CreateBooking --> BookingRecord
+BookingRecord --> IssueWristband
+IssueWristband --> LockerRental
+LockerRental --> SkateRentalDesk
+SkateRentalDesk --> SelectSize
+SelectSize -- Yes --> ProvideSkates
+SelectSize -- No --> SkateRentalDesk
+ProvideSkates --> AdjustSkates
+AdjustSkates --> SafetyBriefing
+SafetyBriefing --> AccessGate
+AccessGate -- Approved --> AllowEntry
+AccessGate -- Rejected --> DenyEntry
+DenyEntry --> TicketCounter
+
+%% Ice Rink Operations
+subgraph Rink Operations
+MonitorCapacity[MonitorCapacity]
+CapacityCheck{CapacityCheck}
+HoldEntrance[HoldEntrance]
+ResumeEntrance[ResumeEntrance]
+SkatingSession[SkatingSession]
+MusicControl[[MusicControl]]
+StaffSupervision[StaffSupervision]
+IncidentCheck{IncidentCheck}
+ProvideFirstAid[ProvideFirstAid]
+LogIncident[/LogIncident/]
+IceMaintenance[[IceMaintenance]]
+ScheduleMaintenance{ScheduleMaintenance}
+end
+
+AllowEntry --> MonitorCapacity
+MonitorCapacity --> CapacityCheck
+CapacityCheck -- Yes --> HoldEntrance
+CapacityCheck -- No --> SkatingSession
+HoldEntrance --> ResumeEntrance
+ResumeEntrance --> SkatingSession
+SkatingSession --> MusicControl
+MusicControl --> StaffSupervision
+StaffSupervision --> IncidentCheck
+IncidentCheck -- Yes --> ProvideFirstAid
+IncidentCheck -- No --> ScheduleMaintenance
+ProvideFirstAid --> LogIncident
+LogIncident --> IncidentDB
+ProvideFirstAid --> ScheduleMaintenance
+ScheduleMaintenance -- Yes --> IceMaintenance
+ScheduleMaintenance -- No --> SkatingSession
+IceMaintenance --> SkatingSession
+
+%% Exit and Closing
+subgraph Exit and Closing
+SessionEnd[SessionEnd]
+CollectSkates[CollectSkates]
+InspectEquipment{InspectEquipment}
+ChargeFee[/ChargeFee/]
+UpdateInventory[(UpdateInventory)]
+CustomerExit[CustomerExit]
+Feedback[/Feedback/]
+end
+
+SkatingSession --> SessionEnd
+SessionEnd --> CollectSkates
+CollectSkates --> InspectEquipment
+InspectEquipment -- Yes --> ChargeFee
+InspectEquipment -- No --> UpdateInventory
+ChargeFee --> UpdateInventory
+UpdateInventory --> CustomerExit
+CustomerExit --> Feedback
+Feedback --> End
+
+PolicyDB --> SafetyBriefing
+BookingDB --> ValidateBooking

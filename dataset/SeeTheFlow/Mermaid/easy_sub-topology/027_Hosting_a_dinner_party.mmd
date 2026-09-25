@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+GuestDB[(GuestDB)]
+RecipeDB[(RecipeDB)]
+BudgetFile[(BudgetFile)]
+
+Start --> Transition
+Transition --> GuestDB
+
+subgraph Planning Phase
+    A1[A1]
+    A2{A2}
+    A3[/A3/]
+    A4[/A4/]
+    A5{A5}
+    A6[A6]
+end
+
+subgraph Preparation Phase
+    B1[B1]
+    B2{B2}
+    B3[B3]
+    B4[/B4/]
+    B5[B5]
+    B6[[B6]]
+    B7[B7]
+end
+
+subgraph Hosting Phase
+    C1[C1]
+    C2[/C2/]
+    C3[C3]
+    C4{C4}
+    C5[C5]
+    C6[C6]
+    C7[C7]
+end
+
+GuestDB --> A1
+A1 --> A2
+A2 -- No --> A6
+A6 --> A3
+A2 -- Yes --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A5 -- Yes --> B1
+
+B1 --> RecipeDB
+RecipeDB --> B2
+B2 -- Yes --> B3
+B2 -- No --> B4
+B3 --> B4
+B4 --> BudgetFile
+B4 --> B5
+B5 --> B6
+B6 --> B7
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 --> C6
+C6 --> C7
+C7 --> End

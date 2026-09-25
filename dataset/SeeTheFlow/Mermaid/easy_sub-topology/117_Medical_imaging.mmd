@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C{C}
+D([D])
+DB[(DB)]
+END([END])
+
+A --> B
+B --> C
+C -- No --> D
+C -- Yes --> P1
+
+%% Patient Preparation Phase
+subgraph Patient_Preparation_Phase [Patient_Preparation_Phase]
+P1[P1]
+P2[/P2/]
+P3{P3}
+P4[P4]
+P5[P5]
+P6[[P6]]
+end
+
+P1 --> P2
+P2 --> P3
+P3 -- Yes --> P4
+P3 -- No --> P5
+P4 --> P5
+P5 --> P6
+P6 -- Verified --> M1
+
+%% Image Acquisition Phase
+subgraph Image_Acquisition_Phase [Image_Acquisition_Phase]
+M1[M1]
+M2{M2}
+M3[M3]
+M4[M4]
+M5[M5]
+M6[/M6/]
+M7[[M7]]
+end
+
+M1 --> M2
+M2 -- MRI --> M3
+M2 -- CT --> M4
+M2 -- Ultrasound --> M5
+M3 --> M6
+M4 --> M6
+M5 --> M6
+M6 --> M7
+M7 -- Acceptable --> R1
+M7 -- Repeat required --> M1
+
+%% Interpretation and Reporting Phase
+subgraph Interpretation_and_Reporting [Interpretation_and_Reporting]
+R1[R1]
+R2[[R2]]
+R3{R3}
+R4[R4]
+R5[/R5/]
+R6[R6]
+end
+
+R1 --> R2
+R2 --> R3
+R3 -- Yes --> R5
+R3 -- No --> R4
+R5 --> R4
+R4 --> R6
+R6 --> DB
+DB --> END

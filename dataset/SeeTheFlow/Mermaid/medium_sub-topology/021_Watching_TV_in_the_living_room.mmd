@@ -1,0 +1,101 @@
+flowchart TD
+
+START([START])
+MOOD{MOOD}
+ALT([ALT])
+END([END])
+
+START --> MOOD
+MOOD -- No --> ALT
+ALT --> END
+MOOD -- Yes --> ENTRY([ENTRY])
+
+subgraph Preparation Phase
+    A1[A1]
+    A2[A2]
+    A3{A3}
+    A4[A4]
+    A5[A5]
+    A6[/A6/]
+    A7{A7}
+    A8[A8]
+    A9{A9}
+    A10[[A10]]
+    A11[/A11/]
+    A12{A12}
+    A13[A13]
+end
+
+ENTRY --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A5
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A9
+A9 -- No --> A10
+A10 --> A7
+A9 -- Yes --> A11
+A7 -- Yes --> A11
+A11 --> A12
+A12 -- No --> A13
+A13 --> POWER([POWER])
+A12 -- Yes --> POWER
+
+subgraph Device Activation
+    B1[B1]
+    B2{B2}
+    B3[B3]
+    B4[[B4]]
+    B5[(B5)]
+    B6[/B6/]
+    B7{B7}
+    B8[B8]
+end
+
+POWER --> B1
+B1 --> B2
+B2 -- No --> B3
+B3 --> B4
+B4 --> B2
+B2 -- Yes --> B6
+B6 --> B7
+B7 -- No --> B8
+B8 --> B6
+B7 -- Yes --> B5
+
+subgraph Content Selection
+    C1[/C1/]
+    C2[/C2/]
+    C3{C3}
+    C4[C4]
+    C5{C5}
+    C6[C6]
+    C7{C7}
+    C8[C8]
+    C9[C9]
+    C10[[C10]]
+end
+
+B5 --> C3
+C3 -- Live TV --> C1
+C3 -- Streaming --> C2
+C1 --> C4
+C2 --> C4
+C4 --> C5
+C5 -- No --> C4
+C5 -- Yes --> C6
+C6 --> C7
+C7 -- No --> C4
+C7 -- Yes --> C10
+C10 --> C8
+C8 --> C9
+C9 --> WATCH([WATCH])
+
+WATCH --> FINISH{FINISH}
+FINISH -- Yes --> C4
+FINISH -- No --> SHUTDOWN[SHUTDOWN]
+SHUTDOWN --> END

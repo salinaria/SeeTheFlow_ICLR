@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B["Begin function 'have_graph' with parameter 'name'."]
+    B --> C["Iterate through each graph 'g' in the collection 'mestate.graphs'."]
+    C --> D{"Check if the current graph 'g' has a name attribute equal to the 'name' parameter."}
+    D -->|"Yes"| E["Return True."]
+    E --> F(["End"])
+    D -->|"No"| C
+    C -.-> G{"After iterating through all graphs, if no match is found"}
+    G -->|"Yes"| H["Return False."]
+    H --> F

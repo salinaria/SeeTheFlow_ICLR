@@ -1,0 +1,43 @@
+flowchart TD
+    A(["Start"]) --> B["Identify the presence of odor in the water bottle"]
+    B --> C["Determine the source of the odor"]
+    C -->|Input| D["Consider if the bottle contained juice, coffee, or other beverages"]
+    D --> E{"Was the bottle left in a hot environment?"}
+    E -->|"Yes"| F["Proceed with deodorizing methods"]
+    E -->|"No"| G["Evaluate other potential causes of odor"]
+    F --> H["Attempt initial cleaning with a bottle brush"]
+    G --> H
+    H -->|Input| I["Use hot water, soap, and a bottle brush"]
+    I -->|Output| J["Physically scrubbed water bottle"]
+    J --> K{"Is the water bottle dishwasher safe?"}
+    K -->|"Yes"| L["Place the water bottle in the dishwasher"]
+    K -->|"No"| M["Use boiling water for an overnight soak"]
+    L -->|Output| N["Water bottle cleaned in dishwasher"]
+    N --> O{"Does the bottle still have an odor?"}
+    O -->|"Yes"| M
+    O -->|"No"| Z(["End"])
+    M -->|Input| P["Soak in boiling water"]
+    P -->|Output| Q["Bottle soaked in boiling water"]
+    Q --> R["Add soap and wash vigorously"]
+    R -->|Output| S["Reassessed water bottle for odor"]
+    S --> T{"Does the bottle still have an odor?"}
+    T -->|"Yes"| U["Create a baking soda solution for soaking"]
+    T -->|"No"| Z
+    U -->|Input| V["Mix baking soda with warm water"]
+    V -->|Output| W["Bottle soaked in baking soda solution"]
+    W --> X["Wash vigorously with soap and water"]
+    X -->|Output| Y["Reassessed water bottle for odor"]
+    Y --> A1{"Is the odor still present?"}
+    A1 -->|"Yes"| B1["Prepare a vinegar soak"]
+    A1 -->|"No"| Z
+    B1 --> C1{"Is all the baking soda removed?"}
+    C1 -->|"Yes"| D1["Fill bottle with white vinegar for overnight soak"]
+    C1 -->|"No"| E1["Remove all baking soda"]
+    E1 --> D1
+    D1 --> F1["Wash the bottle post-vinegar soak"]
+    F1 -->|Output| G1["Water bottle washed after vinegar soak"]
+    G1 -->|Output| H1["Water bottle might have slight vinegar odor"]
+    H1 --> I1{"Is the water bottle odor-free?"}
+    I1 -->|"Yes"| Z
+    I1 -->|"No"| J1["Consider other deodorizing methods"]
+    J1 --> Z

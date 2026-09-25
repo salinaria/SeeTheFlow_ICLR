@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+CatalogDB[(CatalogDB)]
+Exit([Exit])
+Transition([Transition])
+
+Start --> Trigger
+Trigger -- Open --> EnterBuilding
+Trigger -- Closed --> Exit
+
+EnterBuilding[EnterBuilding]
+EnterBuilding --> Transition
+Transition --> LockerDecision
+
+LockerDecision{LockerDecision}
+LockerDecision -- Yes --> StoreItems
+LockerDecision -- No --> FindSeat
+
+StoreItems[StoreItems]
+StoreItems --> FindSeat
+
+subgraph Preparation Phase
+FindSeat[FindSeat]
+CheckNoise{CheckNoise}
+AdjustLocation[AdjustLocation]
+SetupDesk[SetupDesk]
+ConnectWifi[/ConnectWifi/]
+AccessPortal[[AccessPortal]]
+OpenMaterials[OpenMaterials]
+ReadyState[ReadyState]
+
+FindSeat --> CheckNoise
+CheckNoise -- No --> AdjustLocation
+AdjustLocation --> FindSeat
+CheckNoise -- Yes --> SetupDesk
+SetupDesk --> ConnectWifi
+ConnectWifi --> AccessPortal
+AccessPortal --> OpenMaterials
+OpenMaterials --> ReadyState
+end
+
+ReadyState --> StudyPlan
+
+subgraph Study Session
+StudyPlan[StudyPlan]
+SelectTask{SelectTask}
+ReviewSyllabus[/ReviewSyllabus/]
+DeepWork[DeepWork]
+TakeNotes[TakeNotes]
+ShortBreak[ShortBreak]
+TimerCheck{TimerCheck}
+ResumeWork[ResumeWork]
+HelpDecision{HelpDecision}
+ConsultLibrarian[ConsultLibrarian]
+SearchCatalog[/SearchCatalog/]
+RetrieveBook[RetrieveBook]
+LogProgress[/LogProgress/]
+
+StudyPlan --> SelectTask
+SelectTask -- No --> ReviewSyllabus
+ReviewSyllabus --> SelectTask
+SelectTask -- Yes --> DeepWork
+DeepWork --> TakeNotes
+TakeNotes --> ShortBreak
+ShortBreak --> TimerCheck
+TimerCheck -- No --> ShortBreak
+TimerCheck -- Yes --> ResumeWork
+ResumeWork --> HelpDecision
+HelpDecision -- Yes --> ConsultLibrarian
+ConsultLibrarian --> SearchCatalog
+SearchCatalog --> CatalogDB
+CatalogDB --> RetrieveBook
+RetrieveBook --> DeepWork
+HelpDecision -- No --> LogProgress
+LogProgress --> DeepWork
+end
+
+DeepWork --> CompletionCheck
+
+CompletionCheck{CompletionCheck}
+CompletionCheck -- No --> StudyPlan
+CompletionCheck -- Yes --> PackUp
+
+subgraph Closure
+PackUp[PackUp]
+ReturnBooks[ReturnBooks]
+Logout[[Logout]]
+CollectItems[CollectItems]
+ProvideFeedback[/ProvideFeedback/]
+end
+
+PackUp --> ReturnBooks
+ReturnBooks --> Logout
+Logout --> CollectItems
+CollectItems --> ProvideFeedback
+ProvideFeedback --> Exit

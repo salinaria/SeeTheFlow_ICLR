@@ -1,0 +1,107 @@
+flowchart TD
+
+Start([Barbecue Party Planning Begins])
+End([Event Closed Successfully])
+Transition1([ ])
+Transition2([ ])
+GuestDB[(Guest List Database)]
+WeatherDB[(Weather Forecast Service)]
+FeedbackDB[(Event Feedback Records)]
+
+Start --> Transition1
+Transition1 --> DefineVision
+
+subgraph Planning Phase
+DefineVision[Define party vision and expectations]
+SetBudget[Budget Setup]
+SelectDate[Choose suitable date]
+CheckWeather[/Request weather forecast/]
+WeatherDecision{Is forecast acceptable?}
+CreateGuestList[Draft guest list]
+SendInvites[/Send invitations to guests/]
+TrackRSVP[/Collect RSVP responses/]
+ConfirmHeadcount[Confirm total attendees]
+MenuDesign[Design food and drink menu]
+ShopList[Prepare shopping list]
+VendorBooking[[Book equipment or catering vendor]]
+End
+
+DefineVision --> SetBudget
+SetBudget --> SelectDate
+SelectDate --> CheckWeather
+CheckWeather --> WeatherDecision
+WeatherDecision -- Yes --> CreateGuestList
+WeatherDecision -- No --> SelectDate
+CreateGuestList --> GuestDB
+GuestDB --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP --> ConfirmHeadcount
+ConfirmHeadcount --> MenuDesign
+MenuDesign --> ShopList
+ShopList --> VendorBooking
+VendorBooking --> Transition2
+end
+
+Transition2 --> SetupArea
+
+subgraph Preparation Phase
+SetupArea[Prepare backyard and seating area]
+CleanGrill[Clean and inspect grill]
+SafetyCheck{Is grill functioning safely?}
+BuySupplies[/Purchase food and beverages/]
+StoreFood[Store perishables properly]
+PrepFood[Marinate meat and chop vegetables]
+DecorSetup[Arrange decorations and lighting]
+MusicSetup[[Configure music playlist and speakers]]
+IceDrinks[Chill drinks and prepare ice]
+WeatherDB --> CheckWeather
+SetupArea --> CleanGrill
+CleanGrill --> SafetyCheck
+SafetyCheck -- Safe --> BuySupplies
+SafetyCheck -- Issue found --> CleanGrill
+BuySupplies --> StoreFood
+StoreFood --> PrepFood
+PrepFood --> DecorSetup
+DecorSetup --> MusicSetup
+MusicSetup --> IceDrinks
+end
+
+IceDrinks --> GuestArrival
+
+subgraph Event Execution
+GuestArrival[Welcome arriving guests]
+ServeDrinks[Offer welcome drinks]
+StartGrill[Start grilling process]
+CookFood[Cook food to safe temperature]
+FoodReady{Is food ready to serve?}
+ServeFood[Serve freshly grilled food]
+EngageGuests[Facilitate games and conversations]
+MonitorSupplies{Need replenishment?}
+Restock[/Refill food and beverages/]
+CaptureMoments[/Take photos and videos/]
+GuestArrival --> ServeDrinks
+ServeDrinks --> StartGrill
+StartGrill --> CookFood
+CookFood --> FoodReady
+FoodReady -- Yes --> ServeFood
+FoodReady -- Not yet --> CookFood
+ServeFood --> EngageGuests
+EngageGuests --> MonitorSupplies
+MonitorSupplies -- Yes --> Restock
+MonitorSupplies -- No --> CaptureMoments
+Restock --> EngageGuests
+CaptureMoments --> Cleanup
+end
+
+subgraph Closure Phase
+Cleanup[Clean grill and dispose of waste]
+ThankGuests[/Thank guests for attending/]
+CollectFeedback[/Request feedback from attendees/]
+LogFeedback[Store feedback in records]
+Cleanup --> ThankGuests
+ThankGuests --> CollectFeedback
+CollectFeedback --> LogFeedback
+LogFeedback --> FeedbackDB
+end
+
+FeedbackDB --> End

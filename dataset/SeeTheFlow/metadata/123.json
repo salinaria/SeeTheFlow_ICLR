@@ -1,0 +1,72 @@
+{
+  "index": 123,
+  "context": "Voting station",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Voting Day Begins])\n    B[Open polling station and prepare materials]\n    C[/Voter arrives at polling station/]\n    D[Check-in Desk]\n    E{Is voter in registry?}\n    F[(Voter Registry Database)]\n    G[Verify identity documents]\n    H{ID valid?}\n    I[Issue ballot paper]\n    J[/Provide ballot and envelope/]\n    K[[Assist voter if support requested]]\n    L[Mark voter as issued ballot]\n    M[(Ballot Issuance Log)]\n    N[Proceed to voting booth]\n    O[Mark choices privately]\n    P{Ballot completed correctly?}\n    Q[Insert ballot into sealed box]\n    R[(Ballot Box)]\n    S[Handle spoiled ballot]\n    T([Voter Process Ends])\n    U([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Yes --> G\n    E -- No --> U\n    E --> F\n    G --> H\n    H -- Valid --> I\n    H -- Invalid --> U\n    I --> J\n    J --> L\n    L --> M\n    J --> K\n    K -- Assistance Provided --> L\n    L --> N\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> S\n    S --> I\n    Q --> R\n    R --> T\n    U --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Polling Station Opens])\nEnd([Polling Station Closes])\nArchive([ ])\nCentralDB[(Central Election Database)]\n\nStart --> Setup\n\nsubgraph Pre-Voting Preparation\n    Setup[Initialize voting equipment and materials]\n    StaffBrief[Conduct staff briefing]\n    VerifySupplies{All required supplies available?}\n    RequestSupport[/Request missing materials/]\n    ReadyToOpen[Confirm station readiness]\n\n    Setup --> StaffBrief\n    StaffBrief --> VerifySupplies\n    VerifySupplies -- No --> RequestSupport\n    RequestSupport --> ReadyToOpen\n    VerifySupplies -- Yes --> ReadyToOpen\nend\n\nReadyToOpen --> OpenDoors[Allow voters to enter]\n\nsubgraph Voter Processing\n    CheckIn[/Voter presents identification/]\n    ValidateID{Is voter eligible?}\n    AccessRegistry[(Voter Registry Database)]\n    IssueBallot[Provide ballot and instructions]\n    DenyBallot[Inform voter of ineligibility]\n    LogIssue[[Record incident report]]\n\n    OpenDoors --> CheckIn\n    CheckIn --> ValidateID\n    ValidateID -- Verify --> AccessRegistry\n    AccessRegistry --> ValidateID\n    ValidateID -- Approved --> IssueBallot\n    ValidateID -- Rejected --> DenyBallot\n    DenyBallot --> LogIssue\nend\n\nsubgraph Voting and Collection\n    MarkBallot[Mark ballot in private booth]\n    Assistance{Voter requires assistance?}\n    ProvideAssistance[[Assist voter according to policy]]\n    SubmitBallot[/Insert ballot into sealed box/]\n    ConfirmSubmission[Ballot accepted]\n\n    IssueBallot --> MarkBallot\n    MarkBallot --> Assistance\n    Assistance -- Yes --> ProvideAssistance\n    ProvideAssistance --> SubmitBallot\n    Assistance -- No --> SubmitBallot\n    SubmitBallot --> ConfirmSubmission\nend\n\nConfirmSubmission --> CheckIn\n\nOpenDoors -->|End of voting hours| CloseAccess[Stop admitting voters]\nCloseAccess --> CountBallots[Count and reconcile ballots]\nCountBallots --> ReportResults[/Transmit preliminary results/]\nReportResults -->|Secure upload| CentralDB\nCentralDB --> End\nEnd --> Archive",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Stadiums])\nB[Open polling station and verify setup readiness]\nC[/Receive voter identification document/]\nD{Is voter on registry?}\nE[(Voter Registry Database)]\nF[Update voter log]\nG{Valid identification presented?}\nH[Request additional identification]\nI{Identity confirmed?}\nJ[Issue ballot paper]\nK[/Provide voting instructions/]\nL[[Assist voter with accessibility needs]]\nM{Accessibility assistance required?}\nN[Direct voter to private booth]\nO[Mark ballot in secrecy]\nP[/Insert ballot into ballot box/]\nQ[(Ballot Box Storage)]\nR[Record participation]\nS{Ballot spoiled?}\nT[Void spoiled ballot]\nU[Issue replacement ballot]\nV[Close polling station at official time]\nW[Seal ballot boxes securely]\nX[[Transport ballots to counting center]]\nY[(Counting Center Database)]\nZ[Count and validate ballots]\nAA{Discrepancy detected?}\nAB[Initiate recount procedure]\nAC[/Publish preliminary results/]\nAD[Archive materials securely]\nAE([ ])\nAF([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> F\nD -- No --> E\nE --> D\nF --> G\nG -- No --> H\nH --> I\nI -- Yes --> J\nI -- No --> AE\nG -- Yes --> J\nJ --> K\nK --> M\nM -- Yes --> L\nM -- No --> N\nL --> N\nN --> O\nO --> S\nS -- No --> P\nS -- Yes --> T\nT --> U\nU --> J\nP --> Q\nQ --> R\nR --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- Yes --> AB\nAA -- No --> AC\nAB --> AC\nAC --> AD\nAD --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Voting Day])\nEnd([Close Voting Station])\nVoid([ ])\nVoterDB[(Voter Registry DB)]\nBallotDB[(Ballot Records DB)]\nAuditDB[(Audit Log Database)]\n\nStart --> OpenStation\nOpenStation[Prepare voting station and materials]\nOpenStation --> SetupBooths\nSetupBooths[Arrange booths and signage]\nSetupBooths --> PowerOn\nPowerOn[[Initialize Voting Machines]]\nPowerOn -- Success --> ReadyCheck\nPowerOn -- Failure --> TechSupport\n\nTechSupport[Call technical support team]\nTechSupport --> PowerOn\n\nReadyCheck{All systems operational?}\nReadyCheck -- Yes --> AwaitVoter\nReadyCheck -- No --> DelayOpen\nDelayOpen[Delay opening until resolved]\nDelayOpen --> ReadyCheck\n\nAwaitVoter[/Voter arrives and queues/]\nAwaitVoter --> IDCheck\n\nsubgraph Voter_Processing\nIDCheck[/Collect identification/]\nVerifyReg[Verify registration in system]\nEligibility{Eligible to vote?}\nIssueBallot[Issue correct ballot]\nExplainProcess[Provide voting instructions clearly]\nMarkVoted[Mark voter as participated]\nHandleRejection[Provide rejection reason and guidance]\nEndInteraction([ ])\n\nIDCheck --> VerifyReg\nVerifyReg --> Eligibility\nEligibility -- Yes --> IssueBallot\nEligibility -- No --> HandleRejection\nHandleRejection --> EndInteraction\nIssueBallot --> ExplainProcess\nExplainProcess --> MarkVoted\nMarkVoted --> EndInteraction\nend\n\nVerifyReg --> VoterDB\nMarkVoted --> BallotDB\n\nEndInteraction -- Next voter --> AwaitVoter\n\nsubgraph Voting_Process\nEnterBooth[Enter private voting booth]\nCastVote[/Submit marked ballot/]\nScanBallot[[Scan and record ballot]]\nBallotValid{Ballot valid?}\nStoreBallot[Secure ballot in sealed box]\nSpoiledBallot[Issue replacement ballot]\nConfirmSubmission[Display confirmation message]\n\nEnterBooth --> CastVote\nCastVote --> ScanBallot\nScanBallot --> BallotValid\nBallotValid -- Valid --> StoreBallot\nBallotValid -- Invalid --> SpoiledBallot\nSpoiledBallot --> EnterBooth\nStoreBallot --> ConfirmSubmission\nend\n\nIssueBallot -- Proceed to vote --> EnterBooth\nConfirmSubmission --> BallotDB\n\nsubgraph Closing_Procedures\nAnnounceClosure[Announce end of voting hours]\nLockDoors[Lock station doors]\nCountBallots[[Generate preliminary count report]]\nReconcileVoters[Reconcile ballots with voter log]\nPrepareReport[/Prepare official report/]\nSealMaterials[Seal ballots and equipment]\n\nAnnounceClosure --> LockDoors\nLockDoors --> CountBallots\nCountBallots --> ReconcileVoters\nReconcileVoters --> PrepareReport\nPrepareReport --> SealMaterials\nend\n\nAwaitVoter -- End of day --> AnnounceClosure\nCountBallots --> AuditDB\nPrepareReport --> AuditDB\nSealMaterials --> End\nEnd --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nST([Voting Day Begins])\nA1[Open polling station and prepare materials]\nA2[/Receive ballot boxes and supplies/]\nDB1[(Voter Registry Database)]\nA3[Initialize electronic systems]\nD1{All equipment functional?}\nA4[Report technical issue]\nSR1[[Technical Support Procedure]]\nA5[Confirm security seals]\nD2{Security seals intact?}\nA6[Document seal discrepancy]\nA7[Notify election authority]\nA8[Arrange voting booths]\nA9[Display voter instructions]\nET1([ ])\nA10[Admit next voter]\nA11[/Request identification document/]\nD3{Valid ID presented?}\nA12[Reject voter and explain reason]\nA13[Search voter in registry]\nD4{Voter found?}\nA14[Escalate to supervisor]\nSR2[[Supervisor Review]]\nD5{Eligible to vote?}\nA15[Mark voter as checked in]\nDB2[(Ballot Inventory)]\nA16[Issue ballot paper]\nA17[Provide secrecy envelope]\nA18[Direct voter to booth]\nA19[Cast vote privately]\nA20[Insert ballot into box]\nA21[Update voter registry]\nA22[Thank voter and release]\nD6{More voters waiting?}\nA23[Monitor queue length]\nA24[Close entrance at official time]\nD7{Any voters still inside?}\nA25[Allow remaining voters to finish]\nA26[Seal ballot box]\nA27[Count unused ballots]\nA28[Reconcile issued ballots]\nD8{Counts balanced?}\nA29[Investigate discrepancy]\nSR3[[Discrepancy Resolution]]\nA30[Complete official tally sheet]\nA31[/Transmit preliminary results/]\nDB3[(Central Results Database)]\nA32[Secure physical ballots]\nA33[Archive documentation]\nEND([Voting Process Completed])\n\nST --> A1\nA1 --> A2\nA2 --> A3\nA3 --> D1\nD1 -- No --> A4\nA4 --> SR1\nSR1 -- Resolved --> D1\nD1 -- Yes --> A5\nA5 --> D2\nD2 -- No --> A6\nA6 --> A7\nA7 --> A8\nD2 -- Yes --> A8\nA8 --> A9\nA9 --> ET1\nET1 -- Station Ready --> A10\nA10 --> A11\nA11 --> D3\nD3 -- No --> A12\nA12 -- Next Voter --> D6\nD3 -- Yes --> A13\nA13 --> DB1\nDB1 --> D4\nD4 -- No --> A14\nA14 --> SR2\nSR2 -- Decision Made --> D5\nD4 -- Yes --> D5\nD5 -- No --> A12\nD5 -- Yes --> A15\nA15 --> DB2\nDB2 --> A16\nA16 --> A17\nA17 --> A18\nA18 --> A19\nA19 --> A20\nA20 --> A21\nA21 --> DB1\nA21 --> A22\nA22 --> D6\nD6 -- Yes --> A23\nA23 -- Call Next --> A10\nD6 -- No --> A24\nA24 --> D7\nD7 -- Yes --> A25\nA25 --> A26\nD7 -- No --> A26\nA26 --> A27\nA27 --> A28\nA28 --> D8\nD8 -- No --> A29\nA29 --> SR3\nSR3 -- Resolved --> A30\nD8 -- Yes --> A30\nA30 --> A31\nA31 --> DB3\nA30 --> A32\nA32 --> A33\nA33 --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 58,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Polling Day Begins])\nEnd([Polling Station Closed])\nVoid([ ])\n\nNationalDB[(National Voter Database)]\nBallotDB[(Ballot Inventory Database)]\nIncidentLog[(Incident Log Repository)]\n\nStart --> SetupNotice[Prepare station environment and materials]\nSetupNotice --> OpenDoors[Open polling station to public]\nOpenDoors -- Station ready --> VoterArrival[/Voter arrives at station/]\n\nsubgraph PreVoting_Preparation\n    A1[Inspect ballot boxes]\n    A2{Boxes empty and sealed?}\n    A3[Seal ballot boxes in view of observers]\n    A4[/Record seal numbers/]\n    A5[[Initialize voter registry system]]\n    A6[Arrange voting booths]\n    A7[Brief polling staff on procedures]\n    A8{All materials available?}\n    A9[Request missing materials]\n    A10[/Confirm readiness to authorities/]\nend\n\nSetupNotice --> A1\nA1 --> A2\nA2 -- Yes --> A3\nA2 -- No --> A1\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA8 -- Yes --> A10\nA9 --> A8\n\nsubgraph Voter_Processing\n    B1[/Request voter identification/]\n    B2{Valid ID presented?}\n    B3[Verify voter in registry]\n    B4{Voter found in database?}\n    B5{Already voted?}\n    B6[Mark voter as issued ballot]\n    B7[/Issue stamped ballot paper/]\n    B8[Provide voting instructions]\n    B9[[Assist voter if required]]\n    B10{Assistance requested?}\n    B11[Direct voter to private booth]\nend\n\nVoterArrival --> B1\nB1 --> B2\nB2 -- No --> IncidentEntry[Log identification issue]\nB2 -- Yes --> B3\nB3 --> NationalDB\nNationalDB --> B4\nB4 -- No --> IncidentEntry\nB4 -- Yes --> B5\nB5 -- Yes --> IncidentEntry\nB5 -- No --> B6\nB6 --> BallotDB\nB6 --> B7\nB7 --> B8\nB8 --> B10\nB10 -- Yes --> B9\nB10 -- No --> B11\nB9 --> B11\n\nsubgraph Ballot_Casting\n    C1[Mark ballot in secrecy]\n    C2{Ballot damaged?}\n    C3[Request replacement ballot]\n    C4[Cancel spoiled ballot]\n    C5[/Insert ballot into box/]\n    C6[Apply indelible ink to finger]\n    C7[Thank voter and guide exit]\nend\n\nB11 --> C1\nC1 --> C2\nC2 -- Yes --> C3\nC2 -- No --> C5\nC3 --> C4\nC4 --> C1\nC5 --> C6\nC6 --> C7\nC7 --> Void\n\nIncidentEntry --> IncidentLog\nIncidentEntry[Record incident details]\nIncidentEntry --> VoterArrival\n\nOpenDoors --> CloseCheck{Closing time reached?}\nCloseCheck -- No --> VoterArrival\nCloseCheck -- Yes --> CloseStation[Announce station closure]\nCloseStation --> SealBox[Seal ballot box slot]\nSealBox --> FinalCountPrep[Prepare materials for transport]\nFinalCountPrep --> A4\nFinalCountPrep --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 50,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

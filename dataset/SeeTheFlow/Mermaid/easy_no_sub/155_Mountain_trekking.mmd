@@ -1,0 +1,56 @@
+flowchart TD
+    Start([Mountain Trekking Journey Begins])
+    ResearchRoutes[Research mountain routes and difficulty levels]
+    WeatherCheck[/Review weather forecasts and alerts/]
+    WeatherOK{Are weather conditions safe?}
+    Permits[Apply for trekking permits]
+    PermitApproved{Permit approved?}
+    GearPrep[Prepare essential trekking gear]
+    GearListDB[(Equipment checklist database)]
+    FitnessAssess[Assess physical fitness level]
+    Fit{Fit for high altitude trekking?}
+    BookGuide[Book guide or trekking team]
+    EmergencyPlan[[Establish emergency response plan]]
+    TravelToTrail[Travel to trailhead location]
+    RegisterCheckpoint[/Register at ranger checkpoint/]
+    ClimbTrail[Ascend along marked trail]
+    AltitudeIssue{Altitude sickness symptoms?}
+    HandleAltitude[[Apply altitude response procedure]]
+    ReachSummit([Reach mountain summit])
+    CapturePhotos[/Document views and log achievement/]
+    DescendTrail[Descend safely via planned route]
+    Injury{Any injuries during descent?}
+    FirstAid[[Perform first aid and stabilization]]
+    CompleteTrek[Complete trek and return to base]
+    Pause([ ])
+    End([Trekking Process Ends])
+
+    Start -- Begin planning --> ResearchRoutes
+    ResearchRoutes -- Gather route data --> WeatherCheck
+    WeatherCheck --> WeatherOK
+    WeatherOK -- Clear --> Permits
+    WeatherOK -- Severe conditions --> ResearchRoutes
+    Permits --> PermitApproved
+    PermitApproved -- Approved --> GearPrep
+    PermitApproved -- Denied --> ResearchRoutes
+    GearPrep --> GearListDB
+    GearListDB --> FitnessAssess
+    FitnessAssess --> Fit
+    Fit -- Ready --> BookGuide
+    Fit -- Not ready --> FitnessAssess
+    BookGuide --> EmergencyPlan
+    EmergencyPlan --> TravelToTrail
+    TravelToTrail -- Arrive at basecamp --> RegisterCheckpoint
+    RegisterCheckpoint --> ClimbTrail
+    ClimbTrail --> AltitudeIssue
+    AltitudeIssue -- Symptoms present --> HandleAltitude
+    AltitudeIssue -- Stable --> ReachSummit
+    HandleAltitude -- Recovered --> ReachSummit
+    ReachSummit --> CapturePhotos
+    CapturePhotos --> DescendTrail
+    DescendTrail --> Injury
+    Injury -- Minor --> FirstAid
+    Injury -- None --> CompleteTrek
+    FirstAid -- Stabilized --> CompleteTrek
+    CompleteTrek --> Pause
+    Pause --> End

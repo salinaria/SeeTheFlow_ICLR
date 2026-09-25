@@ -1,0 +1,16 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive an integer n"/]
+    B --> C{"Is n less than or equal to 3?"}
+    C -->|Yes| D[/"Return n"/]
+    D --> Z(["End"])
+    C -->|No| E["Set res to n"]
+    E --> F{"For x in range from 1 to n inclusive"}
+    F --> G["Set temp to x squared"]
+    G --> H{"Is temp greater than n?"}
+    H -->|Yes| I["Break the loop"]
+    I --> J["Set res to the minimum of res and 1 plus the recursive call result"]
+    H -->|No| K["Call get_Min_Squares with (n - temp)"]
+    K --> J
+    J --> F
+    F --> L[/"Return res"/]
+    L --> Z

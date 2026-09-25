@@ -1,0 +1,76 @@
+graph LR
+    N0([Evidence Collection])
+    N1[(Post_Incident Review)]
+    N2[(Disaster Relief Coordination)]
+    N3[/Fire Suppression/]
+    N4[[Search and Rescue Operations]]
+    N5[[Drug Interdiction]]
+    N6([Border Security])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Crowd Management
+        nest0_0[(Victim Support Services)]
+        nest0_1[(Surveillance Review)]
+        nest0_2[(Hazard Detection)]
+        nest0_3[Emergency Dispatch]
+    end
+    N0 --> |predicts| N1
+    N1 --> |contains| N2
+    N2 -.-> |debriefs| N3
+    N3 --> N4
+    N4 -.-> |controls| N5
+    N5 -.-> |monitors| N6
+    nest0_0 --> nest0_1
+    nest0_1 -.-> |dispatches| nest0_2
+    nest0_2 -.-> nest0_3
+    N5 -.-> nest0_0
+    nest0_3 -.-> N3
+    N0 -.-> S0
+    S0 -.-> N4
+    S0 --> N3
+    S0 -.-> N5
+    N1 -.-> M0
+    N0 -.-> M0
+    M0 -.-> N3
+    N1 --> M1
+    N2 -.-> |arrests| M1
+    N0 -.-> M1
+    M1 -.-> N4
+    style N0 fill:#F9FBE7,stroke:#C0CA33
+    style N1 fill:#F9FBE7,stroke:#C0CA33
+    style N2 fill:#F9FBE7,stroke:#C0CA33
+    style N3 fill:#F9FBE7,stroke:#C0CA33
+    style N4 fill:#F9FBE7,stroke:#C0CA33
+    style N5 fill:#F5F5DC,stroke:#BCB88A
+    style N6 fill:#F5F5DC,stroke:#BCB88A
+    style S0 fill:#F5F5DC,stroke:#BCB88A
+    style M0 fill:#F9FBE7,stroke:#C0CA33
+    style M1 fill:#FFDAB9,stroke:#FFC085
+    style nest0_0 fill:#F5F5DC,stroke:#BCB88A
+    style nest0_1 fill:#F9FBE7,stroke:#C0CA33
+    style nest0_2 fill:#F9FBE7,stroke:#C0CA33
+    style nest0_3 fill:#FFDAB9,stroke:#FFC085
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#C0CA33,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#C0CA33,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#C0CA33,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#BCB88A,stroke-width:2px,fill:none;

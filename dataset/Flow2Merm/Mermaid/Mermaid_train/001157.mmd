@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept model as an input parameter"/]
+    B --> C["Start a loop to iterate through each tag in model.tags"]
+    C --> D{"self.is_tag(tag) is True?"}
+    D -->|"Yes"| E[/"Return True"/]
+    E --> F(["End"])
+    D -->|"No"| C
+    C --> G[/"Return False"/]
+    G --> F

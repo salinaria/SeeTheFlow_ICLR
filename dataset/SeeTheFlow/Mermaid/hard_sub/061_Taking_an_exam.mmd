@@ -1,0 +1,114 @@
+flowchart TD
+
+%% مستقل nodes
+Start([Begin Exam Journey])
+End([Exam Process Completed])
+SystemDB[(Exam Management Database)]
+ResultsDB[(Results Repository)]
+Transition1([ ])
+Transition2([ ])
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Preparation Phase
+A1[Review exam schedule and requirements]
+A2[/Receive exam confirmation email/]
+A3[Gather required materials]
+A4{All materials ready?}
+A5[Acquire missing materials]
+A6[Verify exam location or login link]
+A7{Online exam?}
+A8[Arrange quiet workspace]
+A9[Plan travel to test center]
+A10[[Identity Verification Procedure]]
+A11[/Upload or present identification/]
+A12{ID valid?}
+A13[Resolve identification issues]
+A14[Read exam rules carefully]
+A15[Agree to academic integrity policy]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A3
+A4 -- Yes --> A6
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A9
+A8 --> A10
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 -- No --> A13
+A13 --> A11
+A12 -- Yes --> A14
+A14 --> A15
+A15 --> Transition2
+
+subgraph Exam Execution Phase
+B1[Log into exam system or enter hall]
+B2{Access granted?}
+B3[Contact technical or on site support]
+B4[[System Authentication Check]]
+B5[Read all instructions thoroughly]
+B6[Start answering questions]
+B7{Understand the question?}
+B8[Re read and analyze question]
+B9[Select or write answer]
+B10[/Save response/]
+B11{More questions remaining?}
+B12[Review flagged questions]
+B13{Time remaining?}
+B14[Submit final answers]
+B15[/Receive submission confirmation/]
+end
+
+Transition2 --> B1
+B1 --> B2
+B2 -- No --> B3
+B3 --> B4
+B4 --> B1
+B2 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 -- No --> B8
+B8 --> B9
+B7 -- Yes --> B9
+B9 --> B10
+B10 --> SystemDB
+SystemDB --> B11
+B11 -- Yes --> B6
+B11 -- No --> B12
+B12 --> B13
+B13 -- Yes --> B6
+B13 -- No --> B14
+B14 --> B15
+
+subgraph Post Exam Phase
+C1[Log out from system or leave hall]
+C2[Complete optional feedback form]
+C3[/Receive score notification/]
+C4{Passed exam?}
+C5[Celebrate achievement]
+C6[Review performance report]
+C7[Identify improvement areas]
+C8[[Schedule Retake Procedure]]
+C9[/Register for retake/]
+end
+
+B15 --> C1
+C1 --> C2
+C2 --> ResultsDB
+ResultsDB --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> SystemDB
+C5 --> End
+C9 --> End

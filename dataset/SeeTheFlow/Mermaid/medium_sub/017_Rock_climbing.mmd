@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start Climbing Journey])
+End([Climb Completed])
+Transition1([ ])
+LogDB[(Climbing Log Database)]
+
+Start --> A1
+A5 -- Approved --> B1
+A5 -- Not suitable --> A2
+B4 -- Yes --> B5
+B4 -- No --> B6
+C3 -- Correct --> C4
+C3 -- Incorrect --> C2
+C6 -- Secure --> C7
+C6 -- Unsafe --> C5
+D3 -- Yes --> D4
+D3 -- No --> D5
+D6 -- Success --> D7
+D6 -- Fall --> D8
+D8 --> C5
+D7 --> E1
+E3 -- Logged --> End
+E3 -- Retry planned --> A1
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B5 --> C1
+B6 --> C1
+C1 --> C2
+C2 --> C3
+C4 --> C5
+C5 --> C6
+C7 --> D1
+D1 --> D2
+D2 --> D3
+D4 --> D6
+D5 --> D6
+D7 --> Transition1
+Transition1 --> E1
+E1 --> E2
+E2 --> E3
+E3 --> LogDB
+
+subgraph Preparation Phase
+A1[Research climbing styles and locations]
+A2[Select indoor gym or outdoor crag]
+A3[/Review weather and access conditions/]
+A4[Assess personal fitness level]
+A5{Is the route appropriate for skill level?}
+end
+
+subgraph Gear and Safety Setup
+B1[Gather essential climbing equipment]
+B2[/Inspect harness, rope, and hardware/]
+B3[[Tie-in and partner safety check]]
+B4{Is all equipment functioning properly?}
+B5[Proceed with selected protection system]
+B6[Replace or repair faulty gear]
+end
+
+subgraph Climbing Execution
+C1[Approach the base of the route]
+C2[Plan sequence of hand and foot movements]
+C3{Body position balanced?}
+C4[Adjust stance and grip technique]
+C5[Clip quickdraws or place protection]
+C6{Protection secure?}
+C7[Continue upward progression]
+D1[Maintain steady breathing and focus]
+D2[Communicate with belayer clearly]
+D3{Reached crux section?}
+D4[Apply advanced movement techniques]
+D5[Climb using efficient basic technique]
+D6{Reached anchor or top?}
+D7[Secure anchor and call off belay]
+D8[Fall and rely on belay system]
+end
+
+subgraph Post Climb Activities
+E1[Lower safely to the ground]
+E2[/Record performance notes and feedback/]
+E3[[Analyze performance and recovery needs]]
+end

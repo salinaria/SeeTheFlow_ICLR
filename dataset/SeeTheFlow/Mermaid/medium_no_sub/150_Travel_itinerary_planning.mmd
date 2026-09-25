@@ -1,0 +1,76 @@
+flowchart TD
+    Start([Travel planning begins])
+    EmptyInit([ ])
+    TravelerProfile[Create detailed traveler profile with preferences and constraints]
+    PreferencesIO[/Collect destinations, dates, and budget inputs/]
+    BudgetCheck{Is the planned budget realistic?}
+    AdjustBudget[Revise budget assumptions and adjust expectations]
+    DestinationResearch[Research potential destinations aligned with interests]
+    DestinationDB[(Destination knowledge base)]
+    CompareDestinations{Compare destinations against criteria}
+    SelectDestination[Confirm selected destination]
+    VisaCheck{Are entry visas or permits required?}
+    VisaProcess[[Handle visa application process]]
+    FlightSearch[Search for optimal flight options]
+    FlightAPI[(Airline and aggregator systems)]
+    FlightDecision{Is a suitable flight available?}
+    BookFlight[Secure flight reservation]
+    AccommodationSearch[Identify preferred accommodation options]
+    HotelDB[(Hotel and rental database)]
+    AccommodationDecision{Is accommodation available?}
+    BookAccommodation[Confirm lodging reservation]
+    ActivityPlanning[Design daily activities and experiences]
+    ActivityDB[(Tours and attractions repository)]
+    ScheduleBuilder[[Build optimized daily schedule]]
+    TransportPlanning[Arrange local transportation and transfers]
+    InsuranceCheck{Is travel insurance required?}
+    PurchaseInsurance[Purchase comprehensive travel insurance]
+    ItineraryDraft[/Generate draft itinerary document/]
+    ReviewDecision{Does the traveler approve the itinerary?}
+    ReviseItinerary[Incorporate feedback and refine plans]
+    FinalItinerary[/Publish finalized itinerary package/]
+    ConfirmationDB[(Booking and confirmation records)]
+    NotifyTraveler[Send confirmations and travel documents]
+    EndEmpty([ ])
+    End([Travel itinerary completed])
+
+    Start -- Begin --> EmptyInit
+    EmptyInit --> TravelerProfile
+    TravelerProfile -- Provide details --> PreferencesIO
+    PreferencesIO --> BudgetCheck
+    BudgetCheck -- Within budget --> DestinationResearch
+    BudgetCheck -- Over budget --> AdjustBudget
+    AdjustBudget --> PreferencesIO
+    DestinationResearch -- Query data --> DestinationDB
+    DestinationDB --> CompareDestinations
+    CompareDestinations -- Best option found --> SelectDestination
+    CompareDestinations -- No clear winner --> DestinationResearch
+    SelectDestination --> VisaCheck
+    VisaCheck -- Visa required --> VisaProcess
+    VisaCheck -- No visa needed --> FlightSearch
+    VisaProcess -- Approval received --> FlightSearch
+    FlightSearch -- Request options --> FlightAPI
+    FlightAPI --> FlightDecision
+    FlightDecision -- Suitable flight available --> BookFlight
+    FlightDecision -- No suitable flight --> FlightSearch
+    BookFlight -- Flight confirmed --> AccommodationSearch
+    AccommodationSearch -- Check availability --> HotelDB
+    HotelDB --> AccommodationDecision
+    AccommodationDecision -- Rooms available --> BookAccommodation
+    AccommodationDecision -- Sold out --> AccommodationSearch
+    BookAccommodation -- Stay confirmed --> ActivityPlanning
+    ActivityPlanning -- Retrieve tours --> ActivityDB
+    ActivityDB --> ScheduleBuilder
+    ScheduleBuilder -- Draft schedule --> TransportPlanning
+    TransportPlanning --> InsuranceCheck
+    InsuranceCheck -- Insurance required --> PurchaseInsurance
+    InsuranceCheck -- Coverage adequate --> ItineraryDraft
+    PurchaseInsurance -- Policy issued --> ItineraryDraft
+    ItineraryDraft -- Send for review --> ReviewDecision
+    ReviewDecision -- Approved --> FinalItinerary
+    ReviewDecision -- Changes requested --> ReviseItinerary
+    ReviseItinerary --> ItineraryDraft
+    FinalItinerary -- Store record --> ConfirmationDB
+    ConfirmationDB --> NotifyTraveler
+    NotifyTraveler -- Notification sent --> EndEmpty
+    EndEmpty -- Close process --> End

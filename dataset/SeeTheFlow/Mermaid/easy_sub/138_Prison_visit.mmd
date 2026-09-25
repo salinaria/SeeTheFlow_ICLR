@@ -1,0 +1,53 @@
+flowchart TD
+
+    A([Visit Intention Arises])
+    Z([Visit Completed Successfully])
+    Y([ ])
+    DB[(Visitor Records Database)]
+
+    A --> B[/Submit visit request form/]
+    B -->|Data captured| C[Log request in system]
+    C --> DB
+    DB --> D{Is visitor approved?}
+
+    subgraph Pre-Visit Authorization
+        D -->|Yes| E[Send approval notification]
+        D -->|No| F[Notify rejection with reason]
+        F --> G([ ])
+        E --> H[Schedule visit date and time]
+        H --> I[/Send visit guidelines and rules/]
+    end
+
+    I --> J[Visitor arrives at facility]
+
+    subgraph Security Screening
+        J --> K[Verify identity documents]
+        K --> L{Valid identification?}
+        L -->|No| M[Reject entry and log incident]
+        M --> Y
+        L -->|Yes| N[Conduct security screening]
+        N --> O{Prohibited items detected?}
+        O -->|Yes| P[Confiscate items and issue warning]
+        O -->|No| Q[Clear visitor for entry]
+        P --> Q
+    end
+
+    Q --> R[[Escort visitor to visitation area]]
+
+    subgraph Visitation Process
+        R --> S[Confirm inmate availability]
+        S --> T{Inmate available?}
+        T -->|No| U[Reschedule visit]
+        U --> Y
+        T -->|Yes| V[Begin supervised visit]
+        V --> W[/Monitor visit duration and behavior/]
+        W --> X{Rules violated?}
+        X -->|Yes| AA[Terminate visit early]
+        X -->|No| AB[Complete full visit session]
+        AA --> AC[Record incident report]
+        AB --> AD[Log visit completion]
+    end
+
+    AC --> AE[[Escort visitor to exit]]
+    AD --> AE
+    AE --> Z

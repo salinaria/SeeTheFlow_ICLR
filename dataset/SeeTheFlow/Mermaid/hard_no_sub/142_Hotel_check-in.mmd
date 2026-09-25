@@ -1,0 +1,102 @@
+flowchart TD
+    A([Guest Arrives at Hotel])
+    B([ ])
+    C[Guest approaches front desk]
+    D[/Request reservation details/]
+    E[Retrieve booking]
+    F[(Reservation Database)]
+    G{Reservation found?}
+    H[Create new booking record]
+    I[/Collect walk-in details/]
+    J{Room available?}
+    K[Offer alternative options]
+    L{Guest accepts alternative?}
+    M[Cancel check-in process]
+    N[Verify guest identity]
+    O[/Scan ID document/]
+    P{ID valid?}
+    Q[Request valid identification]
+    R[Update guest profile]
+    S[(Guest Database)]
+    T[Confirm length of stay]
+    U[/Capture check-out date/]
+    V[Assign room]
+    W[(Room Inventory)]
+    X{Room clean and ready?}
+    Y[Notify housekeeping]
+    Z[[Prepare room immediately]]
+    AA{Room ready now?}
+    AB[Select different room]
+    AC[Register payment method]
+    AD[/Pre-authorize credit card/]
+    AE{Authorization approved?}
+    AF[Request alternate payment]
+    AG{Payment secured?}
+    AH[Activate key card]
+    AI[[Encode key card]]
+    AJ[/Provide welcome information/]
+    AK[Explain hotel amenities and policies]
+    AL[Issue parking pass if required]
+    AM{Special requests noted?}
+    AN[Arrange requested services]
+    AO[[Notify concierge or service team]]
+    AP[Finalize registration in system]
+    AQ[(Check-in Log)]
+    AR[Hand over key card]
+    AS([Guest Proceeds to Room])
+    AT([End Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G -- Yes --> N
+    G -- No --> I
+    I --> H
+    H --> J
+    J -- No --> K
+    J -- Yes --> N
+    K --> L
+    L -- No --> M
+    L -- Yes --> N
+    M --> AT
+    N --> O
+    O --> P
+    P -- No --> Q
+    P -- Yes --> R
+    Q --> O
+    R --> S
+    S --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X -- No --> Y
+    X -- Yes --> AC
+    Y --> Z
+    Z --> AA
+    AA -- No --> AB
+    AA -- Yes --> AC
+    AB --> V
+    AC --> AD
+    AD --> AE
+    AE -- No --> AF
+    AE -- Yes --> AG
+    AF --> AG
+    AG -- No --> M
+    AG -- Yes --> AH
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AK --> AL
+    AL --> AM
+    AM -- Yes --> AN
+    AM -- No --> AP
+    AN --> AO
+    AO --> AP
+    AP --> AQ
+    AQ --> AR
+    AR --> AS
+    AS --> AT

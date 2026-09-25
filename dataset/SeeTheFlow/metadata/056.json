@@ -1,0 +1,72 @@
+{
+  "index": 56,
+  "context": "Neighborhood watch meeting",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Neighborhood Watch Meeting Begins])\nB([ ])\nC[Welcome residents and outline the purpose of the gathering]\nD[/Attendance Sheet/]\nE[Record participant details]\nF[(Member Database)]\nG[Review recent incidents in the area]\nH[/Incident Reports/]\nI{Is there an urgent safety issue?}\nJ[Discuss immediate response actions]\nK[Schedule patrol adjustments]\nL[[Coordinate with Local Police]]\nM[/Police Feedback/]\nN{Are additional volunteers needed?}\nO[Recruit Volunteers]\nP[Assign patrol zones and communication channels]\nQ[(Patrol Schedule Database)]\nR[Open floor for community concerns and suggestions]\nS{Any unresolved concerns?}\nT[Plan follow-up meeting and define responsibilities]\nU([Meeting Adjourned])\n\nA --> B\nB --> C\nC --> D -- Distribute sheet -->\nD --> E\nE --> F -- Store data -->\nF --> G\nG --> H -- Present reports -->\nH --> I\nI -- Yes --> J\nI -- No --> K\nJ --> L -- Escalate -->\nK --> L\nL --> M -- Receive input -->\nM --> N\nN -- Yes --> O\nN -- No --> P\nO --> P -- Confirm volunteers -->\nP --> Q -- Update schedule -->\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> U\nT --> U -- Close session -->",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 31,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Neighborhood Watch Meeting Initiated])\nCalendar[(Community Event Calendar)]\nEnd([Meeting Closed and Follow-up Ongoing])\nTransition([ ])\n\nStart --> Calendar\nCalendar -->|Scheduled Date Reached| Transition\n\nsubgraph Preparation Phase\nA1[Confirm meeting agenda and objectives]\nA2[/Send invitations to residents/]\nA3[Reserve community hall]\nA4{Is quorum confirmed?}\nA5[Adjust outreach efforts]\nA6[[Coordinate with local police liaison]]\nend\n\nTransition --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 -->|Increase awareness| A2\nA4 -- Yes --> A6\n\nsubgraph Meeting Execution\nB1([Meeting Called to Order])\nB2[Review recent neighborhood incidents]\nB3[/Present crime statistics report/]\nB4{Are new safety concerns raised?}\nB5[Document concerns in shared log]\nB6[[Facilitate open discussion session]]\nB7[Summarize agreed action items]\nend\n\nA6 -->|Preparation Complete| B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB5 --> B6\nB4 -- No --> B6\nB6 --> B7\n\nsubgraph Action Planning and Follow-up\nC1[Assign responsibilities to volunteers]\nC2[/Distribute meeting minutes/]\nC3{Need collaboration with authorities?}\nC4[[Escalate issues to police department]]\nC5[Set date for next meeting]\nend\n\nB7 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- No --> C5\nC4 -->|After coordination| C5\nC5 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Neighborhood Watch Meeting Begins])\n    B([ ])\n    C[Residents arrive and sign in]\n    D[/Collect contact information/]\n    E[(Member Database)]\n    F[Confirm quorum]\n    G{Is quorum met?}\n    H[Delay start time]\n    I[Reschedule meeting]\n    J([ ])\n    K[Open meeting and welcome attendees]\n    L[Review agenda]\n    M{Agenda approved?}\n    N[Revise agenda items]\n    O[Present recent incident reports]\n    P[/Share crime statistics/]\n    Q[(Incident Records)]\n    R[[Invite local police representative]]\n    S[Discuss neighborhood concerns]\n    T{Urgent issue identified?}\n    U[Assign response team]\n    V[[Plan patrol schedule]]\n    W[/Update patrol calendar/]\n    X[(Patrol Log)]\n    Y[Review budget and funding]\n    Z{Budget sufficient?}\n    AA[Propose fundraising activity]\n    AB[Vote on proposals]\n    AC{Proposal approved?}\n    AD[Document decisions and action items]\n    AE[/Distribute meeting minutes/]\n    AF[(Archive Records)]\n    AG[Schedule next meeting date]\n    AH([Meeting Adjourned])\n\n    A --> B\n    B --> C -- Arrival --> D\n    D --> E -- Store data --> F\n    F --> G\n    G -- No --> H\n    H --> I -- Notified --> AH\n    G -- Yes --> J\n    J --> K\n    K --> L -- Agenda review --> M\n    M -- No --> N\n    N --> L -- Revised --> M\n    M -- Yes --> O\n    O --> P -- Present data --> Q\n    Q --> R\n    R --> S -- Community input --> T\n    T -- Yes --> U\n    U --> V -- Coordinate --> W\n    W --> X\n    T -- No --> Y\n    X --> Y\n    Y --> Z\n    Z -- No --> AA\n    AA --> AB -- Submit proposal --> AC\n    Z -- Yes --> AB\n    AC -- No --> AD\n    AC -- Yes --> AD\n    AD --> AE -- Share minutes --> AF\n    AF --> AG\n    AG --> AH -- Close session -->",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Neighborhood safety concern raised])\nTrigger[/Receive incident report or community request/]\nCommunityDB[(Resident Contact Database)]\nArchiveDB[(Meeting Records Archive)]\nEnd([Meeting process concluded])\nEmpty1([ ])\n\nStart --> Trigger\nTrigger -- Log request --> CommunityDB\nCommunityDB --> Empty1\nEmpty1 --> PrepStart\n\nsubgraph Preparation Phase\nPrepStart[Schedule neighborhood watch meeting]\nSelectVenue[Confirm venue and time]\nNotifyResidents[/Send invitations and agenda to residents/]\nCollectRSVP[/Collect RSVPs and special requests/]\nCheckQuorum{Is quorum confirmed?}\nAdjustPlan[Adjust date or outreach strategy]\nPrepareMaterials[Prepare sign in sheets and briefing slides]\nAssignRoles[[Assign facilitator and note taker]]\nEndPrep([ ])\nPrepStart --> SelectVenue\nSelectVenue --> NotifyResidents\nNotifyResidents -- Invitations sent --> CollectRSVP\nCollectRSVP --> CheckQuorum\nCheckQuorum -- No --> AdjustPlan\nAdjustPlan --> NotifyResidents\nCheckQuorum -- Yes --> PrepareMaterials\nPrepareMaterials --> AssignRoles\nAssignRoles --> EndPrep\nend\n\nEndPrep --> SessionStart\n\nsubgraph Meeting Session\nSessionStart[Open meeting and welcome participants]\nSignIn[/Residents sign attendance sheet/]\nPresentAgenda[Review agenda and meeting objectives]\nDiscussIncidents[Discuss recent incidents in the area]\nIncidentLog[(Incident Log Database)]\nIdentifyConcerns{Are new risks identified?}\nRecordRisks[/Document new risks and observations/]\nProposeActions[Propose patrols or preventive actions]\nVoteActions{Do members approve proposed actions?}\nReviseActions[Revise proposals based on feedback]\nConfirmActions[[Confirm action plan and responsibilities]]\nSessionClose([ ])\nSessionStart --> SignIn\nSignIn -- Attendance recorded --> PresentAgenda\nPresentAgenda --> DiscussIncidents\nDiscussIncidents -- Update records --> IncidentLog\nDiscussIncidents --> IdentifyConcerns\nIdentifyConcerns -- Yes --> RecordRisks\nRecordRisks --> ProposeActions\nIdentifyConcerns -- No --> ProposeActions\nProposeActions --> VoteActions\nVoteActions -- No --> ReviseActions\nReviseActions --> ProposeActions\nVoteActions -- Yes --> ConfirmActions\nConfirmActions --> SessionClose\nend\n\nSessionClose --> FollowStart\n\nsubgraph Follow Up and Monitoring\nFollowStart[Distribute meeting minutes to residents]\nUpdateDatabase[/Update action items in tracking sheet/]\nTaskDB[(Action Item Tracker)]\nMonitorProgress[Monitor patrols and assigned tasks]\nProgressCheck{Are tasks completed on time?}\nSendReminders[Send reminders to responsible members]\nEvaluateImpact[[Evaluate impact on neighborhood safety]]\nFollowEnd([ ])\nFollowStart --> UpdateDatabase\nUpdateDatabase -- Save updates --> TaskDB\nTaskDB --> MonitorProgress\nMonitorProgress --> ProgressCheck\nProgressCheck -- No --> SendReminders\nSendReminders --> MonitorProgress\nProgressCheck -- Yes --> EvaluateImpact\nEvaluateImpact --> FollowEnd\nend\n\nFollowEnd -- Archive records --> ArchiveDB\nArchiveDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Neighborhood Watch Meeting Begins])\nB([ ])\nC[Residents arrive and sign in]\nD[/Collect attendee contact details/]\nE[(Resident Database)]\nF[Distribute meeting agenda copies]\nG[Welcome participants and open session]\nH{Is quorum reached?}\nI[Delay start and encourage outreach]\nJ[Confirm quorum and proceed]\nK[Review previous meeting minutes]\nL{Approve previous minutes?}\nM[Record requested amendments]\nN[Approve minutes as presented]\nO[(Meeting Minutes Archive)]\nP[Present recent incident reports]\nQ[/Display local crime statistics/]\nR[(Incident Log Database)]\nS[[Invite guest speaker from police department]]\nT[Guest shares safety updates]\nU[Open floor for resident concerns]\nV[/Capture questions and feedback/]\nW[(Concern Register)]\nX{Is issue urgent?}\nY[Assign rapid response follow up]\nZ[Schedule issue for committee review]\nAA[[Form working groups]]\nAB[Define patrol schedules]\nAC[/Collect volunteer availability/]\nAD[(Volunteer Roster)]\nAE{Enough volunteers?}\nAF[Recruit additional members]\nAG[Confirm patrol coverage plan]\nAH[Discuss budget and funding]\nAI[/Review expense report/]\nAJ[(Financial Records)]\nAK{Approve new expenses?}\nAL[Revise budget proposal]\nAM[Authorize expenditures]\nAN[Plan upcoming community events]\nAO[Summarize action items clearly]\nAP[/Distribute summary via email/]\nAQ[(Email List Database)]\nAR[Set next meeting date]\nAS[Closing remarks and appreciation]\nAT([Meeting Adjourned])\n\nA --> B\nB --> C\nC --> D\nD --> E\nC --> F\nF --> G\nG --> H\nH -- No --> I\nH -- Yes --> J\nI --> J\nJ --> K\nK --> L\nL -- No --> M\nL -- Yes --> N\nM --> O\nN --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX -- Yes --> Y\nX -- No --> Z\nY --> AA\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AF\nAE -- Yes --> AG\nAF --> AG\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK -- No --> AL\nAK -- Yes --> AM\nAL --> AN\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Neighborhood Concern Raised]) \nTrigger[/Resident submits concern or observation/]\nDB[(Community Incident Log)]\nTransition([ ])\n\nStart --> Trigger\nTrigger -- Log entry --> DB\nDB --> Transition\n\nsubgraph Planning_Phase [Planning and Preparation]\nA1[Review reported issues and trends]\nA2{Is a meeting required?}\nA3[Define meeting objectives]\nA4[Select date and venue]\nA5[/Send invitations to residents/]\nA6[/Notify local police liaison/]\nA7{Confirm minimum attendance?}\nA8[Adjust schedule]\nA9[Prepare agenda document]\nA10[[Arrange venue logistics]]\nA11[Print materials and sign-in sheet]\nA12([ ])\nend\n\nTransition --> A1\nA1 --> A2\nA2 -- No --> A12\nA2 -- Yes --> A3\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 -- No --> A8\nA8 --> A5\nA7 -- Yes --> A9\nA9 --> A10\nA10 --> A11\nA11 --> A12\n\nsubgraph Meeting_Execution [Meeting Execution]\nB1([Meeting Begins])\nB2[/Collect attendee signatures/]\nB3[Welcome participants and state purpose]\nB4[Review agenda]\nB5[/Present recent incident data/]\nB6{Any urgent threats reported?}\nB7[Discuss urgent threat details]\nB8[[Contact authorities immediately]]\nB9[Facilitate open discussion]\nB10{Propose new initiatives?}\nB11[Document proposed initiatives]\nB12[Vote on priority actions]\nB13{Consensus achieved?}\nB14[Assign action owners]\nB15[Schedule follow-up date]\nB16([ ])\nend\n\nA12 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 -- Yes --> B7\nB7 --> B8\nB8 --> B9\nB6 -- No --> B9\nB9 --> B10\nB10 -- Yes --> B11\nB11 --> B12\nB12 --> B13\nB13 -- No --> B9\nB13 -- Yes --> B14\nB10 -- No --> B14\nB14 --> B15\nB15 --> B16\n\nsubgraph Post_Meeting_Follow_Up [Post Meeting Follow Up]\nC1[Compile meeting minutes]\nC2[/Distribute summary to residents/]\nC3[Update action tracker]\nC4[(Action Tracker Database)]\nC5{Actions on schedule?}\nC6[Send reminder to responsible parties]\nC7[[Evaluate impact of actions]]\nC8{Improvements observed?}\nC9[Document improvements]\nC10[Plan corrective measures]\nC11([ ])\nend\n\nB16 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 -- No --> C6\nC6 --> C3\nC5 -- Yes --> C7\nC7 --> C8\nC8 -- Yes --> C9\nC8 -- No --> C10\nC9 --> C11\nC10 --> C11\n\nC11 --> DB\nC11 --> End([Meeting Cycle Closed])",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 51,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

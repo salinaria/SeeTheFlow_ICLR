@@ -1,0 +1,28 @@
+flowchart TD
+    A(["Start"]) --> B["Confirm operating system is Mountain Lion or later"]
+    B --> C["Ensure computer and Apple TV are connected to the same network"]
+    C --> D["Check version of the operating system"]
+    D --> E{"Is the OS Mountain Lion?"}
+    E -->|Yes| F["Only display mirroring available"]
+    E -->|No| G{"Is the OS Mavericks or later?"}
+    G -->|Yes| H["Second display can be used as an extension"]
+    G -->|No| I(["End"])
+    F --> I
+    H --> J["Locate the AirPlay menu"]
+    J --> K{"Is AirPlay menu visible?"}
+    K -->|Yes| L["Select Apple TV from devices list"]
+    K -->|No| M(["End"])
+    L --> N["Access display settings"]
+    N --> O["Click Apple menu > System Preferences > Displays > Arrangement tab"]
+    O --> P["Arrange screens for natural cursor flow"]
+    P --> Q{"Is OS Mavericks or later and mirroring desired?"}
+    Q -->|Yes| R["Check 'Mirror Displays' box"]
+    R --> S(["End"])
+    Q -->|No| T{"Is mirroring not desired?"}
+    T -->|Yes| U(["End"])
+    T -->|No| V["Manage window organization"]
+    V --> W["Open System Preferences > Mission Control"]
+    W --> X["Uncheck 'Displays have separate spaces' if spanning is desired"]
+    X --> Y["Assign apps to specific Spaces"]
+    Y --> Z["Right-click app icon > Options > Choose display"]
+    Z --> S

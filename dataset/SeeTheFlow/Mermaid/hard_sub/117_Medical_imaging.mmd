@@ -1,0 +1,136 @@
+flowchart TD
+    Start([Start Medical Imaging Workflow])
+    End([End of Imaging Episode])
+    EmptyArchive([ ])
+    RIS[(Radiology Information System)]
+    PACS[(Picture Archiving and Communication System)]
+    BillingDB[(Billing System)]
+    QualityRegistry[(Quality Registry Database)]
+
+    OrderReceived[/Imaging order received electronically/]
+    CheckOrder[Review clinical indication and completeness]
+    OrderComplete{Is the order complete?}
+    ClarifyOrder[Contact referring provider for clarification]
+    ScheduleExam[Schedule imaging appointment]
+    NotifyPatient[/Send preparation instructions to patient/]
+    PatientArrives([Patient arrives at imaging department])
+    ArchiveLongTerm[Archive study for long term storage]
+
+    Start --> OrderReceived
+    OrderReceived --> CheckOrder
+    CheckOrder --> OrderComplete
+    OrderComplete -- No --> ClarifyOrder
+    ClarifyOrder --> CheckOrder
+    OrderComplete -- Yes --> ScheduleExam
+    ScheduleExam --> NotifyPatient
+    NotifyPatient --> PatientArrives
+    OrderReceived --> RIS
+    SignReport --> RIS
+    SubmitBilling --> BillingDB
+    UpdateRegistry --> QualityRegistry
+    ArchiveLongTerm --> PACS
+    ArchiveLongTerm --> EmptyArchive
+    EmptyArchive --> End
+
+    subgraph Patient_Preparation_Phase
+        RegisterPatient[Register patient in system]
+        VerifyIdentity[Verify patient identity]
+        ConsentForm[/Provide consent documentation/]
+        ConsentSigned{Consent signed?}
+        AssessContra[Assess contraindications]
+        ContraClear{Contraindications present?}
+        IVAccess[Establish IV access if required]
+        PrepComplete[[Preparation checklist subroutine]]
+    end
+
+    PatientArrives --> RegisterPatient
+    RegisterPatient --> VerifyIdentity
+    VerifyIdentity --> ConsentForm
+    ConsentForm --> ConsentSigned
+    ConsentSigned -- No --> End
+    ConsentSigned -- Yes --> AssessContra
+    AssessContra --> ContraClear
+    ContraClear -- Yes --> ClarifyOrder
+    ContraClear -- No --> IVAccess
+    IVAccess --> PrepComplete
+    PrepComplete --> SelectModality
+
+    subgraph Image_Acquisition_Phase
+        SelectModality[Select appropriate modality]
+        CalibrateScanner[Perform equipment calibration]
+        PositionPatient[Position patient accurately]
+        SetProtocol[Configure imaging protocol]
+        SafetyChecklist[[Run safety checklist]]
+        RadiationNeeded{Ionizing radiation modality?}
+        ApplyProtection[Apply radiation protection measures]
+        InjectContrast[Administer contrast agent]
+        MonitorPatient[Monitor patient during scan]
+        AcquireImages[Acquire diagnostic images]
+        ImageQualityOK{Image quality acceptable?}
+        RepeatScan[Repeat acquisition with adjustments]
+        SendToPACS[/Transmit images to PACS/]
+    end
+
+    SelectModality --> CalibrateScanner
+    CalibrateScanner --> PositionPatient
+    PositionPatient --> SetProtocol
+    SetProtocol --> SafetyChecklist
+    SafetyChecklist --> RadiationNeeded
+    RadiationNeeded -- Yes --> ApplyProtection
+    RadiationNeeded -- No --> InjectContrast
+    ApplyProtection --> InjectContrast
+    InjectContrast --> MonitorPatient
+    MonitorPatient --> AcquireImages
+    AcquireImages --> ImageQualityOK
+    ImageQualityOK -- No --> RepeatScan
+    RepeatScan --> AcquireImages
+    ImageQualityOK -- Yes --> SendToPACS
+    SendToPACS --> PACS
+    SendToPACS --> RadiologistAssign
+
+    subgraph Interpretation_and_Diagnosis
+        RadiologistAssign[Assign radiologist]
+        RetrieveImages[Retrieve images from archive]
+        ReviewImages[Interpret imaging findings]
+        AdditionalViews{Need additional views?}
+        CorrelateHistory[Correlate with clinical history]
+        DictateFindings[/Dictate preliminary findings/]
+        CriticalFinding{Critical result identified?}
+        NotifyPhysician[Notify referring physician immediately]
+        FinalizeReport[Finalize diagnostic report]
+        SignReport[Electronically sign report]
+    end
+
+    RadiologistAssign --> RetrieveImages
+    RetrieveImages --> PACS
+    RetrieveImages --> ReviewImages
+    ReviewImages --> AdditionalViews
+    AdditionalViews -- Yes --> RepeatScan
+    AdditionalViews -- No --> CorrelateHistory
+    CorrelateHistory --> DictateFindings
+    DictateFindings --> CriticalFinding
+    CriticalFinding -- Yes --> NotifyPhysician
+    NotifyPhysician --> FinalizeReport
+    CriticalFinding -- No --> FinalizeReport
+    FinalizeReport --> SignReport
+    SignReport --> GenerateStructuredReport
+
+    subgraph Post_Processing_and_Reporting
+        3DReconstruction[Perform 3D reconstruction]
+        AIAnalysis[[Run AI analysis module]]
+        ValidateAI{AI findings validated?}
+        GenerateStructuredReport[Generate structured report]
+        CodeProcedure[Assign procedure codes]
+        SubmitBilling[/Submit billing claim/]
+        UpdateRegistry[Update quality metrics registry]
+    end
+
+    ReviewImages --> 3DReconstruction
+    3DReconstruction --> AIAnalysis
+    AIAnalysis --> ValidateAI
+    ValidateAI -- No --> ReviewImages
+    ValidateAI -- Yes --> GenerateStructuredReport
+    GenerateStructuredReport --> CodeProcedure
+    CodeProcedure --> SubmitBilling
+    SubmitBilling --> UpdateRegistry
+    SignReport --> ArchiveLongTerm

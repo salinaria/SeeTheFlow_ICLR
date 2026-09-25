@@ -1,0 +1,62 @@
+flowchart TD
+    Start([Start])
+    DefineObjectives[DefineObjectives]
+    IdentifyAudience[IdentifyAudience]
+    MarketResearch[MarketResearch]
+    MarketData[/MarketData/]
+    AnalyzeInsights[AnalyzeInsights]
+    ValueProp[ValueProp]
+    MessagingFramework[MessagingFramework]
+    DraftSlides[DraftSlides]
+    FinancialData[/FinancialData/]
+    FinancialModel[[FinancialModel]]
+    DesignVisuals[DesignVisuals]
+    ReviewContent[ReviewContent]
+    ContentApproval{ContentApproval}
+    ReviseContent[ReviseContent]
+    ExecSummary[ExecSummary]
+    RiskAssessment[RiskAssessment]
+    RiskDecision{RiskDecision}
+    MitigationPlan[MitigationPlan]
+    RehearsePresentation[RehearsePresentation]
+    FeedbackDecision{FeedbackDecision}
+    ImproveDelivery[ImproveDelivery]
+    LogisticsPlan[LogisticsPlan]
+    TechSetup[TechSetup]
+    FinalApproval{FinalApproval}
+    StakeholderDB[(StakeholderDB)]
+    ArchiveMaterials[ArchiveMaterials]
+    End([End])
+    EmptyEnd([EmptyEnd])
+
+    Start -- Initiate --> DefineObjectives
+    DefineObjectives -- Alignment --> IdentifyAudience
+    IdentifyAudience -- Research need --> MarketResearch
+    MarketResearch -- Collect data --> MarketData
+    MarketData --> AnalyzeInsights
+    AnalyzeInsights -- Insights validated --> ValueProp
+    ValueProp --> MessagingFramework
+    MessagingFramework -- Structure narrative --> DraftSlides
+    DraftSlides --> DesignVisuals
+    FinancialData --> FinancialModel
+    FinancialModel -- Projections ready --> DraftSlides
+    DraftSlides -- Submit draft --> ReviewContent
+    ReviewContent --> ContentApproval
+    ContentApproval -- Approved --> ExecSummary
+    ContentApproval -- Rework --> ReviseContent
+    ReviseContent --> DraftSlides
+    ExecSummary --> RiskAssessment
+    RiskAssessment --> RiskDecision
+    RiskDecision -- High risk --> MitigationPlan
+    MitigationPlan --> RehearsePresentation
+    RiskDecision -- Acceptable --> RehearsePresentation
+    RehearsePresentation --> FeedbackDecision
+    FeedbackDecision -- Improve --> ImproveDelivery
+    ImproveDelivery --> RehearsePresentation
+    FeedbackDecision -- Ready --> LogisticsPlan
+    LogisticsPlan --> TechSetup
+    TechSetup -- Systems verified --> FinalApproval
+    FinalApproval -- Go --> StakeholderDB
+    StakeholderDB --> ArchiveMaterials
+    ArchiveMaterials --> End
+    End --> EmptyEnd

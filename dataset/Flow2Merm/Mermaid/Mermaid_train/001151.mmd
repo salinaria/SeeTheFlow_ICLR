@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive input 'obj'"/]
+    B --> C{"Is 'obj' of a type within 'sequence_types'?"}
+    C -->|"Yes"| D["Capture the type of 'obj' into variable 't'"]
+    D --> E["Iterate over each item 'i' in 'obj'"]
+    E --> F{"Can the item 'i' be processed by the 'can' function?"}
+    F -->|"Yes"| G["Apply the 'can' function to the item 'i'"]
+    G --> H["Continue with the next item"]
+    H --> E
+    F -->|"No"| H
+    E --> I[/"Return a new object of type 't' containing the processed items"/]
+    C -->|"No"| J[/"Return 'obj' as it is"/]
+    I --> K(["End"])
+    J --> K

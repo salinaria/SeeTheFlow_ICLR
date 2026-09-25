@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"])
+    A --> B["Initialize an empty list called 'l'"]
+    B --> C{"Iterate over each element 'e' in 'self.data'"}
+    C -->|For each 'e'| D{"Check if 'e' has a method called 'items'"}
+    D -->|"Yes"| E["Extend the list 'l' by appending the result of 'e.items()'"]
+    E --> C
+    D -->|"No"| C
+    C --> F["Return the list 'l'"]
+    F --> G(["End"])

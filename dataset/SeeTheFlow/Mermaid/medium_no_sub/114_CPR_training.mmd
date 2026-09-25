@@ -1,0 +1,78 @@
+flowchart TD
+
+A([CPR Training Program Begins])
+B[/Collect participant registration details/]
+C[(Training Records Database)]
+D[Verify enrollment eligibility]
+E{Meets prerequisites?}
+F[Provide pre-course learning materials]
+G[[Schedule training session]]
+H[/Send confirmation email/]
+I[Prepare training room and equipment]
+J[Check manikins and AED trainers]
+K{Equipment functional?}
+L[Replace or repair faulty equipment]
+M([ ])
+N[Introduce course objectives and agenda]
+O[Explain legal and safety considerations]
+P[Demonstrate CPR technique]
+Q[Show AED operation steps]
+R[Hands-on chest compression practice]
+S[Hands-on rescue breathing practice]
+T{Compression technique correct?}
+U[Provide corrective feedback]
+V[Repeat skill practice]
+W[Simulated emergency scenario]
+X{Team responds effectively?}
+Y[Conduct performance debrief]
+Z[Administer written knowledge test]
+AA{Pass written exam?}
+AB[Review incorrect answers with participant]
+AC[Practical skills assessment]
+AD{Pass skills evaluation?}
+AE[Issue CPR certification]
+AF[/Update certification records/]
+AG[(Certification Database)]
+AH([Training Completed])
+AI([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> AI
+E -- Yes --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K -- No --> L
+L --> J
+K -- Yes --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- No --> U
+U --> V
+V --> T
+T -- Yes --> W
+W --> X
+X -- No --> Y
+X -- Yes --> Z
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> Z
+AA -- Yes --> AC
+AC --> AD
+AD -- No --> V
+AD -- Yes --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI

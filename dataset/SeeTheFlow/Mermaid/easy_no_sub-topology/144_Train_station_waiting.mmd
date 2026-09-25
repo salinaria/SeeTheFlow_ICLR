@@ -1,0 +1,45 @@
+flowchart TD
+    Start([Start])
+    Arrive[Arrive]
+    InfoDisplay[/InfoDisplay/]
+    CheckBoard[CheckBoard]
+    ScheduleDB[(ScheduleDB)]
+    DecisionPlatform{DecisionPlatform}
+    AskStaff[AskStaff]
+    UpdateInfo[UpdateInfo]
+    GoPlatform[GoPlatform]
+    TicketDecision{TicketDecision}
+    PurchaseTicket[PurchaseTicket]
+    PaymentGateway[[PaymentGateway]]
+    PrintTicket[/PrintTicket/]
+    HelpDesk[HelpDesk]
+    ProceedGate[ProceedGate]
+    WaitArea[WaitArea]
+    TrainArrives[/TrainArrives/]
+    BoardDecision{BoardDecision}
+    BoardTrain[BoardTrain]
+    EmptyEnd([EmptyEnd])
+    End([End])
+
+    Start --> Arrive
+    Arrive -- View departures --> InfoDisplay
+    InfoDisplay --> CheckBoard
+    CheckBoard --> DecisionPlatform
+    DecisionPlatform -- Yes --> GoPlatform
+    DecisionPlatform -- No --> AskStaff
+    AskStaff --> UpdateInfo
+    UpdateInfo -- Platform confirmed --> GoPlatform
+    GoPlatform --> TicketDecision
+    TicketDecision -- Valid --> ProceedGate
+    TicketDecision -- Invalid --> PurchaseTicket
+    PurchaseTicket --> PaymentGateway
+    PaymentGateway -- Success --> PrintTicket
+    PaymentGateway -- Error --> HelpDesk
+    HelpDesk --> PrintTicket
+    PrintTicket --> ProceedGate
+    ProceedGate -- Access granted --> WaitArea
+    WaitArea --> TrainArrives
+    TrainArrives --> BoardDecision
+    BoardDecision -- Yes --> BoardTrain
+    BoardDecision -- No --> EmptyEnd
+    BoardTrain --> End

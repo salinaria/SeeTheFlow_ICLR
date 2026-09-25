@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Arrive at train station])
+End([Leave station])
+Idle([ ])
+ScheduleDB[(Train Schedule Database)]
+AlertSystem[(Service Alert Database)]
+
+Start --> EntranceCheck
+Start --> ScheduleBoard
+
+subgraph Entry and Ticketing
+EntranceCheck{Valid ticket available?}
+BuyTicket[/Purchase ticket at counter or machine/]
+TicketMachine[[Use self-service ticket machine]]
+SecurityCheck[Security screening]
+BagScan[/Scan luggage and personal items/]
+AccessGate{Access granted?}
+ResolveIssue[Speak with station staff]
+TicketStored[(Ticket Validation System)]
+EntranceCheck -- No --> BuyTicket
+EntranceCheck -- Yes --> SecurityCheck
+BuyTicket --> TicketMachine
+TicketMachine -- Ticket issued --> TicketStored
+SecurityCheck --> BagScan
+BagScan --> AccessGate
+AccessGate -- No --> ResolveIssue
+AccessGate -- Yes --> ConcourseEntry[Enter main concourse]
+ResolveIssue --> AccessGate
+end
+
+subgraph Information and Planning
+ScheduleBoard[/Check digital departure board/]
+MobileApp[[Open railway mobile application]]
+CheckPlatform[Confirm platform number]
+DelayCheck{Is the train delayed?}
+ServiceAlert[/Read service announcements/]
+UpdateFromDB[[Sync with live schedule system]]
+ScheduleBoard --> CheckPlatform
+MobileApp --> UpdateFromDB
+UpdateFromDB --> CheckPlatform
+CheckPlatform --> DelayCheck
+DelayCheck -- Yes --> ServiceAlert
+DelayCheck -- No --> PlatformProceed[Proceed to assigned platform]
+ServiceAlert --> PlatformProceed
+end
+
+subgraph Waiting and Amenities
+PlatformProceed --> FindSeat[Find available seating]
+FindSeat --> WaitLoop{Train arrived?}
+WaitLoop -- No --> TimeUse[Spend time productively or relax]
+TimeUse --> CoffeeShop[/Buy food or drinks/]
+TimeUse --> Restroom[Visit restroom]
+TimeUse --> ShopBrowse[Browse station shops]
+CoffeeShop --> WaitLoop
+Restroom --> WaitLoop
+ShopBrowse --> WaitLoop
+Announcement[[Listen for boarding announcement]]
+WaitLoop -- Announcement heard --> Announcement
+Announcement --> PrepareBoarding[Gather belongings and approach edge safely]
+end
+
+ConcourseEntry --> ScheduleBoard
+ScheduleBoard --> ScheduleDB
+ServiceAlert --> AlertSystem
+PlatformProceed --> Announcement
+PrepareBoarding --> BoardingCheck{Correct train arrived?}
+BoardingCheck -- Yes --> BoardTrain[Board the train]
+BoardingCheck -- No --> WaitLoop
+BoardTrain --> End
+BoardTrain --> Idle

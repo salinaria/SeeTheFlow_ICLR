@@ -1,0 +1,114 @@
+flowchart TD
+
+START([Stadiums])
+END([Stadiums])
+TRANS1([ ])
+TRANS2([ ])
+
+SCORE_DB[(Score Database)]
+PLAYER_DB[(Player Registry)]
+
+START --> TRANS1
+TRANS2 --> END
+
+subgraph Pre-Match Preparation
+A1[Players arrive at venue]
+A2[/Register players and verify identity/]
+A3[Inspect rackets and balls]
+A4{Equipment compliant with rules?}
+A5[Replace or adjust equipment]
+A6[Warm up rally]
+A7[/Conduct coin toss/]
+A8{Coin toss winner chooses?}
+A9[Assign initial server]
+A10[Assign initial receiver]
+A11[[Umpire briefing]]
+A12[Confirm match format and number of games]
+A13[/Record match details in system/]
+
+A1 --> A2
+A2 --> PLAYER_DB
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A3
+A4 -- Yes --> A6
+A6 --> A7
+A7 --> A8
+A8 -- Serve --> A9
+A8 -- Receive --> A10
+A9 --> A11
+A10 --> A11
+A11 --> A12
+A12 --> A13
+end
+
+subgraph Game Play Sequence
+B1[Announce start of first game]
+B2[Server prepares for serve]
+B3{Legal service action?}
+B4[Call fault and award point]
+B5[Receiver returns ball]
+B6{Ball lands within boundaries?}
+B7[Continue rally exchange]
+B8{Rally outcome determined?}
+B9[Award rally point]
+B10[/Update scoreboard display/]
+B11{Score reaches 11 with 2 point lead?}
+B12[Declare game winner]
+B13[Switch server every two points]
+B14{Deuce at 10-10?}
+B15[Alternate serve each point]
+B16[[Video review procedure]]
+B17{Player requests review?}
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B4 --> B10
+B5 --> B6
+B6 -- No --> B9
+B6 -- Yes --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B7
+B9 --> B10
+B10 --> SCORE_DB
+B10 --> B11
+B11 -- No --> B13
+B13 --> B2
+B11 -- Yes --> B12
+B10 --> B14
+B14 -- Yes --> B15
+B15 --> B2
+B14 -- No --> B17
+B17 -- Yes --> B16
+B16 --> B9
+B17 -- No --> B11
+end
+
+subgraph Match Conclusion
+C1{Required games won?}
+C2[Declare match winner]
+C3[/Update official match record/]
+C4[Players shake hands]
+C5[Post match interview]
+C6[[Generate performance statistics]]
+C7[/Store final statistics/]
+
+B12 --> C1
+C1 -- No --> TRANS2
+C1 -- Yes --> C2
+C2 --> C3
+C3 --> SCORE_DB
+C2 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> SCORE_DB
+C7 --> TRANS2
+end
+
+A13 --> B1
+TRANS1 --> A1

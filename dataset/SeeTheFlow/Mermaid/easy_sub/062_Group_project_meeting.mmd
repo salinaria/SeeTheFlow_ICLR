@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Project Meeting Scheduled])
+Calendar[/Meeting invitation sent to members/]
+Transition([ ])
+End([Meeting Closed])
+
+ProjectRepo[(Project Repository)]
+
+Start -->|Trigger| Calendar
+Calendar --> Transition
+
+subgraph Preparation Phase
+A1[Review agenda and objectives]
+A2[/Collect progress updates from members/]
+A3[Prepare presentation materials]
+A4{Are all key members available?}
+A5[Reschedule meeting]
+A6[Confirm attendance]
+end
+
+Transition --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+
+subgraph Discussion Phase
+B1([Meeting Begins])
+B2[Present current project status]
+B3[/Share screen and documents/]
+B4{Are milestones on track?}
+B5[Identify risks and blockers]
+B6[[Brainstorm solutions]]
+B7[Assign action items]
+end
+
+A6 -->|Confirmed| B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B6
+B6 --> B7
+B4 -- Yes --> B7
+
+subgraph Wrap-Up Phase
+C1[Summarize decisions and outcomes]
+C2[/Document meeting minutes/]
+C3[Validate responsibilities and deadlines]
+C4{Any open critical issues?}
+C5[Escalate to project sponsor]
+C6[Send follow-up email]
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> ProjectRepo
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 -->|Escalated| C6
+C6 --> End

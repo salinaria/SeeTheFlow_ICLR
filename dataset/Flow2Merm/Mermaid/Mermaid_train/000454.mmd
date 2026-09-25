@@ -1,0 +1,29 @@
+flowchart TD
+    A(["Start"]) --> B["Open a web browser and navigate to the specified website."]
+    B --> C["Type in your email address and password."]
+    C --> D["Click the 'Sign In' button."]
+    D --> E{"Is the login successful?"}
+    E -->|Yes| F["Proceed to the root folder."]
+    E -->|No| G(["End: Check credentials and try again."])
+    F --> H{"Do you need a new folder for your files?"}
+    H -->|Yes| I["Go to the folder level where you want to create the new folder."]
+    H -->|No| J["Go to the folder where you want to upload files."]
+    I --> K["Click the 'New Folder' button."]
+    K --> L["Enter the name of the new folder."]
+    L --> M["Press the Enter key to finalize folder creation."]
+    M --> N[/"A new folder is created and ready for files."/]
+    N --> J
+    J --> O["Click the blue 'Upload' button."]
+    O --> P["A dialog window opens showing your local file directory."]
+    P --> Q["Select the files you want to upload."]
+    Q --> R["Press the Enter key or click the 'Open' button to confirm file selection."]
+    R --> S["Click the 'Upload' button to start uploading files."]
+    S --> T[/"Files are being uploaded."/]
+    T --> U["A small bar with upload progress appears."]
+    U --> V["Click the arrowhead to expand upload details."]
+    V --> W[/"A list of uploaded files is displayed."/]
+    W --> X{"Are all files uploaded?"}
+    X -->|Yes| Y["Click the 'Done' button to remove the upload progress bar."]
+    X -->|No| U
+    Y --> Z[/"Uploaded files are visible in the destination folder."/]
+    Z --> AA(["End: The file upload process is complete."])

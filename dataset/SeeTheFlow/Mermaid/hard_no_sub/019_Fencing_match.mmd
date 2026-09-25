@@ -1,0 +1,94 @@
+flowchart TD
+    A([Start Match])
+    B([ ])
+    C[/Register fencers and verify licenses/]
+    D[Check equipment integrity]
+    E{All safety standards met?}
+    F[Resolve equipment issues]
+    G[/Record approved gear/]
+    H[(Competition Database)]
+    I[[Assign referee and judges]]
+    J[Referee briefing]
+    K[Salute protocol]
+    L{Weapon type?}
+    M[Foil rules applied]
+    N[Epee rules applied]
+    O[Saber rules applied]
+    P[Set scoring system]
+    Q[Initialize scoreboard]
+    R[(Score Database)]
+    S[En garde command]
+    T[Engagement begins]
+    U{Valid touch detected?}
+    V[Award point]
+    W[No score action]
+    X[/Update scoreboard display/]
+    Y{Score limit reached?}
+    Z[End period]
+    AA{Final period completed?}
+    AB[Declare winner]
+    AC[/Announce result publicly/]
+    AD[(Match Record Archive)]
+    AE[[Video review process]]
+    AF{Appeal requested?}
+    AG[Review footage]
+    AH{Decision overturned?}
+    AI[Adjust score]
+    AJ[Confirm original decision]
+    AK[Penalty assessment]
+    AL{Rule violation?}
+    AM[Issue warning card]
+    AN[Disqualify fencer]
+    AO([End Match])
+
+    A --> B
+    B --> C
+    C -- Data captured --> H
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> D
+    E -- Yes --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L -- Foil --> M
+    L -- Epee --> N
+    L -- Saber --> O
+    M --> P
+    N --> P
+    O --> P
+    P --> Q
+    Q -- Initialize data --> R
+    Q --> S
+    S --> T
+    T --> U
+    U -- Yes --> V
+    U -- No --> W
+    V --> X
+    W --> X
+    X -- Sync score --> R
+    X --> AF
+    AF -- Yes --> AE
+    AF -- No --> AL
+    AE --> AG
+    AG --> AH
+    AH -- Yes --> AI
+    AH -- No --> AJ
+    AI --> X
+    AJ --> AL
+    AL -- Yes --> AM
+    AL -- Severe --> AN
+    AL -- No violation --> Y
+    AM --> Y
+    AN --> AB
+    Y -- No --> T
+    Y -- Yes --> Z
+    Z --> AA
+    AA -- No --> S
+    AA -- Yes --> AB
+    AB --> AC
+    AC -- Archive result --> AD
+    AD --> AO

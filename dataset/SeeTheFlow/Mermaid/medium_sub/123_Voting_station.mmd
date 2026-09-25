@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start Voting Day])
+End([Close Voting Station])
+Void([ ])
+VoterDB[(Voter Registry DB)]
+BallotDB[(Ballot Records DB)]
+AuditDB[(Audit Log Database)]
+
+Start --> OpenStation
+OpenStation[Prepare voting station and materials]
+OpenStation --> SetupBooths
+SetupBooths[Arrange booths and signage]
+SetupBooths --> PowerOn
+PowerOn[[Initialize Voting Machines]]
+PowerOn -- Success --> ReadyCheck
+PowerOn -- Failure --> TechSupport
+
+TechSupport[Call technical support team]
+TechSupport --> PowerOn
+
+ReadyCheck{All systems operational?}
+ReadyCheck -- Yes --> AwaitVoter
+ReadyCheck -- No --> DelayOpen
+DelayOpen[Delay opening until resolved]
+DelayOpen --> ReadyCheck
+
+AwaitVoter[/Voter arrives and queues/]
+AwaitVoter --> IDCheck
+
+subgraph Voter_Processing
+IDCheck[/Collect identification/]
+VerifyReg[Verify registration in system]
+Eligibility{Eligible to vote?}
+IssueBallot[Issue correct ballot]
+ExplainProcess[Provide voting instructions clearly]
+MarkVoted[Mark voter as participated]
+HandleRejection[Provide rejection reason and guidance]
+EndInteraction([ ])
+
+IDCheck --> VerifyReg
+VerifyReg --> Eligibility
+Eligibility -- Yes --> IssueBallot
+Eligibility -- No --> HandleRejection
+HandleRejection --> EndInteraction
+IssueBallot --> ExplainProcess
+ExplainProcess --> MarkVoted
+MarkVoted --> EndInteraction
+end
+
+VerifyReg --> VoterDB
+MarkVoted --> BallotDB
+
+EndInteraction -- Next voter --> AwaitVoter
+
+subgraph Voting_Process
+EnterBooth[Enter private voting booth]
+CastVote[/Submit marked ballot/]
+ScanBallot[[Scan and record ballot]]
+BallotValid{Ballot valid?}
+StoreBallot[Secure ballot in sealed box]
+SpoiledBallot[Issue replacement ballot]
+ConfirmSubmission[Display confirmation message]
+
+EnterBooth --> CastVote
+CastVote --> ScanBallot
+ScanBallot --> BallotValid
+BallotValid -- Valid --> StoreBallot
+BallotValid -- Invalid --> SpoiledBallot
+SpoiledBallot --> EnterBooth
+StoreBallot --> ConfirmSubmission
+end
+
+IssueBallot -- Proceed to vote --> EnterBooth
+ConfirmSubmission --> BallotDB
+
+subgraph Closing_Procedures
+AnnounceClosure[Announce end of voting hours]
+LockDoors[Lock station doors]
+CountBallots[[Generate preliminary count report]]
+ReconcileVoters[Reconcile ballots with voter log]
+PrepareReport[/Prepare official report/]
+SealMaterials[Seal ballots and equipment]
+
+AnnounceClosure --> LockDoors
+LockDoors --> CountBallots
+CountBallots --> ReconcileVoters
+ReconcileVoters --> PrepareReport
+PrepareReport --> SealMaterials
+end
+
+AwaitVoter -- End of day --> AnnounceClosure
+CountBallots --> AuditDB
+PrepareReport --> AuditDB
+SealMaterials --> End
+End --> Void

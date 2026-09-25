@@ -1,0 +1,131 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C[(C)]
+D[(D)]
+E([E])
+F([F])
+G([G])
+
+A --> B
+B --> C
+C --> D
+D --> H
+
+%% Planning Phase
+subgraph Planning Phase
+H[H]
+I[I]
+J{J}
+K[K]
+L[L]
+M{M}
+N[N]
+O[O]
+P{P}
+Q[Q]
+R[R]
+S[[S]]
+T[(T)]
+end
+
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+K --> L
+L --> M
+M -- No --> N
+N --> L
+M -- Yes --> O
+O --> P
+P -- Yes --> Q
+Q --> O
+P -- No --> R
+R --> S
+S --> T
+
+%% Vendor and Logistics Phase
+subgraph Vendor and Logistics
+U[U]
+V[/V/]
+W{W}
+X[X]
+Y[Y]
+Z[[Z]]
+AA{AA}
+AB[AB]
+AC[AC]
+AD[AD]
+AE[AE]
+AF[/AF/]
+AG{AG}
+AH[AH]
+AI[(AI)]
+end
+
+T --> U
+U --> V
+V --> W
+W -- Yes --> X
+W -- No --> V
+X --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> Y
+AA -- Yes --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- No --> AH
+AH --> AF
+AG -- Yes --> AI
+
+%% Execution Phase
+subgraph Event Execution
+AJ[AJ]
+AK[AK]
+AL{AL}
+AM[AM]
+AN([AN])
+AO[AO]
+AP[/AP/]
+AQ{AQ}
+AR[AR]
+AS[AS]
+AT[[AT]]
+AU[/AU/]
+AV[(AV)]
+AW{AW}
+AX[AX]
+AY[AY]
+end
+
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- No --> AM
+AM --> AL
+AL -- Yes --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ -- Yes --> AR
+AR --> AO
+AQ -- No --> AS
+AS --> AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW -- Yes --> AX
+AW -- No --> AY
+AX --> E
+AY --> E
+
+M -- Rejected twice --> G
+E --> F
+G --> F

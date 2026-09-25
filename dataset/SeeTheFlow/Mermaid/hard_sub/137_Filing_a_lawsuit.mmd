@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start Lawsuit Process])
+Consider[Assess the dispute and desired outcome]
+ADRDecision{Attempt alternative dispute resolution?}
+EndNoFile([Close matter without filing])
+EmptyEnd([ ])
+
+CaseDB[(Client and Matter Database)]
+EvidenceDB[(Evidence Repository)]
+DocketDB[(Court Docket System)]
+ArchiveDB[(Closed Case Archive)]
+
+subgraph PreFiling[Pre-Filing Assessment]
+HireAttorney[Retain legal counsel]
+SelfRep[Proceed pro se]
+FeeAgreement[/Sign engagement agreement/]
+LegalResearch[Conduct legal research]
+GatherFacts[Collect relevant facts and documents]
+DraftComplaint[Prepare initial complaint draft]
+ReviewComplaint[Perform internal quality review]
+ClaimsValid{Do claims meet legal standards?}
+ReviseComplaint[Revise allegations and causes of action]
+CalculateDamages[Estimate damages and remedies]
+JurisdictionDecision{Proper subject matter jurisdiction?}
+VenueDecision{Is venue appropriate?}
+end
+
+subgraph FilingPhase[Drafting and Court Filing]
+PrepareSummons[Generate summons]
+FilingFee[/Pay filing fee/]
+FeeWaiverDecision{Request fee waiver?}
+FeeWaiverApp[Submit fee waiver application]
+ClerkReview[Clerk reviews submitted documents]
+FilingAccepted{Filing accepted by court?}
+CorrectErrors[Correct deficiencies identified by clerk]
+CaseNumber[/Receive official case number/]
+end
+
+subgraph PostFiling[Service and Early Litigation]
+ServiceProcess[[Coordinate service of process]]
+ServeDefendant[Deliver summons and complaint]
+ServiceProof[/File proof of service/]
+ServiceValid{Was service legally sufficient?}
+ReServe[Attempt re-service]
+WaitResponse[Monitor deadline for response]
+ResponseReceived{Defendant filed response?}
+DefaultRequest[Request entry of default]
+ScheduleConference[Attend case management conference]
+LitigationTrack{Assign to appropriate track?}
+Mediation[Participate in mediation session]
+DiscoveryPlan[Develop discovery plan]
+DiscoveryProcess[[Exchange discovery materials]]
+PretrialMotions[File and argue pretrial motions]
+SettlementDecision{Settlement reached?}
+SettlementAgreement[Draft and sign settlement agreement]
+TrialPrep[Prepare witnesses and exhibits]
+Trial[Present case at trial]
+Judgment[Receive court judgment]
+CloseCase[Close active litigation file]
+end
+
+End([End Process])
+
+Start --> Consider
+Consider --> ADRDecision
+ADRDecision -- Yes --> EndNoFile
+ADRDecision -- No --> HireAttorney
+EndNoFile --> EmptyEnd
+HireAttorney --> FeeAgreement
+HireAttorney --> CaseDB
+SelfRep --> LegalResearch
+FeeAgreement --> LegalResearch
+LegalResearch --> GatherFacts
+GatherFacts --> EvidenceDB
+GatherFacts --> DraftComplaint
+DraftComplaint --> ReviewComplaint
+ReviewComplaint --> ClaimsValid
+ClaimsValid -- No --> ReviseComplaint
+ReviseComplaint --> DraftComplaint
+ClaimsValid -- Yes --> CalculateDamages
+CalculateDamages --> JurisdictionDecision
+JurisdictionDecision -- No --> ReviseComplaint
+JurisdictionDecision -- Yes --> VenueDecision
+VenueDecision -- No --> ReviseComplaint
+VenueDecision -- Yes --> PrepareSummons
+PrepareSummons --> FilingFee
+FilingFee --> FeeWaiverDecision
+FeeWaiverDecision -- Yes --> FeeWaiverApp
+FeeWaiverDecision -- No --> ClerkReview
+FeeWaiverApp --> ClerkReview
+ClerkReview --> FilingAccepted
+FilingAccepted -- No --> CorrectErrors
+CorrectErrors --> ClerkReview
+FilingAccepted -- Yes --> CaseNumber
+CaseNumber --> DocketDB
+CaseNumber --> ServiceProcess
+ServiceProcess --> ServeDefendant
+ServeDefendant --> ServiceProof
+ServiceProof --> ServiceValid
+ServiceValid -- No --> ReServe
+ReServe --> ServeDefendant
+ServiceValid -- Yes --> WaitResponse
+WaitResponse --> ResponseReceived
+ResponseReceived -- No --> DefaultRequest
+ResponseReceived -- Yes --> ScheduleConference
+DefaultRequest --> Judgment
+ScheduleConference --> LitigationTrack
+LitigationTrack -- Standard --> DiscoveryPlan
+LitigationTrack -- Expedited --> Mediation
+Mediation --> SettlementDecision
+DiscoveryPlan --> DiscoveryProcess
+DiscoveryProcess --> PretrialMotions
+PretrialMotions --> SettlementDecision
+SettlementDecision -- Yes --> SettlementAgreement
+SettlementDecision -- No --> TrialPrep
+SettlementAgreement --> CloseCase
+TrialPrep --> Trial
+Trial --> Judgment
+Judgment --> CloseCase
+CloseCase --> ArchiveDB
+ArchiveDB --> End

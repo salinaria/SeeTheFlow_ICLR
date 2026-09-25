@@ -1,0 +1,79 @@
+flowchart TD
+    A([Start Watching Session])
+    B[Open YouTube application or website]
+    C[/Enter URL or tap app icon/]
+    D{Is user logged in?}
+    E[Prompt user to sign in]
+    F[/Enter email and password/]
+    G{Credentials valid?}
+    H[Display authentication error message]
+    I[Load personalized homepage]
+    J[(User Profile Database)]
+    K[(Video Content Database)]
+    L[/Homepage recommendations displayed/]
+    M{Search or browse?}
+    N[/Enter search keywords/]
+    O[Browse categories or recommendations]
+    P[[Search Engine Module]]
+    Q[/Show search results/]
+    R{Select a video?}
+    S[Open selected video page]
+    T[/Video metadata and description/]
+    U{Play video?}
+    V[[Video Streaming Service]]
+    W[/Buffering video stream/]
+    X[Play video content]
+    Y{Adjust settings?}
+    Z[Change quality, captions, or speed]
+    AA{Like, comment, or share?}
+    AB[Submit like or comment]
+    AC[(Engagement Database)]
+    AD{Video finished?}
+    AE[Show end screen recommendations]
+    AF{Autoplay enabled?}
+    AG[Load next recommended video]
+    AH([End Session])
+    AI([ ])
+
+    A --> B
+    B -- Launch platform --> C
+    C --> D
+    D -- No --> E
+    D -- Yes --> I
+    E --> F
+    F --> G
+    G -- Invalid --> H
+    G -- Valid --> I
+    I -- Retrieve profile --> J
+    I --> L
+    L --> M
+    M -- Search --> N
+    M -- Browse --> O
+    N --> P
+    P -- Query database --> K
+    P --> Q
+    O --> R
+    Q --> R
+    R -- Yes --> S
+    R -- No --> AI
+    S --> T
+    S --> U
+    U -- Play --> V
+    U -- Cancel --> AH
+    V --> W
+    W --> X
+    X --> Y
+    Y -- Yes --> Z
+    Y -- No --> AA
+    Z --> X
+    X --> AA
+    AA -- Engage --> AB
+    AA -- Skip --> AD
+    AB --> AC
+    AC --> AD
+    AD -- Finished --> AE
+    AD -- Exit early --> AH
+    AE --> AF
+    AF -- Yes --> AG
+    AF -- No --> AH
+    AG --> X

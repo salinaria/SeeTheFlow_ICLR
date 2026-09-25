@@ -1,0 +1,126 @@
+flowchart TD
+
+Start([Start Organizing Project])
+End([Closet Fully Organized])
+Transition([ ])
+
+InventoryDB[(Inventory Log)]
+DonationDB[(Donation Record)]
+ScheduleDB[(Maintenance Schedule)]
+
+Start --> Transition
+Transition --> AssessSpace
+
+AssessSpace[Evaluate closet space and constraints]
+AssessSpace -->|Log details| InventoryDB
+InventoryDB --> DefineGoals
+
+DefineGoals[Define organization goals]
+DefineGoals --> IsTimeAvailable{Is sufficient time available?}
+
+IsTimeAvailable -->|No| ScheduleSession
+IsTimeAvailable -->|Yes| EmptyCloset
+
+ScheduleSession[Plan dedicated organizing session]
+ScheduleSession --> ScheduleDB
+ScheduleDB --> EmptyCloset
+
+subgraph Preparation Phase
+EmptyCloset[Remove all items from closet]
+EmptyCloset --> CreateZones
+
+CreateZones[Designate sorting zones]
+CreateZones --> GatherSupplies
+
+GatherSupplies[Collect boxes, bags, labels]
+GatherSupplies --> CheckDamage{Any visible damage in closet?}
+
+CheckDamage -->|Yes| RepairCloset
+CheckDamage -->|No| StartSorting
+
+RepairCloset[Fix shelves or rods]
+RepairCloset --> StartSorting
+
+StartSorting[[Sorting Subroutine]]
+StartSorting --> CategorizeItems
+
+CategorizeItems[Group similar items together]
+CategorizeItems --> IdentifySeasonal
+
+IdentifySeasonal[Separate seasonal clothing]
+IdentifySeasonal --> IdentifyFrequency
+
+IdentifyFrequency[Mark frequently used items]
+IdentifyFrequency --> DecisionKeep{Keep this item?}
+
+DecisionKeep -->|Yes| KeepPile
+DecisionKeep -->|No| DecisionDonate
+
+KeepPile[Place in keep pile]
+KeepPile --> ContinueSorting
+
+DecisionDonate{Donate or discard?}
+DecisionDonate -->|Donate| DonationPile
+DecisionDonate -->|Discard| TrashPile
+
+DonationPile[/Prepare donation bag/]
+DonationPile --> DonationDB
+TrashPile[/Place item in trash bag/]
+TrashPile --> ContinueSorting
+
+ContinueSorting{More items to review?}
+ContinueSorting -->|Yes| CategorizeItems
+ContinueSorting -->|No| EndSorting
+
+EndSorting([ ])
+end
+
+EndSorting --> StoragePlan
+
+subgraph Organization Phase
+StoragePlan[Design storage layout]
+StoragePlan --> AllocateZones
+
+AllocateZones[Assign shelves and sections]
+AllocateZones --> InstallOrganizers
+
+InstallOrganizers[Install bins, dividers, hooks]
+InstallOrganizers --> PlaceFrequent
+
+PlaceFrequent[Store frequently used items at eye level]
+PlaceFrequent --> PlaceSeasonal
+
+PlaceSeasonal[Store seasonal items higher or lower]
+PlaceSeasonal --> LabelSections
+
+LabelSections[/Label shelves and bins/]
+LabelSections --> UpdateInventory
+
+UpdateInventory[Update inventory list]
+UpdateInventory --> InventoryDB
+
+InventoryDB --> QualityCheck
+
+QualityCheck{Is layout functional and accessible?}
+QualityCheck -->|No| AdjustLayout
+QualityCheck -->|Yes| CleanUp
+
+AdjustLayout[Refine placement for better flow]
+AdjustLayout --> PlaceFrequent
+
+CleanUp[Clean closet floor and surfaces]
+CleanUp --> MaintenancePlan
+end
+
+MaintenancePlan[[Maintenance Routine]]
+MaintenancePlan --> ScheduleReview
+
+ScheduleReview[Schedule monthly review]
+ScheduleReview --> ScheduleDB
+ScheduleDB --> FinalReview
+
+FinalReview{Everything organized and documented?}
+FinalReview -->|No| AdjustLayout
+FinalReview -->|Yes| End
+
+End -->([ ])

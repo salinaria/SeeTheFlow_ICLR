@@ -1,0 +1,89 @@
+flowchart TD
+
+%% خارج المجموعات
+START([Start Workday])
+END([End of Workday])
+TRANSITION([ ])
+CLOUD_DB[(Cloud Storage)]
+HR_DB[(HR System Records)]
+NOTIFY[/Send Notifications/]
+
+START -->|Morning begins| TRANSITION
+TRANSITION --> PLAN_DAY
+
+%% المجموعة الأولى
+subgraph Preparation Phase
+    PLAN_DAY[Review daily priorities and calendar]
+    CHECK_EMAIL[/Check overnight emails/]
+    URGENT{Any urgent issues?}
+    RESPOND[Respond to critical messages]
+    SCHEDULE[Adjust schedule if needed]
+    SETUP_ENV[Prepare workspace and tools]
+    LOGIN_SYS[[Authenticate to company systems]]
+    VPN{VPN connected?}
+    FIX_VPN[Resolve connectivity issues]
+end
+
+PLAN_DAY --> CHECK_EMAIL
+CHECK_EMAIL --> URGENT
+URGENT -- Yes --> RESPOND
+URGENT -- No --> SETUP_ENV
+RESPOND --> SCHEDULE
+SCHEDULE --> SETUP_ENV
+SETUP_ENV --> LOGIN_SYS
+LOGIN_SYS --> VPN
+VPN -- No --> FIX_VPN
+FIX_VPN -->|Retry| VPN
+VPN -- Yes --> TRANSITION
+
+%% المجموعة الثانية
+subgraph Core Work Execution
+    TASK_QUEUE[Open task management board]
+    SELECT_TASK{Task priority high?}
+    DEEP_WORK[Focus on high impact assignment]
+    QUICK_TASK[Handle quick wins]
+    ACCESS_DATA[/Retrieve required documents/]
+    UPDATE_DB[Update project files]
+    SAVE_CLOUD[/Upload changes to cloud/]
+    BLOCKER{Any blockers encountered?}
+    CONTACT_TEAM[Message team for clarification]
+    TEAM_CALL[[Initiate quick sync meeting]]
+end
+
+TRANSITION --> TASK_QUEUE
+TASK_QUEUE --> SELECT_TASK
+SELECT_TASK -- High --> DEEP_WORK
+SELECT_TASK -- Low --> QUICK_TASK
+DEEP_WORK --> ACCESS_DATA
+QUICK_TASK --> ACCESS_DATA
+ACCESS_DATA --> UPDATE_DB
+UPDATE_DB --> SAVE_CLOUD
+SAVE_CLOUD --> CLOUD_DB
+DEEP_WORK --> BLOCKER
+QUICK_TASK --> BLOCKER
+BLOCKER -- Yes --> CONTACT_TEAM
+CONTACT_TEAM --> TEAM_CALL
+TEAM_CALL -->|Issue resolved| TASK_QUEUE
+BLOCKER -- No --> TASK_QUEUE
+
+%% المجموعة الثالثة
+subgraph Communication and Administration
+    CHECK_CHAT[/Review team chat channels/]
+    MEETING{Meeting scheduled now?}
+    JOIN_MEET[[Join virtual meeting]]
+    RECORD_NOTES[Document key decisions clearly]
+    SEND_SUMMARY[/Email meeting summary/]
+    LOG_HOURS[Log work hours in system]
+    SUBMIT_REPORT[Submit daily progress report]
+end
+
+TASK_QUEUE --> CHECK_CHAT
+CHECK_CHAT --> MEETING
+MEETING -- Yes --> JOIN_MEET
+MEETING -- No --> LOG_HOURS
+JOIN_MEET --> RECORD_NOTES
+RECORD_NOTES --> SEND_SUMMARY
+SEND_SUMMARY --> NOTIFY
+LOG_HOURS --> HR_DB
+LOG_HOURS --> SUBMIT_REPORT
+SUBMIT_REPORT -->|Report completed| END

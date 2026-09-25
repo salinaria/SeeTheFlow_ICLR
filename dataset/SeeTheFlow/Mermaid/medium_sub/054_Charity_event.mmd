@@ -1,0 +1,118 @@
+flowchart TD
+
+Start([Charity Event Idea Initiated])
+End([Event Closed and Impact Reported])
+Void1([ ])
+
+DB_Donors[(Donor Database)]
+DB_Volunteers[(Volunteer Database)]
+DB_Finance[(Financial Records)]
+Gateway{Executive Approval Granted?}
+
+Start --> Void1
+Void1 --> ConceptNote
+ConceptNote --> Gateway
+
+ConceptNote[Draft a clear concept and mission statement]
+Gateway -- Yes --> Kickoff
+Gateway -- No --> ReviseConcept
+ReviseConcept[Refine concept based on leadership feedback]
+ReviseConcept --> ConceptNote
+
+subgraph Strategic_Planning [Strategic Planning Phase]
+
+Kickoff[[Conduct kickoff meeting with core team]]
+DefineGoals[Define measurable fundraising and outreach goals]
+SetBudget[Prepare preliminary budget forecast]
+SelectFormat{Select event format?}
+VenueResearch[Research and shortlist suitable venues]
+RiskPlan[Create risk management framework]
+ComplianceCheck[Verify legal and compliance requirements]
+ApproveBudget{Budget within limits?}
+
+Kickoff --> DefineGoals
+DefineGoals --> SetBudget
+SetBudget --> ApproveBudget
+ApproveBudget -- Yes --> SelectFormat
+ApproveBudget -- No --> AdjustBudget
+AdjustBudget[Adjust cost assumptions and sponsorship targets]
+AdjustBudget --> SetBudget
+SelectFormat -- Gala --> VenueResearch
+SelectFormat -- Online --> TechPlatform
+TechPlatform[Evaluate virtual event platform options]
+VenueResearch --> ComplianceCheck
+TechPlatform --> ComplianceCheck
+ComplianceCheck --> RiskPlan
+
+end
+
+subgraph Fundraising_and_Marketing [Fundraising and Marketing]
+
+SponsorshipPlan[Develop corporate sponsorship proposal]
+OutreachSponsors[/Send sponsorship outreach emails/]
+ConfirmSponsors{Sponsors confirmed?}
+MarketingPlan[Design integrated marketing campaign]
+LaunchCampaign[/Launch social media and email promotions/]
+TicketSales[/Open ticket sales portal/]
+MonitorSales{Are sales on target?}
+AdjustMarketing[Optimize messaging and promotional channels]
+MediaPartners[Secure media and influencer partnerships]
+
+RiskPlan --> SponsorshipPlan
+SponsorshipPlan --> OutreachSponsors
+OutreachSponsors --> ConfirmSponsors
+ConfirmSponsors -- Yes --> MarketingPlan
+ConfirmSponsors -- No --> ExpandProspects
+ExpandProspects[Identify additional sponsor prospects]
+ExpandProspects --> OutreachSponsors
+MarketingPlan --> LaunchCampaign
+LaunchCampaign --> TicketSales
+TicketSales --> MonitorSales
+MonitorSales -- No --> AdjustMarketing
+AdjustMarketing --> LaunchCampaign
+MonitorSales -- Yes --> MediaPartners
+
+end
+
+subgraph Operations_and_Event_Day [Operations and Event Execution]
+
+RecruitVolunteers[/Open volunteer registration form/]
+AssignRoles[Assign volunteers to defined roles]
+LogisticsPlan[Finalize logistics and vendor contracts]
+VendorConfirm{All vendors confirmed?}
+ReconfirmVendors[Follow up with pending vendors]
+EventSetup[Oversee venue setup and technical rehearsal]
+RegistrationDesk[Manage guest check-in and registration]
+LiveProgram[[Execute live program and fundraising appeals]]
+CollectDonations[/Process donations and pledges/]
+CloseEvent[Deliver closing remarks and appreciation]
+
+MediaPartners --> RecruitVolunteers
+RecruitVolunteers --> DB_Volunteers
+DB_Volunteers --> AssignRoles
+AssignRoles --> LogisticsPlan
+LogisticsPlan --> VendorConfirm
+VendorConfirm -- No --> ReconfirmVendors
+ReconfirmVendors --> VendorConfirm
+VendorConfirm -- Yes --> EventSetup
+EventSetup --> RegistrationDesk
+RegistrationDesk --> LiveProgram
+LiveProgram --> CollectDonations
+CollectDonations --> DB_Donors
+CollectDonations --> DB_Finance
+LiveProgram --> CloseEvent
+
+end
+
+PostReview[[Conduct post-event evaluation meeting]]
+ImpactReport[Prepare detailed impact and financial report]
+ThankYou[/Send personalized thank-you messages/]
+ArchiveData[Archive contracts and compliance documents]
+
+CloseEvent --> PostReview
+PostReview --> ImpactReport
+ImpactReport --> DB_Finance
+ImpactReport --> ThankYou
+ThankYou --> DB_Donors
+ImpactReport --> ArchiveData
+ArchiveData --> End

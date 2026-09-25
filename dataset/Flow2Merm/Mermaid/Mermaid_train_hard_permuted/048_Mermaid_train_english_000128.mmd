@@ -1,0 +1,39 @@
+flowchart TD
+    A(["Clipping exceeds 20 mins?"]) --> B[/"Allow mat to outgrow"/]
+    B --> C["End"]
+    C --> D["Rabbit has mats?"]
+    D --> E["Place non-skid surface on table"]
+    E --> F{"Rabbit has a lot of mats?"}
+    F -->|"No"| G["Stop grooming, continue next day"]
+    F -->|"Yes"| H["Continue regular grooming"]
+    G --> I["Mat very close to skin?"]
+    H --> I
+    I --> J["Use clippers to remove mats"]
+    J --> K["Severely matted?"]
+    K --> L{"Rabbit shows stress?"}
+    L -->|"No"| M["Begin rabbit grooming"]
+    M --> N["Remove mat with clippers/brush"]
+    N --> O{"Put rabbit on its back"}
+    O -->|"No"| P["Note grooming dates"]
+    P --> Q{"Prepare grooming tools"}
+    O -->|"Yes"| R["Continue grooming"]
+    R --> Q
+    Q -->|"No"| S(["Continue next day?"])
+    Q -->|"Yes"| T["Start"]
+    L -->|"Yes"| T
+    T --> U{"Work with mats for an hour/day"}
+    U -->|"No"| V["Resume clipping after rest"]
+    V --> W{"Create a grooming schedule"}
+    W -->|"No"| X[/"Pull mats apart with fingers"/]
+    W -->|"Yes"| Y["Brush out the mats"]
+    X --> Z["Gather grooming tools"]
+    Z --> AA{"Continue clipping"}
+    Y --> AA
+    AA -->|"No"| AB["Grooming on table?"]
+    AA -->|"Yes"| AC["Start"]
+    AB --> S
+    AC --> AD{"Start with brushing"}
+    AD -->|"No"| AE["Let rabbit rest for 10 mins"]
+    AD -->|"Yes"| AF["Create 'hammock' with towel"]
+    AE --> S
+    AF --> S

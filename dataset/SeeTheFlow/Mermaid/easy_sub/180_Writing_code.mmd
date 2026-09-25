@@ -1,0 +1,87 @@
+flowchart TD
+
+Start([Start Writing Code])
+End([End Project])
+Abort([ ])
+RepoDB[(Source Code Repository)]
+Artifacts[(Build Artifacts Storage)]
+
+Start --> Idea
+
+subgraph Planning Phase
+Idea[Clarify the problem and desired outcome]
+Requirements[/Gather functional and non-functional requirements/]
+Scope{Scope clearly defined?}
+Research[Research similar solutions and constraints]
+Plan[Create a technical implementation plan]
+Estimate[/Estimate effort and risks/]
+end
+
+subgraph Design Phase
+Design[Design system architecture and components]
+Interfaces[Define APIs and data contracts]
+DataModel[Model data structures and schemas]
+ReviewDesign{Design approved?}
+ReviseDesign[Refine architecture based on feedback]
+end
+
+subgraph Implementation Phase
+Setup[Set up development environment]
+FeatureBranch[Create feature branch]
+Code[Implement core functionality]
+Refactor[[Refactor and improve code structure]]
+SelfReview[Conduct self review for readability and standards]
+Commit[/Commit changes with meaningful messages/]
+end
+
+subgraph Quality Assurance
+WriteTests[Write unit and integration tests]
+RunTests[[Execute automated test suite]]
+TestsPass{All tests passing?}
+FixBugs[Fix defects and edge cases]
+Build[/Build application artifact/]
+end
+
+subgraph Integration and Delivery
+Push[/Push branch to remote repository/]
+CI[[Continuous Integration Pipeline]]
+CIPass{CI pipeline successful?}
+Merge[Merge into main branch]
+Deploy[/Deploy to target environment/]
+end
+
+Start --> Idea
+Idea --> Requirements
+Requirements --> Scope
+Scope -- No --> Research
+Research --> Plan
+Scope -- Yes --> Plan
+Plan --> Estimate
+Estimate --> Design
+Design --> Interfaces
+Interfaces --> DataModel
+DataModel --> ReviewDesign
+ReviewDesign -- No --> ReviseDesign
+ReviseDesign --> Design
+ReviewDesign -- Yes --> Setup
+Setup --> FeatureBranch
+FeatureBranch --> Code
+Code --> Refactor
+Refactor --> SelfReview
+SelfReview --> WriteTests
+WriteTests --> RunTests
+RunTests --> TestsPass
+TestsPass -- No --> FixBugs
+FixBugs --> Code
+TestsPass -- Yes --> Commit
+Commit --> RepoDB
+Commit --> Push
+Push --> CI
+CI --> CIPass
+CIPass -- No --> FixBugs
+CIPass -- Yes --> Merge
+Merge --> Build
+Build --> Artifacts
+Build --> Deploy
+Deploy --> End
+End --> Abort

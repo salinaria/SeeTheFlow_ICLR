@@ -1,0 +1,113 @@
+flowchart TD
+
+Start([Climbing Session Begins])
+End([Climb Completed and Logged])
+Pause([ ])
+GlobalDB[(Climber Log Database)]
+WeatherAPI[(Weather Data Service)]
+EmergencyContact[/Emergency Contact Info/]
+
+Start --> GearCheck
+Start --> WeatherCheck
+GearCheck -->|Data Saved| GlobalDB
+WeatherCheck -->|Conditions Retrieved| WeatherAPI
+
+subgraph Preparation Phase
+    GearCheck[Inspect harness, shoes, rope, and helmet]
+    PackBag[Pack essential climbing equipment]
+    RouteSelect[/Choose climbing route guide/]
+    SkillAssess{Is the route within skill level?}
+    WarmUp[Perform mobility and finger warm-up]
+    Hydrate[/Drink water and prepare nutrition/]
+    PartnerCheck[Confirm belayer readiness]
+    SafetyBrief[[Review safety protocols]]
+    RiskEval{Any visible hazards?}
+    AdjustPlan[Modify plan based on risk]
+end
+
+subgraph Climbing Execution
+    TieIn[Secure figure-eight knot]
+    BelaySetup[Set up belay device]
+    FinalCheck{Partner safety check passed?}
+    StartClimb[Begin ascending the wall]
+    FootPlacement[Maintain precise footwork]
+    HandGrip[Use efficient grip technique]
+    ClipBolt[Clip quickdraw to bolt]
+    StablePos{Stable position achieved?}
+    RestPoint[Shake out arms and rest]
+    SlipEvent{Did a slip occur?}
+    FallManage[[Execute controlled fall procedure]]
+    ContinueClimb[Resume climbing rhythm]
+    ReachTop[Reach anchor point]
+    AnchorSecure[Secure anchor system]
+    CallOffBelay[/Signal belayer to lower/]
+end
+
+subgraph Post Climb Review
+    LowerDown[Descend safely to ground]
+    Untie[Untie and clear rope]
+    CoolDown[Stretch and cool down muscles]
+    PerformanceLog[/Record climb performance/]
+    Reflect[Evaluate strengths and weaknesses]
+    InjuryCheck{Any injury detected?}
+    FirstAid[[Apply first aid protocol]]
+    PlanNext[Plan next training objective]
+end
+
+WeatherCheck[/Check weather conditions/]
+WeatherDecision{Weather safe for climbing?}
+Abort[Abort outdoor climb]
+IndoorOption[Move session to indoor gym]
+
+Start --> WeatherDecision
+WeatherDecision -->|Unsafe| Abort
+WeatherDecision -->|Safe| GearCheck
+Abort --> IndoorOption
+IndoorOption --> GearCheck
+
+GearCheck -->|All gear ready| PackBag
+PackBag --> RouteSelect
+RouteSelect --> SkillAssess
+SkillAssess -->|No| AdjustPlan
+SkillAssess -->|Yes| WarmUp
+AdjustPlan --> WarmUp
+WarmUp --> Hydrate
+Hydrate --> PartnerCheck
+PartnerCheck --> SafetyBrief
+SafetyBrief --> RiskEval
+RiskEval -->|Hazard Found| AdjustPlan
+RiskEval -->|Clear| TieIn
+
+TieIn --> BelaySetup
+BelaySetup --> FinalCheck
+FinalCheck -->|Fail| TieIn
+FinalCheck -->|Pass| StartClimb
+
+StartClimb --> FootPlacement
+FootPlacement --> HandGrip
+HandGrip --> ClipBolt
+ClipBolt --> StablePos
+StablePos -->|No| SlipEvent
+StablePos -->|Yes| ContinueClimb
+SlipEvent -->|Yes| FallManage
+SlipEvent -->|No| ContinueClimb
+FallManage --> ContinueClimb
+ContinueClimb --> RestPoint
+RestPoint --> ReachTop
+ReachTop --> AnchorSecure
+AnchorSecure --> CallOffBelay
+CallOffBelay --> LowerDown
+
+LowerDown --> Untie
+Untie --> CoolDown
+CoolDown --> PerformanceLog
+PerformanceLog -->|Saved| GlobalDB
+PerformanceLog --> Reflect
+Reflect --> InjuryCheck
+InjuryCheck -->|Yes| FirstAid
+InjuryCheck -->|No| PlanNext
+FirstAid --> PlanNext
+PlanNext --> End
+
+End --> Pause
+EmergencyContact --> FirstAid

@@ -1,0 +1,123 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([ ])
+SuppliesDB[(Supplies Database)]
+BudgetDB[(Budget Records)]
+ReceiptArchive[(Receipt Archive)]
+
+Start --> NeedIdentify
+NeedIdentify --> SchoolNotice
+SchoolNotice --> ListDraft
+ListDraft --> SuppliesDB
+SuppliesDB --> CheckInventory
+CheckInventory -->|In stock| MarkOwned
+CheckInventory -->|Out of stock| AddToBuy
+MarkOwned --> ReviewList
+AddToBuy --> ReviewList
+
+subgraph Planning and Preparation
+NeedIdentify[Identify required school supplies from syllabus]
+SchoolNotice[/Review school notice and teacher instructions/]
+ListDraft[Draft preliminary supply list]
+CheckInventory[Check home inventory]
+MarkOwned[Mark items already available]
+AddToBuy[Add missing items to purchase list]
+ReviewList[Review and organize the list]
+Categorize{Are items categorized by type?}
+GroupItems[Group by stationery, books, electronics]
+SetBudget[Define overall spending limit]
+BudgetCheck{Is budget sufficient?}
+AdjustBudget[Adjust quantities or prioritize essentials]
+Approval{Parent approval required?}
+GetApproval[[Request budget approval]]
+Approved[Budget approved]
+Rejected[Budget rejected]
+end
+
+ReviewList --> Categorize
+Categorize -->|No| GroupItems
+Categorize -->|Yes| SetBudget
+GroupItems --> SetBudget
+SetBudget --> BudgetCheck
+BudgetCheck -->|No| AdjustBudget
+AdjustBudget --> Approval
+BudgetCheck -->|Yes| Approval
+Approval -->|Yes| GetApproval
+Approval -->|No| Approved
+GetApproval -->|Approved| Approved
+GetApproval -->|Rejected| Rejected
+Rejected --> AdjustBudget
+Approved --> ChooseStore
+
+subgraph Store Selection and Purchasing
+ChooseStore[Select preferred store or online platform]
+ComparePrices[/Compare prices and promotions/]
+PriceDecision{Better deal online?}
+VisitStore[Visit physical store]
+OpenWebsite[Open online store website]
+SearchItems[Search for listed items]
+StockAvailable{Items available?}
+AskStaff[Ask store staff for assistance]
+AddCart[Add items to cart]
+ReviewCart[Review cart contents]
+ApplyDiscount[/Apply coupons or discount codes/]
+Checkout[[Process checkout]]
+PaymentMethod{Select payment method}
+ProcessPayment[Complete payment transaction]
+PaymentSuccess{Payment successful?}
+RetryPayment[Retry or choose different method]
+ReceiveItems[Collect purchased items]
+end
+
+ChooseStore --> ComparePrices
+ComparePrices --> PriceDecision
+PriceDecision -->|Yes| OpenWebsite
+PriceDecision -->|No| VisitStore
+VisitStore --> SearchItems
+OpenWebsite --> SearchItems
+SearchItems --> StockAvailable
+StockAvailable -->|No| AskStaff
+AskStaff --> StockAvailable
+StockAvailable -->|Yes| AddCart
+AddCart --> ReviewCart
+ReviewCart --> ApplyDiscount
+ApplyDiscount --> Checkout
+Checkout --> PaymentMethod
+PaymentMethod --> ProcessPayment
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -->|No| RetryPayment
+RetryPayment --> PaymentMethod
+PaymentSuccess -->|Yes| ReceiveItems
+
+subgraph Post Purchase and Organization
+VerifyItems[Verify purchased items against list]
+MissingItems{Any items missing?}
+ReturnStore[Return or request replacement]
+UpdateInventory[Update home inventory records]
+StoreReceipt[/Store receipt safely/]
+RecordExpense[Record expense in budget log]
+OrganizeSupplies[Organize supplies for school use]
+ReadyStatus{Ready for school?}
+PackBag[Pack school bag]
+end
+
+ReceiveItems --> VerifyItems
+VerifyItems --> MissingItems
+MissingItems -->|Yes| ReturnStore
+ReturnStore --> VerifyItems
+MissingItems -->|No| UpdateInventory
+UpdateInventory --> SuppliesDB
+ReceiveItems --> StoreReceipt
+StoreReceipt --> ReceiptArchive
+UpdateInventory --> RecordExpense
+RecordExpense --> BudgetDB
+RecordExpense --> OrganizeSupplies
+OrganizeSupplies --> ReadyStatus
+ReadyStatus -->|No| PackBag
+PackBag --> ReadyStatus
+ReadyStatus -->|Yes| End
+
+Approved -->|Store unavailable| Abort
+Abort --> End

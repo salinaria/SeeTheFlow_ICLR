@@ -1,0 +1,52 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Registration portal opens for athletes]
+D[/Athlete registration data/]
+E[(Athlete Database)]
+F[Verify eligibility]
+G{Are all requirements satisfied?}
+H[Notify athlete about missing compliance documents]
+I[Update registration status]
+J[Heat scheduling engine]
+K[[Generate heat assignments and lane distribution]] 
+L[/Heat sheets and start lists/]
+M[Pre race briefing with officials and swimmers]
+N[Equipment check]
+O{Is pool and timing system ready?}
+P[Resolve technical issues before competition continues]
+Q[Start signal]
+R[Record race times using electronic timing]
+S[(Results Archive)]
+T{Are there protests or disqualifications?}
+U[Review protest and validate results]
+V[Publish official results]
+W([ ])
+X([Stadiums])
+
+A --> B
+B --> C
+C -- Submit --> D
+D -- Store --> E
+E -- Retrieve --> F
+F --> G
+G -- Yes --> I
+G -- No --> H
+H --> I
+I -- Approved list --> J
+J --> K
+K -- Output --> L
+L --> M
+M --> N
+N --> O
+O -- Yes --> Q
+O -- No --> P
+P --> O
+Q --> R
+R -- Save times --> S
+S --> T
+T -- No --> V
+T -- Yes --> U
+U --> V
+V -- Announce --> W
+W --> X

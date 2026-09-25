@@ -1,0 +1,25 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive the main list 'l'"/]
+    B --> C[/"Receive the potential sublist 's'"/]
+    C --> D["Set 'sub_set' to 'False'"]
+    D --> E{"Is 's' empty?"}
+    E -->|"Yes"| F[/"Return 'True'"/]
+    F --> Z(["End"])
+    E -->|"No"| G{"Are 'l' and 's' equal?"}
+    G -->|"Yes"| H[/"Return 'True'"/]
+    H --> Z
+    G -->|"No"| I{"Is the length of 's' greater than 'l'?"}
+    I -->|"Yes"| J[/"Return 'False'"/]
+    J --> Z
+    I -->|"No"| K["For each index 'i' in the range of the length of 'l'"]
+    K --> L{"Does 'l[i]' equal 's[0]'?"}
+    L -->|"No"| K
+    L -->|"Yes"| M["Initialize counter 'n' to 1"]
+    M --> N["While 'n' < length of 's' and 'l[i + n]' == 's[n]'"]
+    N --> O{"Is 'n' equal to the length of 's'?"}
+    O -->|"Yes"| P["Set 'sub_set' to 'True'"]
+    P --> Q[/"Break the loop"/]
+    Q --> R[/"Return the value of 'sub_set'"/]
+    R --> Z
+    O -->|"No"| N
+    K --> R

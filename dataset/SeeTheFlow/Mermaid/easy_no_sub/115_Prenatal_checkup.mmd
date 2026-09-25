@@ -1,0 +1,41 @@
+flowchart TD
+START([Prenatal care begins]) 
+REG[/Patient registration and insurance verification/]
+HIST[Collect comprehensive medical and obstetric history]
+VITALS[Measure weight, blood pressure, and vital signs]
+RISK{Assess pregnancy risk level}
+ROUTINE[Routine prenatal care plan]
+HIGHPLAN[High-risk pregnancy management plan]
+LABORD[Order standard prenatal laboratory tests]
+LABS[[Laboratory processing]]
+LABRES[/Receive and review lab results/]
+ABN{Are any results abnormal?}
+TREAT[Initiate treatment or corrective action]
+SPEC[[Specialist referral]]
+EDU[Provide counseling on nutrition, supplements, and lifestyle]
+FOLLOW[Conduct physical examination and fetal assessment]
+SCHED[Schedule next prenatal visit]
+DB[(Update electronic medical record)]
+END([Visit completed])
+EMPTY([ ])
+
+START -- Patient arrives --> REG
+REG --> HIST
+HIST -- History recorded --> VITALS
+VITALS --> RISK
+RISK -- Low risk --> ROUTINE
+RISK -- High risk --> HIGHPLAN
+ROUTINE --> LABORD
+HIGHPLAN -- Enhanced protocol --> LABORD
+LABORD -- Samples collected --> LABS
+LABS --> LABRES
+LABRES --> ABN
+ABN -- Normal --> EDU
+ABN -- Abnormal --> TREAT
+TREAT -- Specialist needed --> SPEC
+SPEC --> FOLLOW
+EDU --> FOLLOW
+FOLLOW -- Next visit planned --> SCHED
+SCHED --> DB
+DB -- Records saved --> END
+END --> EMPTY

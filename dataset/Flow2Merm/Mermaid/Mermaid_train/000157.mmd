@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start"]) --> B["Define function sumofFactors(n)"]
+    B --> C[/"Accept input parameter n"/]
+    C --> D{"Is n odd (n % 2 != 0)?"}
+    D -->|"Yes"| E[/"Return 0"/]
+    E --> F(["End"])
+    D -->|"No"| G["Initialize res to 1"]
+    G --> H["Loop from i = 2 to sqrt(n)"]
+    H --> I["Initialize count, curr_sum, curr_term to 0, 1, 1"]
+    I --> J{"Is i a factor of n (n % i == 0)?"}
+    J -->|"Yes"| K["Increment count, divide n by i"]
+    K --> L{"Is i 2 and count is 1?"}
+    L -->|"Yes"| M["Set curr_sum to 0"]
+    M --> N["Multiply curr_term by i, add to curr_sum"]
+    L -->|"No"| N
+    N --> O["Multiply res by curr_sum"]
+    O --> J
+    J -->|"No"| P{"Is n >= 2?"}
+    P -->|"Yes"| Q["Multiply res by (1 + n)"]
+    P -->|"No"| R[/"Return res"/]
+    Q --> R
+    R --> F

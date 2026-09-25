@@ -1,0 +1,100 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Jury Duty Process Begins])
+END([Juror Service Completed])
+EXIT([ ])
+DB_VOTERS[(Voter Registration Database)]
+DB_COURT[(Court Case Management Database)]
+
+START --> DB_VOTERS
+DB_COURT --> END
+
+%% Phase 1: Jury Pool Creation
+subgraph Jury Pool Creation
+A1[Compile master jury list]
+A2[/Send jury summons notices/]
+A3[Citizens receive summons by mail]
+A4{Is the citizen eligible?}
+A5[Disqualify and record reason]
+A6[Add to qualified jury pool]
+A7[(Qualified Juror Pool Database)]
+A8[/Receive deferral requests/]
+A9{Approve deferral?}
+A10[Reschedule service date]
+A11[Confirm reporting instructions]
+end
+
+DB_VOTERS --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A6 --> A7
+A3 --> A8
+A8 --> A9
+A9 -- Approved --> A10
+A9 -- Denied --> A6
+A10 --> A11
+A5 --> EXIT
+
+%% Phase 2: Reporting and Selection
+subgraph Court Reporting and Voir Dire
+B1[Report to courthouse]
+B2[/Check in at jury assembly room/]
+B3[Orientation session about jury service]
+B4{Assigned to a courtroom?}
+B5[Wait in assembly pool]
+B6[Enter courtroom]
+B7[[Conduct voir dire questioning]] 
+B8{Selected as juror?}
+B9[Return to assembly pool]
+B10[Swear in jurors]
+B11[(Selected Jury Panel)]
+end
+
+A11 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B8 -- Yes --> B10
+B10 --> B11
+B5 --> B4
+
+%% Phase 3: Trial and Deliberation
+subgraph Trial and Deliberation
+C1[Trial proceedings begin]
+C2[/Present evidence and testimony/]
+C3[Cross-examination by attorneys]
+C4[Judge provides legal instructions]
+C5{Are there alternate jurors?}
+C6[Release alternate jurors]
+C7[[Jury deliberation process]]
+C8{Reach unanimous verdict?}
+C9[Declare mistrial]
+C10[/Submit verdict to court/]
+C11[Judge announces verdict publicly]
+C12[Jurors receive compensation]
+end
+
+B11 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> C7
+C6 --> C7
+C7 --> C8
+C8 -- No --> C9
+C8 -- Yes --> C10
+C9 --> DB_COURT
+C10 --> C11
+C11 --> C12
+C12 --> END

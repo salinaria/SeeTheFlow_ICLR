@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Start Using Assistant])
+End([End Session])
+Idle([ ])
+
+UserProfile[(User Profile Database)]
+KnowledgeBase[(Knowledge Base)]
+SessionLog[(Session Logs)]
+
+Start --> OpenApp[Launch smart assistant application]
+OpenApp --> AuthCheck{Is user authenticated?}
+
+AuthCheck -- No --> Login[/Enter credentials/]
+Login --> VerifyAuth[Validate identity]
+VerifyAuth -- Success --> LoadProfile[Retrieve user profile]
+VerifyAuth -- Failure --> AuthError[Display authentication error]
+AuthError --> End
+
+AuthCheck -- Yes --> LoadProfile
+
+LoadProfile --> UserProfile
+UserProfile --> HomeScreen[Display personalized home screen]
+
+subgraph Interaction Phase
+RequestInput[/User enters text or voice request/]
+Preprocess[Clean and structure input]
+IntentDetect{Identify user intent}
+Clarify[/Ask clarifying question/]
+ConfirmedIntent[Intent confirmed]
+RequestInput --> Preprocess
+Preprocess --> IntentDetect
+IntentDetect -- Unclear --> Clarify
+Clarify --> RequestInput
+IntentDetect -- Clear --> ConfirmedIntent
+end
+
+HomeScreen --> RequestInput
+
+subgraph Processing Phase
+RouteTask[Route task to proper module]
+CallEngine[[Invoke AI engine]]
+CheckData{External data required?}
+FetchData[/Query knowledge source/]
+GenerateResponse[Compose response]
+RouteTask --> CallEngine
+CallEngine --> CheckData
+CheckData -- Yes --> FetchData
+FetchData --> KnowledgeBase
+KnowledgeBase --> GenerateResponse
+CheckData -- No --> GenerateResponse
+end
+
+ConfirmedIntent --> RouteTask
+
+subgraph Response and Learning
+Deliver[/Present response to user/]
+Feedback{User satisfied?}
+CollectFeedback[/Capture rating or comment/]
+UpdateProfile[Update preferences and history]
+LogSession[Record interaction details]
+Deliver --> Feedback
+Feedback -- No --> RequestInput
+Feedback -- Yes --> CollectFeedback
+CollectFeedback --> UpdateProfile
+UpdateProfile --> LogSession
+end
+
+GenerateResponse --> Deliver
+LogSession --> SessionLog
+SessionLog --> End
+End --> Idle

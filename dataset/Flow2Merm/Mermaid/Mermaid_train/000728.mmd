@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive 'iterable' as input for the function"/]
+    B --> C["Initialize an iterator from the 'iterable'"]
+    C --> D["Retrieve the first element from the iterator"]
+    D --> E[/"Yield the first element as the initial accumulated sum"/]
+    E --> F["Iterate over the remaining elements in the iterator"]
+    F --> G{"Check if there are more elements to process"}
+    G -->|"Yes"| H["Add the current element to the accumulated sum"]
+    H --> I[/"Yield the updated accumulated sum"/]
+    I --> F
+    G -->|"No"| J(["End"])

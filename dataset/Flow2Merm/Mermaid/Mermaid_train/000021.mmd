@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start Booking Uber Ride"]) --> B[/"Obtain Debit Card with Visa/Mastercard Logo"/]
+    B --> C["Attempt to Sign Up for Uber with Debit Card"]
+    C --> D{"Error Signing Up?"}
+    D -->|Yes| E["Call Card Support"]
+    E --> F{"Support Authorized Uber?"}
+    F -->|No| E
+    F -->|Yes| G
+    D -->|No| G["Register with Uber"]
+    G --> H{"Registered with Uber?"}
+    H -->|No| G
+    H -->|Yes| I["Sign into Uber Account"]
+    I --> J["Add Debit Card as Payment Method"]
+    J --> K["Select Uber Vehicle Type"]
+    K --> L["Get Fare Estimate"]
+    L --> M["Ensure Sufficient Funds"]
+    M --> N["Enter Destination Address"]
+    N --> O[/"See Driver's Info on App"/]
+    O --> P["Proceed to Pickup Location"]
+    P --> Q[/"Amount Deducted from Debit Card"/]
+    Q --> R(["End of Uber Booking Process"])

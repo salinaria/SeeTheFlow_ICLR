@@ -1,0 +1,42 @@
+flowchart TD
+    A([Start Watering Process])
+    B([ ])
+    C[Gather necessary tools and inspect watering equipment]
+    D[/Check weather conditions/]
+    E{Is it raining or rain expected?}
+    F[Delay watering schedule]
+    G[Select appropriate water source]
+    H[(Water Supply)]
+    I{Is soil visibly dry?}
+    J[Inspect soil moisture level]
+    K[/Review plant care instructions/]
+    L[[Adjust watering method and quantity]]
+    M[Water plants evenly at the base]
+    N{Are pots draining properly?}
+    O[Clear drainage holes if blocked]
+    P[Allow excess water to drain completely]
+    Q[(Plant Care Log)]
+    R[/Record watering activity/]
+    S([End Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Weather checked --> E
+    E -- Yes --> F
+    E -- No --> G
+    F --> S
+    G --> H
+    H -- Supply confirmed --> J
+    J --> I
+    I -- No --> S
+    I -- Yes --> K
+    K --> L
+    L -- Method selected --> M
+    M --> N
+    N -- No --> O
+    N -- Yes --> P
+    O --> P
+    P --> R
+    R -- Log updated --> Q
+    Q --> S

@@ -1,0 +1,26 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input a high-resolution image"/]
+    B --> C["Load Image"]
+    C --> D["Create Layer"]
+    D --> E["Lock Image Layer"]
+    E --> F{"Using Illustrator?"}
+    F -->|"Yes"| G["Illustrator Tracing"]
+    F -->|"No"| L["Photoshop Tracing"]
+    G --> H{"Manual Tracing?"}
+    H -->|"Yes"| I["Manually outline with pen or pencil tool"]
+    H -->|"No"| J["Auto Trace"]
+    I --> K["Cleanup Lines"]
+    J --> K
+    L --> M["Trace with pen tool or similar function"]
+    K --> N["Add Color in Illustrator"]
+    M --> O["Add Color in Photoshop"]
+    N --> P["Apply color fill or select and fill"]
+    O --> Q["Use magic wand tool to select and color fill"]
+    P --> R{"Add Depth?"}
+    Q --> R
+    R -->|"Yes"| S["Use gradients or multiple color layers"]
+    R -->|"No"| T["Proceed without depth"]
+    S --> U["Apply Finishing Touches"]
+    T --> U
+    U --> V[/"Output the final cartoon image"/]
+    V --> W(["End"])

@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+RegistrationDB[(RegistrationDB)]
+MatchLogDB[(MatchLogDB)]
+TransitionA([TransitionA])
+End([End])
+
+Start --> RegistrationDB
+RegistrationDB --> TransitionA
+
+subgraph PreMatchPhase [PreMatchPhase]
+    Arrival[Arrival]
+    CheckIn[/CheckIn/]
+    AssignTable[AssignTable]
+    EquipmentCheck[EquipmentCheck]
+    WarmUp[WarmUp]
+    CoinToss{CoinToss}
+    SelectSide[SelectSide]
+    RefereeBrief[RefereeBrief]
+end
+
+TransitionA --> Arrival
+Arrival --> CheckIn
+CheckIn -- Verified --> AssignTable
+CheckIn -- Not eligible --> End
+AssignTable --> EquipmentCheck
+EquipmentCheck -- Approved --> WarmUp
+EquipmentCheck -- Issue found --> AssignTable
+WarmUp --> CoinToss
+CoinToss -- Yes --> SelectSide
+CoinToss -- No --> CoinToss
+SelectSide --> RefereeBrief
+RefereeBrief --> RallyStart
+
+subgraph GameplayPhase [GameplayPhase]
+    RallyStart([RallyStart])
+    ServeAction[ServeAction]
+    LegalServe{LegalServe}
+    PointAward[PointAward]
+    FaultCall[FaultCall]
+    LongRally[LongRally]
+    BallInPlay{BallInPlay}
+    NetTouch{NetTouch}
+    ContinueRally[ContinueRally]
+    GamePoint{GamePoint}
+    ChangeServe[ChangeServe]
+    TimeoutCheck{TimeoutCheck}
+    TimeoutBreak[[TimeoutBreak]]
+end
+
+RallyStart --> ServeAction
+ServeAction --> LegalServe
+LegalServe -- Legal --> LongRally
+LegalServe -- Fault --> FaultCall
+FaultCall --> PointAward
+LongRally --> BallInPlay
+BallInPlay -- Yes --> NetTouch
+BallInPlay -- No --> PointAward
+NetTouch -- Valid net --> ContinueRally
+NetTouch -- Invalid --> PointAward
+ContinueRally --> LongRally
+PointAward --> ChangeServe
+ChangeServe --> TimeoutCheck
+TimeoutCheck -- Yes --> TimeoutBreak
+TimeoutCheck -- No --> GamePoint
+TimeoutBreak --> GamePoint
+GamePoint -- No --> ServeAction
+GamePoint -- Yes --> GameEnd
+
+subgraph PostMatchPhase [PostMatchPhase]
+    GameEnd([GameEnd])
+    Handshake[Handshake]
+    RecordResult[/RecordResult/]
+    UpdateRanking[[UpdateRanking]]
+    StoreMatch[(StoreMatch)]
+    AnnounceWinner[AnnounceWinner]
+    CloseSession[CloseSession]
+end
+
+GameEnd --> Handshake
+Handshake --> RecordResult
+RecordResult --> UpdateRanking
+UpdateRanking --> StoreMatch
+StoreMatch --> MatchLogDB
+MatchLogDB --> AnnounceWinner
+AnnounceWinner --> CloseSession
+CloseSession --> End

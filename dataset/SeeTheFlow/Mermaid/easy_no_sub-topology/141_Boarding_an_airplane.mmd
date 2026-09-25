@@ -1,0 +1,55 @@
+flowchart TD
+    Start([Start])
+    Arrive[Arrive]
+    CheckInDecision{CheckInDecision}
+    OnlineCheck[OnlineCheck]
+    CounterCheck[CounterCheck]
+    ProvideDocuments[/ProvideDocuments/]
+    VerifyBooking[(VerifyBooking)]
+    IssueBoardingPass[/IssueBoardingPass/]
+    BaggageDrop[BaggageDrop]
+    SecurityScreening[SecurityScreening]
+    SecurityClearDecision{SecurityClearDecision}
+    SecondaryInspection[SecondaryInspection]
+    ProceedToGate[ProceedToGate]
+    GateAnnouncement[/GateAnnouncement/]
+    BoardingGroupDecision{BoardingGroupDecision}
+    ScanBoardingPass[ScanBoardingPass]
+    ScanSystem[(ScanSystem)]
+    BoardingPassValid{BoardingPassValid}
+    ResolveIssue[[ResolveIssue]]
+    WalkJetBridge[WalkJetBridge]
+    EnterAircraft[EnterAircraft]
+    FindSeat[FindSeat]
+    StowLuggage[StowLuggage]
+    End([End])
+    EmptyTerminal([EmptyTerminal])
+
+    Start -- Begin journey --> Arrive
+    Arrive --> CheckInDecision
+    CheckInDecision -- Checked in online --> OnlineCheck
+    CheckInDecision -- Need counter service --> CounterCheck
+    OnlineCheck --> BaggageDrop
+    CounterCheck --> ProvideDocuments
+    ProvideDocuments -- Submitted --> VerifyBooking
+    VerifyBooking -- Confirmed --> IssueBoardingPass
+    IssueBoardingPass --> BaggageDrop
+    BaggageDrop --> SecurityScreening
+    SecurityScreening --> SecurityClearDecision
+    SecurityClearDecision -- Cleared --> ProceedToGate
+    SecurityClearDecision -- Flagged --> SecondaryInspection
+    SecondaryInspection -- Resolved --> ProceedToGate
+    ProceedToGate --> GateAnnouncement
+    GateAnnouncement --> BoardingGroupDecision
+    BoardingGroupDecision -- Group called --> ScanBoardingPass
+    BoardingGroupDecision -- Wait --> GateAnnouncement
+    ScanBoardingPass --> ScanSystem
+    ScanSystem --> BoardingPassValid
+    BoardingPassValid -- Valid --> WalkJetBridge
+    BoardingPassValid -- Invalid --> ResolveIssue
+    ResolveIssue -- Cleared to board --> WalkJetBridge
+    WalkJetBridge -- Proceed --> EnterAircraft
+    EnterAircraft --> FindSeat
+    FindSeat --> StowLuggage
+    StowLuggage --> End
+    End --> EmptyTerminal

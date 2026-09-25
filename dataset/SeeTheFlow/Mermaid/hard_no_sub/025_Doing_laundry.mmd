@@ -1,0 +1,118 @@
+flowchart TD
+A([Start Laundry Process])
+B[/Collect dirty clothes from all rooms/]
+C[Inspect pockets and remove items]
+D{Any delicate fabrics detected?}
+E[Separate delicate garments]
+F[Group regular fabrics]
+G{Are there stains present?}
+H[Apply stain remover treatment]
+I[[Pre-treat Stains Subroutine]]
+J[/Read care labels carefully/]
+K{Special washing instructions?}
+L[Adjust washing method accordingly]
+M[Sort by color groups]
+N{Separate whites and colors?}
+O[Create whites pile]
+P[Create colors pile]
+Q[(Detergent Inventory)]
+R{Detergent available?}
+S[/Add recommended detergent amount/]
+T[Refill detergent supply]
+U[[Refill Supplies Procedure]]
+V[Open washing machine door]
+W[/Load clothes evenly into drum/]
+X{Is load balanced?}
+Y[Redistribute clothes evenly]
+Z[Select wash cycle settings]
+AA[/Set water temperature/]
+AB{Energy saving mode enabled?}
+AC[Activate eco mode]
+AD[Start washing machine]
+AE([ ])
+AF[Monitor washing progress]
+AG{Any error codes displayed?}
+AH[[Troubleshoot Error Routine]]
+AI[Wait until cycle completes]
+AJ([ ])
+AK[Remove wet clothes promptly]
+AL{Dryer safe fabrics?}
+AM[Load clothes into dryer]
+AN[/Select drying temperature/]
+AO[Start dryer cycle]
+AP[Hang delicate items to air dry]
+AQ[Prepare drying rack]
+AR[(Maintenance Log)]
+AS[Clean lint filter]
+AT{Lint filter clean?}
+AU[Dispose of collected lint]
+AV[Fold dry clothes neatly]
+AW[/Organize clothes by owner/]
+AX[Iron wrinkled garments if needed]
+AY[[Ironing Procedure]]
+AZ[Store clothes in closets and drawers]
+BA([Laundry Completed])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+E --> G
+F --> G
+G -- Yes --> H
+G -- No --> J
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> Q
+P --> Q
+Q --> R
+R -- No --> T
+R -- Yes --> S
+T --> U
+U --> S
+S --> V
+V --> W
+W --> X
+X -- No --> Y
+X -- Yes --> Z
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AD
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- Error --> AH
+AG -- Clear --> AI
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- Yes --> AM
+AL -- No --> AP
+AM --> AN
+AN --> AO
+AO --> AS
+AP --> AQ
+AQ --> AS
+AS --> AT
+AT -- No --> AU
+AT -- Yes --> AV
+AU --> AV
+AV --> AW
+AW --> AX
+AX -- Required --> AY
+AX -- Not Required --> AZ
+AY --> AZ
+AZ --> AR
+AR --> BA

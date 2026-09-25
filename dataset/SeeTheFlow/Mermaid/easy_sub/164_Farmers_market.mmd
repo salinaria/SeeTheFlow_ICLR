@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Farmers Market Day Begins])
+End([Market Closed and Cleared])
+Empty([ ])
+
+Weather{Severe weather forecast?}
+AccountingDB[(Accounting Records)]
+CustomerDB[(Customer Insights Database)]
+Feedback[[Collect Community Feedback]]
+
+Start --> Weather
+Weather -- Yes --> Empty
+Weather -- No --> SetupArea
+
+subgraph Vendor_Preparation [Vendor Preparation Phase]
+    SetupArea[Prepare market grounds and assign stalls]
+    VendorArrival[/Vendors check in at registration booth/]
+    VerifyPermits{Valid permits and licenses?}
+    RejectVendor[رفض vendor and provide guidance]
+    ApproveVendor[Approve vendor setup]
+    InventoryCheck[/Record available products and quantities/]
+end
+
+subgraph Market_Operations [Market Operations Phase]
+    OpenGates[Open gates to the public]
+    CustomerArrival[/Customers enter market area/]
+    BrowseStalls[לקוחות browse stalls and compare products]
+    Purchase{Customer ready to purchase?}
+    ProcessPayment[[Handle payment transaction]]
+    IssueReceipt[/Provide printed or digital receipt/]
+    UpdateInventory[Update vendor inventory]
+    Restock{Need restocking?}
+    CloseSales[Stop sales and announce closing time]
+end
+
+subgraph Customer_Journey [Customer Engagement and Experience]
+    Sampling[Offer product samples and demonstrations]
+    AnswerQuestions[Respond to customer inquiries]
+    PromoteEvents[Promote upcoming community events]
+end
+
+SetupArea --> VendorArrival
+VendorArrival --> VerifyPermits
+VerifyPermits -- Valid --> ApproveVendor
+VerifyPermits -- Invalid --> RejectVendor
+ApproveVendor --> InventoryCheck
+InventoryCheck --> OpenGates
+
+OpenGates --> CustomerArrival
+CustomerArrival --> BrowseStalls
+BrowseStalls --> Sampling
+Sampling --> AnswerQuestions
+AnswerQuestions --> Purchase
+Purchase -- Yes --> ProcessPayment
+Purchase -- No --> BrowseStalls
+ProcessPayment --> IssueReceipt
+IssueReceipt --> UpdateInventory
+UpdateInventory --> Restock
+Restock -- Yes --> InventoryCheck
+Restock -- No --> BrowseStalls
+
+BrowseStalls -- End of day --> CloseSales
+CloseSales --> AccountingDB
+AccountingDB --> Feedback
+Feedback --> CustomerDB
+CustomerDB --> End

@@ -1,0 +1,102 @@
+flowchart TD
+A([A])
+B[B]
+C{C}
+D[D]
+E([E])
+F[F]
+G{G}
+H[H]
+I[I]
+J[/J/]
+K[K]
+L{L}
+M[M]
+N[(N)]
+O{O}
+P[P]
+Q[[Q]]
+R{R}
+S[S]
+T[T]
+U[U]
+V[/V/]
+W[(W)]
+X[X]
+Y[Y]
+Z[(Z)]
+AA[AA]
+AB[AB]
+AC[/AC/]
+AD{AD}
+AE[AE]
+AF[[AF]]
+AG{AG}
+AH[AH]
+AI[/AI/]
+AJ([AJ])
+AK([AK])
+AL[AL]
+AM[AM]
+AN[(AN)]
+AO{AO}
+AP[AP]
+AQ[[AQ]]
+AR{AR}
+AS[AS]
+AT[AT]
+
+A --> B
+B --> C
+C -- No --> D
+D --> E
+C -- Yes --> F
+F --> G
+G -- Yes --> H
+G -- No --> I
+H --> J
+I --> J
+J --> K
+K --> L
+L -- Check records --> M
+M --> N
+N --> L
+L -- No --> T
+L -- Yes --> O
+O -- Review policy --> P
+P --> Q
+Q --> O
+O -- Non-compliant --> T
+O -- Compliant --> R
+R -- Risk identified --> S
+S --> AO
+AO -- Exceeds limit --> AP
+AP --> AQ
+AQ --> AR
+AR -- Rejected --> T
+AR -- Approved --> U
+AO -- Within limit --> U
+R -- No risk --> U
+T --> AL
+AL --> AM
+AM --> AN
+AN --> E
+U --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AC
+AD -- Yes --> AF
+AF --> AG
+AG -- Error --> AT
+AT --> AF
+AG -- Success --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK

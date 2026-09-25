@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+ReservationDB[(ReservationDB)]
+PaymentDB[(PaymentDB)]
+
+Start --> A1
+
+subgraph Arrival and Check-in
+A1[/A1/]
+A2[A2]
+A3{A3}
+A4[A4]
+A5[[A5]]
+A6{A6}
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A5
+A3 -- No reservation --> A4
+A4 --> A5
+A5 --> A6
+A2 -- Query --> ReservationDB
+
+subgraph Documentation and Payment
+B1[/B1/]
+B2{B2}
+B3[B3]
+B4[[B4]]
+B5{B5}
+B6[B6]
+end
+
+A6 -- Valid --> B1
+A6 -- Invalid --> Void
+B1 --> B2
+B2 -- Approved --> B3
+B2 -- Declined --> Void
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B6
+B5 -- No --> C1
+B1 -- Authorization request --> PaymentDB
+
+subgraph Vehicle Handover
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[C5]
+end
+
+B6 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Signed --> C4
+C3 -- Refused --> Void
+C4 --> C5
+C5 --> End
+C4 -- Damage noted --> C5

@@ -1,0 +1,93 @@
+flowchart TD
+A([Start Journey]) 
+B[Arrive at departure airport]
+C[/Present ID and booking reference/]
+D{Online check-in completed?}
+E[Check-in counter]
+F[[Self-service kiosk]]
+G[/Print boarding pass/]
+H[(Airline Reservation System)]
+I{Baggage to check?}
+J[Tag checked baggage]
+K[/Place luggage on belt/]
+L[(Baggage Handling System)]
+M[Proceed to security checkpoint]
+N[/Submit ID and boarding pass/]
+O{Security clearance granted?}
+P[Secondary screening]
+Q[Collect belongings]
+R[Walk to departure gate]
+S{Gate open for boarding?}
+T[Wait in seating area]
+U[/Monitor flight information screens/]
+V[(Flight Information Display System)]
+W[Boarding announcement made]
+X{Passenger group called?}
+Y[Queue in boarding lane]
+Z[/Scan boarding pass/]
+AA{Scan valid?}
+AB[Resolve boarding issue]
+AC[[Gate agent assistance]]
+AD[Walk through jet bridge]
+AE[Enter aircraft cabin]
+AF[Locate assigned seat]
+AG[/Place carry-on in overhead bin/]
+AH[Fasten seatbelt]
+AI{Cabin secured?}
+AJ[Cabin crew final check]
+AK([Flight Ready for Departure])
+AL([ ])
+AM[Flight manifest update]
+AN[(Departure Control Database)]
+AO[Security log update]
+AP[(Security Database)]
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> G
+D -- No --> E
+E --> H
+H --> G
+E --> F
+F -- Boarding pass printed --> G
+G --> I
+I -- Yes --> J
+I -- No --> M
+J --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+O -- Yes --> Q
+P --> Q
+Q --> AO
+AO --> AP
+Q --> R
+R --> S
+S -- No --> T
+S -- Yes --> W
+T --> U
+U --> V
+V --> S
+W --> X
+X -- No --> T
+X -- Yes --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AA -- Yes --> AM
+AB --> AC
+AC -- Issue resolved --> Z
+AM --> AN
+AM --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI -- No --> AJ
+AJ --> AI
+AI -- Yes --> AK
+AK --> AL

@@ -1,0 +1,53 @@
+graph RL
+    N0([start])
+    N1([Pharmacogenomics])
+    N2[[Genome_Wide Association Studies]]
+    N3(Proteomics)
+    N4[Genome Assembly]
+    N5(DNA Sequencing)
+    N6([end])
+    S0(( ))
+    S1(( ))
+    subgraph Next_Generation Sequencing
+        nest0_0[/Social Implications/]
+        nest0_1[(Metabolomics)]
+        nest0_2[/Personalized Medicine/]
+        nest0_3[Structural Genomics]
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 -.-> |no| N5
+    N5 -.-> N6
+    nest0_0 -.-> nest0_1
+    nest0_1 -.-> |no| nest0_2
+    nest0_2 -.-> |yes| nest0_3
+    N1 --> |no| nest0_0
+    nest0_3 --> |yes| N3
+    N2 -.-> S0
+    S0 -.-> N4
+    S0 --> N6
+    N2 -.-> S1
+    S1 -.-> |no| N5
+    S1 -.-> N4
+    style S0 fill:#E8EAF6,stroke:#7986CB
+    style S1 fill:#E8EAF6,stroke:#7986CB
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#7986CB,stroke-width:2px,fill:none;

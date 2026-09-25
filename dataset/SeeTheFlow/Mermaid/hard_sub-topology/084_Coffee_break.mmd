@@ -1,0 +1,135 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+CalendarDB[(CalendarDB)]
+EnergyDB[(EnergyDB)]
+End([End])
+Abort([Abort])
+ResumeWork([ResumeWork])
+
+Start --> Trigger
+Trigger --> CalendarDB
+CalendarDB -->|e| CheckAvailability
+CalendarDB -->|e| Abort
+
+CheckAvailability{CheckAvailability}
+CheckAvailability -->|e| PrepareToPause
+CheckAvailability -->|e| PostponeDecision
+PostponeDecision[PostponeDecision]
+PostponeDecision --> ResumeWork
+
+PrepareToPause[PrepareToPause]
+PrepareToPause --> SaveProgress
+SaveProgress[[SaveProgress]]
+SaveProgress --> NotifyTeam
+NotifyTeam[/NotifyTeam/]
+NotifyTeam --> EnergyCheck
+
+EnergyCheck{EnergyCheck}
+EnergyCheck -->|e| StrongCoffeeOption
+EnergyCheck -->|e| StandardCoffeeOption
+
+StrongCoffeeOption[StrongCoffeeOption]
+StandardCoffeeOption[StandardCoffeeOption]
+
+StrongCoffeeOption --> GoToKitchen
+StandardCoffeeOption --> GoToKitchen
+
+GoToKitchen[GoToKitchen]
+GoToKitchen --> CleanCupCheck
+
+subgraph Preparation Phase
+    CleanCupCheck{CleanCupCheck}
+    CleanCupCheck -->|e| WashCup
+    CleanCupCheck -->|e| FillWater
+
+    WashCup[WashCup]
+    WashCup --> FillWater
+
+    FillWater[/FillWater/]
+    FillWater --> BoilWater
+
+    BoilWater[BoilWater]
+    BoilWater --> WaitBoil
+
+    WaitBoil[[WaitBoil]]
+    WaitBoil --> SelectCoffee
+
+    SelectCoffee{SelectCoffee}
+    SelectCoffee -->|e| AddGrounds
+    SelectCoffee -->|e| InsertCapsule
+
+    AddGrounds[AddGrounds]
+    AddGrounds --> BrewCoffee
+
+    InsertCapsule[InsertCapsule]
+    InsertCapsule --> BrewCoffee
+
+    BrewCoffee[[BrewCoffee]]
+end
+
+BrewCoffee --> PourCoffee
+PourCoffee[/PourCoffee/]
+PourCoffee --> AddExtras
+
+subgraph Customization Phase
+    AddExtras{AddExtras}
+    AddExtras -->|e| AddMilk
+    AddExtras -->|e| AddSugar
+    AddExtras -->|e| StirCoffee
+
+    AddMilk[AddMilk]
+    AddMilk --> StirCoffee
+
+    AddSugar[AddSugar]
+    AddSugar --> StirCoffee
+
+    StirCoffee[StirCoffee]
+end
+
+StirCoffee --> ChooseSpot
+
+subgraph Break Experience
+    ChooseSpot{ChooseSpot}
+    ChooseSpot -->|e| SitDesk
+    ChooseSpot -->|e| SitLounge
+    ChooseSpot -->|e| SitOutdoor
+
+    SitDesk[SitDesk]
+    SitLounge[SitLounge]
+    SitOutdoor[SitOutdoor]
+
+    SitDesk --> RelaxMoment
+    SitLounge --> RelaxMoment
+    SitOutdoor --> RelaxMoment
+
+    RelaxMoment[[RelaxMoment]]
+    RelaxMoment --> Reflect
+
+    Reflect[Reflect]
+    Reflect --> SocialCheck
+
+    SocialCheck{SocialCheck}
+    SocialCheck -->|e| SmallTalk
+    SocialCheck -->|e| QuietTime
+
+    SmallTalk[SmallTalk]
+    SmallTalk --> FinishDrink
+
+    QuietTime[QuietTime]
+    QuietTime --> FinishDrink
+
+    FinishDrink[FinishDrink]
+end
+
+FinishDrink --> DisposeWaste
+DisposeWaste[/DisposeWaste/]
+DisposeWaste --> CleanArea
+CleanArea[CleanArea]
+CleanArea --> LogEnergy
+
+LogEnergy[/LogEnergy/]
+LogEnergy --> EnergyDB
+EnergyDB -->|e| ResumeWork
+ResumeWork --> End

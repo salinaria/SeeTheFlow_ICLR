@@ -1,0 +1,85 @@
+flowchart TD
+
+A([Prenatal Checkup Begins])
+Z([ ])
+DB1[(Electronic Health Record)]
+DB2[(Laboratory Information System)]
+END([Visit Completed and Follow-Up Scheduled])
+
+A --> B[/Patient arrives and checks in/]
+B --> C[Verify patient identity]
+C --> D{Existing patient record?}
+D -- Yes --> E[Retrieve medical history]
+D -- No --> F[Create new patient profile]
+E --> DB1
+F --> DB1
+DB1 --> G[Update demographic information]
+
+subgraph Intake_and_Assessment [Intake and Initial Assessment]
+H[Measure weight and height]
+I[Measure blood pressure]
+J[Record vital signs]
+K[/Collect urine sample/]
+L{Any abnormal vital signs?}
+M[Notify obstetric provider]
+N[Document findings in chart]
+end
+
+G --> H
+H --> I
+I --> J
+J --> L
+L -- Yes --> M
+L -- No --> N
+M --> N
+N --> K
+K --> DB2
+
+subgraph Clinical_Evaluation [Clinical Evaluation]
+O[[Comprehensive obstetric examination]]
+P[Assess fetal heart rate]
+Q[Measure fundal height]
+R{Gestational age appropriate?}
+S[Order ultrasound scan]
+T[Review current medications]
+U{Risk factors identified?}
+V[Develop risk management plan]
+end
+
+K --> O
+O --> P
+P --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> T
+S --> DB2
+T --> U
+U -- Yes --> V
+U -- No --> W[Continue routine monitoring]
+V --> W
+
+subgraph Counseling_and_Tests [Counseling and Diagnostic Tests]
+X[/Provide prenatal education/]
+Y[Discuss nutrition and supplements]
+AA[Order routine blood tests]
+AB{Lab results normal?}
+AC[Initiate treatment protocol]
+AD[Schedule specialist referral]
+end
+
+W --> X
+X --> Y
+Y --> AA
+AA --> DB2
+DB2 --> AB
+AB -- No --> AC
+AB -- Yes --> AE[Document normal results]
+AC --> AD
+AE --> AF[[Update care plan]]
+AD --> AF
+AF --> DB1
+
+DB1 --> AG[Summarize visit findings]
+AG --> AH[/Provide follow-up instructions/]
+AH --> Z
+Z --> END

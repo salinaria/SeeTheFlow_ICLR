@@ -1,0 +1,18 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive array 'arr'"/]
+    B --> C[/"Receive list of tuples 'ranges'"/]
+    C --> D[/"Receive number of rotations 'rotations'"/]
+    D --> E[/"Receive target index 'index'"/]
+    E --> F["Initialize loop from 'rotations - 1' down to '0'"]
+    F --> G{"Is i >= 0?"}
+    G -->|"Yes"| H["Set 'left' and 'right' from 'ranges[i]'"]
+    H --> I{"Is 'left' <= 'index' and 'index' <= 'right'?"}
+    I -->|"Yes"| J{"Is 'index' == 'left'?"}
+    J -->|"Yes"| K["Set 'index' to 'right'"]
+    J -->|"No"| L["Decrement 'index' by 1"]
+    K --> M["Decrement i by 1"]
+    L --> M
+    I -->|"No"| M
+    M --> G
+    G -->|"No"| N[/"Return element at 'index' in 'arr'"/]
+    N --> O(["End"])

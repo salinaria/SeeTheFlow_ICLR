@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+Scheduler[/Scheduler/]
+ContentDB[(ContentDB)]
+AnalyticsDB[(AnalyticsDB)]
+ErrorLog[(ErrorLog)]
+
+Start --> Scheduler
+Scheduler -- Trigger received --> IdeaCapture
+Start --> IdeaCapture
+
+subgraph Planning Phase
+IdeaCapture[IdeaCapture]
+TrendResearch[TrendResearch]
+AudienceReview[AudienceReview]
+ContentStrategy[ContentStrategy]
+ApprovalDecision{ApprovalDecision}
+ReviseContent[ReviseContent]
+end
+
+subgraph Creation Phase
+DraftPost[DraftPost]
+MediaCreation[[MediaCreation]]
+ComplianceCheck{ComplianceCheck}
+FinalApproval{FinalApproval}
+SchedulePost[SchedulePost]
+PublishNow[PublishNow]
+ArchiveAssets[ArchiveAssets]
+end
+
+subgraph Publishing and Monitoring
+APIRequest[/APIRequest/]
+PlatformResponse{PlatformResponse}
+PostLive[PostLive]
+MonitorEngagement[MonitorEngagement]
+RespondComments[RespondComments]
+EscalateIssue{EscalateIssue}
+PerformanceReport[[PerformanceReport]]
+OptimizeStrategy[OptimizeStrategy]
+NotificationSent[/NotificationSent/]
+RetryPublish[RetryPublish]
+end
+
+IdeaCapture --> TrendResearch
+TrendResearch --> AudienceReview
+AudienceReview --> ContentStrategy
+ContentStrategy --> ApprovalDecision
+ApprovalDecision -- No --> ReviseContent
+ReviseContent --> ContentStrategy
+ApprovalDecision -- Yes --> DraftPost
+
+DraftPost --> MediaCreation
+MediaCreation --> ComplianceCheck
+ComplianceCheck -- No --> DraftPost
+ComplianceCheck -- Yes --> FinalApproval
+FinalApproval -- Rejected --> DraftPost
+FinalApproval -- Approved --> SchedulePost
+SchedulePost --> APIRequest
+FinalApproval -- Urgent --> PublishNow
+PublishNow --> APIRequest
+
+APIRequest --> PlatformResponse
+PlatformResponse -- Success --> PostLive
+PlatformResponse -- Error --> RetryPublish
+RetryPublish --> APIRequest
+PlatformResponse -- Failed repeatedly --> ErrorLog
+ErrorLog --> EmptyEnd
+
+PostLive --> MonitorEngagement
+MonitorEngagement --> RespondComments
+RespondComments --> EscalateIssue
+EscalateIssue -- Yes --> NotificationSent
+EscalateIssue -- No --> PerformanceReport
+NotificationSent --> PerformanceReport
+PerformanceReport --> AnalyticsDB
+PerformanceReport --> OptimizeStrategy
+OptimizeStrategy --> ContentStrategy
+PostLive --> ArchiveAssets
+ArchiveAssets --> ContentDB
+OptimizeStrategy --> End

@@ -1,0 +1,115 @@
+flowchart TD
+
+Start([Start Video Editing Project])
+ProjectApproved{Is project approved?}
+End([Project Delivered and Closed])
+Abort([ ])
+ArchiveDB[(Project Archive Database)]
+AssetLibraryDB[(Media Asset Library)]
+DeliveryPlatformDB[(Distribution Platforms)]
+
+Start --> ProjectApproved
+ProjectApproved -- No --> Abort
+ProjectApproved -- Yes --> DefineScope
+
+subgraph Pre-Production Setup
+    DefineScope[Define editing scope and objectives]
+    GatherRequirements[/Collect client requirements/]
+    CreateProject[[Initialize project workspace]]
+    SetupFolders[Create folder structure]
+    ConfigureSettings[Configure timeline settings]
+    ImportBrandAssets[/Import logos and brand assets/]
+    ReviewBrief{Is creative brief clear?}
+    ClarifyBrief[Clarify open questions with client]
+end
+
+DefineScope --> GatherRequirements
+GatherRequirements --> ReviewBrief
+ReviewBrief -- No --> ClarifyBrief
+ClarifyBrief --> ReviewBrief
+ReviewBrief -- Yes --> CreateProject
+CreateProject --> SetupFolders
+SetupFolders --> ConfigureSettings
+ConfigureSettings --> ImportBrandAssets
+ImportBrandAssets --> AssetLibraryDB
+
+subgraph Media Ingestion
+    ReceiveFootage[/Receive raw footage files/]
+    VerifyIntegrity{Files intact and complete?}
+    RequestResend[Request missing or corrupted files]
+    BackupMedia[[Create secure backup]]
+    OrganizeClips[Organize clips by scene]
+    SyncAudio[[Synchronize external audio]]
+    LogFootage[Log key moments and notes]
+    UpdateAssetDB[Update asset metadata]
+end
+
+ImportBrandAssets --> ReceiveFootage
+ReceiveFootage --> VerifyIntegrity
+VerifyIntegrity -- No --> RequestResend
+RequestResend --> ReceiveFootage
+VerifyIntegrity -- Yes --> BackupMedia
+BackupMedia --> OrganizeClips
+OrganizeClips --> SyncAudio
+SyncAudio --> LogFootage
+LogFootage --> UpdateAssetDB
+UpdateAssetDB --> AssetLibraryDB
+
+subgraph Editing Workflow
+    CreateRoughCut[Assemble rough cut]
+    InternalReview{Rough cut satisfactory?}
+    RefineStructure[Refine story structure]
+    AddBroll[Insert B-roll footage]
+    AddMusic[/Add background music/]
+    AdjustAudio[Balance and clean audio]
+    AddGraphics[Add titles and graphics]
+    ColorCorrection[[Perform color correction]]
+    ApplyEffects[Apply visual effects]
+    ClientPreview[/Export preview for client/]
+    ClientFeedback{Client feedback approved?}
+    ImplementChanges[Implement requested changes]
+end
+
+UpdateAssetDB --> CreateRoughCut
+CreateRoughCut --> InternalReview
+InternalReview -- No --> RefineStructure
+RefineStructure --> AddBroll
+AddBroll --> AddMusic
+AddMusic --> AdjustAudio
+AdjustAudio --> AddGraphics
+AddGraphics --> ColorCorrection
+ColorCorrection --> ApplyEffects
+ApplyEffects --> InternalReview
+InternalReview -- Yes --> ClientPreview
+ClientPreview --> ClientFeedback
+ClientFeedback -- Revisions --> ImplementChanges
+ImplementChanges --> CreateRoughCut
+ClientFeedback -- Approved --> FinalizeEdit
+
+subgraph Post-Production and Delivery
+    FinalizeEdit[Lock final edit]
+    QualityCheck{Pass quality control?}
+    FixIssues[Resolve technical issues]
+    ExportMaster[/Export master file/]
+    CreateVersions[Create platform-specific versions]
+    CompressFiles[[Compress for distribution]]
+    UploadContent[/Upload to delivery platforms/]
+    ConfirmUpload{Upload successful?}
+    NotifyClient[Notify client of delivery]
+    ArchiveProject[Archive project files]
+end
+
+FinalizeEdit --> QualityCheck
+QualityCheck -- No --> FixIssues
+FixIssues --> QualityCheck
+QualityCheck -- Yes --> ExportMaster
+ExportMaster --> CreateVersions
+CreateVersions --> CompressFiles
+CompressFiles --> UploadContent
+UploadContent --> ConfirmUpload
+ConfirmUpload -- No --> UploadContent
+ConfirmUpload -- Yes --> NotifyClient
+NotifyClient --> ArchiveProject
+ArchiveProject --> ArchiveDB
+UploadContent --> DeliveryPlatformDB
+ArchiveProject --> End

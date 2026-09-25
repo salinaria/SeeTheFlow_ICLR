@@ -1,0 +1,72 @@
+{
+  "index": 112,
+  "context": "Hearing test",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start]) \nB[Patient arrives for hearing evaluation]\nC[/Collect patient information and history/]\nD[(Patient Records Database)]\nE[Review medical and noise exposure history]\nF{Any ear pain or infection?}\nG[Perform otoscopic inspection]\nH{Ear canal clear?}\nI[Remove obstruction or reschedule test]\nJ[[Calibrate audiometer equipment]]\nK[Explain test procedure to patient]\nL[Position patient in soundproof booth]\nM[/Present pure tone stimuli at various frequencies/]\nN{Tone detected?}\nO[Record hearing threshold level]\nP[(Audiogram Results Database)]\nQ[Analyze audiogram patterns]\nR{Hearing loss identified?}\nS[Discuss results and recommendations]\nT([End])\nU([ ])\n\nA --> B\nB --> C\nC -- Store data --> D\nD --> E\nE --> F\nF -- Yes --> I\nF -- No --> G\nG --> H\nH -- No --> I\nH -- Yes --> J\nI --> U\nU --> T\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> M\nO --> P\nP --> Q\nQ --> R\nR -- Yes --> S\nR -- No --> S\nS --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    Start([Patient arrives for hearing evaluation])\n    End([Hearing test process completed])\n    ExitEmpty([ ])\n    DB[(Audiology Records Database)]\n\n    Start --> Intake\n\n    subgraph Patient Intake and Preparation\n        Intake[/Collect patient history and symptoms/]\n        VerifyID[Verify patient identity]\n        Otoscopy[Perform otoscopic examination]\n        Obstruction{Ear canal obstruction detected?}\n        ClearEar[Remove obstruction or reschedule]\n        Consent[/Obtain informed consent/]\n    end\n\n    Intake --> VerifyID\n    VerifyID --> Otoscopy\n    Otoscopy --> Obstruction\n    Obstruction -- Yes --> ClearEar\n    Obstruction -- No --> Consent\n    ClearEar --> Consent\n\n    Consent --> BoothSetup\n\n    subgraph Equipment Setup and Calibration\n        BoothSetup[Prepare soundproof booth]\n        PositionPatient[Seat patient and position headphones]\n        Calibration[[Run equipment calibration routine]]\n        CalibOK{Calibration within acceptable range?}\n        Troubleshoot[Adjust or service audiometer]\n    end\n\n    BoothSetup --> PositionPatient\n    PositionPatient --> Calibration\n    Calibration --> CalibOK\n    CalibOK -- No --> Troubleshoot\n    Troubleshoot --> Calibration\n    CalibOK -- Yes --> PureTone\n\n    subgraph Audiometric Testing\n        PureTone[Conduct pure tone audiometry]\n        ToneResponse{Patient responds to tones?}\n        RecordThresholds[/Record hearing thresholds/]\n        SpeechTest[Perform speech audiometry]\n        Tympanometry[Conduct tympanometry test]\n        Reliable{Results reliable and consistent?}\n    end\n\n    PureTone --> ToneResponse\n    ToneResponse -- Yes --> RecordThresholds\n    ToneResponse -- No --> PositionPatient\n    RecordThresholds --> SpeechTest\n    SpeechTest --> Tympanometry\n    Tympanometry --> Reliable\n    Reliable -- No --> PureTone\n    Reliable -- Yes --> SaveResults\n\n    SaveResults[/Enter results into system/] --> DB\n    DB --> Interpretation[Analyze audiogram and findings]\n    Interpretation --> Diagnosis{Hearing loss detected?}\n\n    Diagnosis -- Yes --> TreatmentPlan[Discuss treatment or referral plan]\n    Diagnosis -- No --> PreventiveAdvice[Provide preventive care advice]\n\n    TreatmentPlan --> End\n    PreventiveAdvice --> End\n    End --> ExitEmpty",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Patient arrives for hearing evaluation])\n    B([ ])\n    C[Register patient at reception]\n    D[/Collect personal and medical history/]\n    E[(Patient Records Database)]\n    F[Review reported hearing concerns]\n    G{Is there active ear pain or infection?}\n    H[Refer to physician before testing]\n    I([End visit])\n    J[Otoscopy examination]\n    K{Is ear canal clear?}\n    L[Remove cerumen or obstruction]\n    M[Calibrate audiometer]\n    N[[Perform Pure Tone Audiometry]]\n    O[/Record air conduction thresholds/]\n    P[/Record bone conduction thresholds/]\n    Q{Are thresholds within normal limits?}\n    R[[Conduct Speech Audiometry]]\n    S[/Capture speech reception threshold/]\n    T[/Measure word recognition score/]\n    U{Is additional diagnostic testing required?}\n    V[[Perform Tympanometry]]\n    W[/Store tympanogram results/]\n    X[(Audiology Results Database)]\n    Y[Analyze all collected results]\n    Z{Is hearing loss confirmed?}\n    AA[Classify type and degree of loss]\n    AB[Provide counseling and recommendations]\n    AC[Discuss hearing aid options if appropriate]\n    AD([Evaluation completed])\n\n    A --> B\n    B --> C\n    C -- Data entry --> D\n    D -- Save data --> E\n    E --> F\n    F --> G\n    G -- Yes --> H\n    H --> I\n    G -- No --> J\n    J --> K\n    K -- No --> L\n    L --> J\n    K -- Yes --> M\n    M --> N\n    N -- Test initiated --> O\n    N -- Continue assessment --> P\n    O --> Q\n    P --> Q\n    Q -- Yes --> Y\n    Q -- No --> R\n    R --> S\n    R --> T\n    S --> U\n    T --> U\n    U -- Yes --> V\n    V --> W\n    W -- Store results --> X\n    X --> Y\n    U -- No --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    Z -- No --> AB\n    AA --> AB\n    AB -- If suitable --> AC\n    AC --> AD\n    AB --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Patient Arrives for Hearing Test])\nEnd([Test Process Completed])\nExitEmpty([ ])\n\nEHR[(Electronic Health Record Database)]\nAudiogramDB[(Audiogram Results Database)]\n\nStart --> CheckIn\nCheckIn[Front desk verifies patient identity] --> IntakeForm\nIntakeForm[/Patient completes medical history form/]\nIntakeForm --> EHR\nEHR --> PreScreen\n\nsubgraph Pre-Assessment Phase\nPreScreen[Clinician reviews medical and hearing history]\nPreScreen --> Symptoms{Any active ear pain or infection?}\nSymptoms -- Yes --> ReferPhysician[Refer patient to physician before testing]\nSymptoms -- No --> Otoscopy\nOtoscopy[Perform otoscopic ear examination]\nOtoscopy --> Obstruction{Obstruction or excessive wax detected?}\nObstruction -- Yes --> WaxRemoval[[Cerumen removal procedure]]\nObstruction -- No --> ExplainProcedure\nWaxRemoval --> ExplainProcedure\nExplainProcedure[Explain hearing test procedure and obtain consent]\nExplainProcedure --> ConsentSigned{Consent obtained?}\nConsentSigned -- No --> ExitEmpty\nConsentSigned -- Yes --> MoveBooth\nMoveBooth[Escort patient to soundproof booth]\nend\n\nMoveBooth --> EquipmentCheck\n\nsubgraph Test Preparation\nEquipmentCheck[Calibrate audiometer and headphones]\nEquipmentCheck --> CalibrationOK{Calibration within limits?}\nCalibrationOK -- No --> Recalibrate[[Run calibration routine]]\nRecalibrate --> CalibrationOK\nCalibrationOK -- Yes --> PositionPatient\nPositionPatient[Position patient and fit transducers properly]\nPositionPatient --> Instruction[/Provide clear response instructions/]\nInstruction --> ReadyCheck{Patient understands instructions?}\nReadyCheck -- No --> ReExplain[Clarify instructions again]\nReExplain --> ReadyCheck\nReadyCheck -- Yes --> StartAudiometry\nend\n\nsubgraph Audiometric Evaluation\nStartAudiometry[[Pure Tone Audiometry Subroutine]]\nStartAudiometry --> AirTest[Measure air conduction thresholds]\nAirTest --> BoneNeeded{Air-bone gap suspected?}\nBoneNeeded -- Yes --> BoneTest[Measure bone conduction thresholds]\nBoneNeeded -- No --> SpeechTest\nBoneTest --> SpeechTest\nSpeechTest[Conduct speech reception threshold test]\nSpeechTest --> WordRec[Assess word recognition score]\nWordRec --> Reliability{Responses consistent and reliable?}\nReliability -- No --> Reinstruct[Pause and reinstruct patient]\nReinstruct --> AirTest\nReliability -- Yes --> TympanometryCheck{Middle ear assessment required?}\nTympanometryCheck -- Yes --> Tympanometry[Perform tympanometry test]\nTympanometryCheck -- No --> CompileResults\nTympanometry --> CompileResults\nCompileResults[Compile audiometric findings]\nCompileResults --> AudiogramDB\nend\n\nAudiogramDB --> Interpretation\nInterpretation[Interpret results and classify hearing level]\nInterpretation --> HearingLoss{Hearing loss detected?}\nHearingLoss -- No --> NormalCounsel[Inform patient of normal hearing status]\nHearingLoss -- Yes --> DiscussOptions[Discuss treatment or amplification options]\n\nNormalCounsel --> Document\nDiscussOptions --> Document\nDocument[/Document results in health record/]\nDocument --> EHR\nEHR --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 46,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Hearing Test Appointment])\nB[/Patient arrives and checks in/]\nC[Verify patient identity]\nD{Is patient information complete?}\nE[Update missing demographics]\nF[(Patient Records Database)]\nG[[Retrieve medical history]]\nH[Review history for risk factors]\nI{Any contraindications present?}\nJ[Consult supervising clinician]\nK[Proceed with standard protocol]\nL[Explain procedure to patient]\nM[/Obtain informed consent/]\nN{Consent signed?}\nO([ ])\nP[Prepare audiometric equipment]\nQ[Calibrate audiometer]\nR{Calibration within limits?}\nS[Adjust calibration settings]\nT[[Run self diagnostic routine]]\nU[Seat patient in sound booth]\nV[Provide response instructions]\nW{Patient understands instructions?}\nX[Clarify and demonstrate response method]\nY[Fit headphones properly]\nZ[Perform pure tone air conduction test]\nAA[/Record threshold responses/]\nAB[(Audiogram Data Store)]\nAC{Bone conduction required?}\nAD[Place bone oscillator]\nAE[Conduct bone conduction test]\nAF[/Log bone conduction results/]\nAG{Masking needed?}\nAH[Apply masking noise]\nAI[Speech audiometry test]\nAJ[/Capture speech recognition scores/]\nAK{Inconsistent responses detected?}\nAL[Reinstruct patient and repeat tones]\nAM[Compile audiogram results]\nAN[[Analyze hearing thresholds]]\nAO{Hearing loss identified?}\nAP[Classify type and degree of loss]\nAQ[Document normal findings]\nAR[/Generate clinical report/]\nAS[(Report Archive)]\nAT[Discuss results with patient]\nAU{Referral required?}\nAV[Provide referral to specialist]\nAW[Offer hearing conservation advice]\nAX([End Hearing Test Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nD -- Yes --> G\nE --> F\nF --> G\nG --> H\nH --> I\nI -- Yes --> J\nI -- No --> K\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- No --> O\nN -- Yes --> P\nO --> AX\nP --> Q\nQ --> R\nR -- No --> S\nR -- Yes --> U\nS --> T\nT --> R\nU --> V\nV --> W\nW -- No --> X\nW -- Yes --> Y\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC -- Yes --> AD\nAC -- No --> AI\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- Yes --> AH\nAG -- No --> AI\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK -- Yes --> AL\nAK -- No --> AM\nAL --> Z\nAM --> AN\nAN --> AO\nAO -- Yes --> AP\nAO -- No --> AQ\nAP --> AR\nAQ --> AR\nAR --> AS\nAS --> AT\nAT --> AU\nAU -- Yes --> AV\nAU -- No --> AW\nAV --> AX\nAW --> AX",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 59,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Patient Arrives for Hearing Test])\nB([End Assessment])\nC[(Electronic Health Record Database)]\nD[/Patient Demographics and History/]\nE([ ])\n\nA -->|Check-in| D\nD --> C\nC -->|Record retrieved| F\n\n%% Subgraph 1: Pre-Test Preparation\nsubgraph PREP [Pre-Test Preparation Phase]\n\nF[Verify patient identity and consent]\nG{Consent signed?}\nH[Explain the hearing test procedure clearly]\nI[/Collect medical and noise exposure history/]\nJ[Otoscopy examination]\nK{Obstruction or infection present?}\nL[Refer for medical treatment]\nM[[Calibrate Audiometer]]\nN[Prepare soundproof booth]\nO[Position patient comfortably]\nP[Provide response instructions]\nQ{Patient understands instructions?}\n\nF --> G\nG -- No --> H\nG -- Yes --> I\nH --> I\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- No --> P\nQ -- Yes --> R\n\nend\n\n%% Subgraph 2: Pure Tone Audiometry\nsubgraph PTA [Pure Tone Audiometry]\n\nR[Start pure tone test]\nS[/Present tone at 1000 Hz/]\nT{Tone heard?}\nU[Decrease intensity by 10 dB]\nV[Increase intensity by 5 dB]\nW[Mark threshold on audiogram]\nX{All frequencies tested?}\nY[Switch test ear]\nZ{Both ears completed?}\n\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> V\nU --> W\nV --> S\nW --> X\nX -- No --> S\nX -- Yes --> Y\nY --> Z\nZ -- No --> S\nZ -- Yes --> AA\n\nend\n\n%% Subgraph 3: Speech and Advanced Testing\nsubgraph SPEECH [Speech and Advanced Evaluation]\n\nAA[Begin speech audiometry]\nAB[/Present speech recognition words/]\nAC{Words repeated correctly?}\nAD[Adjust presentation level]\nAE[Calculate speech reception threshold]\nAF{Additional tests required?}\nAG[[Tympanometry Procedure]]\nAH[[Otoacoustic Emissions Test]]\nAI[Interpret combined results]\nAJ{Hearing loss detected?}\nAK[Classify type and degree]\nAL[Provide counseling and recommendations]\n\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAC -- Yes --> AE\nAD --> AB\nAE --> AF\nAF -- Yes --> AG\nAF -- No --> AI\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ -- Yes --> AK\nAJ -- No --> AL\nAK --> AL\n\nend\n\nAL -->|Document findings| C\nAL --> B\nB --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 46,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

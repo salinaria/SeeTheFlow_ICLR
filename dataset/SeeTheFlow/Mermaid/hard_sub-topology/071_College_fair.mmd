@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+BudgetDB[(BudgetDB)]
+CRM[(CRM)]
+End([End])
+Void1([Void1])
+
+Start --> Trigger
+Trigger --> BudgetDB
+BudgetDB -- Funds allocated --> PlanKickoff
+BudgetDB -- Insufficient funds --> ReviseBudget
+ReviseBudget[ReviseBudget]
+ReviseBudget --> BudgetDB
+BudgetDB --> PlanKickoff
+PlanKickoff[PlanKickoff]
+PlanKickoff --> Void1
+Void1 --> DefineGoals
+
+subgraph Strategic_Planning_Phase
+DefineGoals[DefineGoals]
+SetKPIs[SetKPIs]
+SelectDate[SelectDate]
+VenueCheck{VenueCheck}
+AltVenue[AltVenue]
+ApproveVenue[ApproveVenue]
+RiskPlan[RiskPlan]
+Compliance[Compliance]
+SponsorshipPlan[SponsorshipPlan]
+SponsorOutreach[SponsorOutreach]
+SponsorDeal{SponsorDeal}
+UpdateBudget[UpdateBudget]
+EscalateSponsor[EscalateSponsor]
+EndPlanning([EndPlanning])
+end
+
+DefineGoals --> SetKPIs
+SetKPIs --> SelectDate
+SelectDate --> VenueCheck
+VenueCheck -- Yes --> ApproveVenue
+VenueCheck -- No --> AltVenue
+AltVenue --> SelectDate
+ApproveVenue --> RiskPlan
+RiskPlan --> Compliance
+Compliance --> SponsorshipPlan
+SponsorshipPlan --> SponsorOutreach
+SponsorOutreach --> SponsorDeal
+SponsorDeal -- Yes --> UpdateBudget
+SponsorDeal -- No --> EscalateSponsor
+EscalateSponsor --> SponsorOutreach
+UpdateBudget --> EndPlanning
+
+subgraph Marketing_and_Registration
+MarketingLaunch[MarketingLaunch]
+CreateLanding[/CreateLanding/]
+OpenRegistration[OpenRegistration]
+RegDecision{RegDecision}
+SendConfirmation[SendConfirmation]
+HandleError[HandleError]
+PromoSchools[PromoSchools]
+SocialMedia[SocialMedia]
+MediaTrack[MediaTrack]
+RegDB[(RegDB)]
+Checkpoint([Checkpoint])
+end
+
+EndPlanning --> MarketingLaunch
+MarketingLaunch --> CreateLanding
+CreateLanding --> OpenRegistration
+OpenRegistration --> RegDecision
+RegDecision -- Yes --> SendConfirmation
+RegDecision -- No --> HandleError
+HandleError --> OpenRegistration
+SendConfirmation --> RegDB
+PromoSchools --> OpenRegistration
+SocialMedia --> OpenRegistration
+MarketingLaunch --> PromoSchools
+MarketingLaunch --> SocialMedia
+SocialMedia --> MediaTrack
+RegDB --> Checkpoint
+
+subgraph Event_Operations
+SetupBooths[SetupBooths]
+VendorCoordination[[VendorCoordination]]
+StaffBriefing[StaffBriefing]
+CheckInDesk[CheckInDesk]
+ScanQR[/ScanQR/]
+AttendanceLog[(AttendanceLog)]
+WorkshopSessions[WorkshopSessions]
+FeedbackCollect[/FeedbackCollect/]
+IssueDesk{IssueDesk}
+ResolveIssue[ResolveIssue]
+ClosingCeremony[ClosingCeremony]
+OpsEnd([OpsEnd])
+end
+
+Checkpoint --> SetupBooths
+SetupBooths --> VendorCoordination
+VendorCoordination --> StaffBriefing
+StaffBriefing --> CheckInDesk
+CheckInDesk --> ScanQR
+ScanQR --> AttendanceLog
+AttendanceLog --> WorkshopSessions
+WorkshopSessions --> FeedbackCollect
+WorkshopSessions --> IssueDesk
+IssueDesk -- Yes --> ResolveIssue
+ResolveIssue --> WorkshopSessions
+IssueDesk -- No --> ClosingCeremony
+FeedbackCollect --> CRM
+ClosingCeremony --> OpsEnd
+
+OpsEnd --> PostEventReview
+PostEventReview[PostEventReview]
+PostEventReview --> GenerateReport
+GenerateReport[[GenerateReport]]
+GenerateReport --> End

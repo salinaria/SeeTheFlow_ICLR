@@ -1,0 +1,67 @@
+flowchart TD
+ST([ST])
+INQ[/INQ/]
+LOG[LOG]
+DB1[(DB1)]
+QUAL{QUAL}
+REQ[/REQ/]
+WAIT[WAIT]
+NOEND([NOEND])
+MEET[MEET]
+CAL[[CAL]]
+DISC[DISC]
+SCOPE[SCOPE]
+PROP[[PROP]]
+SEND[/SEND/]
+DEC{DEC}
+REV[REV]
+REJ([REJ])
+KYC[[KYC]]
+DOCS[/DOCS/]
+COMP{COMP}
+COMPDB[(COMPDB)]
+AGREE[AGREE]
+LEGAL[[LEGAL]]
+SIGN[/SIGN/]
+SETUP[SETUP]
+SYS[(SYS)]
+CONF[/CONF/]
+TRAIN[TRAIN]
+GO[GO]
+END([END])
+EMPTY([EMPTY])
+
+ST -- Inquiry received --> INQ
+INQ -- Log details --> LOG
+LOG -- Store record --> DB1
+LOG -- Evaluate lead --> QUAL
+QUAL -- No --> REQ
+REQ --> WAIT
+WAIT -- Information received --> QUAL
+REQ -- No response --> NOEND
+QUAL -- Yes --> MEET
+MEET -- Meeting scheduled --> CAL
+CAL -- Confirmed --> DISC
+DISC -- Requirements captured --> SCOPE
+SCOPE -- Scope approved internally --> PROP
+PROP -- Proposal ready --> SEND
+SEND -- Await decision --> DEC
+DEC -- No --> REV
+REV --> SEND
+REV -- Client withdraws --> REJ
+DEC -- Yes --> KYC
+KYC -- Initiate verification --> DOCS
+DOCS -- Documents submitted --> COMP
+COMP -- No --> REQ
+COMP -- Yes --> COMPDB
+COMPDB --> AGREE
+AGREE -- Draft completed --> LEGAL
+LEGAL -- Approved by legal --> SIGN
+SIGN -- Signed --> SETUP
+SIGN -- Not signed --> REJ
+SETUP -- Account created --> SYS
+SYS -- Data synchronized --> CONF
+CONF -- Welcome sent --> TRAIN
+TRAIN -- Session completed --> GO
+GO -- Services live --> END
+END --> EMPTY

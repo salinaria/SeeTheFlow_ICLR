@@ -1,0 +1,108 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Patient Arrives at Clinic])
+B[/Patient Intake Form/]
+C[(Electronic Health Record Database)]
+D([Session Complete])
+E([ ])
+
+A --> B
+B -->|Submit details| C
+C --> F
+
+%% Subgraph 1: Initial Assessment
+subgraph Initial Assessment
+F[Review medical history and prior notes]
+G[Discuss chief complaint]
+H{New patient?}
+I[Perform comprehensive health history]
+J[Update existing records]
+K[Observe posture and gait]
+L[Palpation and motion testing]
+M[/Pain scale input/]
+N[(Imaging Records Database)]
+O{Need imaging review?}
+P[Order or retrieve imaging]
+Q[[Orthopedic and neurological tests]]
+end
+
+F --> G
+G --> H
+H -- Yes --> I
+H -- No --> J
+I --> K
+J --> K
+K --> L
+L --> M
+M --> O
+O -- Yes --> P
+O -- No --> Q
+P -->|Retrieve results| N
+N --> Q
+Q --> R
+
+%% Subgraph 2: Clinical Decision and Planning
+subgraph Clinical Decision and Planning
+R{Contraindications present?}
+S[Modify treatment approach]
+T[Proceed with standard plan]
+U[[Develop care plan]]
+V[/Explain findings and recommendations/]
+W{Patient consents?}
+X([ ])
+end
+
+R -- Yes --> S
+R -- No --> T
+S --> U
+T --> U
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> Y
+
+%% Subgraph 3: Treatment Session
+subgraph Treatment Session
+Y[Prepare treatment room]
+Z[Soft tissue therapy]
+AA[[Spinal adjustment procedure]]
+AB[Apply mobilization techniques]
+AC[/Therapeutic exercise instruction/]
+AD{Adverse response?}
+AE[Provide supportive care]
+AF[Reassess mobility and pain]
+AG[(Treatment Notes Database)]
+AH[Document treatment outcomes]
+end
+
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- Yes --> AE
+AD -- No --> AF
+AE --> AF
+AF --> AH
+AH -->|Save notes| AG
+AG --> AI
+
+%% Subgraph 4: Post-Session and Follow-Up
+subgraph Post-Session and Follow-Up
+AI[/Provide home care instructions/]
+AJ[Schedule next appointment]
+AK{Follow-up required?}
+AL[Arrange maintenance visit]
+AM[Close clinical file]
+end
+
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AM
+AL --> D
+AM --> D
+
+X -->|Declined treatment| D
+D --> E

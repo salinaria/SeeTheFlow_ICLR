@@ -1,0 +1,112 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Bus Terminal Opens])
+END([Terminal Closed for the Day])
+EMPTY([ ])
+CentralDB[(Operations Database)]
+AuditLog[(Activity Log Database)]
+EmergencyExit([Emergency Exit Activated])
+
+START -->|Daily opening| A1
+END --> EMPTY
+
+%% Passenger Services Subgraph
+subgraph Passenger_Services [Passenger Services and Ticketing]
+A1[Open terminal gates and power systems]
+A2[/Display schedules and announcements/]
+A3[Passenger arrival]
+A4{Ticket purchased?}
+A5[/Sell ticket at counter/]
+A6[Validate e-ticket at gate]
+A7{Security check required?}
+A8[Conduct baggage screening]
+A9[Access waiting area]
+A10[Boarding call announced]
+A11{Correct platform?}
+A12[Guide passenger to platform]
+A13[Board bus]
+A14[[Handle special assistance request]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 -->|Payment confirmed| CentralDB
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A9
+A8 -->|Cleared| A9
+A9 --> A10
+A10 --> A11
+A11 -- No --> A12
+A11 -- Yes --> A13
+A12 --> A13
+A3 -->|Assistance needed| A14
+A14 --> A9
+
+%% Operations Management Subgraph
+subgraph Operations_Management [Bus Operations and Control]
+B1[Register bus arrival]
+B2[/Assign arrival bay/]
+B3[Unload passengers and luggage]
+B4[Clean and inspect bus]
+B5{Maintenance required?}
+B6[[Perform maintenance routine]]
+B7[Approve bus for departure]
+B8[/Assign departure platform/]
+B9[Update departure board]
+B10[Authorize boarding]
+B11{Delay detected?}
+B12[Notify passengers of delay]
+end
+
+A13 -->|Passenger boarded| B10
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B6
+B5 -- No --> B7
+B6 -->|Maintenance complete| B7
+B7 --> B8
+B8 --> B9
+B9 --> CentralDB
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> B1
+B12 --> AuditLog
+
+%% Support Services Subgraph
+subgraph Support_Services [Support, Safety, and Administration]
+C1[Monitor CCTV systems]
+C2{Security incident detected?}
+C3[Dispatch security team]
+C4[/Log incident report/]
+C5[Manage lost and found desk]
+C6[/Record lost item details/]
+C7[Process vendor payments]
+C8[[Generate daily performance report]]
+C9{Emergency situation?}
+C10[Initiate evacuation procedure]
+end
+
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C5
+C3 --> C4
+C4 --> AuditLog
+C5 --> C6
+C6 --> CentralDB
+C7 --> CentralDB
+C8 --> END
+C1 --> C9
+C9 -- Yes --> C10
+C10 --> EmergencyExit
+C9 -- No --> C7
+
+B1 -->|Arrival logged| CentralDB
+CentralDB -->|Data sync| C8
+A13 -->|Trip completed| END

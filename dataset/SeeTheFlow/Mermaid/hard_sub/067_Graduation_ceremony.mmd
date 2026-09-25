@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Graduation Ceremony Process Begins])
+End([Ceremony Officially Closed])
+Transition1([ ])
+Transition2([ ])
+ArchiveDB[(University Records Archive)]
+MediaDB[(Media Repository)]
+
+Start --> RegistrationOpen
+Start -- Academic calendar confirmed --> PlanningKickoff
+
+subgraph Pre_Ceremony_Planning
+PlanningKickoff[Initiate ceremony master planning]
+CommitteeFormed[Form graduation committee]
+BudgetDraft[/Prepare preliminary budget/]
+BudgetApprove{Budget approved?}
+VenueBooking[Reserve ceremony venue]
+VendorSelection[Select vendors and suppliers]
+SecurityPlan[[Develop security management plan]]
+RehearsalSchedule[Create rehearsal schedule]
+GuestListCompile[Compile VIP and guest list]
+CommencementDB[(Graduating Students Database)]
+EligibilityCheck[[Verify graduation eligibility]]
+EligibilityApproved{All requirements met?}
+SendInvitations[/Send invitations and announcements/]
+TicketDistribution[/Distribute guest tickets/]
+ProgramDesign[Design ceremony program booklet]
+
+PlanningKickoff --> CommitteeFormed
+CommitteeFormed --> BudgetDraft
+BudgetDraft --> BudgetApprove
+BudgetApprove -- Yes --> VenueBooking
+BudgetApprove -- No revision required --> BudgetDraft
+VenueBooking --> VendorSelection
+VendorSelection --> SecurityPlan
+SecurityPlan --> RehearsalSchedule
+RehearsalSchedule --> GuestListCompile
+GuestListCompile --> SendInvitations
+SendInvitations --> TicketDistribution
+CommitteeFormed --> EligibilityCheck
+EligibilityCheck --> CommencementDB
+EligibilityCheck --> EligibilityApproved
+EligibilityApproved -- Yes --> ProgramDesign
+EligibilityApproved -- No pending credits --> EligibilityCheck
+ProgramDesign --> Transition1
+end
+
+subgraph Ceremony_Day_Operations
+CheckInDesk[/Graduate check-in and registration/]
+RegaliaDistribution[Distribute caps and gowns]
+LineUpOrganize[Organize procession lineup]
+ProcessionStart[Academic procession enters venue]
+OpeningSpeech[Deliver opening remarks]
+KeynoteAddress[Keynote speech presentation]
+AwardPresentation[Present honors and awards]
+NameAnnouncement[/Announce graduate names/]
+DiplomaHandover[Hand over diploma covers]
+PhotoCapture[[Official photography session]]
+AttendanceConfirm{All graduates presented?}
+SpecialPerformance[Musical or cultural performance]
+ClosingSpeech[Deliver closing remarks]
+Recessional[Lead recessional procession]
+
+Transition1 --> CheckInDesk
+CheckInDesk --> RegaliaDistribution
+RegaliaDistribution --> LineUpOrganize
+LineUpOrganize --> ProcessionStart
+ProcessionStart --> OpeningSpeech
+OpeningSpeech --> KeynoteAddress
+KeynoteAddress --> AwardPresentation
+AwardPresentation --> NameAnnouncement
+NameAnnouncement --> DiplomaHandover
+DiplomaHandover --> PhotoCapture
+PhotoCapture --> AttendanceConfirm
+AttendanceConfirm -- Yes --> SpecialPerformance
+AttendanceConfirm -- No missing graduate --> NameAnnouncement
+SpecialPerformance --> ClosingSpeech
+ClosingSpeech --> Recessional
+Recessional --> Transition2
+end
+
+subgraph Post_Ceremony_Activities
+VenueClearance[Coordinate venue cleanup]
+ReturnRegalia[/Collect rented regalia/]
+FeedbackSurvey[/Send feedback survey to participants/]
+MediaPublish[Publish ceremony highlights]
+CertificateMailing[Mail official diplomas]
+FinancialReconcile[[Reconcile ceremony expenses]]
+ReportPrepare[Prepare final event report]
+ArchiveRecords[Archive ceremony documentation]
+
+Transition2 --> VenueClearance
+VenueClearance --> ReturnRegalia
+ReturnRegalia --> FinancialReconcile
+FinancialReconcile --> ReportPrepare
+ReportPrepare --> ArchiveRecords
+ArchiveRecords --> ArchiveDB
+MediaPublish --> MediaDB
+Recessional -- Event concluded --> FeedbackSurvey
+FeedbackSurvey --> MediaPublish
+DIPDecision{Diplomas printed?}
+CertificateMailing --> DIPDecision
+DIPDecision -- Yes --> CertificateMailing
+DIPDecision -- No delay --> ArchiveRecords
+end
+
+ArchiveRecords --> End
+MediaPublish --> End

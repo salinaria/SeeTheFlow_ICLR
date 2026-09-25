@@ -1,0 +1,102 @@
+flowchart TD
+A([Jury Duty Process Begins])
+B[/Receive jury summons notice/]
+C[Review summons details and reporting date]
+D{Eligible for service?}
+E[Submit disqualification request]
+F[/Provide supporting documentation/]
+G[[Court reviews eligibility status]]
+H{Disqualification approved?}
+I([ ])
+J[Confirm attendance online or by mail]
+K[(Juror Management System)]
+L[Receive reporting instructions]
+M[Arrange transportation and time off work]
+N{Need deferral?}
+O[Request deferral with reason]
+P{Deferral granted?}
+Q[Update new reporting date]
+R([ ])
+S[Report to courthouse]
+T[/Check in at jury desk/]
+U[(Attendance Log Database)]
+V[Attend orientation session]
+W[[Watch juror orientation video]]
+X[Participate in voir dire questioning]
+Y{Selected for jury panel?}
+Z[Return to waiting area]
+AA{Reassigned to another case?}
+AB[Released from service]
+AC([ ])
+AD[Take juror oath]
+AE[Listen to opening statements]
+AF[Review evidence and testimony]
+AG[/Receive exhibits and documents/]
+AH[(Evidence Repository)]
+AI[Participate in deliberation]
+AJ{Reach unanimous verdict?}
+AK[Continue deliberations]
+AL[Declare hung jury]
+AM[Return verdict in courtroom]
+AN[Judge polls jury]
+AO{Verdict accepted?}
+AP[Case concluded]
+AQ[Complete juror paperwork]
+AR[/Submit payment information/]
+AS[(Juror Payment System)]
+AT[Receive compensation]
+AU([Jury Duty Completed])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> J
+E --> F
+F --> G
+G --> H
+H -- Yes --> I
+H -- No --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> S
+O --> P
+P -- Approved --> Q
+P -- Denied --> S
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- No --> Z
+Y -- Yes --> AD
+Z --> AA
+AA -- Yes --> X
+AA -- No --> AB
+AB --> AC
+AD --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- No --> AK
+AJ -- Yes --> AM
+AK --> AJ
+AJ -- Deadlock --> AL
+AL --> AP
+AM --> AN
+AN --> AO
+AO -- Accepted --> AP
+AO -- Rejected --> AI
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS --> AT
+AT --> AU

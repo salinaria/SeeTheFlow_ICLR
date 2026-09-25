@@ -1,0 +1,93 @@
+flowchart TD
+
+%% Independent Nodes
+A([A])
+Z([Z])
+DB[(DB)]
+E([E])
+
+A --> B
+Z --> E
+
+%% Registration Phase
+subgraph Registration Phase
+    B[/B/]
+    C[C]
+    D{D}
+    F[F]
+    G[G]
+    H[(H)]
+    I[[I]]
+end
+
+B --> C
+C --> D
+D -- Yes --> F
+D -- No --> G
+F --> I
+G --> I
+I --> H
+H --> J
+
+%% Health Screening Phase
+subgraph Health Screening
+    J[J]
+    K[/K/]
+    L[L]
+    M{M}
+    N[N]
+    O[O]
+    P[/P/]
+end
+
+J --> K
+K --> L
+L --> M
+M -- No --> N
+N --> P
+P --> Z
+M -- Yes --> O
+
+%% Collection Phase
+subgraph Blood Collection
+    Q[Q]
+    R[R]
+    S[[S]]
+    T[/T/]
+    U{U}
+    V[V]
+    W[W]
+    X[/X/]
+    Y[(Y)]
+end
+
+O --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+V --> W
+U -- No --> W
+W --> X
+X --> Y
+Y --> DB
+
+%% Post-Donation Phase
+subgraph Post-Donation Care
+    AA[AA]
+    AB[/AB/]
+    AC[AC]
+    AD{AD}
+    AE[AE]
+    AF[AF]
+end
+
+W --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AF
+AD -- Yes --> AF
+AF --> Z

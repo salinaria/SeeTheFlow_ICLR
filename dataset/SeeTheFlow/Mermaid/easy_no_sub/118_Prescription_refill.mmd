@@ -1,0 +1,57 @@
+flowchart TD
+    A([Start]) 
+    B[/Receive refill request from patient/]
+    C[Capture prescription details]
+    D[(Patient Database)]
+    E[Verify patient identity]
+    F{Valid patient?}
+    G[Check remaining refills]
+    H{Refills available?}
+    I[Check prescription expiration date]
+    J{Prescription expired?}
+    K[[Contact prescriber for authorization]]
+    L{Approval received?}
+    M[Update prescription record]
+    N[Perform insurance eligibility check]
+    O{Insurance valid?}
+    P[Calculate copay amount]
+    Q[/Process payment/]
+    R{Payment successful?}
+    S[Prepare medication for dispensing]
+    T[(Inventory Database)]
+    U{Medication in stock?}
+    V[Notify patient about delay]
+    W[Dispense medication to patient]
+    X([End])
+    Y([ ])
+
+    A --> B
+    B -- Request logged --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- Yes --> G
+    F -- No --> Y
+    G --> H
+    H -- No refills --> K
+    H -- Refills available --> I
+    I --> J
+    J -- Yes --> K
+    J -- No --> N
+    K --> L
+    L -- Approved --> M
+    L -- Denied --> Y
+    M --> N
+    N --> O
+    O -- Valid --> P
+    O -- Invalid --> Y
+    P --> Q
+    Q --> R
+    R -- Success --> S
+    R -- Failure --> Y
+    S --> T
+    T --> U
+    U -- In stock --> W
+    U -- Out of stock --> V
+    V --> X
+    W --> X

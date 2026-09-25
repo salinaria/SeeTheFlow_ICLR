@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition1([ ])
+Transition2([ ])
+PlayerDB[(Player Records)]
+PerformanceDB[(Performance Metrics)]
+WeatherAPI[/Weather forecast data/]
+
+Start --> TriggerSession
+TriggerSession[Initiate scheduled cricket practice]
+TriggerSession --> WeatherCheck
+WeatherCheck{Is weather suitable?}
+WeatherCheck -- No --> Reschedule
+WeatherCheck -- Yes --> Transition1
+Reschedule[Reschedule session and notify players]
+Reschedule --> End
+Transition1 --> Arrival
+
+subgraph Preparation Phase
+Arrival[Players arrive at ground]
+Attendance[/Record attendance/]
+GearCheck[Inspect bats, balls, and safety gear]
+WarmupBrief[Explain objectives for today's session]
+Stretching[Dynamic stretching routine]
+HydrationCheck[/Confirm hydration status/]
+FitnessDrill[[Run fitness conditioning module]]
+InjuryCheck{Any injury concerns?}
+PhysioSupport[[Provide physiotherapy support]]
+ClearToTrain[Clear players for drills]
+
+Arrival --> Attendance
+Attendance --> GearCheck
+GearCheck --> WarmupBrief
+WarmupBrief --> Stretching
+Stretching --> HydrationCheck
+HydrationCheck --> FitnessDrill
+FitnessDrill --> InjuryCheck
+InjuryCheck -- Yes --> PhysioSupport
+InjuryCheck -- No --> ClearToTrain
+PhysioSupport --> ClearToTrain
+end
+
+ClearToTrain --> Transition2
+
+subgraph Skill Development Drills
+BattingDrill[Conduct net batting practice]
+BowlingDrill[Execute targeted bowling drills]
+FieldingDrill[High catch and ground fielding]
+WicketkeepingDrill[Wicketkeeping reflex work]
+TechniqueReview[[Video analysis subroutine]]
+AdjustTechnique[Provide corrective feedback]
+DrillIntensity{Increase intensity?}
+AdvancedDrill[Scenario based advanced drills]
+
+Transition2 --> BattingDrill
+BattingDrill --> BowlingDrill
+BowlingDrill --> FieldingDrill
+FieldingDrill --> WicketkeepingDrill
+WicketkeepingDrill --> TechniqueReview
+TechniqueReview --> AdjustTechnique
+AdjustTechnique --> DrillIntensity
+DrillIntensity -- Yes --> AdvancedDrill
+DrillIntensity -- No --> AdvancedDrill
+end
+
+AdvancedDrill --> SimulationDecision
+
+subgraph Match Simulation and Review
+SimulationDecision{Run practice match?}
+PracticeMatch[Conduct internal practice match]
+AssignRoles[/Assign batting and bowling roles/]
+ScoreTracking[/Capture runs and wickets/]
+StrategyMeet[Discuss tactical awareness]
+CoolDown[Cool down jog and stretching]
+FeedbackSession[Collect verbal feedback]
+LogMetrics[Update performance metrics]
+
+SimulationDecision -- Yes --> AssignRoles
+AssignRoles --> PracticeMatch
+PracticeMatch --> ScoreTracking
+ScoreTracking --> StrategyMeet
+SimulationDecision -- No --> StrategyMeet
+StrategyMeet --> CoolDown
+CoolDown --> FeedbackSession
+FeedbackSession --> LogMetrics
+end
+
+LogMetrics --> PerformanceDB
+Attendance --> PlayerDB
+ScoreTracking --> PerformanceDB
+WeatherCheck -- API Call --> WeatherAPI
+LogMetrics -- Store Results --> PlayerDB
+PerformanceDB --> End

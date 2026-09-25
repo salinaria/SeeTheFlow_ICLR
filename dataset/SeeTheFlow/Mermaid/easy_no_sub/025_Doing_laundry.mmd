@@ -1,0 +1,52 @@
+flowchart TD
+    A([Start Laundry Process])
+    B[Collect dirty clothes from hampers and rooms]
+    C{Sort by color and fabric type?}
+    D[Separate whites, colors, and delicates]
+    E[Single mixed load]
+    F{Stains detected?}
+    G[Apply stain remover and gently scrub]
+    H[Proceed without pretreatment]
+    I[/Load washer with sorted clothes/]
+    J[/Add detergent and optional softener/]
+    K{Select correct wash cycle?}
+    L[Choose temperature and cycle settings]
+    M[[Run Washing Cycle]] 
+    N([ ])
+    O{Wash completed successfully?}
+    P[Inspect garments for cleanliness]
+    Q{Items still dirty?}
+    R[Rewash selected items]
+    S[/Transfer clothes to dryer or rack/]
+    T[[Run Drying Cycle]]
+    U[(Maintenance Log)]
+    V[Clean lint filter and washer drum]
+    W([Laundry Completed])
+
+    A --> B
+    B --> C
+    C -- Yes --> D
+    C -- No --> E
+    D --> F
+    E --> F
+    F -- Yes --> G
+    F -- No --> H
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+    K -- Confirmed --> L
+    K -- Default --> L
+    L --> M
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- Error --> M
+    P --> Q
+    Q -- Yes --> R
+    Q -- No --> S
+    R --> M
+    S --> T
+    T --> V
+    V --> U
+    U --> W

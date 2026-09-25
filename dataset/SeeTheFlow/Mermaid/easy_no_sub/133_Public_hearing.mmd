@@ -1,0 +1,51 @@
+flowchart TD
+    A([Public Hearing Initiated])
+    B([ ])
+    C[Receive petition or regulatory mandate]
+    D[/Collect submission documents/]
+    E[(Case Registry Database)]
+    F[Verify jurisdiction and legal basis]
+    G{Jurisdiction valid?}
+    H[Notify applicants of rejection]
+    I[Schedule hearing date and venue]
+    J[/Publish public notice and agenda/]
+    K[Open registration for participants]
+    L[(Participant Records)]
+    M{Speakers exceed limit?}
+    N[Approve speaker list]
+    O[Allocate time slots]
+    P[[Conduct Hearing Session]]
+    Q[/Record testimonies and evidence/]
+    R[(Evidence Repository)]
+    S[Review and deliberate on findings]
+    T{Additional information required?}
+    U[[Request Supplementary Submissions]]
+    V[Draft official recommendations]
+    W[Issue final decision report]
+    X([Hearing Closed])
+
+    A --> B
+    B --> C
+    C -- Documents received --> D
+    D --> E
+    E --> F
+    F --> G
+    G -- No --> H
+    G -- Yes --> I
+    I --> J
+    J -- Notice published --> K
+    K --> L
+    L --> M
+    M -- Yes --> O
+    M -- No --> N
+    N --> P
+    O --> P
+    P -- Session completed --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T -- Yes --> U
+    T -- No --> V
+    U --> P
+    V --> W
+    W -- Report issued --> X

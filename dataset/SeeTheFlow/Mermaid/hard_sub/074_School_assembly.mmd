@@ -1,0 +1,120 @@
+flowchart TD
+
+Start([School Assembly Begins])
+End([Assembly Concludes])
+Transition1([ ])
+Transition2([ ])
+Database[(Attendance Records)]
+EmergencyPlan[[Emergency Drill Procedure]]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Pre_Assembly_Preparation
+A1[Open school gates and welcome students]
+A2[/Receive daily announcements from administration/]
+A3[Verify sound system functionality]
+A4{Is equipment functioning properly?}
+A5[Resolve technical issues]
+A6[Arrange seating by grade level]
+A7[Assign teachers to supervision zones]
+A8[/Distribute program schedule to staff/]
+A9[Prepare national flag and stage]
+A10[Check weather conditions]
+A11{Is weather suitable for outdoor assembly?}
+A12[Move setup to indoor hall]
+A13[Confirm student attendance lists]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 -- No --> A12
+A11 -- Yes --> A13
+A12 --> A13
+A13 --> Database
+Database -->|Attendance logged| B1
+
+subgraph Student_Assembly_Formation
+B1[Students gather in assigned areas]
+B2[Teachers guide class alignment]
+B3{Are students orderly?}
+B4[Provide behavioral reminders]
+B5[Finalize formation lines]
+B6[/Report absentees to administration/]
+B7[Principal arrives at assembly area]
+B8([ ])
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B4 --> B5
+B5 --> B6
+B6 -->|Absence recorded| Database
+B5 --> B7
+B7 --> B8
+B8 --> C1
+
+subgraph Assembly_Program_Execution
+C1[Play national anthem]
+C2[Students sing together]
+C3[Recitation or inspirational reading]
+C4[Principal delivers speech]
+C5[/Share achievements and announcements/]
+C6[Award recognition ceremony]
+C7{Any special performance scheduled?}
+C8[Student performance on stage]
+C9[Guest speaker address]
+C10{Emergency situation detected?}
+C11[[Emergency Drill Procedure]]
+C12[Maintain silence and discipline]
+C13([ ])
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> C9
+C9 --> C10
+C10 -- Yes --> C11
+C10 -- No --> C12
+C11 -->|Drill completed| C12
+C12 --> C13
+C13 --> Transition2
+
+Transition2 --> D1
+
+subgraph Assembly_Closure
+D1[Provide closing remarks]
+D2[Dismiss students by grade level]
+D3{Are pathways clear?}
+D4[Hold students until safe]
+D5[Students proceed to classrooms]
+D6[/Teachers submit feedback report/]
+D7[Store equipment safely]
+end
+
+D1 --> D2
+D2 --> D3
+D3 -- No --> D4
+D3 -- Yes --> D5
+D4 --> D5
+D5 --> D6
+D6 -->|Report saved| Database
+D5 --> D7
+D7 --> End

@@ -1,0 +1,72 @@
+{
+  "index": 13,
+  "context": "Rugby match",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadium Gates Open]) \nB([ ])\nC[/Ticket Verification/]\nD{Valid ticket?}\nE[Grant stadium access]\nF[Redirect to ticket resolution desk]\nG[(Ticketing Database)]\nH[Teams warm up on the field]\nI[[Pre-match Briefing]]\nJ[Kickoff]\nK{Foul committed?}\nL[Award penalty or scrum]\nM[Play Advantage]\nN{Try scored?}\nO[Convert try attempt]\nP[/Update Scoreboard/]\nQ[(Match Statistics Database)]\nR[Half-time break activities]\nS{Second half completed?}\nT[Full-time whistle]\nU([Match Ends])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> F\nC -- Record scan --> G\nE --> H\nH --> I\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> M\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> K\nO --> P\nP -- Update data --> Q\nP --> R\nR --> S\nS -- No --> J\nS -- Yes --> T\nT --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadium Gates Open])\nTicketDB[(Ticketing System)]\nStatsDB[(Match Statistics Database)]\nTransition([ ])\nEnd([Match Concludes])\n\nStart --> TicketCheck\nStart --> TicketDB\nTicketCheck -->|Valid| Entry\nTicketCheck -->|Invalid| DenyEntry\nDenyEntry --> End\n\nsubgraph Pre_Match_Preparation [Pre-Match Preparation]\n    TicketCheck[/Scan tickets at entry gates/]\n    Entry[Allow spectators into stadium]\n    WarmUp[Teams warm up on field]\n    CoinToss[[Conduct coin toss]]\n    Anthem[National anthems performed]\n    TossDecision{Kick or Receive?}\nend\n\nEntry --> WarmUp\nWarmUp --> Anthem\nAnthem --> CoinToss\nCoinToss --> TossDecision\nTossDecision -->|Kick| KickOff\nTossDecision -->|Receive| KickOff\n\nsubgraph First_Half_Play [First Half Play]\n    KickOff([Kick-off])\n    OpenPlay[Open play phase]\n    Advantage{Foul committed?}\n    Scrum[[Set scrum]]\n    Lineout[[Execute lineout]]\n    Try[/Ball grounded in in-goal area/]\n    Conversion[[Attempt conversion kick]]\n    PenaltyKick[[Penalty kick attempt]]\nend\n\nKickOff --> OpenPlay\nOpenPlay --> Advantage\nAdvantage -->|Yes| Scrum\nAdvantage -->|No| ContinuePlay\nContinuePlay[Maintain possession]\nScrum --> OpenPlay\nOpenPlay --> Try\nTry -->|Successful| Conversion\nConversion --> StatsUpdate\nAdvantage -->|Serious foul| PenaltyKick\nPenaltyKick --> StatsUpdate\n\nsubgraph Second_Half_and_Closure [Second Half and Closure]\n    HalfTime([Half-time break])\n    StrategyReview[Coaches adjust tactics]\n    SecondHalfKick([Second-half kick-off])\n    FinalWhistle([Full-time whistle])\n    ScoreReview{Is score tied?}\n    ExtraTime[[Play extra time]]\nend\n\nStatsUpdate[/Update score and player stats/]\nStatsUpdate --> StatsDB\nConversion --> HalfTime\nPenaltyKick --> HalfTime\nHalfTime --> StrategyReview\nStrategyReview --> SecondHalfKick\nSecondHalfKick --> OpenPlay\nOpenPlay -->|After 80 minutes| FinalWhistle\nFinalWhistle --> ScoreReview\nScoreReview -->|Yes| ExtraTime\nScoreReview -->|No| Transition\nExtraTime --> FinalWhistle\nTransition --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Stadiums])\n    B([ ])\n    C[/Spectators arrive and present tickets/]\n    D{Valid ticket?}\n    E[Grant stadium access]\n    F[Redirect to ticket resolution desk]\n    G[/Security screening process/]\n    H{Security cleared?}\n    I[Confiscate prohibited items]\n    J[Allow entry to seating areas]\n    K[[Pre-match warm-up routine]]\n    L[Coin toss]\n    M{Kick-off decision}\n    N[KickOff]\n    O[[First half play sequence]]\n    P{Foul detected?}\n    Q[PenaltyAward]\n    R[Scrum formation]\n    S[Lineout execution]\n    T{Try scored?}\n    U[ConvertAttempt]\n    V{Conversion successful?}\n    W[/Update scoreboard and match clock/]\n    X[Half-time interval analysis]\n    Y[[Second half play sequence]]\n    Z{Player injury?}\n    AA[MedicalTeamOnField]\n    AB[Substitution process]\n    AC[Final whistle blown]\n    AD{Score review required?}\n    AE[/Input final statistics/]\n    AF[(Match Statistics Database)]\n    AG{Winner determined?}\n    AH[Conduct award ceremony]\n    AI[(Historical Records Archive)]\n    AJ([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    E --> G\n    F --> G\n    G --> H\n    H -- Cleared --> J\n    H -- Issue found --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M -- Team A kicks --> N\n    M -- Team B kicks --> N\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> R\n    Q --> W\n    R --> S\n    S --> T\n    T -- Yes --> U\n    T -- No --> O\n    U --> V\n    V -- Success --> W\n    V -- Missed --> O\n    W --> X\n    X --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    Z -- No --> AC\n    AA --> AB\n    AB --> Y\n    AC --> AD\n    AD -- Yes --> AE\n    AD -- No --> AG\n    AE --> AF\n    AF --> AG\n    AG -- Winner confirmed --> AH\n    AG -- Draw --> AH\n    AH --> AI\n    AI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 44,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Global Nodes\nA([Stadium Gates Open])\nB[/Ticket Scanning and Spectator Entry/]\nC[(Match Statistics Database)]\nD[[Video Referee Review System]]\nE([Final Whistle])\nF([ ])\nG([Teams Leave Field])\n\nA --> B\nB -- Entry Confirmed --> H\nB -- Issue Detected --> I\n\n%% Pre-Match Phase\nsubgraph Pre-Match Preparation\nH[Team Arrival at Stadium]\nI[Resolve Ticketing Issue]\nJ[Player Warm-Up Session]\nK[Medical and Equipment Check]\nL{All Players Fit?}\nM[Adjust Lineup]\nN[Captain Meeting with Referee]\nO[/Coin Toss/]\nP{Home Team Wins Toss?}\nQ[Choose Kick-Off Direction]\nR[Choose to Receive Ball]\nend\n\nH --> J\nJ --> K\nK --> L\nL -- No --> M\nM --> N\nL -- Yes --> N\nN --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nQ --> F\nR --> F\n\n%% First Half\nsubgraph First Half Play\nF --> S[Kick-Off]\nS --> T[Open Play Phase]\nT --> U{Foul Committed?}\nU -- Yes --> V[Referee Stops Play]\nU -- No --> W{Try Scored?}\nV --> X[Award Penalty or Scrum]\nX --> T\nW -- Yes --> Y[Ground Ball in In-Goal Area]\nW -- No --> Z{Ball Out of Bounds?}\nY --> AA[/Conversion Kick Attempt/]\nAA --> AB[Update Scoreboard]\nAB --> C\nZ -- Yes --> AC[Lineout Formation]\nZ -- No --> AD{Knock-On Detected?}\nAC --> T\nAD -- Yes --> AE[Scrum Setup]\nAD -- No --> T\nAE --> T\nend\n\n%% Second Half\nsubgraph Second Half Play\nAB --> AF[Halftime Break]\nAF --> AG[Team Strategy Adjustment]\nAG --> AH[Second Half Kick-Off]\nAH --> AI[Continuous Open Play]\nAI --> AJ{Serious Foul Play?}\nAJ -- Yes --> AK[Issue Yellow or Red Card]\nAJ -- No --> AL{Video Review Needed?}\nAK --> C\nAL -- Yes --> D\nAL -- No --> AM{Drop Goal Attempt?}\nD -- Decision --> AN[Confirm or Overturn Decision]\nAN --> C\nAM -- Yes --> AO[Drop Kick at Goal]\nAM -- No --> AI\nAO --> AP[Add Three Points]\nAP --> C\nAP --> AI\nend\n\nC --> E\nE --> G\nG --> ([Match Concluded])",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 53,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB[Pre-match planning and logistics coordination]\nC[/Collect team sheets and player data/]\nD[(Player Registration Database)]\nE[Teams arrive at the venue]\nF[Inspect equipment and field conditions]\nG{Is equipment compliant?}\nH[Resolve compliance issues]\nI[Referee and captain briefing]\nJ[Coin Toss]\nK{Kick-off choice?}\nL[National Anthems]\nM([ ])\nN[First Half Kick-off]\nO[Offensive Phase]\nP[Defensive Line Setup]\nQ[Tackle Event]\nR{Ruck formed?}\nS[Open Play Continuation]\nT[Scrum Setup]\nU[Lineout Setup]\nV{Advantage rule applies?}\nW[Penalty Awarded]\nX[Try Scored]\nY[Conversion Attempt]\nZ[/Update live scoreboard/]\nAA[(Match Statistics Database)]\nAB{Injury detected?}\nAC[[Medical Assessment Procedure]]\nAD[Substitution Process]\nAE{Foul play observed?}\nAF{Card required?}\nAG[Yellow Card Issued]\nAH[Red Card Issued]\nAI[[TMO Review]]\nAJ[Half-time Whistle]\nAK[Coaches review strategy and performance]\nAL[Second Half Kick-off]\nAM{Is score tied at full time?}\nAN[Extra Time Play]\nAO[Final Whistle]\nAP[Compile official match report]\nAQ[/Distribute match statistics/]\nAR[Media Interviews and Press Conference]\nAS([ ])\nAT([Stadiums])\n\nA --> B\nB --> C -- Submit data -->\nC --> D -- Store -->\nD --> E -- Confirm registration -->\nE --> F\nF --> G\nG -- No --> H\nH --> F -- Recheck -->\nG -- Yes --> I\nI --> J\nJ --> K\nK -- Home kick --> L\nK -- Away kick --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR -- Yes --> S\nR -- No --> T\nT --> S -- Ball out -->\nS --> V\nV -- Yes --> S\nV -- No --> W\nW --> U -- Touch -->\nU --> S\nS --> X -- Breakthrough -->\nX --> Y\nY --> Z -- Successful -->\nZ --> AA -- Record score -->\nS --> AB\nAB -- Yes --> AC\nAC --> AD -- Fit to continue -->\nAD --> S\nAB -- No --> AE\nAE -- Yes --> AF\nAE -- No --> S\nAF -- Yellow --> AG\nAF -- Red --> AH\nAG --> S\nAH --> S\nAE --> AI -- Review -->\nAI --> AF -- Recommendation -->\nS --> AJ -- End first half -->\nAJ --> AK\nAK --> AL -- Restart -->\nAL --> O\nAL --> AM -- Full time -->\nAM -- Yes --> AN\nAN --> AO -- Extra time complete -->\nAM -- No --> AO\nAO --> AP\nAP --> AQ -- Publish -->\nAQ --> AR\nAR --> AS\nAS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 74,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Stadium Gates Open])\nB([Match Concludes])\nC[(Official Match Record Database)]\nD[(Player Statistics Database)]\nE[/Live Broadcast Feed/]\nF([ ])\nG([ ])\n\nA -->|Crowd arrives| H\nB -->|Archive results| C\nB -->|Update player data| D\nB --> F\nF --> G\n\n%% Pre-Match Operations\nsubgraph PreMatch[\"Pre-Match Preparation Phase\"]\nH[Teams arrive at stadium]\nI[/Medical clearance reports/]\nJ{All players fit to play?}\nK[Adjust starting lineup]\nL[Confirm matchday squad]\nM[[Conduct warm-up session]]\nN[Inspect pitch conditions]\nO{Pitch safe for play?}\nP[Ground staff maintenance]\nQ[Referee briefing with captains]\nR[/Coin toss result/]\nS{Home team wins toss?}\nT[Select kickoff direction]\nU[Select ball possession]\nV[National anthems performed]\nW([ ])\nend\n\nH --> I\nI --> J\nJ -- No --> K\nJ -- Yes --> L\nK --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nO -- Yes --> Q\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> U\nT --> V\nU --> V\nV --> W\nW -->|Kickoff ready| X\n\n%% First Half Gameplay\nsubgraph FirstHalf[\"First Half Gameplay\"]\nX[Kickoff]\nY[Secure possession]\nZ{Ball retained?}\nAA[Open play phase]\nAB[Defensive line set]\nAC{Foul committed?}\nAD[Referee awards penalty]\nAE[Kick for touch]\nAF[Lineout formed]\nAG[Scrum engagement]\nAH{Try scored?}\nAI[Attempt conversion kick]\nAJ[/Scoreboard update/]\nAK[[TMO review process]]\nAL{Conversion successful?}\nAM[Restart with drop kick]\nAN([ ])\nend\n\nX --> Y\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AB\nAA --> AC\nAB --> AC\nAC -- Yes --> AD\nAC -- No --> AH\nAD --> AE\nAE --> AF\nAF --> AA\nAD --> AG\nAG --> AA\nAH -- Yes --> AK\nAH -- No --> AA\nAK -->|Valid try| AI\nAI --> AL\nAL -- Yes --> AJ\nAL -- No --> AJ\nAJ --> AM\nAM --> AN\nAN -->|Half-time whistle| AO\n\n%% Half-Time Interval\nsubgraph HalfTime[\"Half-Time Management\"]\nAO[Half-time break]\nAP[/Performance statistics review/]\nAQ[Coaching adjustments discussed]\nAR{Substitutions required?}\nAS[Execute player substitutions]\nAT[[Medical assessment subroutine]]\nAU([ ])\nend\n\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR -- Yes --> AS\nAR -- No --> AU\nAS --> AT\nAT --> AU\nAU -->|Second half begins| AV\n\n%% Second Half Gameplay\nsubgraph SecondHalf[\"Second Half Gameplay\"]\nAV[Second half kickoff]\nAW[Territorial kicking strategy]\nAX{Turnover won?}\nAY[Counter-attack launched]\nAZ[Structured defensive press]\nBA{Yellow or red card issued?}\nBB[Player sent to sin bin]\nBC[/Card recorded in system/]\nBD{Final whistle blown?}\nBE[Confirm final score]\nend\n\nAV --> AW\nAW --> AX\nAX -- Yes --> AY\nAX -- No --> AZ\nAY --> BA\nAZ --> BA\nBA -- Yes --> BB\nBA -- No --> BD\nBB --> BC\nBC --> BD\nBD -- No --> AW\nBD -- Yes --> BE\nBE -->|Match ends| B\n\nE -->|Live coverage continues| B\nC -->|Store historical data| D",
+      "validation": {
+        "ok": true,
+        "nodes": 57,
+        "edges": 69,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,124 @@
+flowchart TD
+
+Start([Immigration Interview Process Begins])
+EndApproved([Visa Approved])
+EndDenied([Application Denied])
+EndWithdrawn([ ])
+CaseClosed([Case Closed])
+GlobalSecurityDB[(Global Security Database)]
+ImmigrationDB[(Immigration Records Database)]
+RiskEngine[[Automated Risk Assessment]]
+AppealProcess[[Appeal Review Procedure]]
+
+Start --> A1
+
+subgraph Pre-Interview Preparation
+A1[/Applicant submits visa application/]
+A2[Create case file]
+A3[(Store applicant data)]
+A4[Schedule interview appointment]
+A5[/Send appointment notice/]
+A6{Application complete?}
+A7[Request missing documents]
+A8[/Receive additional documents/]
+A9[Confirm interview readiness]
+
+A1 --> A2
+A2 --> A3
+A3 --> A6
+A6 -- No --> A7
+A7 --> A8
+A8 --> A6
+A6 -- Yes --> A4
+A4 --> A5
+A5 --> A9
+end
+
+A9 --> B1
+
+subgraph Security and Background Checks
+B1[Initiate background screening]
+B2[/Collect biometric data/]
+B3[Run name check]
+B4[Query global security systems]
+B5{Security hit detected?}
+B6[Flag case for review]
+B7[Clear security status]
+B8[(Log results in database)]
+B9{High risk score?}
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> GlobalSecurityDB
+GlobalSecurityDB --> B5
+B5 -- Yes --> B6
+B5 -- No --> B7
+B6 --> RiskEngine
+B7 --> RiskEngine
+RiskEngine --> B9
+B9 -- Yes --> B6
+B9 -- No --> B8
+B8 --> ImmigrationDB
+end
+
+ImmigrationDB --> C1
+
+subgraph Interview Day Activities
+C1([Applicant arrives at consulate])
+C2[Verify identity documents]
+C3[/Capture fingerprints and photo/]
+C4{Identity verified?}
+C5[Escort applicant to interview window]
+C6[Conduct formal interview]
+C7[/Record responses in system/]
+C8{Information consistent?}
+C9[Request clarification]
+C10[Assess credibility]
+C11{Eligibility criteria met?}
+C12[Prepare approval recommendation]
+C13[Prepare refusal worksheet]
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C13
+C4 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- No --> C9
+C9 --> C6
+C8 -- Yes --> C10
+C10 --> C11
+C11 -- Yes --> C12
+C11 -- No --> C13
+end
+
+C12 --> D1
+C13 --> D2
+
+subgraph Final Decision and Notification
+D1[Supervisor reviews approval]
+D2[Supervisor reviews refusal]
+D3{Supervisor concurs?}
+D4[/Print visa and approval notice/]
+D5[/Generate refusal letter/]
+D6[Update case status]
+D7[/Notify applicant of decision/]
+
+D1 --> D3
+D2 --> D3
+D3 -- Approved --> D4
+D3 -- Denied --> D5
+D4 --> D6
+D5 --> D6
+D6 --> D7
+end
+
+D7 -- Approval --> EndApproved
+D7 -- Refusal --> EndDenied
+EndDenied --> AppealProcess
+AppealProcess -- Submitted --> CaseClosed
+EndApproved --> CaseClosed
+CaseClosed --> EndWithdrawn

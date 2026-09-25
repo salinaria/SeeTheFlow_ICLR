@@ -1,0 +1,48 @@
+flowchart TD
+    A([Start Editing Project])
+    B[/Import raw footage and audio assets/]
+    C[(Media Asset Library)]
+    D[Organize files into structured folders]
+    E{Is all required footage available?}
+    F[Request missing clips from production team]
+    G[[Create Project Timeline]]
+    H[Assemble rough cut sequence]
+    I{Does the rough cut follow the storyboard?}
+    J[Refine clip order and pacing]
+    K[Trim clips and remove unwanted segments]
+    L[/Add transitions and basic effects/]
+    M[[Audio Enhancement Process]]
+    N[Adjust audio levels and remove noise]
+    O{Is color correction needed?}
+    P[Perform color correction and grading]
+    Q[/Insert titles and motion graphics/]
+    R{Client review required?}
+    S[/Export preview version/]
+    T([ ])
+    U([Deliver Final Video])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> B
+    E -- Yes --> G
+    G --> H
+    H --> I
+    I -- No --> J
+    J --> K
+    I -- Yes --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> Q
+    P --> Q
+    Q --> R
+    R -- Yes --> S
+    S -- Approved --> U
+    S -- Revisions needed --> J
+    R -- No --> U
+    U --> T

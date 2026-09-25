@@ -1,0 +1,72 @@
+{
+  "index": 91,
+  "context": "Performance review",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Performance review cycle begins])\nB[Define review objectives and success criteria]\nC[/Collect self-assessment forms/]\nD[(HR Information System)]\nE[Manager evaluates employee performance]\nF{Are goals achieved?}\nG[Provide positive feedback and recognition]\nH[Identify performance gaps and root causes]\nI[[Initiate performance improvement plan]]\nJ[Set measurable development goals]\nK[/Document review discussion notes/]\nL{Is compensation adjustment required?}\nM[Submit salary recommendation]\nN[(Compensation database)]\nO[Communicate final decisions to employee]\nP[Employee acknowledges review]\nQ{Appeal submitted?}\nR[[Conduct review calibration meeting]]\nS([Performance review cycle closed])\nT([ ])\n\nA -- Kickoff --> B\nB -- Objectives confirmed --> C\nC --> D\nD -- Data retrieved --> E\nE --> F\nF -- Yes --> G\nF -- No --> H\nH --> I\nI -- Plan approved --> J\nG --> K\nJ --> K\nK --> L\nL -- Yes --> M\nL -- No --> O\nM --> N\nN -- Update confirmed --> O\nO --> P\nP --> Q\nQ -- No --> S\nQ -- Yes --> R\nR --> O\nS --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Performance Review Cycle Begins])\nTrigger[/Review cycle notification sent to organization/]\nHRDB[(HR Information System)]\nEnd([Review Process Closed])\nArchive([ ])\n\nStart --> Trigger\nTrigger -- Initiate cycle --> HRDB\n\nsubgraph Planning Phase\n    A1[Define performance objectives and expectations]\n    A2[Goal Setting]\n    A3[/Employee submits proposed goals/]\n    A4{Manager approves goals?}\n    A5[Revise objectives based on feedback]\n    A6[[Confirm Final Goals]]\nend\n\nHRDB --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A3\nA4 -- Yes --> A6\nA6 -- Goals finalized --> B1\n\nsubgraph Monitoring Phase\n    B1[Continuous performance tracking]\n    B2[/Collect peer and stakeholder feedback/]\n    B3[Document achievements and challenges]\n    B4{Performance issues identified?}\n    B5[[Initiate Performance Improvement Plan]]\nend\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB5 -- Improvement tracked --> C1\nB4 -- No --> C1\n\nsubgraph Evaluation Phase\n    C1[Manager prepares performance assessment]\n    C2[/Employee submits self-assessment/]\n    C3{Ratings aligned?}\n    C4[Conduct review meeting and discuss gaps]\n    C5[[Finalize Performance Rating]]\n    C6[(Performance Records Database)]\nend\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C5\nC3 -- Yes --> C5\nC5 --> C6\nC6 -- Store results --> HRDB\nC6 --> End\nEnd --> Archive",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Performance Review Cycle])\n    B[Define review objectives and timeline]\n    C[/Collect organizational goals/]\n    D[Align evaluation criteria]\n    E[(HR Database)]\n    F[Load employee records]\n    G{All roles defined?}\n    H[Clarify job descriptions with managers]\n    I[[Update Role Profiles]]\n    J[Launch review process]\n    K[/Send review guidelines to managers/]\n    L[Manager evaluates employee performance]\n    M[/Employee submits self-assessment/]\n    N[(Performance Records)]\n    O{Self-assessment received?}\n    P[Send reminder notification]\n    Q[Compile performance evidence]\n    R[[Calculate Performance Scores]]\n    S{Performance meets expectations?}\n    T[Document strengths and achievements]\n    U[Identify improvement areas]\n    V[/Schedule review meeting/]\n    W[Conduct performance discussion]\n    X{Development plan required?}\n    Y[Create development action plan]\n    Z[(Development Plans)]\n    AA[Confirm compensation adjustments]\n    AB{Promotion recommended?}\n    AC[Initiate promotion approval workflow]\n    AD[[Executive Review Board]]\n    AE{Approved by executives?}\n    AF[Update employee status]\n    AG[/Notify employee of outcome/]\n    AH[(Audit Log)]\n    AI[Archive review documents]\n    AJ([End Performance Review Cycle])\n    AK([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> F\n    F --> E\n    E --> G\n    G -- No --> H\n    H --> I\n    I --> J\n    G -- Yes --> J\n    J --> K\n    K --> L\n    L --> N\n    J --> M\n    M --> O\n    O -- No --> P\n    P --> M\n    O -- Yes --> Q\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> U\n    T --> V\n    U --> V\n    V --> W\n    W --> X\n    X -- Yes --> Y\n    Y --> Z\n    Z --> AA\n    X -- No --> AA\n    AA --> AB\n    AB -- Yes --> AC\n    AC --> AD\n    AD --> AE\n    AE -- Approved --> AF\n    AE -- Rejected --> AA\n    AB -- No --> AG\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nSTART([Performance Review Cycle Begins])\nEND([Review Process Closed])\nHRDB[(HR Information System)]\nDOCS[(Performance Records Database)]\nNOTIFY[/Send Review Notifications/]\nARCHIVE[[Archive Final Documents]]\nEMPTY([ ])\n\nSTART --> NOTIFY\nNOTIFY -- Trigger cycle --> HRDB\nHRDB --> A1\n\nsubgraph Planning Phase\nA1[Define review timeline and objectives]\nA2[Identify eligible employees]\nA3[/Distribute goal-setting templates/]\nA4[Manager sets performance expectations]\nA5[Employee acknowledges goals]\nD1{Goals approved?}\nA6[Revise goals collaboratively]\nA7[[Store approved goals]]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 --> D1\nD1 -- No --> A6\nA6 --> A4\nD1 -- Yes --> A7\nA7 --> DOCS\n\nsubgraph Evaluation Phase\nB1[Collect self-assessment from employee]\nB2[/Request peer feedback/]\nB3[Manager reviews performance evidence]\nB4{Is performance satisfactory?}\nB5[Document strengths and achievements]\nB6[Identify performance gaps]\nB7[[Draft improvement plan]]\nB8[/Upload supporting documents/]\nend\n\nDOCS --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB4 -- No --> B6\nB6 --> B7\nB5 --> B8\nB7 --> B8\nB8 --> DOCS\n\nsubgraph Review Meeting and Approval\nC1[Schedule review meeting]\nC2[Conduct performance discussion]\nC3{Employee agrees with evaluation?}\nC4[Adjust evaluation based on feedback]\nC5[Finalize performance rating]\nC6[/Submit review for HR validation/]\nC7{HR approval granted?}\nC8[Return review for corrections]\nC9[[Confirm final rating]]\nend\n\nDOCS --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C5\nC3 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 -- No --> C8\nC8 --> C5\nC7 -- Yes --> C9\nC9 --> HRDB\n\nHRDB --> ARCHIVE\nARCHIVE -- Store records --> DOCS\nDOCS --> END\nEND --> EMPTY",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nStart([Performance Review Cycle Begins])\nA1[Define review objectives and success criteria]\nA2[/Collect organizational goals/]\nA3[Align performance framework with strategy]\nA4[[Configure performance management system]]\nA5[(HR Database)]\nA6[Notify managers and employees]\nA7{Are objectives clearly defined?}\nA8[Clarify expectations with leadership]\nA9[Publish performance guidelines]\nA10[/Distribute goal-setting templates/]\nA11[Employees draft individual goals]\nA12{Manager approves goals?}\nA13[Revise individual goals]\nA14[Finalize and record approved goals]\nA15[(Performance Records)]\nA16[Monitor performance throughout cycle]\nA17[/Capture ongoing feedback/]\nA18[Document achievements and challenges]\nA19{Mid-cycle review required?}\nA20[Conduct mid-year evaluation meeting]\nA21[Adjust goals or development plans]\nA22[[Update performance system entries]]\nA23[Provide continuous coaching]\nA24{Performance issues detected?}\nA25[Initiate performance improvement plan]\nA26[Track improvement milestones]\nA27{Improvement satisfactory?}\nA28[Close improvement plan]\nA29[Escalate to HR for further action]\nA30[Prepare self-assessment form]\nA31[/Employee submits self-review/]\nA32[Manager evaluates overall performance]\nA33{Calibration meeting needed?}\nA34[Conduct cross-team calibration]\nA35[(Compensation Database)]\nA36[Determine rating and rewards]\nA37[Communicate results to employee]\nA38{Employee appeals decision?}\nA39[Review appeal with HR]\nA40[Finalize performance rating]\nEnd([Cycle Completed])\nE1([ ])\n\nStart --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -->|Data Ready| A6\nA6 --> A7\nA7 -- No --> A8\nA7 -- Yes --> A9\nA8 --> A9\nA9 --> A10\nA10 --> A11\nA11 --> A12\nA12 -- No --> A13\nA12 -- Yes --> A14\nA13 -->|Resubmitted| A12\nA14 --> A15\nA15 --> A16\nA16 --> A17\nA17 --> A18\nA18 --> A19\nA19 -- Yes --> A20\nA19 -- No --> A23\nA20 --> A21\nA21 --> A22\nA22 --> A23\nA23 --> A24\nA24 -- Yes --> A25\nA24 -- No --> A30\nA25 --> A26\nA26 --> A27\nA27 -- Yes --> A28\nA27 -- No --> A29\nA28 --> A30\nA29 -->|HR Guidance| A30\nA30 --> A31\nA31 --> A32\nA32 --> A33\nA33 -- Yes --> A34\nA33 -- No --> A36\nA34 --> A36\nA36 --> A35\nA35 --> A37\nA37 --> A38\nA38 -- Yes --> A39\nA38 -- No --> A40\nA39 -->|Decision Updated| A40\nA40 --> End\nEnd --> E1",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Performance Review Cycle Triggered])\nEND([Process Closed])\nEMPTY([ ])\nHRDB[(HR Information System Database)]\nDOCDRIVE[(Document Repository)]\nNOTIFY[/Notification Sent/]\n\nSTART --> CALENDAR\nHRDB -->|Employee Data| CALENDAR\nEND --> EMPTY\n\n%% Phase 1: Planning and Goal Setting\nsubgraph Phase_1_Planning_and_Goal_Setting [Phase 1: Planning and Goal Setting]\n\nCALENDAR[Review cycle schedule published]\nELIGIBLE{Is employee eligible?}\nSKIP[Mark as not eligible]\nASSIGN[Assign reviewer]\nGOALS[Define performance goals]\nALIGN[Align goals with strategy]\nSMART{Goals meet SMART criteria?}\nREFINE[Refine objectives]\nAPPROVE_GOALS[Manager approves goals]\nGOAL_DOC[/Document goals/]\nSTORE_GOALS[[Store goals in system]]\n\nCALENDAR --> ELIGIBLE\nELIGIBLE -- No --> SKIP\nELIGIBLE -- Yes --> ASSIGN\nASSIGN --> GOALS\nGOALS --> ALIGN\nALIGN --> SMART\nSMART -- No --> REFINE\nREFINE --> GOALS\nSMART -- Yes --> APPROVE_GOALS\nAPPROVE_GOALS --> GOAL_DOC\nGOAL_DOC --> STORE_GOALS\nSTORE_GOALS --> HRDB\n\nend\n\n%% Phase 2: Self and Manager Evaluation\nsubgraph Phase_2_Evaluation_and_Feedback [Phase 2: Evaluation and Feedback]\n\nLAUNCH[Launch evaluation forms]\nSELF_REVIEW[Employee completes self review]\nMANAGER_REVIEW[Manager evaluates performance]\nCOLLECT_360{Is 360 feedback required?}\nREQ_360[Request peer feedback]\nPEER_INPUT[/Collect peer input/]\nCONSOLIDATE[Consolidate all inputs]\nEVIDENCE[[Validate supporting evidence]]\nRATING[Provide performance rating]\nCONSISTENT{Ratings consistent across team?}\nCALIBRATE[Conduct calibration meeting]\nADJUST[Adjust ratings if needed]\nFINALIZE_RATING[Finalize rating]\nSAVE_EVAL[[Save evaluation record]]\n\nSTORE_GOALS --> LAUNCH\nLAUNCH --> SELF_REVIEW\nSELF_REVIEW --> MANAGER_REVIEW\nMANAGER_REVIEW --> COLLECT_360\nCOLLECT_360 -- Yes --> REQ_360\nREQ_360 --> PEER_INPUT\nPEER_INPUT --> CONSOLIDATE\nCOLLECT_360 -- No --> CONSOLIDATE\nCONSOLIDATE --> EVIDENCE\nEVIDENCE --> RATING\nRATING --> CONSISTENT\nCONSISTENT -- No --> CALIBRATE\nCALIBRATE --> ADJUST\nADJUST --> FINALIZE_RATING\nCONSISTENT -- Yes --> FINALIZE_RATING\nFINALIZE_RATING --> SAVE_EVAL\nSAVE_EVAL --> HRDB\n\nend\n\n%% Phase 3: Review Meeting and Development Planning\nsubgraph Phase_3_Review_and_Development [Phase 3: Review Meeting and Development Planning]\n\nSCHEDULE_MEET[Schedule performance discussion]\nDISCUSS[Conduct review conversation]\nAGREE{Agreement on rating?}\nESCALATE[Escalate to HR]\nHR_REVIEW[[HR mediation process]]\nCONFIRM[Confirm final rating]\nDEV_PLAN[Create development plan]\nTRAINING_NEED{Training required?}\nIDENTIFY_TRAIN[Identify training programs]\nASSIGN_TRAIN[Assign learning actions]\nCAREER_PATH[Discuss career progression]\nCOMP_PLAN{Compensation change applicable?}\nCOMP_REVIEW[Compensation review process]\nBONUS[Approve bonus or increment]\nDOC_SIGN[/Obtain digital signatures/]\nARCHIVE[[Archive signed review]]\n\nSAVE_EVAL --> SCHEDULE_MEET\nSCHEDULE_MEET --> DISCUSS\nDISCUSS --> AGREE\nAGREE -- No --> ESCALATE\nESCALATE --> HR_REVIEW\nHR_REVIEW --> CONFIRM\nAGREE -- Yes --> CONFIRM\nCONFIRM --> DEV_PLAN\nDEV_PLAN --> TRAINING_NEED\nTRAINING_NEED -- Yes --> IDENTIFY_TRAIN\nIDENTIFY_TRAIN --> ASSIGN_TRAIN\nTRAINING_NEED -- No --> CAREER_PATH\nASSIGN_TRAIN --> CAREER_PATH\nCAREER_PATH --> COMP_PLAN\nCOMP_PLAN -- Yes --> COMP_REVIEW\nCOMP_REVIEW --> BONUS\nCOMP_PLAN -- No --> DOC_SIGN\nBONUS --> DOC_SIGN\nDOC_SIGN --> ARCHIVE\nARCHIVE --> DOCDRIVE\nARCHIVE --> NOTIFY\nNOTIFY --> END\n\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 54,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

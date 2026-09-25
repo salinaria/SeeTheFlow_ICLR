@@ -1,0 +1,92 @@
+flowchart TD
+
+A([User opens chat interface])
+B[/User submits message/]
+C[Capture user input text]
+D[Generate conversation ID]
+E[(Conversation Database)]
+F[Store raw message]
+G{Is user authenticated?}
+H[Validate session token]
+I{Token valid?}
+J[Request user login]
+K([ ])
+L[Load user profile]
+M[(User Profile Store)]
+N[Retrieve conversation history]
+O[Preprocess input text]
+P[Detect language]
+Q{Language supported?}
+R[Translate to supported language]
+S[Perform intent classification]
+T[Extract entities]
+U[[Run content moderation]]
+V{Content safe?}
+W[Flag unsafe content]
+X([Conversation terminated])
+Y[Construct model prompt]
+Z[[Call large language model]]
+AA[/Receive model response/]
+AB{Response valid?}
+AC[Retry model call]
+AD[Post process response text]
+AE[Apply personalization rules]
+AF[Log interaction analytics]
+AG[(Analytics Database)]
+AH[Update conversation history]
+AI[Generate final reply]
+AJ[/Send response to user/]
+AK{User satisfied?}
+AL[Collect user feedback]
+AM[(Feedback Store)]
+AN[Trigger human handoff]
+AO[[Notify support agent]]
+AP([End conversation])
+AQ([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+C --> F
+F --> G
+G -- Yes --> H
+G -- No --> J
+J --> K
+H --> I
+I -- Valid --> L
+I -- Invalid --> J
+L --> M
+L --> N
+N --> O
+O --> P
+P --> Q
+Q -- Yes --> S
+Q -- No --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V -- Safe --> Y
+V -- Unsafe --> W
+W --> X
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Valid --> AD
+AB -- Error --> AC
+AC --> Z
+AD --> AE
+AE --> AI
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AF
+AK -- No --> AL
+AL --> AM
+AL --> AN
+AN --> AO
+AF --> AG
+AF --> AH
+AH --> E
+AG --> AP
+AO --> AQ

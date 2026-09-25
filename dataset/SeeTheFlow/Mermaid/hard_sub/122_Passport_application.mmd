@@ -1,0 +1,109 @@
+flowchart TD
+
+START([Passport application initiated])
+INFO[/Review eligibility requirements online/]
+ELIG{Meets eligibility criteria?}
+EXIT_INELIGIBLE([Application closed])
+END([Passport delivered to applicant])
+VOID([ ])
+
+NationalIDDB[(National Identity Database)]
+PassportDB[(Passport Records Database)]
+
+START --> INFO
+INFO --> ELIG
+ELIG -- No --> EXIT_INELIGIBLE
+EXIT_INELIGIBLE --> VOID
+ELIG -- Yes --> FORM_START
+
+subgraph Application Preparation
+FORM_START[Access online or paper form]
+FORM_FILL[Complete personal information fields]
+FORM_VALIDATE{All mandatory fields completed?}
+UPLOAD_DOCS[/Upload identity and residency documents/]
+PHOTO_REQ[Provide compliant passport photo]
+DOC_CHECK{Documents meet specifications?}
+SCHEDULE[Book appointment at passport office]
+APPT_CONFIRM[/Receive appointment confirmation/]
+FORM_LOCK[[Lock application for submission]]
+end
+
+FORM_START --> FORM_FILL
+FORM_FILL --> FORM_VALIDATE
+FORM_VALIDATE -- No --> FORM_FILL
+FORM_VALIDATE -- Yes --> UPLOAD_DOCS
+UPLOAD_DOCS --> DOC_CHECK
+PHOTO_REQ --> DOC_CHECK
+DOC_CHECK -- No --> UPLOAD_DOCS
+DOC_CHECK -- Yes --> SCHEDULE
+SCHEDULE --> APPT_CONFIRM
+APPT_CONFIRM --> FORM_LOCK
+
+subgraph Submission and Payment
+ARRIVE[Attend passport office appointment]
+QUEUE[Wait for service counter]
+BIOMETRIC[Capture fingerprints and facial image]
+SIGNATURE[Provide digital signature]
+FEE_CALC[Calculate applicable fees]
+PAYMENT[/Process payment transaction/]
+PAY_OK{Payment successful?}
+RECEIPT[/Issue payment receipt/]
+SUBMIT[[Submit final application package]]
+end
+
+FORM_LOCK --> ARRIVE
+ARRIVE --> QUEUE
+QUEUE --> BIOMETRIC
+BIOMETRIC --> SIGNATURE
+SIGNATURE --> FEE_CALC
+FEE_CALC --> PAYMENT
+PAYMENT --> PAY_OK
+PAY_OK -- No --> PAYMENT
+PAY_OK -- Yes --> RECEIPT
+RECEIPT --> SUBMIT
+
+subgraph Government Processing
+DATA_ENTRY[Register application in system]
+ID_VERIFY{Verify identity against database?}
+SEC_CHECK[Conduct security background screening]
+SEC_CLEAR{Security clearance approved?}
+DATA_STORE[Store application record]
+PRINT_QUEUE[Queue passport for printing]
+QUALITY_CHECK{Quality inspection passed?}
+REPRINT[[Reprint passport booklet]]
+ACTIVATE[Activate passport in system]
+end
+
+SUBMIT --> DATA_ENTRY
+DATA_ENTRY --> ID_VERIFY
+ID_VERIFY -- Query --> NationalIDDB
+NationalIDDB --> ID_VERIFY
+ID_VERIFY -- Failed --> EXIT_INELIGIBLE
+ID_VERIFY -- Verified --> SEC_CHECK
+SEC_CHECK --> SEC_CLEAR
+SEC_CLEAR -- No --> EXIT_INELIGIBLE
+SEC_CLEAR -- Yes --> DATA_STORE
+DATA_STORE --> PassportDB
+PassportDB --> PRINT_QUEUE
+PRINT_QUEUE --> QUALITY_CHECK
+QUALITY_CHECK -- No --> REPRINT
+REPRINT --> QUALITY_CHECK
+QUALITY_CHECK -- Yes --> ACTIVATE
+
+subgraph Issuance and Delivery
+DISPATCH[Prepare passport for dispatch]
+NOTIFY[/Send collection or tracking notification/]
+DELIVER{Delivery method selected?}
+PICKUP[Collect passport at office]
+MAIL[Ship passport via secure courier]
+CONFIRM[/Confirm receipt from applicant/]
+end
+
+ACTIVATE --> DISPATCH
+DISPATCH --> NOTIFY
+NOTIFY --> DELIVER
+DELIVER -- Office pickup --> PICKUP
+DELIVER -- Courier --> MAIL
+PICKUP --> CONFIRM
+MAIL --> CONFIRM
+CONFIRM -- Received --> END

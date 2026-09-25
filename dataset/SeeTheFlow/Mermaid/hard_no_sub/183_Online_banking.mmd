@@ -1,0 +1,95 @@
+flowchart TD
+A([Start Online Banking Session])
+B[/Access login page/]
+C[Enter username and password]
+D{Credentials valid?}
+E[[Authenticate User]]
+F[(User Database)]
+G{Multi-factor required?}
+H[/Send OTP code/]
+I[Enter OTP]
+J{OTP valid?}
+K([Authentication Failed])
+L[Load user dashboard]
+M[(Account Database)]
+N[View account summary]
+O{Select transaction type?}
+P[Funds Transfer]
+Q[Bill Payment]
+R[Account Settings]
+S[[Process Funds Transfer]]
+T[/Enter transfer details/]
+U{Sufficient balance?}
+V[(Transaction Ledger)]
+W[Confirm transfer]
+X{User confirms?}
+Y[Execute transfer]
+Z[Generate receipt]
+AA[/Display confirmation/]
+AB[[Process Bill Payment]]
+AC[/Enter biller information/]
+AD{Biller valid?}
+AE[Schedule payment]
+AF[Update payment history]
+AG[[Update Account Settings]]
+AH[/Modify profile details/]
+AI{Changes valid?}
+AJ[Save changes]
+AK[(Audit Log Database)]
+AL{Session timeout?}
+AM[Log user activity]
+AN([Logout])
+AO([ ])
+AP([End Session])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> K
+E --> F
+F --> G
+G -- Yes --> H
+G -- No --> L
+H --> I
+I --> J
+J -- Valid --> L
+J -- Invalid --> K
+K --> AO
+AO --> AP
+L --> M
+M --> N
+N --> O
+O -- Transfer --> P
+O -- Bill Payment --> Q
+O -- Settings --> R
+P --> S
+S --> T
+T --> U
+U -- Yes --> W
+U -- No --> AA
+W --> X
+X -- Confirm --> Y
+X -- Cancel --> L
+Y --> V
+V --> Z
+Z --> AA
+AA --> AM
+Q --> AB
+AB --> AC
+AC --> AD
+AD -- Valid --> AE
+AD -- Invalid --> AA
+AE --> AF
+AF --> V
+R --> AG
+AG --> AH
+AH --> AI
+AI -- Valid --> AJ
+AI -- Invalid --> R
+AJ --> AK
+AK --> AM
+AM --> AL
+AL -- Timeout --> AN
+AL -- Active --> O
+AN --> AP

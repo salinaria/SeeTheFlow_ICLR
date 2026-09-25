@@ -1,0 +1,137 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExtUser[/ExtUser/]
+ProdDB[(ProdDB)]
+BackupStore[(BackupStore)]
+MonitorTool[(MonitorTool)]
+AuditDB[(AuditDB)]
+Void([Void])
+
+Start --> ExtUser
+ExtUser -->|e| PlanReq
+ProdDB -->|e| MonitorTool
+MonitorTool -->|e| MonitorReview
+BackupStore -->|e| RestoreProcess
+AuditDB -->|e| ComplianceCheck
+
+subgraph Planning and Design
+PlanReq[PlanReq]
+Stakeholders[Stakeholders]
+DefineScope[DefineScope]
+DataModel[DataModel]
+ERDiagram[ERDiagram]
+TechSelect{TechSelect}
+CapacityPlan[CapacityPlan]
+SecurityPlan[SecurityPlan]
+Approval{Approval}
+PlanSignOff([PlanSignOff])
+
+PlanReq --> Stakeholders
+Stakeholders --> DefineScope
+DefineScope --> DataModel
+DataModel --> ERDiagram
+ERDiagram --> TechSelect
+TechSelect -- Relational --> CapacityPlan
+TechSelect -- NoSQL --> CapacityPlan
+CapacityPlan --> SecurityPlan
+SecurityPlan --> Approval
+Approval -- Yes --> PlanSignOff
+Approval -- No --> DataModel
+end
+
+PlanSignOff --> EnvSetup
+
+subgraph Implementation and Setup
+EnvSetup[EnvSetup]
+InstallDB[InstallDB]
+ConfigDB[ConfigDB]
+CreateSchema[CreateSchema]
+Indexing[Indexing]
+Constraints[Constraints]
+UserAccounts[UserAccounts]
+AccessControl[AccessControl]
+Encryption[Encryption]
+InitialLoad[/InitialLoad/]
+SetupTest{SetupTest}
+GoLive([GoLive])
+
+EnvSetup --> InstallDB
+InstallDB --> ConfigDB
+ConfigDB --> CreateSchema
+CreateSchema --> Indexing
+Indexing --> Constraints
+Constraints --> UserAccounts
+UserAccounts --> AccessControl
+AccessControl --> Encryption
+Encryption --> InitialLoad
+InitialLoad --> SetupTest
+SetupTest -- Yes --> GoLive
+SetupTest -- No --> ConfigDB
+end
+
+GoLive --> ProdDB
+
+subgraph Operations and Monitoring
+MonitorReview[MonitorReview]
+PerformanceCheck[PerformanceCheck]
+QueryTune[[QueryTune]]
+IndexTune[[IndexTune]]
+CapacityCheck{CapacityCheck}
+ScaleUp[ScaleUp]
+ScaleOut[ScaleOut]
+BackupPlan[BackupPlan]
+RunBackup[[RunBackup]]
+VerifyBackup{VerifyBackup}
+IncidentDetect{IncidentDetect}
+IncidentResponse[IncidentResponse]
+RestoreProcess[[RestoreProcess]]
+OpReport[/OpReport/]
+
+MonitorReview --> PerformanceCheck
+PerformanceCheck --> QueryTune
+QueryTune --> IndexTune
+IndexTune --> CapacityCheck
+CapacityCheck -- Yes --> ScaleUp
+CapacityCheck -- No --> BackupPlan
+ScaleUp --> BackupPlan
+ScaleOut --> BackupPlan
+BackupPlan --> RunBackup
+RunBackup --> VerifyBackup
+VerifyBackup -- Valid --> IncidentDetect
+VerifyBackup -- Failed --> RunBackup
+IncidentDetect -- Yes --> IncidentResponse
+IncidentDetect -- No --> OpReport
+IncidentResponse --> RestoreProcess
+RestoreProcess --> ProdDB
+OpReport --> AuditDB
+end
+
+subgraph Maintenance and Governance
+PatchPlan[PatchPlan]
+ApplyPatch[[ApplyPatch]]
+PatchTest{PatchTest}
+SecurityAudit[SecurityAudit]
+ComplianceCheck[ComplianceCheck]
+DataCleanup[DataCleanup]
+OptimizeStorage[OptimizeStorage]
+MaintReview{MaintReview}
+MaintClose([MaintClose])
+
+PatchPlan --> ApplyPatch
+ApplyPatch --> PatchTest
+PatchTest -- Success --> SecurityAudit
+PatchTest -- Rollback --> ApplyPatch
+SecurityAudit --> ComplianceCheck
+ComplianceCheck --> DataCleanup
+DataCleanup --> OptimizeStorage
+OptimizeStorage --> MaintReview
+MaintReview -- Yes --> MaintClose
+MaintReview -- No --> PatchPlan
+end
+
+MaintClose --> End
+OpReport --> MaintReview
+MonitorTool -->|e| IncidentDetect
+Void --> End

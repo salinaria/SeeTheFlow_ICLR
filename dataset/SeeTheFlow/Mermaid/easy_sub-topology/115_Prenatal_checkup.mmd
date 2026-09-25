@@ -1,0 +1,70 @@
+flowchart TD
+
+%% Independent Nodes
+A([A])
+B([B])
+C[(C)]
+D[/D/]
+E([E])
+
+A --> D
+D --> F
+
+subgraph Registration and Intake
+F[F]
+G[/G/]
+H{H}
+I[I]
+J[J]
+K[[K]]
+
+F --> G
+G --> H
+H -- Yes --> I
+H -- No --> J
+I --> K
+J --> K
+end
+
+K --> C
+C --> L
+
+subgraph Clinical Assessment
+L[L]
+M[/M/]
+N[N]
+O{O}
+P[[P]]
+Q[Q]
+R[/R/]
+
+L --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+P --> R
+Q --> R
+end
+
+R --> S
+
+subgraph Diagnostics and Counseling
+S{S}
+T[/T/]
+U[/U/]
+V[[V]]
+W[W]
+X[X]
+
+S -- Yes --> T
+S -- No --> V
+T --> U
+U --> V
+V --> W
+W --> X
+end
+
+X --> C
+X -- Appointment confirmed --> B
+B --> E

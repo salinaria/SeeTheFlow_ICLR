@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+ArchiveDB[(ArchiveDB)]
+LMS[(LMS)]
+FeedbackDB[(FeedbackDB)])
+
+Start --> Transition
+Transition --> PrepCheck{PrepCheck}
+PrepCheck -- No --> LastMinutePrep[LastMinutePrep]
+LastMinutePrep --> MaterialLoad[/MaterialLoad/]
+PrepCheck -- Yes --> MaterialLoad
+MaterialLoad --> LMS
+LMS --> RoomArrival[RoomArrival]
+RoomArrival --> TechSetup[TechSetup]
+TechSetup --> TechOK{TechOK}
+TechOK -- No --> TechFix[TechFix]
+TechFix --> TechSetup
+TechOK -- Yes --> GreetStudents[GreetStudents]
+
+subgraph PreLecturePreparation
+SyllabusReview[SyllabusReview]
+ContentAlign[ContentAlign]
+HandoutPrep[HandoutPrep]
+AttendanceSheet[AttendanceSheet]
+RoomLayout[RoomLayout]
+EquipmentCheck[[EquipmentCheck]]
+SyllabusReview --> ContentAlign
+ContentAlign --> HandoutPrep
+HandoutPrep --> AttendanceSheet
+AttendanceSheet --> RoomLayout
+RoomLayout --> EquipmentCheck
+end
+
+MaterialLoad --> SyllabusReview
+EquipmentCheck --> GreetStudents
+
+subgraph LectureDelivery
+IntroStatement[IntroStatement]
+LearningGoals[/LearningGoals/]
+IceBreaker[IceBreaker]
+AgendaOverview[AgendaOverview]
+ConceptExplain[ConceptExplain]
+VisualAid[VisualAid]
+QuestionPrompt[QuestionPrompt]
+StudentRespond[/StudentRespond/]
+ClarifyDoubt[ClarifyDoubt]
+MiniActivity[MiniActivity]
+MonitorEngagement[MonitorEngagement]
+EngagementCheck{EngagementCheck}
+EnergyBoost[EnergyBoost]
+TimeCheck{TimeCheck}
+AdjustPace[AdjustPace]
+KeySummary[KeySummary]
+end
+
+GreetStudents --> IntroStatement
+IntroStatement --> LearningGoals
+LearningGoals --> IceBreaker
+IceBreaker --> AgendaOverview
+AgendaOverview --> ConceptExplain
+ConceptExplain --> VisualAid
+VisualAid --> QuestionPrompt
+QuestionPrompt --> StudentRespond
+StudentRespond --> ClarifyDoubt
+ClarifyDoubt --> MiniActivity
+MiniActivity --> MonitorEngagement
+MonitorEngagement --> EngagementCheck
+EngagementCheck -- No --> EnergyBoost
+EnergyBoost --> ConceptExplain
+EngagementCheck -- Yes --> TimeCheck
+TimeCheck -- Behind --> AdjustPace
+AdjustPace --> KeySummary
+TimeCheck -- On track --> KeySummary
+
+subgraph AssessmentAndClosure
+KnowledgeCheck[[KnowledgeCheck]]
+CollectAnswers[/CollectAnswers/]
+EvaluateUnderstanding{EvaluateUnderstanding}
+ReExplainTopic[ReExplainTopic]
+AssignHomework[AssignHomework]
+HomeworkUpload[/HomeworkUpload/]
+FeedbackRequest[FeedbackRequest]
+FeedbackForm[/FeedbackForm/]
+ThankStudents[ThankStudents]
+end
+
+KeySummary --> KnowledgeCheck
+KnowledgeCheck --> CollectAnswers
+CollectAnswers --> EvaluateUnderstanding
+EvaluateUnderstanding -- No --> ReExplainTopic
+ReExplainTopic --> KeySummary
+EvaluateUnderstanding -- Yes --> AssignHomework
+AssignHomework --> HomeworkUpload
+HomeworkUpload --> LMS
+LMS --> FeedbackRequest
+FeedbackRequest --> FeedbackForm
+FeedbackForm --> FeedbackDB
+FeedbackDB --> ThankStudents
+ThankStudents --> ArchiveLecture[ArchiveLecture]
+ArchiveLecture --> ArchiveDB
+ArchiveDB --> End

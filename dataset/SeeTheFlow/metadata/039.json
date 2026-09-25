@@ -1,0 +1,72 @@
+{
+  "index": 39,
+  "context": "Watering plants",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Watering Process])\n    B([ ])\n    C[Gather necessary tools and inspect watering equipment]\n    D[/Check weather conditions/]\n    E{Is it raining or rain expected?}\n    F[Delay watering schedule]\n    G[Select appropriate water source]\n    H[(Water Supply)]\n    I{Is soil visibly dry?}\n    J[Inspect soil moisture level]\n    K[/Review plant care instructions/]\n    L[[Adjust watering method and quantity]]\n    M[Water plants evenly at the base]\n    N{Are pots draining properly?}\n    O[Clear drainage holes if blocked]\n    P[Allow excess water to drain completely]\n    Q[(Plant Care Log)]\n    R[/Record watering activity/]\n    S([End Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Weather checked --> E\n    E -- Yes --> F\n    E -- No --> G\n    F --> S\n    G --> H\n    H -- Supply confirmed --> J\n    J --> I\n    I -- No --> S\n    I -- Yes --> K\n    K --> L\n    L -- Method selected --> M\n    M --> N\n    N -- No --> O\n    N -- Yes --> P\n    O --> P\n    P --> R\n    R -- Log updated --> Q\n    Q --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Watering Process])\nTrigger[/Scheduled time or manual trigger/]\nWeatherDB[(Weather Data Log)]\nEnd([Watering Complete])\nPause([ ])\n\nStart --> Trigger\nTrigger -- Log event --> WeatherDB\nTrigger --> CheckRain\n\nCheckRain{Rain expected soon?}\n\nsubgraph Assessment Phase\n    CheckSoil[/Measure soil moisture level/]\n    InspectPlants[Inspect plant health and soil surface]\n    MoistureOK{Moisture adequate?}\n    IdentifyType[Identify plant type]\n    CheckRain\nend\n\nCheckRain -- Yes --> SkipWatering\nCheckRain -- No --> CheckSoil\nCheckSoil --> MoistureOK\nMoistureOK -- Yes --> SkipWatering\nMoistureOK -- No --> IdentifyType\n\nSkipWatering[Record no watering needed]\nSkipWatering --> End\n\nsubgraph Preparation Phase\n    SelectTool[Select watering tool]\n    FillCan[Fill watering can or connect hose]\n    AdjustFlow[Adjust water pressure]\n    PrepareFertilizer[[Mix fertilizer solution]]\nend\n\nIdentifyType --> SelectTool\nSelectTool --> FillCan\nFillCan --> AdjustFlow\nAdjustFlow -- If required --> PrepareFertilizer\nAdjustFlow -- If plain water --> BeginWatering\n\nsubgraph Watering Execution\n    BeginWatering[Water base of each plant]\n    AvoidLeaves[Avoid wetting leaves]\n    MonitorAbsorption[/Observe soil absorption rate/]\n    Pooling{Water pooling?}\n    ReduceFlow[Reduce flow rate]\nend\n\nPrepareFertilizer --> BeginWatering\nBeginWatering --> AvoidLeaves\nAvoidLeaves --> MonitorAbsorption\nMonitorAbsorption --> Pooling\nPooling -- Yes --> ReduceFlow\nPooling -- No --> ContinueProcess\nReduceFlow --> ContinueProcess\n\nContinueProcess[Continue watering remaining plants]\nContinueProcess --> Pause\nPause --> StoreEquipment\n\nStoreEquipment[Clean and store equipment properly]\nStoreEquipment -- Finished --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Watering Process])\n    B([ ])\n    C[Review today's watering schedule and plant list]\n    D[/Check weather conditions/]\n    E{Is rain expected today?}\n    F[Postpone watering tasks]\n    G[Proceed with watering routine]\n    H[/Inspect soil moisture level/]\n    I{Is soil already moist?}\n    J[Skip watering for this plant]\n    K[Prepare watering equipment]\n    L[[Inspect hose and nozzle assembly]]\n    M{Equipment functional?}\n    N[Repair or replace faulty parts]\n    O[(Water usage log database)]\n    P[/Fill watering can or connect hose/]\n    Q[Move to plant location]\n    R[Adjust water flow rate]\n    S[Water plant at soil base]\n    T{Water draining properly?}\n    U[Loosen soil to improve drainage]\n    V[Continue steady watering]\n    W[Observe plant response and leaf condition]\n    X{Signs of overwatering?}\n    Y[Reduce volume and stop watering]\n    Z[Clean and store equipment properly]\n    AA[Record completed task in log]\n    AB([End Watering Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> G\n    F --> O\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> K\n    J --> Q\n    K --> L\n    L --> M\n    M -- No --> N\n    M -- Yes --> P\n    N --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T -- No --> U\n    T -- Yes --> V\n    U --> V\n    V --> W\n    W --> X\n    X -- Yes --> Y\n    X -- No --> Z\n    Y --> Z\n    Z --> AA\n    AA --> O\n    O --> AB",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 32,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Plant Watering Process])\nEnd([End Process])\nPause([ ])\nWeatherDB[(Weather History Database)]\nCareLog[(Plant Care Log Database)]\n\nStart --> TriggerCheck\nTriggerCheck{Is watering required today?}\nTriggerCheck -- No --> End\nTriggerCheck -- Yes --> Pause\nPause --> WeatherReview\n\nsubgraph Assessment Phase\n    WeatherReview[/Check current weather conditions/]\n    SoilCheck[/Measure soil moisture level/]\n    PlantType[Identify plant species]\n    GrowthStage[Determine growth stage]\n    SunExposure[Assess sunlight exposure]\n    DrainageCheck{Is drainage adequate?}\n    MoistureDecision{Is soil already moist?}\nend\n\nWeatherReview --> SoilCheck\nSoilCheck --> MoistureDecision\nMoistureDecision -- Yes --> LogSkip\nMoistureDecision -- No --> PlantType\nPlantType --> GrowthStage\nGrowthStage --> SunExposure\nSunExposure --> DrainageCheck\nDrainageCheck -- No --> ImproveDrainage\nDrainageCheck -- Yes --> WaterPlanning\n\nImproveDrainage[Loosen soil to improve drainage]\nImproveDrainage --> WaterPlanning\n\nsubgraph Planning Phase\n    WaterPlanning[Calculate required water volume]\n    MethodSelect{Select watering method}\n    CanOption[Use watering can]\n    HoseOption[Use garden hose]\n    DripOption[Activate drip irrigation]\n    ScheduleAdjust[Adjust schedule based on forecast]\nend\n\nWaterPlanning --> MethodSelect\nMethodSelect -- Manual --> CanOption\nMethodSelect -- Hose --> HoseOption\nMethodSelect -- Automated --> DripOption\nCanOption --> ScheduleAdjust\nHoseOption --> ScheduleAdjust\nDripOption --> ScheduleAdjust\nScheduleAdjust --> ExecutionReady\n\nExecutionReady[[Prepare watering equipment]]\n\nsubgraph Execution Phase\n    PositionPlant[Ensure access to plant base]\n    ApplyWater[Water the soil evenly around roots]\n    AvoidLeaves[Keep water off leaves when possible]\n    MonitorAbsorption{Is water absorbing properly?}\n    ReduceFlow[Reduce water flow rate]\n    StopFlow[Stop watering process]\n    CleanTools[Clean and store equipment]\nend\n\nExecutionReady --> PositionPlant\nPositionPlant --> ApplyWater\nApplyWater --> AvoidLeaves\nAvoidLeaves --> MonitorAbsorption\nMonitorAbsorption -- No --> ReduceFlow\nReduceFlow --> ApplyWater\nMonitorAbsorption -- Yes --> StopFlow\nStopFlow --> CleanTools\n\nLogSkip[Record skipped watering event]\nCleanTools --> RecordCare\nRecordCare[/Log watering details/]\n\nRecordCare -- Save --> CareLog\nWeatherReview -- Store data --> WeatherDB\nLogSkip -- Update log --> CareLog\n\nRecordCare --> FinalCheck\nFinalCheck{Any signs of plant stress?}\nFinalCheck -- Yes --> ExtraCare\nFinalCheck -- No --> End\n\nExtraCare[[Perform additional plant care routine]]\nExtraCare --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Watering Process])\n    B([ ])\n    C[Review plant care plan and recent notes]\n    D[/Check current time and date/]\n    E{Is it scheduled watering day?}\n    F[Delay watering]\n    G[Proceed with preparation]\n    H[/Inspect weather conditions/]\n    I{Has it rained recently?}\n    J[Skip watering for now]\n    K[Assess soil moisture manually]\n    L{Is soil dry 2 inches deep?}\n    M[Postpone and log observation]\n    N[Identify plant types]\n    O[(Plant Care Database)]\n    P[Retrieve watering requirements]\n    Q[[Calculate Water Volume]]\n    R[Determine required volume]\n    S{Are any plants stressed?}\n    T[Adjust watering quantity]\n    U[Collect watering tools]\n    V[/Check water source availability/]\n    W{Is water source functioning?}\n    X[Fix connection or select backup source]\n    Y[Fill watering can or connect hose]\n    Z[Approach first plant]\n    AA[Water base of plant slowly]\n    AB{Is water pooling on surface?}\n    AC[Reduce flow rate]\n    AD[Allow absorption time]\n    AE[Move to next plant]\n    AF{More plants remaining?}\n    AG[Inspect leaves for splashes]\n    AH[Wipe excess water from foliage]\n    AI[/Record amount of water used/]\n    AJ[(Watering Log Database)]\n    AK[[Update Maintenance Log]]\n    AL[Clean and store equipment]\n    AM([ ])\n    AN([End Watering Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D -->|On schedule| E\n    E -->|No| F\n    E -->|Yes| G\n    F --> AM\n    G --> H\n    H --> I\n    I -->|Yes| J\n    I -->|No| K\n    J --> AM\n    K --> L\n    L -->|No| M\n    L -->|Yes| N\n    M --> AM\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -->|Yes| T\n    S -->|No| U\n    T --> U\n    U --> V\n    V --> W\n    W -->|No| X\n    W -->|Yes| Y\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB -->|Yes| AC\n    AB -->|No| AD\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF -->|Yes| Z\n    AF -->|No| AG\n    AG -->|Excess water found| AH\n    AG -->|No splashes| AI\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM\n    AM --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Watering Process])\nEnd([Watering Complete])\nTransition1([ ])\nTransition2([ ])\n\nWeatherDB[(Weather Records Database)]\nPlantDB[(Plant Care Log Database)]\n\nStart --> Transition1\nTransition1 --> CheckSchedule\nCheckSchedule{Is watering scheduled today?}\nCheckSchedule -- No --> End\nCheckSchedule -- Yes --> ReviewWeather\n\nReviewWeather[/Retrieve weather forecast/]\nReviewWeather --> WeatherDB\nWeatherDB --> AnalyzeRain\nAnalyzeRain{Rain expected soon?}\nAnalyzeRain -- Yes --> DelayWatering\nAnalyzeRain -- No --> InspectPlants\n\nDelayWatering[Postpone watering task]\nDelayWatering --> LogDelay\nLogDelay[[Record postponement reason]]\nLogDelay --> PlantDB\nPlantDB --> End\n\nsubgraph Preparation Phase\nInspectPlants[Inspect overall plant condition]\nCheckSoil{Is soil dry?}\nGatherTools[Collect watering can or hose]\nCheckWaterSource{Water source available?}\nFillCan[Fill watering can]\nAttachHose[Connect hose to tap]\nTestFlow[Open valve and test flow]\nAdjustNozzle[Adjust spray pattern]\nTransitionPrep([ ])\nend\n\nInspectPlants --> CheckSoil\nCheckSoil -- No --> SkipWatering\nCheckSoil -- Yes --> GatherTools\nGatherTools --> CheckWaterSource\nCheckWaterSource -- No --> ResolveSupply\nCheckWaterSource -- Yes --> FillCan\nFillCan --> TestFlow\nTestFlow -- Adequate --> AdjustNozzle\nTestFlow -- Weak --> ResolveSupply\nAdjustNozzle --> TransitionPrep\n\nResolveSupply[Resolve water supply issue]\nResolveSupply --> End\n\nSkipWatering[Skip watering for moist soil]\nSkipWatering --> LogSkip\nLogSkip[[Update plant log]]\nLogSkip --> PlantDB\nPlantDB --> End\n\nsubgraph Watering Execution\nIdentifyZones[Identify plant zones]\nZoneDecision{Multiple zones?}\nSelectZone[Select next zone]\nWaterBase[Water at plant base]\nAvoidLeaves[Keep foliage dry]\nControlAmount{Correct amount applied?}\nReduceFlow[Reduce water flow]\nIncreaseFlow[Increase water flow]\nCheckDrainage{Water draining properly?}\nFixDrainage[Loosen soil to improve drainage]\nTransitionExec([ ])\nend\n\nTransitionPrep --> IdentifyZones\nIdentifyZones --> ZoneDecision\nZoneDecision -- Yes --> SelectZone\nZoneDecision -- No --> WaterBase\nSelectZone --> WaterBase\nWaterBase --> AvoidLeaves\nAvoidLeaves --> ControlAmount\nControlAmount -- Too much --> ReduceFlow\nControlAmount -- Too little --> IncreaseFlow\nControlAmount -- Correct --> CheckDrainage\nReduceFlow --> CheckDrainage\nIncreaseFlow --> CheckDrainage\nCheckDrainage -- No --> FixDrainage\nCheckDrainage -- Yes --> TransitionExec\nFixDrainage --> TransitionExec\n\nsubgraph Post-Watering Tasks\nTurnOff[Turn off water supply]\nDrainHose[Drain remaining water]\nStoreTools[Store equipment properly]\nFinalInspection[Inspect plants after watering]\nUpdateLog[[Log watering details]]\nTransitionPost([ ])\nend\n\nTransitionExec --> TurnOff\nTurnOff --> DrainHose\nDrainHose --> StoreTools\nStoreTools --> FinalInspection\nFinalInspection --> UpdateLog\nUpdateLog --> PlantDB\nPlantDB --> TransitionPost\nTransitionPost --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 48,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

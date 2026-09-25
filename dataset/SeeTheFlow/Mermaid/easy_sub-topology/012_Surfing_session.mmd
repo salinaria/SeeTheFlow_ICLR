@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Start])
+WeatherDB[(WeatherDB)]
+Transition([Transition])
+End([End])
+
+Start --> WeatherDB
+WeatherDB -- Retrieve forecast --> CheckForecast[/CheckForecast/]
+CheckForecast --> GoNoGo{GoNoGo}
+GoNoGo -- No --> End
+GoNoGo -- Yes --> Transition
+
+subgraph Preparation Phase
+    A1[A1]
+    A2[/A2/]
+    A3{A3}
+    A4[A4]
+    A5[[A5]]
+end
+
+Transition --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A5
+
+subgraph Pre-Surf Setup
+    B1[B1]
+    B2{B2}
+    B3[B3]
+    B4[/B4/]
+end
+
+A5 --> B1
+B1 --> B2
+B2 -- Unsafe --> End
+B2 -- Safe --> B3
+B3 --> B4
+
+subgraph Active Surfing
+    C1[C1]
+    C2{C2}
+    C3[C3]
+    C4[C4]
+    C5{C5}
+    C6[C6]
+    C7[/C7/]
+    C8{C8}
+    C9[C9]
+end
+
+B4 --> C1
+C1 --> C2
+C2 -- No --> C3
+C3 --> C2
+C2 -- Yes --> C4
+C4 --> C5
+C5 -- No --> C4
+C5 -- Yes --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C4
+C9 --> C4
+
+C4 -- Energy depleted or time elapsed --> D1
+
+subgraph Post-Surf Wrap-Up
+    D1[D1]
+    D2[/D2/]
+    D3[[D3]]
+end
+
+D1 --> D2
+D2 --> D3
+D3 -- Save metrics --> WeatherDB
+D3 --> End

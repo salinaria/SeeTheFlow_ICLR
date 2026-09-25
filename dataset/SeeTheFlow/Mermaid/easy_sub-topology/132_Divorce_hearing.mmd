@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+CaseDB[(CaseDB)]
+
+Start --> Filing
+
+subgraph Pre-Hearing Preparation
+Filing[/Filing/]
+ClerkReview[ClerkReview]
+Complete{Complete}
+RequestInfo[RequestInfo]
+ScheduleHearing[ScheduleHearing]
+NotifyParties[/NotifyParties/]
+UpdateDB[[UpdateDB]]
+end
+
+Filing --> ClerkReview
+ClerkReview --> Complete
+Complete -- No --> RequestInfo
+RequestInfo --> Filing
+Complete -- Yes --> ScheduleHearing
+ScheduleHearing --> NotifyParties
+NotifyParties --> UpdateDB
+UpdateDB -- Record saved --> CaseDB
+
+subgraph Courtroom Proceedings
+CheckIn[CheckIn]
+CallCase[CallCase]
+Appear{Appear}
+ProceedDefault[ProceedDefault]
+OpeningStatements[OpeningStatements]
+EvidenceReview[[EvidenceReview]]
+WitnessTestimony[WitnessTestimony]
+SettlementCheck{SettlementCheck}
+end
+
+NotifyParties --> CheckIn
+CheckIn --> CallCase
+CallCase --> Appear
+Appear -- No --> ProceedDefault
+Appear -- Yes --> OpeningStatements
+OpeningStatements --> EvidenceReview
+EvidenceReview --> WitnessTestimony
+WitnessTestimony --> SettlementCheck
+
+subgraph Judicial Determination
+Deliberation[Deliberation]
+CustodyDecision[CustodyDecision]
+AssetDivision[AssetDivision]
+IssueRuling[/IssueRuling/]
+RecordJudgment[[RecordJudgment]]
+end
+
+SettlementCheck -- Yes --> IssueRuling
+SettlementCheck -- No --> Deliberation
+ProceedDefault --> Deliberation
+Deliberation --> CustodyDecision
+CustodyDecision --> AssetDivision
+AssetDivision --> IssueRuling
+IssueRuling --> RecordJudgment
+RecordJudgment -- Judgment recorded --> CaseDB
+RecordJudgment --> End
+End --> Empty

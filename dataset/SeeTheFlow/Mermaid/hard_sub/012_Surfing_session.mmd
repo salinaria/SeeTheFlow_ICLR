@@ -1,0 +1,123 @@
+flowchart TD
+
+Start([Surfing Session Begins])
+End([Session Complete])
+Transition1([ ])
+Transition2([ ])
+LogDB[(Surf Log Database)]
+WeatherAPI[/Weather and Tide Report/]
+
+Start --> CheckForecast
+Start --> WeatherAPI
+
+CheckForecast{Are conditions suitable?}
+WeatherAPI --> CheckForecast
+CheckForecast -- No --> Reschedule
+CheckForecast -- Yes --> PrepareGear
+
+Reschedule[Postpone session and notify group]
+Reschedule --> End
+
+subgraph Pre_Session_Preparation [Pre-Session Preparation]
+PrepareGear[Gather board, wetsuit, leash, wax]
+InspectBoard{Board in good condition?}
+RepairBoard[[Repair or replace equipment]]
+PackSupplies[Pack water, sunscreen, towel]
+ApplySunscreen[Apply sunscreen thoroughly]
+Hydrate[Drink water before departure]
+TravelToBeach[Travel to selected beach]
+ArriveBeach([ ])
+CheckSpot[/Observe waves and crowd/]
+EvaluateHazards{Any visible hazards?}
+SelectEntryPoint[Choose safest entry point]
+WarmUp[[Perform mobility and stretching routine]]
+StoreBelongings[Secure personal belongings]
+
+PrepareGear --> InspectBoard
+InspectBoard -- No --> RepairBoard
+InspectBoard -- Yes --> PackSupplies
+RepairBoard --> PackSupplies
+PackSupplies --> ApplySunscreen
+ApplySunscreen --> Hydrate
+Hydrate --> TravelToBeach
+TravelToBeach --> ArriveBeach
+ArriveBeach --> CheckSpot
+CheckSpot --> EvaluateHazards
+EvaluateHazards -- Yes --> SelectEntryPoint
+EvaluateHazards -- No --> SelectEntryPoint
+SelectEntryPoint --> WarmUp
+WarmUp --> StoreBelongings
+end
+
+StoreBelongings --> Transition1
+Transition1 --> EnterWater
+
+subgraph In_Water_Activities [In-Water Activities]
+EnterWater[Enter water with board]
+AttachLeash[Secure leash to ankle]
+PaddleOut[Begin paddling out]
+ReachLineup{Reached lineup?}
+DuckDive[[Perform duck dive or turtle roll]]
+PositionBoard[Position board toward incoming waves]
+ScanHorizon[/Scan horizon for wave sets/]
+WaveComing{Suitable wave approaching?}
+CommitTakeoff[Commit to wave takeoff]
+PopUp[[Execute pop-up maneuver]]
+RideWave[Ride along the wave face]
+MaintainBalance{Maintain balance?}
+AdjustStance[Adjust stance and weight distribution]
+Wipeout[Fall into water safely]
+SurfaceCheck[/Check surroundings after fall/]
+ClearImpactZone[Swim away from impact zone]
+EndRide{Wave finished?}
+ReturnToLineup[Return to lineup position]
+
+EnterWater --> AttachLeash
+AttachLeash --> PaddleOut
+PaddleOut --> ReachLineup
+ReachLineup -- No --> DuckDive
+DuckDive --> PaddleOut
+ReachLineup -- Yes --> PositionBoard
+PositionBoard --> ScanHorizon
+ScanHorizon --> WaveComing
+WaveComing -- No --> ScanHorizon
+WaveComing -- Yes --> CommitTakeoff
+CommitTakeoff --> PopUp
+PopUp --> RideWave
+RideWave --> MaintainBalance
+MaintainBalance -- Yes --> EndRide
+MaintainBalance -- No --> Wipeout
+Wipeout --> SurfaceCheck
+SurfaceCheck --> ClearImpactZone
+ClearImpactZone --> ReturnToLineup
+EndRide -- Yes --> ReturnToLineup
+ReturnToLineup --> ScanHorizon
+end
+
+ScanHorizon --> FatigueCheck
+ReturnToLineup --> FatigueCheck
+
+FatigueCheck{Energy level acceptable?}
+FatigueCheck -- Yes --> ScanHorizon
+FatigueCheck -- No --> ExitWater
+
+subgraph Post_Session [Post-Session Wrap-Up]
+ExitWater[Exit water safely]
+RinseGear[[Rinse board and wetsuit]]
+DryEquipment[Hang equipment to dry]
+HydrateAgain[Rehydrate and rest]
+LogSession[/Record wave count and notes/]
+ReviewPerformance[[Review performance insights]]
+PlanNextSession[Plan improvements for next session]
+
+ExitWater --> RinseGear
+RinseGear --> DryEquipment
+DryEquipment --> HydrateAgain
+HydrateAgain --> LogSession
+LogSession --> ReviewPerformance
+ReviewPerformance --> PlanNextSession
+end
+
+LogSession --> LogDB
+PlanNextSession --> Transition2
+Transition2 --> End

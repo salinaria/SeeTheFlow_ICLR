@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Start"]) --> B["Prepare the Toilet"]
+    B -->|Input: Hot water| C["Pour hot water into toilet bowl"]
+    C --> D["Do not flush toilet"]
+    D --> E["Select the Cleaning Product"]
+    E -->|Input: Toilet-safe cleaning product| F{"Product suitable for toilets?"}
+    F -->|"Yes"| G["Read product label"]
+    F -->|"No"| Z(["End"])
+    G -->|Output: Usage instructions| H{"Product requires protective equipment?"}
+    H -->|"Yes"| I["Use protective equipment"]
+    H -->|"No"| J["Continue without protective equipment"]
+    J --> K{"Product requires immediate flushing?"}
+    I --> K
+    K -->|"Yes"| L["Flush toilet immediately"]
+    K -->|"No"| M["Let product sit for specified time"]
+    L --> Z
+    M --> N["Apply Dishwashing Liquid"]
+    N -->|Input: Dishwashing liquid| O["Pour into overflow pipe"]
+    O -->|Output: Cleaner in overflow pipe| P["Allow Time for Cleaning Agents to Work"]
+    P --> Q["Wait specified time"]
+    Q -->|Output: Deposits dislodging| R["Flush the Toilet"]
+    R --> S["Flush toilet after waiting"]
+    S -->|Output: Clean rim holes & dissolved deposits| Z

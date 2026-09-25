@@ -1,0 +1,151 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+C[(C)]
+D[(D)]
+E([E])
+F([F])
+G[[G]]
+
+A --> E
+E --> H
+Y --> B
+B --> F
+
+%% Registration and Preparation
+subgraph Registration_and_Planning [Registration_and_Planning]
+H[H]
+I{I}
+J[/J/]
+K[/K/]
+L[L]
+M[(M)]
+N[N]
+O[[O]]
+P[P]
+end
+
+H --> I
+I -- No --> J
+J --> K
+K --> M
+M --> L
+I -- Yes --> N
+L --> N
+N --> O
+O --> P
+P --> Q
+
+%% Training Phase
+subgraph Training_and_Conditioning [Training_and_Conditioning]
+Q[Q]
+R[R]
+S[S]
+T[T]
+U[U]
+V{V}
+W[/W/]
+X[(X)]
+Y1[Y1]
+Z[Z]
+AA[/AA/]
+AB[AB]
+AC[AC]
+end
+
+Q --> R
+Q --> S
+Q --> T
+R --> Z
+S --> Z
+T --> Z
+Z --> AA
+AA --> C
+Q --> U
+U --> V
+V -- Yes --> W
+W --> X
+X --> Y1
+Y1 --> Q
+V -- No --> AB
+AB --> AC
+AC --> Q
+
+%% Pre-Race Preparation
+subgraph Pre_Race_Preparation [Pre_Race_Preparation]
+AD[AD]
+AE[AE]
+AF[/AF/]
+AG{AG}
+AH[AH]
+AI[AI]
+AJ[AJ]
+AK[[AK]]
+end
+
+Q --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- No --> AH
+AG -- Yes --> AI
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+
+%% Race Execution
+subgraph Race_Execution [Race_Execution]
+AL[AL]
+AM[/AM/]
+AN{AN}
+AO[AO]
+AP[AP]
+AQ{AQ}
+AR[AR]
+AS[AS]
+AT{AT}
+AU[[AU]]
+AV[AV]
+AW[AW]
+end
+
+AL --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- Wait --> AM
+AO --> AP
+AP --> AQ
+AQ -- No --> AR
+AR --> AS
+AQ -- Yes --> AS
+AS --> AT
+AT -- Yes --> AU
+AU --> G
+AT -- No --> AV
+AV --> AW
+AW --> Y
+
+%% Post-Race Activities
+subgraph Post_Race_Recovery [Post_Race_Recovery]
+Y[Y]
+AZ[/AZ/]
+BA[BA]
+BB[BB]
+BC[BC]
+BD[/BD/]
+BE[BE]
+BF[BF]
+end
+
+Y --> AZ
+AZ --> BA
+BA --> BB
+BB --> BC
+BC --> BD
+BD --> BE
+BE --> BF
+BF --> C
+C --> B

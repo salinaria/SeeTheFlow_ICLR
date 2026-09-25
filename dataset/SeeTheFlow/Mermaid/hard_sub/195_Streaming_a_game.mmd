@@ -1,0 +1,133 @@
+flowchart TD
+
+Start([Start Streaming Session])
+End([Streaming Session Closed])
+Abort([ ])
+UserDB[(User Account Database)]
+StreamDB[(Stream Metadata Store)]
+CDN[(Content Delivery Network)]
+Analytics[(Analytics Warehouse)]
+
+Start --> A1
+A1[Open streaming software]
+A1 --> A2
+A2{User authenticated?}
+A2 -- No --> A3
+A2 -- Yes --> B1
+A3[/Enter login credentials/]
+A3 --> A4
+A4[Validate identity with server]
+A4 -- Success --> B1
+A4 -- Failure --> Abort
+
+subgraph Preparation Phase
+B1[Configure stream settings]
+B2[/Select game capture source/]
+B3[Adjust audio levels]
+B4{Microphone detected?}
+B5[Connect or enable microphone]
+B6[Verify internet bandwidth]
+B7{Bandwidth sufficient?}
+B8[Reduce bitrate and resolution]
+B9[Load overlays and alerts]
+B10[[Run pre-stream checklist]]
+B11[Save configuration profile]
+end
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B6
+B6 --> B7
+B7 -- No --> B8
+B7 -- Yes --> B9
+B8 --> B9
+B9 --> B10
+B10 --> B11
+B11 --> C1
+
+subgraph Platform Integration
+C1[Connect to streaming platform]
+C2[/Request stream key/]
+C3[Authenticate stream key]
+C4{Key valid?}
+C5[Regenerate stream key]
+C6[Update stream title and category]
+C7[/Upload thumbnail image/]
+C8[Enable monetization options]
+C9[[Schedule notification to followers]]
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C4 -- Yes --> C6
+C5 --> C2
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> D1
+
+subgraph Live Streaming Operations
+D1[Go live]
+D2[/Capture gameplay frames/]
+D3[Encode video stream]
+D4[Encode audio stream]
+D5[Transmit stream to platform]
+D6{Connection stable?}
+D7[Display dropped frame warning]
+D8[Monitor live chat]
+D9{Inappropriate message detected?}
+D10[Moderate or ban user]
+D11[Engage with audience commentary]
+D12[Track concurrent viewers]
+D13[[Insert mid-roll advertisement]]
+D14[Adjust bitrate dynamically]
+D15{User chooses to end stream?}
+end
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -->|Upload| CDN
+CDN --> D6
+D6 -- No --> D7
+D6 -- Yes --> D8
+D7 --> D14
+D14 --> D5
+D8 --> D9
+D9 -- Yes --> D10
+D9 -- No --> D11
+D10 --> D11
+D11 --> D12
+D12 -->|Metrics| Analytics
+D12 --> D13
+D13 --> D15
+D15 -- No --> D2
+D15 -- Yes --> E1
+
+subgraph Post-Stream Activities
+E1[Stop live broadcast]
+E2[/Save recording locally/]
+E3[Upload VOD to platform]
+E4[Generate stream highlights]
+E5[Publish replay for viewers]
+E6[Review performance analytics]
+E7[Respond to audience messages]
+end
+
+E1 --> E2
+E2 --> E3
+E3 --> StreamDB
+StreamDB --> E4
+E4 --> E5
+E5 --> E6
+E6 --> E7
+E7 --> End
+
+Start -->|Load profile| UserDB
+UserDB --> A2

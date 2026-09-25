@@ -1,0 +1,135 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+C([C])
+Z([Z])
+DB[(DB)]
+EXT[[EXT]]
+REP[[REP]]
+
+A -->|e| PRE1
+Z -->|e| DB
+
+%% Pre-Match Preparation
+subgraph Pre-Match Preparation
+PRE1[PRE1]
+PRE2[/PRE2/]
+PRE3[PRE3]
+PRE4[PRE4]
+PRE5{PRE5}
+PRE6[PRE6]
+PRE7[PRE7]
+PRE8[PRE8]
+PRE9[/PRE9/]
+PRE10[[PRE10]]
+PRE11[(PRE11)]
+PRE12[PRE12]
+PRE13([PRE13])
+end
+
+PRE1 --> PRE2
+PRE2 -->|e| PRE3
+PRE3 --> PRE4
+PRE4 --> PRE5
+PRE5 -->|e| PRE6
+PRE6 --> PRE4
+PRE5 -->|e| PRE7
+PRE7 --> PRE8
+PRE8 --> PRE9
+PRE9 --> PRE10
+PRE10 -->|e| PRE11
+PRE11 -->|e| PRE12
+PRE12 --> PRE13
+PRE13 --> B
+
+%% Kickoff Phase
+subgraph Kickoff and First Half
+K1[K1]
+K2[K2]
+K3[K3]
+K4{K4}
+K5[K5]
+K6[K6]
+K7{K7}
+K8[K8]
+K9[/K9/]
+K10{K10}
+K11[K11]
+K12[/K12/]
+K13[(K13)]
+K14[K14]
+K15{K15}
+K16([K16])
+end
+
+B --> K1
+K1 --> K2
+K2 --> K3
+K3 --> K4
+K4 -->|e| K5
+K4 -->|e| K5
+K5 --> K6
+K6 --> K7
+K7 -->|e| K8
+K8 --> K9
+K9 --> K6
+K7 -->|e| K10
+K10 -->|e| K11
+K11 --> K12
+K12 --> K13
+K13 -->|e| DB
+K10 -->|e| K14
+K14 --> K6
+K6 --> K15
+K15 -->|e| K16
+K16 --> C
+
+%% Second Half and Closing
+subgraph Second Half and Closing
+S1[S1]
+S2[S2]
+S3{S3}
+S4[S4]
+S5[/S5/]
+S6{S6}
+S7[S7]
+S8{S8}
+S9[S9]
+S10{S10}
+S11[S11]
+S12{S12}
+S13[S13]
+S14[S14]
+S15[/S15/]
+S16[(S16)]
+S17([S17])
+end
+
+C --> S1
+S1 --> S2
+S2 --> S3
+S3 -->|e| S4
+S4 --> S5
+S5 --> DB
+S3 -->|e| S6
+S6 -->|e| S7
+S7 --> S2
+S6 -->|e| S8
+S2 --> S8
+S8 -->|e| S9
+S9 --> S10
+S10 -->|e| S11
+S11 --> S12
+S12 -->|e| S13
+S13 --> S14
+S10 -->|e| S14
+S12 -->|e| S14
+S14 --> S15
+S15 --> S16
+S16 -->|e| DB
+S14 --> S17
+S17 --> REP
+REP --> EXT
+EXT -->|e| Z

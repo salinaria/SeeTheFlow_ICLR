@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+DB[(DB)]
+
+Start --> PregameSetup
+Start --> TicketIO
+
+TicketIO[/TicketIO/] -->|e| CrowdSeated
+TicketIO -->|e| ResolveEntry
+
+ResolveEntry[ResolveEntry] --> CrowdSeated
+CrowdSeated[CrowdSeated] --> Transition
+Transition --> PregameSetup
+
+subgraph PreGame Phase
+    PregameSetup[PregameSetup]
+    Anthem[Anthem]
+    LineupCard[/LineupCard/]
+    UmpireCheck{UmpireCheck}
+    FirstPitchReady[FirstPitchReady]
+    
+    PregameSetup --> Anthem
+    Anthem --> LineupCard
+    LineupCard --> UmpireCheck
+    UmpireCheck -->|e| FirstPitchReady
+    UmpireCheck -->|e| PregameSetup
+end
+
+FirstPitchReady --> PlayBall
+
+subgraph Regulation Play
+    PlayBall[PlayBall]
+    AtBat[AtBat]
+    HitResult{HitResult}
+    PitchSequence[PitchSequence]
+    BaseRunning[BaseRunning]
+    ScoreUpdate[ScoreUpdate]
+    ThirdOut{ThirdOut}
+    SwitchSides[SwitchSides]
+    
+    PlayBall --> AtBat
+    AtBat --> HitResult
+    HitResult -->|e| PitchSequence
+    PitchSequence --> AtBat
+    HitResult -->|e| BaseRunning
+    BaseRunning --> ScoreUpdate
+    ScoreUpdate --> DB
+    ScoreUpdate --> ThirdOut
+    ThirdOut -->|e| AtBat
+    ThirdOut -->|e| SwitchSides
+    SwitchSides --> PlayBall
+end
+
+SwitchSides -->|e| ExtraInningsCheck
+
+subgraph Special Events
+    ExtraInningsCheck{ExtraInningsCheck}
+    ExtraInnings[ExtraInnings]
+    Replay[[Replay]]
+    Challenge{Challenge}
+    
+    ExtraInningsCheck -->|e| ExtraInnings
+    ExtraInningsCheck -->|e| FinalScore
+    ExtraInnings --> PlayBall
+    HitResult -->|e| Challenge
+    Challenge -->|e| Replay
+    Replay --> ScoreUpdate
+end
+
+FinalScore[/FinalScore/]
+FinalScore --> DB
+FinalScore --> End

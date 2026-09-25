@@ -1,0 +1,87 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+WeatherDB[(WeatherDB)]
+RouteDB[(RouteDB)]
+
+subgraph Preparation Phase
+A1[A1]
+A2{A2}
+A3[A3]
+A4[/A4/]
+A5{A5}
+A6[A6]
+A7[[A7]]
+A8[/A8/]
+A9[A9]
+A10{A10}
+A11[A11]
+end
+
+subgraph Gear and Safety Management
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[/B6/]
+B7[[B7]]
+B8{B8}
+end
+
+subgraph Trek Execution
+C1([C1])
+C2[C2]
+C3{C3}
+C4[C4]
+C5[/C5/]
+C6{C6}
+C7[C7]
+C8[C8]
+C9([C9])
+C10[C10]
+end
+
+Start --> A1
+A1 --> A2
+A2 -- Moderate --> A3
+A2 -- Extreme --> A9
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A6
+A5 -- No --> A3
+A6 --> A7
+A7 --> A8
+A9 --> A10
+A10 -- No --> A11
+A10 -- Yes --> B1
+A11 --> A10
+A8 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B5
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- Ready --> C1
+B8 -- Not Ready --> B1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C5
+C5 --> C6
+C6 -- Severe --> C7
+C6 -- Clear --> C8
+C7 --> Abort
+C8 --> C9
+C9 --> C10
+C10 --> End
+
+A4 --> WeatherDB
+A3 --> RouteDB
+C5 --> WeatherDB

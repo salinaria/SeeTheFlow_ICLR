@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+UserDB[(UserDB)]
+SessionDB[(SessionDB)]
+MediaServer[(MediaServer)]
+
+Start --> AuthCheck
+Start -- Request sent --> SessionInit
+
+subgraph Authentication and Setup
+AuthCheck[AuthCheck]
+CredsIO[/CredsIO/]
+AuthDecision{AuthDecision}
+ProfileLoad[ProfileLoad]
+AuthFail[AuthFail]
+
+CredsIO --> AuthCheck
+AuthCheck --> AuthDecision
+AuthDecision -- Yes --> ProfileLoad
+AuthDecision -- No --> AuthFail
+AuthFail --> End
+end
+
+subgraph Session Establishment
+SessionInit[SessionInit]
+GenerateToken[[GenerateToken]]
+StoreSession[StoreSession]
+InviteParticipants[InviteParticipants]
+SessionReady{SessionReady}
+
+ProfileLoad --> SessionInit
+SessionInit --> GenerateToken
+GenerateToken --> StoreSession
+StoreSession --> SessionDB
+StoreSession --> InviteParticipants
+InviteParticipants --> SessionReady
+end
+
+subgraph Media Negotiation and Streaming
+DeviceCheck[DeviceCheck]
+PermissionDecision{PermissionDecision}
+InitMedia[[InitMedia]]
+ExchangeSDP[ExchangeSDP]
+ConnectPeers[ConnectPeers]
+StreamMedia[StreamMedia]
+QualityMonitor[QualityMonitor]
+AdjustQuality[AdjustQuality]
+
+SessionReady -- Yes --> DeviceCheck
+SessionReady -- No --> End
+DeviceCheck --> PermissionDecision
+PermissionDecision -- Yes --> InitMedia
+PermissionDecision -- No --> End
+InitMedia --> ExchangeSDP
+ExchangeSDP --> ConnectPeers
+ConnectPeers --> MediaServer
+ConnectPeers --> StreamMedia
+StreamMedia --> QualityMonitor
+QualityMonitor -- Degradation detected --> AdjustQuality
+AdjustQuality --> StreamMedia
+end
+
+StreamMedia -- User ends call --> TerminateSession
+QualityMonitor -- Critical failure --> TerminateSession
+
+TerminateSession[TerminateSession]
+Cleanup[Cleanup]
+SaveLogs[SaveLogs]
+
+TerminateSession --> Cleanup
+Cleanup --> SaveLogs
+SaveLogs --> UserDB
+SaveLogs --> End
+End --> Empty

@@ -1,0 +1,138 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Transition1([Transition1])
+MainDB[(MainDB)]
+PaymentGateway[(PaymentGateway)]
+NotificationSystem[[NotificationSystem]]
+ArchiveDB[(ArchiveDB)]
+
+Start --> InquiryForm
+Transition1 --> End
+
+%% -------------------- Enrollment Phase --------------------
+subgraph Enrollment Phase
+    InquiryForm[/InquiryForm/]
+    ProvideInfo[ProvideInfo]
+    TrialOffer{TrialOffer}
+    ScheduleTrial[ScheduleTrial]
+    AttendTrial[AttendTrial]
+    TrialFeedback[/TrialFeedback/]
+    EnrollmentDecision{EnrollmentDecision}
+    RegistrationForm[/RegistrationForm/]
+    MedicalCheck{MedicalCheck}
+    CreateProfile[CreateProfile]
+    AssignID[AssignID]
+    StoreData[StoreData]
+end
+
+InquiryForm --> ProvideInfo
+ProvideInfo --> TrialOffer
+TrialOffer -- Yes --> ScheduleTrial
+TrialOffer -- No --> RegistrationForm
+ScheduleTrial --> AttendTrial
+AttendTrial --> TrialFeedback
+TrialFeedback --> EnrollmentDecision
+EnrollmentDecision -- Yes --> RegistrationForm
+EnrollmentDecision -- No --> End
+RegistrationForm --> MedicalCheck
+MedicalCheck -- Approved --> CreateProfile
+MedicalCheck -- Missing --> RegistrationForm
+CreateProfile --> AssignID
+AssignID --> StoreData
+StoreData --> MainDB
+
+%% -------------------- Training Operations --------------------
+subgraph Training Operations
+    OrientationSession[OrientationSession]
+    ExplainEtiquette[ExplainEtiquette]
+    AssignClass{AssignClass}
+    BeginnerClass[BeginnerClass]
+    IntermediateClass[IntermediateClass]
+    AdvancedClass[AdvancedClass]
+    AttendanceCheck[/AttendanceCheck/]
+    WarmUp[WarmUp]
+    TechnicalPractice[TechnicalPractice]
+    SparringSession{SparringSession}
+    ConductSparring[ConductSparring]
+    CoolDown[CoolDown]
+    UpdateProgress[UpdateProgress]
+end
+
+StoreData --> OrientationSession
+OrientationSession --> ExplainEtiquette
+ExplainEtiquette --> AssignClass
+AssignClass -- Beginner --> BeginnerClass
+AssignClass -- Intermediate --> IntermediateClass
+AssignClass -- Advanced --> AdvancedClass
+BeginnerClass --> AttendanceCheck
+IntermediateClass --> AttendanceCheck
+AdvancedClass --> AttendanceCheck
+AttendanceCheck --> WarmUp
+WarmUp --> TechnicalPractice
+TechnicalPractice --> SparringSession
+SparringSession -- Yes --> ConductSparring
+SparringSession -- No --> CoolDown
+ConductSparring --> CoolDown
+CoolDown --> UpdateProgress
+UpdateProgress --> MainDB
+
+%% -------------------- Evaluation and Advancement --------------------
+subgraph Evaluation and Advancement
+    EligibilityCheck{EligibilityCheck}
+    ScheduleExam[ScheduleExam]
+    CollectFees[/CollectFees/]
+    ProcessPayment[[ProcessPayment]]
+    ConductExam[ConductExam]
+    EvaluatePerformance{EvaluatePerformance}
+    AwardBelt[AwardBelt]
+    ProvideFeedback[ProvideFeedback]
+    UpdateRank[UpdateRank]
+end
+
+UpdateProgress --> EligibilityCheck
+EligibilityCheck -- Yes --> ScheduleExam
+EligibilityCheck -- No --> AttendanceCheck
+ScheduleExam --> CollectFees
+CollectFees --> ProcessPayment
+ProcessPayment --> PaymentGateway
+PaymentGateway -- Success --> ConductExam
+PaymentGateway -- Failure --> CollectFees
+ConductExam --> EvaluatePerformance
+EvaluatePerformance -- Pass --> AwardBelt
+EvaluatePerformance -- Fail --> ProvideFeedback
+AwardBelt --> UpdateRank
+ProvideFeedback --> AttendanceCheck
+UpdateRank --> MainDB
+
+%% -------------------- Administration and Retention --------------------
+subgraph Administration and Retention
+    MonthlyBilling[/MonthlyBilling/]
+    SendInvoice[[SendInvoice]]
+    ReceivePayment[/ReceivePayment/]
+    PaymentStatus{PaymentStatus}
+    IssueReceipt[IssueReceipt]
+    FollowUp[FollowUp]
+    SuspensionDecision{SuspensionDecision}
+    Reactivate[Reactivate]
+    ExitProcess[ExitProcess]
+    ArchiveRecords[ArchiveRecords]
+end
+
+MainDB --> MonthlyBilling
+MonthlyBilling --> SendInvoice
+SendInvoice --> NotificationSystem
+NotificationSystem --> ReceivePayment
+ReceivePayment --> PaymentStatus
+PaymentStatus -- Yes --> IssueReceipt
+PaymentStatus -- No --> FollowUp
+FollowUp --> SuspensionDecision
+SuspensionDecision -- Yes --> ExitProcess
+SuspensionDecision -- No --> ReceivePayment
+IssueReceipt --> EligibilityCheck
+ExitProcess --> ArchiveRecords
+ArchiveRecords --> ArchiveDB
+ArchiveRecords --> End
+Reactivate --> AttendanceCheck

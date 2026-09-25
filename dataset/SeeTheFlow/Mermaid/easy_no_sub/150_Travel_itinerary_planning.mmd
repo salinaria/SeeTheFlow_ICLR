@@ -1,0 +1,51 @@
+flowchart TD
+A([Travel Planning Begins])
+B([ ])
+
+C[Clarify travel purpose and expectations]
+D[/Collect traveler preferences/]
+E[Define budget range]
+F{Is destination predefined?}
+G[Research potential destinations]
+H[(Destination Database)]
+I[Select destination]
+J[Check visa and entry requirements]
+K{Visa required?}
+L[Arrange visa documentation]
+M[Book transportation]
+N[/Compare flight and train options/]
+O[(Pricing Database)]
+P[Reserve accommodation]
+Q[[Itinerary Builder]]
+R[Plan daily activities and experiences]
+S{Within budget constraints?}
+T[Adjust itinerary to control costs]
+U[Confirm bookings and payments]
+V[/Send confirmation details to traveler/]
+W([Itinerary Finalized])
+
+A --> B
+B --> C
+C --> D
+D -- Preferences captured --> E
+E --> F
+F -- No --> G
+F -- Yes --> I
+G --> H
+H -- Options retrieved --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> M
+M --> N
+N -- Pricing data --> O
+O --> P
+P --> Q
+Q -- Draft created --> R
+R --> S
+S -- No --> T
+S -- Yes --> U
+T --> Q
+U --> V
+V -- Confirmation sent --> W

@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+NationalDB[(NationalDB)]
+EvidenceDB[(EvidenceDB)]
+CaseArchive[(CaseArchive)]
+
+Start --> Reception
+Start --> EmergencyCheck
+
+EmergencyCheck{EmergencyCheck}
+EmergencyCheck -- Yes --> DispatchUnit
+EmergencyCheck -- No --> Reception
+
+DispatchUnit[DispatchUnit]
+DispatchUnit --> PatrolReport
+
+PatrolReport[/PatrolReport/]
+PatrolReport --> NationalDB
+
+subgraph Intake_and_Registration
+Reception[Reception]
+QueueCheck{QueueCheck}
+WaitArea[WaitArea]
+AssignOfficer[AssignOfficer]
+InitialInterview[InitialInterview]
+CollectID[/CollectID/]
+VerifyIdentity[VerifyIdentity]
+CreateReport[CreateReport]
+GenerateCaseID[GenerateCaseID]
+PrintCopy[PrintCopy]
+EndInterview[EndInterview]
+end
+
+Reception --> QueueCheck
+QueueCheck -- No --> WaitArea
+QueueCheck -- Yes --> AssignOfficer
+WaitArea --> AssignOfficer
+AssignOfficer --> InitialInterview
+InitialInterview --> CollectID
+CollectID --> VerifyIdentity
+VerifyIdentity -- Valid --> CreateReport
+VerifyIdentity -- Invalid --> Empty
+CreateReport --> GenerateCaseID
+GenerateCaseID --> PrintCopy
+PrintCopy --> EndInterview
+
+subgraph Documentation_and_Evidence
+ClassifyCase[ClassifyCase]
+RecordStatement[/RecordStatement/]
+UploadDocuments[UploadDocuments]
+EvidenceCheck{EvidenceCheck}
+LogEvidence[LogEvidence]
+StoreEvidence[StoreEvidence]
+EvidenceReceipt[EvidenceReceipt]
+DigitalBackup[[DigitalBackup]]
+UpdateDatabase[UpdateDatabase]
+end
+
+EndInterview --> ClassifyCase
+ClassifyCase --> RecordStatement
+RecordStatement --> UploadDocuments
+UploadDocuments --> EvidenceCheck
+EvidenceCheck -- Yes --> LogEvidence
+EvidenceCheck -- No --> UpdateDatabase
+LogEvidence --> StoreEvidence
+StoreEvidence --> EvidenceReceipt
+EvidenceReceipt --> EvidenceDB
+UploadDocuments --> DigitalBackup
+DigitalBackup --> UpdateDatabase
+UpdateDatabase --> NationalDB
+
+subgraph Review_and_Approval
+SupervisorReview[SupervisorReview]
+ReportComplete{ReportComplete}
+RequestClarification[RequestClarification]
+AmendReport[AmendReport]
+ApproveReport[ApproveReport]
+ForwardInvestigation[[ForwardInvestigation]]
+NotifyComplainant[/NotifyComplainant/]
+end
+
+NationalDB --> SupervisorReview
+SupervisorReview --> ReportComplete
+ReportComplete -- No --> RequestClarification
+RequestClarification --> AmendReport
+AmendReport --> SupervisorReview
+ReportComplete -- Yes --> ApproveReport
+ApproveReport --> ForwardInvestigation
+ApproveReport --> NotifyComplainant
+
+ForwardInvestigation --> InvestigatorAssign
+InvestigatorAssign[InvestigatorAssign]
+InvestigatorAssign --> CaseArchive
+NotifyComplainant --> CaseArchive
+CaseArchive --> End
+Empty --> End

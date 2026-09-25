@@ -1,0 +1,47 @@
+flowchart TD
+    S([S])
+    E1([E1])
+    A1[A1]
+    R1[R1]
+    C1[/C1/]
+    DB1[(DB1)]
+    V1[V1]
+    D1{D1}
+    S1[S1]
+    P1[P1]
+    A2[A2]
+    A3[A3]
+    D2{D2}
+    C2[C2]
+    H1[H1]
+    W1[W1]
+    D3[/D3/]
+    DB2[(DB2)]
+    C3[C3]
+    F1[/F1/]
+    SR1[[SR1]]
+    E([E])
+
+    S -- Initiate --> E1
+    E1 --> A1
+    A1 -- Announcement Published --> R1
+    R1 --> C1
+    C1 -- Store Data --> DB1
+    DB1 -- Retrieve Records --> V1
+    V1 -- Review Outcome --> D1
+    D1 -- Yes --> S1
+    D1 -- No --> H1
+    S1 --> P1
+    P1 --> A2
+    A2 --> A3
+    A3 --> D2
+    D2 -- Yes --> C2
+    D2 -- No --> W1
+    C2 -- Cleared --> W1
+    H1 -- Issue Resolved --> W1
+    W1 --> D3
+    D3 -- Record Funds --> DB2
+    DB2 --> C3
+    C3 --> F1
+    F1 --> SR1
+    SR1 -- Process Completed --> E

@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Farmers Market Day Begins])
+WeatherCheck{Severe weather forecast?}
+MarketDB[(Market Operations Database)]
+End([Market Day Closed])
+EmptyEnd([ ])
+
+Start --> WeatherCheck
+WeatherCheck -- Yes --> CancelMarket[Announce market cancellation to public]
+WeatherCheck -- No --> OpenPrep[Initiate opening procedures]
+CancelMarket --> MarketDB
+OpenPrep --> MarketDB
+
+subgraph PreMarketPreparation [Pre-Market Preparation]
+PermitsCheck[Verify vendor permits and licenses]
+AssignStalls[Assign stall locations]
+LayoutPlan[/Publish market layout map/]
+SafetyBrief[Conduct safety briefing for staff]
+EquipmentSetup[Set up tents and tables]
+PowerSetup[Install temporary power connections]
+WaterAccess[Provide water access points]
+WasteStations[Place waste and recycling stations]
+SignageSetup[Install directional signage]
+MusicSetup[Arrange live music area]
+TokenBank[[Token and voucher booth setup]]
+Inspection{Health inspection required?}
+HealthInspect[Perform health inspections]
+ApprovalNote[/Record inspection approvals/]
+end
+
+OpenPrep --> PermitsCheck
+PermitsCheck --> AssignStalls
+AssignStalls --> LayoutPlan
+LayoutPlan --> SafetyBrief
+SafetyBrief --> EquipmentSetup
+EquipmentSetup --> PowerSetup
+PowerSetup --> WaterAccess
+WaterAccess --> WasteStations
+WasteStations --> SignageSetup
+SignageSetup --> MusicSetup
+MusicSetup --> TokenBank
+TokenBank --> Inspection
+Inspection -- Yes --> HealthInspect
+Inspection -- No --> ApprovalNote
+HealthInspect --> ApprovalNote
+ApprovalNote --> MarketDB
+
+subgraph VendorOperations [Vendor Operations]
+VendorArrival[Vendor arrival and check-in]
+CheckInDesk[/Scan vendor registration/]
+StallSetup[Set up product displays]
+TempCheck{Cold storage compliant?}
+AdjustStorage[Adjust refrigeration units]
+ReadyStatus[Confirm stall readiness]
+SalesStart[Begin product sales]
+ProcessCash[Handle cash transactions]
+ProcessDigital[Process digital payments]
+ReceiptIssue[/Issue receipts to customers/]
+LowStock{Inventory running low?}
+RestockAction[Restock from backup supply]
+SalesLog[/Update daily sales log/]
+end
+
+ApprovalNote --> VendorArrival
+VendorArrival --> CheckInDesk
+CheckInDesk --> StallSetup
+StallSetup --> TempCheck
+TempCheck -- No --> AdjustStorage
+TempCheck -- Yes --> ReadyStatus
+AdjustStorage --> ReadyStatus
+ReadyStatus --> SalesStart
+SalesStart --> ProcessCash
+SalesStart --> ProcessDigital
+ProcessCash --> ReceiptIssue
+ProcessDigital --> ReceiptIssue
+ReceiptIssue --> LowStock
+LowStock -- Yes --> RestockAction
+LowStock -- No --> SalesLog
+RestockAction --> SalesLog
+SalesLog --> MarketDB
+
+subgraph CustomerExperience [Customer Experience]
+CustomerEntry([Customer enters market])
+InfoBooth[/Provide market information/]
+BrowseStalls[Browse vendor stalls]
+Sampling[Offer product samples]
+PurchaseDecision{Customer ready to buy?}
+TokenPurchase[Purchase market tokens]
+FeedbackForm[/Collect customer feedback/]
+KidsZone[Supervise children's activity area]
+CookingDemo[[Host cooking demonstration]]
+MusicPerformance[Live music performance]
+SeatingArea[Relax in community seating]
+ExitGate([Customer exits market])
+end
+
+MarketDB --> CustomerEntry
+CustomerEntry --> InfoBooth
+InfoBooth --> BrowseStalls
+BrowseStalls --> Sampling
+Sampling --> PurchaseDecision
+PurchaseDecision -- Yes --> TokenPurchase
+PurchaseDecision -- No --> MusicPerformance
+TokenPurchase --> ProcessCash
+TokenPurchase --> ProcessDigital
+MusicPerformance --> SeatingArea
+SeatingArea --> FeedbackForm
+FeedbackForm --> MarketDB
+BrowseStalls --> KidsZone
+KidsZone --> CookingDemo
+CookingDemo --> PurchaseDecision
+SeatingArea --> ExitGate
+ExitGate --> EmptyEnd
+
+SalesLog --> CloseMarket[Initiate market closing process]
+CloseMarket --> Cleanup[Clean common areas]
+Cleanup --> WasteRemoval[Remove waste and recycling]
+WasteRemoval --> FinalReport[/Compile end-of-day report/]
+FinalReport --> MarketDB
+FinalReport --> End
+End --> EmptyEnd

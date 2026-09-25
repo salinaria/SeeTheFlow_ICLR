@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Moving Request Received])
+End([Move Completed Successfully])
+Transition([ ])
+
+ClientDB[(Client Records Database)]
+InventoryDB[(Inventory Log Database)]
+
+Start --> InquiryForm
+InquiryForm[/Client submits moving details/]
+InquiryForm -->|Data saved| ClientDB
+ClientDB --> ReviewRequest
+
+subgraph Planning Phase
+    ReviewRequest[Review move requirements and timeline]
+    SiteSurvey[[Conduct on-site or virtual survey]]
+    VolumeCalc[Calculate estimated volume]
+    SpecialItems{Any fragile or specialty items?}
+    QuotePrep[Prepare cost estimate]
+    SendQuote[/Send quotation to client/]
+end
+
+ReviewRequest --> SiteSurvey
+SiteSurvey --> VolumeCalc
+VolumeCalc --> SpecialItems
+SpecialItems -- Yes --> NoteSpecial[Document special handling needs]
+SpecialItems -- No --> QuotePrep
+NoteSpecial --> QuotePrep
+QuotePrep --> SendQuote
+
+SendQuote -->|Client approves| ScheduleMove
+SendQuote -->|Client declines| End
+
+subgraph Preparation Phase
+    ScheduleMove[Confirm moving date]
+    AssignCrew[Assign crew and vehicle]
+    PackItems[[Pack and label belongings]]
+    UpdateInventory[/Update inventory list/]
+    LoadTruck[Load furniture into truck]
+end
+
+ScheduleMove --> AssignCrew
+AssignCrew --> PackItems
+PackItems --> UpdateInventory
+UpdateInventory -->|Stored| InventoryDB
+InventoryDB --> LoadTruck
+
+subgraph Execution Phase
+    Transport[Transport items to destination]
+    AccessCheck{Any access issues at destination?}
+    ResolveIssue[Resolve access or parking problems]
+    UnloadTruck[Unload items carefully]
+    PlaceFurniture[[Place furniture as directed]]
+    ClientReview[/Client inspects delivered items/]
+end
+
+LoadTruck --> Transition
+Transition --> Transport
+Transport --> AccessCheck
+AccessCheck -- Yes --> ResolveIssue
+ResolveIssue --> UnloadTruck
+AccessCheck -- No --> UnloadTruck
+UnloadTruck --> PlaceFurniture
+PlaceFurniture --> ClientReview
+ClientReview -->|Approved| End
+ClientReview -->|Damage reported| ClaimProcess[Initiate claims process]
+ClaimProcess --> End

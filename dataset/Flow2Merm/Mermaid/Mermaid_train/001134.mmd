@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input N"/]
+    B --> C["Initialize fac to 1"]
+    C --> D{"Is N >= 10?"}
+    D -->|"Yes"| E[/"Output 00"/]
+    E --> F(["End"])
+    D -->|"No"| G["For i from 1 to N"]
+    G --> H["Calculate fac = (fac * i) % 100"]
+    H --> I{"i < N"}
+    I -->|"Yes"| G
+    I -->|"No"| J[/"Output fac"/]
+    J --> F

@@ -1,0 +1,72 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+EndSuccess([EndSuccess])
+EndFail([EndFail])
+AppStoreDB[(AppStoreDB)]
+EmptyNode([EmptyNode])
+
+Start --> OpenStore
+
+%% Subgraph 1: Access and Selection
+subgraph ""
+OpenStore[OpenStore]
+SearchApp[/SearchApp/]
+ViewResults[ViewResults]
+SelectApp[SelectApp]
+CheckReviews[/CheckReviews/]
+DecisionDownload{DecisionDownload}
+end
+
+OpenStore --> SearchApp
+SearchApp -- Query submitted --> ViewResults
+ViewResults --> SelectApp
+SelectApp --> CheckReviews
+CheckReviews --> DecisionDownload
+DecisionDownload -- No --> EndFail
+DecisionDownload -- Yes --> CheckCompatibility
+
+%% Subgraph 2: Validation and Preparation
+subgraph ""
+CheckCompatibility[CheckCompatibility]
+CompatibilityDecision{CompatibilityDecision}
+CheckStorage[CheckStorage]
+StorageDecision{StorageDecision}
+RequestPermissions[/RequestPermissions/]
+PermissionDecision{PermissionDecision}
+end
+
+CheckCompatibility --> CompatibilityDecision
+CompatibilityDecision -- No --> EndFail
+CompatibilityDecision -- Yes --> CheckStorage
+CheckStorage --> StorageDecision
+StorageDecision -- No --> ClearSpace
+StorageDecision -- Yes --> RequestPermissions
+RequestPermissions --> PermissionDecision
+PermissionDecision -- Denied --> EndFail
+PermissionDecision -- Approved --> InitiateDownload
+
+ClearSpace[ClearSpace]
+ClearSpace --> CheckStorage
+
+%% Subgraph 3: Download and Installation
+subgraph ""
+InitiateDownload[[InitiateDownload]]
+DownloadApp[/DownloadApp/]
+VerifyPackage[VerifyPackage]
+IntegrityDecision{IntegrityDecision}
+InstallApp[[InstallApp]]
+ConfigureApp[ConfigureApp]
+end
+
+InitiateDownload --> DownloadApp
+DownloadApp -- Data received --> AppStoreDB
+DownloadApp --> VerifyPackage
+VerifyPackage --> IntegrityDecision
+IntegrityDecision -- Corrupted --> EndFail
+IntegrityDecision -- Valid --> InstallApp
+InstallApp --> ConfigureApp
+ConfigureApp --> EndSuccess
+
+EndSuccess --> EmptyNode

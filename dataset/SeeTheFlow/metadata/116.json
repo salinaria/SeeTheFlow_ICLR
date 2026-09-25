@@ -1,0 +1,72 @@
+{
+  "index": 116,
+  "context": "Childbirth delivery",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Labor Begins])\n    B[/Patient arrival and registration/]\n    C[Initial maternal assessment]\n    D{Active labor?}\n    E[Provide early labor support and discharge guidance]\n    F[Admit to labor and delivery unit]\n    G[(Medical Record Database)]\n    H[Establish IV access and baseline labs]\n    I[/Continuous fetal monitoring data/]\n    J{Fetal distress detected?}\n    K[Continue labor monitoring]\n    L[[Emergency obstetric response]]\n    M{Cervix fully dilated?}\n    N[Encourage pushing efforts]\n    O[Assess descent and rotation]\n    P{Assisted delivery required?}\n    Q[Perform instrumental delivery]\n    R[Spontaneous vaginal birth]\n    S[Cesarean section procedure]\n    T[/Newborn assessment and Apgar scoring/]\n    U[Placenta delivery and uterine contraction management]\n    V[Postpartum stabilization and observation]\n    W([Birth Process Complete])\n    X([ ])\n\n    A --> B\n    B --> C\n    C -->|Assessment complete| D\n    D -->|No| E\n    D -->|Yes| F\n    F --> G\n    F --> H\n    H --> I\n    I --> J\n    J -->|Yes| L\n    J -->|No| K\n    K --> M\n    L -->|Stabilized| S\n    M -->|No| K\n    M -->|Yes| N\n    N --> O\n    O --> P\n    P -->|Yes| Q\n    P -->|No| R\n    Q --> T\n    R --> T\n    S -->|Surgery complete| T\n    T --> U\n    U --> V\n    V -->|Mother and newborn stable| W\n    E --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Onset of Labor])\nB{Emergency condition detected?}\nC[/Maternal vital signs intake/]\nD[(Electronic Health Record)]\nE([Discharge with healthy mother and baby])\nF([ ])\n\nA --> C\nC --> D\nA --> B\nB -- Yes --> ER\nB -- No --> ADM\n\n%% Subgraph 1: Admission and Assessment\nsubgraph Admission_and_Assessment [Admission and Initial Assessment]\nADM[Admit patient to labor unit]\nIDCHECK[Verify identity and consent forms]\nHIST[/Collect medical and obstetric history/]\nEXAM[Perform physical examination]\nMONITOR[[Initiate continuous fetal monitoring]]\nRISK{High-risk pregnancy?}\n\nADM --> IDCHECK\nIDCHECK --> HIST\nHIST --> EXAM\nEXAM --> MONITOR\nMONITOR --> RISK\nRISK -- Yes --> PLAN\nRISK -- No --> LAB1\nend\n\nPLAN[[Activate high-risk protocol]]\nRISK -- Escalate --> PLAN\n\n%% Subgraph 2: Labor Progression\nsubgraph Labor_Progression [Labor Progression Management]\nLAB1[First stage labor]\nDILATE[Assess cervical dilation]\nPAIN[/Provide analgesia options/]\nLAB2[Second stage labor]\nDELIV[Guide vaginal delivery]\nASSIST{Assisted delivery required?}\n\nLAB1 --> DILATE\nDILATE --> PAIN\nPAIN --> LAB2\nLAB2 --> ASSIST\nASSIST -- No --> DELIV\nASSIST -- Yes --> VAC\nend\n\nVAC[[Vacuum or forceps procedure]]\nASSIST -- Intervention --> VAC\n\n%% Subgraph 3: Delivery and Postpartum Care\nsubgraph Delivery_and_Postpartum [Delivery and Immediate Postpartum Care]\nER[[Emergency cesarean section]]\nCSEC[[Perform cesarean delivery]]\nPLAC[Deliver placenta]\nBLEED{Postpartum hemorrhage?}\nSTAB[Stabilize mother]\nNEWBORN[/Newborn assessment and Apgar scoring/]\nBOND[Initiate skin-to-skin contact]\nDOC[Document delivery summary]\n\nDELIV --> PLAC\nVAC --> PLAC\nER --> CSEC\nCSEC --> PLAC\nPLAC --> BLEED\nBLEED -- Yes --> STAB\nBLEED -- No --> NEWBORN\nSTAB --> NEWBORN\nNEWBORN --> BOND\nBOND --> DOC\nDOC --> D\nend\n\nPLAN --> ER\nLAB2 --> ER\nDOC --> E\nE --> F",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 35,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Labor Begins]) \nB[/Mother reports contractions/]\nC[Initial triage assessment]\nD{Active labor confirmed?}\nE[Provide early labor guidance]\nF([ ])\nG[Admit to labor unit]\nH[/Record vital signs/]\nI[(Electronic Health Record)]\nJ[Establish IV access]\nK[Continuous fetal monitoring]\nL{Fetal distress detected?}\nM[Initiate intrauterine resuscitation]\nN{Condition improves?}\nO[Prepare for emergency cesarean]\nP[[Surgical team activation]]\nQ[Transfer to operating room]\nR([Birth via Cesarean])\nS[Support vaginal delivery]\nT{Full cervical dilation?}\nU[Encourage maternal pushing]\nV{Delivery imminent?}\nW[Perform controlled delivery of head]\nX[Check for cord around neck]\nY{Cord complication present?}\nZ[Resolve nuchal cord]\nAA[Deliver shoulders and body]\nAB([Baby Delivered])\nAC[Immediate newborn assessment]\nAD[/APGAR scoring/]\nAE[(Neonatal Record)]\nAF[Placenta delivery]\nAG[Inspect placenta and membranes]\nAH{Postpartum bleeding excessive?}\nAI[Administer uterotonics]\nAJ[[Activate hemorrhage protocol]]\nAK([Mother stabilized])\nAL([End of Delivery Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nF --> B\nD -- Yes --> G\nG --> H\nH --> I\nG --> J\nJ --> K\nK --> L\nL -- Yes --> M\nM --> N\nN -- No --> O\nO --> P\nP --> Q\nQ --> R\nR --> AC\nL -- No --> S\nS --> T\nT -- No --> K\nT -- Yes --> U\nU --> V\nV -- Yes --> W\nW --> X\nX --> Y\nY -- Yes --> Z\nY -- No --> AA\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAB --> AF\nAF --> AG\nAG --> AH\nAH -- Yes --> AI\nAI --> AJ\nAJ --> AK\nAH -- No --> AK\nAK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Labor Begins])\nB{Emergency condition detected?}\nC([Birth Completed])\nD[(Electronic Medical Record)]\nE[/Patient admission details/]\nF([ ])\n\nA -->|Onset of contractions| E\nE --> D\nA --> B\nB -- Yes --> ER\nB -- No --> T1\n\n%% Subgraph 1: Admission and Assessment\nsubgraph Admission and Initial Assessment\nT1[Patient arrives at maternity unit]\nT2[/Collect vital signs and history/]\nT3[Perform physical examination]\nT4{Is labor confirmed?}\nT5[Provide discharge instructions]\nT6[[Initiate Labor Protocol]]\nT7[(Labor Progress Log)]\nend\n\nT1 --> T2\nT2 --> T3\nT3 --> T4\nT4 -- No --> T5\nT4 -- Yes --> T6\nT6 --> T7\nT2 --> D\nT5 --> F\n\n%% Subgraph 2: First Stage Labor Management\nsubgraph First Stage Labor\nL1[Monitor contraction pattern]\nL2[Assess cervical dilation]\nL3{Adequate labor progress?}\nL4[Encourage mobility and hydration]\nL5[/Administer analgesia/]\nL6[[Augmentation Procedure]]\nL7[(Medication Record)]\nend\n\nT6 --> L1\nL1 --> L2\nL2 --> L3\nL3 -- Yes --> L4\nL3 -- No --> L6\nL4 --> L5\nL5 --> L7\nL6 -->|Oxytocin started| L7\nL7 --> D\n\n%% Subgraph 3: Second and Third Stage Delivery\nsubgraph Delivery and Immediate Care\nD1{Fully dilated?}\nD2[Guide maternal pushing efforts]\nD3[Prepare sterile field]\nD4[Deliver baby]\nD5[/Record time of birth/]\nD6[Assess newborn condition]\nD7{Newborn stable?}\nD8[[Neonatal Resuscitation]]\nD9[Deliver placenta]\nD10[Inspect for perineal tears]\nD11[Initiate skin to skin contact]\nend\n\nL2 --> D1\nD1 -- No --> L1\nD1 -- Yes --> D2\nD2 --> D3\nD3 --> D4\nD4 --> D5\nD5 --> D\nD4 --> D6\nD6 --> D7\nD7 -- No --> D8\nD7 -- Yes --> D11\nD8 --> D11\nD4 --> D9\nD9 --> D10\nD11 --> C\n\n%% Emergency Path\nER[Activate obstetric emergency team]\nER -->|Immediate transfer| CS\nCS[[Emergency Cesarean Section]]\nCS --> D5\nCS --> D6\nCS --> C",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 41,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Labor Begins]) \nB[/Patient arrival and registration/]\nC[Initial maternal assessment]\nD{Is this true labor?}\nE[Provide discharge education]\nF([ ])\nG[Admit to labor and delivery unit]\nH[/Collect maternal vital signs/]\nI[/Review prenatal records/]\nJ[Establish IV access]\nK[Draw baseline labs]\nL[(Electronic Health Record)]\nM[[Initiate fetal monitoring]]\nN{Fetal heart rate reassuring?}\nO[Continue routine monitoring]\nP[Initiate intrauterine resuscitation]\nQ{Response adequate?}\nR[Prepare for emergency delivery]\nS[Assess cervical dilation]\nT{Active labor established?}\nU[Encourage ambulation and hydration]\nV[Provide pain management options]\nW{Epidural requested?}\nX[[Administer epidural anesthesia]]\nY[Nonpharmacologic pain relief]\nZ[Monitor labor progression]\nAA{Labor progressing adequately?}\nAB[Augment with oxytocin]\nAC[Reassess contraction pattern]\nAD{Full dilation reached?}\nAE[Begin pushing phase]\nAF{Effective pushing?}\nAG[Provide coaching and position changes]\nAH{Signs of fetal distress?}\nAI[Prepare for operative vaginal delivery]\nAJ[Perform assisted delivery]\nAK[Prepare for cesarean section]\nAL[[Surgical cesarean procedure]]\nAM[Deliver newborn]\nAN[/Record time of birth/]\nAO[Immediate newborn assessment]\nAP{Newborn stable?}\nAQ[[Initiate neonatal resuscitation]]\nAR[(Neonatal Record)]\nAS[Deliver placenta]\nAT{Placenta delivered intact?}\nAU[Manage retained placenta]\nAV[Inspect and repair lacerations]\nAW[Monitor postpartum bleeding]\nAX{Hemorrhage detected?}\nAY[Initiate hemorrhage protocol]\nAZ[[Administer uterotonics]]\nBA[Stabilize mother]\nBB[/Document delivery summary/]\nBC([Postpartum Care])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nD -- Yes --> G\nG --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> P\nP --> Q\nQ -- No improvement --> R\nQ -- Improved --> S\nO --> S\nS --> T\nT -- No --> U\nU --> Z\nT -- Yes --> V\nV --> W\nW -- Yes --> X\nW -- No --> Y\nX --> Z\nY --> Z\nZ --> AA\nAA -- No --> AB\nAB --> AC\nAC --> AD\nAA -- Yes --> AD\nAD -- No --> Z\nAD -- Yes --> AE\nAE --> AF\nAF -- No --> AG\nAG --> AH\nAF -- Yes --> AH\nAH -- Yes --> AI\nAI --> AJ\nAH -- Severe distress --> AK\nAK --> AL\nAJ --> AM\nAL --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP -- No --> AQ\nAQ --> AR\nAP -- Yes --> AR\nAM --> AS\nAS --> AT\nAT -- No --> AU\nAT -- Yes --> AV\nAU --> AV\nAV --> AW\nAW --> AX\nAX -- Yes --> AY\nAY --> AZ\nAZ --> BA\nAX -- No --> BA\nBA --> BB\nBB --> BC",
+      "validation": {
+        "ok": true,
+        "nodes": 55,
+        "edges": 64,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Labor Begins])\nB{Is this a scheduled induction or cesarean?}\nC[/Mother arrives at hospital or birth center/]\nD[(Electronic Medical Record)]\nE([Healthy Mother and Baby])\nF([Transfer to Higher Care])\nG([ ])\n\nA --> B\nB -- Scheduled --> H\nB -- Spontaneous labor --> C\nC --> D\nH --> C\nE --> G\n\n%% Admission and Initial Assessment\nsubgraph Admission and Initial Assessment\nH[Pre-admission preparation]\nI[Register patient and confirm identity]\nJ[/Collect medical history and birth plan/]\nK[Baseline vital signs]\nL[Assess contraction pattern]\nM[Assess fetal heart rate]\nN{Any high risk conditions identified?}\nO[[Notify obstetric provider]]\nP[Establish IV access]\nQ[/Obtain consent forms/]\nR[(Labor and Delivery Log Database)]\nend\n\nC --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> P\nO --> P\nP --> Q\nQ --> R\nR --> D\n\n%% First Stage of Labor\nsubgraph First Stage Labor Management\nS[Monitor labor progression]\nT{Cervical dilation adequate?}\nU[Provide pain management]\nV[/Administer epidural if requested/]\nW[Encourage mobility and positioning]\nX[Continuous fetal monitoring]\nY{Signs of fetal distress?}\nZ[[Initiate intrauterine resuscitation]]\nAA{Labor progressing normally?}\nAB[Augment labor with oxytocin]\nAC[Prepare for possible cesarean]\nend\n\nP --> S\nS --> T\nT -- No --> AB\nT -- Yes --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY -- Yes --> Z\nY -- No --> AA\nZ --> AA\nAA -- No --> AC\nAA -- Yes --> AD\n\n%% Second Stage and Delivery\nsubgraph Second Stage and Birth\nAD[Full cervical dilation]\nAE[Encourage pushing efforts]\nAF{Effective pushing?}\nAG[Provide coaching and support]\nAH[Consider assisted delivery]\nAI[[Vacuum or forceps procedure]]\nAJ{Assisted delivery successful?}\nAK[Prepare operating room]\nAL[Perform cesarean section]\nAM([Baby Delivered])\nend\n\nAD --> AE\nAE --> AF\nAF -- Yes --> AG\nAF -- No --> AH\nAH --> AI\nAI --> AJ\nAJ -- Yes --> AM\nAJ -- No --> AK\nAK --> AL\nAL --> AM\nAC -- Escalation --> AK\n\n%% Third Stage and Immediate Postpartum\nsubgraph Third Stage and Immediate Postpartum Care\nAN[Deliver placenta]\nAO{Placenta delivered intact?}\nAP[Manage retained placenta]\nAQ[Assess postpartum bleeding]\nAR{Postpartum hemorrhage?}\nAS[[Activate hemorrhage protocol]]\nAT[Administer uterotonics]\nAU[/Initiate skin to skin contact/]\nAV[Newborn assessment]\nAW[(Newborn Record Database)]\nAX[Stabilize mother and infant]\nend\n\nAM --> AN\nAN --> AO\nAO -- No --> AP\nAO -- Yes --> AQ\nAP --> AQ\nAQ --> AR\nAR -- Yes --> AS\nAR -- No --> AT\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW\nAW --> D\nAV --> AX\nAX -- Stable --> E\nAR -- Severe bleeding --> F\nY -- Persistent distress --> F",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 59,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

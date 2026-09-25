@@ -1,0 +1,70 @@
+flowchart TD
+
+    Start([Start])
+    End([End])
+    ExitEmpty([ExitEmpty])
+    DB[(DB)]
+
+    Start --> Intake
+
+    subgraph Patient Intake and Preparation
+        Intake[/Intake/]
+        VerifyID[VerifyID]
+        Otoscopy[Otoscopy]
+        Obstruction{Obstruction}
+        ClearEar[ClearEar]
+        Consent[/Consent/]
+    end
+
+    Intake --> VerifyID
+    VerifyID --> Otoscopy
+    Otoscopy --> Obstruction
+    Obstruction -- Yes --> ClearEar
+    Obstruction -- No --> Consent
+    ClearEar --> Consent
+
+    Consent --> BoothSetup
+
+    subgraph Equipment Setup and Calibration
+        BoothSetup[BoothSetup]
+        PositionPatient[PositionPatient]
+        Calibration[[Calibration]]
+        CalibOK{CalibOK}
+        Troubleshoot[Troubleshoot]
+    end
+
+    BoothSetup --> PositionPatient
+    PositionPatient --> Calibration
+    Calibration --> CalibOK
+    CalibOK -- No --> Troubleshoot
+    Troubleshoot --> Calibration
+    CalibOK -- Yes --> PureTone
+
+    subgraph Audiometric Testing
+        PureTone[PureTone]
+        ToneResponse{ToneResponse}
+        RecordThresholds[/RecordThresholds/]
+        SpeechTest[SpeechTest]
+        Tympanometry[Tympanometry]
+        Reliable{Reliable}
+    end
+
+    PureTone --> ToneResponse
+    ToneResponse -- Yes --> RecordThresholds
+    ToneResponse -- No --> PositionPatient
+    RecordThresholds --> SpeechTest
+    SpeechTest --> Tympanometry
+    Tympanometry --> Reliable
+    Reliable -- No --> PureTone
+    Reliable -- Yes --> SaveResults
+
+    SaveResults[/SaveResults/] --> DB
+    DB --> Interpretation[Interpretation]
+    Interpretation --> Diagnosis{Diagnosis}
+
+    Diagnosis -- Yes --> TreatmentPlan[TreatmentPlan]
+    Diagnosis -- No --> PreventiveAdvice[PreventiveAdvice]
+
+    TreatmentPlan --> End
+    PreventiveAdvice --> End
+    End --> ExitEmpty

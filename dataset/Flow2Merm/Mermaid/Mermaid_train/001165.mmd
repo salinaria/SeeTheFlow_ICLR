@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start"]) --> B["Define function lps(str)"]
+    B --> C[/"Receive input string str"/]
+    C --> D["Calculate length of str as n"]
+    D --> E["Initialize 2D list L with zeros"]
+    E --> F["Populate diagonal of L with 1s"]
+    F --> G["Iterate over subsequence lengths 2 to n"]
+    G --> H{"For each length cl?"}
+    H -->|"Yes"| I["Iterate over start index i"]
+    I --> J{"For each index i?"}
+    J -->|"Yes"| K["Calculate end index j"]
+    K --> L{"Check if characters at i and j match and cl is 2"}
+    L -->|"Yes"| M["Set L[i][j] to 2"]
+    M --> J
+    L -->|"No"| N{"Check if characters at i and j match"}
+    N -->|"Yes"| O["Set L[i][j] to L[i+1][j-1] + 2"]
+    O --> J
+    N -->|"No"| P["Set L[i][j] to max(L[i][j-1], L[i+1][j])"]
+    P --> J
+    J -->|"No"| Q["Return L[0][n-1]"]
+    Q --> R(["End"])
+    H -->|"No"| Q

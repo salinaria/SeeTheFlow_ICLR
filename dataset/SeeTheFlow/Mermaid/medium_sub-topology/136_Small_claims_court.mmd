@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+CourtDB[(CourtDB)]
+PaymentDB[(PaymentDB)]
+EnforcementDB[(EnforcementDB)]
+
+Start --> ClaimantInfo
+Start -- Filing intent --> EligibilityCheck
+
+subgraph Pre-Filing and Eligibility
+ClaimantInfo[/ClaimantInfo/]
+EligibilityCheck{EligibilityCheck}
+JurisdictionCheck{JurisdictionCheck}
+LegalAdvice[[LegalAdvice]]
+PrepareEvidence[PrepareEvidence]
+CalculateDamages[CalculateDamages]
+EligibilityFail[EligibilityFail]
+end
+
+ClaimantInfo --> EligibilityCheck
+EligibilityCheck -- Yes --> JurisdictionCheck
+EligibilityCheck -- No --> EligibilityFail
+JurisdictionCheck -- Valid --> PrepareEvidence
+JurisdictionCheck -- Invalid --> EligibilityFail
+PrepareEvidence --> CalculateDamages
+CalculateDamages --> LegalAdvice
+EligibilityFail --> End
+
+subgraph Filing and Service
+CompleteForm[CompleteForm]
+FileClaim[/FileClaim/]
+PayFees[/PayFees/]
+FeeDecision{FeeDecision}
+IssueCaseNumber[IssueCaseNumber]
+RecordCase[(RecordCase)]
+ServeDefendant[ServeDefendant]
+ServiceProof[/ServiceProof/]
+ServiceValid{ServiceValid}
+end
+
+LegalAdvice --> CompleteForm
+CompleteForm --> FileClaim
+FileClaim --> PayFees
+PayFees --> FeeDecision
+FeeDecision -- Yes --> IssueCaseNumber
+FeeDecision -- No --> Void
+IssueCaseNumber --> RecordCase
+RecordCase --> CourtDB
+IssueCaseNumber --> ServeDefendant
+ServeDefendant --> ServiceProof
+ServiceProof --> ServiceValid
+ServiceValid -- Yes --> AwaitResponse
+ServiceValid -- No --> ServeDefendant
+
+subgraph Pre-Hearing and Hearing
+AwaitResponse[AwaitResponse]
+ResponseFiled{ResponseFiled}
+DefaultRequest[DefaultRequest]
+ScheduleHearing[ScheduleHearing]
+NotifyParties[/NotifyParties/]
+MediationOption[[MediationOption]]
+MediationSuccess{MediationSuccess}
+ConductHearing[ConductHearing]
+JudgeDecision{JudgeDecision}
+end
+
+ServiceValid -- Confirmed --> AwaitResponse
+AwaitResponse --> ResponseFiled
+ResponseFiled -- No --> DefaultRequest
+ResponseFiled -- Yes --> ScheduleHearing
+DefaultRequest --> JudgeDecision
+ScheduleHearing --> NotifyParties
+NotifyParties --> MediationOption
+MediationOption --> MediationSuccess
+MediationSuccess -- Yes --> End
+MediationSuccess -- No --> ConductHearing
+ConductHearing --> JudgeDecision
+
+subgraph Post-Judgment and Enforcement
+IssueJudgment[/IssueJudgment/]
+RecordJudgment[(RecordJudgment)]
+PaymentDue[PaymentDue]
+PaymentReceived[/PaymentReceived/]
+PaymentCheck{PaymentCheck}
+EnforcementAction[[EnforcementAction]]
+CloseCase[CloseCase]
+end
+
+JudgeDecision -- Decision rendered --> IssueJudgment
+IssueJudgment --> RecordJudgment
+RecordJudgment --> CourtDB
+IssueJudgment --> PaymentDue
+PaymentDue --> PaymentReceived
+PaymentReceived --> PaymentCheck
+PaymentCheck -- Yes --> CloseCase
+PaymentCheck -- No --> EnforcementAction
+EnforcementAction --> EnforcementDB
+PaymentReceived --> PaymentDB
+CloseCase --> End
+Void --> End

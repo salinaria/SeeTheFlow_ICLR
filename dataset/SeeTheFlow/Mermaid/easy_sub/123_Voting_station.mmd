@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Polling Station Opens])
+End([Polling Station Closes])
+Archive([ ])
+CentralDB[(Central Election Database)]
+
+Start --> Setup
+
+subgraph Pre-Voting Preparation
+    Setup[Initialize voting equipment and materials]
+    StaffBrief[Conduct staff briefing]
+    VerifySupplies{All required supplies available?}
+    RequestSupport[/Request missing materials/]
+    ReadyToOpen[Confirm station readiness]
+
+    Setup --> StaffBrief
+    StaffBrief --> VerifySupplies
+    VerifySupplies -- No --> RequestSupport
+    RequestSupport --> ReadyToOpen
+    VerifySupplies -- Yes --> ReadyToOpen
+end
+
+ReadyToOpen --> OpenDoors[Allow voters to enter]
+
+subgraph Voter Processing
+    CheckIn[/Voter presents identification/]
+    ValidateID{Is voter eligible?}
+    AccessRegistry[(Voter Registry Database)]
+    IssueBallot[Provide ballot and instructions]
+    DenyBallot[Inform voter of ineligibility]
+    LogIssue[[Record incident report]]
+
+    OpenDoors --> CheckIn
+    CheckIn --> ValidateID
+    ValidateID -- Verify --> AccessRegistry
+    AccessRegistry --> ValidateID
+    ValidateID -- Approved --> IssueBallot
+    ValidateID -- Rejected --> DenyBallot
+    DenyBallot --> LogIssue
+end
+
+subgraph Voting and Collection
+    MarkBallot[Mark ballot in private booth]
+    Assistance{Voter requires assistance?}
+    ProvideAssistance[[Assist voter according to policy]]
+    SubmitBallot[/Insert ballot into sealed box/]
+    ConfirmSubmission[Ballot accepted]
+
+    IssueBallot --> MarkBallot
+    MarkBallot --> Assistance
+    Assistance -- Yes --> ProvideAssistance
+    ProvideAssistance --> SubmitBallot
+    Assistance -- No --> SubmitBallot
+    SubmitBallot --> ConfirmSubmission
+end
+
+ConfirmSubmission --> CheckIn
+
+OpenDoors -->|End of voting hours| CloseAccess[Stop admitting voters]
+CloseAccess --> CountBallots[Count and reconcile ballots]
+CountBallots --> ReportResults[/Transmit preliminary results/]
+ReportResults -->|Secure upload| CentralDB
+CentralDB --> End
+End --> Archive

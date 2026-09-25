@@ -1,0 +1,31 @@
+flowchart TD
+    A(["Start"]) --> B["Determine Eligibility"]
+    B --> C{"Candidate at least 21 years old?"}
+    C -->|"Yes"| D["Educational Requirements"]
+    C -->|"No"| Z1(["End: Not eligible due to age"])
+    D --> E{"Has high school diploma or GED?"}
+    E -->|"Yes"| F["Degree Field"]
+    E -->|"No"| Z2[/"Obtain high school diploma or GED"/]
+    F --> G{"Degree in relevant field?"}
+    G -->|"Yes"| H["Advanced Educational Requirements"]
+    G -->|"No"| Z3[/"Consider pursuing relevant degree"/]
+    H --> I{"Seeking employment at federal level?"}
+    I -->|"Yes"| J["Graduate Degree Status"]
+    I -->|"No"| K["Research Training Programs"]
+    J --> L{"Has graduate degree?"}
+    L -->|"Yes"| K
+    L -->|"No"| Z4[/"May need to obtain graduate degree"/]
+    K --> M[/"List of training programs"/] --> N["Parole Officer Examination"]
+    N --> O[/"Candidate takes examination"/] --> P["Background Check"]
+    P --> Q[/"Conduct background check"/] --> R["Physical Examination"]
+    R --> S[/"Candidate undergoes physical exam"/] --> T["Training Program"]
+    T --> U[/"Complete training program"/] --> V["Employment Preparation"]
+    V --> W{"Completed training program?"}
+    W -->|"Yes"| X["State Residency Requirement"]
+    W -->|"No"| Z5[/"Must complete training program"/]
+    X --> Y{"Resident of practice state?"}
+    Y -->|"Yes"| Z["Experience in the Field"]
+    Y -->|"No"| Z6[/"Must establish state residency"/]
+    Z --> AA{"Three years relevant experience?"}
+    AA -->|"Yes"| AB[/"Qualified to work as parole officer"/] --> AC(["End: Process complete"])
+    AA -->|"No"| Z7[/"May need to gain required experience"/]

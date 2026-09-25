@@ -1,0 +1,120 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Client Initiates Contact])
+B[/Online Booking Form/]
+C[(Client Database)]
+D[(Nutrition Knowledge Base)]
+E([ ])
+F([Consultation Closed])
+
+A -->|Request received| B
+B -->|Submit details| C
+F --> E
+
+subgraph Pre-Consultation Preparation
+    P1[Review booking information]
+    P2{Is client profile complete?}
+    P3[/Request missing information/]
+    P4[Confirm appointment schedule]
+    P5[/Send confirmation email/]
+    P6{New client?}
+    P7[Create new client record]
+    P8[Retrieve existing record]
+    P9[(Assessment Records DB)]
+    P10[Prepare intake questionnaire]
+    P11[/Send digital questionnaire/]
+    P12{Questionnaire returned?}
+    P13[Send reminder notification]
+    P14[[Pre-consultation file review]]
+end
+
+B --> P1
+P1 --> P2
+P2 -- No --> P3
+P3 -->|Client responds| P2
+P2 -- Yes --> P4
+P4 --> P5
+P5 --> P6
+P6 -- Yes --> P7
+P6 -- No --> P8
+P7 --> C
+P8 --> C
+C --> P9
+P4 --> P10
+P10 --> P11
+P11 --> P12
+P12 -- No --> P13
+P13 --> P12
+P12 -- Yes --> P14
+
+subgraph Consultation Session
+    C1([Start Consultation])
+    C2[Establish rapport and clarify expectations]
+    C3[Review medical history]
+    C4{Any critical health issues?}
+    C5[/Refer to physician/]
+    C6[Assess dietary habits]
+    C7[Evaluate lifestyle factors]
+    C8[Measure anthropometrics]
+    C9[/Record body metrics/]
+    C10[Identify nutrition goals]
+    C11{Goals realistic?}
+    C12[Adjust goal expectations]
+    C13[[Dietary analysis procedure]]
+    C14[Discuss findings with client]
+end
+
+P14 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 --> F
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> P9
+C7 --> C10
+C10 --> C11
+C11 -- No --> C12
+C12 --> C13
+C11 -- Yes --> C13
+C13 --> D
+D --> C14
+
+subgraph Care Plan Development
+    D1[Design personalized meal plan]
+    D2[Calorie and macro calculation]
+    D3[/Generate meal plan document/]
+    D4{Client dietary restrictions?}
+    D5[Modify plan for restrictions]
+    D6[Create supplementation strategy]
+    D7{Need behavioral support?}
+    D8[Provide habit coaching guidance]
+    D9[[Educational material preparation]]
+    D10[/Deliver final plan to client/]
+    D11{Client approves plan?}
+    D12[Revise nutrition plan]
+    D13[Schedule follow-up session]
+end
+
+C14 --> D1
+D1 --> D2
+D2 --> D3
+D1 --> D4
+D4 -- Yes --> D5
+D4 -- No --> D6
+D5 --> D6
+D6 --> D7
+D7 -- Yes --> D8
+D7 -- No --> D9
+D8 --> D9
+D9 --> D10
+D10 --> D11
+D11 -- No --> D12
+D12 --> D1
+D11 -- Yes --> D13
+D13 -->|Follow-up booked| C
+D13 --> F

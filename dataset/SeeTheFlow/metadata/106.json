@@ -1,0 +1,72 @@
+{
+  "index": 106,
+  "context": "Health checkup",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Health Checkup])\n    B[Patient arrives at the clinic and approaches reception]\n    C[/Collect personal and insurance information/]\n    D[(Patient Records Database)]\n    E[Verify identity]\n    F{Is patient registered?}\n    G[Create new patient profile in the system]\n    H[Retrieve medical history]\n    I[[Conduct preliminary assessment]]\n    J[/Measure vital signs/]\n    K{Are vital signs within normal range?}\n    L[Alert physician for immediate review]\n    M[Doctor performs physical examination]\n    N[/Order laboratory tests/]\n    O[(Laboratory System)]\n    P[[Analyze test results]]\n    Q{Are test results abnormal?}\n    R[Provide medical advice and treatment plan]\n    S[Schedule follow-up appointment]\n    T([End Health Checkup])\n    U([ ])\n\n    A --> B\n    B --> C\n    C -- Store data --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    F -- Yes --> H\n    G --> H\n    H -- History retrieved --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    K -- Yes --> M\n    L --> M\n    M --> N\n    N -- Send samples --> O\n    O --> P\n    P --> Q\n    Q -- Yes --> R\n    Q -- No issues detected --> S\n    R --> S\n    S --> T\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    A([Health Checkup Request])\n    Z([ ])\n    DB[(EMR Database)]\n\n    A --> B[/Patient provides personal and insurance information/]\n    B -- Data captured --> DB\n\n    subgraph Registration and Preparation\n        C[Verify identity and coverage]\n        D{Is insurance valid?}\n        E[Collect consent forms]\n        F[Create visit record]\n        G[/Generate patient ID band/]\n    end\n\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> Z\n    E --> F\n    F -- Record saved --> DB\n    F --> G\n\n    subgraph Clinical Assessment\n        H[Measure vital signs]\n        I[Record medical history]\n        J{Any critical symptoms?}\n        K[Immediate physician review]\n        L[Routine physician consultation]\n        M[[Lab Analysis Module]]\n        N[/Collect blood and urine samples/]\n    end\n\n    G --> H\n    H --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> L\n    K --> M\n    L --> N\n    N --> M\n\n    subgraph Results and Follow Up\n        O[Compile diagnostic findings]\n        P{Abnormal results detected?}\n        Q[Prepare treatment plan]\n        R[Provide preventive advice]\n        S[/Send digital report to patient/]\n    end\n\n    M -- Results ready --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> R\n    Q --> S\n    R --> S\n    S -- Update record --> DB\n    S --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Health Checkup])\nB[/Patient arrives at reception/]\nC[Verify patient identity]\nD{Existing patient record?}\nE[(EHR Database)]\nF[Create new patient profile]\nG[/Collect demographic information/]\nH[Update contact details]\nI[Record vital signs]\nJ[/Capture height, weight, BMI/]\nK[Measure blood pressure]\nL{Vitals within normal range?}\nM[Notify physician about abnormal vitals]\nN[Assign examination room]\nO([ ])\nP[Physician reviews medical history]\nQ[[Clinical Examination Procedure]]\nR[Perform physical examination]\nS{Symptoms require lab tests?}\nT[Order laboratory tests]\nU[[Lab Analysis Module]]\nV[(Laboratory Information System)]\nW[/Collect blood and urine samples/]\nX[Analyze laboratory samples]\nY{Lab results normal?}\nZ[Discuss findings with patient]\nAA[Prescribe medication if required]\nAB[Provide lifestyle recommendations]\nAC[/Generate medical report/]\nAD[(Medical Records Archive)]\nAE{Follow-up required?}\nAF[Schedule follow-up appointment]\nAG([End Health Checkup])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> F\nF --> G\nG --> E\nE --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- No --> M\nL -- Yes --> N\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> Z\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY -- No --> Z\nY -- Yes --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- Yes --> AF\nAE -- No --> AG\nAF --> AG",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 37,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nSTART([Health Checkup Begins])\nEND([Checkup Completed])\nEXIT([ ])\nDB[(Electronic Health Record Database)]\n\nSTART --> REG\n\nsubgraph Registration and Intake\nREG[Patient arrives at clinic reception]\nAPPT[/Verify appointment details/]\nNEWPT{Is patient new?}\nCREATE[Create new patient profile]\nUPDATE[Update existing demographic data]\nCONSENT[/Collect consent forms and signatures/]\nVITALS[Record vital signs]\nQUEUE[Add patient to medical queue]\nend\n\nREG --> APPT\nAPPT --> NEWPT\nNEWPT -- Yes --> CREATE\nNEWPT -- No --> UPDATE\nCREATE --> CONSENT\nUPDATE --> CONSENT\nCONSENT --> VITALS\nVITALS --> QUEUE\nCREATE -- Save --> DB\nUPDATE -- Update --> DB\n\nQUEUE --> TRIAGE\n\nsubgraph Clinical Assessment\nTRIAGE[Initial nursing assessment]\nSYMPTOMS[/Document symptoms and concerns/]\nHISTORY[Review medical history]\nEXAM[Perform physical examination]\nRISK{Any risk factors identified?}\nROUTINE[Proceed with routine evaluation]\nALERT[Flag for priority review]\nORDERLAB[[Order laboratory tests]]\nORDERIMG[[Order imaging studies]]\nend\n\nTRIAGE --> SYMPTOMS\nSYMPTOMS --> HISTORY\nHISTORY --> EXAM\nEXAM --> RISK\nRISK -- No --> ROUTINE\nRISK -- Yes --> ALERT\nALERT --> ORDERLAB\nALERT --> ORDERIMG\nROUTINE --> ORDERLAB\n\nORDERLAB -- Request --> LAB\nORDERIMG -- Request --> IMG\n\nsubgraph Diagnostics and Results\nLAB[Collect blood and urine samples]\nIMG[Perform imaging procedures]\nLABRES[/Analyze laboratory results/]\nIMGRES[/Radiology report generation/]\nABNORMAL{Are results abnormal?}\nNORMAL[Results within normal range]\nCRITICAL[Critical findings detected]\nend\n\nLAB --> LABRES\nIMG --> IMGRES\nLABRES --> ABNORMAL\nIMGRES --> ABNORMAL\nABNORMAL -- No --> NORMAL\nABNORMAL -- Yes --> CRITICAL\nCRITICAL -- Immediate action --> FOLLOW\nNORMAL --> REVIEW\n\nNORMAL -- Store --> DB\nCRITICAL -- Store --> DB\n\nREVIEW[Physician reviews all findings]\nFOLLOW[Initiate follow up care plan]\n\nREVIEW --> COUNSEL\nFOLLOW --> COUNSEL\n\nsubgraph Consultation and Closure\nCOUNSEL[Discuss results with patient]\nADVICE[Provide lifestyle and preventive guidance]\nPRESCRIBE{Medication required?}\nSCRIPT[Issue prescription]\nSCHEDULE[/Schedule follow up appointment/]\nBILLING[Process billing and insurance claims]\nend\n\nCOUNSEL --> ADVICE\nADVICE --> PRESCRIBE\nPRESCRIBE -- Yes --> SCRIPT\nPRESCRIBE -- No --> SCHEDULE\nSCRIPT --> SCHEDULE\nSCHEDULE --> BILLING\nBILLING --> END\nEND --> EXIT",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 43,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Health Checkup]) \nB[/Patient arrives at clinic/]\nC[Reception verifies appointment]\nD{Appointment scheduled?}\nE[/Collect walk-in request/]\nF[Register patient profile]\nG[(Patient Database)]\nH[/Update personal information/]\nI[Confirm insurance details]\nJ{Insurance valid?}\nK[/Request self-payment confirmation/]\nL[Collect co-payment]\nM([ ])\nN[Assign medical record number]\nO[[Retrieve medical history]]\nP[Review previous conditions]\nQ[Measure vital signs]\nR[/Record blood pressure, pulse, temperature/]\nS[(Clinical Records)]\nT{Abnormal vitals detected?}\nU[Notify physician immediately]\nV[Proceed to routine examination]\nW[[Conduct physical examination]]\nX[Assess lifestyle risk factors]\nY[/Order laboratory tests/]\nZ[(Lab System)]\nAA[Collect blood and urine samples]\nAB[[Analyze laboratory samples]]\nAC{Lab results normal?}\nAD[Schedule specialist referral]\nAE[Provide preventive counseling]\nAF[Administer required vaccinations]\nAG[/Perform imaging if required/]\nAH{Imaging required?}\nAI[[Conduct imaging procedure]]\nAJ[(Imaging Archive)]\nAK[Compile comprehensive report]\nAL[/Explain findings to patient/]\nAM{Further treatment needed?}\nAN[Develop treatment plan]\nAO[Prescribe medications]\nAP[(Pharmacy Records)]\nAQ[Schedule follow-up visit]\nAR[/Provide discharge summary/]\nAS([End Health Checkup])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nD -- Yes --> F\nE --> F\nF --> G\nG --> H\nH --> I\nI --> J\nJ -- No --> K\nJ -- Yes --> N\nK --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> V\nU --> W\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAC -- Yes --> AE\nAD --> AG\nAE --> AF\nAF --> AH\nAG --> AH\nAH -- Yes --> AI\nAH -- No --> AK\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM -- Yes --> AN\nAM -- No --> AQ\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Patient Initiates Health Checkup])\nB[/Online or Phone Appointment Request/]\nC{Appointment Available?}\nD([ ])\nE[(Central Health Records Database)]\nF([Checkup Process Completed])\n\nA --> B\nB --> C\nC -- Yes --> G\nC -- No --> D\nD --> B\n\n%% Registration and Intake\nsubgraph Registration and Intake\nG[Confirm appointment details]\nH[/Collect personal and insurance information/]\nI{Insurance Valid?}\nJ[Update patient profile]\nK[(Patient Records DB)]\nL[[Generate Visit ID]]\nM[Provide pre-visit instructions]\nN{Pre-visit forms completed?}\nO[Send digital intake forms]\nP[Verify identity at reception]\nQ[/Capture consent signatures/]\nend\n\nG --> H\nH --> I\nI -- Valid --> J\nI -- Invalid --> O\nO --> N\nN -- Completed --> J\nN -- Pending --> O\nJ --> K\nK --> L\nL --> M\nM --> P\nP --> Q\nQ --> R\n\n%% Clinical Assessment\nsubgraph Clinical Assessment\nR[Assign nurse for triage]\nS[/Measure vital signs/]\nT[Record medical history update]\nU{Any critical symptoms?}\nV[Alert physician immediately]\nW[[Perform Physical Examination]]\nX[/Order laboratory tests/]\nY[/Order imaging studies/]\nZ{Additional specialist needed?}\nAA[[Refer to specialist]]\nAB[Document preliminary findings]\nend\n\nR --> S\nS --> T\nT --> U\nU -- Yes --> V\nU -- No --> W\nV --> W\nW --> X\nW --> Y\nX --> AC\nY --> AC\nW --> Z\nZ -- Yes --> AA\nZ -- No --> AB\nAA --> AB\n\n%% Diagnostics and Review\nsubgraph Diagnostics and Review\nAC[/Collect samples and imaging data/]\nAD[(Laboratory Information System)]\nAE[Analyze test results]\nAF{Abnormal findings detected?}\nAG[Develop treatment plan]\nAH[Recommend preventive care]\nAI[[Prescribe medications]]\nAJ[[Schedule follow-up visit]]\nAK[Explain results to patient]\nAL[/Generate billing information/]\nend\n\nAC --> AD\nAD --> AE\nAE --> AF\nAF -- Yes --> AG\nAF -- No --> AH\nAG --> AI\nAG --> AJ\nAH --> AJ\nAI --> AK\nAJ --> AK\nAK --> AL\nAL --> E\nAB --> E\nE --> F",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 46,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

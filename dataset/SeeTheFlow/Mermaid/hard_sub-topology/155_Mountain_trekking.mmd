@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+WeatherDB[(WeatherDB)]
+PermitDB[(PermitDB)]
+IncidentDB[(IncidentDB)]
+
+Start --> Idea[Idea]
+Idea --> Research[/Research/]
+Research --> WeatherCheck[WeatherCheck]
+WeatherCheck --> WeatherDB
+WeatherDB -->|e| WeatherDecision{WeatherDecision}
+WeatherDecision -- No --> Abort
+WeatherDecision -- Yes --> Fitness[Fitness]
+
+subgraph Planning Phase
+    Fitness --> TrainingPlan[TrainingPlan]
+    TrainingPlan --> Train[[Train]]
+    Train --> GearList[GearList]
+    GearList --> Budget[Budget]
+    Budget --> PermitCheck{PermitCheck}
+    PermitCheck -- Yes --> ApplyPermit[ApplyPermit]
+    ApplyPermit --> PermitDB
+    PermitDB -->|e| PermitStatus{PermitStatus}
+    PermitStatus -- No --> Abort
+    PermitStatus -- Yes --> Insurance[Insurance]
+    PermitCheck -- No --> Insurance
+    Insurance --> TeamSelect[TeamSelect]
+end
+
+TeamSelect --> GoNoGo{GoNoGo}
+GoNoGo -- No --> Abort
+GoNoGo -- Yes --> PrepStart[PrepStart]
+
+subgraph Preparation Phase
+    PrepStart --> GearBuy[GearBuy]
+    GearBuy --> GearCheck{GearCheck}
+    GearCheck -- No --> GearBuy
+    GearCheck -- Yes --> Pack[Pack]
+    Pack --> MedicalKit[MedicalKit]
+    MedicalKit --> FoodPlan[FoodPlan]
+    FoodPlan --> WaterPlan[WaterPlan]
+    WaterPlan --> Transport[Transport]
+    Transport --> Briefing[[Briefing]]
+    Briefing --> EmergencyPlan[EmergencyPlan]
+end
+
+EmergencyPlan --> Depart[/Depart/]
+Depart --> Arrival[Arrival]
+Arrival --> Register[/Register/]
+Register --> RouteConfirm{RouteConfirm}
+RouteConfirm -- No --> AdjustRoute[AdjustRoute]
+RouteConfirm -- Yes --> TrekStart([TrekStart])
+
+subgraph Trek Execution
+    TrekStart --> Pace[Pace]
+    Pace --> Hydrate[Hydrate]
+    Hydrate --> CampDecision{CampDecision}
+    CampDecision -- No --> Pace
+    CampDecision -- Yes --> SetupCamp[SetupCamp]
+    SetupCamp --> Cook[Cook]
+    Cook --> Rest[Rest]
+    Rest --> SummitPush{SummitPush}
+    SummitPush -- No --> Pace
+    SummitPush -- Yes --> SummitClimb[SummitClimb]
+    SummitClimb --> SummitReached{SummitReached}
+    SummitReached -- No --> SafetyCheck[SafetyCheck]
+    SummitReached -- Yes --> Celebrate[Celebrate]
+    Celebrate --> Descend[Descend]
+    SafetyCheck --> Descend
+    Descend --> IncidentCheck{IncidentCheck}
+    IncidentCheck -- Yes --> Report[Report]
+    Report --> IncidentDB
+    IncidentCheck -- No --> BaseReturn[BaseReturn]
+    Report --> BaseReturn
+end
+
+BaseReturn --> Deregister[/Deregister/]
+Deregister --> TransportBack[TransportBack]
+TransportBack --> Review[[Review]]
+Review --> Archive[/Archive/]
+Archive --> End

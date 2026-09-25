@@ -1,0 +1,103 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Patient Initiates Health Checkup])
+B[/Online or Phone Appointment Request/]
+C{Appointment Available?}
+D([ ])
+E[(Central Health Records Database)]
+F([Checkup Process Completed])
+
+A --> B
+B --> C
+C -- Yes --> G
+C -- No --> D
+D --> B
+
+%% Registration and Intake
+subgraph Registration and Intake
+G[Confirm appointment details]
+H[/Collect personal and insurance information/]
+I{Insurance Valid?}
+J[Update patient profile]
+K[(Patient Records DB)]
+L[[Generate Visit ID]]
+M[Provide pre-visit instructions]
+N{Pre-visit forms completed?}
+O[Send digital intake forms]
+P[Verify identity at reception]
+Q[/Capture consent signatures/]
+end
+
+G --> H
+H --> I
+I -- Valid --> J
+I -- Invalid --> O
+O --> N
+N -- Completed --> J
+N -- Pending --> O
+J --> K
+K --> L
+L --> M
+M --> P
+P --> Q
+Q --> R
+
+%% Clinical Assessment
+subgraph Clinical Assessment
+R[Assign nurse for triage]
+S[/Measure vital signs/]
+T[Record medical history update]
+U{Any critical symptoms?}
+V[Alert physician immediately]
+W[[Perform Physical Examination]]
+X[/Order laboratory tests/]
+Y[/Order imaging studies/]
+Z{Additional specialist needed?}
+AA[[Refer to specialist]]
+AB[Document preliminary findings]
+end
+
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+U -- No --> W
+V --> W
+W --> X
+W --> Y
+X --> AC
+Y --> AC
+W --> Z
+Z -- Yes --> AA
+Z -- No --> AB
+AA --> AB
+
+%% Diagnostics and Review
+subgraph Diagnostics and Review
+AC[/Collect samples and imaging data/]
+AD[(Laboratory Information System)]
+AE[Analyze test results]
+AF{Abnormal findings detected?}
+AG[Develop treatment plan]
+AH[Recommend preventive care]
+AI[[Prescribe medications]]
+AJ[[Schedule follow-up visit]]
+AK[Explain results to patient]
+AL[/Generate billing information/]
+end
+
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AG --> AI
+AG --> AJ
+AH --> AJ
+AI --> AK
+AJ --> AK
+AK --> AL
+AL --> E
+AB --> E
+E --> F

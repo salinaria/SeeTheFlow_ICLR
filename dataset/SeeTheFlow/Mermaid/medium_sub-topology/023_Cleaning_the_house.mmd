@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+SuppliesDB[(SuppliesDB)]
+ChecklistDB[(ChecklistDB)]
+
+Start --> SuppliesDB
+SuppliesDB -->|e| CheckSupplies{CheckSupplies}
+CheckSupplies -- No --> BuySupplies[/BuySupplies/]
+BuySupplies --> SuppliesDB
+CheckSupplies -- Yes --> Pause
+Pause --> ReviewPlan[/ReviewPlan/]
+ReviewPlan --> ChecklistDB
+ChecklistDB --> EnterHome[EnterHome]
+
+subgraph Preparation Phase
+PrepDeclutter[PrepDeclutter]
+SortItems[SortItems]
+LaundryLoad[[LaundryLoad]]
+TrashBag[/TrashBag/]
+CheckTools{CheckTools}
+AssembleTools[AssembleTools]
+Ventilate[Ventilate]
+end
+
+EnterHome --> PrepDeclutter
+PrepDeclutter --> SortItems
+SortItems --> LaundryLoad
+LaundryLoad --> TrashBag
+TrashBag --> CheckTools
+CheckTools -- No --> AssembleTools
+AssembleTools --> Ventilate
+CheckTools -- Yes --> Ventilate
+
+subgraph Room Cleaning Phase
+SelectRoom{SelectRoom}
+DustSurfaces[DustSurfaces]
+CleanWindows[CleanWindows]
+VacuumFloor[[VacuumFloor]]
+MopFloor[[MopFloor]]
+InspectRoom{InspectRoom}
+end
+
+Ventilate --> SelectRoom
+SelectRoom -- Living Room --> DustSurfaces
+SelectRoom -- Bedroom --> DustSurfaces
+SelectRoom -- Kitchen --> DustSurfaces
+DustSurfaces --> CleanWindows
+CleanWindows --> VacuumFloor
+VacuumFloor --> MopFloor
+MopFloor --> InspectRoom
+InspectRoom -- No --> DustSurfaces
+InspectRoom -- Yes --> UpdateLog[/UpdateLog/]
+UpdateLog --> ChecklistDB
+InspectRoom -->|e| SelectRoom
+
+subgraph Finishing Phase
+DisposeTrash[DisposeTrash]
+FoldLaundry[FoldLaundry]
+SanitizeTools[[SanitizeTools]]
+FinalCheck{FinalCheck}
+end
+
+SelectRoom -->|e| DisposeTrash
+DisposeTrash --> FoldLaundry
+FoldLaundry --> SanitizeTools
+SanitizeTools --> FinalCheck
+FinalCheck -- No --> SelectRoom
+FinalCheck -- Yes --> End

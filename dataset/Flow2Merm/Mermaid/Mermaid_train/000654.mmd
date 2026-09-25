@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start"]) --> B[/"INPUT the number 'n'"/]
+    B --> C{"Is 'n' less than 10?"}
+    C -->|Yes| D[/"Return False"/]
+    D --> Z(["End"])
+    C -->|No| E["Initialize 'prodOdd' and 'prodEven' to 1"]
+    E --> F{"Is 'n' greater than 0?"}
+    F -->|No| K{"Is 'prodOdd' equal to 'prodEven'?"}
+    K -->|Yes| L[/"Return True"/]
+    L --> Z
+    K -->|No| M[/"Return False"/]
+    M --> Z
+    F -->|Yes| G["Calculate the last digit 'digit' of 'n'"]
+    G --> H["'prodOdd' *= 'digit'"]
+    H --> I["'n' = 'n' // 10"]
+    I --> J{"Is 'n' equal to 0?"}
+    J -->|Yes| F
+    J -->|No| N["Calculate the new last digit 'digit' of 'n'"]
+    N --> O["'prodEven' *= 'digit'"]
+    O --> P["'n' = 'n' // 10"]
+    P --> F

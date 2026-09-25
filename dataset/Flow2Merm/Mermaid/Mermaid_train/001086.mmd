@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept array 'arr' and its size 'n'"/]
+    B --> C["Initialize 'ans' to 0"]
+    C --> D{"i < n-1"}
+    D -->|"Yes"| E["Set i to 0"]
+    E --> F{"j < n"}
+    F -->|"Yes"| G["Set j to i+1"]
+    G --> H["Calculate XOR of arr[i] and arr[j]"]
+    H --> I["Add result to 'ans'"]
+    I --> J["Increment j"]
+    J --> F
+    F -->|"No"| K["Increment i"]
+    K --> D
+    D -->|"No"| L[/"Output 'ans'"/]
+    L --> M(["End"])

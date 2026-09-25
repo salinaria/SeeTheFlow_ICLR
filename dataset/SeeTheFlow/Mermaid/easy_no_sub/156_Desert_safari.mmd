@@ -1,0 +1,48 @@
+flowchart TD
+A([Start])
+B[/Receive safari inquiry from customer/]
+C[(CRM Database)]
+D{Is preferred date available?}
+E[/Send tailored safari offer/]
+F[Create provisional booking record]
+G[/Collect deposit payment/]
+H{Payment received successfully?}
+I[Confirm reservation and lock inventory]
+J[/Issue e-ticket and itinerary details/]
+K[[Prepare vehicles and assign drivers]]
+L[Conduct safety briefing for guests]
+M[Pick up guests from agreed location]
+N{Are weather and desert conditions safe?}
+O[Activate alternative safe route plan]
+P[Perform dune bashing experience]
+Q[Host camp activities and entertainment]
+R[Serve dinner and refreshments]
+S[/Collect customer feedback/]
+T[(Operations Archive)]
+U([End])
+V([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No availability --> V
+V --> U
+E --> F
+F --> G
+G --> H
+H -- Payment confirmed --> I
+H -- Payment failed --> G
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Safe conditions --> P
+N -- Unsafe conditions --> O
+O --> Q
+P --> Q
+Q --> R
+R --> S
+S -- Store feedback --> T
+T --> U

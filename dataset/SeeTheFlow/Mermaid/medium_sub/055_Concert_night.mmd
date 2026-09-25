@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Stadium Gates Open])
+End([Concert Night Closed])
+Transition1([ ])
+Transition2([ ])
+CentralDB[(Event Management Database)]
+TicketDB[(Ticketing Database)]
+SecurityLog[(Security Log Repository)]
+
+Start --> Transition1
+Transition1 --> A1
+End --> Transition2
+
+subgraph PreEvent_Preparation [Pre-Event Preparation]
+A1[Load production schedule and staffing plan]
+A2[/Import ticket sales data/]
+A3[[Coordinate with production crew]]
+A4[Inspect stage, lighting, and sound systems]
+A5{All equipment functional?}
+A6[Resolve technical issues immediately]
+A7[Approve venue readiness]
+A8[/Distribute final event brief to teams/]
+A9[[Artist arrival coordination]]
+A10{Artist arrived on time?}
+A11[Adjust performance timeline]
+end
+
+subgraph Guest_Arrival_and_Entry [Guest Arrival and Entry]
+B1[Open parking areas and access roads]
+B2[/Scan digital and printed tickets/]
+B3{Valid ticket?}
+B4[Grant wristband and entry access]
+B5[Redirect guest to support desk]
+B6[[Handle ticket exceptions]]
+B7[Conduct security screening]
+B8{Security issue detected?}
+B9[Escalate to security supervisor]
+B10[Allow guest into main concourse]
+B11[/Log attendance in system/]
+end
+
+subgraph Live_Event_Operations [Live Event Operations]
+C1[House lights dim and intro music starts]
+C2[[Launch opening act]]
+C3[Monitor crowd engagement and safety]
+C4{Medical incident reported?}
+C5[Dispatch medical response team]
+C6[Headline performance begins]
+C7[/Adjust audio and lighting in real time/]
+C8{Weather disruption?}
+C9[Activate contingency plan]
+C10[Encore performance]
+C11[Announce event conclusion]
+end
+
+A1 --> A2
+A2 -->|Sync data| TicketDB
+TicketDB --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A4
+A5 -- Yes --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- No --> A11
+A10 -- Yes --> B1
+A11 -->|Updated schedule| B1
+
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B5
+B5 --> B6
+B6 -->|Resolved| B4
+B4 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 -->|Cleared| B10
+B10 --> B11
+B11 -->|Store attendance| CentralDB
+CentralDB --> C1
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 -->|Incident logged| SecurityLog
+SecurityLog --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C10
+C9 --> C10
+C10 --> C11
+C11 -->|Crowd exits venue| End

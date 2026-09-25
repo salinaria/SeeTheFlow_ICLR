@@ -1,0 +1,101 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Babysitting Request Received])
+End([Service Closed])
+Archive[(Babysitting Records Database)]
+PaymentDB[(Payment Records)]
+Transition1([ ])
+Transition2([ ])
+
+Start --> Transition1
+Transition1 --> Inquiry[/Parent submits date, time, and child details/]
+Inquiry -- Store request --> Archive
+
+%% Planning Phase
+subgraph Planning Phase
+    A1[Review child information and special needs]
+    A2{Is babysitter available?}
+    A3[Confirm availability]
+    A4[Propose alternative schedule]
+    A5[/Send confirmation message to parent/]
+    A6[/Receive parental approval/]
+    A7{Approved?}
+end
+
+Inquiry --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A4
+A3 --> A5
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- Yes --> Transition2
+A7 -- No --> End
+
+%% Preparation Phase
+subgraph Preparation Phase
+    B1[Prepare activity plan based on child's age]
+    B2[Pack necessary supplies and emergency contacts]
+    B3[[Review safety guidelines]]
+    B4[/Travel to child's home/]
+    B5{Arrived on time?}
+    B6[Notify parent about delay]
+    B7[Start babysitting session]
+end
+
+Transition2 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B7
+B5 -- No --> B6
+B6 --> B7
+
+%% Active Babysitting Phase
+subgraph Active Care Phase
+    C1[Engage child in planned activities]
+    C2[/Prepare snacks or meals as instructed/]
+    C3{Any behavioral issues?}
+    C4[Apply positive guidance techniques]
+    C5{Emergency situation?}
+    C6[[Call emergency services]]
+    C7[/Inform parents immediately/]
+    C8[Follow bedtime routine if required]
+    C9[Document key events and observations]
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C8
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> C8
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- Log details --> Archive
+
+%% Closing Phase
+subgraph Closing and Payment
+    D1[/Provide summary report to parents/]
+    D2{Payment method}
+    D3[/Receive cash payment/]
+    D4[/Process digital payment/]
+    D5[[Issue receipt]]
+    D6[Confirm next booking if needed]
+end
+
+C9 --> D1
+D1 --> D2
+D2 -- Cash --> D3
+D2 -- Digital --> D4
+D3 --> D5
+D4 --> D5
+D5 -- Record transaction --> PaymentDB
+D5 --> D6
+D6 --> End

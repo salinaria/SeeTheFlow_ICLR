@@ -1,0 +1,94 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start Souvenir Shopping])
+END([End Experience])
+EXIT([ ])
+DB1[(Inventory Database)]
+DB2[(Customer Preferences DB)]
+PAYMENT_SYS[[Payment Gateway]]
+SHIPPING_SYS[[Shipping Service API]]
+
+START --> BROWSE_TRIGGER
+BROWSE_TRIGGER[Enter shop or open online store] --> NEED_DECISION
+NEED_DECISION{Looking for specific item?}
+NEED_DECISION -- Yes --> SEARCH
+NEED_DECISION -- No --> EXPLORE
+
+%% Research and Selection Phase
+subgraph Research and Selection
+SEARCH[Search souvenirs by keyword]
+EXPLORE[Browse themed collections]
+FILTER[/Apply filters: price, category, location/]
+VIEW_ITEM[View product details]
+CHECK_STOCK{Item in stock?}
+COMPARE[Compare options]
+READ_REVIEWS[/Read customer reviews/]
+SAVE_WISHLIST[Save to wishlist]
+DB_LOOKUP[[Retrieve item data]]
+end
+
+SEARCH --> FILTER
+EXPLORE --> FILTER
+FILTER --> VIEW_ITEM
+VIEW_ITEM --> DB_LOOKUP
+DB_LOOKUP --> DB1
+DB_LOOKUP --> CHECK_STOCK
+CHECK_STOCK -- No --> EXPLORE
+CHECK_STOCK -- Yes --> COMPARE
+COMPARE --> READ_REVIEWS
+READ_REVIEWS --> SAVE_WISHLIST
+SAVE_WISHLIST --> CART_DECISION
+
+%% Cart and Customization Phase
+subgraph Cart and Customization
+CART_DECISION{Add item to cart?}
+ADD_CART[Add to cart]
+CUSTOMIZE{Customization required?}
+ENGRAVE[/Enter custom text or options/]
+UPDATE_PRICE[Recalculate total price]
+VIEW_CART[Review cart summary]
+REMOVE_ITEM[Remove unwanted items]
+CONTINUE_SHOP{Continue shopping?}
+end
+
+CART_DECISION -- Yes --> ADD_CART
+CART_DECISION -- No --> EXPLORE
+ADD_CART --> CUSTOMIZE
+CUSTOMIZE -- Yes --> ENGRAVE
+CUSTOMIZE -- No --> VIEW_CART
+ENGRAVE --> UPDATE_PRICE
+UPDATE_PRICE --> VIEW_CART
+VIEW_CART --> REMOVE_ITEM
+REMOVE_ITEM --> VIEW_CART
+VIEW_CART --> CONTINUE_SHOP
+CONTINUE_SHOP -- Yes --> EXPLORE
+CONTINUE_SHOP -- No --> CHECKOUT
+
+%% Checkout and Fulfillment Phase
+subgraph Checkout and Fulfillment
+CHECKOUT[Proceed to checkout]
+ENTER_INFO[/Enter shipping and contact details/]
+VALIDATE_INFO{Information valid?}
+SELECT_PAYMENT[/Choose payment method/]
+PROCESS_PAYMENT[Process transaction]
+PAYMENT_STATUS{Payment successful?}
+GENERATE_RECEIPT[[Generate receipt]]
+ARRANGE_SHIPPING[Arrange packaging and shipment]
+SEND_CONFIRM[/Send confirmation email/]
+end
+
+CHECKOUT --> ENTER_INFO
+ENTER_INFO --> VALIDATE_INFO
+VALIDATE_INFO -- No --> ENTER_INFO
+VALIDATE_INFO -- Yes --> SELECT_PAYMENT
+SELECT_PAYMENT --> PROCESS_PAYMENT
+PROCESS_PAYMENT --> PAYMENT_SYS
+PROCESS_PAYMENT --> PAYMENT_STATUS
+PAYMENT_STATUS -- Failed --> SELECT_PAYMENT
+PAYMENT_STATUS -- Success --> GENERATE_RECEIPT
+GENERATE_RECEIPT --> ARRANGE_SHIPPING
+ARRANGE_SHIPPING --> SHIPPING_SYS
+ARRANGE_SHIPPING --> SEND_CONFIRM
+SEND_CONFIRM --> END
+END --> EXIT

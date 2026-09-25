@@ -1,0 +1,87 @@
+flowchart TD
+    Start([Start])
+    ClientRequest[/ClientRequest/]
+    ChannelDecision{ChannelDecision}
+    PhoneBooking[PhoneBooking]
+    OnlineBooking[OnlineBooking]
+    WalkIn[WalkIn]
+    CaptureDetails[/CaptureDetails/]
+    CheckExistingClient{CheckExistingClient}
+    RetrieveProfile[RetrieveProfile]
+    NewClientForm[NewClientForm]
+    SaveClientDB[(SaveClientDB)]
+    ServiceSelection[/ServiceSelection/]
+    ConsultNeeded{ConsultNeeded}
+    ScheduleConsult[ScheduleConsult]
+    StylistAvailabilityCheck[[StylistAvailabilityCheck]] 
+    AvailableDecision{AvailableDecision}
+    OfferAlternatives[OfferAlternatives]
+    ClientAcceptAlt{ClientAcceptAlt}
+    CreateAppointment[CreateAppointment]
+    UpdateCalendarDB[(UpdateCalendarDB)]
+    SendConfirmation[/SendConfirmation/]
+    ReminderScheduler[[ReminderScheduler]]
+    ReminderSent[/ReminderSent/]
+    ClientArrives([ClientArrives])
+    CheckIn[CheckIn]
+    DelayDecision{DelayDecision}
+    NotifyStylist[NotifyStylist]
+    PerformService[[PerformService]]
+    AdditionalServiceDecision{AdditionalServiceDecision}
+    AddService[AddService]
+    ProcessPayment[ProcessPayment]
+    PaymentMethodDecision{PaymentMethodDecision}
+    RecordPaymentDB[(RecordPaymentDB)]
+    ProvideReceipt[/ProvideReceipt/]
+    RebookDecision{RebookDecision}
+    ScheduleNext[ScheduleNext]
+    End([End])
+    EmptyEnd([EmptyEnd])
+
+    Start --> ClientRequest
+    ClientRequest --> ChannelDecision
+    ChannelDecision -- Phone --> PhoneBooking
+    ChannelDecision -- Online --> OnlineBooking
+    ChannelDecision -- Walk-in --> WalkIn
+    PhoneBooking --> CaptureDetails
+    OnlineBooking --> CaptureDetails
+    WalkIn --> CaptureDetails
+    CaptureDetails --> CheckExistingClient
+    CheckExistingClient -- Yes --> RetrieveProfile
+    CheckExistingClient -- No --> NewClientForm
+    NewClientForm --> SaveClientDB
+    RetrieveProfile --> ServiceSelection
+    SaveClientDB --> ServiceSelection
+    ServiceSelection --> ConsultNeeded
+    ConsultNeeded -- Yes --> ScheduleConsult
+    ConsultNeeded -- No --> StylistAvailabilityCheck
+    ScheduleConsult --> StylistAvailabilityCheck
+    StylistAvailabilityCheck --> AvailableDecision
+    AvailableDecision -- Yes --> CreateAppointment
+    AvailableDecision -- No --> OfferAlternatives
+    OfferAlternatives --> ClientAcceptAlt
+    ClientAcceptAlt -- Accepted --> CreateAppointment
+    ClientAcceptAlt -- Declined --> EmptyEnd
+    CreateAppointment --> UpdateCalendarDB
+    UpdateCalendarDB --> SendConfirmation
+    SendConfirmation --> ReminderScheduler
+    ReminderScheduler --> ReminderSent
+    ReminderSent --> ClientArrives
+    ClientArrives --> CheckIn
+    CheckIn --> DelayDecision
+    DelayDecision -- Yes --> NotifyStylist
+    DelayDecision -- No --> PerformService
+    NotifyStylist --> PerformService
+    PerformService --> AdditionalServiceDecision
+    AdditionalServiceDecision -- Yes --> AddService
+    AdditionalServiceDecision -- No --> ProcessPayment
+    AddService --> ProcessPayment
+    ProcessPayment --> PaymentMethodDecision
+    PaymentMethodDecision -- Card --> RecordPaymentDB
+    PaymentMethodDecision -- Cash --> RecordPaymentDB
+    RecordPaymentDB --> ProvideReceipt
+    ProvideReceipt --> RebookDecision
+    RebookDecision -- Yes --> ScheduleNext
+    RebookDecision -- No --> End
+    ScheduleNext --> UpdateCalendarDB
+    UpdateCalendarDB --> End

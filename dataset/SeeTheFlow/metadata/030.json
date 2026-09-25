@@ -1,0 +1,72 @@
+{
+  "index": 30,
+  "context": "Family dinner",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Family Dinner Begins])\n    B([ ])\n    C[Discuss menu preferences and expectations]\n    D{Any dietary restrictions?}\n    E[Adjust recipes to meet dietary needs]\n    F[Menu finalized]\n    G[/Create shopping list/]\n    H[(Pantry Inventory)]\n    I[Check pantry stock levels]\n    J{Enough supplies available?}\n    K[Purchase missing groceries]\n    L[Store groceries properly]\n    M[[Prepare ingredients subroutine]] \n    N[Cook the planned dishes]\n    O[Set the dining table]\n    P{All guests arrived?}\n    Q[Serve dinner to everyone]\n    R[/Collect feedback and reactions/]\n    S[(Family Feedback Log)]\n    T[Clean kitchen and dining area]\n    U([ ])\n    V([Dinner Concludes])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    E --> F\n    F --> G\n    G --> I\n    I --> H\n    H --> J\n    J -- No --> K\n    J -- Yes --> M\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    P -- Waiting --> P\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Family Dinner Planned])\nCalendar[(Shared Family Calendar)]\nEnd([Dinner Concluded])\nTransition([ ])\n\nStart --> Calendar\nCalendar -->|Reminder Triggered| GuestConfirm[/Collect RSVPs/]\nGuestConfirm -->|Responses Received| Headcount{All guests confirmed?}\nHeadcount -->|No| FollowUp[Send follow-up messages]\nFollowUp --> Headcount\nHeadcount -->|Yes| Transition\n\nsubgraph Planning and Preparation\n    MenuPlan[Design the dinner menu]\n    DietaryCheck{Any dietary restrictions?}\n    AdjustMenu[Adapt dishes for preferences]\n    ShoppingList[[Generate shopping list]]\n    BudgetCheck{Within budget?}\n    ReviseMenu[Revise menu selection]\n    StoreVisit[/Purchase ingredients/]\n    ReceiptDB[(Expense Tracker)]\nend\n\nTransition --> MenuPlan\nMenuPlan --> DietaryCheck\nDietaryCheck -->|Yes| AdjustMenu\nDietaryCheck -->|No| ShoppingList\nAdjustMenu --> ShoppingList\nShoppingList --> BudgetCheck\nBudgetCheck -->|No| ReviseMenu\nReviseMenu --> ShoppingList\nBudgetCheck -->|Yes| StoreVisit\nStoreVisit -->|Expenses Logged| ReceiptDB\n\nsubgraph Cooking and Setup\n    PrepIngredients[Prepare ingredients]\n    CookMeal[[Cook dishes]]\n    TasteCheck{Taste acceptable?}\n    AdjustSeasoning[Adjust seasoning]\n    SetTable[Arrange table setting]\n    Ambience[/Play music and light candles/]\nend\n\nReceiptDB --> PrepIngredients\nPrepIngredients --> CookMeal\nCookMeal --> TasteCheck\nTasteCheck -->|No| AdjustSeasoning\nAdjustSeasoning --> CookMeal\nTasteCheck -->|Yes| SetTable\nSetTable --> Ambience\n\nsubgraph Dinner and Closure\n    WelcomeGuests[Welcome family members]\n    ServeFood[Serve the meal]\n    EnjoyConversation[Share stories and updates]\n    DessertDecision{Serve dessert?}\n    ServeDessert[Bring out dessert]\n    CleanUp[[Clean kitchen and dining area]]\n    Leftovers[/Store leftovers/]\nend\n\nAmbience --> WelcomeGuests\nWelcomeGuests --> ServeFood\nServeFood --> EnjoyConversation\nEnjoyConversation --> DessertDecision\nDessertDecision -->|Yes| ServeDessert\nDessertDecision -->|No| CleanUp\nServeDessert --> CleanUp\nCleanUp --> Leftovers\nLeftovers -->|Evening Complete| End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 32,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Family Dinner Planning Begins])\n    B([ ])\n    C{Is the date suitable for most members?}\n    D[Confirm a convenient date and time]\n    E[/Send invitations to family members/]\n    F[(RSVP Tracker)]\n    G{Have most guests confirmed attendance?}\n    H[Follow up with unresponsive guests]\n    I[[Develop Menu Plan]]\n    J{Are there dietary restrictions to consider?}\n    K[Update menu to accommodate restrictions]\n    L[/Create detailed shopping list/]\n    M[(Pantry Inventory)]\n    N{Are essential ingredients available?}\n    O[Purchase missing groceries]\n    P[Store and organize groceries properly]\n    Q[Prepare kitchen and dining area]\n    R[[Assign Cooking and Hosting Tasks]]\n    S[Set the dining table neatly]\n    T[Cook the planned meal]\n    U{Does the meal meet taste expectations?}\n    V[Adjust seasoning and texture as needed]\n    W([ ])\n    X[Welcome guests warmly upon arrival]\n    Y[/Serve welcome drinks and appetizers/]\n    Z{Have all expected guests arrived?}\n    AA[Invite everyone to take their seats]\n    AB[Engage in meaningful dinner conversation]\n    AC[/Capture photos to preserve memories/]\n    AD{Is there any conflict or tension?}\n    AE[[Facilitate respectful conflict resolution]]\n    AF[Prepare and serve dessert]\n    AG([Family Dinner Concludes])\n\n    A --> B\n    B --> C\n    C -- Yes --> D\n    C -- No --> D\n    D --> E\n    E -- Invitations sent --> F\n    F --> G\n    G -- No --> H\n    H -- After follow-up --> F\n    G -- Yes --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> L\n    K --> L\n    L --> M\n    M --> N\n    N -- No --> O\n    N -- Yes --> Q\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- No --> V\n    V --> T\n    U -- Yes --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z -- No --> Y\n    Z -- Yes --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD -- Yes --> AE\n    AE --> AB\n    AD -- No --> AF\n    AF --> AG",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Family dinner idea begins])\nCalendarCheck[/Check family calendar/]\nDateDecision{Is everyone available?}\nAltDate[Propose alternative date]\nConfirmDate[Confirm dinner date]\nGuestList[(Family Contacts Database)]\nMenuArchive[(Recipe Archive)]\nBudgetSheet[(Household Budget File)]\nEnd([Dinner concludes successfully])\nTransition([ ])\n\nStart --> CalendarCheck\nCalendarCheck --> DateDecision\nDateDecision -- No --> AltDate\nAltDate --> CalendarCheck\nDateDecision -- Yes --> ConfirmDate\nConfirmDate --> GuestList\nConfirmDate --> Transition\n\nsubgraph Planning Phase\n    InviteFamily[Send invitations to family members]\n    CollectRSVP[/Track RSVPs/]\n    AttendanceCheck{All responses received?}\n    ReminderCall[Call or message pending guests]\n    FinalHeadcount[Confirm final headcount]\n    BudgetReview[Review available budget]\n    BudgetDecision{Within budget?}\n    AdjustMenu[Adjust menu to fit budget]\n    SelectMenu[Select dinner menu]\n    CheckRecipes[/Review saved recipes/]\nend\n\nTransition --> InviteFamily\nInviteFamily --> CollectRSVP\nCollectRSVP --> AttendanceCheck\nAttendanceCheck -- No --> ReminderCall\nReminderCall --> CollectRSVP\nAttendanceCheck -- Yes --> FinalHeadcount\nFinalHeadcount --> BudgetReview\nBudgetReview --> BudgetDecision\nBudgetDecision -- No --> AdjustMenu\nAdjustMenu --> BudgetReview\nBudgetDecision -- Yes --> SelectMenu\nSelectMenu --> CheckRecipes\nCheckRecipes --> MenuArchive\n\nsubgraph Preparation Phase\n    CreateShoppingList[Create detailed shopping list]\n    InventoryCheck[/Check pantry inventory/]\n    MissingItems{Any missing ingredients?}\n    GroceryTrip[[Purchase groceries]]\n    StoreGroceries[Store ingredients properly]\n    PrepIngredients[Wash and chop ingredients]\n    CookingProcess[[Cook dishes according to recipes]]\n    SetTable[Set the dining table]\nend\n\nMenuArchive --> CreateShoppingList\nCreateShoppingList --> InventoryCheck\nInventoryCheck --> MissingItems\nMissingItems -- Yes --> GroceryTrip\nGroceryTrip --> StoreGroceries\nMissingItems -- No --> PrepIngredients\nStoreGroceries --> PrepIngredients\nPrepIngredients --> CookingProcess\nCookingProcess --> SetTable\n\nsubgraph Dinner Event\n    GuestArrival([Guests arrive])\n    WelcomeGuests[Welcome everyone warmly]\n    ServeDrinks[Offer drinks and appetizers]\n    DinnerReady{Is food ready to serve?}\n    ServeDinner[Serve main courses]\n    FamilyConversation[Enjoy meaningful conversation]\n    DessertServe[Serve dessert]\n    CleanupProcess[[Clean kitchen and dining area]]\n    LeftoversStore[Store leftovers safely]\nend\n\nSetTable --> GuestArrival\nGuestArrival --> WelcomeGuests\nWelcomeGuests --> ServeDrinks\nServeDrinks --> DinnerReady\nCookingProcess --> DinnerReady\nDinnerReady -- Yes --> ServeDinner\nDinnerReady -- Not yet --> CookingProcess\nServeDinner --> FamilyConversation\nFamilyConversation --> DessertServe\nDessertServe --> CleanupProcess\nCleanupProcess --> LeftoversStore\nLeftoversStore --> BudgetSheet\nBudgetSheet --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Family Dinner Begins])\nB([ ])\nC[Confirm date and time]\nD[/Collect dietary preferences/]\nE[(Family Contacts Database)]\nF{Is everyone available?}\nG[Adjust proposed schedule]\nH[[Send Invitations]]\nI[/Receive RSVPs/]\nJ[(RSVP Tracker)]\nK{Any declines?}\nL[Update guest list]\nM[Plan seating arrangement]\nN[[Design Menu]]\nO{Special dietary needs?}\nP[Customize dishes accordingly]\nQ[Finalize menu]\nR[/Create shopping list/]\nS[[Check pantry inventory]]\nT[(Pantry Stock)]\nU{Are ingredients sufficient?}\nV[Purchase missing items]\nW[/Confirm delivery or pickup/]\nX[Prepare cooking schedule]\nY[Clean and organize kitchen]\nZ[Begin meal preparation]\nAA{All dishes on schedule?}\nAB[Adjust cooking times]\nAC[Set the dining table]\nAD[/Select music playlist/]\nAE[Welcome guests warmly]\nAF[Serve appetizers]\nAG[Serve main course]\nAH{Need additional servings?}\nAI[Provide refills and extras]\nAJ[Serve dessert]\nAK[/Collect feedback/]\nAL[(Feedback Log)]\nAM[Clean up table]\nAN[[Store leftovers safely]]\nAO{Any incidents or issues?}\nAP[Resolve issues promptly]\nAQ([Dinner Concludes])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nG --> H\nF -- Yes --> H\nH --> I\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> L\nL --> M\nM --> N\nN --> O\nO -- Yes --> P\nO -- No --> Q\nP --> Q\nQ --> R\nR --> S\nS --> T\nT --> U\nU -- No --> V\nU -- Yes --> X\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- No --> AB\nAA -- Yes --> AC\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- Yes --> AI\nAH -- No --> AJ\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AO\nAO -- Yes --> AP\nAO -- No --> AQ\nAP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Family Dinner Begins])\nB[(Family Recipes Database)]\nC[(Grocery Inventory)]\nD([Dinner Completed])\nE([ ])\nF[/Incoming Guest Confirmations/]\nG{All guests confirmed?}\nH[/Update guest list/]\n\nA --> F\nF --> G\nG -- No --> H\nH --> G\nG -- Yes --> I\nA --> B\nA --> C\n\n%% Planning Phase\nsubgraph Planning Phase\nI[Discuss dinner theme and preferences]\nJ{Special dietary needs?}\nK[/Collect dietary requirements/]\nL[Select suitable recipes]\nM[[Plan Menu Structure]]\nN[/Create shopping list/]\nO{Ingredients available at home?}\nP[Review pantry and fridge]\nQ[/List missing ingredients/]\nR[Finalize menu decision]\n\nI --> J\nJ -- Yes --> K\nJ -- No --> L\nK --> L\nL --> M\nM --> N\nN --> O\nO -- Check inventory --> P\nP --> O\nO -- Missing items --> Q\nO -- All available --> R\nQ --> R\nend\n\nR --> S\n\n%% Preparation Phase\nsubgraph Preparation and Setup\nS[Purchase groceries]\nT[/Receive store confirmation/]\nU[Store ingredients properly]\nV{Any pre cooking required?}\nW[[Prepare ingredients in advance]]\nX[Chop vegetables]\nY[Marinate proteins]\nZ[Set dining table]\nAA[/Arrange plates and utensils/]\nAB{Guests arriving soon?}\nAC[Light candles and adjust lighting]\nAD([ ])\n\nS --> T\nT --> U\nU --> V\nV -- Yes --> W\nV -- No --> Z\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB -- Yes --> AC\nAB -- No --> Z\nAC --> AD\nend\n\nR -- Proceed --> S\n\n%% Cooking and Dining Phase\nsubgraph Cooking and Dining\nAE[[Cook Main Course]]\nAF[[Prepare Side Dishes]]\nAG[[Prepare Dessert]]\nAH{Food ready on time?}\nAI[/Notify guests to be seated/]\nAJ[Serve appetizers]\nAK[Serve main course]\nAL[Serve dessert]\nAM{Need additional seasoning?}\nAN[Adjust seasoning]\nAO([ ])\n\nAD --> AE\nAD --> AF\nAD --> AG\nAE --> AH\nAF --> AH\nAG --> AH\nAH -- No --> AE\nAH -- Yes --> AI\nAI --> AJ\nAJ --> AK\nAK --> AM\nAM -- Yes --> AN\nAM -- No --> AL\nAN --> AL\nAL --> AO\nend\n\nAO --> AP\n\n%% Post Dinner Phase\nsubgraph Cleanup and Closure\nAP[Clear the table]\nAQ[/Store leftovers/]\nAR{Leftovers safe to store?}\nAS[Discard spoiled food]\nAT[Wash dishes]\nAU[[Run dishwasher cycle]]\nAV[Wipe surfaces]\nAW([ ])\n\nAP --> AQ\nAQ --> AR\nAR -- No --> AS\nAR -- Yes --> AT\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW\nend\n\nAW --> D\nD --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 60,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

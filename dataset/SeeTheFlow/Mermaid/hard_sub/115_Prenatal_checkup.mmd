@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Prenatal Checkup Begins])
+End([Visit Completed])
+FollowUp([Schedule Next Appointment])
+Exit([ ])
+
+EHR[(Electronic Health Record Database)]
+LabDB[(Laboratory Database)]
+AlertSystem[[Clinical Alert Engine]]
+
+Start --> IntakeForm
+Start --> EHR
+
+IntakeForm[/Patient provides identification and insurance information/]
+VerifyIdentity[Verify patient identity]
+Consent[/Obtain informed consent/]
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity -- Confirmed --> Consent
+VerifyIdentity -- Not matched --> AlertSystem
+Consent --> OpenChart
+
+OpenChart[Open patient chart]
+OpenChart --> EHR
+
+subgraph Reception_and_Triage
+TriageStart([Triage Initiated])
+CollectVitals[Measure blood pressure, pulse, weight]
+RecordVitals[/Enter vital signs into system/]
+AssessGestAge[Calculate gestational age]
+UpdateHistory[Review medical and obstetric history]
+RiskScreen{Any high-risk factors identified?}
+FlagHighRisk[Flag as high-risk pregnancy]
+RoutineTrack[Continue routine prenatal pathway]
+TriageEnd([Triage Complete])
+
+TriageStart --> CollectVitals
+CollectVitals --> RecordVitals
+RecordVitals --> AssessGestAge
+AssessGestAge --> UpdateHistory
+UpdateHistory --> RiskScreen
+RiskScreen -- Yes --> FlagHighRisk
+RiskScreen -- No --> RoutineTrack
+FlagHighRisk --> TriageEnd
+RoutineTrack --> TriageEnd
+end
+
+OpenChart --> TriageStart
+TriageEnd --> ProviderReview
+
+subgraph Clinical_Assessment
+ProviderReview[Provider reviews chart and vitals]
+DiscussSymptoms[Discuss current symptoms]
+PhysicalExam[Perform physical examination]
+FundalHeight[Measure fundal height]
+FetalHeart[Check fetal heart rate]
+OrderLabs{Are laboratory tests due?}
+OrderLabTests[Order routine blood and urine tests]
+NoLabs[No laboratory tests required]
+UltrasoundCheck{Is ultrasound indicated?}
+OrderUltrasound[Schedule obstetric ultrasound]
+NoUltrasound[Continue without imaging]
+AssessResults{Any abnormal findings?}
+ManageNormal[Proceed with standard care plan]
+ManageAbnormal[[Initiate high-risk management protocol]]
+ClinicalEnd([Clinical Assessment Complete])
+
+ProviderReview --> DiscussSymptoms
+DiscussSymptoms --> PhysicalExam
+PhysicalExam --> FundalHeight
+FundalHeight --> FetalHeart
+FetalHeart --> OrderLabs
+OrderLabs -- Yes --> OrderLabTests
+OrderLabs -- No --> NoLabs
+OrderLabTests --> LabDB
+NoLabs --> UltrasoundCheck
+OrderLabTests --> UltrasoundCheck
+UltrasoundCheck -- Yes --> OrderUltrasound
+UltrasoundCheck -- No --> NoUltrasound
+OrderUltrasound --> AssessResults
+NoUltrasound --> AssessResults
+AssessResults -- Normal --> ManageNormal
+AssessResults -- Abnormal --> ManageAbnormal
+ManageNormal --> ClinicalEnd
+ManageAbnormal --> AlertSystem
+ManageAbnormal --> ClinicalEnd
+end
+
+ClinicalEnd --> EducationStart
+
+subgraph Education_and_Planning
+EducationStart([Patient Counseling])
+NutritionAdvice[Provide nutritional guidance]
+Supplements[Prescribe prenatal vitamins]
+BirthPlan[Discuss birth plan preferences]
+WarningSigns[Explain warning signs and when to seek care]
+ImmunizationCheck{Vaccinations up to date?}
+AdministerVaccine[Administer recommended vaccines]
+SkipVaccine[No vaccination needed]
+PlanFollowUp[Define follow-up interval]
+EducationEnd([Education Complete])
+
+EducationStart --> NutritionAdvice
+NutritionAdvice --> Supplements
+Supplements --> BirthPlan
+BirthPlan --> WarningSigns
+WarningSigns --> ImmunizationCheck
+ImmunizationCheck -- No --> AdministerVaccine
+ImmunizationCheck -- Yes --> SkipVaccine
+AdministerVaccine --> PlanFollowUp
+SkipVaccine --> PlanFollowUp
+PlanFollowUp --> EducationEnd
+end
+
+EducationEnd --> FollowUp
+FollowUp -- Appointment confirmed --> End
+FollowUp -- Patient declines scheduling --> Exit
+
+AlertSystem --> ProviderReview
+EHR --> ProviderReview
+LabDB --> AssessResults

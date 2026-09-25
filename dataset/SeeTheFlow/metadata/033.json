@@ -1,0 +1,72 @@
+{
+  "index": 33,
+  "context": "Home office work",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start home office day])\n    T1([ ])\n    CheckSchedule[Review calendar and priorities]\n    D1{Urgent tasks identified?}\n    PlanTasks[Create task plan for the day]\n    QuickResponse[Address urgent emails and messages]\n    WorkspaceSetup[Prepare dedicated workspace]\n    D2{All tools functioning?}\n    ITSupport[[Contact IT support]]\n    CloudFiles[(Cloud storage)]\n    AccessFiles[/Access project files/]\n    DeepWork[Perform focused work sessions]\n    D3{Meeting scheduled now?}\n    JoinMeeting[[Join virtual meeting]]\n    NotesDB[(Notes repository)]\n    DocumentNotes[/Record key decisions and actions/]\n    Break[Take short wellness break]\n    ProgressReview[Evaluate progress against plan]\n    D4{Goals achieved for today?}\n    WrapUp[Organize files and update task tracker]\n    T2([ ])\n    End([End workday])\n\n    Start --> T1\n    T1 --> CheckSchedule\n    CheckSchedule --> D1\n    D1 -- Yes --> QuickResponse\n    D1 -- No --> PlanTasks\n    QuickResponse -- After triage --> PlanTasks\n    PlanTasks -- Plan ready --> WorkspaceSetup\n    WorkspaceSetup --> D2\n    D2 -- No --> ITSupport\n    ITSupport -- Resolved --> WorkspaceSetup\n    D2 -- Yes --> CloudFiles\n    CloudFiles --> AccessFiles\n    AccessFiles -- Files loaded --> DeepWork\n    DeepWork --> D3\n    D3 -- Yes --> JoinMeeting\n    JoinMeeting --> DocumentNotes\n    D3 -- No --> DocumentNotes\n    DocumentNotes --> NotesDB\n    NotesDB --> Break\n    Break -- Refreshed --> ProgressReview\n    ProgressReview --> D4\n    D4 -- No --> DeepWork\n    D4 -- Yes --> WrapUp\n    WrapUp --> T2\n    T2 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Workday Begins])\nEnd([Workday Completed])\nCloud[(Cloud Storage)]\nHRSystem[(HR System Database)]\nTransition([ ])\n\nStart --> Transition\nTransition --> A1\n\nsubgraph Preparation Phase\n    A1[Review calendar and task list]\n    A2[/Check emails and messages/]\n    A3{Urgent requests?}\n    A4[Prioritize critical tasks]\n    A5[Plan daily schedule]\nend\n\nsubgraph Work Execution\n    B1[[Join virtual meeting]]\n    B2[Develop project deliverables]\n    B3[/Upload files to cloud drive/]\n    B4{Need collaboration?}\n    B5[[Collaborate via chat or call]]\n    B6[Document progress notes]\nend\n\nsubgraph Monitoring and Support\n    C1{System or network issue?}\n    C2[Contact IT support]\n    C3[[Troubleshoot connectivity]]\n    C4[/Log work hours/]\n    C5[Submit daily status update]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A4\nA3 -- No --> A5\nA4 --> A5\nA5 --> B1\nB1 --> B2\nB2 --> B4\nB4 -- Yes --> B5\nB4 -- No --> B6\nB5 --> B6\nB6 --> B3\nB3 --> Cloud\nB2 --> C1\nC1 -- Yes --> C2\nC2 --> C3\nC3 -- Resolved --> B2\nC1 -- No --> C4\nC4 --> HRSystem\nC4 --> C5\nC5 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Workday])\nB([ ])\nC[Prepare workspace and power on equipment]\nD[/Check internet connection/]\nE{Internet available?}\nF[Restart router]\nG[/Reconnect to network/]\nH{Connection restored?}\nI[Contact service provider]\nJ[Open daily task planner]\nK[(Task Database)]\nL[Review priorities and deadlines]\nM{High priority tasks?}\nN[Focus mode]\nO[General tasks]\nP[[Project Management System]]\nQ[/Retrieve assigned tasks/]\nR[Execute assigned tasks efficiently]\nS{Need collaboration?}\nT[Schedule virtual meeting]\nU[/Join video conference/]\nV[Discuss progress and blockers]\nW[(Shared Drive)]\nX[/Upload updated files/]\nY{Manager feedback required?}\nZ[Send status report]\nAA[/Receive feedback/]\nAB{Revisions requested?}\nAC[Revise deliverables]\nAD[Log completed tasks]\nAE[(Time Tracking System)]\nAF[Record work hours]\nAG{Workday complete?}\nAH[Plan tasks for tomorrow]\nAI([End Workday])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- Yes --> J\nE -- No --> F\nF --> G\nG --> H\nH -- Yes --> J\nH -- No --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM -- Yes --> N\nM -- No --> O\nN --> P\nO --> P\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> W\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY -- Yes --> Z\nY -- No --> AD\nZ --> AA\nAA --> AB\nAB -- Yes --> AC\nAB -- No --> AD\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- No --> L\nAG -- Yes --> AH\nAH --> AI",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% خارج المجموعات\nSTART([Start Workday])\nEND([End of Workday])\nTRANSITION([ ])\nCLOUD_DB[(Cloud Storage)]\nHR_DB[(HR System Records)]\nNOTIFY[/Send Notifications/]\n\nSTART -->|Morning begins| TRANSITION\nTRANSITION --> PLAN_DAY\n\n%% المجموعة الأولى\nsubgraph Preparation Phase\n    PLAN_DAY[Review daily priorities and calendar]\n    CHECK_EMAIL[/Check overnight emails/]\n    URGENT{Any urgent issues?}\n    RESPOND[Respond to critical messages]\n    SCHEDULE[Adjust schedule if needed]\n    SETUP_ENV[Prepare workspace and tools]\n    LOGIN_SYS[[Authenticate to company systems]]\n    VPN{VPN connected?}\n    FIX_VPN[Resolve connectivity issues]\nend\n\nPLAN_DAY --> CHECK_EMAIL\nCHECK_EMAIL --> URGENT\nURGENT -- Yes --> RESPOND\nURGENT -- No --> SETUP_ENV\nRESPOND --> SCHEDULE\nSCHEDULE --> SETUP_ENV\nSETUP_ENV --> LOGIN_SYS\nLOGIN_SYS --> VPN\nVPN -- No --> FIX_VPN\nFIX_VPN -->|Retry| VPN\nVPN -- Yes --> TRANSITION\n\n%% المجموعة الثانية\nsubgraph Core Work Execution\n    TASK_QUEUE[Open task management board]\n    SELECT_TASK{Task priority high?}\n    DEEP_WORK[Focus on high impact assignment]\n    QUICK_TASK[Handle quick wins]\n    ACCESS_DATA[/Retrieve required documents/]\n    UPDATE_DB[Update project files]\n    SAVE_CLOUD[/Upload changes to cloud/]\n    BLOCKER{Any blockers encountered?}\n    CONTACT_TEAM[Message team for clarification]\n    TEAM_CALL[[Initiate quick sync meeting]]\nend\n\nTRANSITION --> TASK_QUEUE\nTASK_QUEUE --> SELECT_TASK\nSELECT_TASK -- High --> DEEP_WORK\nSELECT_TASK -- Low --> QUICK_TASK\nDEEP_WORK --> ACCESS_DATA\nQUICK_TASK --> ACCESS_DATA\nACCESS_DATA --> UPDATE_DB\nUPDATE_DB --> SAVE_CLOUD\nSAVE_CLOUD --> CLOUD_DB\nDEEP_WORK --> BLOCKER\nQUICK_TASK --> BLOCKER\nBLOCKER -- Yes --> CONTACT_TEAM\nCONTACT_TEAM --> TEAM_CALL\nTEAM_CALL -->|Issue resolved| TASK_QUEUE\nBLOCKER -- No --> TASK_QUEUE\n\n%% المجموعة الثالثة\nsubgraph Communication and Administration\n    CHECK_CHAT[/Review team chat channels/]\n    MEETING{Meeting scheduled now?}\n    JOIN_MEET[[Join virtual meeting]]\n    RECORD_NOTES[Document key decisions clearly]\n    SEND_SUMMARY[/Email meeting summary/]\n    LOG_HOURS[Log work hours in system]\n    SUBMIT_REPORT[Submit daily progress report]\nend\n\nTASK_QUEUE --> CHECK_CHAT\nCHECK_CHAT --> MEETING\nMEETING -- Yes --> JOIN_MEET\nMEETING -- No --> LOG_HOURS\nJOIN_MEET --> RECORD_NOTES\nRECORD_NOTES --> SEND_SUMMARY\nSEND_SUMMARY --> NOTIFY\nLOG_HOURS --> HR_DB\nLOG_HOURS --> SUBMIT_REPORT\nSUBMIT_REPORT -->|Report completed| END",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Workday])\n    B([ ])\n    C[Wake up and prepare for the day]\n    D[Check calendar]\n    E{Calendar synced?}\n    F[Sync calendar with cloud]\n    G[Review task list]\n    H[Prioritize tasks]\n    I[(Task Database)]\n    J[Load tasks]\n    K[Plan daily schedule]\n    L{Workspace ready?}\n    M[Set up ergonomic workspace]\n    N[Boot computer]\n    O{System operational?}\n    P[Resolve technical issues]\n    Q[Connect to VPN]\n    R{VPN connected?}\n    S[Reconnect or troubleshoot VPN]\n    T[Open communication tools]\n    U[/Messages inbox/]\n    V[Review new messages and emails]\n    W{Urgent issue detected?}\n    X[Address urgent issue immediately]\n    Y[Schedule meetings]\n    Z[Join daily standup]\n    AA[/Standup notes/]\n    AB[Update task board]\n    AC[Begin deep work session]\n    AD{Distraction free?}\n    AE[Enable focus mode]\n    AF[Work on assigned task]\n    AG{Task completed?}\n    AH[Commit code changes]\n    AI[(Code Repository)]\n    AJ[Run automated tests]\n    AK{Tests passed?}\n    AL[Fix defects and refactor]\n    AM[Submit work for review]\n    AN{Manager approval?}\n    AO[Revise based on feedback]\n    AP[Deliver output to client]\n    AQ[Log hours worked]\n    AR[(Time Tracking Database)]\n    AS[Backup project files]\n    AT[(Cloud Storage)]\n    AU[Shut down applications]\n    AV([End Workday])\n    AW([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    E -- Yes --> G\n    F --> G\n    G --> J\n    J --> I\n    I --> H\n    H --> K\n    K --> L\n    L -- No --> M\n    L -- Yes --> N\n    M --> N\n    N --> O\n    O -- No --> P\n    O -- Yes --> Q\n    P --> Q\n    Q --> R\n    R -- No --> S\n    R -- Yes --> T\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W -- Yes --> X\n    W -- No --> Y\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD -- No --> AE\n    AD -- Yes --> AF\n    AE --> AF\n    AF --> AG\n    AG -- No --> AF\n    AG -- Yes --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK -- No --> AL\n    AK -- Yes --> AM\n    AL --> AJ\n    AM --> AN\n    AN -- Revisions required --> AO\n    AN -- Approved --> AP\n    AO --> AM\n    AP --> AQ\n    AQ --> AR\n    AR --> AS\n    AS --> AT\n    AT --> AU\n    AU --> AW\n    AW --> AV",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 57,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Workday])\nEnd([End Workday])\nTransition1([ ])\nTransition2([ ])\nCompanyDB[(Company Systems Database)]\nCalendarDB[(Shared Calendar Database)]\n\nStart --> Transition1\nTransition1 --> A1\nR5 --> Transition2\nTransition2 --> End\n\nStart -- Morning trigger --> A1\nEnd -- Day closed --> CompanyDB\n\nsubgraph Planning and Setup\nA1[Review daily agenda and priorities]\nA2[/Check calendar events/]\nA3{Urgent meetings scheduled?}\nA4[Adjust task list]\nA5[Define top three outcomes]\nA6[[Sync task manager tool]]\nA7[Workspace setup]\nA8{Internet stable?}\nA9[Restart router]\nA10[Open communication tools]\nA11[/Read overnight emails/]\nA12{Critical issues found?}\nA13[Create action items]\nA14[Organize digital workspace]\nend\n\nsubgraph Focused Work Execution\nB1[Start deep work session]\nB2[[Launch project workspace]]\nB3[/Access project files/]\nB4{All resources available?}\nB5[Request missing assets]\nB6[Develop deliverables]\nB7[Document progress notes]\nB8{Need clarification?}\nB9[Send clarification request]\nB10[Continue implementation]\nB11[[Run quality checklist]]\nB12{Quality standards met?}\nB13[Revise output]\nB14[/Upload draft to shared drive/]\nend\n\nsubgraph Communication and Collaboration\nC1[Join scheduled meetings]\nC2[/Share screen or documents/]\nC3{Action items assigned?}\nC4[Record meeting notes]\nC5[[Update project board]]\nC6[Respond to team messages]\nC7{Client communication required?}\nC8[/Draft client update email/]\nC9[Send status report]\nC10[Log time entries]\nC11[Prepare summary of accomplishments]\nend\n\nsubgraph Wrap Up and Review\nR1[Review completed tasks]\nR2{Pending high priority items?}\nR3[Reschedule unfinished work]\nR4[/Backup important files/]\nR5[Shut down applications]\nend\n\nA1 --> A2\nA2 -->|Events found| A3\nA3 -- Yes --> A4\nA3 -- No --> A5\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA8 -- Yes --> A10\nA9 --> A10\nA10 --> A11\nA11 --> A12\nA12 -- Yes --> A13\nA12 -- No --> A14\nA13 --> A14\nA14 --> B1\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB5 -->|Assets received| B6\nB6 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB8 -- No --> B10\nB9 -->|Reply received| B10\nB10 --> B11\nB11 --> B12\nB12 -- No --> B13\nB12 -- Yes --> B14\nB13 --> B14\nB14 --> C1\n\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- No --> C6\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 -- Yes --> C8\nC7 -- No --> C10\nC8 --> C9\nC9 --> C10\nC10 --> C11\nC11 --> R1\n\nR1 --> R2\nR2 -- Yes --> R3\nR2 -- No --> R4\nR3 --> R4\nR4 --> R5\n\nA2 --> CalendarDB\nB3 --> CompanyDB\nB14 --> CompanyDB\nR4 --> CompanyDB",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 62,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

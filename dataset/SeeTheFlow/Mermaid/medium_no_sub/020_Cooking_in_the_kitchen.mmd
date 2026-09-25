@@ -1,0 +1,66 @@
+flowchart TD
+A([Start Cooking Process])
+B([ ])
+C[/Review recipe instructions/]
+D[Gather ingredients from storage]
+E[(Pantry Inventory)]
+F{Are all ingredients available?}
+G[Create missing items list]
+H[/Go shopping for ingredients/]
+I[[Restock pantry database]]
+J[Wash and prepare vegetables thoroughly]
+K[Measure ingredients precisely]
+L[Preheat oven or stove]
+M{Is special equipment required?}
+N[Retrieve required tools]
+O[[Calibrate kitchen equipment]]
+P[Mix ingredients in correct order]
+Q{Does mixture meet consistency requirements?}
+R[Adjust seasoning or texture]
+S[Heat pan with appropriate oil]
+T[Cook ingredients according to recipe]
+U{Is food cooked properly?}
+V[Continue cooking and monitor closely]
+W[Plate the dish attractively]
+X[/Serve meal to guests/]
+Y{Is presentation satisfactory?}
+Z[Add garnish and final touches]
+AA[(Recipe Notes Database)]
+AB[Clean used utensils and surfaces]
+AC[[Store leftovers safely]]
+AD([End Cooking Process])
+
+A --> B
+B --> C
+C -- Review complete --> D
+D --> E
+E --> F
+F -- No --> G
+G --> H
+H -- After purchase --> I
+I --> J
+F -- Yes --> J
+J --> K
+K --> L
+L --> M
+M -- Yes --> N
+N --> O
+O --> P
+M -- No --> P
+P --> Q
+Q -- No --> R
+R --> P
+Q -- Yes --> S
+S --> T
+T --> U
+U -- No --> V
+V --> T
+U -- Yes --> W
+W --> Y
+Y -- No --> Z
+Z --> W
+Y -- Yes --> X
+X --> AA
+AA --> AB
+AB -- Cleanup done --> AC
+AC --> AD

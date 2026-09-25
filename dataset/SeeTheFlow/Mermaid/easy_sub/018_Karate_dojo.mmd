@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Student Enters Dojo])
+End([Training Cycle Complete])
+Empty1([ ])
+
+DBStudents[(Student Records Database)]
+DBPayments[(Payment Records)]
+
+Start --> Empty1
+Empty1 --> CheckSchedule{Class scheduled today?}
+CheckSchedule -- Yes --> Reception
+CheckSchedule -- No --> End
+
+Reception[/Check-in at front desk/]
+Reception --> VerifyMembership{Active membership?}
+
+VerifyMembership -- No --> Registration
+VerifyMembership -- Yes --> UniformCheck
+
+Registration[[Register New Student]]
+Registration --> DBStudents
+Registration --> PaymentProcess
+
+PaymentProcess[/Collect membership fee/]
+PaymentProcess --> DBPayments
+PaymentProcess -- Confirmed --> UniformCheck
+PaymentProcess -- Failed --> End
+
+subgraph Preparation Phase
+UniformCheck[Inspect uniform and belt]
+UniformCheck --> ReadyDecision{Proper attire?}
+ReadyDecision -- No --> ProvideGuidance[Advise student to correct uniform]
+ProvideGuidance --> WarmUp
+ReadyDecision -- Yes --> WarmUp[Group warm-up exercises]
+WarmUp --> Stretching[Dynamic stretching routine]
+Stretching --> Empty2([ ])
+end
+
+Empty2 --> BasicsTraining
+
+subgraph Training Session
+BasicsTraining[Practice basic techniques]
+BasicsTraining --> SkillLevel{Beginner or advanced?}
+SkillLevel -- Beginner --> Kihon[Kihon drills]
+SkillLevel -- Advanced --> Kata[Kata refinement]
+Kihon --> SparringPrep
+Kata --> SparringPrep
+SparringPrep[Prepare for kumite]
+SparringPrep --> Kumite[Controlled sparring session]
+Kumite --> InstructorFeedback[[Instructor evaluation]]
+InstructorFeedback --> ProgressUpdate[/Record progress notes/]
+ProgressUpdate --> DBStudents
+end
+
+subgraph Closing Activities
+CoolDown[Cool-down exercises]
+CoolDown --> Meditation[Short meditation session]
+Meditation --> Announcements[/Share dojo announcements/]
+Announcements --> CleanDojo[Students clean training area]
+end
+
+BasicsTraining --> CoolDown
+CleanDojo --> VerifyNextClass{Next class scheduled?}
+VerifyNextClass -- Yes --> End
+VerifyNextClass -- No --> End

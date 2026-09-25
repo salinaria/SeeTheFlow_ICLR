@@ -1,0 +1,85 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Onset of Labor])
+B{Emergency condition detected?}
+C[/Maternal vital signs intake/]
+D[(Electronic Health Record)]
+E([Discharge with healthy mother and baby])
+F([ ])
+
+A --> C
+C --> D
+A --> B
+B -- Yes --> ER
+B -- No --> ADM
+
+%% Subgraph 1: Admission and Assessment
+subgraph Admission_and_Assessment [Admission and Initial Assessment]
+ADM[Admit patient to labor unit]
+IDCHECK[Verify identity and consent forms]
+HIST[/Collect medical and obstetric history/]
+EXAM[Perform physical examination]
+MONITOR[[Initiate continuous fetal monitoring]]
+RISK{High-risk pregnancy?}
+
+ADM --> IDCHECK
+IDCHECK --> HIST
+HIST --> EXAM
+EXAM --> MONITOR
+MONITOR --> RISK
+RISK -- Yes --> PLAN
+RISK -- No --> LAB1
+end
+
+PLAN[[Activate high-risk protocol]]
+RISK -- Escalate --> PLAN
+
+%% Subgraph 2: Labor Progression
+subgraph Labor_Progression [Labor Progression Management]
+LAB1[First stage labor]
+DILATE[Assess cervical dilation]
+PAIN[/Provide analgesia options/]
+LAB2[Second stage labor]
+DELIV[Guide vaginal delivery]
+ASSIST{Assisted delivery required?}
+
+LAB1 --> DILATE
+DILATE --> PAIN
+PAIN --> LAB2
+LAB2 --> ASSIST
+ASSIST -- No --> DELIV
+ASSIST -- Yes --> VAC
+end
+
+VAC[[Vacuum or forceps procedure]]
+ASSIST -- Intervention --> VAC
+
+%% Subgraph 3: Delivery and Postpartum Care
+subgraph Delivery_and_Postpartum [Delivery and Immediate Postpartum Care]
+ER[[Emergency cesarean section]]
+CSEC[[Perform cesarean delivery]]
+PLAC[Deliver placenta]
+BLEED{Postpartum hemorrhage?}
+STAB[Stabilize mother]
+NEWBORN[/Newborn assessment and Apgar scoring/]
+BOND[Initiate skin-to-skin contact]
+DOC[Document delivery summary]
+
+DELIV --> PLAC
+VAC --> PLAC
+ER --> CSEC
+CSEC --> PLAC
+PLAC --> BLEED
+BLEED -- Yes --> STAB
+BLEED -- No --> NEWBORN
+STAB --> NEWBORN
+NEWBORN --> BOND
+BOND --> DOC
+DOC --> D
+end
+
+PLAN --> ER
+LAB2 --> ER
+DOC --> E
+E --> F

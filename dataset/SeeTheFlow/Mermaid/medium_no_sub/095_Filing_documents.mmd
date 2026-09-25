@@ -1,0 +1,66 @@
+flowchart TD
+    A([Start Filing Process])
+    B[Receive filing request from requester]
+    C[Identify document type]
+    D{Document type valid?}
+    E[Retrieve approved template]
+    F[Create new file]
+    G[Populate metadata fields]
+    H[Enter detailed content]
+    I[Attach supporting files]
+    J{All required information provided?}
+    K[Issue missing information notice]
+    L[/Receive additional information/]
+    M{Compliance check required?}
+    N[[Conduct legal and policy review]]
+    O{Approved by reviewer?}
+    P[Obtain managerial approval]
+    Q[Send rejection notice]
+    R[(Version control repository)]
+    S[(Save draft record)]
+    T[Finalize document for filing]
+    U[Convert to required format]
+    V[Perform quality assurance review]
+    W{Quality standards met?}
+    X[Apply necessary corrections]
+    Y[(Archive official record)]
+    Z[Update filing index and catalog]
+    AA[Notify stakeholders of filing status]
+    AB[/Send confirmation receipt/]
+    AC([End Filing Process])
+    AD([ ])
+
+    A -- Initiate --> B
+    B -- Log request --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> Q
+    E -- Template ready --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J -- No --> K
+    K --> L
+    L -- Resubmitted --> I
+    J -- Yes --> M
+    M -- Yes --> N
+    M -- No --> O
+    N --> O
+    O -- Yes --> P
+    O -- No --> Q
+    P -- Approved --> R
+    R --> S
+    S --> T
+    T --> U
+    U --> V
+    V --> W
+    W -- No --> X
+    X -- Rework complete --> V
+    W -- Yes --> Y
+    Y --> Z
+    Z --> AA
+    AA -- Email sent --> AB
+    AB --> AC
+    Q --> AD
+    AC --> AD

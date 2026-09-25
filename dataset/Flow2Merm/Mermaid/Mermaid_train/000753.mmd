@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive `str1` as the input string"/]
+    B --> C["Create an empty dictionary `dict`"]
+    C --> D{"For each character `n` in `str1`"}
+    D --> |"Yes"| E["Increment the value for `n` in `dict` by 1"]
+    E --> F{"Is there another character?"}
+    F --> |"Yes"| D
+    F --> |"No"| G[/"Return the dictionary `dict`"/]
+    D --> |"No"| H["Add `n` to `dict` with a value of 1"]
+    H --> F
+    G --> I(["End"])

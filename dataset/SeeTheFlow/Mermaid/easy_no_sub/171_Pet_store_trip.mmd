@@ -1,0 +1,57 @@
+flowchart TD
+    A([Start Pet Store Trip])
+    B[Plan the visit based on pet needs]
+    C{Check store hours}
+    D[Adjust schedule to match opening hours]
+    E[Prepare shopping list]
+    F{Review pet inventory at home}
+    G[/Shopping list finalized/]
+    H[Drive to the pet store]
+    I[Arrive at parking lot]
+    J{Find available parking}
+    K[Enter the store]
+    L[Browse aisles for required items]
+    M{Need assistance?}
+    N[[Request staff assistance]]
+    O[Select products and place in cart]
+    P{Within budget?}
+    Q[/Update cart contents/]
+    R[Proceed to checkout counter]
+    S{Choose payment method}
+    T[[Process payment]]
+    U[(Transaction record)]
+    V{Payment successful?}
+    W[/Print receipt/]
+    X([End Trip])
+    Y([ ])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    C -- Yes --> E
+    D --> E
+    E --> F
+    F -- All set --> G
+    F -- Missing items --> E
+    G --> H
+    H --> I
+    I --> J
+    J -- Spot found --> K
+    J -- Full --> I
+    K --> L
+    L --> M
+    M -- Yes --> N
+    M -- No --> O
+    N --> O
+    O --> P
+    P -- Over budget --> Q
+    P -- Within range --> R
+    Q --> L
+    R --> S
+    S --> T
+    T --> U
+    U --> V
+    V -- Yes --> W
+    V -- No --> S
+    W --> X
+    X --> Y

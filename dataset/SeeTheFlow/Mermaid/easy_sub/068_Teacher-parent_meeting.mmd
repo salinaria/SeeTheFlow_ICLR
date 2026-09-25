@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Teacher-Parent Meeting Initiated])
+Trigger[/Meeting request submitted by parent or teacher/]
+CalendarDB[(School Calendar Database)]
+StudentDB[(Student Records Database)]
+End([Meeting Closed])
+Exit([ ])
+
+Start --> Trigger
+Trigger -->|Log request| CalendarDB
+CalendarDB --> ScheduleCheck{Time slot available?}
+
+ScheduleCheck -- No --> Reschedule[Propose alternative time]
+Reschedule -->|Update calendar| CalendarDB
+ScheduleCheck -- Yes --> ConfirmMeeting[Confirm date and time]
+
+ConfirmMeeting --> PrepPhase
+
+subgraph Preparation Phase
+PrepPhase[Prepare for meeting]
+ReviewRecords[[Review student academic and behavioral records]]
+CollectWork[/Gather assignments and performance reports/]
+SetAgenda[Define discussion agenda]
+SendReminder[Send reminder notification]
+PrepComplete([ ])
+end
+
+PrepPhase --> ReviewRecords
+ReviewRecords --> StudentDB
+StudentDB --> CollectWork
+CollectWork --> SetAgenda
+SetAgenda --> SendReminder
+SendReminder --> PrepComplete
+
+PrepComplete --> MeetingPhase
+
+subgraph Meeting Discussion
+MeetingPhase[Conduct meeting]
+WelcomeParents[Welcome and introductions]
+DiscussProgress[Discuss student progress in detail]
+BehaviorCheck{Behavior concerns?}
+HighlightStrengths[Highlight strengths]
+AddressConcerns[Address behavioral issues]
+ParentInput[/Parent feedback and questions/]
+AgreeActions[Agree on action plan]
+DiscussionComplete([ ])
+end
+
+MeetingPhase --> WelcomeParents
+WelcomeParents --> DiscussProgress
+DiscussProgress --> BehaviorCheck
+BehaviorCheck -- Yes --> AddressConcerns
+BehaviorCheck -- No --> HighlightStrengths
+AddressConcerns --> ParentInput
+HighlightStrengths --> ParentInput
+ParentInput --> AgreeActions
+AgreeActions --> DiscussionComplete
+
+DiscussionComplete --> DocumentationPhase
+
+subgraph Documentation and Follow-Up
+DocumentationPhase[Document outcomes]
+UpdateRecords[[Update student file with notes]]
+ActionTasks[Assign follow-up tasks]
+FollowUpDate[/Schedule follow-up if required/]
+FollowUpNeeded{Follow-up required?}
+ClosureNote[Send summary email to parents]
+end
+
+DocumentationPhase --> UpdateRecords
+UpdateRecords --> StudentDB
+UpdateRecords --> ActionTasks
+ActionTasks --> FollowUpNeeded
+FollowUpNeeded -- Yes --> FollowUpDate
+FollowUpDate -->|Add to calendar| CalendarDB
+FollowUpNeeded -- No --> ClosureNote
+FollowUpDate --> ClosureNote
+ClosureNote --> Exit
+Exit --> End

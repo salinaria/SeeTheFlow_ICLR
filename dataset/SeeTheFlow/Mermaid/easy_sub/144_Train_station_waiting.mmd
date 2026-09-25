@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Arrive at train station])
+End([Leave station])
+Idle([ ])
+
+DB[(Schedule Database)]
+
+Start --> Entrance
+
+subgraph Arrival and Preparation
+Entrance[Enter station building]
+Observe[/Check departure boards/]
+TicketCheck{Ticket available?}
+BuyTicket[[Purchase ticket at counter or machine]]
+Validate[Validate ticket at gate]
+Security[/Security screening/]
+End
+
+subgraph Waiting Area Activities
+FindPlatform[Locate assigned platform]
+Seat[Take a seat in waiting area]
+TimeCheck{Is departure time near?}
+Refreshments[Buy snacks or drinks]
+Restroom[Visit restroom]
+Monitor[/Listen for announcements/]
+DelayCheck{Delay announced?}
+UpdateInfo[[Update schedule information]]
+Relax[Read, work, or relax while waiting]
+End
+
+subgraph Boarding Process
+PreBoard[Move toward boarding zone]
+Queue[Stand in boarding line]
+BoardingCall{Boarding announced?}
+BoardTrain[Board the train]
+Settle[Find seat and store luggage]
+End
+
+Entrance --> Observe
+Observe --> TicketCheck
+TicketCheck -- No --> BuyTicket
+TicketCheck -- Yes --> Validate
+BuyTicket --> Validate
+Validate --> Security
+Security --> FindPlatform
+
+FindPlatform --> Seat
+Seat --> TimeCheck
+TimeCheck -- Not yet --> Relax
+TimeCheck -- Yes --> PreBoard
+Relax --> Monitor
+Monitor --> DelayCheck
+DelayCheck -- Yes --> UpdateInfo
+DelayCheck -- No --> TimeCheck
+UpdateInfo --> Seat
+Seat --> Refreshments
+Seat --> Restroom
+
+PreBoard --> BoardingCall
+BoardingCall -- Yes --> Queue
+BoardingCall -- No --> Monitor
+Queue --> BoardTrain
+BoardTrain --> Settle
+Settle --> End
+
+Observe --> DB
+UpdateInfo --> DB
+End --> Idle

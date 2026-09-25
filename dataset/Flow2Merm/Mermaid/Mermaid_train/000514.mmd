@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Define function `count_Rotation` with parameters `arr` and `n`"/]
+    B --> C["Iterate over array elements from index 1 to n-1"]
+    C --> D{"Check if current element < previous element"}
+    D -->|"Yes"| E[/"Return index of current element as number of rotations"/]
+    E --> F(["End"])
+    D -->|"No"| G["Continue to next element"]
+    G --> H{"Reached end of array?"}
+    H -->|"Yes"| I[/"Return 0 as number of rotations"/]
+    I --> F
+    H -->|"No"| C

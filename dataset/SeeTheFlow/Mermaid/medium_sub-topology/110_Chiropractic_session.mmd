@@ -1,0 +1,108 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C[(C)]
+D([D])
+E([E])
+
+A --> B
+B -->|e| C
+C --> F
+
+%% Subgraph 1: Initial Assessment
+subgraph Initial Assessment
+F[F]
+G[G]
+H{H}
+I[I]
+J[J]
+K[K]
+L[L]
+M[/M/]
+N[(N)]
+O{O}
+P[P]
+Q[[Q]]
+end
+
+F --> G
+G --> H
+H -- Yes --> I
+H -- No --> J
+I --> K
+J --> K
+K --> L
+L --> M
+M --> O
+O -- Yes --> P
+O -- No --> Q
+P -->|e| N
+N --> Q
+Q --> R
+
+%% Subgraph 2: Clinical Decision and Planning
+subgraph Clinical Decision and Planning
+R{R}
+S[S]
+T[T]
+U[[U]]
+V[/V/]
+W{W}
+X([X])
+end
+
+R -- Yes --> S
+R -- No --> T
+S --> U
+T --> U
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> Y
+
+%% Subgraph 3: Treatment Session
+subgraph Treatment Session
+Y[Y]
+Z[Z]
+AA[[AA]]
+AB[AB]
+AC[/AC/]
+AD{AD}
+AE[AE]
+AF[AF]
+AG[(AG)]
+AH[AH]
+end
+
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- Yes --> AE
+AD -- No --> AF
+AE --> AF
+AF --> AH
+AH -->|e| AG
+AG --> AI
+
+%% Subgraph 4: Post-Session and Follow-Up
+subgraph Post-Session and Follow-Up
+AI[/AI/]
+AJ[AJ]
+AK{AK}
+AL[AL]
+AM[AM]
+end
+
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AM
+AL --> D
+AM --> D
+
+X -->|e| D
+D --> E

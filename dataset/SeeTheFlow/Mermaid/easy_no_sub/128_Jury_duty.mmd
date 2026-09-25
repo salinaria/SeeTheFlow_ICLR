@@ -1,0 +1,51 @@
+flowchart TD
+    A([Jury Duty Process Begins])
+    B[/Receive jury summons notice/]
+    C[Review summons details and response deadline]
+    D{Eligible to serve?}
+    E[Submit deferral or exemption request]
+    F{Deferral approved?}
+    G[Confirm attendance with court]
+    H[(Juror Pool Database)]
+    I[Report to courthouse on assigned date]
+    J[Complete check-in and identity verification]
+    K[[Attend juror orientation session]] 
+    L[Take juror oath]
+    M{Assigned to a trial panel?}
+    N[Participate in voir dire questioning]
+    O{Selected as juror?}
+    P[Join jury box]
+    Q[Hear evidence and court instructions]
+    R[Deliberate with fellow jurors]
+    S[/Complete verdict form/]
+    T[Submit verdict to court]
+    U[[Process juror compensation]]
+    V([Jury service concluded])
+    W([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    D -- Yes --> G
+    E --> F
+    F -- Approved --> V
+    F -- Denied --> G
+    G -- Confirmation logged --> H
+    H --> I
+    I --> J
+    J -- Verified --> K
+    K --> L
+    L --> M
+    M -- Not assigned --> V
+    M -- Assigned --> N
+    N --> O
+    O -- Not selected --> V
+    O -- Selected --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T -- Verdict accepted --> U
+    U --> V
+    V --> W

@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B{"Is the target sum equal to 0?"}
+    B -->|"Yes"| C[/"Return True"/]
+    C --> Z(["End"])
+    B -->|"No"| D{"Is the number of elements n equal to 0?"}
+    D -->|"Yes"| E[/"Return False"/]
+    E --> Z
+    D -->|"No"| F{"Is the last element of the set greater than the target sum?"}
+    F -->|"Yes"| G["Call is_subset_sum excluding the last element"]
+    G --> H[/"Return the result of the recursive call"/]
+    H --> Z
+    F -->|"No"| I["Call is_subset_sum excluding the last element (first recursive call)"]
+    I --> J["Call is_subset_sum excluding the last element and reducing the target sum by the value of the last element (second recursive call)"]
+    J --> K[/"Return the logical OR of the first and second recursive calls"/]
+    K --> Z

@@ -1,0 +1,51 @@
+flowchart TD
+    A([Start Play Session])
+    B[/Observe pet body language and energy levels/]
+    C{Is the pet receptive to interaction?}
+    D[[Perform quick health and safety check]]
+    E{Any signs of discomfort or illness?}
+    F[Select appropriate toy or activity]
+    G[(Toy Inventory)]
+    H[Choose a safe play environment]
+    I{Is the environment secure and hazard-free?}
+    J[Prepare the play space]
+    K([ ])
+    L[Invite the pet to engage]
+    M{Is the pet interested?}
+    N[Engage in interactive play]
+    O[Monitor behavior and energy levels]
+    P{Is the pet overstimulated?}
+    Q[Pause for calming break]
+    R[/Provide water and hydration check/]
+    S{Resume play?}
+    T[Conclude play session positively]
+    U[(Activity Log)]
+    V([End Session])
+
+    A --> B
+    B --> C
+    C -- Yes --> D
+    C -- No --> T
+    D --> E
+    E -- Healthy --> F
+    E -- Issue detected --> T
+    F --> G
+    G --> H
+    H --> I
+    I -- Safe --> J
+    I -- Unsafe --> H
+    J --> K
+    K --> L
+    L --> M
+    M -- Interested --> N
+    M -- Not interested --> T
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    P -- No --> R
+    Q --> R
+    R --> S
+    S -- Resume --> N
+    S -- End play --> T
+    T --> U
+    U --> V

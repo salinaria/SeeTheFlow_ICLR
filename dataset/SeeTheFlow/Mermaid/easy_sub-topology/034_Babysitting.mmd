@@ -1,0 +1,77 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C{C}
+D[(D)]
+E([E])
+F([F])
+G([G])
+
+A --> B
+B --> C
+C -- No --> G
+C -- Yes --> D
+D --> F
+
+%% Preparation Phase
+subgraph Preparation Phase
+P1[P1]
+P2[/P2/]
+P3{P3}
+P4[P4]
+P5[[P5]]
+P6[P6]
+end
+
+F --> P1
+P1 --> P2
+P2 --> P3
+P3 -- Yes --> P4
+P3 -- No --> P5
+P4 --> P5
+P5 --> P6
+
+%% Active Babysitting Phase
+subgraph Childcare and Supervision
+C1[C1]
+C2[/C2/]
+C3[C3]
+C4{C4}
+C5[C5]
+C6{C6}
+C7[[C7]]
+C8[C8]
+C9[/C9/]
+end
+
+P6 -- Arrival --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> C8
+C8 --> C9
+
+%% Closing Phase
+subgraph Wrap-Up and Handover
+W1[W1]
+W2[/W2/]
+W3{W3}
+W4[[W4]]
+W5[W5]
+end
+
+C9 --> W1
+W1 --> W2
+W2 --> W3
+W3 -- Yes --> W4
+W3 -- No --> W5
+W4 --> W5
+W5 -- Payment confirmed --> E
+E --> G

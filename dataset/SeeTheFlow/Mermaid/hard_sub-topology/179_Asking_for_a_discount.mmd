@@ -1,0 +1,103 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([Abort])
+CRM[(CRM)]
+PolicyDB[(PolicyDB)]
+ApprovalLog[(ApprovalLog)]
+NotifyFinance[/NotifyFinance/]
+ArchiveRequest[[ArchiveRequest]]
+
+Start --> A1
+
+%% Subgraph 1: Preparation Phase
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[/A6/]
+A7[[A7]]
+A8{A8}
+A9[A9]
+A10[A10]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> Abort
+A4 -- Yes --> A5
+A5 --> A6
+A6 --> CRM
+CRM --> A7
+A7 --> A8
+A8 -- Yes --> A9
+A8 -- No --> A9
+A9 --> A10
+
+%% Subgraph 2: Strategy and Approval
+subgraph Strategy and Approval
+B1[B1]
+B2{B2}
+B3[/B3/]
+B4[[B4]]
+B5[B5]
+B6[/B6/]
+B7{B7}
+B8[B8]
+B9[B9]
+B10{B10}
+B11[B11]
+end
+
+A10 --> B1
+B1 --> B2
+B2 -- Yes --> B3
+B2 -- No --> B5
+B3 --> PolicyDB
+PolicyDB --> B4
+B4 -- Approved --> B11
+B4 -- Rejected --> B5
+B5 --> B6
+B6 --> B7
+B7 -- No --> B8
+B7 -- Yes --> B11
+B8 --> B9
+B9 --> B10
+B10 -- No --> Abort
+B10 -- Yes --> B11
+
+%% Subgraph 3: Negotiation and Closure
+subgraph Negotiation and Closure
+C1[C1]
+C2{C2}
+C3[C3]
+C4[C4]
+C5{C5}
+C6[C6]
+C7[/C7/]
+C8[C8]
+C9[[C9]]
+C10[C10]
+end
+
+B11 --> ApprovalLog
+ApprovalLog --> C1
+C1 --> C2
+C2 -- Yes --> C6
+C2 -- No --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C1
+C5 -- No --> Abort
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> NotifyFinance
+NotifyFinance --> C10
+C10 --> ArchiveRequest
+ArchiveRequest --> End

@@ -1,0 +1,99 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+MatchArchive[(MatchArchive)]
+FanRecords[(FanRecords)]
+
+Start --> KickoffEvent
+KickoffEvent[KickoffEvent] --> PreCheck
+
+subgraph PreMatch_Preparation [PreMatch_Preparation]
+    PreCheck[PreCheck]
+    SecurityScan[/SecurityScan/]
+    TicketValidation[[TicketValidation]]
+    InvalidTicket{InvalidTicket}
+    DenyEntry[DenyEntry]
+    GrantEntry[GrantEntry]
+    StoreAttendance[(StoreAttendance)]
+    TeamArrival[TeamArrival]
+    WarmUp[WarmUp]
+    CoinToss[[CoinToss]]
+    DecideSide{DecideSide}
+    ChooseSide[ChooseSide]
+    ChooseKick[ChooseKick]
+end
+
+KickoffEvent --> PreCheck
+PreCheck -->|e| SecurityScan
+SecurityScan --> TicketValidation
+TicketValidation --> InvalidTicket
+InvalidTicket -- No --> GrantEntry
+InvalidTicket -- Yes --> DenyEntry
+GrantEntry --> StoreAttendance
+DenyEntry --> StoreAttendance
+StoreAttendance --> FanRecords
+PreCheck -->|e| TeamArrival
+TeamArrival --> WarmUp
+WarmUp --> CoinToss
+CoinToss --> DecideSide
+DecideSide -- Yes --> ChooseSide
+DecideSide -- No --> ChooseKick
+ChooseSide --> Transition1
+ChooseKick --> Transition1
+
+subgraph FirstHalf_Play [FirstHalf_Play]
+    KickOff[KickOff]
+    InPlay{InPlay}
+    NormalPlay[NormalPlay]
+    FoulEvent{FoulEvent}
+    IssueCard[IssueCard]
+    FreeKick[/FreeKick/]
+    GoalAttempt[GoalAttempt]
+    GoalCheck{GoalCheck}
+    AwardGoal[AwardGoal]
+    UpdateScore[/UpdateScore/]
+end
+
+Transition1 --> KickOff
+KickOff --> InPlay
+InPlay -- Yes --> NormalPlay
+NormalPlay --> FoulEvent
+FoulEvent -- Yes --> IssueCard
+IssueCard --> FreeKick
+FoulEvent -- No --> GoalAttempt
+GoalAttempt --> GoalCheck
+GoalCheck -- Yes --> AwardGoal
+GoalCheck -- No --> InPlay
+AwardGoal --> UpdateScore
+UpdateScore --> InPlay
+
+subgraph HalfTime_and_SecondHalf [HalfTime_and_SecondHalf]
+    HalfTime[HalfTime]
+    BreakActivities[BreakActivities]
+    TacticalReview[[TacticalReview]]
+    SecondHalfKick[SecondHalfKick]
+    ExtraTimeCheck{ExtraTimeCheck}
+    ExtraTime[ExtraTime]
+    PenaltyCheck{PenaltyCheck}
+    PenaltyShootout[PenaltyShootout]
+end
+
+InPlay -->|e| HalfTime
+HalfTime --> BreakActivities
+BreakActivities --> TacticalReview
+TacticalReview --> SecondHalfKick
+SecondHalfKick --> ExtraTimeCheck
+ExtraTimeCheck -- No --> MatchEnd
+ExtraTimeCheck -- Yes --> ExtraTime
+ExtraTime --> PenaltyCheck
+PenaltyCheck -- Yes --> PenaltyShootout
+PenaltyCheck -- No --> MatchEnd
+PenaltyShootout --> MatchEnd
+
+MatchEnd[MatchEnd]
+MatchEnd --> RecordResult
+RecordResult[/RecordResult/]
+RecordResult --> MatchArchive
+RecordResult --> End

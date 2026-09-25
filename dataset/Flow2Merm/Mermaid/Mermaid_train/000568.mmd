@@ -1,0 +1,24 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input the string 's'"/]
+    B --> C["Initialize 'chars' with the value of 's'"]
+    C --> D["Initialize 'count_left' to 0"]
+    D --> E["Initialize 'count_right' to 0"]
+    E --> F["Initialize 'swap' to 0"]
+    F --> G["Initialize 'imbalance' to 0"]
+    G --> H["For each character 'i' in 'chars'"]
+    H --> I{"Is character 'i' '['?"}
+    I -->|Yes| J["Increment 'count_left' by 1"]
+    J --> K{"Is 'imbalance' > 0?"}
+    K -->|Yes| L["Increment 'swap' by 'imbalance'"]
+    L --> M["Decrement 'imbalance' by 1"]
+    M --> N["Continue to the next character"]
+    K -->|No| N
+    I -->|No| O{"Is character 'i' ']'?"}
+    O -->|Yes| P["Increment 'count_right' by 1"]
+    P --> Q["Assign 'count_right' - 'count_left' to 'imbalance'"]
+    Q --> N
+    O -->|No| N
+    N --> R{"Is there any character left?"}
+    R -->|Yes| H
+    R -->|No| S[/"Output the value of 'swap'"/]
+    S --> T(["End"])

@@ -1,0 +1,18 @@
+flowchart TD
+    A(["Start"]) --> B[/"Enter the string"/]
+    B --> C["Initialize 'flag_l' to False"]
+    C --> D["Initialize 'flag_n' to False"]
+    D --> E{"For each character 'i' in the string"}
+    E --> F{"Is 'i' a letter?"}
+    F -->|Yes| G["Set 'flag_l' to True"]
+    G --> H{"Is 'i' a number?"}
+    F -->|No| H
+    H -->|Yes| I["Set 'flag_n' to True"]
+    I --> J{{"Continue loop"}}
+    H -->|No| J
+    J -->|End of Loop| K{"Are 'flag_l' and 'flag_n' True?"}
+    E -->|End of Loop| K
+    K -->|Yes| L[/"The string contains at least one letter and one number"/]
+    K -->|No| M[/"The string does not contain at least one letter and one number"/]
+    L --> N(["End"])
+    M --> N

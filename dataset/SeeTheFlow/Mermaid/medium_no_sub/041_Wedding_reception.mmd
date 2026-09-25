@@ -1,0 +1,66 @@
+flowchart TD
+    Start([Wedding Reception Begins])
+    GuestArrival[Guests arrive at the venue entrance]
+    WelcomeDesk[Welcome Desk]
+    GuestListDB[(Guest List Database)]
+    CheckRSVP{Is RSVP confirmed?}
+    RSVPConfirmed[Confirm attendance and mark check-in]
+    IssueBadge[Provide seating card and welcome kit]
+    DirectCocktail[Direct guests to cocktail area]
+    WaitArea[Guests enjoy welcome drinks and networking]
+    CeremonyTransition([ ])
+    CeremonyStart[Announce couple entrance]
+    Empty1([ ])
+    PhotoSession[Couple greets guests and takes photos]
+    MoveReceptionHall[Transition to main reception hall]
+    SeatingChart[/Display seating chart/]
+    AssignTable[Assign table to each guest]
+    TableDB[(Seating Allocation DB)]
+    GrandEntrance[Grand Entrance]
+    DinnerService[[Coordinate Catering Service]]
+    DietaryCheck{Special dietary requirements?}
+    SpecialMeal[Serve special dietary meal]
+    StandardMeal[Serve standard plated dinner]
+    Toasts[Best man and maid of honor speeches]
+    Entertainment[[Manage DJ and live performances]]
+    DanceFloor[Open dance floor for all guests]
+    CakeCutting[Wedding cake cutting ceremony]
+    GiftCollection[/Collect and register gifts/]
+    GiftDB[(Gift Registry Database)]
+    VendorCoord[[Coordinate Vendors and Staff]]
+    PaymentProcess[Finalize vendor payments]
+    FeedbackForm[/Collect guest feedback/]
+    End([Reception Concludes])
+
+    Start --> GuestArrival
+    GuestArrival --> WelcomeDesk
+    WelcomeDesk --> CheckRSVP
+    CheckRSVP -- Yes --> RSVPConfirmed
+    CheckRSVP -- No --> IssueBadge
+    RSVPConfirmed --> IssueBadge
+    IssueBadge --> DirectCocktail
+    DirectCocktail --> WaitArea
+    WaitArea --> CeremonyTransition
+    CeremonyTransition --> CeremonyStart
+    CeremonyStart --> Empty1
+    Empty1 --> PhotoSession
+    PhotoSession --> MoveReceptionHall
+    MoveReceptionHall --> SeatingChart
+    SeatingChart --> AssignTable
+    AssignTable --> TableDB
+    AssignTable --> GrandEntrance
+    GrandEntrance --> DinnerService
+    DinnerService --> DietaryCheck
+    DietaryCheck -- Yes --> SpecialMeal
+    DietaryCheck -- No --> StandardMeal
+    SpecialMeal --> Toasts
+    StandardMeal --> Toasts
+    Toasts --> Entertainment
+    Entertainment --> DanceFloor
+    DanceFloor --> CakeCutting
+    CakeCutting --> GiftCollection
+    GiftCollection --> GiftDB
+    GiftDB --> VendorCoord
+    VendorCoord --> PaymentProcess
+    PaymentProcess -- Completed --> FeedbackForm
+    FeedbackForm --> End

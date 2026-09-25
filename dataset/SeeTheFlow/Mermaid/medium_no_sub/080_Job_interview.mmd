@@ -1,0 +1,67 @@
+flowchart TD
+    A([Start Interview Process])
+    B[Identify hiring need and role requirements]
+    C[/Receive job application/]
+    D[(Applicant Tracking System)]
+    E[Screen resume against job criteria]
+    F{Meets minimum qualifications?}
+    G[Send rejection email]
+    H([ ])
+    I[Schedule initial interview]
+    J[/Send interview invitation/]
+    K{Candidate confirms availability?}
+    L[Reschedule interview]
+    M[[Conduct HR screening interview]]
+    N{Pass HR screening?}
+    O[Arrange technical interview]
+    P[[Conduct technical assessment]]
+    Q[/Collect interviewer feedback/]
+    R[(Feedback Database)]
+    S{Technical requirements met?}
+    T[Organize final interview with manager]
+    U[[Conduct final interview]]
+    V{Manager approves candidate?}
+    W[Perform reference check]
+    X{References satisfactory?}
+    Y[Prepare job offer]
+    Z[/Send offer letter/]
+    AA{Candidate accepts offer?}
+    AB[Initiate onboarding process]
+    AC([End Process])
+    AD[Archive candidate profile]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    G --> H
+    F -- Yes --> I
+    I --> J
+    J --> K
+    K -- No --> L
+    L --> J
+    K -- Yes --> M
+    M --> N
+    N -- Fail --> G
+    N -- Pass --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- No --> G
+    S -- Yes --> T
+    T --> U
+    U --> V
+    V -- No --> G
+    V -- Yes --> W
+    W --> X
+    X -- No --> G
+    X -- Yes --> Y
+    Y --> Z
+    Z --> AA
+    AA -- No --> AD
+    AD --> AC
+    AA -- Yes --> AB
+    AB --> AC

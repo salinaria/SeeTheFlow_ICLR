@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+HRDB[(HRDB)]
+LMSDB[(LMSDB)]
+
+Start -->|e| NeedsAnalysis
+NeedsAnalysis -->|e| HRDB
+HRDB -->|e| NeedsAnalysis
+
+subgraph Assessment and Planning
+    NeedsAnalysis[/NeedsAnalysis/]
+    SkillGap{SkillGap}
+    DefineObjectives[DefineObjectives]
+    BudgetCheck{BudgetCheck}
+    TrainingPlan[[TrainingPlan]]
+end
+
+NeedsAnalysis --> SkillGap
+SkillGap -- Yes --> DefineObjectives
+SkillGap -- No --> EmptyEnd
+DefineObjectives --> BudgetCheck
+BudgetCheck -- Approved --> TrainingPlan
+BudgetCheck -- Rejected --> End
+
+subgraph Design and Development
+    SelectFormat[SelectFormat]
+    DesignContent[[DesignContent]]
+    DevelopMaterials[DevelopMaterials]
+    ReviewContent{ReviewContent}
+    UploadLMS[/UploadLMS/]
+end
+
+TrainingPlan --> SelectFormat
+SelectFormat -->|e| DesignContent
+SelectFormat -->|e| DesignContent
+DesignContent --> DevelopMaterials
+DevelopMaterials --> ReviewContent
+ReviewContent -- Approved --> UploadLMS
+ReviewContent -- Rework --> DesignContent
+UploadLMS -->|e| LMSDB
+
+subgraph Delivery and Evaluation
+    ScheduleSessions[ScheduleSessions]
+    NotifyParticipants[/NotifyParticipants/]
+    DeliverTraining[[DeliverTraining]]
+    CollectFeedback[/CollectFeedback/]
+    AssessLearning{AssessLearning}
+    ReportResults[ReportResults]
+end
+
+LMSDB -->|e| ScheduleSessions
+ScheduleSessions --> NotifyParticipants
+NotifyParticipants --> DeliverTraining
+DeliverTraining --> CollectFeedback
+CollectFeedback --> AssessLearning
+AssessLearning -- Yes --> ReportResults
+AssessLearning -- No -->|e| DesignContent
+ReportResults -->|e| HRDB
+ReportResults --> End

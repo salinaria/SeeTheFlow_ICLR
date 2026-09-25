@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([City Council Meeting Begins])
+End([Meeting Adjourned])
+Empty([ ])
+
+CityRecords[(City Records Database)]
+PublicArchive[(Public Archive)]
+
+Start --> Notice[/Publish public meeting notice/]
+Notice -- Legal requirement --> CityRecords
+Notice --> AgendaPrep
+
+subgraph PreMeeting Preparation
+    AgendaPrep[Prepare meeting agenda]
+    CollectReports[/Collect department reports/]
+    LegalReview[[Conduct legal compliance review]]
+    FinalizeAgenda[Finalize agenda and distribute to council members]
+    AgendaApproved{Agenda approved by Mayor?}
+end
+
+AgendaPrep --> CollectReports
+CollectReports --> LegalReview
+LegalReview --> AgendaApproved
+AgendaApproved -- Yes --> FinalizeAgenda
+AgendaApproved -- No --> AgendaPrep
+
+FinalizeAgenda --> CallToOrder
+
+subgraph Opening Procedures
+    CallToOrder[Call meeting to order]
+    RollCall[/Record attendance/]
+    QuorumCheck{Is quorum present?}
+    ApproveMinutes[Approve previous meeting minutes]
+end
+
+CallToOrder --> RollCall
+RollCall --> QuorumCheck
+QuorumCheck -- Yes --> ApproveMinutes
+QuorumCheck -- No --> Empty
+Empty -- Reschedule --> End
+
+ApproveMinutes --> PublicComment
+
+subgraph Deliberation and Decisions
+    PublicComment[/Open public comment period/]
+    PresentItems[Present agenda items]
+    CouncilDiscussion[Council deliberates on proposals]
+    Vote{Motion approved?}
+    AssignActions[[Assign follow-up actions]]
+end
+
+PublicComment --> PresentItems
+PresentItems --> CouncilDiscussion
+CouncilDiscussion --> Vote
+Vote -- Approved --> AssignActions
+Vote -- Rejected --> PresentItems
+
+AssignActions --> UpdateRecords[Update official records]
+UpdateRecords -- Store minutes --> CityRecords
+UpdateRecords --> PublishDecisions[/Publish decisions to public/]
+PublishDecisions -- Archive copy --> PublicArchive
+PublishDecisions --> End

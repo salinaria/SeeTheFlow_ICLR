@@ -1,0 +1,139 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+CRM[(CRM)]
+InventoryDB[(InventoryDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> Welcome
+Welcome[Welcome]
+Welcome --> NeedHelp{NeedHelp}
+
+NeedHelp -- Yes --> AssignRep
+NeedHelp -- No --> Browse
+
+AssignRep[AssignRep]
+AssignRep --> ProfileCheck
+
+subgraph Customer_Engagement [Customer_Engagement]
+ProfileCheck{ProfileCheck}
+ProfileCheck -- Yes --> RetrieveProfile
+ProfileCheck -- No --> CreateProfile
+
+RetrieveProfile[/RetrieveProfile/]
+CreateProfile[/CreateProfile/]
+RetrieveProfile --> CRM
+CreateProfile --> CRM
+
+RetrieveProfile --> DiscoverNeeds
+CreateProfile --> DiscoverNeeds
+
+DiscoverNeeds[DiscoverNeeds]
+DiscoverNeeds --> RecommendZone
+
+RecommendZone{RecommendZone}
+RecommendZone -- Yes --> MoveToSection
+RecommendZone -- No --> GeneralOverview
+
+GeneralOverview[GeneralOverview]
+GeneralOverview --> MoveToSection
+
+MoveToSection[MoveToSection]
+end
+
+Browse[Browse]
+Browse --> AssistTrigger{AssistTrigger}
+AssistTrigger -- Yes --> AssignRep
+AssistTrigger -- No --> Observe
+
+Observe[Observe]
+Observe --> DemoOffer{DemoOffer}
+
+subgraph Product_Demonstration [Product_Demonstration]
+DemoOffer -- Yes --> SetupDemo
+DemoOffer -- No --> FeatureExplain
+
+SetupDemo[[SetupDemo]]
+SetupDemo --> CheckStock
+
+CheckStock[/CheckStock/]
+CheckStock --> InventoryDB
+CheckStock --> StockAvailable{StockAvailable}
+
+StockAvailable -- Yes --> RunDemo
+StockAvailable -- No --> OfferAlternative
+
+RunDemo[RunDemo]
+RunDemo --> HandsOn
+
+HandsOn[HandsOn]
+HandsOn --> AnswerQuestions
+
+AnswerQuestions[AnswerQuestions]
+AnswerQuestions --> InterestLevel
+
+FeatureExplain[FeatureExplain]
+FeatureExplain --> InterestLevel
+
+OfferAlternative[OfferAlternative]
+OfferAlternative --> RunDemo
+
+InterestLevel{InterestLevel}
+end
+
+InterestLevel -- Yes --> CheckoutProcess
+InterestLevel -- No --> CaptureFeedback
+
+subgraph Transaction [Transaction]
+CheckoutProcess[[CheckoutProcess]]
+CheckoutProcess --> PaymentMethod
+
+PaymentMethod{PaymentMethod}
+PaymentMethod -- Card --> ProcessCard
+PaymentMethod -- Cash --> AcceptCash
+PaymentMethod -- Financing --> FinancingFlow
+
+ProcessCard[/ProcessCard/]
+AcceptCash[/AcceptCash/]
+FinancingFlow[[FinancingFlow]]
+
+ProcessCard --> PaymentSuccess
+AcceptCash --> PaymentSuccess
+FinancingFlow --> ApprovalResult{ApprovalResult}
+
+ApprovalResult -- Yes --> PaymentSuccess
+ApprovalResult -- No --> PaymentFailure
+
+PaymentFailure[PaymentFailure]
+PaymentFailure --> PaymentMethod
+
+PaymentSuccess[PaymentSuccess]
+PaymentSuccess --> UpdateInventory
+
+UpdateInventory[/UpdateInventory/]
+UpdateInventory --> InventoryDB
+UpdateInventory --> PrintReceipt
+
+PrintReceipt[/PrintReceipt/]
+PrintReceipt --> OfferWarranty
+
+OfferWarranty{OfferWarranty}
+OfferWarranty -- Accepted --> AddWarranty
+OfferWarranty -- Declined --> ThankCustomer
+
+AddWarranty[AddWarranty]
+AddWarranty --> ThankCustomer
+
+ThankCustomer[ThankCustomer]
+end
+
+CaptureFeedback[/CaptureFeedback/]
+CaptureFeedback --> FeedbackDB
+CaptureFeedback --> ThankVisitor
+
+ThankVisitor[ThankVisitor]
+ThankVisitor --> End
+
+ThankCustomer --> End

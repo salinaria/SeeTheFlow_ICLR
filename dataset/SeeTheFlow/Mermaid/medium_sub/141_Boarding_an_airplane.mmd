@@ -1,0 +1,97 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Passenger decides to travel])
+End([Passenger seated on aircraft])
+SystemDB[(Airline Reservation System)]
+SecurityDB[(Security Watchlist Database)]
+BoardingClosed([ ])
+
+Start --> A1
+BoardingClosed --> End
+
+subgraph Booking and Preparation
+A1[Search available flights online]
+A2[/Enter passenger and payment details/]
+A3{Payment authorized?}
+A4[Issue electronic ticket]
+A5[(Booking Database)]
+A6[/Receive e-ticket by email/]
+A7[Review baggage policy and restrictions]
+A8[[Online Check-in Process]]
+A9[/Download or print boarding pass/]
+A10{Add checked baggage?}
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A4
+A3 -- No --> A2
+A4 --> A5
+A4 --> SystemDB
+A4 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+end
+
+subgraph Airport Check-in and Baggage
+B1[Arrive at departure airport]
+B2{Checked baggage required?}
+B3[Proceed to bag drop counter]
+B4[/Print baggage tag/]
+B5[Place bag on conveyor belt]
+B6[(Baggage Handling System)]
+B7[Receive baggage receipt]
+B8[Proceed to security checkpoint]
+
+B1 --> B2
+A10 -- Yes --> B3
+A10 -- No --> B8
+B2 -- Yes --> B3
+B2 -- No --> B8
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B5 --> B7
+B7 --> B8
+end
+
+subgraph Security and Departure Gate
+C1[Present ID and boarding pass]
+C2{Identity verified?}
+C3[(Security Watchlist Database)]
+C4[Screen carry-on luggage]
+C5{Prohibited items detected?}
+C6[Secondary inspection process]
+C7[Access departure lounge]
+C8[/Monitor boarding announcements/]
+C9[Queue at boarding gate]
+C10[[Gate Boarding Validation]]
+C11{Boarding pass valid?}
+C12[Walk through jet bridge]
+C13[Locate assigned seat]
+C14[Store carry-on baggage]
+C15[Fasten seatbelt and prepare for departure]
+
+B8 --> C1
+C1 --> C2
+C2 -- Check --> C3
+C2 -- Verified --> C4
+C2 -- Denied --> BoardingClosed
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> C7
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 -- Valid --> C12
+C11 -- Invalid --> BoardingClosed
+C12 --> C13
+C13 --> C14
+C14 --> C15
+end
+
+C15 --> End

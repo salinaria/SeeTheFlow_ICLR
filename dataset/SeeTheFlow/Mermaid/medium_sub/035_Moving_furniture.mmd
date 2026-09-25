@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start Moving Process])
+Trigger[/Customer submits moving request/]
+InventoryDB[(Inventory Database)]
+End([Move Completed])
+Exit([ ])
+
+Start --> Trigger
+Trigger -- Store request --> InventoryDB
+InventoryDB --> PlanMove
+
+subgraph Planning Phase
+    PlanMove[Review moving requirements and timeline]
+    SurveyHome[Conduct home survey]
+    EstimateVolume[Calculate furniture volume]
+    SpecialItems{Any fragile or oversized items?}
+    CreatePlan[Develop moving plan]
+    CostEstimate[/Prepare cost estimate/]
+    ClientApproval{Client approves estimate?}
+    ScheduleDate[Schedule moving date]
+    AssignCrew[[Assign moving crew]]
+end
+
+PlanMove --> SurveyHome
+SurveyHome --> EstimateVolume
+EstimateVolume --> SpecialItems
+SpecialItems -- Yes --> CreatePlan
+SpecialItems -- No --> CreatePlan
+CreatePlan --> CostEstimate
+CostEstimate --> ClientApproval
+ClientApproval -- Approved --> ScheduleDate
+ClientApproval -- Rejected --> End
+ScheduleDate --> AssignCrew
+AssignCrew --> PackingPrep
+
+subgraph Packing and Preparation
+    PackingPrep[Prepare packing materials]
+    LabelBoxes[Label boxes by room]
+    Disassemble[[Disassemble large furniture]]
+    ProtectItems[Wrap and protect furniture]
+    InventoryCheck[/Update inventory list/]
+    AccessCheck{Building access confirmed?}
+    ConfirmElevator[Reserve elevator if required]
+    ParkingPermit[Arrange parking permits]
+end
+
+PackingPrep --> LabelBoxes
+LabelBoxes --> Disassemble
+Disassemble --> ProtectItems
+ProtectItems --> InventoryCheck
+InventoryCheck --> InventoryDB
+InventoryCheck --> AccessCheck
+AccessCheck -- Yes --> ConfirmElevator
+AccessCheck -- No --> ParkingPermit
+ConfirmElevator --> LoadTruck
+ParkingPermit --> LoadTruck
+
+subgraph Transportation and Delivery
+    LoadTruck[Load items into truck]
+    SecureLoad[Secure items for transit]
+    Transport[Transport to new location]
+    TrafficCheck{Traffic delay?}
+    NotifyClient[/Notify client of delay/]
+    ArriveSite[Arrive at destination]
+    UnloadTruck[Unload furniture]
+    Reassemble[[Reassemble furniture]]
+    PlaceItems[Place items in designated rooms]
+    FinalWalkthrough[Conduct final walkthrough]
+    DamageCheck{Any damage reported?}
+    IssueReport[/Log damage report/]
+end
+
+LoadTruck --> SecureLoad
+SecureLoad --> Transport
+Transport --> TrafficCheck
+TrafficCheck -- Yes --> NotifyClient
+TrafficCheck -- No --> ArriveSite
+NotifyClient --> ArriveSite
+ArriveSite --> UnloadTruck
+UnloadTruck --> Reassemble
+Reassemble --> PlaceItems
+PlaceItems --> FinalWalkthrough
+FinalWalkthrough --> DamageCheck
+DamageCheck -- Yes --> IssueReport
+DamageCheck -- No --> End
+IssueReport --> End
+
+End --> Exit

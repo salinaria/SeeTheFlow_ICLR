@@ -1,0 +1,140 @@
+graph RL
+    N0([Warehouse Entry])
+    N1[[Return Logistics]]
+    N2(Rail Transport Coordination)
+    N3[[Hazardous Material Transport]]
+    N4(Cross_docking)
+    N5(Inventory Sync)
+    N6[/Deconsolidation/]
+    N7[Supply Chain Visibility]
+    N8[Damage Reporting]
+    N9[Pickup Request]
+    N10[/start/]
+    N11[Cold Chain Management]
+    N12[Packing Process]
+    N13[/Package Labeling/]
+    N14([Hub Transfer])
+    N15(Delay Notification)
+    N16[/Global Trade Compliance/]
+    N17([Demand Forecasting Integration])
+    S0(( ))
+    S1(( ))
+    M1(( ))
+    M2(( ))
+    subgraph Ocean Freight Management
+        nest0_0[[Pallet Stacking]]
+        nest0_1[Sorting Center]
+    end
+    subgraph Route Optimization Software
+        nest1_0{Consolidation}
+        nest1_1[Customs Clearance]
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 --> N8
+    N8 -.-> N9
+    N9 --> N10
+    N10 -.-> N11
+    N11 -.-> N12
+    N12 -.-> N13
+    N13 -.-> N14
+    N14 --> N15
+    N15 -.-> N16
+    N16 -.-> N17
+    nest0_0 -.-> nest0_1
+    N8 -.-> nest0_0
+    nest0_1 -.-> N2
+    nest1_0 --> nest1_1
+    N4 -.-> nest1_0
+    nest1_1 --> N10
+    N5 -.-> S0
+    S0 -.-> N9
+    S0 --> N10
+    S0 --> N16
+    S0 -.-> N15
+    N8 --> S1
+    S1 --> N17
+    S1 -.-> N11
+    S1 -.-> N16
+    S1 -.-> |transfers| N15
+    N5 -.-> M1
+    N0 -.-> M1
+    N3 --> M1
+    M1 -.-> N7
+    N2 -.-> M2
+    N3 --> M2
+    N4 -.-> M2
+    M2 --> N7
+    style N0 fill:#E0E6E9,stroke:#AABEC6
+    style N1 fill:#EBEBEB,stroke:#E0E0E0
+    style N2 fill:#E0E6E9,stroke:#AABEC6
+    style N3 fill:#E0E6E9,stroke:#AABEC6
+    style N4 fill:#FCE4EC,stroke:#E91E63
+    style N5 fill:#EBEBEB,stroke:#E0E0E0
+    style N6 fill:#FCE4EC,stroke:#E91E63
+    style N7 fill:#FCE4EC,stroke:#E91E63
+    style N8 fill:#E0E6E9,stroke:#AABEC6
+    style N9 fill:#E0E6E9,stroke:#AABEC6
+    style N10 fill:#E0E6E9,stroke:#AABEC6
+    style N11 fill:#EBEBEB,stroke:#E0E0E0
+    style N12 fill:#EBEBEB,stroke:#E0E0E0
+    style N13 fill:#E0E6E9,stroke:#AABEC6
+    style N14 fill:#EBEBEB,stroke:#E0E0E0
+    style N15 fill:#FCE4EC,stroke:#E91E63
+    style N16 fill:#EBEBEB,stroke:#E0E0E0
+    style N17 fill:#FCE4EC,stroke:#E91E63
+    style S0 fill:#FCE4EC,stroke:#E91E63
+    style S1 fill:#EBEBEB,stroke:#E0E0E0
+    style M1 fill:#E0E6E9,stroke:#AABEC6
+    style M2 fill:#E0E6E9,stroke:#AABEC6
+    style nest0_0 fill:#E0E6E9,stroke:#AABEC6
+    style nest0_1 fill:#E0E6E9,stroke:#AABEC6
+    style nest1_0 fill:#E0E6E9,stroke:#AABEC6
+    style nest1_1 fill:#E0E6E9,stroke:#AABEC6
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#E0E0E0,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 38 stroke:#AABEC6,stroke-width:2px,fill:none;
+    linkStyle 39 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 40 stroke:#E91E63,stroke-width:2px,fill:none;

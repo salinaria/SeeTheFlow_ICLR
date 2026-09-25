@@ -1,0 +1,106 @@
+flowchart TD
+Start([Start])
+ReceiveReq[/ReceiveReq/]
+ClarifyScope[ClarifyScope]
+ScopeClear{ScopeClear}
+GatherReq[GatherReq]
+AnalyzeConstraints[AnalyzeConstraints]
+DefineCriteria[DefineCriteria]
+CreateTasks[CreateTasks]
+SelectTech[SelectTech]
+TechApproved{TechApproved}
+ResearchTech[ResearchTech]
+SetupRepo[[SetupRepo]]
+InitProject[InitProject]
+ConfigureEnv[ConfigureEnv]
+EnvReady{EnvReady}
+InstallDeps[InstallDeps]
+DesignArch[DesignArch]
+ReviewArch[[ReviewArch]]
+ArchApproved{ArchApproved}
+RefineArch[RefineArch]
+CreateBranch[CreateBranch]
+ImplementFeature[ImplementFeature]
+WriteFunction[WriteFunction]
+FollowStandards[FollowStandards]
+RunLocalBuild[RunLocalBuild]
+BuildSuccess{BuildSuccess}
+DebugCode[DebugCode]
+WriteUnitTests[WriteUnitTests]
+RunUnitTests[RunUnitTests]
+TestsPass{TestsPass}
+FixFailures[FixFailures]
+CommitChanges[CommitChanges]
+PushRepo[/PushRepo/]
+OpenPR[/OpenPR/]
+PeerReview[[PeerReview]]
+ReviewApproved{ReviewApproved}
+AddressComments[AddressComments]
+MergeBranch[MergeBranch]
+DeployStaging[/DeployStaging/]
+StagingStable{StagingStable}
+FixStagingIssues[FixStagingIssues]
+UpdateDocs[UpdateDocs]
+PrepareRelease[PrepareRelease]
+DeployProd[/DeployProd/]
+ProdHealthy{ProdHealthy}
+Rollback[Rollback]
+End([End])
+Empty([Empty])
+
+Start --> ReceiveReq
+ReceiveReq --> ClarifyScope
+ClarifyScope --> ScopeClear
+ScopeClear -- No --> GatherReq
+GatherReq --> AnalyzeConstraints
+AnalyzeConstraints --> DefineCriteria
+DefineCriteria --> CreateTasks
+ScopeClear -- Yes --> CreateTasks
+CreateTasks --> SelectTech
+SelectTech --> TechApproved
+TechApproved -- No --> ResearchTech
+ResearchTech --> SelectTech
+TechApproved -- Yes --> SetupRepo
+SetupRepo --> InitProject
+InitProject --> ConfigureEnv
+ConfigureEnv --> EnvReady
+EnvReady -- No --> InstallDeps
+InstallDeps --> ConfigureEnv
+EnvReady -- Yes --> DesignArch
+DesignArch --> ReviewArch
+ReviewArch --> ArchApproved
+ArchApproved -- No --> RefineArch
+RefineArch --> DesignArch
+ArchApproved -- Yes --> CreateBranch
+CreateBranch --> ImplementFeature
+ImplementFeature --> WriteFunction
+WriteFunction --> FollowStandards
+FollowStandards --> RunLocalBuild
+RunLocalBuild --> BuildSuccess
+BuildSuccess -- No --> DebugCode
+DebugCode --> RunLocalBuild
+BuildSuccess -- Yes --> WriteUnitTests
+WriteUnitTests --> RunUnitTests
+RunUnitTests --> TestsPass
+TestsPass -- No --> FixFailures
+FixFailures --> RunUnitTests
+TestsPass -- Yes --> CommitChanges
+CommitChanges --> PushRepo
+PushRepo --> OpenPR
+OpenPR --> PeerReview
+PeerReview --> ReviewApproved
+ReviewApproved -- No --> AddressComments
+AddressComments --> CommitChanges
+ReviewApproved -- Yes --> MergeBranch
+MergeBranch --> DeployStaging
+DeployStaging --> StagingStable
+StagingStable -- No --> FixStagingIssues
+FixStagingIssues --> DeployStaging
+StagingStable -- Yes --> UpdateDocs
+UpdateDocs --> PrepareRelease
+PrepareRelease --> DeployProd
+DeployProd --> ProdHealthy
+ProdHealthy -- No --> Rollback
+Rollback --> Empty
+ProdHealthy -- Yes --> End
+Empty --> End

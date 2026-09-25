@@ -1,0 +1,72 @@
+{
+  "index": 97,
+  "context": "Team-building event",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Team-building initiative begins])\n    B[Define objectives and expected cultural outcomes for the event]\n    C[Scope]\n    D{Are objectives aligned with company strategy?}\n    E[Revise goals with leadership input]\n    F[/Collect employee preferences through survey/]\n    G[(Employee Data Repository)]\n    H[Budget planning]\n    I[(Budget Database)]\n    J{Budget approved?}\n    K[Adjust cost structure]\n    L[Select event format and activities]\n    M[[Facilitator Coordination]]\n    N[Logistics booking]\n    O[/Send invitations and agenda/]\n    P{Minimum attendance confirmed?}\n    Q[Revise communication plan]\n    R[Execute event day activities and engagement exercises]\n    S[Capture feedback and performance insights]\n    T[/Post-event survey distribution/]\n    U[(Feedback Archive)]\n    V[Evaluate outcomes against objectives]\n    W([Event closed and insights shared])\n    X([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    D -- Yes --> F\n    E --> F\n    F -- Store data --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    J -- Yes --> L\n    K --> H\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> Q\n    P -- Yes --> R\n    Q --> O\n    R --> S\n    S --> T\n    T -- Collect responses --> U\n    U --> V\n    V -- Objectives met --> W\n    V -- Improvement needed --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Team Building Initiative Triggered])\nEnd([Event Closed Successfully])\nArchive([ ])\nParticipantsDB[(Participants Database)]\nBudgetDB[(Budget Records)]\n\nStart --> NeedsAssessment\nStart --> ParticipantsDB\n\nsubgraph Planning Phase\n    NeedsAssessment[Assess team needs and objectives]\n    DefineGoals[Define success criteria]\n    BudgetPlan[Prepare budget estimate]\n    ApproveBudget{Budget approved?}\n    ReviseBudget[Adjust budget proposal]\n    SelectDate[Select suitable date]\n    BookVenue[Secure venue and logistics]\nend\n\nNeedsAssessment --> DefineGoals\nDefineGoals --> BudgetPlan\nBudgetPlan --> ApproveBudget\nApproveBudget -- No --> ReviseBudget\nReviseBudget --> BudgetPlan\nApproveBudget -- Yes --> SelectDate\nSelectDate --> BookVenue\nBookVenue --> BudgetDB\n\nsubgraph Preparation Phase\n    DesignAgenda[Design event agenda]\n    VendorCoord[[Coordinate vendors and facilitators]]\n    SendInvites[/Send invitations to participants/]\n    TrackRSVP[/Collect RSVP responses/]\n    ConfirmAttendance{Minimum attendance reached?}\n    AdjustPlan[Modify activities or capacity]\nend\n\nBookVenue --> DesignAgenda\nDesignAgenda --> VendorCoord\nVendorCoord --> SendInvites\nSendInvites --> TrackRSVP\nTrackRSVP --> ConfirmAttendance\nConfirmAttendance -- No --> AdjustPlan\nAdjustPlan --> SendInvites\nConfirmAttendance -- Yes --> ExecuteEvent\n\nsubgraph Execution Phase\n    ExecuteEvent[Run team building activities]\n    MonitorEngagement[Monitor participation and morale]\n    IssueResolution{Any issues detected?}\n    ResolveIssues[Resolve logistical or team issues]\n    CollectFeedback[/Gather participant feedback/]\nend\n\nExecuteEvent --> MonitorEngagement\nMonitorEngagement --> IssueResolution\nIssueResolution -- Yes --> ResolveIssues\nResolveIssues --> MonitorEngagement\nIssueResolution -- No --> CollectFeedback\nCollectFeedback --> ParticipantsDB\n\nCollectFeedback --> EvaluateResults\nEvaluateResults[Evaluate outcomes against goals]\nEvaluateResults --> End\nEnd --> Archive",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nS([Stadiums])\nE([Stadiums])\nET([ ])\nA1[Define objectives and desired outcomes for the event]\nA2[Budget Planning]\nA3[/Collect team preferences and availability/]\nA4{Is budget approved?}\nA5[Revise budget proposal]\nA6[(Finance Records)]\nA7[Select event format and theme]\nA8{Indoor or outdoor event?}\nA9[Venue Search]\nA10[/Request venue proposals/]\nA11{Venue available on target date?}\nA12[Negotiate contract terms]\nA13[[Risk Assessment]]\nA14{Risks acceptable?}\nA15[Mitigate identified risks]\nA16[Design detailed agenda and activities]\nA17[[Facilitator Booking]]\nA18{Facilitator confirmed?}\nA19[Identify alternative facilitator]\nA20[/Send invitations to participants/]\nA21{Minimum attendance reached?}\nA22[Adjust date or encourage sign ups]\nA23[Arrange catering and logistics]\nA24[(Vendor Database)]\nA25[Prepare materials and equipment]\nA26[Conduct the team building event]\nA27[/Collect participant feedback/]\nA28[(Feedback Repository)]\nA29[Analyze outcomes against objectives]\nA30{Objectives achieved?}\nA31[Plan follow up actions for improvement]\nA32[Share results with leadership]\n\nS --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A2\nA4 -- Yes --> A6\nA6 --> A7\nA7 --> A8\nA8 -- Indoor --> A9\nA8 -- Outdoor --> A9\nA9 --> A10\nA10 --> A11\nA11 -- No --> A9\nA11 -- Yes --> A12\nA12 --> A13\nA13 --> A14\nA14 -- No --> A15\nA15 --> A13\nA14 -- Yes --> A16\nA16 --> A17\nA17 --> A18\nA18 -- No --> A19\nA19 --> A17\nA18 -- Yes --> A20\nA20 --> A21\nA21 -- No --> A22\nA22 --> A20\nA21 -- Yes --> A23\nA23 --> A24\nA24 --> A25\nA25 --> A26\nA26 --> A27\nA27 --> A28\nA28 --> A29\nA29 --> A30\nA30 -- No --> A31\nA31 --> A32\nA30 -- Yes --> A32\nA32 --> E\nS --> ET\nET --> A1",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Team Building Initiative Begins])\nEnd([Event Closed Successfully])\nArchive[(Event Documentation Database)]\nFeedbackDB[(Feedback Repository)]\nTrigger([ ])\n\nStart --> Idea\nTrigger --> Idea\n\nsubgraph Planning Phase\n    Idea[Define objectives and desired team outcomes]\n    BudgetCheck{Budget approved?}\n    BudgetRevise[Revise scope and adjust estimated costs]\n    ApproveBudget[Confirm financial allocation]\n    FormCommittee[Appoint organizing committee]\n    SelectDate[Choose suitable event date]\n    IdentifyVenue[Research and shortlist venues]\n    VenueAvailable{Venue available?}\n    NegotiateVenue[Negotiate contract and pricing]\n    ConfirmVenue[Confirm venue booking]\n    RiskPlan[[Risk assessment and mitigation plan]]\n    VendorList[/Collect vendor proposals/]\n    SelectVendor[Select catering and activity vendors]\nend\n\nsubgraph Preparation Phase\n    AnnounceEvent[Announce event to all employees]\n    RegistrationOpen[/Open registration form/]\n    TrackRSVP[(RSVP Database)]\n    RSVPCheck{Minimum participation reached?}\n    ReminderSend[Send reminder communication]\n    FinalAgenda[Create detailed event agenda]\n    MaterialsPrep[Prepare materials and equipment]\n    LogisticsPlan[[Logistics coordination checklist]]\n    ConfirmVendors[Confirm vendor attendance]\nend\n\nsubgraph Event Execution\n    SetupVenue[Set up venue and activity stations]\n    WelcomeSpeech[Deliver welcome and objectives briefing]\n    RunActivities[Facilitate team challenges and workshops]\n    MonitorEngagement{Engagement level acceptable?}\n    AdjustActivities[Adjust activities dynamically]\n    LunchBreak[Provide catering services]\n    CaptureMoments[/Capture photos and videos/]\n    CollectFeedback[/Distribute feedback survey/]\nend\n\nsubgraph Post Event Review\n    AnalyzeFeedback[Analyze survey results and insights]\n    ReportCreate[Prepare performance report]\n    LessonsLearned[[Lessons learned workshop]]\n    ImprovementPlan[Define improvement actions]\nend\n\nIdea --> BudgetCheck\nBudgetCheck -- No --> BudgetRevise\nBudgetRevise --> BudgetCheck\nBudgetCheck -- Yes --> ApproveBudget\nApproveBudget --> FormCommittee\nFormCommittee --> SelectDate\nSelectDate --> IdentifyVenue\nIdentifyVenue --> VenueAvailable\nVenueAvailable -- No --> IdentifyVenue\nVenueAvailable -- Yes --> NegotiateVenue\nNegotiateVenue --> ConfirmVenue\nConfirmVenue --> RiskPlan\nRiskPlan --> VendorList\nVendorList --> SelectVendor\nSelectVendor --> AnnounceEvent\n\nAnnounceEvent --> RegistrationOpen\nRegistrationOpen --> TrackRSVP\nTrackRSVP --> RSVPCheck\nRSVPCheck -- No --> ReminderSend\nReminderSend --> TrackRSVP\nRSVPCheck -- Yes --> FinalAgenda\nFinalAgenda --> MaterialsPrep\nMaterialsPrep --> LogisticsPlan\nLogisticsPlan --> ConfirmVendors\nConfirmVendors --> SetupVenue\n\nSetupVenue --> WelcomeSpeech\nWelcomeSpeech --> RunActivities\nRunActivities --> MonitorEngagement\nMonitorEngagement -- No --> AdjustActivities\nAdjustActivities --> RunActivities\nMonitorEngagement -- Yes --> LunchBreak\nLunchBreak --> CaptureMoments\nCaptureMoments --> CollectFeedback\nCollectFeedback --> FeedbackDB\nFeedbackDB --> AnalyzeFeedback\nAnalyzeFeedback --> ReportCreate\nReportCreate --> LessonsLearned\nLessonsLearned --> ImprovementPlan\nImprovementPlan --> Archive\nArchive --> End\nEnd --> Trigger",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 43,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Team-building initiative begins])\nB([ ])\nC[Define event purpose and success criteria]\nD[Set Objectives]\nE[/Collect employee preferences/]\nF[(Employee Data Repository)]\nG[Analyze survey results and participation trends]\nH{Is budget approved?}\nI[/Submit budget proposal/]\nJ[(Finance System)]\nK[Revise budget estimates]\nL[Confirm available budget]\nM[Select event format and theme]\nN{Indoor or outdoor event?}\nO[Research suitable venues]\nP[/Request venue proposals/]\nQ[(Venue Database)]\nR[Evaluate venue options against criteria]\nS{Venue available on preferred date?}\nT[Negotiate contract terms]\nU[[Legal contract review]]\nV[Sign venue agreement]\nW[Arrange catering and refreshments]\nX[/Collect dietary restrictions/]\nY[(Dietary Records)]\nZ[Design team-building activities]\nAA[[Engage external facilitator]]\nAB[Develop detailed agenda and schedule]\nAC[/Send invitations to participants/]\nAD[(RSVP Tracker)]\nAE{Minimum attendance reached?}\nAF[Promote event internally]\nAG[Finalize logistics and materials]\nAH[Prepare risk management plan]\nAI{Any identified risks?}\nAJ[Mitigate risks and update plan]\nAK[Confirm vendors and suppliers]\nAL[Conduct pre-event briefing with staff]\nAM[Execute team-building event]\nAN[/Capture photos and feedback/]\nAO[(Feedback Database)]\nAP[Analyze feedback and outcomes]\nAQ{Objectives achieved?}\nAR[Document lessons learned and best practices]\nAS[Share event summary with stakeholders]\nAT([Event officially closed])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG --> H\nH -- No --> I\nI --> J\nJ --> K\nK --> H\nH -- Yes --> L\nL --> M\nM --> N\nN -- Indoor --> O\nN -- Outdoor --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS -- No --> O\nS -- Yes --> T\nT --> U\nU -- Approved --> V\nU -- Revisions needed --> T\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AF\nAF --> AC\nAE -- Yes --> AG\nAG --> AH\nAH --> AI\nAI -- Risks identified --> AJ\nAI -- No major risks --> AK\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ -- No --> AR\nAQ -- Yes --> AR\nAR --> AS\nAS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 52,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Team-building initiative triggered])\nB[/Executive vision and objectives document/]\nC[(HR Database)]\nD[(Budget System)]\nE([Event successfully closed])\nF([ ])\nG([Project canceled])\n\nA --> B\nB --> C\nC --> D\nD --> H\n\n%% Planning Phase\nsubgraph Planning Phase\nH[Appoint event coordinator]\nI[Define clear team-building goals]\nJ{Are objectives measurable?}\nK[Refine success criteria]\nL[Set preliminary budget]\nM{Budget approved?}\nN[Adjust budget proposal]\nO[Select preferred event date]\nP{Date conflict detected?}\nQ[Reschedule proposed date]\nR[Create high-level project timeline]\nS[[Risk assessment workshop]]\nT[(Risk Register)]\nend\n\nH --> I\nI --> J\nJ -- No --> K\nJ -- Yes --> L\nK --> L\nL --> M\nM -- No --> N\nN --> L\nM -- Yes --> O\nO --> P\nP -- Yes --> Q\nQ --> O\nP -- No --> R\nR --> S\nS --> T\n\n%% Vendor and Logistics Phase\nsubgraph Vendor and Logistics\nU[Identify potential venues]\nV[/Request proposals from vendors/]\nW{Vendor within budget?}\nX[Shortlist vendors]\nY[Negotiate contracts]\nZ[[Legal contract review]]\nAA{Contract approved?}\nAB[Revise contract terms]\nAC[Confirm venue booking]\nAD[Arrange catering services]\nAE[Plan team activities]\nAF[/Send invitations to employees/]\nAG{Minimum attendance confirmed?}\nAH[Promote event internally]\nAI[(Vendor Database)]\nend\n\nT --> U\nU --> V\nV --> W\nW -- Yes --> X\nW -- No --> V\nX --> Y\nY --> Z\nZ --> AA\nAA -- No --> AB\nAB --> Y\nAA -- Yes --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- No --> AH\nAH --> AF\nAG -- Yes --> AI\n\n%% Execution Phase\nsubgraph Event Execution\nAJ[Prepare event materials and kits]\nAK[Conduct facilitator briefing]\nAL{All logistics ready?}\nAM[Resolve last-minute issues]\nAN([Event day kickoff])\nAO[Run team-building activities]\nAP[/Collect real-time feedback/]\nAQ{Issues during event?}\nAR[Implement contingency plan]\nAS[Close activities and thank participants]\nAT[[Post-event evaluation meeting]]\nAU[/Distribute satisfaction survey/]\nAV[(Feedback Repository)]\nAW{Overall satisfaction positive?}\nAX[Document lessons learned]\nAY[Plan improvement actions]\nend\n\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL -- No --> AM\nAM --> AL\nAL -- Yes --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ -- Yes --> AR\nAR --> AO\nAQ -- No --> AS\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW\nAW -- Yes --> AX\nAW -- No --> AY\nAX --> E\nAY --> E\n\nM -- Rejected twice --> G\nE --> F\nG --> F",
+      "validation": {
+        "ok": true,
+        "nodes": 51,
+        "edges": 60,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept 'args' as an input parameter for the method"/]
+    B --> C{"Check if 'args.post_data' is not empty"}
+    C -->|"Yes"| D[/"Return 'args.post_data'"/]
+    D --> E(["End"])
+    C -->|"No"| F{"Check if 'args.post_file' is not empty"}
+    F -->|"Yes"| G["Read the content of the file specified by 'args.post_file'"]
+    G --> H[/"Return the content read from the file"/]
+    H --> E
+    F -->|"No"| I[/"Return None"/]
+    I --> E

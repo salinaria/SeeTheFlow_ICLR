@@ -1,0 +1,30 @@
+flowchart TD
+    A(["Start"]) --> B{"Determine need to find inmate's court date and location"}
+    B --> |"Need confirmed"| C{"Is internet access available and comfortable to use?"}
+    C --> |"Yes"| D["Use online resources to find court date and location"]
+    D --> E[/"Gather necessary information (inmate name, number, etc.)"/]
+    E --> F["Access Inmate Locator Website or Bureau of Prisons website"]
+    F --> G["Enter required information into search options"]
+    G --> H[/"Obtain court date and location"/]
+    H --> I{"Is information insufficient or not found?"}
+    I --> |"Yes"| J{"Is the prison location known?"}
+    I --> |"No"| K{"Need to find location of a federal court?"}
+    K --> |"Yes"| L["Locate federal court online"]
+    L --> M[/"Input the court's name"/]
+    M --> N["Use Google or United States Courts website"]
+    N --> O[/"Obtain federal court's address and location"/]
+    O --> Z(["End"])
+    K --> |"No"| Z
+    C --> |"No"| J
+    J --> |"Yes"| P["Call or visit the prison for information"]
+    P --> Q[/"Obtain court date and location"/]
+    Q --> Z
+    J --> |"No"| R["Visit the nearest courthouse"]
+    R --> S["Speak with county clerk for court date information"]
+    S --> T[/"Obtain court date and location"/]
+    T --> Z
+    R --> U["Contact legal officials"]
+    U --> V[/"Contact information of prosecutor, defense attorney, or public defender"/]
+    V --> W["Reach out to legal officials involved in the case"]
+    W --> X[/"Obtain court date and location"/]
+    X --> Z

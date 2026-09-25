@@ -1,0 +1,42 @@
+flowchart TD
+A([Start]) 
+B[/Receive client inquiry/] 
+C[Capture basic client details in CRM] 
+D{Is inquiry complete and valid?} 
+E[Request missing information from client] 
+F[/Collect required documents/] 
+G{Are documents compliant?} 
+H[Notify client of compliance gaps] 
+I[[Perform KYC and risk assessment]] 
+J{Risk level acceptable?} 
+K[Escalate to compliance officer] 
+L[(Client Database)] 
+M[Create client profile] 
+N[[Generate service agreement]] 
+O[/Send agreement for signature/] 
+P{Agreement signed?} 
+Q[Activate client account] 
+R([Onboarding completed]) 
+S([ ]) 
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> B
+D -- Yes --> F
+F --> G
+G -- No --> H
+H --> F
+G -- Yes --> I
+I --> J
+J -- High Risk --> K
+K --> S
+J -- Acceptable --> M
+M --> L
+L --> N
+N --> O
+O --> P
+P -- No --> O
+P -- Yes --> Q
+Q --> R

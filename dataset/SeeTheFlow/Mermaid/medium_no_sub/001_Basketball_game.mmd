@@ -1,0 +1,80 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Teams arrive and enter locker rooms]
+D[/Player roster submission/]
+E[(League Database)]
+F[Verify player eligibility]
+G{All players eligible?}
+H[Resolve roster issues with officials]
+I[[Pre-game warm-up routine]]
+J[Coaches outline game strategy]
+K[Referee conducts equipment check]
+L{Equipment compliant?}
+M[Correct equipment issues]
+N([ ])
+O[Opening tip-off]
+P[Live gameplay execution]
+Q{Foul committed?}
+R[Record foul and stop clock]
+S{Shooting foul?}
+T[Free throw attempts]
+U[Inbound play restart]
+V{Ball out of bounds?}
+W[Update possession arrow]
+X{Score made?}
+Y[/Update scoreboard/]
+Z[(Game Statistics Database)]
+AA[Timeout requested]
+AB[[Team timeout huddle]]
+AC{End of quarter?}
+AD[Quarter break activities]
+AE{Game tied at final buzzer?}
+AF[Overtime period]
+AG[Declare winner]
+AH([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G -- No --> H
+G -- Yes --> I
+H --> D
+I --> J
+J --> K
+K --> L
+L -- No --> M
+L -- Yes --> N
+M --> K
+N --> O
+O --> P
+P --> Q
+Q -- Yes --> R
+Q -- No --> V
+R --> S
+S -- Yes --> T
+S -- No --> U
+T --> U
+U --> P
+V -- Yes --> W
+V -- No --> X
+W --> P
+X -- Yes --> Y
+X -- No --> AA
+Y --> Z
+Z --> AA
+AA -- Approved --> AB
+AA -- Denied --> P
+AB --> P
+P --> AC
+AC -- Yes --> AD
+AC -- No --> Q
+AD --> P
+P --> AE
+AE -- Yes --> AF
+AE -- No --> AG
+AF --> P
+AG --> AH

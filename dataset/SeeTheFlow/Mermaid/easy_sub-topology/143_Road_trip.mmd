@@ -1,0 +1,56 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+TravelDB[(TravelDB)]
+
+Start --> Idea
+
+subgraph Planning Phase
+    Idea[Idea]
+    Budget[/Budget/]
+    RoutePlan[RoutePlan]
+    Booking[/Booking/]
+    Checklist[[Checklist]]
+    Ready{Ready}
+end
+
+subgraph Vehicle Preparation
+    Inspect[[Inspect]]
+    FuelCheck[FuelCheck]
+    Pack[Pack]
+    EmergencyKit[EmergencyKit]
+    CarReady{CarReady}
+end
+
+subgraph On The Road
+    Depart[Depart]
+    Navigate[/Navigate/]
+    Traffic{Traffic}
+    Refuel[Refuel]
+    Explore[Explore]
+    Rest[Rest]
+end
+
+Idea --> Budget
+Budget --> RoutePlan
+RoutePlan --> Booking
+Booking --> Ready
+Ready -- No --> Booking
+Ready -- Yes --> Checklist
+Checklist --> Inspect
+Inspect --> CarReady
+CarReady -- No --> Abort
+CarReady -- Yes --> FuelCheck
+FuelCheck --> Pack
+Pack --> EmergencyKit
+EmergencyKit --> Depart
+Depart --> Navigate
+Navigate --> Traffic
+Traffic -- Heavy --> Refuel
+Traffic -- Clear --> Explore
+Refuel --> Explore
+Explore --> Rest
+Rest --> TravelDB
+TravelDB --> End

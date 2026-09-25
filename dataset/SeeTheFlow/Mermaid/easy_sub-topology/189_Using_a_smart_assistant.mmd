@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+
+UserProfile[(UserProfile)]
+KnowledgeBase[(KnowledgeBase)]
+SessionLog[(SessionLog)]
+
+Start --> OpenApp[OpenApp]
+OpenApp --> AuthCheck{AuthCheck}
+
+AuthCheck -- No --> Login[/Login/]
+Login --> VerifyAuth[VerifyAuth]
+VerifyAuth -- Success --> LoadProfile[LoadProfile]
+VerifyAuth -- Failure --> AuthError[AuthError]
+AuthError --> End
+
+AuthCheck -- Yes --> LoadProfile
+
+LoadProfile --> UserProfile
+UserProfile --> HomeScreen[HomeScreen]
+
+subgraph Interaction Phase
+RequestInput[/RequestInput/]
+Preprocess[Preprocess]
+IntentDetect{IntentDetect}
+Clarify[/Clarify/]
+ConfirmedIntent[ConfirmedIntent]
+RequestInput --> Preprocess
+Preprocess --> IntentDetect
+IntentDetect -- Unclear --> Clarify
+Clarify --> RequestInput
+IntentDetect -- Clear --> ConfirmedIntent
+end
+
+HomeScreen --> RequestInput
+
+subgraph Processing Phase
+RouteTask[RouteTask]
+CallEngine[[CallEngine]]
+CheckData{CheckData}
+FetchData[/FetchData/]
+GenerateResponse[GenerateResponse]
+RouteTask --> CallEngine
+CallEngine --> CheckData
+CheckData -- Yes --> FetchData
+FetchData --> KnowledgeBase
+KnowledgeBase --> GenerateResponse
+CheckData -- No --> GenerateResponse
+end
+
+ConfirmedIntent --> RouteTask
+
+subgraph Response and Learning
+Deliver[/Deliver/]
+Feedback{Feedback}
+CollectFeedback[/CollectFeedback/]
+UpdateProfile[UpdateProfile]
+LogSession[LogSession]
+Deliver --> Feedback
+Feedback -- No --> RequestInput
+Feedback -- Yes --> CollectFeedback
+CollectFeedback --> UpdateProfile
+UpdateProfile --> LogSession
+end
+
+GenerateResponse --> Deliver
+LogSession --> SessionLog
+SessionLog --> End
+End --> Idle

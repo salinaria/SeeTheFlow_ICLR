@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start"]) --> B["Identify Medication Form"]
+    B -->|Input: Medication with instructions| C{"Is medication 'Do not crush'?"}
+    C -->|"Yes"| D["Administer Whole Medication"]
+    D -->|Input: Whole pill and food| E["Conceal pill in food"]
+    E --> F["Present medication-ready food to rabbit"]
+    F --> G["Observe rabbit consuming medication"]
+    G --> H(["End"])
+    C -->|"No"| I["Crush Medication"]
+    I -->|Input: Pill and tools| J["Crush pill into powder"]
+    J -->|Output: Powdered medication| K{"Mix with food?"}
+    K -->|"Yes"| L["Mix with Food"]
+    L -->|Input: Powdered medication and soft food| M["Mix medication with food"]
+    M --> N["Offer medication-infused food to rabbit"]
+    N --> O["Ensure rabbit consumes all food"]
+    O --> H
+    K -->|"No"| P["Mix with Liquid"]
+    P -->|Input: Powdered medication and liquid| Q["Dissolve medication in liquid"]
+    Q -->|Output: Medication solution| R["Draw solution into syringe"]
+    R -->|Input: Syringe| S["Administer solution to rabbit"]
+    S --> H

@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Corporate Training Process Begins])
+    NeedsAssessment[Conduct organizational training needs assessment]
+    CollectData[/Collect operational and performance data/]
+    StakeholderInterviews[Interview key stakeholders]
+    PerformanceData[(Performance Data Repository)]
+    GapAnalysis{Skill gaps identified?}
+    DefineObjectives[Define measurable learning objectives aligned with strategy]
+    TrainingPlan[Training Plan]
+    BudgetApproval{Budget approved?}
+    ApprovedPlan[/Approved Training Plan/]
+    VendorSelection[[Vendor Evaluation and Selection]]
+    ContentDevelopment[Develop and customize learning content]
+    LMSConfig[[Configure LMS Platform]]
+    TrainingMaterials[(Training Materials Database)]
+    ScheduleSessions[Schedule Sessions]
+    DeliverTraining[Facilitate engaging training sessions for employees]
+    AttendanceRecords[/Attendance Records/]
+    EvaluationSurvey[/Post-Training Evaluation Survey/]
+    EffectivenessReview{Training effective?}
+    ImprovementActions[Implement corrective improvements]
+    ArchiveDocs[(Training Documentation Archive)]
+    End([Training Cycle Completed])
+    Blank([ ])
+
+    Start -- Launch Program --> NeedsAssessment
+    NeedsAssessment -- Initiate --> CollectData
+    CollectData -- Data Collected --> StakeholderInterviews
+    StakeholderInterviews -- Insights Logged --> PerformanceData
+    PerformanceData --> GapAnalysis
+    GapAnalysis -- Gaps Identified --> DefineObjectives
+    GapAnalysis -- No Gaps --> End
+    DefineObjectives -- Objectives Approved --> TrainingPlan
+    TrainingPlan --> BudgetApproval
+    BudgetApproval -- Approved --> ApprovedPlan
+    BudgetApproval -- Rejected --> NeedsAssessment
+    ApprovedPlan --> VendorSelection
+    VendorSelection -- Vendor Selected --> ContentDevelopment
+    ContentDevelopment --> LMSConfig
+    LMSConfig --> TrainingMaterials
+    TrainingMaterials --> ScheduleSessions
+    ScheduleSessions -- Sessions Confirmed --> DeliverTraining
+    DeliverTraining --> AttendanceRecords
+    AttendanceRecords --> EvaluationSurvey
+    EvaluationSurvey --> EffectivenessReview
+    EffectivenessReview -- Effective --> ArchiveDocs
+    EffectivenessReview -- Needs Improvement --> ImprovementActions
+    ImprovementActions --> ContentDevelopment
+    ArchiveDocs --> End
+    End --> Blank

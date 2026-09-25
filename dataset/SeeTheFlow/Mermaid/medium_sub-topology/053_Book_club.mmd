@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+Trigger([Trigger])
+End([End])
+GlobalDB[(GlobalDB)]
+ArchiveDB[(ArchiveDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> Trigger
+Trigger --> GlobalDB
+ArchiveDB --> PlanningStart
+FeedbackDB --> PlanningStart
+
+subgraph Planning and Preparation
+PlanningStart([PlanningStart])
+CollectSuggestions[/CollectSuggestions/]
+ReviewArchive[ReviewArchive]
+CheckAvailability{CheckAvailability}
+SelectBook[SelectBook]
+ConfirmTheme[[ConfirmTheme]]
+ScheduleSessions[ScheduleSessions]
+AnnounceSelection[/AnnounceSelection/]
+PlanningComplete([PlanningComplete])
+
+PlanningStart --> CollectSuggestions
+CollectSuggestions -- Store ideas --> ArchiveDB
+CollectSuggestions --> ReviewArchive
+ReviewArchive --> CheckAvailability
+CheckAvailability -- Yes --> SelectBook
+CheckAvailability -- No --> CollectSuggestions
+SelectBook --> ConfirmTheme
+ConfirmTheme -- Approved --> ScheduleSessions
+ScheduleSessions --> AnnounceSelection
+AnnounceSelection --> PlanningComplete
+end
+
+subgraph Membership and Communication
+MemberStart([MemberStart])
+OpenRegistration[/OpenRegistration/]
+ValidateMember{ValidateMember}
+AddToDatabase[AddToDatabase]
+SendWelcomeEmail[/SendWelcomeEmail/]
+CreateDiscussionChannel[CreateDiscussionChannel]
+AssignRoles[[AssignRoles]]
+MembershipReady([MembershipReady])
+
+PlanningComplete --> MemberStart
+MemberStart --> OpenRegistration
+OpenRegistration --> ValidateMember
+ValidateMember -- Valid --> AddToDatabase
+ValidateMember -- Invalid --> OpenRegistration
+AddToDatabase --> GlobalDB
+AddToDatabase --> SendWelcomeEmail
+SendWelcomeEmail --> CreateDiscussionChannel
+CreateDiscussionChannel --> AssignRoles
+AssignRoles --> MembershipReady
+end
+
+subgraph Reading and Discussion Sessions
+SessionStart([SessionStart])
+DistributeBook[/DistributeBook/]
+TrackProgress[TrackProgress]
+MidpointCheck{MidpointCheck}
+SendReminder[/SendReminder/]
+HostMeeting[[HostMeeting]]
+CaptureInsights[/CaptureInsights/]
+CollectFeedback[/CollectFeedback/]
+EvaluateSession{EvaluateSession}
+PlanImprovements[PlanImprovements]
+SessionComplete([SessionComplete])
+
+MembershipReady --> SessionStart
+SessionStart --> DistributeBook
+DistributeBook --> TrackProgress
+TrackProgress --> MidpointCheck
+MidpointCheck -- No --> SendReminder
+MidpointCheck -- Yes --> HostMeeting
+SendReminder --> HostMeeting
+HostMeeting --> CaptureInsights
+CaptureInsights --> CollectFeedback
+CollectFeedback --> FeedbackDB
+CollectFeedback --> EvaluateSession
+EvaluateSession -- Yes --> SessionComplete
+EvaluateSession -- No --> PlanImprovements
+PlanImprovements --> SessionComplete
+end
+
+SessionComplete --> ArchiveDB
+SessionComplete --> End
+End --> ([ ])

@@ -1,0 +1,61 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+WeatherDB[(WeatherDB)]
+GuestListDB[(GuestListDB)]
+
+Start --> Transition
+Transition --> CheckDate{CheckDate}
+CheckDate -- No --> SelectDate[SelectDate]
+SelectDate --> CheckDate
+CheckDate -- Yes --> ReviewWeather[/ReviewWeather/]
+ReviewWeather --> WeatherDB
+WeatherDB --> WeatherOK{WeatherOK}
+WeatherOK -- No --> ActivateBackupPlan[[ActivateBackupPlan]]
+WeatherOK -- Yes --> PlanMenu[PlanMenu]
+
+subgraph Planning and Preparation
+    PlanMenu --> DietaryCheck{DietaryCheck}
+    DietaryCheck -- Yes --> AdjustMenu[AdjustMenu]
+    DietaryCheck -- No --> FinalizeMenu[FinalizeMenu]
+    AdjustMenu --> FinalizeMenu
+    FinalizeMenu --> CreateShoppingList[/CreateShoppingList/]
+    CreateShoppingList --> PurchaseSupplies[PurchaseSupplies]
+    PurchaseSupplies --> StoreItems[StoreItems]
+end
+
+subgraph Setup and Cooking
+    SetupGrill[SetupGrill]
+    PrepFood[PrepFood]
+    LightGrill[[LightGrill]]
+    CookFood[CookFood]
+    TempCheck{TempCheck}
+    SetupGrill --> PrepFood
+    PrepFood --> LightGrill
+    LightGrill --> CookFood
+    CookFood --> TempCheck
+    TempCheck -- No --> CookFood
+end
+
+subgraph Guest Experience
+    WelcomeGuests[WelcomeGuests]
+    ServeFood[/ServeFood/]
+    MonitorSupplies{MonitorSupplies}
+    RefillStation[RefillStation]
+    FacilitateActivities[FacilitateActivities]
+    WelcomeGuests --> ServeFood
+    ServeFood --> MonitorSupplies
+    MonitorSupplies -- Low --> RefillStation
+    RefillStation --> ServeFood
+    MonitorSupplies -- Adequate --> FacilitateActivities
+end
+
+ActivateBackupPlan --> SetupGrill
+StoreItems --> SetupGrill
+TempCheck -- Yes --> WelcomeGuests
+FacilitateActivities --> Cleanup[Cleanup]
+Cleanup --> CollectFeedback[/CollectFeedback/]
+CollectFeedback --> GuestListDB
+GuestListDB --> End

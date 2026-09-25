@@ -1,0 +1,135 @@
+flowchart TD
+
+Start([Start Watching TV])
+End([End Session])
+ExitEmpty([ ])
+
+ViewerProfile[(Viewer Preferences Database)]
+StreamingService[(Streaming Service Server)]
+PowerSupply[(Home Power Supply)]
+
+Start --> CheckTime
+CheckTime{Is it leisure time?}
+CheckTime -- No --> End
+CheckTime -- Yes --> PrepareLivingRoom
+
+PrepareLivingRoom[Prepare the living room environment]
+PrepareLivingRoom --> AdjustLighting
+AdjustLighting[Dim or adjust the lights]
+AdjustLighting --> SitDown
+SitDown[Take a comfortable seat on the sofa]
+SitDown --> LocateRemote
+LocateRemote[Find the remote control]
+LocateRemote --> RemoteFound{Remote available?}
+RemoteFound -- No --> SearchRemote
+RemoteFound -- Yes --> PowerOnTV
+
+SearchRemote[Search around the room for remote]
+SearchRemote --> RemoteBatteryCheck
+RemoteBatteryCheck{Remote working?}
+RemoteBatteryCheck -- No --> ReplaceBatteries
+RemoteBatteryCheck -- Yes --> PowerOnTV
+ReplaceBatteries[Replace remote batteries]
+ReplaceBatteries --> PowerOnTV
+
+PowerOnTV[Turn on the television]
+PowerOnTV --> TVPowerCheck{TV powers on?}
+TVPowerCheck -- No --> CheckPowerConnection
+TVPowerCheck -- Yes --> TransitionEmpty1
+
+CheckPowerConnection[Inspect power cable and outlet]
+CheckPowerConnection --> PowerSupply
+PowerSupply --> TVPowerCheck
+
+TransitionEmpty1([ ])
+
+TransitionEmpty1 --> subgraph1Start
+
+subgraph Living Room Setup
+subgraph1Start[Confirm input source]
+subgraph1Start --> SelectInput
+SelectInput{Correct HDMI input selected?}
+SelectInput -- No --> ChangeInput
+SelectInput -- Yes --> AdjustVolume
+ChangeInput[Switch to correct HDMI port]
+ChangeInput --> AdjustVolume
+AdjustVolume[Set comfortable volume level]
+AdjustVolume --> CheckSound
+CheckSound{Audio output clear?}
+CheckSound -- No --> TroubleshootAudio
+CheckSound -- Yes --> ReadyForContent
+TroubleshootAudio[[Run audio troubleshooting routine]]
+TroubleshootAudio --> ReadyForContent
+ReadyForContent[System ready for content selection]
+end
+
+ReadyForContent --> ChooseSource
+
+subgraph Content Selection
+ChooseSource{Choose content source}
+ChooseSource -- Cable --> BrowseChannels
+ChooseSource -- Streaming --> OpenApp
+ChooseSource -- Gaming --> LaunchConsole
+
+BrowseChannels[/Scroll through live channels/]
+BrowseChannels --> ChannelSelected{Interesting program found?}
+ChannelSelected -- No --> BrowseChannels
+ChannelSelected -- Yes --> ConfirmSelection
+
+OpenApp[Open streaming application]
+OpenApp --> AuthenticateUser
+AuthenticateUser{User logged in?}
+AuthenticateUser -- No --> EnterCredentials
+AuthenticateUser -- Yes --> LoadHomepage
+EnterCredentials[/Enter login details/]
+EnterCredentials --> LoadHomepage
+LoadHomepage --> StreamingService
+StreamingService --> BrowseCatalog
+BrowseCatalog[/Browse digital catalog/]
+BrowseCatalog --> SelectTitle
+
+LaunchConsole[Turn on gaming console]
+LaunchConsole --> SelectGame[/Select game title/]
+SelectGame --> ConfirmSelection
+
+SelectTitle --> ConfirmSelection
+ConfirmSelection[Confirm content selection]
+end
+
+ConfirmSelection --> Buffering
+Buffering[[Buffer and load content]]
+Buffering --> PlaybackStart{Playback starts successfully?}
+PlaybackStart -- No --> RetryLoad
+PlaybackStart -- Yes --> WatchContent
+
+RetryLoad[Retry loading content]
+RetryLoad --> Buffering
+
+WatchContent[Watch the selected program attentively]
+WatchContent --> AdjustDuringPlayback
+AdjustDuringPlayback{Need adjustments?}
+AdjustDuringPlayback -- Volume --> AdjustVolume
+AdjustDuringPlayback -- Change Channel --> ChooseSource
+AdjustDuringPlayback -- No --> ContinueWatching
+
+ContinueWatching[Continue viewing experience]
+ContinueWatching --> SnackDecision
+SnackDecision{Want snacks or drinks?}
+SnackDecision -- Yes --> GetSnacks
+SnackDecision -- No --> MonitorEnd
+
+GetSnacks[Go to kitchen and grab snacks]
+GetSnacks --> ResumeWatching
+ResumeWatching[Return and resume watching]
+ResumeWatching --> MonitorEnd
+
+MonitorEnd{Program finished or user stops?}
+MonitorEnd -- No --> ContinueWatching
+MonitorEnd -- Yes --> PowerOff
+
+PowerOff[Turn off TV and devices]
+PowerOff --> UpdateHistory
+UpdateHistory[[Update watch history]]
+UpdateHistory --> ViewerProfile
+ViewerProfile --> ExitEmpty
+ExitEmpty --> End

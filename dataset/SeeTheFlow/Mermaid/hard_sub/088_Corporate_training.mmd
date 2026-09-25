@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Global Independent Nodes
+A([Training Need Identified])
+B[(Learning Management System Database)]
+C[(HR Records Database)]
+D([Training Program Closed])
+E([ ])
+F[/Executive Request Form/]
+G{Is training mandatory?}
+H[/Compliance Requirements/]
+
+A --> F
+F --> G
+G -- Yes --> H
+G -- No --> I
+H --> I
+I[Initiate training project charter] --> J
+
+%% Needs Analysis Subgraph
+subgraph Needs_Analysis_Phase [Needs Analysis Phase]
+J[Conduct stakeholder interviews]
+K[/Collect performance data/]
+L[Analyze skill gaps]
+M{Gap confirmed?}
+N[Define learning objectives clearly]
+O[[Perform task analysis]]
+P[/Survey employees for input/]
+Q[Compile needs assessment report]
+R{Executive approval received?}
+S[Revise assessment findings]
+end
+
+I --> J
+J --> K
+K --> L
+L --> M
+M -- No --> S
+S --> J
+M -- Yes --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R -- Approved --> T
+R -- Rejected --> S
+
+%% Design and Development Subgraph
+subgraph Design_and_Development [Design and Development]
+T[Select delivery method]
+U{Internal or external trainer?}
+V[Assign internal facilitator]
+W[Contract external vendor]
+X[Design curriculum outline]
+Y[[Develop training materials]]
+Z[/Create eLearning modules/]
+AA[Prepare facilitator guide]
+AB[Design participant workbook]
+AC{Content review passed?}
+AD[Revise learning content]
+AE[Upload materials to LMS]
+end
+
+T --> U
+U -- Internal --> V
+U -- External --> W
+V --> X
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AD --> Y
+AC -- Yes --> AE
+AE --> B
+
+%% Delivery and Evaluation Subgraph
+subgraph Delivery_and_Evaluation [Delivery and Evaluation]
+AF[Schedule training sessions]
+AG[/Send invitations to participants/]
+AH{Participants confirmed?}
+AI[Reschedule session]
+AJ[Deliver training session]
+AK[[Facilitate interactive activities]]
+AL[/Collect attendance records/]
+AM[Administer knowledge assessment]
+AN{Assessment passed?}
+AO[Issue completion certificate]
+AP[Provide additional coaching]
+AQ[/Collect participant feedback/]
+AR[Evaluate training effectiveness]
+AS{Performance improved?}
+AT[Recommend process improvements]
+AU[Update training materials]
+end
+
+B --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AI
+AI --> AF
+AH -- Yes --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- No --> AP
+AP --> AM
+AO --> AQ
+AQ --> AR
+AR --> AS
+AS -- No --> AT
+AT --> AU
+AU --> AE
+AS -- Yes --> AV
+
+%% Closing and Records
+AV[Document training outcomes] --> C
+C --> AW[Update employee training records]
+AW --> D
+D --> E

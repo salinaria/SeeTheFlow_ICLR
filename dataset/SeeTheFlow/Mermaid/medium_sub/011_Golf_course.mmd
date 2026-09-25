@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition1([ ])
+Transition2([ ])
+GolfDB[(Golf Operations Database)]
+
+Start --> Transition1
+Transition1 --> A1[Player Arrival at Facility]
+
+subgraph Booking_and_Registration [Booking and Registration]
+A1 --> B1[/Check tee time reservation/]
+B1 --> B2{Reservation found?}
+B2 -- Yes --> B3[Confirm player identity]
+B2 -- No --> B4[Create walk-in booking]
+B3 --> B5[/Collect green fee payment/]
+B4 --> B5
+B5 --> B6[Issue scorecard and cart key]
+B6 --> B7[[Update Tee Sheet]]
+B7 --> GolfDB
+end
+
+B6 --> Transition2
+Transition2 --> C1[Proceed to Practice Area]
+
+subgraph Pre_Round_Preparation [Pre-Round Preparation]
+C1 --> C2{Warm up required?}
+C2 -- Yes --> C3[Access driving range]
+C2 -- No --> C5[Report to first tee]
+C3 --> C4[/Dispense range balls/]
+C4 --> C5
+C5 --> C6[[Starter Coordination]]
+C6 --> GolfDB
+end
+
+C6 --> D1[Begin Round Play]
+
+subgraph On_Course_Play [On-Course Play]
+D1 --> D2[Play Hole]
+D2 --> D3[/Record score on card/]
+D3 --> D4{All holes completed?}
+D4 -- No --> D2
+D4 -- Yes --> D5[Submit scorecard]
+D5 --> D6[[Validate Scores]]
+D6 --> GolfDB
+end
+
+D5 --> E1{Tournament event?}
+
+subgraph Post_Round_Operations [Post-Round Operations]
+E1 -- Yes --> E2[Update leaderboard]
+E1 -- No --> E3[Skip leaderboard]
+E2 --> E4[/Publish results/]
+E3 --> E5[Return equipment]
+E4 --> E5
+E5 --> E6{Equipment damaged?}
+E6 -- Yes --> E7[Log maintenance request]
+E6 -- No --> E8[Close rental contract]
+E7 --> GolfDB
+E8 --> GolfDB
+E7 --> E9[/Charge damage fee/]
+E9 --> GolfDB
+end
+
+E8 --> F1[Visit Pro Shop]
+F1 --> F2[/Process merchandise sale/]
+F2 --> GolfDB
+F2 -- Completed --> End

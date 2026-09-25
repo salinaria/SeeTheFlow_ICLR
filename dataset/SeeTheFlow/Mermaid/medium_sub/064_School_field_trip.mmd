@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Field Trip Idea Proposed])
+End([Trip Closed and Archived])
+Transition1([ ])
+Transition2([ ])
+ArchiveDB[(School Records Database)]
+BudgetDB[(Finance System)]
+EmergencyContactsDB[(Emergency Contacts Database)]
+
+Start --> ProposalForm[/Submit trip proposal form/]
+ProposalForm --> ReviewProposal[Review educational objectives and logistics]
+ReviewProposal --> ApprovalDecision{Is the trip approved by administration?}
+
+ApprovalDecision -- No --> RevisePlan[Revise trip plan and resubmit]
+RevisePlan --> ProposalForm
+ApprovalDecision -- Yes --> Transition1
+
+Transition1 --> subgraph Planning Phase
+    DefineDestination[Select destination and date]
+    RiskAssessment[Conduct risk assessment]
+    BudgetEstimate[Prepare detailed cost estimate]
+    CheckBudget{Is budget available?}
+    RequestFunds[/Submit funding request/]
+    ConfirmFunding[Confirm allocated funds]
+    BookTransport[[Arrange transportation booking]]
+    BookVenue[[Reserve venue or activity provider]]
+    VendorConfirm{Are vendors confirmed?}
+end
+
+Transition1 --> DefineDestination
+DefineDestination --> RiskAssessment
+RiskAssessment --> BudgetEstimate
+BudgetEstimate --> CheckBudget
+CheckBudget -- No --> RequestFunds
+RequestFunds --> BudgetDB
+BudgetDB --> ConfirmFunding
+ConfirmFunding --> BookTransport
+CheckBudget -- Yes --> BookTransport
+BookTransport --> BookVenue
+BookVenue --> VendorConfirm
+VendorConfirm -- No --> BookVenue
+VendorConfirm -- Yes --> Transition2
+
+Transition2 --> subgraph Preparation Phase
+    InformParents[/Send trip information to parents/]
+    DistributeConsent[/Distribute consent forms/]
+    CollectConsent[Collect signed consent forms]
+    ConsentCheck{All consent forms received?}
+    AssignChaperones[Assign teachers and chaperones]
+    PrepareItinerary[Finalize detailed itinerary]
+    BriefStudents[Conduct pre-trip briefing]
+    PrepareMaterials[Prepare tickets, lists, and kits]
+end
+
+Transition2 --> InformParents
+InformParents --> DistributeConsent
+DistributeConsent --> CollectConsent
+CollectConsent --> ConsentCheck
+ConsentCheck -- No --> InformParents
+ConsentCheck -- Yes --> AssignChaperones
+AssignChaperones --> PrepareItinerary
+PrepareItinerary --> BriefStudents
+BriefStudents --> PrepareMaterials
+PrepareMaterials --> EmergencyContactsDB
+
+PrepareMaterials --> subgraph Trip Execution
+    Departure([Departure Day])
+    AttendanceCheck[Take attendance before departure]
+    Travel[Travel to destination]
+    MonitorStudents[Supervise students during activities]
+    IncidentDecision{Any incidents or emergencies?}
+    HandleIncident[[Execute emergency procedure]]
+    ReturnTravel[Return to school]
+    FinalAttendance[Confirm all students returned]
+end
+
+PrepareMaterials --> Departure
+Departure --> AttendanceCheck
+AttendanceCheck --> Travel
+Travel --> MonitorStudents
+MonitorStudents --> IncidentDecision
+IncidentDecision -- Yes --> HandleIncident
+HandleIncident --> MonitorStudents
+IncidentDecision -- No --> ReturnTravel
+ReturnTravel --> FinalAttendance
+FinalAttendance --> End
+
+End --> ArchiveDB
+ArchiveDB --> Transition2

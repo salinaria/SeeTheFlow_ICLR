@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([License Renewal Triggered])
+End([Renewal Completed])
+Abort([ ])
+LicenseDB[(License Database)]
+PaymentDB[(Payment Records)]
+AuditLog[(Audit Log Storage)]
+
+Start --> CheckEligibility
+
+subgraph Application Preparation
+    CheckEligibility[Verify license eligibility status]
+    EligibilityValid{Is license eligible for renewal?}
+    NotifyIneligible[/Send ineligibility notification/]
+    CreateApplication[Create renewal application record]
+    CollectDocuments[/Applicant uploads required documents/]
+    DocumentChecklist[Validate document completeness]
+    DocsComplete{All required documents provided?}
+    SaveDraft[Save application draft]
+end
+
+CheckEligibility --> EligibilityValid
+EligibilityValid -- No --> NotifyIneligible
+NotifyIneligible --> Abort
+EligibilityValid -- Yes --> CreateApplication
+CreateApplication --> CollectDocuments
+CollectDocuments --> DocumentChecklist
+DocumentChecklist --> DocsComplete
+DocsComplete -- No --> SaveDraft
+SaveDraft --> CollectDocuments
+DocsComplete -- Yes --> SubmitApplication
+
+subgraph Review and Verification
+    SubmitApplication[Submit renewal request]
+    LogSubmission[[Register submission in tracking system]]
+    AssignOfficer[Assign review officer]
+    BackgroundCheck[[Run compliance and background checks]]
+    ComplianceClear{Compliance check passed?}
+    RequestClarification[/Request additional clarification/]
+    ReceiveClarification[/Receive applicant response/]
+    FinalReview[Perform final review assessment]
+    ApprovalDecision{Approve renewal?}
+end
+
+SubmitApplication --> LogSubmission
+LogSubmission --> AssignOfficer
+AssignOfficer --> BackgroundCheck
+BackgroundCheck --> ComplianceClear
+ComplianceClear -- No --> RequestClarification
+RequestClarification --> ReceiveClarification
+ReceiveClarification --> FinalReview
+ComplianceClear -- Yes --> FinalReview
+FinalReview --> ApprovalDecision
+
+subgraph Payment and Issuance
+    GenerateInvoice[Generate renewal invoice]
+    SendInvoice[/Send payment instructions/]
+    ReceivePayment[/Receive renewal fee payment/]
+    PaymentConfirmed{Payment confirmed?}
+    IssueLicense[[Issue renewed license certificate]]
+    UpdateRegistry[Update license registry]
+    SendConfirmation[/Send renewal confirmation notice/]
+end
+
+ApprovalDecision -- No --> NotifyIneligible
+ApprovalDecision -- Yes --> GenerateInvoice
+GenerateInvoice --> SendInvoice
+SendInvoice --> ReceivePayment
+ReceivePayment --> PaymentConfirmed
+PaymentConfirmed -- No --> SendInvoice
+PaymentConfirmed -- Yes --> IssueLicense
+IssueLicense --> UpdateRegistry
+UpdateRegistry --> LicenseDB
+ReceivePayment --> PaymentDB
+IssueLicense --> SendConfirmation
+SendConfirmation --> End
+
+LogSubmission --> AuditLog
+FinalReview --> AuditLog
+UpdateRegistry --> AuditLog

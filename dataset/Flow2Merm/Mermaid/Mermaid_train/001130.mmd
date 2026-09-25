@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept integer 'num' as input"/]
+    B --> C["Initialize 'pos' to 1"]
+    C --> D["Copy 'num' to 'nums'"]
+    D --> E{"Check if 'num' is not equal to 0"}
+    E -->|Yes| F["Multiply 'pos' by 10"]
+    F --> G["Divide 'num' by 10 and update 'num'"]
+    G --> E
+    E -->|No| H["Divide 'pos' by 10 and update 'pos'"]
+    H --> I["Divide 'nums' by 'pos' to get the first digit"]
+    I --> J["Take 'nums' modulo 10 to get the last digit"]
+    J --> K["Add the first and last digit to get 'sum'"]
+    K --> L[/"Return the value of 'sum'"/]
+    L --> M(["End"])

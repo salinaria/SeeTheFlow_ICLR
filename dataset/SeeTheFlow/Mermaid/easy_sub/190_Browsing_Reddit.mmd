@@ -1,0 +1,59 @@
+flowchart TD
+
+Start([Open Reddit App or Website])
+End([Leave Reddit])
+Idle([ ])
+RedditDB[(Reddit Database)]
+AdServer[(Ad Server)]
+
+Start --> LoadHome
+Start -- Not logged in --> AuthCheck
+LoadHome --> FeedDisplay
+FeedDisplay -- Scroll --> MorePosts
+MorePosts --> FeedDisplay
+FeedDisplay -- Select post --> OpenPost
+OpenPost --> PostView
+PostView -- Back to feed --> FeedDisplay
+AuthCheck -- Valid credentials --> LoadHome
+AuthCheck -- Guest access --> LoadHome
+AuthCheck -- Login failed --> Idle
+CreatePost --> SubmitPost
+SubmitPost -- Success --> RedditDB
+SubmitPost -- Error --> CreatePost
+VoteAction -- Update score --> RedditDB
+CommentAction -- Store comment --> RedditDB
+SearchInput -- Query --> SearchResults
+SearchResults -- Select result --> OpenPost
+FeedDisplay -- Serve ads --> AdServer
+End --> Idle
+
+subgraph Authentication and Access
+AuthCheck{Is user authenticated?}
+LoginPage[/Enter username and password/]
+ProcessLogin[[Validate Credentials]]
+AuthCheck -->|No| LoginPage
+LoginPage --> ProcessLogin
+ProcessLogin -->|Success| LoadHome
+ProcessLogin -->|Failure| AuthCheck
+end
+
+subgraph Browsing and Interaction
+LoadHome[Render personalized home feed]
+FeedDisplay[Display posts from subscribed communities]
+MorePosts[Load additional posts dynamically]
+OpenPost[User opens a post]
+PostView[Show post content and comments]
+VoteAction[Upvote or downvote]
+CommentAction[Write a comment]
+PostView --> VoteAction
+PostView --> CommentAction
+end
+
+subgraph Content Creation and Search
+CreatePost[Compose a new post]
+SubmitPost[[Submit post to server]]
+SearchInput[/Enter keywords in search bar/]
+SearchResults[Display matching posts and communities]
+LoadHome --> SearchInput
+LoadHome --> CreatePost
+end

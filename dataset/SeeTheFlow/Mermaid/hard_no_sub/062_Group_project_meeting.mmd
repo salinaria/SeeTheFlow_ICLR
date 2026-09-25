@@ -1,0 +1,95 @@
+flowchart TD
+Start([Group Project Meeting Begins])
+Empty1([ ])
+DefineAgenda[Facilitator outlines the proposed agenda]
+ShareDocs[Share relevant documents with participants]
+ProjectRepo[(Shared Project Repository)]
+ReviewPrevious[Review previous action items and outcomes]
+DecisionQuorum{Is quorum present?}
+Reschedule[Reschedule meeting and notify members]
+ConfirmObjectives[Confirm meeting objectives and expected outcomes]
+ClarifyScope[Discuss current project scope in detail]
+DecisionScopeClear{Is the scope clearly defined?}
+RefineScope[Refine and document scope boundaries]
+AssignRoles[Assign roles and responsibilities]
+RoleMatrix[(Role Responsibility Matrix)]
+DiscussMilestones[Discuss key milestones and deliverables]
+TimelineDoc[/Project Timeline Document/]
+DecisionFeasible{Is the timeline feasible?}
+AdjustTimeline[Adjust milestones to realistic dates]
+RiskReview[Conduct comprehensive risk review]
+RiskLog[(Risk Log Database)]
+DecisionHighRisk{Are there high priority risks?}
+MitigationPlan[Develop mitigation strategies]
+BudgetReview[Review current budget status]
+BudgetSheet[/Budget Spreadsheet/]
+DecisionBudgetOk{Is the budget sufficient?}
+ReviseBudget[Revise cost estimates and allocations]
+TechDiscussion[Discuss technical approach and architecture]
+PrototypeDemo[/Prototype Demonstration/]
+DecisionTechApproved{Is the technical approach approved?}
+ResearchTask[Assign research task for alternative solutions]
+ActionItems[Define clear action items]
+TaskBoard[(Task Management Board)]
+CommunicationPlan[Agree on communication plan]
+ChannelsList[/Communication Channels List/]
+DecisionConflicts{Are there unresolved conflicts?}
+ConflictResolution[[Conflict Resolution Process]]
+FeedbackRound[Invite feedback from all participants]
+DecisionConsensus{Is consensus achieved?}
+VotingProcess[[Formal Voting Procedure]]
+FinalizeMinutes[Finalize and distribute meeting minutes]
+MinutesDoc[/Meeting Minutes Document/]
+EndEmpty([ ])
+End([Meeting Adjourned])
+
+Start --> Empty1
+Empty1 --> DefineAgenda
+DefineAgenda --> ShareDocs
+ShareDocs --> ProjectRepo
+ProjectRepo --> ReviewPrevious
+ReviewPrevious --> DecisionQuorum
+DecisionQuorum -- No --> Reschedule
+Reschedule --> End
+DecisionQuorum -- Yes --> ConfirmObjectives
+ConfirmObjectives --> ClarifyScope
+ClarifyScope --> DecisionScopeClear
+DecisionScopeClear -- No --> RefineScope
+RefineScope --> ClarifyScope
+DecisionScopeClear -- Yes --> AssignRoles
+AssignRoles --> RoleMatrix
+RoleMatrix --> DiscussMilestones
+DiscussMilestones --> TimelineDoc
+TimelineDoc --> DecisionFeasible
+DecisionFeasible -- No --> AdjustTimeline
+AdjustTimeline --> DiscussMilestones
+DecisionFeasible -- Yes --> RiskReview
+RiskReview --> RiskLog
+RiskLog --> DecisionHighRisk
+DecisionHighRisk -- Yes --> MitigationPlan
+MitigationPlan --> BudgetReview
+DecisionHighRisk -- No --> BudgetReview
+BudgetReview --> BudgetSheet
+BudgetSheet --> DecisionBudgetOk
+DecisionBudgetOk -- No --> ReviseBudget
+ReviseBudget --> BudgetReview
+DecisionBudgetOk -- Yes --> TechDiscussion
+TechDiscussion --> PrototypeDemo
+PrototypeDemo --> DecisionTechApproved
+DecisionTechApproved -- No --> ResearchTask
+ResearchTask --> TechDiscussion
+DecisionTechApproved -- Yes --> ActionItems
+ActionItems --> TaskBoard
+TaskBoard --> CommunicationPlan
+CommunicationPlan --> ChannelsList
+ChannelsList --> DecisionConflicts
+DecisionConflicts -- Yes --> ConflictResolution
+ConflictResolution --> FeedbackRound
+DecisionConflicts -- No --> FeedbackRound
+FeedbackRound --> DecisionConsensus
+DecisionConsensus -- No --> VotingProcess
+VotingProcess --> FinalizeMinutes
+DecisionConsensus -- Yes --> FinalizeMinutes
+FinalizeMinutes --> MinutesDoc
+MinutesDoc --> EndEmpty
+EndEmpty --> End

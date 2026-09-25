@@ -1,0 +1,73 @@
+flowchart TD
+
+A([Start Health Checkup])
+B[/Patient arrives at reception/]
+C[Verify patient identity]
+D{Existing patient record?}
+E[(EHR Database)]
+F[Create new patient profile]
+G[/Collect demographic information/]
+H[Update contact details]
+I[Record vital signs]
+J[/Capture height, weight, BMI/]
+K[Measure blood pressure]
+L{Vitals within normal range?}
+M[Notify physician about abnormal vitals]
+N[Assign examination room]
+O([ ])
+P[Physician reviews medical history]
+Q[[Clinical Examination Procedure]]
+R[Perform physical examination]
+S{Symptoms require lab tests?}
+T[Order laboratory tests]
+U[[Lab Analysis Module]]
+V[(Laboratory Information System)]
+W[/Collect blood and urine samples/]
+X[Analyze laboratory samples]
+Y{Lab results normal?}
+Z[Discuss findings with patient]
+AA[Prescribe medication if required]
+AB[Provide lifestyle recommendations]
+AC[/Generate medical report/]
+AD[(Medical Records Archive)]
+AE{Follow-up required?}
+AF[Schedule follow-up appointment]
+AG([End Health Checkup])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+F --> G
+G --> E
+E --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L -- No --> M
+L -- Yes --> N
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> Z
+T --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- No --> Z
+Y -- Yes --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- Yes --> AF
+AE -- No --> AG
+AF --> AG

@@ -1,0 +1,56 @@
+flowchart TD
+    Start([Start Visit])
+    Arrive[Citizen arrives at the tax office reception]
+    SecurityCheck{Security clearance required?}
+    SecurityClear[Pass through security screening]
+    SecurityIssue[Resolve security issue with officer]
+    TakeTicket[Take queue ticket]
+    TicketSystem[(Queue Management Database)]
+    WaitCall[Wait until number is displayed]
+    WaitingSlot([ ])
+    CounterAvailable{Counter available?}
+    ApproachCounter[Proceed to assigned service counter]
+    SubmitDocs[/Submit tax documents and identification/]
+    ClerkReview[Clerk reviews submitted documents]
+    DocsComplete{Are documents complete?}
+    RequestMoreDocs[Officer requests missing information]
+    ProvideAdditionalDocs[/Provide additional documents/]
+    TaxSystem[(Tax Information System)]
+    CalculateLiability[Calculate tax liability]
+    PaymentRequired{Payment due?}
+    ProcessPayment[[Process Payment]]
+    PaymentGateway[(Payment Gateway)]
+    IssueReceipt[/Issue official receipt/]
+    ArchiveRecord[(Records Archive)]
+    CloseVisit[Finalize visit and provide guidance]
+    End([End Visit])
+
+    Start --> Arrive
+    Arrive --> SecurityCheck
+    SecurityCheck -- Yes --> SecurityClear
+    SecurityCheck -- No --> TakeTicket
+    SecurityClear --> TakeTicket
+    SecurityClear -- Issue found --> SecurityIssue
+    SecurityIssue --> SecurityCheck
+    TakeTicket --> TicketSystem
+    TicketSystem --> WaitCall
+    WaitCall --> WaitingSlot
+    WaitingSlot --> CounterAvailable
+    CounterAvailable -- Yes --> ApproachCounter
+    CounterAvailable -- No --> WaitCall
+    ApproachCounter --> SubmitDocs
+    SubmitDocs --> ClerkReview
+    ClerkReview --> DocsComplete
+    DocsComplete -- No --> RequestMoreDocs
+    RequestMoreDocs --> ProvideAdditionalDocs
+    ProvideAdditionalDocs -- Resubmitted --> ClerkReview
+    DocsComplete -- Yes --> TaxSystem
+    TaxSystem --> CalculateLiability
+    CalculateLiability --> PaymentRequired
+    PaymentRequired -- Yes --> ProcessPayment
+    ProcessPayment --> PaymentGateway
+    PaymentGateway -- Success --> IssueReceipt
+    PaymentRequired -- No --> IssueReceipt
+    IssueReceipt --> ArchiveRecord
+    ArchiveRecord --> CloseVisit
+    CloseVisit --> End

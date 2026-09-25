@@ -1,0 +1,134 @@
+flowchart TD
+
+%% Independent Nodes
+A([A])
+B[/B/]
+C[(C)]
+D[(D)]
+E[[E]]
+F([F])
+G([G])
+
+A --> B
+B --> C
+C -->|e| H
+F --> G
+
+%% Research and Discovery Phase
+subgraph Research and Discovery
+H[H]
+I{I}
+J[J]
+K[/K/]
+L[L]
+M{M}
+N[N]
+O[O]
+P[P]
+Q[/Q/]
+R{R}
+S[S]
+T[T]
+U[[U]]
+end
+
+H --> I
+I -->|e| J
+I -->|e| O
+J --> O
+O --> K
+K --> L
+L --> M
+M -->|e| N
+N --> L
+M -->|e| P
+P --> Q
+Q --> R
+R -->|e| S
+S --> T
+R -->|e| T
+T --> U
+
+%% Booking and Reservations
+subgraph Booking and Reservations
+V[V]
+W[/W/]
+X{X}
+Y[Y]
+Z[(Z)]
+AA[AA]
+AB{AB}
+AC[AC]
+AD[AD]
+AE[/AE/]
+AF{AF}
+AG[AG]
+AH[(AH)]
+AI[AI]
+AJ{AJ}
+AK[AK]
+end
+
+U --> V
+V --> W
+W --> X
+X -->|e| Y
+X -->|e| V
+Y --> Z
+Z --> AA
+AA --> AB
+AB -->|e| AC
+AC --> V
+AB -->|e| AD
+AD --> AE
+AE --> AF
+AF -->|e| AD
+AF -->|e| AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -->|e| AK
+AK --> AD
+AJ -->|e| AL
+
+%% Finalization and Preparation
+subgraph Finalization and Preparation
+AL[AL]
+AM[/AM/]
+AN{AN}
+AO[AO]
+AP[AP]
+AQ[AQ]
+AR{AR}
+AS[AS]
+AT[AT]
+AU[[AU]]
+AV[/AV/]
+AW{AW}
+AX[AX]
+AY[AY]
+AZ{AZ}
+BA[BA]
+end
+
+AL --> AM
+AM --> AN
+AN -->|e| AO
+AN -->|e| AP
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR -->|e| AS
+AS --> AQ
+AR -->|e| AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW -->|e| AX
+AX --> AT
+AW -->|e| AY
+AY --> AZ
+AZ -->|e| BA
+BA --> AY
+AZ -->|e| E
+E --> F

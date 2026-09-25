@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+Trigger[/Trigger/]
+HRDB[(HRDB)]
+
+Start --> Trigger
+Trigger --> HRDB
+HRDB --> ReviewNeed{ReviewNeed}
+ReviewNeed -- No --> EmptyEnd
+ReviewNeed -- Yes --> DefineRole
+
+subgraph Preparation Phase
+    DefineRole[DefineRole]
+    CreateJD[CreateJD]
+    ApproveJD{ApproveJD}
+    PostJob[/PostJob/]
+    ReceiveApps[/ReceiveApps/]
+    ScreenResumes[ScreenResumes]
+    Qualified{Qualified}
+    Shortlist[Shortlist]
+end
+
+DefineRole --> CreateJD
+CreateJD --> ApproveJD
+ApproveJD -- Revise --> CreateJD
+ApproveJD -- Approved --> PostJob
+PostJob --> ReceiveApps
+ReceiveApps --> ScreenResumes
+ScreenResumes --> Qualified
+Qualified -- No --> RejectNotice
+Qualified -- Yes --> Shortlist
+
+RejectNotice[RejectNotice]
+RejectNotice --> HRDB
+
+subgraph Interview Phase
+    ScheduleInterview[ScheduleInterview]
+    ConfirmAvailability{ConfirmAvailability}
+    ConductInterview[[ConductInterview]]
+    AssessSkills[AssessSkills]
+    CulturalFit{CulturalFit}
+    SecondRound{SecondRound}
+    ConductSecond[[ConductSecond]]
+    FinalEvaluation[FinalEvaluation]
+end
+
+Shortlist --> ScheduleInterview
+ScheduleInterview --> ConfirmAvailability
+ConfirmAvailability -- No --> Reschedule[Reschedule]
+Reschedule --> ConfirmAvailability
+ConfirmAvailability -- Yes --> ConductInterview
+ConductInterview --> AssessSkills
+AssessSkills --> CulturalFit
+CulturalFit -- No --> RejectAfterInterview[RejectAfterInterview]
+CulturalFit -- Yes --> SecondRound
+SecondRound -- Yes --> ConductSecond
+SecondRound -- No --> FinalEvaluation
+ConductSecond --> FinalEvaluation
+
+subgraph Decision and Offer Phase
+    HiringDecision{HiringDecision}
+    ReferenceCheck[/ReferenceCheck/]
+    ReferencesOK{ReferencesOK}
+    PrepareOffer[PrepareOffer]
+    SendOffer[/SendOffer/]
+    OfferAccepted{OfferAccepted}
+    NegotiateTerms[NegotiateTerms]
+    Onboard[[Onboard]]
+end
+
+FinalEvaluation --> HiringDecision
+HiringDecision -- No --> RejectAfterInterview
+HiringDecision -- Yes --> ReferenceCheck
+ReferenceCheck --> ReferencesOK
+ReferencesOK -- No --> HiringDecision
+ReferencesOK -- Yes --> PrepareOffer
+PrepareOffer --> SendOffer
+SendOffer --> OfferAccepted
+OfferAccepted -- No --> NegotiateTerms
+NegotiateTerms --> OfferAccepted
+OfferAccepted -- Yes --> Onboard
+Onboard --> HRDB
+Onboard --> End
+RejectAfterInterview --> HRDB

@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Family Dinner Planned])
+Calendar[(Shared Family Calendar)]
+End([Dinner Concluded])
+Transition([ ])
+
+Start --> Calendar
+Calendar -->|Reminder Triggered| GuestConfirm[/Collect RSVPs/]
+GuestConfirm -->|Responses Received| Headcount{All guests confirmed?}
+Headcount -->|No| FollowUp[Send follow-up messages]
+FollowUp --> Headcount
+Headcount -->|Yes| Transition
+
+subgraph Planning and Preparation
+    MenuPlan[Design the dinner menu]
+    DietaryCheck{Any dietary restrictions?}
+    AdjustMenu[Adapt dishes for preferences]
+    ShoppingList[[Generate shopping list]]
+    BudgetCheck{Within budget?}
+    ReviseMenu[Revise menu selection]
+    StoreVisit[/Purchase ingredients/]
+    ReceiptDB[(Expense Tracker)]
+end
+
+Transition --> MenuPlan
+MenuPlan --> DietaryCheck
+DietaryCheck -->|Yes| AdjustMenu
+DietaryCheck -->|No| ShoppingList
+AdjustMenu --> ShoppingList
+ShoppingList --> BudgetCheck
+BudgetCheck -->|No| ReviseMenu
+ReviseMenu --> ShoppingList
+BudgetCheck -->|Yes| StoreVisit
+StoreVisit -->|Expenses Logged| ReceiptDB
+
+subgraph Cooking and Setup
+    PrepIngredients[Prepare ingredients]
+    CookMeal[[Cook dishes]]
+    TasteCheck{Taste acceptable?}
+    AdjustSeasoning[Adjust seasoning]
+    SetTable[Arrange table setting]
+    Ambience[/Play music and light candles/]
+end
+
+ReceiptDB --> PrepIngredients
+PrepIngredients --> CookMeal
+CookMeal --> TasteCheck
+TasteCheck -->|No| AdjustSeasoning
+AdjustSeasoning --> CookMeal
+TasteCheck -->|Yes| SetTable
+SetTable --> Ambience
+
+subgraph Dinner and Closure
+    WelcomeGuests[Welcome family members]
+    ServeFood[Serve the meal]
+    EnjoyConversation[Share stories and updates]
+    DessertDecision{Serve dessert?}
+    ServeDessert[Bring out dessert]
+    CleanUp[[Clean kitchen and dining area]]
+    Leftovers[/Store leftovers/]
+end
+
+Ambience --> WelcomeGuests
+WelcomeGuests --> ServeFood
+ServeFood --> EnjoyConversation
+EnjoyConversation --> DessertDecision
+DessertDecision -->|Yes| ServeDessert
+DessertDecision -->|No| CleanUp
+ServeDessert --> CleanUp
+CleanUp --> Leftovers
+Leftovers -->|Evening Complete| End

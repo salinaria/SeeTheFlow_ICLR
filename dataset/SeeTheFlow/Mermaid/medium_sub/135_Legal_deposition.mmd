@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Deposition Requested])
+CourtOrder[/Court order or notice received/]
+CaseDB[(Case Management Database)]
+ArchiveDB[(Evidence Repository)]
+End([Deposition Closed])
+EmptyEnd([ ])
+
+Start --> CourtOrder
+CourtOrder -- Logged --> CaseDB
+
+subgraph Preparation Phase
+    A1[Review case pleadings and claims]
+    A2[Identify deponent]
+    A3{Is deponent represented by counsel?}
+    A4[Notify opposing counsel]
+    A5[Contact unrepresented deponent]
+    A6[/Schedule date and location/]
+    A7{Is remote deposition required?}
+    A8[Arrange conference room]
+    A9[Configure video platform]
+    A10[[Issue subpoena]]
+    A11[/Send deposition notice/]
+    A12[Confirm attendance]
+end
+
+CaseDB --> A1
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A7 -- Yes --> A9
+A2 -- If non-party --> A10
+A10 --> A11
+A6 --> A11
+A11 -- Delivered --> A12
+
+subgraph Pre-Deposition Review
+    B1[Collect relevant documents]
+    B2[(Document Database)]
+    B3[Prepare exhibit list]
+    B4{Are there objections to notice?}
+    B5[Resolve scheduling disputes]
+    B6[[File motion to compel]]
+    B7[Finalize deposition outline]
+end
+
+A12 -- Confirmed --> B1
+B1 --> B2
+B2 --> B3
+A11 --> B4
+B4 -- Yes --> B5
+B5 --> B6
+B6 -- Court ruling --> B7
+B4 -- No --> B7
+B3 --> B7
+
+subgraph Deposition Session
+    C1([Deposition Begins])
+    C2[Swear in witness]
+    C3[/Court reporter records testimony/]
+    C4[Conduct direct examination]
+    C5[Cross examination]
+    C6{Objection raised?}
+    C7[State objection on record]
+    C8[Instruct witness to answer]
+    C9[Mark exhibits]
+    C10[Clarify testimony]
+    C11([Deposition Concludes])
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C6
+C6 -- Yes --> C7
+C7 --> C8
+C6 -- No --> C5
+C5 --> C9
+C9 --> C10
+C10 --> C11
+
+subgraph Post-Deposition
+    D1[/Receive transcript from reporter/]
+    D2{Errata sheet requested?}
+    D3[Review and sign transcript]
+    D4[File transcript with court]
+    D5[Update litigation strategy]
+end
+
+C11 --> D1
+D1 --> D2
+D2 -- Yes --> D3
+D2 -- No --> D4
+D3 --> D4
+D4 --> ArchiveDB
+D4 --> D5
+D5 --> CaseDB
+ArchiveDB --> End
+End --> EmptyEnd

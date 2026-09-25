@@ -1,0 +1,151 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Race Day Begins])
+B([Finish Line Crossed])
+C[(Training Log Database)]
+D[(Medical Records Database)]
+E([ ])
+F([ ])
+G[[Emergency Response Procedure]]
+
+A --> E
+E --> H
+Y --> B
+B --> F
+
+%% Registration and Preparation
+subgraph Registration_and_Planning [Registration and Planning Phase]
+H[Research suitable marathon events]
+I{Is the runner registered?}
+J[/Complete online registration form/]
+K[/Pay registration fee/]
+L[Receive confirmation email]
+M[(Race Registration Database)]
+N[Download training plan]
+O[[Create personalized training schedule]]
+P[Set performance goal]
+end
+
+H --> I
+I -- No --> J
+J --> K
+K --> M
+M --> L
+I -- Yes --> N
+L --> N
+N --> O
+O --> P
+P --> Q
+
+%% Training Phase
+subgraph Training_and_Conditioning [Training and Conditioning Phase]
+Q[Begin structured training program]
+R[Weekly long run]
+S[Speed workout session]
+T[Strength training routine]
+U[Rest and recovery day]
+V{Injury detected?}
+W[/Consult sports physician/]
+X[(Medical Records Database)]
+Y1[Adjust training intensity]
+Z[Track progress metrics]
+AA[/Log workout data/]
+AB[Monitor nutrition intake]
+AC[Hydration management]
+end
+
+Q --> R
+Q --> S
+Q --> T
+R --> Z
+S --> Z
+T --> Z
+Z --> AA
+AA --> C
+Q --> U
+U --> V
+V -- Yes --> W
+W --> X
+X --> Y1
+Y1 --> Q
+V -- No --> AB
+AB --> AC
+AC --> Q
+
+%% Pre-Race Preparation
+subgraph Pre_Race_Preparation [Pre-Race Preparation]
+AD[Reduce mileage during taper]
+AE[Prepare race gear]
+AF[/Check weather forecast/]
+AG{Weather conditions acceptable?}
+AH[Adjust clothing strategy]
+AI[Pack race kit bag]
+AJ[Review race route map]
+AK[[Mental visualization routine]]
+end
+
+Q --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- No --> AH
+AG -- Yes --> AI
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+
+%% Race Execution
+subgraph Race_Execution [Race Execution Phase]
+AL[Arrive at starting area]
+AM[/Warm up exercises/]
+AN{Start signal given?}
+AO[Begin running]
+AP[Maintain planned pace]
+AQ{Energy level stable?}
+AR[Consume energy gel]
+AS[Hydrate at aid station]
+AT{Severe pain or distress?}
+AU[[Emergency Response Procedure]]
+AV[Push through final kilometers]
+AW[Final sprint effort]
+end
+
+AL --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- Wait --> AM
+AO --> AP
+AP --> AQ
+AQ -- No --> AR
+AR --> AS
+AQ -- Yes --> AS
+AS --> AT
+AT -- Yes --> AU
+AU --> G
+AT -- No --> AV
+AV --> AW
+AW --> Y
+
+%% Post-Race Activities
+subgraph Post_Race_Recovery [Post-Race Recovery]
+Y[Cross timing mat]
+AZ[/Receive finisher medal/]
+BA[Cool down walk]
+BB[Stretch major muscle groups]
+BC[Rehydrate and refuel]
+BD[/Review official race results/]
+BE[Analyze performance data]
+BF[Update training log]
+end
+
+Y --> AZ
+AZ --> BA
+BA --> BB
+BB --> BC
+BC --> BD
+BD --> BE
+BE --> BF
+BF --> C
+C --> B

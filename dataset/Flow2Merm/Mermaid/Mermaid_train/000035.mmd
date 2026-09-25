@@ -1,0 +1,36 @@
+flowchart TD
+    A(["Start - Open Photoshop with desired color photo"]) --> B["Select the original color photo"]
+    B --> C["Navigate to Image -> Adjustments -> Hue/Saturation"]
+    C --> D["Set Saturation to -100%"]
+    D --> E[/"Photo appears in black and white"/]
+    
+    E --> F["Navigate to Image -> Adjustments -> Levels for Black Point"]
+    F --> G{"Is there a dark area to set as a black point?"}
+    G -->|Yes| H["Choose a dark area on the photo"]
+    G -->|No| Z1(["End"])
+    H --> I[/"Overall color depth is enhanced"/]
+
+    I --> J["Navigate to Image -> Adjustments -> Levels for White Point"]
+    J --> K{"Is there a light area to set as a white point?"}
+    K -->|Yes| L["Choose a light area on the photo"]
+    K -->|No| Z2(["End"])
+    L --> M[/"Contrast in the photo is further adjusted"/]
+
+    M --> N["Navigate to Filter -> Noise -> Add Noise"]
+    N --> O["Set Amount to approximately 25 and select 'Monochromatic'"]
+    O --> P[/"Noise is added to the photo for a grainy effect"/]
+
+    P --> Q["Select the entire photo with Select -> All"]
+    Q --> R["Modify the selection to create a border with Select -> Modify -> Border"]
+    R --> S["Choose a border size"]
+    S --> T[/"A border selection is created around the photo"/]
+
+    T --> U["Feather the border with Select -> Feather"]
+    U --> V["Choose a feather radius"]
+    V --> W[/"The border selection is feathered for a smooth transition"/]
+
+    W --> X["Navigate to Image -> Adjustments -> Curves"]
+    X --> Y["Adjust the curve to darken the border area"]
+    Y --> Z[/"The border area of the photo appears darker, enhancing the vintage effect"/]
+
+    Z --> Z3(["End - Final black and white photo with vintage border effect"])

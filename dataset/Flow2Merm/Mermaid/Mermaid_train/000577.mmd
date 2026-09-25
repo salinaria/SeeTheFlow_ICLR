@@ -1,0 +1,28 @@
+flowchart TD
+    A(["Start"]) --> B["Boot the computer"]
+    B --> C{"Access BIOS successful?"}
+    C -->|"Yes"| D["Change boot settings"]
+    C -->|"No"| E["Ensure correct key and try again"]
+    E --> B
+    D --> F[/"Set boot priority to CD-ROM"/]
+    F --> G["Save BIOS settings and exit"]
+    G --> H["Restart computer"]
+    H --> I{"Prompt to boot from CD?"}
+    I -->|"Yes"| J["Press 'Enter' to boot from CD"]
+    I -->|"No"| H
+    J --> K["Press 'F8' to accept terms and conditions"]
+    K --> L["Load partition manager"]
+    L --> M["Delete existing partitions"]
+    M --> N{"More partitions to delete?"}
+    N -->|"Yes"| M
+    N -->|"No"| O["Create new partitions"]
+    O --> P{"Multiple partitions desired?"}
+    P -->|"Yes"| Q[/"Enter half the max size for partition"/]
+    P -->|"No"| R[/"Use full available disk space"/]
+    Q --> S["Continue partition creation for others"]
+    R --> S
+    S --> T["Enter username and password"]
+    T --> U["Enter product key"]
+    U --> V["Automatic installation process"]
+    V --> W["Reboot PC"]
+    W --> X(["End"])

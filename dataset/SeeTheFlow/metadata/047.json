@@ -1,0 +1,72 @@
+{
+  "index": 47,
+  "context": "Breakup conversation",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B([ ])\n    C[Clarify your reasons for ending the relationship]\n    D[/Gather thoughts and emotions/]\n    E{Is this decision final?}\n    F[Reconsider feelings]\n    G[[Self-reflection session]]\n    H[Choose private and neutral location]\n    I[/Schedule meeting/]\n    J[Open conversation calmly and respectfully]\n    K{Partner reaction calm?}\n    L[Express reasons honestly using I statements]\n    M[De-escalate tension]\n    N{Willing to discuss closure?}\n    O[Discuss shared memories and appreciation]\n    P[Set boundaries]\n    Q[(Shared assets and logistics)]\n    R[[Logistics handling]]\n    S[Allow space for response]\n    T([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    G --> E\n    E -- Yes --> H\n    H --> I\n    I --> J\n    J --> K\n    K -- Yes --> L\n    K -- No --> M\n    M --> L\n    L --> N\n    N -- Yes --> O\n    N -- No --> P\n    O --> P\n    P --> Q\n    Q --> R\n    R -- Completed --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start])\nEnd([End])\nPause([ ])\nHistoryDB[(Shared Memories Archive)]\nSupportDB[(Support Network List)]\n\nStart --> PrepareIntent\nPrepareIntent[Clarify reasons for ending the relationship]\nPrepareIntent --> ChooseSetting\n\nsubgraph Preparation Phase\nChooseSetting[Select private and respectful location]\nChooseSetting --> TimingCheck{Is this an appropriate time?}\n\nTimingCheck -- No --> Reschedule[/Propose alternative time/]\nReschedule --> Pause\nPause --> ChooseSetting\n\nTimingCheck -- Yes --> EmotionalReadiness[Assess emotional readiness]\nEmotionalReadiness --> ReadyDecision{Ready to proceed?}\n\nReadyDecision -- No --> SeekSupport[[Consult trusted friend or counselor]]\nSeekSupport --> EmotionalReadiness\nReadyDecision -- Yes --> OpenConversation\nend\n\nOpenConversation[State intention to talk honestly]\nOpenConversation --> subgraph Dialogue Phase\n\nsubgraph Dialogue Phase\nExpressFeelings[Explain feelings clearly and calmly]\nExpressFeelings --> AvoidBlame[Use respectful language]\n\nAvoidBlame --> PartnerReaction{Partner reaction type?}\n\nPartnerReaction -- Calm --> DiscussLogistics[Discuss next practical steps]\nPartnerReaction -- Angry --> Deescalate[[Apply de-escalation techniques]]\nDeescalate --> DiscussLogistics\nPartnerReaction -- Emotional --> ProvideSpace[Allow time for emotions]\nProvideSpace --> DiscussLogistics\n\nDiscussLogistics --> ClosureCheck{Is mutual closure achieved?}\nClosureCheck -- No --> ClarifyPoints[Clarify misunderstandings]\nClarifyPoints --> ClosureCheck\nClosureCheck -- Yes --> EndTalk[/Acknowledge relationship ending/]\nend\n\nEndTalk --> PostConversation\nPostConversation[Separate belongings and accounts]\nPostConversation --> UpdateRecords[/Update shared commitments/]\nUpdateRecords --> HistoryDB\nPostConversation --> InformNetwork[Notify close contacts if necessary]\nInformNetwork --> SupportDB\n\nHistoryDB --> Reflection[[Personal reflection process]]\nSupportDB --> Reflection\nReflection --> HealingPlan[Create personal recovery plan]\nHealingPlan --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 32,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Conversation Preparation])\n    B[Reflect on reasons for the breakup]\n    C[/Clarify personal feelings and expectations/]\n    D{Is the decision final?}\n    E[Reconsider motivations]\n    F[Confirm decision internally]\n    G[[Consult trusted advisor]]\n    H[(Emotional Notes)]\n    I[Choose private and neutral location]\n    J[/Schedule meeting time/]\n    K([ ])\n    L[Open conversation calmly]\n    M[State intention clearly and respectfully]\n    N{Partner reaction calm?}\n    O[Explain reasons honestly]\n    P[Pause and allow response]\n    Q{Partner becomes emotional?}\n    R[Practice active listening]\n    S[Maintain boundaries]\n    T[[De-escalation technique]]\n    U[/Offer closure details/]\n    V{Mutual agreement reached?}\n    W[Discuss logistics and next steps]\n    X[(Shared Assets List)]\n    Y[Set communication boundaries]\n    Z([Conversation Closing])\n    AA([ ])\n    AB[Document personal reflections]\n    AC([End Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    D -- Yes --> F\n    E --> F\n    F --> G\n    G -- Guidance received --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- Opening delivered --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> T\n    T --> S\n    O --> P\n    P --> Q\n    Q -- Yes --> R\n    Q -- No --> S\n    R --> S\n    S --> U\n    U --> V\n    V -- Yes --> W\n    V -- No --> Y\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 32,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start])\nEnd([End of relationship conversation])\nPause([ ])\nSupportDB[(Support Resources)]\nReflectionLog[(Personal Reflection Log)]\n\nStart --> PrepCheck\nStart -- Triggered by ongoing conflict --> ReflectionLog\n\nsubgraph Preparation Phase\nPrepCheck{Are feelings clear and consistent?}\nSelfReflect[Clarify reasons for ending the relationship]\nJournalFeelings[/Write key points to express/]\nSeekCounsel[[Consult trusted advisor]]\nChooseSetting[Select private and safe location]\nScheduleTalk[/Schedule time to talk/]\nEmotionalReady{Emotionally regulated?}\nGrounding[Practice calming techniques]\nPrepComplete([Preparation complete])\nend\n\nPrepCheck -- No --> SelfReflect\nSelfReflect --> JournalFeelings\nJournalFeelings --> SeekCounsel\nSeekCounsel --> PrepCheck\nPrepCheck -- Yes --> EmotionalReady\nEmotionalReady -- No --> Grounding\nGrounding --> EmotionalReady\nEmotionalReady -- Yes --> ChooseSetting\nChooseSetting --> ScheduleTalk\nScheduleTalk --> PrepComplete\n\nPrepComplete --> Pause\nPause --> OpenConversation\n\nsubgraph Conversation Phase\nOpenConversation[State intention to talk seriously]\nExpressDecision[Clearly say the relationship is ending]\nUseITone[/Use respectful and direct language/]\nPartnerReaction{Partner reaction type?}\nCalmResponse[Listen actively and acknowledge feelings]\nAngerResponse[Maintain boundaries during anger]\nBargainingResponse[Restate decision without debate]\nSafetyRisk{Is there escalation or threat?}\nDeescalate[Suggest pause or safer environment]\nConfirmFinal[Confirm decision is final]\nDiscussLogistics[Discuss living, finances, belongings]\nend\n\nOpenConversation --> ExpressDecision\nExpressDecision --> UseITone\nUseITone --> PartnerReaction\n\nPartnerReaction -- Calm or sad --> CalmResponse\nPartnerReaction -- Angry --> AngerResponse\nPartnerReaction -- Bargaining --> BargainingResponse\n\nCalmResponse --> ConfirmFinal\nAngerResponse --> SafetyRisk\nBargainingResponse --> ConfirmFinal\n\nSafetyRisk -- Yes --> Deescalate\nSafetyRisk -- No --> ConfirmFinal\nDeescalate --> ConfirmFinal\n\nConfirmFinal --> DiscussLogistics\n\nsubgraph Closure Phase\nSetBoundaries[Define post breakup boundaries]\nNoContactPlan[/Agree on communication limits/]\nCollectItems[Arrange exchange of belongings]\nInformOthers[Notify close contacts if needed]\nSelfCare[[Initiate recovery plan]]\nEmotionalAftermath{Intense emotional distress?}\nAccessSupport[Contact friends, therapist, hotline]\nPersonalGrowth[Reflect on lessons learned]\nClosureComplete([Closure reached])\nend\n\nDiscussLogistics --> SetBoundaries\nSetBoundaries --> NoContactPlan\nNoContactPlan --> CollectItems\nCollectItems --> InformOthers\nInformOthers --> SelfCare\nSelfCare --> EmotionalAftermath\n\nEmotionalAftermath -- Yes --> AccessSupport\nEmotionalAftermath -- No --> PersonalGrowth\nAccessSupport --> SupportDB\nSupportDB --> PersonalGrowth\nPersonalGrowth --> ClosureComplete\n\nClosureComplete --> ReflectionLog\nReflectionLog --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B([ ])\n    C[Reflect on relationship history and current emotions]\n    D{Are core needs consistently unmet?}\n    E[Continue relationship with adjustments]\n    F[[Seek couples counseling]]\n    G{Did counseling resolve key issues?}\n    H[Prepare for breakup conversation]\n    I[Choose appropriate timing]\n    J{Is the location safe and neutral?}\n    K[Select private and respectful place]\n    L[Arrange semi public meeting spot]\n    M[/Gather personal belongings list/]\n    N[(Review shared assets and accounts)]\n    O[Plan separation logistics]\n    P{Anticipate strong emotional reactions?}\n    Q[[Draft clear and compassionate message]]\n    R{Are you emotionally ready?}\n    S[Delay conversation and build support]\n    T[Confirm decision internally]\n    U[Initiate in person meeting]\n    V[State intention to end relationship clearly]\n    W{How does partner respond?}\n    X[Listen actively without interrupting]\n    Y{Is the situation escalating?}\n    Z[Deescalate with calm tone]\n    AA{Is there any safety risk?}\n    AB([Exit safely])\n    AC[Discuss practical next steps]\n    AD{Agreement on asset division?}\n    AE[/Document agreements in writing/]\n    AF[(Update shared records and subscriptions)]\n    AG[/Inform close contacts appropriately/]\n    AH[Set communication boundaries]\n    AI{Adopt no contact approach?}\n    AJ[Establish strict no contact rules]\n    AK[Design gradual transition plan]\n    AL[[Engage in self care routine]]\n    AM[Reflect on lessons learned]\n    AN([ ])\n    AO([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    D -- Yes --> F\n    F --> G\n    G -- Yes --> E\n    G -- No --> H\n    E --> AN\n    H --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> L\n    K --> M\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> T\n    Q --> R\n    R -- No --> S\n    R -- Yes --> T\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W -- Calm --> X\n    W -- Angry --> X\n    W -- Shocked --> X\n    X --> Y\n    Y -- Yes --> Z\n    Y -- No --> AC\n    Z --> AA\n    AA -- Yes --> AB\n    AA -- No --> AC\n    AB --> AO\n    AC --> AD\n    AD -- Yes --> AE\n    AD -- No --> AE\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI -- Yes --> AJ\n    AI -- No --> AK\n    AJ --> AL\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Conversation need identified])\nEmotionalState[(Emotional State Log)]\nPastAttempts[(Relationship History)]\nEndProcess([Emotional Closure Reached])\nAbort([Conversation Postponed])\nPauseNode([ ])\n\nStart --> EmotionalState\nStart --> PastAttempts\nEmotionalState -- Review feelings --> SelfReflect[Reflect on personal reasons]\nPastAttempts --> SelfReflect\nSelfReflect --> DecideIntent{Is breakup decision firm?}\nDecideIntent -- No --> Abort\nDecideIntent -- Yes --> PrepareTalk[Prepare key points]\n\nsubgraph Preparation Phase\n    PrepareTalk --> ChooseSetting[Select private location]\n    ChooseSetting --> TimingCheck{Is timing appropriate?}\n    TimingCheck -- No --> Reschedule[Adjust timing respectfully]\n    TimingCheck -- Yes --> PlanMessage[Clarify main message]\n    Reschedule --> PlanMessage\n    PlanMessage --> AnticipateReaction[Anticipate possible reactions]\n    AnticipateReaction --> SafetyAssess{Any safety concerns?}\n    SafetyAssess -- Yes --> SafetyPlan[[Create safety plan]]\n    SafetyAssess -- No --> EmotionalPrep[Regulate emotions before meeting]\n    SafetyPlan --> EmotionalPrep\n    EmotionalPrep --> ConfirmMeeting[/Confirm meeting time/]\nend\n\nConfirmMeeting --> PauseNode\nPauseNode --> BeginConversation([Conversation begins])\n\nsubgraph Opening Dialogue\n    BeginConversation --> StateIntent[State intention clearly]\n    StateIntent --> UseILanguage[Use I statements]\n    UseILanguage --> ObserveReaction{Partner reaction type?}\n    ObserveReaction -- Calm --> ContinueExplain[Explain reasons calmly]\n    ObserveReaction -- Angry --> Deescalate[De-escalate tone]\n    ObserveReaction -- Sad --> OfferEmpathy[Show empathy]\n    Deescalate --> ContinueExplain\n    OfferEmpathy --> ContinueExplain\n    ContinueExplain --> AvoidBlame[Avoid blame language]\n    AvoidBlame --> CheckUnderstanding{Do they understand message?}\n    CheckUnderstanding -- No --> ClarifyMessage[Clarify without contradiction]\n    CheckUnderstanding -- Yes --> AcknowledgeFeelings[Validate emotions]\n    ClarifyMessage --> AcknowledgeFeelings\nend\n\nAcknowledgeFeelings --> DecisionPoint{Is reconciliation requested?}\n\nsubgraph Boundary Setting\n    DecisionPoint -- Yes --> ReaffirmDecision[Reaffirm final decision]\n    DecisionPoint -- No --> DiscussLogistics[Discuss separation logistics]\n    ReaffirmDecision --> SetBoundaries[Define future contact rules]\n    DiscussLogistics --> SetBoundaries\n    SetBoundaries --> PropertyReturn[Arrange exchange of belongings]\n    PropertyReturn --> SocialCircle[Inform mutual friends plan]\n    SocialCircle --> DigitalUpdate[/Update relationship status/]\n    DigitalUpdate --> SupportSuggest[Suggest support resources]\nend\n\nSupportSuggest --> EmotionalState\nSupportSuggest --> ClosingWords[Offer respectful closing words]\nClosingWords --> EndConversation([Conversation ends])\n\nEndConversation --> SelfCare[[Initiate self care routine]]\nSelfCare --> ReflectLearn[Document lessons learned]\nReflectLearn --> EndProcess",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 48,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

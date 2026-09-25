@@ -1,0 +1,50 @@
+graph BT
+    N0([start])
+    N1[Electronic Waste Recycling]
+    N2{Glass Recycling}
+    N3(Waste Collection)
+    N4{Anaerobic Digestion}
+    N5(Construction and Demolition Waste Management)
+    N6{Composting}
+    N7[[Closed_Loop Systems]]
+    N8[(Waste_to_Energy Conversion)]
+    N9([end])
+    M0(( ))
+    subgraph Metal Recycling
+        nest0_0[Landfill Gas Collection]
+        nest0_1{Circular Economy Initiatives}
+    end
+    N0 -.-> N1
+    N1 --> |yes| N2
+    N2 --> N3
+    N3 --> |no| N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 -.-> N8
+    N8 --> |no| N9
+    nest0_0 --> |yes| nest0_1
+    N2 -.-> |yes| nest0_0
+    nest0_1 -.-> N3
+    N4 --> M0
+    N3 --> M0
+    M0 -.-> N7
+    nest0_0 -.-> N2
+    style M0 fill:#E9F7E8,stroke:#6EB76D
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#26A69A,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#FFC085,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#26A69A,stroke-width:2px,fill:none;

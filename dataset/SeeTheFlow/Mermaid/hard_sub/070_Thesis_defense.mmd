@@ -1,0 +1,127 @@
+flowchart TD
+
+Start([Thesis Defense Process Begins])
+Trigger[/Student submits intent to defend/]
+PolicyDB[(University Regulations Database)]
+ArchiveDB[(Thesis Archive Repository)]
+End([Degree Awarded and Process Closed])
+Void1([ ])
+Void2([ ])
+
+Start --> Trigger
+Trigger -- Verify rules --> PolicyDB
+PolicyDB --> Void1
+Void1 --> A1
+
+subgraph Preparation Phase
+A1[Confirm eligibility requirements]
+A2{Eligibility confirmed?}
+A3[Resolve missing credits or documents]
+A4[Select thesis committee members]
+A5[/Submit proposed committee list/]
+A6{Committee approved?}
+A7[Revise committee composition]
+A8[[Schedule defense date]]
+A9[/Reserve defense venue and equipment/]
+A10[Distribute thesis to reviewers]
+A11[(Plagiarism Check System)] 
+A12{Similarity index acceptable?}
+A13[Revise thesis for compliance]
+A14[Finalize presentation slides]
+A15[Send official defense invitation]
+end
+
+Void1 --> A1
+A1 --> A2
+A2 -- No --> A3
+A3 --> A1
+A2 -- Yes --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A4
+A6 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 -- No --> A13
+A13 --> A10
+A12 -- Yes --> A14
+A14 --> A15
+A15 --> Void2
+
+subgraph Review and Pre-Defense Evaluation
+B1[Collect preliminary reviewer reports]
+B2{Major revisions required?}
+B3[Implement major revisions]
+B4[Resubmit revised thesis]
+B5{Ready for defense?}
+B6[Approve defense readiness]
+B7[/Notify candidate of approval/]
+end
+
+Void2 --> B1
+B1 --> B2
+B2 -- Yes --> B3
+B3 --> B4
+B4 --> B1
+B2 -- No --> B5
+B5 -- Confirmed --> B6
+B6 --> B7
+
+subgraph Defense Day Execution
+C1([Defense session starts])
+C2[Chair opens the session]
+C3[Candidate presents research findings]
+C4[/Audience and committee questions/]
+C5[Candidate responds to questions]
+C6{Committee satisfied?}
+C7[Private committee deliberation]
+C8{Decision outcome}
+C9[Announce pass]
+C10[Announce conditional pass]
+C11[Announce fail]
+C12([Session closed])
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Proceed --> C7
+C7 --> C8
+C8 -- Pass --> C9
+C8 -- Conditional --> C10
+C8 -- Fail --> C11
+C9 --> C12
+C10 --> C12
+C11 --> C12
+
+subgraph Post-Defense Processing
+D1{Corrections required?}
+D2[Complete required revisions]
+D3[/Submit final corrected thesis/]
+D4[[Final approval by supervisor]]
+D5{Supervisor approves?}
+D6[Upload final thesis to archive]
+D7[/Process graduation paperwork/]
+D8[(Graduation Records Database)]
+D9[Issue official diploma]
+end
+
+C12 --> D1
+D1 -- Yes --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- No --> D2
+D5 -- Yes --> D6
+D1 -- No corrections --> D6
+D6 --> ArchiveDB
+D6 --> D7
+D7 --> D8
+D8 --> D9
+D9 --> End

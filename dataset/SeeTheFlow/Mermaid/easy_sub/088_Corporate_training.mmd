@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([Training Need Identified])
+End([Training Program Closed])
+EmptyEnd([ ])
+
+HRDB[(HR Information System)]
+LMSDB[(Learning Management System)]
+
+Start -->|Trigger| NeedsAnalysis
+NeedsAnalysis -->|Data Request| HRDB
+HRDB -->|Employee Data| NeedsAnalysis
+
+subgraph Assessment and Planning
+    NeedsAnalysis[/Conduct training needs assessment across departments/]
+    SkillGap{Is there a measurable skill gap?}
+    DefineObjectives[Define learning objectives aligned with business goals]
+    BudgetCheck{Budget approved?}
+    TrainingPlan[[Develop comprehensive training plan]]
+end
+
+NeedsAnalysis --> SkillGap
+SkillGap -- Yes --> DefineObjectives
+SkillGap -- No --> EmptyEnd
+DefineObjectives --> BudgetCheck
+BudgetCheck -- Approved --> TrainingPlan
+BudgetCheck -- Rejected --> End
+
+subgraph Design and Development
+    SelectFormat[Select delivery format]
+    DesignContent[[Design course materials and activities]]
+    DevelopMaterials[Create presentations, manuals, and exercises]
+    ReviewContent{Content validated by stakeholders?}
+    UploadLMS[/Upload materials to LMS/]
+end
+
+TrainingPlan --> SelectFormat
+SelectFormat -->|Instructor-led| DesignContent
+SelectFormat -->|E-learning| DesignContent
+DesignContent --> DevelopMaterials
+DevelopMaterials --> ReviewContent
+ReviewContent -- Approved --> UploadLMS
+ReviewContent -- Rework --> DesignContent
+UploadLMS -->|Store Courses| LMSDB
+
+subgraph Delivery and Evaluation
+    ScheduleSessions[Schedule training sessions]
+    NotifyParticipants[/Send invitations and pre-work instructions/]
+    DeliverTraining[[Facilitate training sessions]]
+    CollectFeedback[/Collect participant feedback forms/]
+    AssessLearning{Did participants meet objectives?}
+    ReportResults[Prepare training effectiveness report]
+end
+
+LMSDB -->|Course Available| ScheduleSessions
+ScheduleSessions --> NotifyParticipants
+NotifyParticipants --> DeliverTraining
+DeliverTraining --> CollectFeedback
+CollectFeedback --> AssessLearning
+AssessLearning -- Yes --> ReportResults
+AssessLearning -- No -->|Adjust Content| DesignContent
+ReportResults -->|Insights| HRDB
+ReportResults --> End

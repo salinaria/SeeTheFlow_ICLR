@@ -1,0 +1,96 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Transition([Transition])
+ChatDB[(ChatDB)]
+UserDB[(UserDB)]
+ModerationDB[(ModerationDB)]
+AnalyticsDB[(AnalyticsDB)]
+
+Start --> Transition
+Transition --> A1
+
+subgraph User Authentication
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[[A6]]
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A5 --> A6
+A6 -- Session created --> B1
+A4 --> End
+A5 --> UserDB
+end
+
+subgraph Chat Initialization
+B1[B1]
+B2{B2}
+B3[B3]
+B4[B4]
+B5[/B5/]
+B6[[B6]]
+B7[B7]
+
+B1 --> B2
+B2 -- No --> B3
+B2 -- Yes --> B4
+B4 --> B5
+B5 --> ChatDB
+B5 --> B6
+B6 --> UserDB
+B6 --> B7
+B3 --> End
+B7 --> C1
+end
+
+subgraph Live Messaging
+C1[/C1/]
+C2{C2}
+C3[C3]
+C4[[C4]]
+C5[C5]
+C6[C6]
+C7{C7}
+C8[C8]
+C9[[C9]]
+C10[C10]
+C11[/C11/]
+C12{C12}
+C13[C13]
+C14[C14]
+
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C4
+C4 --> C5
+C5 --> ChatDB
+C5 --> C10
+C6 --> C10
+C10 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C1
+C8 --> ModerationDB
+C8 --> C9
+C11 --> C12
+C12 -- Rejected --> C13
+C12 -- Approved --> C14
+C14 --> ChatDB
+C3 --> C1
+C13 --> C1
+C9 --> C1
+end
+
+C10 --> D1
+D1[D1]
+D1 --> AnalyticsDB
+D1 --> C1
+
+C1 -- User exits chat --> End

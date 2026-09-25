@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Deposition Process Initiated])
+End([Deposition Closed])
+Archive[(Case Records Database)]
+TranscriptDB[(Transcript Repository)]
+NoticeTrigger([ ])
+ComplianceGate{Court order required?}
+
+Start --> NoticeTrigger
+NoticeTrigger --> ComplianceGate
+ComplianceGate -- Yes --> CourtOrder[/Issue court order/]
+ComplianceGate -- No --> VoluntaryPath[/Proceed by agreement/]
+CourtOrder --> Archive
+VoluntaryPath --> Archive
+
+subgraph Pre_Deposition_Preparation [Pre-Deposition Preparation]
+A1[Identify deponent]
+A2[Confirm legal representation]
+A3[/Draft deposition notice/]
+A4[Serve notice to parties]
+A5{Was notice properly served?}
+A6[Reschedule deposition date]
+A7[/Coordinate logistics and venue/]
+A8[Arrange court reporter]
+A9[Arrange videographer if required]
+A10{Remote deposition?}
+A11[Set up secure video platform]
+A12[[Subpoena issuance procedure]]
+A13[/Deliver subpoena/]
+A14{Subpoena compliance confirmed?}
+A15[File proof of service]
+end
+
+Archive --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A3
+A5 -- Yes --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- Yes --> A11
+A10 -- No --> A12
+A11 --> A12
+A12 --> A13
+A13 --> A14
+A14 -- No --> A6
+A14 -- Yes --> A15
+A15 --> TranscriptDB
+
+subgraph Deposition_Proceeding [Deposition Proceeding]
+B1([Deposition session begins])
+B2[/Swear in the witness/]
+B3[Explain deposition rules]
+B4{Objection raised?}
+B5[Record objection]
+B6[Instruct witness not to answer]
+B7{Privilege asserted?}
+B8[Mark exhibit]
+B9[/Question witness under oath/]
+B10[Clarify ambiguous response]
+B11{Need break?}
+B12([ ])
+B13[Resume questioning]
+B14[[Real-time transcript review]]
+B15[Conclude testimony]
+end
+
+TranscriptDB --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B9
+B9 --> B4
+B4 -- Yes --> B5
+B5 --> B7
+B7 -- Yes --> B6
+B7 -- No --> B8
+B4 -- No --> B8
+B8 --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B12 --> B13
+B11 -- No --> B14
+B13 --> B9
+B14 --> B15
+
+subgraph Post_Deposition_Process [Post-Deposition Process]
+C1[/Prepare official transcript/]
+C2{Transcript accuracy confirmed?}
+C3[Send transcript to deponent]
+C4[/Review and sign transcript/]
+C5{Errata sheet submitted?}
+C6[Incorporate corrections]
+C7[Certify transcript]
+C8[Distribute certified copies]
+C9[[Motion to compel review]]
+C10{Deposition admissible?}
+C11[File deposition with court]
+C12[Use testimony in trial preparation]
+end
+
+B15 --> C1
+C1 --> C2
+C2 -- No --> C1
+C2 -- Yes --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C6 --> C7
+C5 -- No --> C7
+C7 --> C8
+C8 --> C10
+C10 -- No --> C9
+C9 --> C11
+C10 -- Yes --> C11
+C11 --> C12
+C12 --> Archive
+Archive --> End

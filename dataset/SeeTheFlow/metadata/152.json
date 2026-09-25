@@ -1,0 +1,72 @@
+{
+  "index": 152,
+  "context": "Cruise ship boarding",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Cruise Terminal Opens for Boarding])\n    Arrival[Passengers arrive at the cruise terminal]\n    LuggageDrop[Drop off tagged luggage]\n    CheckInCounter[Proceed to check-in counter]\n    BookingDB[(Reservation System)]\n    VerifyBooking[[Validate booking details]]\n    BookingValid{Is the booking valid?}\n    ResolveIssue[Resolve documentation or payment issues]\n    SecurityScreen[Security screening process]\n    SecurityClear{Security cleared?}\n    CustomsForm[/Submit health and customs declaration/]\n    ImmigrationDesk[Immigration verification]\n    ImmigrationClear{Immigration approved?}\n    BoardingPass[/Issue cruise card and boarding pass/]\n    CabinAssignment[(Cabin Allocation Database)]\n    CabinReady{Cabin ready?}\n    WaitingLounge[Relax in designated waiting area]\n    AnnounceBoarding[Boarding announcement]\n    BoardingGate[Proceed to boarding gate]\n    ScanCard[Scan cruise card]\n    CardValid{Card valid?}\n    ManualAssist[[Manual verification procedure]]\n    OnboardWelcome[Welcome guest onboard and provide directions]\n    End([Passenger successfully boarded])\n    Empty([ ])\n\n    Start --> Arrival\n    Arrival --> LuggageDrop\n    LuggageDrop --> CheckInCounter\n    CheckInCounter --> VerifyBooking\n    VerifyBooking --> BookingDB\n    BookingDB --> BookingValid\n    BookingValid -- No --> ResolveIssue\n    ResolveIssue -- Resolved --> VerifyBooking\n    BookingValid -- Yes --> SecurityScreen\n    SecurityScreen --> SecurityClear\n    SecurityClear -- No --> ResolveIssue\n    SecurityClear -- Yes --> CustomsForm\n    CustomsForm --> ImmigrationDesk\n    ImmigrationDesk --> ImmigrationClear\n    ImmigrationClear -- No --> ResolveIssue\n    ImmigrationClear -- Yes --> BoardingPass\n    BoardingPass --> CabinAssignment\n    CabinAssignment --> CabinReady\n    CabinReady -- No --> WaitingLounge\n    WaitingLounge --> AnnounceBoarding\n    CabinReady -- Yes --> BoardingGate\n    AnnounceBoarding --> BoardingGate\n    BoardingGate --> ScanCard\n    ScanCard --> CardValid\n    CardValid -- No --> ManualAssist\n    ManualAssist -- Approved --> OnboardWelcome\n    CardValid -- Yes --> OnboardWelcome\n    OnboardWelcome --> End\n    End --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 29,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Passenger arrives at cruise terminal])\nEND([Boarding completed])\nVOID([ ])\nDB[(Passenger Manifest Database)]\n\nSTART --> T1\n\n%% Subgraph 1: Pre-Check and Documentation\nsubgraph Terminal Check-In\nT1[Verify travel documents and booking confirmation]\nT2[/Scan passport and cruise ticket/]\nT3{Documents valid?}\nT4[Resolve documentation issues]\nT5[[Update passenger record]]\nT6[Issue boarding pass and cabin key card]\nend\n\nT1 --> T2\nT2 --> T3\nT3 -- No --> T4\nT3 -- Yes --> T5\nT4 --> VOID\nT5 -- Record updated --> DB\nDB --> T6\n\n%% Subgraph 2: Security and Health Screening\nsubgraph Security and Health Control\nS1[Proceed to security checkpoint]\nS2[/Place luggage on conveyor scanner/]\nS3{Prohibited items detected?}\nS4[Confiscate restricted items]\nS5[Passenger walkthrough metal detector]\nS6{Health declaration complete?}\nS7[/Submit health questionnaire/]\nS8[[Medical team review]]\nend\n\nT6 --> S1\nS1 --> S2\nS2 --> S3\nS3 -- Yes --> S4\nS3 -- No --> S5\nS5 --> S6\nS6 -- No --> S7\nS6 -- Yes --> S8\nS7 --> S8\n\n%% Subgraph 3: Boarding and Embarkation\nsubgraph Embarkation Process\nB1[Wait in assigned boarding group area]\nB2{Boarding group called?}\nB3[Walk through boarding gate]\nB4[/Scan boarding pass at gangway/]\nB5{Scan successful?}\nB6[Redirect passenger to service desk]\nB7[[Activate onboard account]]\nB8[Welcome aboard and provide directions]\nend\n\nS8 --> B1\nB1 --> B2\nB2 -- No --> B1\nB2 -- Yes --> B3\nB3 --> B4\nB4 --> B5\nB5 -- Error --> B6\nB5 -- Success --> B7\nB6 --> B7\nB7 --> B8\nB8 --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 28,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Passenger arrives at cruise terminal])\nB([ ])\nC[/Present travel documents/]\nD[Check-in counter]\nE{Documents valid?}\nF[Resolve documentation issues]\nG([End boarding process])\nH[/Scan passport and booking reference/]\nI[(Reservation Database)]\nJ{Booking located?}\nK[Manual booking verification]\nL[[Update passenger record]]\nM[Issue boarding pass and key card]\nN[/Provide health declaration form/]\nO{Health clearance approved?}\nP[Secondary health screening]\nQ{Cleared after screening?}\nR[Security checkpoint]\nS[/Place luggage on conveyor belt/]\nT[[X-ray baggage screening]]\nU{Prohibited items detected?}\nV[Confiscate restricted items]\nW[Passenger immigration control]\nX{Exit clearance granted?}\nY[Immigration review desk]\nZ[Boarding lounge]\nAA[/Scan boarding pass at gate/]\nAB{Boarding authorization valid?}\nAC[Gate agent assistance]\nAD[Walk through gangway to ship]\nAE([Passenger onboard])\nAF[(Security Log Database)]\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nE -- Yes --> H\nH --> I\nI --> J\nJ -- No booking found --> K\nK --> L\nJ -- Booking confirmed --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nP --> Q\nQ -- Not cleared --> G\nQ -- Cleared --> R\nO -- Yes --> R\nR --> S\nS --> T\nT --> U\nU -- Yes --> V\nV --> AF\nAF --> W\nU -- No --> W\nW --> X\nX -- No --> Y\nY --> W\nX -- Yes --> Z\nZ --> AA\nAA --> AB\nAB -- Invalid --> AC\nAC --> AA\nAB -- Valid --> AD\nAD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 37,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Passenger Arrives at Port])\nB([Boarded Successfully])\nC([Boarding Denied])\nD[(Reservation Database)]\nE[(Security Watchlist Database)]\nF([ ])\nG[[Emergency Response Procedure]]\n\nA --> H\nZ --> B\nY --> C\n\nsubgraph Pre-Arrival and Documentation\nH[/Present travel documents at terminal/] --> I[Verify booking details]\nI -->|Query| D\nD --> J{Reservation valid?}\nJ -- Yes --> K[Issue boarding number]\nJ -- No --> Y\nK --> L[/Capture passenger photo/]\nL --> M[Print boarding pass]\nM --> N[Attach luggage tags]\nend\n\nsubgraph Security and Compliance Screening\nN --> O[Proceed to security checkpoint]\nO --> P[/Scan carry-on baggage/]\nP --> Q{Prohibited items detected?}\nQ -- Yes --> R[Confiscate item and log incident]\nQ -- No --> S[Walk through metal detector]\nR --> S\nS --> T{Alarm triggered?}\nT -- Yes --> U[Perform manual inspection]\nT -- No --> V[Clear passenger for health screening]\nU --> V\nV --> W[/Collect health declaration form/]\nW --> X{Health risk identified?}\nX -- Yes --> G\nX -- No --> AA[Stamp security clearance]\nend\n\nsubgraph Check-In and Boarding Authorization\nAA --> AB[Approach check-in counter]\nAB --> AC[/Scan boarding pass/]\nAC --> AD{Identity match confirmed?}\nAD -- No --> Y\nAD -- Yes --> AE[Activate onboard account]\nAE --> AF[(Onboard Account Database)]\nAF --> AG[Link payment method]\nAG --> AH{Payment authorization successful?}\nAH -- No --> Y\nAH -- Yes --> AI[Issue cabin key card]\nAI --> AJ[[Safety Briefing Acknowledgment]]\nAJ --> AK[/Record acknowledgment in system/]\nAK --> AL[Direct passenger to gangway]\nAL --> AM{Final boarding call announced?}\nAM -- No --> AN[Wait in departure lounge]\nAN --> AM\nAM -- Yes --> Z[Scan key card at gangway]\nend\n\nZ -->|Access Granted| B\nZ -->|Access Denied| Y\nQ -- Severe Threat --> G\nX -- Medical Emergency --> G\nG --> C\nB --> F\nC --> F",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 49,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Passenger arrives at cruise terminal])\n    B[/Present booking confirmation and ID/]\n    C[Enter terminal building]\n    D{Valid travel documents?}\n    E[Direct passenger to assistance desk]\n    F[[Resolve documentation issues]]\n    G{Issue resolved?}\n    H([ ])\n    I[Proceed to security screening]\n    J[/Place luggage on conveyor belt/]\n    K[Security scan in progress]\n    L{Prohibited items detected?}\n    M[Confiscate or return restricted items]\n    N[Clear passenger for check-in]\n    O[Walk to check-in counter]\n    P[/Provide passport and booking number/]\n    Q[(Reservation Database)]\n    R[[Verify booking details]]\n    S{Booking valid?}\n    T[Escalate to customer service supervisor]\n    U[[Amend or recreate reservation]]\n    V{Payment outstanding?}\n    W[/Collect outstanding payment/]\n    X[(Payment System)]\n    Y{Payment approved?}\n    Z[Issue boarding pass and cabin key]\n    AA[/Capture security photo/]\n    AB[(Passenger Manifest Database)]\n    AC[Print luggage tags]\n    AD[Attach luggage tags to bags]\n    AE[Transfer luggage to ship loading area]\n    AF[Passenger proceeds to embarkation lounge]\n    AG{Boarding group called?}\n    AH[Wait in seating area]\n    AI[Announce boarding group]\n    AJ[Scan boarding pass at gate]\n    AK{Boarding pass valid?}\n    AL[Redirect to check-in counter]\n    AM[Walk through gangway]\n    AN[/Final ID verification scan/]\n    AO{Identity match confirmed?}\n    AP[Secondary identity inspection]\n    AQ{Cleared by security officer?}\n    AR[Grant access to ship]\n    AS([Passenger officially boarded])\n    AT([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F --> G\n    G -- No --> H\n    G -- Yes --> I\n    D -- Yes --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- Yes --> M\n    M --> N\n    L -- No --> N\n    N --> O\n    O --> P\n    P --> R\n    R --> Q\n    Q --> S\n    S -- No --> T\n    T --> U\n    U --> V\n    S -- Yes --> V\n    V -- Yes --> W\n    W --> X\n    X --> Y\n    Y -- Approved --> Z\n    Y -- Declined --> W\n    V -- No --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AG -- No --> AH\n    AH --> AI\n    AI --> AG\n    AG -- Yes --> AJ\n    AJ --> AK\n    AK -- No --> AL\n    AL --> O\n    AK -- Yes --> AM\n    AM --> AN\n    AN --> AO\n    AO -- No --> AP\n    AP --> AQ\n    AQ -- No --> AT\n    AQ -- Yes --> AR\n    AO -- Yes --> AR\n    AR --> AS",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 53,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Cruise Boarding Begins])\nEND([Passenger Successfully Onboard])\nVOID([ ])\nCentralDB[(Passenger Manifest Database)]\nWeatherCheck[/Weather and Port Status Feed/]\nSecurityAlert[[Activate Port Security Protocol]]\nFinalizeRecord[[Sync Final Boarding Status]]\n\nSTART --> WeatherCheck\nWeatherCheck -- Port Open --> START\nWeatherCheck -- Port Closed --> VOID\nSTART --> CentralDB\nFinalizeRecord --> CentralDB\nEND --> FinalizeRecord\n\n%% Subgraph 1: Pre-Arrival Planning\nsubgraph Pre-Arrival Planning\nA1[Online check-in completed by guest]\nA2[/Upload travel documents/]\nA3{Documents valid?}\nA4[Send correction request email]\nA5[Issue digital boarding pass]\nA6[(Payment Processing System)]\nA7{Outstanding balance?}\nA8[Settle invoice online]\nA9[[Pre-cruise health questionnaire]]\nA10{Health clearance approved?}\nA11[Flag booking for medical review]\nA12[Generate luggage tags]\nend\n\nSTART --> A1\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A2\nA3 -- Yes --> A5\nA5 --> A7\nA7 -- Yes --> A8\nA8 --> A6\nA6 --> A7\nA7 -- No --> A9\nA9 --> A10\nA10 -- No --> A11\nA10 -- Yes --> A12\nA12 --> CentralDB\n\n%% Subgraph 2: Terminal Processing\nsubgraph Terminal Processing\nB1([Passenger arrives at cruise terminal])\nB2[Verify boarding time window]\nB3{Arrival within slot?}\nB4[Direct guest to waiting area]\nB5[/Scan passport and boarding pass/]\nB6{Identity match confirmed?}\nB7[Escalate to manual verification desk]\nB8[Capture security photo]\nB9[[Run security screening]]\nB10{Security cleared?}\nB11[Secondary inspection required]\nB12[Tag and drop checked luggage]\nB13[(Baggage Tracking System)]\nB14[Issue physical key card]\nB15[/Provide ship orientation leaflet/]\nend\n\nA12 --> B1\nB1 --> B2\nB2 --> B3\nB3 -- No --> B4\nB4 --> B2\nB3 -- Yes --> B5\nB5 --> B6\nB6 -- No --> B7\nB7 --> B6\nB6 -- Yes --> B8\nB8 --> B9\nB9 -- Cleared --> B12\nB9 -- Issue Found --> B11\nB11 --> SecurityAlert\nB12 --> B13\nB13 --> B14\nB14 --> B15\n\n%% Subgraph 3: Onboard Activation\nsubgraph Onboard Activation\nC1([Proceed up gangway])\nC2[/Scan key card at ship entry/]\nC3{System validation successful?}\nC4[Redirect to guest services]\nC5[Activate onboard spending account]\nC6[(Onboard Account Database)]\nC7[Register for muster drill]\nC8[[Safety briefing acknowledgment]]\nC9{Special assistance required?}\nC10[Escort guest to accessible cabin]\nC11[Standard cabin access granted]\nC12([Guest free to enjoy cruise])\nend\n\nB15 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C2\nC3 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 -- Yes --> C10\nC9 -- No --> C11\nC10 --> C12\nC11 --> C12\nC12 --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 53,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

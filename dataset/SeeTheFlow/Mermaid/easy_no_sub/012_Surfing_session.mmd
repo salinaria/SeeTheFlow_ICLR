@@ -1,0 +1,56 @@
+flowchart TD
+    A([Start Surfing Day])
+    B[Review marine forecast and tide schedule]
+    C[(Surf Report Database)]
+    D{Forecast suitable?}
+    E[Select optimal beach break]
+    F[/Complete gear checklist/]
+    G{All equipment ready?}
+    H[Rent or repair missing gear]
+    I[Pack board, wetsuit, leash]
+    J[Drive to the selected beach]
+    K([ ])
+    L[Observe waves, wind, and crowd density]
+    M{Conditions safe?}
+    N[Perform dynamic warm-up on the sand]
+    O[Enter the water and position lineup]
+    P[Catch waves and practice maneuvers]
+    Q{Fatigue or risk detected?}
+    R[Take a short rest on shore]
+    S[/Hydrate and energy intake/]
+    T{Ready to resume?}
+    U[End active surfing session]
+    V[Clean, rinse, and store equipment]
+    W[[Log performance notes and lessons learned]]
+    X[(Session Log Database)]
+    Y([End])
+
+    A -->|Begin| B
+    B --> C
+    C --> D
+    D -->|Yes| E
+    D -->|No| Y
+    E --> F
+    F --> G
+    G -->|No| H
+    H --> I
+    G -->|Yes| I
+    I -->|Ready| J
+    J --> K
+    K --> L
+    L --> M
+    M -->|Unsafe| U
+    M -->|Safe| N
+    N --> O
+    O -->|Paddle out| P
+    P --> Q
+    Q -->|Yes| R
+    Q -->|No| P
+    R --> S
+    S --> T
+    T -->|Yes| O
+    T -->|No| U
+    U -->|Finish| V
+    V --> W
+    W --> X
+    X --> Y

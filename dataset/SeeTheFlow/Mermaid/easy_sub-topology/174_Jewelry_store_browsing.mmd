@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitNoBuy([ExitNoBuy])
+EmptyNode([EmptyNode])
+
+InventoryDB[(InventoryDB)]
+CustomerProfileDB[(CustomerProfileDB)]
+
+Start --> BrowseEntry
+
+subgraph InStore_Exploration [InStore_Exploration]
+    BrowseEntry[BrowseEntry]
+    WindowDisplay[/WindowDisplay/]
+    AskAssistance{AskAssistance}
+    SalesAssociate[SalesAssociate]
+    SelfBrowse[SelfBrowse]
+    TryOnRequest[TryOnRequest]
+    RetrieveItem[[RetrieveItem]]
+    TryOn[TryOn]
+end
+
+subgraph Product_Evaluation [Product_Evaluation]
+    ExplainDetails[ExplainDetails]
+    ShowCertificate[/ShowCertificate/]
+    CheckStock{CheckStock}
+    OfferAlternative[OfferAlternative]
+    CustomOrder[[CustomOrder]]
+end
+
+subgraph Purchase_Process [Purchase_Process]
+    DecisionBuy{DecisionBuy}
+    AddToCart[AddToCart]
+    CaptureDetails[/CaptureDetails/]
+    UpdateProfile[[UpdateProfile]]
+    ProcessPayment[[ProcessPayment]]
+    PaymentApproved{PaymentApproved}
+    GiftWrap[GiftWrap]
+    PrintReceipt[/PrintReceipt/]
+end
+
+BrowseEntry --> WindowDisplay
+WindowDisplay --> AskAssistance
+AskAssistance -- Yes --> SalesAssociate
+AskAssistance -- No --> SelfBrowse
+SalesAssociate --> TryOnRequest
+SelfBrowse --> TryOnRequest
+TryOnRequest --> RetrieveItem
+RetrieveItem --> InventoryDB
+RetrieveItem --> TryOn
+TryOn --> ExplainDetails
+ExplainDetails --> ShowCertificate
+ShowCertificate --> CheckStock
+CheckStock -- No --> OfferAlternative
+OfferAlternative --> DecisionBuy
+CheckStock -- Yes --> DecisionBuy
+DecisionBuy -- No --> ExitNoBuy
+DecisionBuy -- Yes --> AddToCart
+AddToCart --> CaptureDetails
+CaptureDetails --> UpdateProfile
+UpdateProfile --> CustomerProfileDB
+AddToCart --> ProcessPayment
+ProcessPayment --> PaymentApproved
+PaymentApproved -- No --> EmptyNode
+PaymentApproved -- Yes --> GiftWrap
+GiftWrap --> PrintReceipt
+PrintReceipt --> End

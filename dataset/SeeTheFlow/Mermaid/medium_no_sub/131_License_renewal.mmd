@@ -1,0 +1,77 @@
+flowchart TD
+A([Start])
+B[Receive renewal notification from licensing system]
+C[/Applicant submits renewal application online/]
+D[Validate submission completeness]
+E{Application complete?}
+F[/Request missing information from applicant/]
+G[Update application record]
+H[(License Database)]
+I[Check outstanding fees]
+J{Fees paid?}
+K[/Notify applicant of pending fees/]
+L[Record payment transaction]
+M[(Payment Database)]
+N[Verify continuing education credits]
+O{Credits sufficient?}
+P[/Inform applicant of credit deficiency/]
+Q[Schedule compliance review]
+R[[Conduct compliance audit]]
+S{Compliance passed?}
+T[Issue corrective action notice]
+U[Receive corrective action evidence]
+V[[Review corrective evidence]]
+W{Risk assessment required?}
+X[[Perform risk assessment]]
+Y{Risk acceptable?}
+Z[Approve license renewal]
+AA[/Generate renewed license document/]
+AB[(Document Repository)]
+AC[Send renewal confirmation to applicant]
+AD([End])
+AE([ ])
+AF[Archive previous license version]
+AG[(Audit Log Database)]
+AH[Close renewal case in system]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> AE
+AE --> C
+E -- Yes --> G
+G --> H
+G --> I
+I --> J
+J -- No --> K
+K --> AE
+AE --> C
+J -- Yes --> L
+L --> M
+L --> N
+N --> O
+O -- No --> P
+P --> AE
+AE --> C
+O -- Yes --> Q
+Q --> R
+R --> S
+S -- No --> T
+T --> U
+U --> V
+V --> S
+S -- Yes --> W
+W -- Yes --> X
+X --> Y
+Y -- No --> T
+Y -- Yes --> Z
+W -- No --> Z
+Z --> AA
+AA --> AB
+AA --> AF
+AF --> AG
+Z --> AC
+AC --> AH
+AH --> AD

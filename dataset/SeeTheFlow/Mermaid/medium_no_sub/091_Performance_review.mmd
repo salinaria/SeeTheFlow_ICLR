@@ -1,0 +1,81 @@
+flowchart TD
+    A([Start Performance Review Cycle])
+    B[Define review objectives and timeline]
+    C[/Collect organizational goals/]
+    D[Align evaluation criteria]
+    E[(HR Database)]
+    F[Load employee records]
+    G{All roles defined?}
+    H[Clarify job descriptions with managers]
+    I[[Update Role Profiles]]
+    J[Launch review process]
+    K[/Send review guidelines to managers/]
+    L[Manager evaluates employee performance]
+    M[/Employee submits self-assessment/]
+    N[(Performance Records)]
+    O{Self-assessment received?}
+    P[Send reminder notification]
+    Q[Compile performance evidence]
+    R[[Calculate Performance Scores]]
+    S{Performance meets expectations?}
+    T[Document strengths and achievements]
+    U[Identify improvement areas]
+    V[/Schedule review meeting/]
+    W[Conduct performance discussion]
+    X{Development plan required?}
+    Y[Create development action plan]
+    Z[(Development Plans)]
+    AA[Confirm compensation adjustments]
+    AB{Promotion recommended?}
+    AC[Initiate promotion approval workflow]
+    AD[[Executive Review Board]]
+    AE{Approved by executives?}
+    AF[Update employee status]
+    AG[/Notify employee of outcome/]
+    AH[(Audit Log)]
+    AI[Archive review documents]
+    AJ([End Performance Review Cycle])
+    AK([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> F
+    F --> E
+    E --> G
+    G -- No --> H
+    H --> I
+    I --> J
+    G -- Yes --> J
+    J --> K
+    K --> L
+    L --> N
+    J --> M
+    M --> O
+    O -- No --> P
+    P --> M
+    O -- Yes --> Q
+    Q --> R
+    R --> S
+    S -- Yes --> T
+    S -- No --> U
+    T --> V
+    U --> V
+    V --> W
+    W --> X
+    X -- Yes --> Y
+    Y --> Z
+    Z --> AA
+    X -- No --> AA
+    AA --> AB
+    AB -- Yes --> AC
+    AC --> AD
+    AD --> AE
+    AE -- Approved --> AF
+    AE -- Rejected --> AA
+    AB -- No --> AG
+    AF --> AG
+    AG --> AH
+    AH --> AI
+    AI --> AJ
+    AJ --> AK

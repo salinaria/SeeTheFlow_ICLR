@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+PublicExit([PublicExit])
+MediaNotice[/MediaNotice/]
+
+Start --> ClerkCall
+
+subgraph Pre-Trial Procedures
+ClerkCall[ClerkCall]
+Appearances[/Appearances/]
+JuryCheck{JuryCheck}
+JudgeIntro[JudgeIntro]
+PleaConfirm{PleaConfirm}
+EnterPlea[/EnterPlea/]
+PreMotions[[PreMotions]]
+AdmitEvidence{AdmitEvidence}
+ExcludeEvidence[ExcludeEvidence]
+ApproveEvidence[ApproveEvidence]
+end
+
+ClerkCall --> Appearances
+Appearances --> JuryCheck
+JuryCheck -- Yes --> JurySelect
+JuryCheck -- No --> JudgeIntro
+PleaConfirm -- No plea --> EnterPlea
+PleaConfirm -- Plea exists --> PreMotions
+
+subgraph Jury Management
+JurySelect[[JurySelect]]
+JurorChallenge{JurorChallenge}
+ReplaceJuror[ReplaceJuror]
+SwearJury[SwearJury]
+end
+
+JurySelect --> JurorChallenge
+JurorChallenge -- Yes --> ReplaceJuror
+JurorChallenge -- No --> SwearJury
+ReplaceJuror --> JurySelect
+SwearJury --> JudgeIntro
+
+JudgeIntro --> PleaConfirm
+EnterPlea --> PreMotions
+PreMotions --> AdmitEvidence
+AdmitEvidence -- No --> ExcludeEvidence
+AdmitEvidence -- Yes --> ApproveEvidence
+ApproveEvidence --> OpeningStatements
+ExcludeEvidence --> OpeningStatements
+
+subgraph Trial Proceedings
+OpeningStatements[OpeningStatements]
+ProsecutionCase[[ProsecutionCase]]
+CrossExam1[CrossExam1]
+DefenseCase[[DefenseCase]]
+CrossExam2[CrossExam2]
+Rebuttal{Rebuttal}
+ClosingArguments[ClosingArguments]
+JuryInstructions[/JuryInstructions/]
+end
+
+OpeningStatements --> ProsecutionCase
+ProsecutionCase --> CrossExam1
+CrossExam1 --> DefenseCase
+DefenseCase --> CrossExam2
+CrossExam2 --> Rebuttal
+Rebuttal -- Yes --> ProsecutionCase
+Rebuttal -- No --> ClosingArguments
+ClosingArguments --> JuryInstructions
+
+subgraph Deliberation and Verdict
+JuryDeliberation[[JuryDeliberation]]
+VerdictReached{VerdictReached}
+HungJury[HungJury]
+ReadVerdict[/ReadVerdict/]
+SentencingPhase{SentencingPhase}
+SentencingHearing[[SentencingHearing]]
+AcquittalRelease[AcquittalRelease]
+end
+
+JuryInstructions --> JuryDeliberation
+JuryDeliberation --> VerdictReached
+VerdictReached -- No --> HungJury
+VerdictReached -- Yes --> ReadVerdict
+HungJury --> End
+ReadVerdict --> SentencingPhase
+SentencingPhase -- Guilty --> SentencingHearing
+SentencingPhase -- Not guilty --> AcquittalRelease
+AcquittalRelease --> Archive
+SentencingHearing --> Archive
+
+Archive --> MediaNotice
+MediaNotice --> PublicExit
+PublicExit --> End

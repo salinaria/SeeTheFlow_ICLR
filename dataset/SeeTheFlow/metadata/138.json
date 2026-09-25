@@ -1,0 +1,72 @@
+{
+  "index": 138,
+  "context": "Prison visit",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Visit process begins])\nB[/Submit visit request form/]\nC[Verify visitor identity documents]\nD{Is visitor approved?}\nE[(Visitor database)]\nF[Schedule visit date and time]\nG[/Send confirmation notice/]\nH{Special security restrictions?}\nI[[Conduct background check]]\nJ[Add visitor to approved list]\nK([ ])\nL[Visitor arrives at facility]\nM[/Present identification at reception/]\nN[Screen personal belongings]\nO{Prohibited items found?}\nP[Store items in locker]\nQ[Escort visitor to visiting area]\nR[Monitor visit session]\nS{Violation observed?}\nT[Terminate visit and report incident]\nU([Visit process ends])\n\nA --> B\nB -- Received --> C\nC -- Review complete --> D\nD -- No --> K\nD -- Yes --> E\nE --> I\nI --> H\nH -- Yes --> I\nH -- No --> J\nJ --> F\nF -- Confirmed --> G\nG --> L\nL --> M\nM --> N\nN --> O\nO -- Yes --> P\nO -- No --> Q\nP --> Q\nQ --> R\nR -- During visit --> S\nS -- Yes --> T\nS -- No --> U\nT --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    A([Visit Intention Arises])\n    Z([Visit Completed Successfully])\n    Y([ ])\n    DB[(Visitor Records Database)]\n\n    A --> B[/Submit visit request form/]\n    B -->|Data captured| C[Log request in system]\n    C --> DB\n    DB --> D{Is visitor approved?}\n\n    subgraph Pre-Visit Authorization\n        D -->|Yes| E[Send approval notification]\n        D -->|No| F[Notify rejection with reason]\n        F --> G([ ])\n        E --> H[Schedule visit date and time]\n        H --> I[/Send visit guidelines and rules/]\n    end\n\n    I --> J[Visitor arrives at facility]\n\n    subgraph Security Screening\n        J --> K[Verify identity documents]\n        K --> L{Valid identification?}\n        L -->|No| M[Reject entry and log incident]\n        M --> Y\n        L -->|Yes| N[Conduct security screening]\n        N --> O{Prohibited items detected?}\n        O -->|Yes| P[Confiscate items and issue warning]\n        O -->|No| Q[Clear visitor for entry]\n        P --> Q\n    end\n\n    Q --> R[[Escort visitor to visitation area]]\n\n    subgraph Visitation Process\n        R --> S[Confirm inmate availability]\n        S --> T{Inmate available?}\n        T -->|No| U[Reschedule visit]\n        U --> Y\n        T -->|Yes| V[Begin supervised visit]\n        V --> W[/Monitor visit duration and behavior/]\n        W --> X{Rules violated?}\n        X -->|Yes| AA[Terminate visit early]\n        X -->|No| AB[Complete full visit session]\n        AA --> AC[Record incident report]\n        AB --> AD[Log visit completion]\n    end\n\n    AC --> AE[[Escort visitor to exit]]\n    AD --> AE\n    AE --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Visitor decides to schedule a prison visit])\nB[/Submit visit request form/]\nC[Enter visitor details]\nD[(Visitor Records Database)]\nE[Verify identity documents]\nF{Is visitor approved?}\nG[Send rejection notice]\nH([End request process])\nI[Schedule visit date and time]\nJ[/Send confirmation email/]\nK[Prepare required documents]\nL[Arrive at prison facility]\nM[Security check-in]\nN{Valid identification presented?}\nO[Access denied]\nP([ ])\nQ[Personal belongings screening]\nR{Prohibited items detected?}\nS[Confiscate restricted items]\nT[Visitor badge issuance]\nU[[Security Clearance Procedure]] \nV[Escort to visitation area]\nW[Conduct supervised visit]\nX{Behavior compliant?}\nY[Issue warning or terminate visit]\nZ[Log visit details]\nAA[(Visit Log Database)]\nAB[Visitor check-out]\nAC([Visit completed])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nG --> H\nF -- Yes --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- No --> O\nO --> P\nN -- Yes --> Q\nQ --> R\nR -- Yes --> S\nS --> T\nR -- No --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX -- No --> Y\nY --> Z\nX -- Yes --> Z\nZ --> AA\nAA --> AB\nAB --> AC",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 30,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Visit Intention Triggered])\nEnd([Visit Completed])\nVoid([ ])\nVisitorDB[(Visitor Records Database)]\nInmateDB[(Inmate Information Database)]\nScheduleDB[(Visitation Schedule Database)]\n\nStart --> A1\n\nsubgraph Pre-Visit Application and Approval\nA1[Access prison visitation portal]\nA2[/Submit visitor application form/]\nA3[Provide identification details]\nA4[/Upload required documents/]\nA5[Application completeness check]\nA6{Is the application complete?}\nA7[Notify applicant to correct errors]\nA8[Perform background screening]\nA9[[Run criminal record verification]] \nA10{Is visitor eligible?}\nA11[Approve visitation request]\nA12[Reject application]\nA13[/Send approval notification/]\nA14[/Send rejection notice/]\nA15[Schedule visit date and time]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 -- No --> A7\nA7 --> A2\nA6 -- Yes --> A8\nA8 --> A9\nA9 --> A10\nA10 -- No --> A12\nA12 --> A14\nA10 -- Yes --> A11\nA11 --> A13\nA13 --> A15\nA15 --> ScheduleDB\nA8 --> VisitorDB\nA15 --> InmateDB\n\nsubgraph Arrival and Security Screening\nB1[Arrive at prison facility]\nB2[/Present identification at reception/]\nB3[Verify visitor identity]\nB4{Identity confirmed?}\nB5[Access denied and log incident]\nB6[Issue visitor badge]\nB7[Store personal belongings in locker]\nB8[Pass through metal detector]\nB9{Security alarm triggered?}\nB10[Conduct manual search]\nB11{Prohibited items found?}\nB12[Confiscate items and terminate visit]\nB13[Clear visitor for entry]\nend\n\nA15 --> B1 -- On scheduled date -->\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB6 --> B7\nB7 --> B8\nB8 --> B9\nB9 -- Yes --> B10\nB10 --> B11\nB11 -- Yes --> B12\nB11 -- No --> B13\nB9 -- No --> B13\n\nsubgraph Visitation Session and Exit\nC1[Escort visitor to visitation area]\nC2[Confirm inmate availability]\nC3{Inmate available?}\nC4[Reschedule visit]\nC5[Begin supervised visitation session]\nC6[[Monitor interaction in real time]]\nC7{Violation of rules observed?}\nC8[Issue warning to visitor and inmate]\nC9{Serious misconduct?}\nC10[Terminate visit immediately]\nC11[Log visitation details]\nC12[/Collect visitor badge/]\nC13[Return personal belongings]\nC14[Visitor exits facility]\nend\n\nB13 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> End\nC3 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 -- No --> C11\nC7 -- Yes --> C8\nC8 --> C9\nC9 -- Yes --> C10\nC10 --> C11\nC9 -- No --> C6\nC11 --> C12\nC12 --> C13\nC13 --> C14\nC14 --> Void\nVoid --> End\nC11 --> VisitorDB\nC11 --> ScheduleDB",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 55,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA1([Visitor decides to schedule a prison visit])\nA2[Review prison visitation policy online]\nA3[/Submit visit request form/]\nA4[(Visitor Records Database)]\nA5{Is the visitor registered?}\nA6[Complete visitor registration form]\nA7[/Upload identification documents/]\nA8[[Run background check procedure]]\nA9{Background check approved?}\nA10[Notify applicant of rejection]\nA11([ ])\nA12[Receive visit approval confirmation]\nA13[/Select preferred date and time/]\nA14[(Scheduling System)]\nA15{Time slot available?}\nA16[Offer alternative time slots]\nA17[Confirm scheduled appointment]\nA18[Prepare required identification]\nA19[Travel to correctional facility]\nA20[Arrive at prison entrance]\nA21[/Present ID at reception/]\nA22[(Security Log Database)]\nA23{Identity verified?}\nA24[Access denied due to mismatch]\nA25[Issue visitor badge]\nA26[[Conduct security screening]]\nA27{Prohibited items detected?}\nA28[Confiscate prohibited items]\nA29{Visitor complies with rules?}\nA30[Terminate visit process]\nA31[Escort visitor to visitation area]\nA32[Check in at visitation desk]\nA33[/Log visit start time/]\nA34[(Visit Activity Log)]\nA35[Conduct supervised visit]\nA36{Visit time completed?}\nA37[Notify parties that time is ending]\nA38[Escort visitor out of visitation area]\nA39[/Log visit end time/]\nA40[Return visitor badge]\nA41[Visitor exits facility]\nA42([Visit process completed])\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A6\nA6 --> A7\nA7 --> A8\nA8 --> A9\nA9 -- No --> A10\nA10 --> A11\nA9 -- Yes --> A12\nA5 -- Yes --> A12\nA12 --> A13\nA13 --> A14\nA14 --> A15\nA15 -- No --> A16\nA16 --> A13\nA15 -- Yes --> A17\nA17 --> A18\nA18 --> A19\nA19 --> A20\nA20 --> A21\nA21 --> A22\nA22 --> A23\nA23 -- No --> A24\nA24 --> A11\nA23 -- Yes --> A25\nA25 --> A26\nA26 --> A27\nA27 -- Yes --> A28\nA28 --> A29\nA29 -- No --> A30\nA30 --> A11\nA29 -- Yes --> A31\nA27 -- No --> A31\nA31 --> A32\nA32 --> A33\nA33 --> A34\nA34 --> A35\nA35 --> A36\nA36 -- No --> A35\nA36 -- Yes --> A37\nA37 --> A38\nA38 --> A39\nA39 --> A40\nA40 --> A41\nA41 --> A42",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Visit Intent Initiated])\nEND([Visit Completed])\nABORT([Visit Terminated])\nPRISON_DB[(Prison Management Database)]\nSECURITY_DB[(Security Watchlist Database)]\nNOTIFY[/Send Notifications/]\nLOG[(Audit Log Records)]\n\nSTART --> A1\nEND --> LOG\nABORT --> LOG\n\nsubgraph Pre-Visit Authorization\nA1[Visitor reviews prison visitation policy]\nA2[/Submit visit request form/]\nA3[Verify visitor identity]\nA4{Is visitor registered?}\nA5[Create visitor profile]\nA6[Background check process]\nA7{Cleared by security?}\nA8[Schedule visit date and time]\nA9[/Send confirmation email/]\nA10[[Appeal background decision]]\nA11([ ])\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA4 -- Yes --> A6\nA5 --> A6\nA6 --> SECURITY_DB\nSECURITY_DB --> A7\nA7 -- No --> A10\nA7 -- Yes --> A8\nA8 --> A9\nA9 --> PRISON_DB\nA10 -- Approved --> A8\nA10 -- Rejected --> ABORT\nA9 --> A11\nend\n\nsubgraph Arrival and Security Screening\nB1[Visitor arrives at prison facility]\nB2[/Present identification at gate/]\nB3[Check appointment in system]\nB4{Valid appointment?}\nB5[Escort to security screening]\nB6[Personal belongings inspection]\nB7{Prohibited items found?}\nB8[Confiscate unauthorized items]\nB9[Visitor locker assignment]\nB10[Metal detector scan]\nB11{Alarm triggered?}\nB12[Secondary manual search]\nB13{Cleared after search?}\nB14([ ])\n\nA11 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> PRISON_DB\nPRISON_DB --> B4\nB4 -- No --> ABORT\nB4 -- Yes --> B5\nB5 --> B6\nB6 --> B7\nB7 -- Yes --> B8\nB7 -- No --> B9\nB8 --> B9\nB9 --> B10\nB10 --> B11\nB11 -- Yes --> B12\nB11 -- No --> C1\nB12 --> B13\nB13 -- No --> ABORT\nB13 -- Yes --> C1\nend\n\nsubgraph Visit Execution and Monitoring\nC1[Escort visitor to designated visiting area]\nC2[/Visitor check-in confirmation/]\nC3[Notify inmate of visitor arrival]\nC4[[Inmate movement coordination]]\nC5[Supervised visitation session]\nC6{Any rule violation observed?}\nC7[Issue warning to visitor and inmate]\nC8{Serious breach?}\nC9[Terminate visit immediately]\nC10[Document incident report]\nC11[Standard visit duration completed]\nC12{Time expired?}\nC13[Escort inmate back to housing unit]\nC14[Escort visitor to exit processing]\nC15([ ])\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nC6 -- Yes --> C7\nC6 -- No --> C11\nC7 --> C8\nC8 -- Yes --> C9\nC8 -- No --> C11\nC9 --> C10\nC10 --> LOG\nC9 --> ABORT\nC11 --> C12\nC12 -- No --> C5\nC12 -- Yes --> C13\nC13 --> C14\nC14 --> C15\nend\n\nC15 --> D1\nsubgraph Exit and Post-Visit Processing\nD1[Return personal belongings]\nD2[/Visitor signs exit log/]\nD3[Collect visitor feedback]\nD4[Update visitation records]\nD5{Follow-up required?}\nD6[Schedule next eligible visit]\nD7([ ])\n\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 --> PRISON_DB\nD4 --> D5\nD5 -- Yes --> D6\nD5 -- No --> END\nD6 --> NOTIFY\nNOTIFY --> END\nD2 --> D7\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 54,
+        "edges": 66,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

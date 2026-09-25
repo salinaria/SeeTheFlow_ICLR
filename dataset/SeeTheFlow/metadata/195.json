@@ -1,0 +1,72 @@
+{
+  "index": 195,
+  "context": "Streaming a game",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Streaming Session])\n    B[Define streaming goals and audience]\n    C[Check hardware specifications]\n    D{System meets minimum requirements?}\n    E[Upgrade CPU, GPU, or RAM]\n    F[Install streaming software]\n    G[Configure video, audio, and bitrate settings]\n    H[[Optimize bitrate profile]]\n    I[Perform a private test stream]\n    J{Is stream quality acceptable?}\n    K[Adjust encoder and resolution settings]\n    L[Create or access streaming platform account]\n    M[/Enter stream key and authentication details/]\n    N[(Streaming Platform Servers)]\n    O[(Local Media Assets)]\n    P[/Capture gameplay and microphone input/]\n    Q[Encode video and audio feed]\n    R[/Upload live stream to platform/]\n    S[(Content Delivery Network)]\n    T[/Viewers receive live stream on devices/]\n    U([End Streaming Session])\n    V([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> C\n    D -- Yes --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> G\n    J -- Yes --> L\n    L --> M\n    M -- Authenticated --> N\n    N --> R\n    O -- Provides assets --> P\n    P --> Q\n    Q --> R\n    R -- Stream data --> S\n    S --> T\n    T -- Session ended by user --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Streaming Session Begins])\nEnd([Stream Ended])\nEmpty([ ])\n\nViewerDB[(Viewer Analytics DB)]\nStreamArchive[(Stream Archive Storage)]\n\nStart --> CheckSetup\n\nsubgraph Pre-Streaming Preparation\n    CheckSetup[Verify hardware and internet connection]\n    GameSelect[/Select game title/]\n    ConfigureSettings[Adjust resolution, bitrate, and overlays]\n    AuthPlatform[[Authenticate with streaming platform]]\n    ReadyCheck{Is everything configured properly?}\n    FixIssues[Resolve technical issues]\nend\n\nCheckSetup --> GameSelect\nGameSelect --> ConfigureSettings\nConfigureSettings --> AuthPlatform\nAuthPlatform --> ReadyCheck\nReadyCheck -- No --> FixIssues\nFixIssues --> ConfigureSettings\nReadyCheck -- Yes --> LaunchGame\n\nsubgraph Live Streaming Operations\n    LaunchGame[Launch the game]\n    CaptureFeed[[Initialize capture software]]\n    GoLive[/Start live broadcast/]\n    StableConnection{Is stream stable?}\n    MonitorChat[Engage with viewers and moderate chat]\n    AdjustStream[Optimize bitrate or resolution]\nend\n\nLaunchGame --> CaptureFeed\nCaptureFeed --> GoLive\nGoLive --> StableConnection\nStableConnection -- Yes --> MonitorChat\nStableConnection -- No --> AdjustStream\nAdjustStream --> StableConnection\nMonitorChat --> ViewerDB\n\nsubgraph Post-Streaming Activities\n    EndSession[/Stop live broadcast/]\n    SaveRecording[Save stream recording]\n    EditHighlights[[Create highlight clips]]\n    PublishContent[Publish replay and clips]\nend\n\nMonitorChat -- When finished --> EndSession\nEndSession --> SaveRecording\nSaveRecording --> StreamArchive\nSaveRecording --> EditHighlights\nEditHighlights --> PublishContent\nPublishContent --> End\n\nViewerDB --> Empty\nEmpty --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Streaming Session])\nB[Launch streaming software]\nC[/Capture gameplay video/]\nD[/Capture microphone audio/]\nE[Initialize scene layout]\nF[[Configure Encoder Settings]]\nG{Is game detected?}\nH[Select game window]\nI[Adjust resolution and bitrate]\nJ{Is network stable?}\nK[/Run bandwidth test/]\nL[Optimize bitrate automatically]\nM[(Game Assets DB)]\nN[(User Profile DB)]\nO[Authenticate platform account]\nP{Authentication successful?}\nQ[Display login error]\nR[Connect to streaming server]\nS{Server connection stable?}\nT[Switch to backup server]\nU[Start live broadcast]\nV[/Send video stream to platform/]\nW[/Send audio stream to platform/]\nX[(Stream Analytics DB)]\nY[Monitor viewer count and chat]\nZ{Any dropped frames?}\nAA[Adjust encoder settings dynamically]\nAB[Notify viewers of technical issue]\nAC[End live broadcast]\nAD[Generate stream summary report]\nAE([Stream Session Completed])\nAF([ ])\n\nA --> B\nB --> E\nE --> F\nF --> G\nG -- Yes --> H\nG -- No --> AF\nH --> C\nH --> D\nC --> I\nD --> I\nI --> K\nK --> J\nJ -- Stable --> O\nJ -- Unstable --> L\nL --> O\nO --> N\nN --> P\nP -- Success --> R\nP -- Failure --> Q\nQ --> AF\nR --> S\nS -- Stable --> U\nS -- Unstable --> T\nT --> R\nU --> V\nU --> W\nV --> X\nW --> X\nX --> Y\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AC\nAA --> AB\nAB --> Y\nAC --> AD\nAD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Streaming])\nEnd([End Broadcast])\nAbort([ ])\nAuthDB[(User Database)]\nStreamDB[(Stream Metadata DB)]\nCDN[(CDN Network)]\n\nStart --> CheckAccount\nCheckAccount -->|Valid user| LoadProfile\nCheckAccount -->|Invalid user| Abort\nAbort --> End\n\nsubgraph Pre-Production Setup\nCheckAccount[Verify streaming account status]\nLoadProfile[Load creator profile]\nSelectGame[/Select game title/]\nConfigureStream[Configure stream settings]\nChooseResolution{Use recommended settings?}\nApplyRecommended[Apply optimized configuration]\nManualConfig[Adjust bitrate and resolution manually]\nTestAudio[/Test microphone input/]\nTestVideo[/Test camera and capture card/]\nAssets[[Prepare overlays and alerts]] \nSaveSettings[Save configuration to profile]\nend\n\nCheckAccount --> SelectGame\nSelectGame --> ConfigureStream\nConfigureStream --> ChooseResolution\nChooseResolution -->|Yes| ApplyRecommended\nChooseResolution -->|No| ManualConfig\nApplyRecommended --> TestAudio\nManualConfig --> TestAudio\nTestAudio -->|Audio OK| TestVideo\nTestAudio -->|Issue detected| ConfigureStream\nTestVideo -->|Video OK| Assets\nTestVideo -->|Failure| ConfigureStream\nAssets --> SaveSettings\nSaveSettings --> StreamDB\n\nsubgraph Going Live Process\nInitializeEncoder[Initialize streaming encoder]\nConnectPlatform[Connect to streaming platform]\nConnectionStatus{Connection successful?}\nRetryConnection[Retry connection]\nStartBroadcast([Go Live])\nNotifyFollowers[Send live notifications]\nUpdateStatus[/Update stream title and category/]\nend\n\nStreamDB --> InitializeEncoder\nInitializeEncoder --> ConnectPlatform\nConnectPlatform --> ConnectionStatus\nConnectionStatus -->|Yes| StartBroadcast\nConnectionStatus -->|No| RetryConnection\nRetryConnection --> ConnectPlatform\nStartBroadcast --> NotifyFollowers\nNotifyFollowers --> UpdateStatus\nUpdateStatus --> CDN\n\nsubgraph Live Stream Management\nCaptureGameplay[Capture gameplay feed]\nMixAudio[Mix game and microphone audio]\nEncodeStream[[Encode video stream]]\nMonitorHealth{Stream health stable?}\nAdjustBitrate[Adjust bitrate dynamically]\nEngageChat[/Respond to chat messages/]\nModerateChat[Moderate inappropriate content]\nTrackMetrics[/Track viewer metrics/]\nSaveHighlights[Mark highlight moments]\nend\n\nCDN --> CaptureGameplay\nCaptureGameplay --> MixAudio\nMixAudio --> EncodeStream\nEncodeStream --> MonitorHealth\nMonitorHealth -->|Stable| EngageChat\nMonitorHealth -->|Unstable| AdjustBitrate\nAdjustBitrate --> EncodeStream\nEngageChat --> ModerateChat\nModerateChat --> TrackMetrics\nTrackMetrics --> SaveHighlights\nSaveHighlights --> StreamDB\n\nsubgraph Post-Stream Wrap Up\nStopBroadcast[Stop live transmission]\nGenerateVOD[[Generate video on demand]]\nReviewAnalytics[/Review performance analytics/]\nArchiveContent[Archive recorded content]\nPublishClips[Publish selected clips]\nend\n\nSaveHighlights --> StopBroadcast\nStopBroadcast --> GenerateVOD\nGenerateVOD -->|VOD ready| ReviewAnalytics\nGenerateVOD -->|Processing error| StreamDB\nReviewAnalytics --> ArchiveContent\nArchiveContent --> PublishClips\nPublishClips --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 44,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Streaming Session])\nB[Launch streaming software]\nC[/Capture video input/]\nD[/Capture audio input/]\nE[Select game source]\nF{Is the game running?}\nG[Open the game application]\nH[Verify scene configuration]\nI[[Load saved streaming profile]] \nJ[Adjust resolution and bitrate settings]\nK{Is internet connection stable?}\nL[Run bandwidth test]\nM[(Stream Settings Database)]\nN[Apply optimal encoder settings]\nO{Using hardware encoder?}\nP[Enable hardware acceleration]\nQ[Use software encoding]\nR[Compose overlays and alerts]\nS[[Initialize chat integration module]]\nT[/Retrieve stream key/]\nU[(Platform Credentials DB)]\nV[Authenticate with streaming platform]\nW{Authentication successful?}\nX[Display authentication error]\nY[Connect to streaming server]\nZ{Server connection stable?}\nAA[Switch to backup ingest server]\nAB[Start broadcasting live gameplay]\nAC([ ])\nAD[/Monitor CPU and GPU usage/]\nAE{Performance within limits?}\nAF[Lower bitrate dynamically]\nAG[Notify viewers of quality adjustment]\nAH[/Track live chat messages/]\nAI[Engage with audience verbally]\nAJ{Stream interruption detected?}\nAK[Attempt automatic reconnection]\nAL{Reconnection successful?}\nAM[Notify viewers about interruption]\nAN[Resume live broadcast]\nAO[Save stream recording locally]\nAP[(Archived Streams Storage)]\nAQ[Stop streaming session]\nAR([End Streaming Session])\n\nA --> B\nB --> C\nB --> D\nC --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI --> J\nJ --> K\nK -- No --> L\nK -- Yes --> N\nL --> N\nN --> O\nO -- Yes --> P\nO -- No --> Q\nP --> R\nQ --> R\nR --> S\nS --> T\nT --> V\nT --> U\nU --> V\nV --> W\nW -- No --> X\nW -- Yes --> Y\nX --> T\nY --> Z\nZ -- No --> AA\nZ -- Yes --> AB\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AF\nAE -- Yes --> AH\nAF --> AG\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ -- Yes --> AK\nAJ -- No --> AO\nAK --> AL\nAL -- Yes --> AN\nAL -- No --> AM\nAN --> AO\nAM --> AO\nAO --> AP\nAO --> AQ\nAQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Streaming Session])\nEnd([Streaming Session Closed])\nAbort([ ])\nUserDB[(User Account Database)]\nStreamDB[(Stream Metadata Store)]\nCDN[(Content Delivery Network)]\nAnalytics[(Analytics Warehouse)]\n\nStart --> A1\nA1[Open streaming software]\nA1 --> A2\nA2{User authenticated?}\nA2 -- No --> A3\nA2 -- Yes --> B1\nA3[/Enter login credentials/]\nA3 --> A4\nA4[Validate identity with server]\nA4 -- Success --> B1\nA4 -- Failure --> Abort\n\nsubgraph Preparation Phase\nB1[Configure stream settings]\nB2[/Select game capture source/]\nB3[Adjust audio levels]\nB4{Microphone detected?}\nB5[Connect or enable microphone]\nB6[Verify internet bandwidth]\nB7{Bandwidth sufficient?}\nB8[Reduce bitrate and resolution]\nB9[Load overlays and alerts]\nB10[[Run pre-stream checklist]]\nB11[Save configuration profile]\nend\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB5 --> B6\nB6 --> B7\nB7 -- No --> B8\nB7 -- Yes --> B9\nB8 --> B9\nB9 --> B10\nB10 --> B11\nB11 --> C1\n\nsubgraph Platform Integration\nC1[Connect to streaming platform]\nC2[/Request stream key/]\nC3[Authenticate stream key]\nC4{Key valid?}\nC5[Regenerate stream key]\nC6[Update stream title and category]\nC7[/Upload thumbnail image/]\nC8[Enable monetization options]\nC9[[Schedule notification to followers]]\nend\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- No --> C5\nC4 -- Yes --> C6\nC5 --> C2\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> D1\n\nsubgraph Live Streaming Operations\nD1[Go live]\nD2[/Capture gameplay frames/]\nD3[Encode video stream]\nD4[Encode audio stream]\nD5[Transmit stream to platform]\nD6{Connection stable?}\nD7[Display dropped frame warning]\nD8[Monitor live chat]\nD9{Inappropriate message detected?}\nD10[Moderate or ban user]\nD11[Engage with audience commentary]\nD12[Track concurrent viewers]\nD13[[Insert mid-roll advertisement]]\nD14[Adjust bitrate dynamically]\nD15{User chooses to end stream?}\nend\n\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 --> D5\nD5 -->|Upload| CDN\nCDN --> D6\nD6 -- No --> D7\nD6 -- Yes --> D8\nD7 --> D14\nD14 --> D5\nD8 --> D9\nD9 -- Yes --> D10\nD9 -- No --> D11\nD10 --> D11\nD11 --> D12\nD12 -->|Metrics| Analytics\nD12 --> D13\nD13 --> D15\nD15 -- No --> D2\nD15 -- Yes --> E1\n\nsubgraph Post-Stream Activities\nE1[Stop live broadcast]\nE2[/Save recording locally/]\nE3[Upload VOD to platform]\nE4[Generate stream highlights]\nE5[Publish replay for viewers]\nE6[Review performance analytics]\nE7[Respond to audience messages]\nend\n\nE1 --> E2\nE2 --> E3\nE3 --> StreamDB\nStreamDB --> E4\nE4 --> E5\nE5 --> E6\nE6 --> E7\nE7 --> End\n\nStart -->|Load profile| UserDB\nUserDB --> A2",
+      "validation": {
+        "ok": true,
+        "nodes": 53,
+        "edges": 60,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

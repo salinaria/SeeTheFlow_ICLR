@@ -1,0 +1,74 @@
+{
+  "index": 31,
+  "context": "Changing a lightbulb",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B([ ])\n    C[Light is not working]\n    D{Bulb burned out?}\n    E[Turn off power switch]\n    F{Lamp plugged in?}\n    G[Unplug the lamp]\n    H[Switch off circuit breaker]\n    I{Power confirmed off?}\n    J[Allow bulb to cool]\n    K[/Retrieve correct replacement bulb/]\n    L{Wattage and base match?}\n    M[[Retrieve ladder or step stool]]\n    N[Position ladder securely]\n    O[Remove old bulb]\n    P{Socket damaged?}\n    Q[Clean socket contacts]\n    R[Install new bulb]\n    S[Restore power]\n    T{Light operates correctly?}\n    U[(Update maintenance log)]\n    V([End])\n    W([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> W\n    E --> F\n    F -- Yes --> G\n    F -- No --> H\n    G --> I\n    H --> I\n    I -- Confirmed --> J\n    I -- Not safe --> W\n    J --> K\n    K --> L\n    L -- Match --> M\n    L -- Mismatch --> K\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> R\n    P -- Yes --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T -- Success --> U\n    T -- Failure --> W\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start])\nEnd([Light restored])\nT0([ ])\n\nStart --> T0\nT0 --> CheckNeed{Is the lightbulb burned out?}\n\nCheckNeed -- No --> End\nCheckNeed -- Yes --> PrepStart\n\nsubgraph Preparation Phase\nPrepStart[Confirm the light switch is off]\nPowerOff{Is power safely off?}\nCutBreaker[Turn off circuit breaker]\nGatherTools[/Collect ladder and replacement bulb/]\nCheckBulbType[Verify correct bulb type and wattage]\nRetrieveBulb[(Spare Bulb Storage)]\nend\n\nPrepStart --> PowerOff\nPowerOff -- No --> CutBreaker\nPowerOff -- Yes --> GatherTools\nCutBreaker --> GatherTools\nGatherTools --> CheckBulbType\nCheckBulbType --> RetrieveBulb\n\nsubgraph Removal Phase\nPositionLadder[Place ladder securely under fixture]\nClimbUp[Ascend ladder carefully]\nTestStability{Is ladder stable?}\nAdjustLadder[Reposition ladder]\nRemoveBulb[[Unscrew existing bulb]]\nDisposeBulb[/Place old bulb in disposal container/]\nend\n\nRetrieveBulb --> PositionLadder\nPositionLadder --> ClimbUp\nClimbUp --> TestStability\nTestStability -- No --> AdjustLadder\nAdjustLadder --> ClimbUp\nTestStability -- Yes --> RemoveBulb\nRemoveBulb --> DisposeBulb\n\nsubgraph Installation and Testing\nInstallBulb[[Screw in new bulb firmly]]\nDescendLadder[Climb down ladder]\nRestorePower[Turn power back on]\nTestLight{Does the light turn on?}\nTroubleshoot[Inspect fixture and connections]\nend\n\nDisposeBulb --> InstallBulb\nInstallBulb --> DescendLadder\nDescendLadder --> RestorePower\nRestorePower --> TestLight\nTestLight -- Yes --> End\nTestLight -- No --> Troubleshoot\nTroubleshoot -- Retry --> InstallBulb\nTroubleshoot -- Unresolved --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B([ ])\n    C[Notice the light is not working]\n    D{Is the bulb burned out?}\n    E[/Flip the wall switch/]\n    F{Power restored?}\n    G[Turn off the light switch]\n    H{Fixture connected to breaker?}\n    I[/Switch off circuit breaker/]\n    J[Allow bulb to cool completely]\n    K{Bulb cool to touch?}\n    L[Put on protective gloves]\n    M[Set up stable ladder]\n    N{Ladder stable?}\n    O[Climb carefully to fixture]\n    P[Unscrew the old bulb]\n    Q{Bulb stuck?}\n    R[[Apply gentle counterclockwise force]]\n    S[/Place old bulb in disposal container/]\n    T[(Maintenance Log)]\n    U[Select correct replacement bulb]\n    V{Correct wattage and base?}\n    W[Insert new bulb into socket]\n    X{Bulb secured?}\n    Y[Climb down safely]\n    Z[/Restore power at breaker/]\n    AA[Turn on light switch]\n    AB{Light functioning?}\n    AC[[Troubleshoot fixture wiring]]\n    AD([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F -- Yes --> AD\n    F -- No --> G\n    D -- Yes --> G\n    G --> H\n    H -- Yes --> I\n    H -- No --> J\n    I --> J\n    J --> K\n    K -- No --> J\n    K -- Yes --> L\n    L --> M\n    M --> N\n    N -- No --> M\n    N -- Yes --> O\n    O --> P\n    P --> Q\n    Q -- Yes --> R\n    R --> S\n    Q -- No --> S\n    S --> T\n    T --> U\n    U --> V\n    V -- No --> U\n    V -- Yes --> W\n    W --> X\n    X -- No --> W\n    X -- Yes --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB -- Yes --> AD\n    AB -- No --> AC\n    AC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 38,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start])\nTransition([ ])\nObserveLight[/Observe light behavior/]\nNoticeFlicker[Light is not working properly]\nDecideReplace{Replace bulb now?}\nEndNoChange([End without change])\nHomeInventory[(Home Supplies)]\nPurchaseBulb[/Purchase bulb/]\nElectricalPanel[(Breaker Panel)]\nEnd([End])\n\nStart --> Transition\nTransition --> ObserveLight\nObserveLight --> NoticeFlicker\nNoticeFlicker --> DecideReplace\nDecideReplace -- No --> EndNoChange\nDecideReplace -- Yes --> GatherTools\n\nsubgraph Preparation Phase\nGatherTools[Collect ladder and gloves]\nGetReplacement[Retrieve replacement bulb]\nCheckWattage[Verify correct wattage and base type]\nCompatible{Bulb compatible?}\nStoreReturn[Return incompatible bulb to storage]\nTurnOffSwitch[Switch off the light]\nVerifyOff{Is power off?}\nShutBreaker[Turn off breaker]\nConfirmNoPower[Confirm no electricity at socket]\nend\n\nGatherTools --> GetReplacement\nGetReplacement --> CheckWattage\nCheckWattage --> Compatible\nCompatible -- No --> StoreReturn\nStoreReturn --> PurchaseBulb\nPurchaseBulb --> GetReplacement\nCompatible -- Yes --> TurnOffSwitch\nTurnOffSwitch --> VerifyOff\nVerifyOff -- No --> ShutBreaker\nShutBreaker --> ElectricalPanel\nElectricalPanel --> ConfirmNoPower\nConfirmNoPower --> PositionLadder\nVerifyOff -- Yes --> PositionLadder\n\nsubgraph Removal Phase\nPositionLadder[Place ladder securely under fixture]\nWearGloves[Put on protective gloves]\nRemoveShade[Remove fixture cover if present]\nUnscrewBulb[Unscrew the old bulb carefully]\nBulbStuck{Bulb stuck?}\nApplyLubricant[Apply gentle force or lubricant]\nRemoveBulbSuccess[Remove old bulb successfully]\nDisposeBulb[Dispose of old bulb properly]\nend\n\nPositionLadder --> WearGloves\nWearGloves --> RemoveShade\nRemoveShade --> UnscrewBulb\nUnscrewBulb --> BulbStuck\nBulbStuck -- Yes --> ApplyLubricant\nApplyLubricant --> RemoveBulbSuccess\nBulbStuck -- No --> RemoveBulbSuccess\nRemoveBulbSuccess --> DisposeBulb\nDisposeBulb --> InsertNewBulb\n\nsubgraph Installation and Testing\nInsertNewBulb[Insert new bulb into socket]\nTightenBulb[Tighten until snug]\nReattachShade[Reattach fixture cover]\nRestorePower[Restore power at switch or breaker]\nTestLight[Test the light operation]\nLightOn{Light working?}\nTroubleshoot[[Troubleshoot circuit or socket]]\nCallElectrician[Contact licensed electrician]\nCleanupArea[Clean up tools and area]\nend\n\nInsertNewBulb --> TightenBulb\nTightenBulb --> ReattachShade\nReattachShade --> RestorePower\nRestorePower --> TestLight\nTestLight --> LightOn\nLightOn -- Yes --> CleanupArea\nCleanupArea --> End\nLightOn -- No --> Troubleshoot\nTroubleshoot --> CallElectrician\nCallElectrician --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start]) --> B[Notice the light is not working]\nB --> C{Is the bulb burned out?}\nC -- Yes --> D[Turn off the light switch]\nC -- No --> E[Check power supply]\nE -- Power issue --> F[[Inspect circuit breaker]]\nF --> G{Breaker tripped?}\nG -- Yes --> H[Reset breaker]\nG -- No --> I[Contact electrician]\nH --> J([ ])\nJ --> K{Light working now?}\nK -- Yes --> Z([End])\nK -- No --> D\nD --> L[/Confirm switch is off/]\nL --> M{Is fixture controlled by wall switch?}\nM -- Yes --> N[Flip switch to off position]\nM -- No --> O[Disconnect lamp from outlet]\nN --> P([ ])\nO --> P\nP --> Q[Allow bulb to cool completely]\nQ --> R{Bulb cool to touch?}\nR -- No --> S[Wait additional minutes]\nS --> Q\nR -- Yes --> T[Gather replacement bulb]\nT --> U[/Verify correct wattage and type/]\nU --> V{Correct specifications?}\nV -- No --> W[Retrieve proper bulb]\nW --> U\nV -- Yes --> X[Position stable ladder if needed]\nX --> Y{Fixture within safe reach?}\nY -- No --> AA[[Adjust ladder height]]\nAA --> AB{Stable and secure?}\nAB -- No --> AC[Reposition ladder on flat surface]\nAC --> AA\nAB -- Yes --> AD([ ])\nY -- Yes --> AD\nAD --> AE[Put on safety gloves]\nAE --> AF[Grip old bulb firmly]\nAF --> AG{Bulb stuck?}\nAG -- Yes --> AH[[Apply gentle counterclockwise force]]\nAG -- No --> AI[Unscrew bulb counterclockwise]\nAH --> AI\nAI --> AJ[Remove old bulb]\nAJ --> AK[/Place old bulb in disposal container/]\nAK --> AL[(Maintenance Log)]\nAL --> AM[Inspect socket condition]\nAM --> AN{Socket damaged?}\nAN -- Yes --> AO[Stop and schedule repair]\nAO --> Z\nAN -- No --> AP[Insert new bulb into socket]\nAP --> AQ[Turn clockwise until snug]\nAQ --> AR{Bulb secure?}\nAR -- No --> AS[Adjust and retighten]\nAS --> AQ\nAR -- Yes --> AT([ ])\nAT --> AU[Restore power to fixture]\nAU --> AV{Light turns on?}\nAV -- Yes --> AW[Confirm stable illumination]\nAV -- No --> AX[[Troubleshoot installation]]\nAX --> AY{Issue resolved?}\nAY -- Yes --> AW\nAY -- No --> AO\nAW --> Z([End])",
+      "validation": {
+        "ok": true,
+        "nodes": 51,
+        "edges": 62,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start])\nEnd([Light restored successfully])\nAbort([Process terminated safely])\nTransition1([ ])\nTransition2([ ])\nBulbInventory[(Spare Bulb Storage)]\nSafetyLog[(Home Maintenance Log)]\n\nStart --> CheckLight\nStart -- Triggered by outage --> ConfirmIssue\n\nCheckLight[Notice that the light is not working]\nConfirmIssue[/Flip wall switch to confirm failure/]\nConfirmIssue -- Light still off --> IdentifyBulbType\nConfirmIssue -- Light works --> Abort\n\nIdentifyBulbType[Determine bulb type and wattage]\nIdentifyBulbType --> AccessInventory\nAccessInventory[/Retrieve matching bulb from storage/]\nAccessInventory --> BulbInventory\nBulbInventory -- Bulb available --> PrepareArea\nBulbInventory -- No bulb found --> PurchaseBulb\n\nPurchaseBulb[[Acquire correct replacement bulb]]\nPurchaseBulb --> PrepareArea\n\nsubgraph Preparation Phase\nPrepareArea[Clear area beneath fixture]\nPrepareArea --> GatherTools\nGatherTools[Collect ladder and safety gloves]\nGatherTools --> InspectLadder\nInspectLadder{Is ladder stable and undamaged?}\nInspectLadder -- No --> ReplaceLadder\nInspectLadder -- Yes --> PositionLadder\nReplaceLadder[[Obtain safe ladder]]\nReplaceLadder --> PositionLadder\nPositionLadder[Place ladder on even surface]\nPositionLadder --> TurnOffPower\nTurnOffPower[/Switch off power at wall or breaker/]\nTurnOffPower --> VerifyPowerOff\nVerifyPowerOff{Is electricity fully off?}\nVerifyPowerOff -- No --> Abort\nVerifyPowerOff -- Yes --> Transition1\nend\n\nTransition1 --> RemovalProcess\n\nsubgraph Removal and Installation\nRemovalProcess[Climb ladder carefully]\nRemovalProcess --> AllowCooling\nAllowCooling{Is bulb hot?}\nAllowCooling -- Yes --> WaitCool\nAllowCooling -- No --> RemoveBulb\nWaitCool[Allow bulb to cool down]\nWaitCool --> RemoveBulb\nRemoveBulb[Unscrew old bulb counterclockwise]\nRemoveBulb --> InspectSocket\nInspectSocket{Is socket damaged?}\nInspectSocket -- Yes --> RepairSocket\nInspectSocket -- No --> InstallBulb\nRepairSocket[[Perform socket maintenance]]\nRepairSocket --> InstallBulb\nInstallBulb[Insert new bulb clockwise]\nInstallBulb --> SecureBulb\nSecureBulb{Is bulb firmly seated?}\nSecureBulb -- No --> AdjustBulb\nSecureBulb -- Yes --> DescendLadder\nAdjustBulb[Adjust alignment gently]\nAdjustBulb --> SecureBulb\nDescendLadder[Climb down safely]\nDescendLadder --> Transition2\nend\n\nTransition2 --> TestingPhase\n\nsubgraph Testing and Closure\nTestingPhase[Restore electrical power]\nTestingPhase --> TestSwitch\nTestSwitch[/Turn on wall switch/]\nTestSwitch --> LightStatus\nLightStatus{Does the light turn on?}\nLightStatus -- Yes --> LogCompletion\nLightStatus -- No --> Troubleshoot\nTroubleshoot[[Diagnose wiring or fixture issue]]\nTroubleshoot --> Abort\nLogCompletion[/Record maintenance in log/]\nLogCompletion --> SafetyLog\nSafetyLog --> End\nend",
+      "validation": {
+        "ok": false,
+        "nodes": 34,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": [
+          "Nodes: 34/35"
+        ]
+      },
+      "attempt": 1
+    }
+  }
+}

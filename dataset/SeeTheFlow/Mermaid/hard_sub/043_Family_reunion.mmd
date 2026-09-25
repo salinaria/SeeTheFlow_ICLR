@@ -1,0 +1,142 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Family Reunion Idea Emerges])
+B[(Family Contact Database)]
+C[/Collect initial interest responses/]
+D{Is there sufficient interest?}
+E([Reunion Cancelled])
+F([ ])
+
+A --> C
+C --> B
+B --> D
+D -- No --> E
+D -- Yes --> F
+
+%% Planning Phase
+subgraph Planning Phase
+P1[Form organizing committee]
+P2[[Assign roles and responsibilities]]
+P3[Define vision and expectations]
+P4[/Survey preferred dates/]
+P5{Date consensus reached?}
+P6[Select final date]
+P7[/Propose possible locations/]
+P8{Location approved?}
+P9[Confirm venue booking]
+P10[(Venue Reservation System)]
+P11[Create preliminary budget]
+P12{Budget feasible?}
+P13[Adjust scope and costs]
+P14[Publish save the date notice]
+end
+
+F --> P1
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 --> P5
+P5 -- No --> P4
+P5 -- Yes --> P6
+P6 --> P7
+P7 --> P8
+P8 -- No --> P7
+P8 -- Yes --> P9
+P9 --> P10
+P10 --> P11
+P11 --> P12
+P12 -- No --> P13
+P13 --> P11
+P12 -- Yes --> P14
+
+%% Preparation Phase
+subgraph Preparation Phase
+R1[/Send formal invitations/]
+R2[(RSVP Tracker)]
+R3{RSVP deadline reached?}
+R4[Send reminders to non-respondents]
+R5[Finalize guest list]
+R6[Arrange catering services]
+R7{Dietary restrictions collected?}
+R8[/Update meal requirements/]
+R9[Plan activities and games]
+R10[[Coordinate volunteer teams]]
+R11[Prepare family history presentation]
+R12[/Collect photos and stories/]
+R13[(Shared Media Archive)]
+R14[Confirm equipment rentals]
+R15{All vendors confirmed?}
+R16[Resolve vendor issues]
+end
+
+P14 --> R1
+R1 --> R2
+R2 --> R3
+R3 -- No --> R4
+R4 --> R2
+R3 -- Yes --> R5
+R5 --> R6
+R5 --> R9
+R6 --> R7
+R7 -- No --> R8
+R8 --> R6
+R7 -- Yes --> R10
+R9 --> R10
+R10 --> R11
+R11 --> R12
+R12 --> R13
+R10 --> R14
+R14 --> R15
+R15 -- No --> R16
+R16 --> R14
+R15 -- Yes --> F
+
+%% Event Day Phase
+subgraph Event Day Execution
+E1([Reunion Day Begins])
+E2[Set up venue and decorations]
+E3[/Register arriving guests/]
+E4[(Attendance Log)]
+E5{All key members arrived?}
+E6[Start welcome speech]
+E7[Facilitate group activities]
+E8[Serve meals and refreshments]
+E9[Capture group photos]
+E10[[Deliver family history presentation]]
+E11{Unexpected issue arises?}
+E12[Activate contingency plan]
+E13[Distribute thank you gifts]
+E14([Reunion Concludes])
+end
+
+F --> E1
+E1 --> E2
+E2 --> E3
+E3 --> E4
+E4 --> E5
+E5 -- Yes --> E6
+E5 -- No --> E6
+E6 --> E7
+E7 --> E8
+E8 --> E9
+E9 --> E10
+E10 --> E11
+E11 -- Yes --> E12
+E12 --> E7
+E11 -- No --> E13
+E13 --> E14
+
+%% Post Event
+G1[/Send appreciation messages/]
+G2[/Collect feedback from participants/]
+G3[(Feedback Repository)]
+G4{Plan next reunion?}
+G5([Process Ends])
+
+E14 --> G1
+G1 --> G2
+G2 --> G3
+G3 --> G4
+G4 -- Yes --> A
+G4 -- No --> G5

@@ -1,0 +1,72 @@
+{
+  "index": 107,
+  "context": "Physical therapy session",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Patient arrives at clinic]) \n    B[/Collect patient information and consent forms/] \n    C[(Electronic Health Record)] \n    D[Review medical history and referral notes] \n    E{Is this the first visit?} \n    F[[Perform initial physical assessment]] \n    G[Review prior progress notes] \n    H[/Record vital signs and pain level/] \n    I{Are there red flags or contraindications?} \n    J[Adjust treatment plan] \n    K[Develop personalized therapy plan] \n    L[Explain goals and expected outcomes to patient] \n    M[Guided therapeutic exercises] \n    N[Manual therapy techniques] \n    O[Use modalities equipment] \n    P{Is patient tolerating treatment well?} \n    Q[Modify intensity or technique] \n    R[/Document session findings and progress/] \n    S[(Update patient record database)] \n    T[Schedule next appointment] \n    U([Session completed]) \n    V([ ]) \n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> G\n    F --> H\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> K\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> Q\n    P -- Yes --> R\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Physical therapy session begins])\nIntake[/Patient completes intake form/]\nPatientDB[(Patient Records Database)]\nBillingDB[(Billing System Database)]\nEnd([Session closed])\nFollowUp([ ])\n\nStart --> Intake\nIntake -- Submit form --> PatientDB\nPatientDB -- Record found --> A1\nPatientDB -- New patient --> A0\n\nA0[Create new patient profile]\nA0 --> A1\n\nsubgraph Assessment Phase\nA1[Review medical history and referral]\nA2[Conduct physical examination]\nA3[/Document pain level and mobility metrics/]\nA4{Red flags present?}\nA5[Determine functional limitations]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- Yes --> A6\nA4 -- No --> A5\nA6[Refer to physician]\nA6 --> End\nA5 --> P1\n\nsubgraph Treatment Planning\nP1[Define therapy goals]\nP2{Goals measurable?}\nP3[Adjust objectives]\nP4[Select treatment techniques]\nP5[[Develop care plan]]\nend\n\nP1 --> P2\nP2 -- No --> P3\nP3 --> P1\nP2 -- Yes --> P4\nP4 --> P5\nP5 --> I1\n\nsubgraph Intervention Session\nI1[Prepare treatment area]\nI2[Guide patient through exercises]\nI3[/Provide manual therapy/]\nI4{Patient tolerating well?}\nI5[Modify intensity]\nI6[Educate patient on home exercise program]\nend\n\nI1 --> I2\nI2 --> I3\nI3 --> I4\nI4 -- No --> I5\nI5 --> I2\nI4 -- Yes --> I6\nI6 --> B1\n\nB1[Document session outcomes]\nB1 --> BillingDB\nBillingDB -- Claim processed --> End\nEnd --> FollowUp",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Physical therapy session begins])\n    B[/Patient checks in at reception/]\n    C[Verify insurance details]\n    D{Insurance valid?}\n    E[Update insurance information]\n    F[/Sign consent and intake forms/]\n    G[(Electronic medical record)]\n    H[[Review medical history]]\n    I[Conduct subjective interview]\n    J[Assess pain level and symptoms]\n    K[Measure vital signs]\n    L{Red flags identified?}\n    M[Refer to physician]\n    N[Perform functional movement tests]\n    O[Define rehabilitation goals]\n    P[[Design treatment plan]]\n    Q[Explain plan to patient]\n    R{Patient agrees with plan?}\n    S[Modify treatment plan]\n    T[Warm-up activities]\n    U[Manual therapy techniques]\n    V[Apply therapeutic modalities]\n    W[Guide therapeutic exercises]\n    X[/Provide home exercise program/]\n    Y[/Schedule next appointment/]\n    Z[Document session notes]\n    AA[(Billing system)]\n    AB[Process payment]\n    AC{Payment successful?}\n    AD[/Issue receipt/]\n    AE([Session completed])\n    AF([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    D -- Yes --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- Yes --> M\n    M --> AE\n    L -- No --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> S\n    S --> P\n    R -- Yes --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC -- Yes --> AD\n    AD --> AE\n    AC -- No --> AB\n    AE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Session Scheduled])\nEnd([Session Closed])\nEmptyEnd([ ])\nEHR[(Electronic Health Record)]\nBillingDB[(Billing System)]\n\nStart -->|Appointment time reached| CheckIn\n\nsubgraph Patient Intake and Preparation\nCheckIn[/Patient checks in at reception/]\nVerifyInfo[Verify personal and insurance information]\nConsent{Consent forms signed?}\nCollectForms[/Collect missing signatures/]\nVitals[Record vital signs]\nUpdateEHR[Update patient file]\nRoomAssign[Assign treatment room]\nCheckIn --> VerifyInfo\nVerifyInfo --> Consent\nConsent -- No --> CollectForms\nCollectForms --> Consent\nConsent -- Yes --> Vitals\nVitals --> UpdateEHR\nUpdateEHR --> RoomAssign\nend\n\nRoomAssign -->|Room ready| InitialInterview\n\nsubgraph Assessment and Planning\nInitialInterview[Conduct subjective interview]\nReviewHistory[[Review medical history]]\nPainAssessment[/Assess pain scale and symptoms/]\nRedFlags{Any red flags detected?}\nReferOut[Refer to physician]\nPhysicalExam[Perform physical examination]\nFunctionalTests[Run functional movement tests]\nClinicalImpression[Document clinical impression]\nDefineGoals[Set SMART rehabilitation goals]\nPlanProgram[[Design treatment plan]]\nInitialInterview --> ReviewHistory\nReviewHistory --> PainAssessment\nPainAssessment --> RedFlags\nRedFlags -- Yes --> ReferOut\nRedFlags -- No --> PhysicalExam\nPhysicalExam --> FunctionalTests\nFunctionalTests --> ClinicalImpression\nClinicalImpression --> DefineGoals\nDefineGoals --> PlanProgram\nend\n\nReferOut -->|Urgent issue| End\nPlanProgram -->|Plan approved| BeginTreatment\n\nsubgraph Treatment Execution\nBeginTreatment([Begin Therapy])\nWarmUp[Guide patient through warm-up]\nManualTherapy[Apply manual therapy techniques]\nTherapeuticExercises[Supervise therapeutic exercises]\nModalities[/Apply modalities if indicated/]\nPatientResponse{Patient tolerating well?}\nAdjustIntervention[Modify intensity or technique]\nEducation[Provide posture and movement education]\nHomeProgram[[Create home exercise program]]\nProgressNote[Document session progress]\nBeginTreatment --> WarmUp\nWarmUp --> ManualTherapy\nManualTherapy --> TherapeuticExercises\nTherapeuticExercises --> Modalities\nModalities --> PatientResponse\nPatientResponse -- No --> AdjustIntervention\nAdjustIntervention --> TherapeuticExercises\nPatientResponse -- Yes --> Education\nEducation --> HomeProgram\nHomeProgram --> ProgressNote\nend\n\nProgressNote -->|Save notes| EHR\nEHR --> BillingProcess\nBillingProcess[Submit billing codes]\nBillingProcess --> BillingDB\nBillingDB -->|Claim processed| ScheduleNext\nScheduleNext{Schedule next session?}\nScheduleNext -- Yes --> Start\nScheduleNext -- No --> DischargePlan\nDischargePlan[Provide discharge summary]\nDischargePlan --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Patient arrives at clinic])\nB[/Collect patient identification and insurance information/]\nC[Verify appointment in scheduling system]\nD{Is appointment confirmed?}\nE[Resolve scheduling discrepancy]\nF([ ])\nG[Patient check-in complete]\nH[Review medical history form]\nI[/Record vital signs/]\nJ[Assess current pain level]\nK{Is pain level severe?}\nL[Notify supervising therapist immediately]\nM[Proceed to physical assessment]\nN[Evaluate range of motion]\nO[Measure muscle strength]\nP[Assess balance and coordination]\nQ[/Document assessment findings/]\nR[(Electronic Health Record)]\nS{Is updated physician referral required?}\nT[Request updated referral]\nU[Continue with existing referral]\nV[[Develop individualized treatment plan]] \nW{Does patient agree with plan?}\nX[Modify plan based on feedback]\nY[Obtain informed consent]\nZ([Treatment session begins])\nAA[Prepare therapy equipment]\nAB[Guide patient through warm-up exercises]\nAC[Administer manual therapy techniques]\nAD[Supervise therapeutic exercises]\nAE{Is patient tolerating exercises well?}\nAF[Adjust exercise intensity]\nAG[Provide rest and hydration break]\nAH[/Record session progress notes/]\nAI{Are treatment goals met for today?}\nAJ[Introduce advanced functional training]\nAK[Educate patient on home exercise program]\nAL[/Print or email home instructions/]\nAM[Schedule next appointment]\nAN[(Billing System)]\nAO[/Submit billing codes/]\nAP{Insurance approval required?}\nAQ[Send claim to insurer]\nAR[Collect copayment]\nAS[Update patient account balance]\nAT([Session completed successfully])\nAU([ ])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nD -- Yes --> G\nE --> C\nG --> H\nH --> I\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> M\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> U\nT --> V\nU --> V\nV --> W\nW -- No --> X\nW -- Yes --> Y\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AF\nAE -- Yes --> AG\nAF --> AH\nAG --> AH\nAH --> AI\nAI -- Yes --> AJ\nAI -- No --> AK\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AO\nAO --> AN\nAN --> AP\nAP -- Yes --> AQ\nAP -- No --> AR\nAQ --> AS\nAR --> AS\nAS --> AT\nAT --> AU",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 52,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Patient Arrives at Clinic])\nEnd([Session Completed])\nExit([ ])\nDB[(Electronic Health Record Database)]\nInsuranceDB[(Insurance Verification System)]\n\nStart --> CheckIn\n\n%% Intake and Registration\nsubgraph Intake and Registration\nCheckIn[Front desk verifies patient identity]\nConsent[/Collect signed consent forms/]\nInsuranceCheck{Insurance valid?}\nCopay[/Collect copay payment/]\nUpdateEHR[Update patient demographics]\nCreateVisit[[Create Visit Record]]\nEndIntake([ ])\nend\n\nCheckIn --> Consent\nConsent --> InsuranceCheck\nInsuranceCheck -- Yes --> Copay\nInsuranceCheck -- No --> ResolveInsurance\nResolveInsurance[Assist patient with insurance issue]\nResolveInsurance --> InsuranceCheck\nCopay --> UpdateEHR\nUpdateEHR --> CreateVisit\nCreateVisit --> EndIntake\nUpdateEHR --> DB\nInsuranceCheck -- Query --> InsuranceDB\n\n%% Clinical Assessment\nsubgraph Clinical Assessment\nEscort[Escort patient to treatment room]\nSubjective[/Gather subjective complaints/]\nHistory[Review medical history in detail]\nPainScale[/Record pain level score/]\nObjective[Perform physical examination]\nRedFlags{Any red flags identified?}\nReferOut[Refer patient to physician]\nAssessmentNote[[Document assessment findings]]\nDiagnosis[Establish working diagnosis]\nGoals[Define functional goals with patient]\nEndAssess([ ])\nend\n\nEndIntake --> Escort\nEscort --> Subjective\nSubjective --> History\nHistory --> PainScale\nPainScale --> Objective\nObjective --> RedFlags\nRedFlags -- Yes --> ReferOut\nRedFlags -- No --> Diagnosis\nReferOut --> DB\nDiagnosis --> Goals\nGoals --> AssessmentNote\nAssessmentNote --> DB\nAssessmentNote --> EndAssess\n\n%% Treatment Planning and Intervention\nsubgraph Treatment and Intervention\nPlan[[Develop treatment plan]]\nApprovePlan{Patient agrees with plan?}\nModifyPlan[Adjust plan based on feedback]\nWarmUp[Guide patient through warm up exercises]\nManualTherapy[Provide manual therapy techniques]\nModalities[Apply therapeutic modalities]\nTherEx[Supervise therapeutic exercises]\nTolerance{Patient tolerating treatment?}\nAdjustIntensity[Modify intensity or technique]\nEducation[/Educate patient on condition and posture/]\nHEP[/Provide home exercise program instructions/]\nProgressNote[[Document treatment response]]\nEndTreat([ ])\nend\n\nEndAssess --> Plan\nPlan --> ApprovePlan\nApprovePlan -- No --> ModifyPlan\nModifyPlan --> ApprovePlan\nApprovePlan -- Yes --> WarmUp\nWarmUp --> ManualTherapy\nManualTherapy --> Modalities\nModalities --> TherEx\nTherEx --> Tolerance\nTolerance -- No --> AdjustIntensity\nAdjustIntensity --> TherEx\nTolerance -- Yes --> Education\nEducation --> HEP\nHEP --> ProgressNote\nProgressNote --> DB\nProgressNote --> EndTreat\n\n%% Checkout and Follow Up\nsubgraph Checkout and Follow Up\nReassess[/Reassess pain and functional status/]\nSchedule[/Schedule next appointment/]\nBilling[Process billing codes]\nSubmitClaim[[Submit insurance claim]]\nProvideReceipt[/Provide visit summary and receipt/]\nEndCheckout([ ])\nend\n\nEndTreat --> Reassess\nReassess --> Schedule\nSchedule --> Billing\nBilling --> SubmitClaim\nSubmitClaim -- Electronic submission --> InsuranceDB\nSubmitClaim --> ProvideReceipt\nProvideReceipt --> EndCheckout\n\nEndCheckout --> End\nEnd --> Exit",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 49,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,105 @@
+graph BT
+    N0([Pain Management])
+    N1(Elder Abuse Prevention)
+    N2[Financial Management Assistance]
+    N3{Respite Care}
+    N4{Family Communication}
+    N5[(Fall Prevention)]
+    N6[Health Monitoring]
+    N7(Nursing Care)
+    N8([Mobility Support])
+    N9(Personal Care Assistance)
+    N10(Dementia Care)
+    N11[/Social Engagement Activities/]
+    N12([Nutritional Assessment])
+    N13[(Hospice Care Coordination)]
+    N14{Emergency Response System Monitoring}
+    N15[[Chronic Disease Management]]
+    N16([Community Resource Connection])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Caregiver Training
+        nest0_0[/end/]
+        nest0_1(start)
+    end
+    subgraph Companionship
+        nest1_0[Home Health Aide Services]
+        nest1_1([Emotional Support and Counseling])
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 -.-> |yes| N5
+    N5 --> N6
+    N6 -.-> |no| N7
+    N7 --> N8
+    N8 -.-> |yes| N9
+    N9 --> N10
+    N10 --> N11
+    N11 -.-> |no| N12
+    N12 -.-> N13
+    N13 --> N14
+    N14 --> N15
+    N15 --> N16
+    nest0_0 -.-> nest0_1
+    N5 --> |yes| nest0_0
+    nest0_1 --> N4
+    nest1_0 --> nest1_1
+    N10 -.-> nest1_0
+    nest1_1 --> N12
+    N5 --> S0
+    S0 --> |yes| N16
+    S0 -.-> N12
+    N10 -.-> S1
+    S1 --> N12
+    S1 --> N13
+    N0 -.-> M0
+    N6 --> M0
+    N1 -.-> M0
+    M0 --> N10
+    N3 -.-> M1
+    N1 --> M1
+    M1 -.-> N5
+    style S0 fill:#FFF0CC,stroke:#FFCC80
+    style S1 fill:#EFE6FF,stroke:#C2B2F0
+    style M0 fill:#FFF0CC,stroke:#FFCC80
+    style M1 fill:#FFF0CC,stroke:#FFCC80
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#C2B2F0,stroke-width:2px,fill:none;

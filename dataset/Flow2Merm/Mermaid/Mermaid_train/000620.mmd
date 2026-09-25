@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive list1 as input"/]
+    B --> C["Set max_val to 0"]
+    C --> D["Set result to the first element of list1"]
+    D --> E{"For each item i in list1"}
+    E --> F["Set occu to count of i in list1"]
+    F --> G{"Is occu > max_val?"}
+    G -->|Yes| H["Set max_val to occu"]
+    H --> I["Set result to i"]
+    I --> E
+    G -->|No| J["Continue to next iteration"]
+    J --> E
+    E --> K[/"Return result"/]
+    K --> L(["End"])

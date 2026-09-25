@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Remote work request received])
+End([Remote work fully operational])
+Empty([ ])
+
+PolicyDB[(Company Policy Database)]
+AssetDB[(Asset Inventory Database)]
+
+Start --> PolicyCheck
+
+subgraph Approval_and_Policy_Review
+    PolicyCheck[Review remote work eligibility criteria]
+    ManagerApproval{Manager approval granted?}
+    HRApproval{HR confirms policy compliance?}
+    UpdateRecord[/Log approval status in HR system/]
+end
+
+PolicyCheck --> ManagerApproval
+ManagerApproval -- Yes --> HRApproval
+ManagerApproval -- No --> RejectRequest[Notify employee of rejection]
+HRApproval -- Yes --> UpdateRecord
+HRApproval -- No --> RejectRequest
+RejectRequest --> End
+UpdateRecord -- Recorded --> AssetCheck
+
+subgraph Equipment_and_Access_Provisioning
+    AssetCheck[Check hardware availability]
+    EquipmentAvailable{Equipment in stock?}
+    ProvisionLaptop[[Provision laptop and peripherals]]
+    OrderEquipment[Initiate hardware procurement]
+    ConfigureAccess[[Configure VPN and SaaS access]]
+    AccessRequest[/Submit system access requests/]
+end
+
+AssetCheck --> EquipmentAvailable
+EquipmentAvailable -- Yes --> ProvisionLaptop
+EquipmentAvailable -- No --> OrderEquipment
+OrderEquipment -- Delivered --> ProvisionLaptop
+ProvisionLaptop --> AccessRequest
+AccessRequest --> ConfigureAccess
+ConfigureAccess -- Access ready --> SecuritySetup
+
+subgraph Security_and_Workspace_Setup
+    SecuritySetup[Apply security policies and encryption]
+    MFASetup[Enable multi-factor authentication]
+    HomeWorkspace[/Employee sets up home workspace/]
+    SecurityTraining[[Complete security awareness training]]
+    ComplianceCheck{Security checklist complete?}
+end
+
+SecuritySetup --> MFASetup
+MFASetup --> SecurityTraining
+SecurityTraining --> ComplianceCheck
+ComplianceCheck -- Yes --> HomeWorkspace
+ComplianceCheck -- No --> SecuritySetup
+HomeWorkspace --> FinalValidation
+
+FinalValidation{All systems functioning properly?}
+FinalValidation -- Yes --> End
+FinalValidation -- No --> ITSupport[Open IT support ticket]
+ITSupport --> AssetDB
+AssetDB --> FinalValidation
+
+PolicyCheck --> PolicyDB
+ProvisionLaptop --> AssetDB
+End --> Empty

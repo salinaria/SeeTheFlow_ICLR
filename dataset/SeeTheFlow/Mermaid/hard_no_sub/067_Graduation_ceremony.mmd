@@ -1,0 +1,83 @@
+flowchart TD
+S1([Graduation Ceremony Begins])
+ET1([ ])
+A1[Confirm ceremony date and venue availability]
+D1{Venue contract signed}
+A2[Finalize agreement with stadium management]
+A3[Establish organizing committee]
+DB1[(Registration Database)]
+A4[Collect graduate eligibility data]
+D2{Eligibility verified}
+A5[[Coordinate rehearsal logistics]]
+A6[Notify students about pending requirements]
+D3{All requirements completed}
+A7[Approve final graduate list]
+A8[Escalate unresolved academic issues]
+A9[Publish official graduation list]
+IO1[/Send invitations to graduates and guests/]
+DB2[(Academic Records)]
+A10[Prepare diploma templates]
+D4{Names and honors accurate}
+A11[Print diplomas and certificates]
+A12[Correct errors in student records]
+A13[Arrange stage, seating, and audio visual systems]
+D5{Technical setup tested}
+A14[[Manage diploma printing quality check]]
+A15[Fix lighting or sound issues]
+IO2[/Distribute ceremony program to attendees/]
+A16[Conduct full dress rehearsal]
+D6{Rehearsal successful}
+A17[Confirm procession order]
+A18[Adjust timing and cues]
+A19[Open venue gates for guests]
+IO3[/Register guest attendance at entrance/]
+A20[Begin academic procession]
+D7{All graduates present}
+A21[Call graduates to stage and confer degrees]
+A22[Announce absent graduates]
+A23[Deliver closing remarks and celebrate]
+E1([Graduation Ceremony Concludes])
+
+S1 -- Scheduled --> ET1
+ET1 --> A1
+A1 -- Initiated --> D1
+D1 -- Yes --> A2
+D1 -- No --> A3
+A2 --> A3
+A3 -- Data required --> DB1
+DB1 --> A4
+A4 -- Review --> D2
+D2 -- Verified --> A5
+D2 -- Pending --> A6
+A5 --> D3
+D3 -- Complete --> A7
+D3 -- Incomplete --> A8
+A7 --> A9
+A8 --> A9
+A9 -- Announced --> IO1
+IO1 --> DB2
+DB2 --> A10
+A10 --> D4
+D4 -- Accurate --> A11
+D4 -- Errors found --> A12
+A11 --> A13
+A12 --> A13
+A13 -- Setup ready --> D5
+D5 -- Pass --> A14
+D5 -- Fail --> A15
+A14 --> IO2
+A15 --> IO2
+IO2 -- Distributed --> A16
+A16 --> D6
+D6 -- Yes --> A17
+D6 -- No --> A18
+A17 --> A19
+A18 --> A19
+A19 --> IO3
+IO3 --> A20
+A20 -- Procession started --> D7
+D7 -- All present --> A21
+D7 -- Some absent --> A22
+A21 --> A23
+A22 --> A23
+A23 --> E1

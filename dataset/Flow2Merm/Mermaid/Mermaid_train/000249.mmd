@@ -1,0 +1,27 @@
+flowchart TD
+    A(["Start binomial_coeffi"]) --> B[/"Input: n, k"/]
+    B --> C{"Is k equal to 0 or is k equal to n?"}
+    C -->|"Yes"| D[/"Output: 1"/]
+    D --> Z(["End binomial_coeffi"])
+    C -->|"No"| E["Calculate binomial_coeffi(n - 1, k - 1)"]
+    E --> F["Calculate binomial_coeffi(n - 1, k)"]
+    F --> G[/"Output: Sum of both calculations"/]
+    G --> Z
+
+    H(["Start rencontres_number"]) --> I[/"Input: n, m"/]
+    I --> J{"Are both n and m equal to 0?"}
+    J -->|"Yes"| K[/"Output: 1"/]
+    K --> X(["End rencontres_number"])
+    J -->|"No"| L{"Is n equal to 1 and m equal to 0?"}
+    L -->|"Yes"| M[/"Output: 0"/]
+    M --> X
+    L -->|"No"| N{"Is m equal to 0?"}
+    N -->|"Yes"| O["Calculate rencontres_number(n - 1, 0)"]
+    O --> P["Calculate rencontres_number(n - 2, 0)"]
+    P --> Q["Multiply (n - 1) with the sum of both calculations"]
+    Q --> R[/"Output: Result of multiplication"/]
+    R --> X
+    N -->|"No"| S["Calculate binomial_coeffi(n, m)"]
+    S --> T["Calculate rencontres_number(n - m, 0)"]
+    T --> U[/"Output: Product of binomial_coeffi result and rencontres_number result"/]
+    U --> X

@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Start])
+Vision[/Vision/]
+CoreTeam[CoreTeam]
+Approval{Approval}
+BudgetDB[(BudgetDB)]
+SponsorsDB[(SponsorsDB)]
+Transition1([Transition1])
+ArchiveDB[(ArchiveDB)]
+End([End])
+
+Start --> Vision
+Vision --> CoreTeam
+CoreTeam --> Approval
+Approval -- Yes --> BudgetDB
+Approval -- No --> Vision
+BudgetDB --> SponsorsDB
+SponsorsDB --> Transition1
+
+subgraph Strategic Planning Phase
+    VenueSearch[VenueSearch]
+    VenueConfirm{VenueConfirm}
+    PermitApply[/PermitApply/]
+    PermitStatus{PermitStatus}
+    SafetyPlan[SafetyPlan]
+    Insurance[[Insurance]]
+    VendorList[(VendorList)]
+    VendorSelect[VendorSelect]
+    ContractSign[ContractSign]
+    LogisticsPlan[LogisticsPlan]
+end
+
+Transition1 --> VenueSearch
+VenueSearch --> VenueConfirm
+VenueConfirm -- Available --> PermitApply
+VenueConfirm -- Not Available --> VenueSearch
+PermitApply --> PermitStatus
+PermitStatus -- Approved --> SafetyPlan
+PermitStatus -- Rejected --> PermitApply
+SafetyPlan --> Insurance
+Insurance --> VendorList
+VendorList --> VendorSelect
+VendorSelect --> ContractSign
+ContractSign --> LogisticsPlan
+
+subgraph Marketing and Community Outreach
+    MarketingPlan[MarketingPlan]
+    MediaContact[/MediaContact/]
+    SocialLaunch[SocialLaunch]
+    TicketSetup[[TicketSetup]]
+    SalesCheck{SalesCheck}
+    PromoBoost[PromoBoost]
+end
+
+LogisticsPlan --> MarketingPlan
+MarketingPlan --> MediaContact
+MarketingPlan --> SocialLaunch
+SocialLaunch --> TicketSetup
+TicketSetup --> SalesCheck
+SalesCheck -- No --> PromoBoost
+PromoBoost --> SocialLaunch
+SalesCheck -- Yes --> Transition2([Transition2])
+
+subgraph Event Day Operations
+    SetupCrew[SetupCrew]
+    TechCheck[[TechCheck]]
+    VolunteerBrief[VolunteerBrief]
+    GateOpen([GateOpen])
+    CrowdMonitor{CrowdMonitor}
+    IncidentReport[/IncidentReport/]
+    Entertainment[Entertainment]
+    Cleanup[Cleanup]
+end
+
+Transition2 --> SetupCrew
+SetupCrew --> TechCheck
+TechCheck --> VolunteerBrief
+VolunteerBrief --> GateOpen
+GateOpen --> CrowdMonitor
+CrowdMonitor -- Issue Detected --> IncidentReport
+IncidentReport --> CrowdMonitor
+CrowdMonitor -- Safe --> Entertainment
+Entertainment --> Cleanup
+Cleanup --> ArchiveDB
+ArchiveDB --> End

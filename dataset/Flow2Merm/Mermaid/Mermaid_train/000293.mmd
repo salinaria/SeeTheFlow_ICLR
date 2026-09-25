@@ -1,0 +1,32 @@
+flowchart TD
+    A(["Start"]) --> B["Locate Downloaded Application"]
+    B --> C{"/Is the operating system a Mac?/"}
+    C -->|"Yes"| D["Check system prompts"]
+    D --> E["Proceed with Installation Instructions"]
+    C -->|"No"| E
+    E --> F{"/Is installation instructions provided?/"}
+    F -->|"Yes"| G["Choose Installation Location"]
+    F -->|"No"| Z(["End"])
+    G --> H{"/Is cloud storage offered?/"}
+    H -->|"Yes"| I["Decide on cloud storage"]
+    H -->|"No"| J["Proceed with hard drive storage"]
+    I --> J
+    J --> K["Desktop Shortcut Decision"]
+    K --> L["Agree to Terms of Use/EULA"]
+    L --> M["Setup Account Information"]
+    M --> N{"/Does the software require a secure password?/"}
+    N -->|"Yes"| O["Use a secure password"]
+    N -->|"No"| P["Use any password of choice"]
+    O --> P
+    P --> Q{"/Does the software allow connection to bank accounts?/"}
+    Q -->|"Yes"| R["Proceed to connect bank accounts"]
+    Q -->|"No"| S["Skip bank account connection"]
+    R --> S
+    S --> T{"/Are you connecting bank accounts?/"}
+    T -->|"Yes"| U["Check bank's security system"]
+    T -->|"No"| V(["End"])
+    U --> W{"/Does the bank allow automatic syncing?/"}
+    W -->|"Yes"| X["Sync bank accounts"]
+    W -->|"No"| Y["Contact bank representative"]
+    X --> V
+    Y --> V

@@ -1,0 +1,72 @@
+flowchart TD
+Start([Start of Operations])
+End([End of Service])
+Idle([ ])
+
+PassengerArrival[Passengers arrive at terminal entrance]
+EntryGate[Access Gate Control]
+SecurityCheck[Conduct security screening]
+SecurityDecision{Security clearance valid?}
+TicketCounter[Ticketing Counter]
+TicketDB[(Ticket Records Database)]
+TicketIssue[Issue printed ticket]
+DigitalTicket[/Mobile Ticket QR Code/]
+PaymentProcess[Process customer payment]
+PaymentGatewayDB[(Payment Gateway Database)]
+PaymentDecision{Payment approved?}
+WaitingArea[Passengers wait in lounge]
+PlatformAssign[Assign departure platform]
+ScheduleDB[(Bus Schedule Database)]
+DelayDecision{Is there a departure delay?}
+Announcement[Make delay announcement]
+BoardingCall[Announce boarding]
+BoardingGate[Boarding Gate]
+ScanTicket[Scan passenger ticket]
+ScanDecision{Ticket valid?}
+BusDispatch[Dispatch bus from platform]
+FleetDB[(Fleet Management Database)]
+MaintenanceCheck[[Perform vehicle inspection]]
+MaintenanceDecision{Vehicle fit for departure?}
+BaggageDrop[Collect and tag baggage]
+BaggageTagDB[(Baggage Tracking Database)]
+CustomerSupport[[Handle customer inquiries]]
+FeedbackForm[/Collect passenger feedback/]
+ArchiveDB[(Operational Archive Database)]
+
+Start --> PassengerArrival
+PassengerArrival --> EntryGate
+EntryGate --> SecurityCheck
+SecurityCheck --> SecurityDecision
+SecurityDecision -- Yes --> TicketCounter
+SecurityDecision -- No --> CustomerSupport
+TicketCounter --> PaymentProcess
+PaymentProcess --> PaymentDecision
+PaymentDecision -- Approved --> TicketIssue
+PaymentDecision -- Declined --> CustomerSupport
+TicketIssue --> TicketDB
+TicketIssue --> WaitingArea
+DigitalTicket -- Presented --> ScanTicket
+PaymentProcess --> PaymentGatewayDB
+WaitingArea --> PlatformAssign
+PlatformAssign --> ScheduleDB
+ScheduleDB --> DelayDecision
+DelayDecision -- Yes --> Announcement
+DelayDecision -- No --> BoardingCall
+Announcement --> WaitingArea
+BoardingCall --> BoardingGate
+BoardingGate --> ScanTicket
+ScanTicket --> ScanDecision
+ScanDecision -- Valid --> BaggageDrop
+ScanDecision -- Invalid --> CustomerSupport
+BaggageDrop --> BaggageTagDB
+BaggageDrop --> MaintenanceCheck
+MaintenanceCheck --> MaintenanceDecision
+MaintenanceDecision -- Ready --> BusDispatch
+MaintenanceDecision -- Not Ready --> FleetDB
+FleetDB --> MaintenanceCheck
+BusDispatch --> FleetDB
+BusDispatch --> FeedbackForm
+FeedbackForm --> ArchiveDB
+ArchiveDB --> End
+CustomerSupport --> Idle
+Idle --> End

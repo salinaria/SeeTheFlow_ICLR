@@ -1,0 +1,52 @@
+flowchart TD
+    Start([Online course session begins])
+    Empty1([ ])
+    LoginPage[Access the learning platform login page]
+    EnterCreds[/Enter username and password/]
+    AuthService[[Authentication Service]]
+    AuthDB[(User Accounts Database)]
+    AuthDecision{Are credentials valid?}
+    Dashboard[User dashboard]
+    CourseCatalog[/Browse available sessions/]
+    SelectSession[Select desired session]
+    EnrollmentDecision{Is the learner already enrolled?}
+    PaymentIO[/Provide payment details/]
+    PaymentGateway[[Payment Processing Gateway]]
+    EnrollmentDB[(Enrollment Records)]
+    VirtualClassroom[Join virtual classroom]
+    TechCheck{Is audio and video working properly?}
+    ResolveIssues[Resolve technical issues]
+    LiveSession[Participate in live instruction and activities]
+    SessionRecording[(Session Recording Storage)]
+    FeedbackForm[/Submit course feedback form/]
+    Certificate[[Certificate Generation Module]]
+    EndEmpty([ ])
+    End([Session completed])
+
+    Start -- Begin session --> Empty1
+    Empty1 --> LoginPage
+    LoginPage -- Credentials requested --> EnterCreds
+    EnterCreds --> AuthService
+    AuthService -- Validate --> AuthDB
+    AuthDB --> AuthDecision
+    AuthDecision -- Valid --> Dashboard
+    AuthDecision -- Invalid --> LoginPage
+    Dashboard -- View catalog --> CourseCatalog
+    CourseCatalog --> SelectSession
+    SelectSession --> EnrollmentDecision
+    EnrollmentDecision -- Already Enrolled --> VirtualClassroom
+    EnrollmentDecision -- Payment Required --> PaymentIO
+    PaymentIO --> PaymentGateway
+    PaymentGateway -- Success --> EnrollmentDB
+    PaymentGateway -- Failure --> PaymentIO
+    EnrollmentDB --> VirtualClassroom
+    VirtualClassroom --> TechCheck
+    TechCheck -- Issues Found --> ResolveIssues
+    TechCheck -- Ready --> LiveSession
+    ResolveIssues --> LiveSession
+    LiveSession --> SessionRecording
+    LiveSession -- Provide feedback --> FeedbackForm
+    FeedbackForm --> Certificate
+    Certificate -- Issued --> EndEmpty
+    SessionRecording --> EndEmpty
+    EndEmpty --> End

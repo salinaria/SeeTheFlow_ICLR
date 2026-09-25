@@ -1,0 +1,93 @@
+flowchart TD
+    S([S])
+    A1[A1]
+    A2[/A2/]
+    A3{A3}
+    A4[A4]
+    A5[A5]
+    A6[/A6/]
+    A7{A7}
+    A8[A8]
+    A9[(A9)]
+    A10[A10]
+    A11[A11]
+    A12{A12}
+    A13[A13]
+    A14[A14]
+    A15[/A15/]
+    A16{A16}
+    A17[A17]
+    A18{A18}
+    A19[A19]
+    A20[A20]
+    A21[[A21]]
+    A22{A22}
+    A23[A23]
+    A24[A24]
+    A25{A25}
+    A26[A26]
+    A27[/A27/]
+    A28[A28]
+    A29[/A29/]
+    A30{A30}
+    A31[[A31]]
+    A32[A32]
+    A33{A33}
+    A34[/A34/]
+    A35[/A35/]
+    A36{A36}
+    A37[A37]
+    A38[A38]
+    A39([A39])
+    E1([E1])
+
+    S --> A1
+    A1 --> A2
+    A2 --> A3
+    A3 -- No --> A4
+    A3 -- Yes --> A5
+    A4 --> A5
+    A5 --> A6
+    A6 --> A7
+    A7 -- Yes --> A8
+    A7 -- No --> A10
+    A8 --> A10
+    A10 --> A11
+    A11 --> A12
+    A12 -- Specific item --> A13
+    A12 -- Browsing --> A14
+    A13 --> A15
+    A14 --> A15
+    A15 --> A16
+    A16 -- Over budget --> A19
+    A16 -- Affordable --> A17
+    A17 --> A18
+    A18 -- Damaged --> A19
+    A18 -- Good condition --> A20
+    A19 --> A24
+    A20 --> A21
+    A21 --> A22
+    A22 -- No --> A19
+    A22 -- Yes --> A23
+    A23 --> A24
+    A24 --> A25
+    A25 -- No --> A14
+    A25 -- Yes --> A26
+    A26 --> A27
+    A27 --> A28
+    A28 --> A29
+    A29 --> A30
+    A30 -- Issue found --> A31
+    A30 -- No issue --> A32
+    A31 --> A32
+    A32 --> A33
+    A33 -- Card --> A34
+    A33 -- Cash --> A35
+    A34 --> A36
+    A35 --> A36
+    A36 -- Declined --> A33
+    A36 -- Approved --> A37
+    A37 --> A38
+    A38 --> A39
+    A39 --> E1
+    A6 --> A9

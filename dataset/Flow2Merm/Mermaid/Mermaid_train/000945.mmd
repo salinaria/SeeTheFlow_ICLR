@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input string"/]
+    B --> C["Set length = LENGTH(string)"]
+    C --> D["Set count = 0"]
+    D --> E["For i from 0 to length - 1"]
+    E --> F["Set ascii = ORD(string[i])"]
+    F --> G{"(ascii >= 65 AND ascii <= 90) OR (ascii >= 97 AND ascii <= 122)?"}
+    G -->|Yes| H["Set count = count + 1"]
+    H --> I["Continue loop"]
+    I --> E
+    G -->|No| J["Continue loop"]
+    J --> E
+    E --> K[/"Return count"/]
+    K --> L(["End"])

@@ -1,0 +1,76 @@
+flowchart TD
+    A([Start Babysitting Engagement])
+    B[/Receive babysitting request from parent/]
+    C[Log request details]
+    D{Available on requested date?}
+    E[Decline request politely]
+    F([ ])
+    G[Confirm availability with parent]
+    H[/Discuss number of children, ages, and special needs/]
+    I[Review safety requirements]
+    J{Comfortable with responsibilities?}
+    K[Refer to another sitter]
+    L([ ])
+    M[Agree on schedule and rate]
+    N[/Collect emergency contacts and house rules/]
+    O[(Client Information Database)]
+    P[Prepare activity plan and supplies]
+    Q[Travel to client location]
+    R{Arrive on time?}
+    S[Notify parent about delay]
+    T[Greeting and onboarding]
+    U[[Review Emergency Procedures]]
+    V[Supervise children]
+    W[/Provide meals and snacks as instructed/]
+    X{Any behavioral issues?}
+    Y[Apply positive discipline techniques]
+    Z{Medical emergency?}
+    AA[Administer first aid]
+    AB[Contact parents and emergency services]
+    AC[Document incident details]
+    AD[Engage children in planned activities]
+    AE[Clean up and prepare children for bedtime]
+    AF[/Provide end-of-session summary to parent/]
+    AG[Receive payment]
+    AH[(Payment Records)]
+    AI([End Engagement])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F --> AI
+    D -- Yes --> G
+    G --> H
+    H --> I
+    I --> J
+    J -- No --> K
+    K --> L
+    L --> AI
+    J -- Yes --> M
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    S --> T
+    R -- Yes --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X -- Yes --> Y
+    Y --> Z
+    X -- No --> AD
+    Z -- Yes --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AF
+    Z -- No --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AG -- Record payment --> AH
+    AH --> AI

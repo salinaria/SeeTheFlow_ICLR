@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Start Vacuuming Process])
+End([Cleaning Completed])
+Transition([ ])
+LogDB[(Cleaning Log Database)]
+
+Start --> Transition
+Transition --> CheckSchedule
+CheckSchedule{Is vacuuming scheduled?}
+CheckSchedule -- No --> End
+CheckSchedule -- Yes --> InspectArea
+
+InspectArea[/Visually inspect the carpeted area/]
+InspectArea --> RemoveObstacles
+RemoveObstacles[Remove small furniture and objects]
+RemoveObstacles --> StoreItems[/Place removed items in safe location/]
+StoreItems --> CheckDebris
+
+subgraph Preparation Phase
+CheckDebris{Large debris present?}
+CheckDebris -- Yes --> PickDebris
+CheckDebris -- No --> CheckVacuum
+PickDebris[Pick up visible large debris]
+PickDebris --> DisposeDebris[/Dispose of debris properly/]
+DisposeDebris --> CheckVacuum
+CheckVacuum{Vacuum cleaner available?}
+CheckVacuum -- No --> RetrieveVacuum
+CheckVacuum -- Yes --> InspectVacuum
+RetrieveVacuum[Retrieve vacuum from storage]
+RetrieveVacuum --> InspectVacuum
+InspectVacuum[Inspect cord, bag, and filters]
+InspectVacuum --> BagFull
+BagFull{Dust bag or bin full?}
+BagFull -- Yes --> EmptyBin
+BagFull -- No --> PlugIn
+EmptyBin[Empty or replace dust bag]
+EmptyBin --> PlugIn
+PlugIn[Plug into power outlet]
+end
+
+PlugIn --> AdjustSettings
+AdjustSettings[Set appropriate height and suction]
+AdjustSettings --> BeginVacuum
+
+subgraph Vacuuming Operation
+BeginVacuum([ ])
+BeginVacuum --> VacuumSection
+VacuumSection[Vacuum carpet in straight overlapping lines]
+VacuumSection --> EdgeCheck
+EdgeCheck{Edges and corners done?}
+EdgeCheck -- No --> UseAttachment
+EdgeCheck -- Yes --> SectionComplete
+UseAttachment[[Use crevice tool attachment]]
+UseAttachment --> VacuumEdges[Clean edges and corners thoroughly]
+VacuumEdges --> SectionComplete
+SectionComplete{All sections completed?}
+SectionComplete -- No --> VacuumSection
+SectionComplete -- Yes --> PowerOff
+PowerOff[Turn off vacuum cleaner]
+end
+
+PowerOff --> Unplug
+Unplug[Unplug cord safely]
+Unplug --> CordWrap
+CordWrap[Wrap and secure power cord]
+CordWrap --> ReturnItems
+
+subgraph Post Cleaning and Storage
+ReturnItems[Return furniture and items to original position]
+ReturnItems --> InspectResult
+InspectResult[/Inspect carpet for missed spots/]
+InspectResult --> RecleanDecision
+RecleanDecision{Any missed areas found?}
+RecleanDecision -- Yes --> VacuumSection
+RecleanDecision -- No --> StoreVacuum
+StoreVacuum[Store vacuum in designated area]
+StoreVacuum --> LogCompletion
+LogCompletion[/Record cleaning activity/]
+LogCompletion --> LogDB
+end
+
+LogDB --> End

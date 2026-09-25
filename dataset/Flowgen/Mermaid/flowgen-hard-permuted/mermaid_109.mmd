@@ -1,0 +1,105 @@
+graph RL
+    N0([Feasibility Study])
+    N1[Equipment Maintenance]
+    N2{Regulatory Compliance Reporting}
+    N3(Mineral Processing)
+    N4[[Ventilation System]]
+    N5(Mine Dewatering)
+    N6[/Reclamation/]
+    N7[[Waste Rock Management]]
+    N8[[Exploration]]
+    S0(( ))
+    S1(( ))
+    S2(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Underground Mining Operations
+        nest0_0[[Ore Sorting]]
+        nest0_1{Community Relations}
+        nest0_2[Drilling and Blasting]
+        nest0_3{Ore Extraction}
+    end
+    subgraph Energy Management
+        nest1_0(Geological Survey)
+        nest1_1[[Crushing and Grinding]]
+        nest1_2([Core Logging])
+        nest1_3{start}
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 -.-> N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 --> N8
+    nest0_0 -.-> nest0_1
+    nest0_1 --> nest0_2
+    nest0_2 -.-> nest0_3
+    N2 -.-> nest0_0
+    nest0_3 -.-> N1
+    nest1_0 --> |no| nest1_1
+    nest1_1 -.-> |yes| nest1_2
+    nest1_2 -.-> nest1_3
+    N7 --> |yes| nest1_0
+    nest1_3 -.-> N5
+    N5 -.-> S0
+    S0 --> N8
+    S0 --> N7
+    N2 --> S1
+    S1 --> |yes| N4
+    S1 -.-> N7
+    S1 -.-> N6
+    N2 --> S2
+    S2 --> N7
+    S2 --> N6
+    S2 --> N8
+    S2 --> |no| N5
+    N2 --> M0
+    N1 -.-> M0
+    M0 --> N4
+    N0 --> M1
+    N1 --> M1
+    M1 -.-> N3
+    style S0 fill:#E8F5E9,stroke:#66BB6A
+    style S1 fill:#FFECB3,stroke:#FFC107
+    style S2 fill:#FFECB3,stroke:#FFC107
+    style M0 fill:#B3E5FC,stroke:#03A9F4
+    style M1 fill:#E8F5E9,stroke:#66BB6A
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#66BB6A,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#66BB6A,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#66BB6A,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#66BB6A,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#66BB6A,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#66BB6A,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#66BB6A,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#03A9F4,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#03A9F4,stroke-width:2px,fill:none;

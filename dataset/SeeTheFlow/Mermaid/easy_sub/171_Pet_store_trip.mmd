@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Start Pet Store Trip])
+End([End Visit])
+Abandon([ ])
+InventoryDB[(Inventory Database)]
+PaymentSystem[(Payment Gateway)]
+LoyaltyDB[(Customer Loyalty Database)]
+
+Start --> -- Plan visit --> A1
+
+subgraph Preparation Phase
+A1[Decide to visit the pet store]
+A2[/Check wallet and budget/]
+A3{Do you need specific items?}
+A4[Create shopping list]
+A5[[Review pet needs at home]] 
+A6[Grab reusable shopping bags]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A6
+A5 --> A6
+
+A6 --> -- Travel to store --> B1
+
+subgraph In-Store Activities
+B1[Enter the pet store]
+B2[/Browse aisles and promotions/]
+B3{Is assistance required?}
+B4[Speak with store associate]
+B5[[Check product details and reviews]]
+B6{Item in stock?}
+B7[/Scan product barcode/]
+B8[Add item to cart]
+B9[Continue shopping]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B5
+B4 --> B6
+B5 --> B6
+B6 -- No --> InventoryDB
+InventoryDB --> -- Restock unavailable --> Abandon
+B6 -- Yes --> B7
+B7 --> B8
+B8 --> B9
+B9 --> -- Proceed to checkout --> C1
+
+subgraph Checkout and Payment
+C1[Go to checkout counter]
+C2[/Provide loyalty phone number/]
+C3{Apply loyalty rewards?}
+C4[[Calculate discounts]]
+C5[/Process payment/]
+C6{Payment approved?}
+C7[Print receipt]
+end
+
+C1 --> C2
+C2 --> LoyaltyDB
+LoyaltyDB --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C5
+C5 --> PaymentSystem
+PaymentSystem --> C6
+C6 -- No --> C5
+C6 -- Yes --> C7
+C7 --> -- Exit store --> End
+Abandon --> End

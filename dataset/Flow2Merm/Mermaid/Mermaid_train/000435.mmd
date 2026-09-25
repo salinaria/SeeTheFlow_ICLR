@@ -1,0 +1,18 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input: arr, n, k"/]
+    B --> C["Initialize count_map as an empty dictionary"]
+    C --> D{"For index from 0 to n-1"}
+    D -->|Loop| E{"Is arr[index] in count_map?"}
+    E -->|"Yes"| F["Increment count_map[arr[index]] by 1"]
+    F --> G["Continue to the next element"]
+    E -->|"No"| H["Set count_map[arr[index]] to 1"]
+    H --> G
+    G --> D
+    D -->|"End Loop"| I{"For index from 0 to n-1"}
+    I -->|Loop| J{"Does count_map[arr[index]] equal k?"}
+    J -->|"Yes"| K[/"Return arr[index]"/]
+    J -->|"No"| L["Continue to the next element"]
+    L --> I
+    I -->|"End Loop"| M[/"Return -1"/]
+    K --> N(["End"])
+    M --> N

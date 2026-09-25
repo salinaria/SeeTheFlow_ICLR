@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Birthday Party Planning Begins])
+End([Celebration Completed])
+Transition([ ])
+GuestDB[(Guest List Database)]
+BudgetDB[(Budget Tracker)]
+FeedbackDB[(Feedback Records)]
+
+Start --> ThemeDecision
+ThemeDecision{Choose a party theme?}
+ThemeDecision -- Yes --> DefineTheme
+ThemeDecision -- No --> DefaultTheme
+DefineTheme[Define party theme and style]
+DefaultTheme[Use classic birthday theme]
+DefineTheme --> Transition
+DefaultTheme --> Transition
+Transition --> SetDate
+
+subgraph Planning Phase
+SetDate[Select date and time]
+CreateBudget[Estimate total budget]
+UpdateBudget[/Record initial budget allocation/]
+SelectVenue{Is venue required?}
+BookVenue[Reserve venue location]
+HomeSetup[Prepare home for party]
+HireVendors[[Coordinate vendors and services]]
+SendInvites[Send invitations to guests]
+TrackRSVP[/Collect RSVP responses/]
+ConfirmGuests[Finalize guest count]
+end
+
+Transition --> SetDate
+SetDate --> CreateBudget
+CreateBudget --> UpdateBudget
+UpdateBudget --> BudgetDB
+CreateBudget --> SelectVenue
+SelectVenue -- External venue --> BookVenue
+SelectVenue -- Home party --> HomeSetup
+BookVenue --> HireVendors
+HomeSetup --> HireVendors
+HireVendors --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP --> GuestDB
+TrackRSVP --> ConfirmGuests
+
+subgraph Preparation Phase
+PlanActivities[Design games and entertainment]
+OrderCake[Order birthday cake]
+ArrangeCatering[Arrange food and beverages]
+BuyDecorations[Purchase decorations and supplies]
+SetupDecor[Decorate venue space]
+ConfirmLogistics[[Confirm vendors and delivery times]]
+PreparePlaylist[Create music playlist]
+end
+
+ConfirmGuests --> PlanActivities
+ConfirmGuests --> OrderCake
+ConfirmGuests --> ArrangeCatering
+PlanActivities --> BuyDecorations
+BuyDecorations --> SetupDecor
+OrderCake --> ConfirmLogistics
+ArrangeCatering --> ConfirmLogistics
+HireVendors --> ConfirmLogistics
+ConfirmLogistics --> PreparePlaylist
+
+subgraph Event Day Phase
+GuestArrival([ ])
+WelcomeGuests[Welcome and greet guests]
+RunGames[Host games and activities]
+ServeFood[Serve food and drinks]
+CakeCeremony[Conduct cake cutting ceremony]
+OpenGifts[Open birthday gifts]
+CaptureMoments[/Take photos and videos/]
+end
+
+PreparePlaylist --> GuestArrival
+GuestArrival --> WelcomeGuests
+WelcomeGuests --> RunGames
+RunGames --> ServeFood
+ServeFood --> CakeCeremony
+CakeCeremony --> OpenGifts
+OpenGifts --> CaptureMoments
+
+CaptureMoments --> Cleanup
+Cleanup[Clean and restore venue]
+Cleanup --> CollectFeedback
+CollectFeedback[/Gather guest feedback/]
+CollectFeedback --> FeedbackDB
+CollectFeedback -- Completed --> End
+Cleanup -- Issues found --> BudgetReview
+BudgetReview[[Review final expenses]]
+BudgetReview --> BudgetDB
+BudgetReview --> End

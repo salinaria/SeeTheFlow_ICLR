@@ -1,0 +1,86 @@
+flowchart TD
+
+START([Performance Review Cycle Begins])
+END([Review Process Closed])
+HRDB[(HR Information System)]
+DOCS[(Performance Records Database)]
+NOTIFY[/Send Review Notifications/]
+ARCHIVE[[Archive Final Documents]]
+EMPTY([ ])
+
+START --> NOTIFY
+NOTIFY -- Trigger cycle --> HRDB
+HRDB --> A1
+
+subgraph Planning Phase
+A1[Define review timeline and objectives]
+A2[Identify eligible employees]
+A3[/Distribute goal-setting templates/]
+A4[Manager sets performance expectations]
+A5[Employee acknowledges goals]
+D1{Goals approved?}
+A6[Revise goals collaboratively]
+A7[[Store approved goals]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> D1
+D1 -- No --> A6
+A6 --> A4
+D1 -- Yes --> A7
+A7 --> DOCS
+
+subgraph Evaluation Phase
+B1[Collect self-assessment from employee]
+B2[/Request peer feedback/]
+B3[Manager reviews performance evidence]
+B4{Is performance satisfactory?}
+B5[Document strengths and achievements]
+B6[Identify performance gaps]
+B7[[Draft improvement plan]]
+B8[/Upload supporting documents/]
+end
+
+DOCS --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B6
+B6 --> B7
+B5 --> B8
+B7 --> B8
+B8 --> DOCS
+
+subgraph Review Meeting and Approval
+C1[Schedule review meeting]
+C2[Conduct performance discussion]
+C3{Employee agrees with evaluation?}
+C4[Adjust evaluation based on feedback]
+C5[Finalize performance rating]
+C6[/Submit review for HR validation/]
+C7{HR approval granted?}
+C8[Return review for corrections]
+C9[[Confirm final rating]]
+end
+
+DOCS --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C5
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C8
+C8 --> C5
+C7 -- Yes --> C9
+C9 --> HRDB
+
+HRDB --> ARCHIVE
+ARCHIVE -- Store records --> DOCS
+DOCS --> END
+END --> EMPTY

@@ -1,0 +1,98 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Black Friday Campaign Trigger])
+B[(Customer Database)]
+C[(Product Catalog DB)]
+D[(Order Database)]
+E[(Analytics Warehouse)]
+Z([Sale Closed])
+Y([ ])
+
+A -->|Initiate campaign| F
+Z --> Y
+
+subgraph Strategic_Planning_Phase
+F[Define campaign objectives and revenue targets]
+G[Analyze previous year performance]
+H[/Collect market trends and demand signals/]
+I{Are inventory levels sufficient?}
+J[Increase procurement quantities]
+K[Approve promotional budget]
+L[[Legal and compliance review]]
+M[Finalize discount strategy]
+end
+
+subgraph Marketing_and_Promotion
+N[Design email and social creatives]
+O[/Upload campaign assets to platform/]
+P{Segment customers?}
+Q[Create targeted customer segments]
+R[Schedule email campaigns]
+S[Launch paid advertisements]
+T[[Influencer partnership activation]]
+U[Publish website banners]
+end
+
+subgraph Sales_and_Order_Execution
+V([Customer visits website])
+W{Product in stock?}
+X[Add item to cart]
+AA{Checkout successful?}
+AB[/Process payment gateway/]
+AC[Generate order confirmation]
+AD[(Reserve inventory)]
+AE[[Fraud detection check]]
+AF[Send confirmation email]
+AG[Arrange shipping and fulfillment]
+AH{Delivery completed?}
+AI[Initiate return workflow]
+end
+
+%% Strategic Flow
+F --> G
+G --> H
+H --> I
+I -- No --> J
+I -- Yes --> K
+J --> K
+K --> L
+L -- Approved --> M
+M --> N
+
+%% Marketing Flow
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> R
+R --> S
+S --> T
+T --> U
+U -->|Campaign live| V
+
+%% Sales Flow
+V --> W
+W -- Yes --> X
+W -- No --> U
+X --> AA
+AA -- No --> X
+AA -- Yes --> AB
+AB --> AE
+AE -- Clear --> AC
+AE -- Flagged --> AA
+AC --> AD
+AD --> D
+AC --> AF
+AF --> AG
+AG --> AH
+AH -- Yes --> Z
+AH -- No --> AI
+AI --> D
+
+%% Data Connections
+V -->|Retrieve customer data| B
+W -->|Check availability| C
+AC -->|Store order record| D
+D -->|Sync sales data| E
+S -->|Send performance metrics| E

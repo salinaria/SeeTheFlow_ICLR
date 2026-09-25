@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Team Building Initiative Begins])
+End([Event Closed Successfully])
+Archive[(Event Documentation Database)]
+FeedbackDB[(Feedback Repository)]
+Trigger([ ])
+
+Start --> Idea
+Trigger --> Idea
+
+subgraph Planning Phase
+    Idea[Define objectives and desired team outcomes]
+    BudgetCheck{Budget approved?}
+    BudgetRevise[Revise scope and adjust estimated costs]
+    ApproveBudget[Confirm financial allocation]
+    FormCommittee[Appoint organizing committee]
+    SelectDate[Choose suitable event date]
+    IdentifyVenue[Research and shortlist venues]
+    VenueAvailable{Venue available?}
+    NegotiateVenue[Negotiate contract and pricing]
+    ConfirmVenue[Confirm venue booking]
+    RiskPlan[[Risk assessment and mitigation plan]]
+    VendorList[/Collect vendor proposals/]
+    SelectVendor[Select catering and activity vendors]
+end
+
+subgraph Preparation Phase
+    AnnounceEvent[Announce event to all employees]
+    RegistrationOpen[/Open registration form/]
+    TrackRSVP[(RSVP Database)]
+    RSVPCheck{Minimum participation reached?}
+    ReminderSend[Send reminder communication]
+    FinalAgenda[Create detailed event agenda]
+    MaterialsPrep[Prepare materials and equipment]
+    LogisticsPlan[[Logistics coordination checklist]]
+    ConfirmVendors[Confirm vendor attendance]
+end
+
+subgraph Event Execution
+    SetupVenue[Set up venue and activity stations]
+    WelcomeSpeech[Deliver welcome and objectives briefing]
+    RunActivities[Facilitate team challenges and workshops]
+    MonitorEngagement{Engagement level acceptable?}
+    AdjustActivities[Adjust activities dynamically]
+    LunchBreak[Provide catering services]
+    CaptureMoments[/Capture photos and videos/]
+    CollectFeedback[/Distribute feedback survey/]
+end
+
+subgraph Post Event Review
+    AnalyzeFeedback[Analyze survey results and insights]
+    ReportCreate[Prepare performance report]
+    LessonsLearned[[Lessons learned workshop]]
+    ImprovementPlan[Define improvement actions]
+end
+
+Idea --> BudgetCheck
+BudgetCheck -- No --> BudgetRevise
+BudgetRevise --> BudgetCheck
+BudgetCheck -- Yes --> ApproveBudget
+ApproveBudget --> FormCommittee
+FormCommittee --> SelectDate
+SelectDate --> IdentifyVenue
+IdentifyVenue --> VenueAvailable
+VenueAvailable -- No --> IdentifyVenue
+VenueAvailable -- Yes --> NegotiateVenue
+NegotiateVenue --> ConfirmVenue
+ConfirmVenue --> RiskPlan
+RiskPlan --> VendorList
+VendorList --> SelectVendor
+SelectVendor --> AnnounceEvent
+
+AnnounceEvent --> RegistrationOpen
+RegistrationOpen --> TrackRSVP
+TrackRSVP --> RSVPCheck
+RSVPCheck -- No --> ReminderSend
+ReminderSend --> TrackRSVP
+RSVPCheck -- Yes --> FinalAgenda
+FinalAgenda --> MaterialsPrep
+MaterialsPrep --> LogisticsPlan
+LogisticsPlan --> ConfirmVendors
+ConfirmVendors --> SetupVenue
+
+SetupVenue --> WelcomeSpeech
+WelcomeSpeech --> RunActivities
+RunActivities --> MonitorEngagement
+MonitorEngagement -- No --> AdjustActivities
+AdjustActivities --> RunActivities
+MonitorEngagement -- Yes --> LunchBreak
+LunchBreak --> CaptureMoments
+CaptureMoments --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB --> AnalyzeFeedback
+AnalyzeFeedback --> ReportCreate
+ReportCreate --> LessonsLearned
+LessonsLearned --> ImprovementPlan
+ImprovementPlan --> Archive
+Archive --> End
+End --> Trigger

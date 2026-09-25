@@ -1,0 +1,101 @@
+flowchart TD
+    A0([A0])
+    A99([A99])
+    A100([A100])
+    DB1[(DB1)]
+    DB2[(DB2)]
+    DB3[(DB3)]
+
+    subgraph User_Initiation
+        A1[A1]
+        A2[/A2/]
+        A3{A3}
+        A4[A4]
+        A5[A5]
+        A6{A6}
+        A7[A7]
+        A8[A8]
+    end
+
+    subgraph Download_and_Verification
+        B1[B1]
+        B2[B2]
+        B3{B3}
+        B4[[B4]]
+        B5{B5}
+        B6[B6]
+        B7{B7}
+        B8[/B8/]
+        B9[B9]
+        B10{B10}
+        B11[B11]
+        B12[B12]
+    end
+
+    subgraph Installation_and_Setup
+        C1[C1]
+        C2{C2}
+        C3[C3]
+        C4[C4]
+        C5[C5]
+        C6{C6}
+        C7[C7]
+        C8[C8]
+        C9[C9]
+        C10[[C10]]
+        C11{C11}
+        C12[C12]
+        C13[/C13/]
+        C14[C14]
+    end
+
+    A0 --> A1
+    A1 --> A2
+    A2 --> A3
+    A3 -- Yes --> A4
+    A3 -- No --> A100
+    A4 --> A5
+    A5 --> A6
+    A6 -- Yes --> A7
+    A6 -- No --> A100
+    A7 --> A8
+    A8 --> B1
+    B1 --> DB1
+    DB1 --> B2
+    B2 --> DB3
+    B2 --> B3
+    B3 -- Valid --> B5
+    B3 -- Invalid --> A100
+    B5 -- Yes --> B4
+    B5 -- No --> B6
+    B4 -- Success --> B6
+    B4 -- Failure --> A100
+    B6 --> B7
+    B7 -- Available --> B8
+    B7 -- Unavailable --> A100
+    B8 --> B12
+    B12 --> B9
+    B9 --> B10
+    B10 -- Passed --> B11
+    B10 -- Failed --> A100
+    B11 --> DB2
+    B11 --> C1
+    C1 --> C2
+    C2 -- Yes --> C4
+    C2 -- No --> C3
+    C3 --> DB2
+    C3 --> C2
+    C4 --> C5
+    C5 --> C6
+    C6 -- Granted --> C7
+    C6 -- Denied --> A100
+    C7 --> C8
+    C8 --> C9
+    C9 --> C10
+    C10 --> C11
+    C11 -- Clean --> C12
+    C11 -- Threat detected --> A100
+    C12 --> C13
+    C13 --> C14
+    C14 -- User launches app --> A99
+    C14 -- User exits --> A99

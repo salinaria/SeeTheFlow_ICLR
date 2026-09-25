@@ -1,0 +1,82 @@
+graph RL
+    N0([start])
+    N1[(Return Processing)]
+    N2[[Brand Licensing]]
+    N3[Packaging]
+    N4(Ready_to_Wear Collection Launch)
+    N5[Haute Couture Creation]
+    N6[Trend Research]
+    N7[(Product Photography)]
+    N8[(Seasonal Collection Planning)]
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    subgraph Custom Apparel Design
+        nest0_0([Wholesale Distribution])
+        nest0_1([Distribution])
+        nest0_2[Fabric Innovation]
+        nest0_3[(Inventory Management)]
+    end
+    subgraph Styling
+        nest1_0([Material Sourcing])
+        nest1_1[(Garment Fitting Session)]
+        nest1_2[/Retail Store Merchandising/]
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 -.-> |yes| N5
+    N5 --> N6
+    N6 -.-> N7
+    N7 --> N8
+    nest0_0 -.-> nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 -.-> nest0_3
+    N5 --> nest0_0
+    nest0_3 -.-> N7
+    nest1_0 -.-> nest1_1
+    nest1_1 --> nest1_2
+    N3 --> nest1_0
+    nest1_2 -.-> |yes| N8
+    N1 -.-> S0
+    S0 --> |yes| N3
+    S0 -.-> N4
+    S0 -.-> N5
+    N5 --> S1
+    S1 --> N8
+    S1 --> N7
+    N0 --> M0
+    N1 --> |no| M0
+    M0 -.-> N3
+    style S0 fill:#E8EAF6,stroke:#7986CB
+    style S1 fill:#D0E0F8,stroke:#4285F4
+    style M0 fill:#FFF8E1,stroke:#FFD54F
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#4285F4,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#4285F4,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#4285F4,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#4285F4,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#4285F4,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#7986CB,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#4285F4,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#4285F4,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#FFD54F,stroke-width:2px,fill:none;

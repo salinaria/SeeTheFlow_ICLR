@@ -1,0 +1,97 @@
+flowchart TD
+    A([Customer arrives at return counter])
+    B([ ])
+    C[Welcome customer and request item]
+    D[/Receive item and receipt/]
+    E{Receipt provided?}
+    F[Search transaction by card or ID]
+    G{Transaction found?}
+    H[Explain policy and decline return]
+    I[Verify return window eligibility]
+    J{Within return period?}
+    K[Inspect item condition]
+    L{Item damaged or used?}
+    M[Check warranty coverage]
+    N{Under manufacturer warranty?}
+    O[Create return request in system]
+    P[(Sales Database)]
+    Q[(Inventory Database)]
+    R[Update inventory status]
+    S[Calculate refund amount]
+    T{Original payment method available?}
+    U[Process refund to original method]
+    V[Offer store credit alternative]
+    W{Customer accepts store credit?}
+    X[Issue store credit voucher]
+    Y[/Print refund receipt/]
+    Z[Ask customer to sign confirmation]
+    AA[/Capture customer signature/]
+    AB[Place item in returns bin]
+    AC[[Quality inspection subroutine]]
+    AD[[Fraud check procedure]]
+    AE{Fraud risk detected?}
+    AF[Escalate to supervisor]
+    AG[Supervisor reviews case]
+    AH{Supervisor approval?}
+    AI[Notify customer of rejection]
+    AJ[Close return case in system]
+    AK[(Refund Transactions DB)]
+    AL[Send confirmation email]
+    AM[/Collect customer email address/]
+    AN{Email provided?}
+    AO[Archive transaction documents]
+    AP([Return completed successfully])
+    AQ([Return declined and case closed])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> I
+    E -- No --> F
+    F --> G
+    G -- Found --> I
+    G -- Not found --> H
+    H --> AQ
+    I --> J
+    J -- Eligible --> K
+    J -- Expired --> H
+    K --> L
+    L -- No --> O
+    L -- Yes --> M
+    M --> N
+    N -- Covered --> O
+    N -- Not covered --> H
+    O --> P
+    O --> AD
+    AD --> AE
+    AE -- Yes --> AF
+    AE -- No --> S
+    AF --> AG
+    AG --> AH
+    AH -- Approved --> S
+    AH -- Rejected --> AI
+    AI --> AQ
+    S --> T
+    T -- Yes --> U
+    T -- No --> V
+    U --> AK
+    V --> W
+    W -- Accept --> X
+    W -- Decline --> AQ
+    X --> AK
+    U --> Y
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA --> R
+    R --> Q
+    R --> AB
+    AB --> AC
+    AC --> AJ
+    AJ --> AN
+    AN -- Yes --> AM
+    AN -- No --> AO
+    AM --> AL
+    AL --> AO
+    AO --> AP

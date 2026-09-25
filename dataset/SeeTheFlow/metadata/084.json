@@ -1,0 +1,72 @@
+{
+  "index": 84,
+  "context": "Coffee break",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Coffee Break])\nB[Feel need for coffee]\nC{Is it break time?}\nD[/Check schedule/]\nE[Request short break from manager]\nF{Approval granted?}\nG[Walk to kitchen area]\nH[Review available options]\nI{Coffee available?}\nJ[/Select preferred beverage/]\nK[[Prepare coffee machine]]\nL[Add water and coffee grounds]\nM[Wait for brewing cycle to complete]\nN{Add milk or sugar?}\nO[/Customize drink/]\nP[Enjoy coffee and relax briefly]\nQ[(Supplies Inventory)]\nR[Dispose of waste and clean area]\nS([Return to work])\nT([ ])\n\nA --> B\nB -- Assess timing --> C\nC -- Yes --> G\nC -- No --> D\nD --> E\nE --> F\nF -- Approved --> G\nF -- Denied --> T\nT --> S\nG -- Arrive --> H\nH --> I\nI -- Yes --> J\nI -- No --> Q\nQ --> E\nJ -- Start prep --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> P\nO --> P\nP -- Finish drink --> R\nR --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Coffee Break])\nEnd([End Break])\nEmpty([ ])\nBeansDB[(Coffee Beans Inventory)]\n\nStart --> TriggerCheck\nTriggerCheck{Feeling tired or scheduled break?}\nTriggerCheck -- Yes --> ChooseDrink\nTriggerCheck -- No --> End\n\nsubgraph Preparation Phase\n    ChooseDrink[/Select preferred coffee type/]\n    CheckSupplies[Verify water and beans availability]\n    SuppliesOK{Supplies sufficient?}\n    RefillWater[Refill water tank]\n    RefillBeans[Add coffee beans]\n    GrindBeans[[Grind coffee beans]]\nend\n\nChooseDrink --> CheckSupplies\nCheckSupplies --> SuppliesOK\nSuppliesOK -- No water --> RefillWater\nSuppliesOK -- No beans --> RefillBeans\nRefillWater --> CheckSupplies\nRefillBeans --> CheckSupplies\nSuppliesOK -- All good --> GrindBeans\nRefillBeans --> BeansDB\nBeansDB --> GrindBeans\n\nsubgraph Brewing Process\n    HeatWater[Heat water to optimal temperature]\n    BrewCoffee[[Brew coffee]]\n    PourCup[/Pour coffee into cup/]\n    QualityCheck{Taste acceptable?}\n    AdjustSettings[Adjust strength or sugar]\nend\n\nGrindBeans --> HeatWater\nHeatWater --> BrewCoffee\nBrewCoffee --> PourCup\nPourCup --> QualityCheck\nQualityCheck -- No --> AdjustSettings\nAdjustSettings --> BrewCoffee\nQualityCheck -- Yes --> EnjoyMoment\n\nsubgraph Break Experience\n    EnjoyMoment[Enjoy the coffee aroma and flavor]\n    RelaxMind[Take a short mental pause]\n    Socialize{Colleagues nearby?}\n    ChatColleagues[Engage in light conversation]\n    ReturnWork[Prepare to return to work]\nend\n\nEnjoyMoment --> RelaxMind\nRelaxMind --> Socialize\nSocialize -- Yes --> ChatColleagues\nSocialize -- No --> ReturnWork\nChatColleagues --> ReturnWork\nReturnWork --> Empty\nEmpty --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start Coffee Break])\n    DecideNeed[Feeling the need for a short coffee break]\n    CheckSchedule[Review calendar and workload]\n    IsTimeAvailable{Is there enough time available?}\n    NotifyTeam[/Notify nearby colleagues about temporary absence/]\n    WalkToKitchen[Go to office kitchen]\n    CheckMachineStatus[[Prepare Beverage Machine]]\n    MachineWorking{Is the coffee machine operational?}\n    FillWater[Refill water tank]\n    RefillBeans[Refill coffee beans]\n    PowerOnMachine[Power on machine]\n    HeatUp[Machine heating cycle]\n    SelectBeverage[/Select beverage option/]\n    ChooseType{Coffee or tea?}\n    BrewCoffee[Start coffee brewing cycle]\n    PrepareTea[Steep tea bag in hot water]\n    DispenseCup[Place cup and dispense drink]\n    AddCondiments[Add sugar or milk]\n    NeedSnack{Add a snack?}\n    SelectSnack[/Choose snack item/]\n    CheckPaymentMethod[Verify payment method]\n    PaymentRequired{Is payment required?}\n    ProcessPayment[Process payment]\n    PaymentSystem[(Payment Database)]\n    RecordTransaction[Log transaction record]\n    TakeBreakArea[Move to break area]\n    EnjoyBeverage[Enjoy drink and relax briefly]\n    CleanUpDecision{Is cleanup required?}\n    DisposeWaste[Dispose of trash]\n    WashCup[Wash or rinse cup]\n    ReturnToWork[Return to workstation]\n    LogBreak[/Record break time in system/]\n    End([End Coffee Break])\n    Empty([ ])\n\n    Start --> DecideNeed\n    DecideNeed --> CheckSchedule\n    CheckSchedule --> IsTimeAvailable\n    IsTimeAvailable -- No --> Empty\n    IsTimeAvailable -- Yes --> NotifyTeam\n    NotifyTeam --> WalkToKitchen\n    WalkToKitchen --> CheckMachineStatus\n    CheckMachineStatus --> MachineWorking\n    MachineWorking -- No --> FillWater\n    FillWater --> RefillBeans\n    RefillBeans --> PowerOnMachine\n    PowerOnMachine --> HeatUp\n    HeatUp --> SelectBeverage\n    MachineWorking -- Yes --> SelectBeverage\n    SelectBeverage --> ChooseType\n    ChooseType -- Coffee --> BrewCoffee\n    ChooseType -- Tea --> PrepareTea\n    BrewCoffee --> DispenseCup\n    PrepareTea --> DispenseCup\n    DispenseCup --> AddCondiments\n    AddCondiments --> NeedSnack\n    NeedSnack -- Yes --> SelectSnack\n    NeedSnack -- No --> CheckPaymentMethod\n    SelectSnack --> CheckPaymentMethod\n    CheckPaymentMethod --> PaymentRequired\n    PaymentRequired -- Yes --> ProcessPayment\n    PaymentRequired -- No --> TakeBreakArea\n    ProcessPayment --> PaymentSystem\n    PaymentSystem --> RecordTransaction\n    RecordTransaction --> TakeBreakArea\n    TakeBreakArea --> EnjoyBeverage\n    EnjoyBeverage --> CleanUpDecision\n    CleanUpDecision -- Yes --> DisposeWaste\n    DisposeWaste --> WashCup\n    WashCup --> ReturnToWork\n    CleanUpDecision -- No --> ReturnToWork\n    ReturnToWork --> LogBreak\n    LogBreak --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 38,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Coffee Break Triggered])\nCalendarCheck[/Check calendar availability/]\nBreakLog[(Break Log Database)]\nEnd([Return to Work])\nEmptyEnd([ ])\n\nStart --> CalendarCheck\nCalendarCheck -- Available --> DecideLocation\nCalendarCheck -- Busy --> RescheduleBreak\nRescheduleBreak[Adjust break timing]\nRescheduleBreak --> End\n\nsubgraph Preparation Phase\nDecideLocation{Workplace or Cafe?}\nSelectSupplies[Gather cup and essentials]\nCheckMachine{Coffee machine available?}\nRefillWater[/Refill water tank/]\nGrindBeans[Grind coffee beans]\nUsePods[Insert coffee pod]\nBoilWater[Heat water]\nPrepareMug[Place mug under dispenser]\nend\n\nsubgraph Brewing Phase\nStartMachine[Start brewing process]\nMonitorBrew[Observe extraction flow]\nBrewReady{Coffee ready?}\nPourCoffee[Pour coffee into cup]\nAddExtras{Add milk or sugar?}\nAddMilk[Add milk]\nAddSugar[Add sugar]\nStirCoffee[Stir the coffee]\nend\n\nsubgraph Break Experience\nChooseSpot[Select comfortable spot]\nEnjoyCoffee[Drink and relax]\nSocialize{Colleagues nearby?}\nChatPeers[Engage in conversation]\nQuietTime[Enjoy quiet moment]\nCheckTime{Break time over?}\nCleanUp[Dispose waste and rinse cup]\nLogBreak[[Record break details]]\nend\n\nDecideLocation -- Workplace --> SelectSupplies\nDecideLocation -- Cafe --> OrderCoffee\nOrderCoffee[Order coffee from barista]\nOrderCoffee --> WaitOrder\nWaitOrder[Wait for order preparation]\nWaitOrder --> ReceiveOrder\nReceiveOrder[/Receive prepared coffee/]\nReceiveOrder --> ChooseSpot\n\nSelectSupplies --> CheckMachine\nCheckMachine -- No --> RefillWater\nCheckMachine -- Yes --> GrindBeans\nRefillWater --> GrindBeans\nGrindBeans --> BoilWater\nBoilWater --> PrepareMug\nPrepareMug --> StartMachine\nUsePods --> StartMachine\n\nStartMachine --> MonitorBrew\nMonitorBrew --> BrewReady\nBrewReady -- Yes --> PourCoffee\nBrewReady -- No --> MonitorBrew\nPourCoffee --> AddExtras\nAddExtras -- Milk --> AddMilk\nAddExtras -- Sugar --> AddSugar\nAddExtras -- None --> ChooseSpot\nAddMilk --> StirCoffee\nAddSugar --> StirCoffee\nStirCoffee --> ChooseSpot\n\nChooseSpot --> EnjoyCoffee\nEnjoyCoffee --> Socialize\nSocialize -- Yes --> ChatPeers\nSocialize -- No --> QuietTime\nChatPeers --> CheckTime\nQuietTime --> CheckTime\nCheckTime -- No --> EnjoyCoffee\nCheckTime -- Yes --> CleanUp\nCleanUp --> LogBreak\nLogBreak --> BreakLog\nBreakLog --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nS1([Start Coffee Break]) --> D1{Do you need a coffee break?}\nD1 -- No --> E2([ ])\nD1 -- Yes --> A1[Wrap up the current task responsibly]\n\nA1 --> D2{Is there an urgent deadline?}\nD2 -- Yes --> A2[Notify team about short break]\nD2 -- No --> A3[Save all open documents]\n\nA2 --> IO1[/Update status message/]\nIO1 --> DB1[(Task log database)]\nDB1 --> A3\n\nA3 --> IO2[/Backup critical files/]\nIO2 --> DB2[(File storage)]\nDB2 --> A4[Lock workstation securely]\n\nA4 --> A5[Stand up and stretch briefly]\nA5 --> A6[Walk to the kitchen area]\n\nA6 --> D3{Are coffee supplies available?}\nD3 -- No --> A7[Refill water and restock supplies]\nD3 -- Yes --> A8[Select preferred mug]\n\nA7 --> A8\nA8 --> A9[Rinse the mug]\n\nA9 --> D4{Is the mug clean?}\nD4 -- No --> A10[Wash the mug thoroughly]\nD4 -- Yes --> A11[Dry the mug]\n\nA10 --> A11\nA11 --> A12[Prepare brewing setup]\n\nA12 --> SR1[[Operate coffee machine]]\nSR1 --> IO3[/Read machine indicators/]\n\nIO3 --> D5{Machine error detected?}\nD5 -- Yes --> A13[Troubleshoot the issue]\nD5 -- No --> A16[Wait for brewing cycle]\n\nA13 --> D6{Issue resolved?}\nD6 -- Yes --> A16\nD6 -- No --> A14[Switch to alternative method]\n\nA14 --> A15[Prepare instant coffee]\nA15 --> A17[Add sugar or milk as desired]\n\nA16 --> A17\n\nA17 --> IO4[/Collect snacks/]\nIO4 --> D7{Are snacks available?}\n\nD7 -- Yes --> A18[Choose a snack]\nD7 -- No --> A20[Return to desk]\n\nA18 --> A19[Pay for the snack]\nA19 --> IO5[/Process payment/]\nIO5 --> DB3[(Expense records)]\nDB3 --> A20\n\nA20 --> A21[Sit down comfortably]\nA21 --> A22[Enjoy coffee mindfully]\n\nA22 --> D8{Is there an interruption?}\nD8 -- Yes --> A23[Address the interruption briefly]\nD8 -- No --> A25[Dispose of waste properly]\n\nA23 --> A24[Resume the break calmly]\nA24 --> A25\n\nA25 --> A26[Clean the workspace]\nA26 --> E1([End Coffee Break])",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 52,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Coffee Break])\nTrigger[/Break notification received/]\nCalendarDB[(Calendar System)]\nEnergyDB[(Energy Log Database)]\nEnd([End Coffee Break])\nAbort([ ])\nResumeWork([Resume Work])\n\nStart --> Trigger\nTrigger --> CalendarDB\nCalendarDB -->|Break scheduled| CheckAvailability\nCalendarDB -->|No break planned| Abort\n\nCheckAvailability{Is workload manageable?}\nCheckAvailability -->|Yes| PrepareToPause\nCheckAvailability -->|No| PostponeDecision\nPostponeDecision[Delay break by 15 minutes]\nPostponeDecision --> ResumeWork\n\nPrepareToPause[Wrap up current task responsibly]\nPrepareToPause --> SaveProgress\nSaveProgress[[Save Work Session]]\nSaveProgress --> NotifyTeam\nNotifyTeam[/Set status to Away/]\nNotifyTeam --> EnergyCheck\n\nEnergyCheck{Feeling low energy?}\nEnergyCheck -->|Yes| StrongCoffeeOption\nEnergyCheck -->|No| StandardCoffeeOption\n\nStrongCoffeeOption[Select strong brew]\nStandardCoffeeOption[Select regular brew]\n\nStrongCoffeeOption --> GoToKitchen\nStandardCoffeeOption --> GoToKitchen\n\nGoToKitchen[Walk to kitchen area]\nGoToKitchen --> CleanCupCheck\n\nsubgraph Preparation Phase\n    CleanCupCheck{Is cup clean?}\n    CleanCupCheck -->|No| WashCup\n    CleanCupCheck -->|Yes| FillWater\n\n    WashCup[Wash the cup thoroughly]\n    WashCup --> FillWater\n\n    FillWater[/Fill kettle with water/]\n    FillWater --> BoilWater\n\n    BoilWater[Turn on kettle]\n    BoilWater --> WaitBoil\n\n    WaitBoil[[Wait until water boils]]\n    WaitBoil --> SelectCoffee\n\n    SelectCoffee{Grounds or capsule?}\n    SelectCoffee -->|Grounds| AddGrounds\n    SelectCoffee -->|Capsule| InsertCapsule\n\n    AddGrounds[Measure coffee grounds]\n    AddGrounds --> BrewCoffee\n\n    InsertCapsule[Insert coffee capsule]\n    InsertCapsule --> BrewCoffee\n\n    BrewCoffee[[Brew coffee]]\nend\n\nBrewCoffee --> PourCoffee\nPourCoffee[/Pour coffee into cup/]\nPourCoffee --> AddExtras\n\nsubgraph Customization Phase\n    AddExtras{Add milk or sugar?}\n    AddExtras -->|Milk| AddMilk\n    AddExtras -->|Sugar| AddSugar\n    AddExtras -->|No extras| StirCoffee\n\n    AddMilk[Pour milk]\n    AddMilk --> StirCoffee\n\n    AddSugar[Add sugar]\n    AddSugar --> StirCoffee\n\n    StirCoffee[Stir the coffee]\nend\n\nStirCoffee --> ChooseSpot\n\nsubgraph Break Experience\n    ChooseSpot{Where to enjoy coffee?}\n    ChooseSpot -->|Desk| SitDesk\n    ChooseSpot -->|Lounge| SitLounge\n    ChooseSpot -->|Outdoor| SitOutdoor\n\n    SitDesk[Return to desk calmly]\n    SitLounge[Go to lounge area]\n    SitOutdoor[Step outside for fresh air]\n\n    SitDesk --> RelaxMoment\n    SitLounge --> RelaxMoment\n    SitOutdoor --> RelaxMoment\n\n    RelaxMoment[[Enjoy coffee mindfully]]\n    RelaxMoment --> Reflect\n\n    Reflect[Reflect on current priorities]\n    Reflect --> SocialCheck\n\n    SocialCheck{Colleague nearby?}\n    SocialCheck -->|Yes| SmallTalk\n    SocialCheck -->|No| QuietTime\n\n    SmallTalk[Engage in light conversation]\n    SmallTalk --> FinishDrink\n\n    QuietTime[Enjoy quiet personal time]\n    QuietTime --> FinishDrink\n\n    FinishDrink[Finish the coffee]\nend\n\nFinishDrink --> DisposeWaste\nDisposeWaste[/Dispose grounds or capsule/]\nDisposeWaste --> CleanArea\nCleanArea[Clean preparation area]\nCleanArea --> LogEnergy\n\nLogEnergy[/Record refreshed feeling/]\nLogEnergy --> EnergyDB\nEnergyDB -->|Entry stored| ResumeWork\nResumeWork --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 51,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

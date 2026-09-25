@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Barbecue Party Idea Confirmed])
+EmptyStart([ ])
+End([Event Closed Successfully])
+BudgetDB[(Budget Records)]
+GuestDB[(Guest List Database)]
+WeatherAPI[(Weather Service API)]
+
+Start --> EmptyStart
+EmptyStart --> CheckBudget
+CheckBudget -->|Load| BudgetDB
+BudgetDB --> ApproveBudget
+ApproveBudget -->|Approved| PlanTheme
+ApproveBudget -->|Insufficient| ReviseBudget
+ReviseBudget --> BudgetDB
+PlanTheme --> GuestListDraft
+
+subgraph Planning Phase
+CheckBudget[Review available budget and constraints]
+ApproveBudget{Is budget sufficient?}
+ReviseBudget[Adjust allocations and sponsorship]
+PlanTheme[Define barbecue theme and style]
+GuestListDraft[Create preliminary guest list]
+SelectDate[Choose suitable date and time]
+CheckWeather[[Check weather forecast service]]
+BookVenue[Reserve backyard or external venue]
+SendInvites[/Send digital invitations/]
+TrackRSVP[/Collect RSVP responses/]
+ConfirmHeadcount[Finalize expected attendance number]
+end
+
+GuestListDraft --> GuestDB
+GuestDB --> SelectDate
+SelectDate --> CheckWeather
+CheckWeather --> WeatherAPI
+WeatherAPI -->|Forecast received| WeatherDecision
+WeatherDecision{Is weather favorable?}
+WeatherDecision -->|Yes| BookVenue
+WeatherDecision -->|No| SelectDate
+BookVenue --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP -->|Responses updated| ConfirmHeadcount
+
+subgraph Preparation Phase
+PlanMenu[Design food and beverage menu]
+CheckDietary{Any dietary restrictions?}
+AdjustMenu[Adapt menu for dietary needs]
+CreateShoppingList[Generate detailed shopping list]
+PurchaseSupplies[Buy food, drinks, and disposables]
+RentEquipment[Arrange grill and seating rentals]
+SetupMusic[[Prepare music playlist]]
+PrepareDecorations[Organize themed decorations]
+FoodPrep[Marinate meat and prep ingredients]
+SafetyCheck[Inspect grill and fire safety tools]
+end
+
+ConfirmHeadcount --> PlanMenu
+PlanMenu --> CheckDietary
+CheckDietary -->|Yes| AdjustMenu
+CheckDietary -->|No| CreateShoppingList
+AdjustMenu --> CreateShoppingList
+CreateShoppingList --> PurchaseSupplies
+PurchaseSupplies -->|Items secured| RentEquipment
+RentEquipment --> SetupMusic
+SetupMusic --> PrepareDecorations
+PrepareDecorations --> FoodPrep
+FoodPrep --> SafetyCheck
+
+subgraph Event Execution
+SetupArea[Arrange seating and serving stations]
+StartGrill[Ignite grill and stabilize heat]
+WelcomeGuests[Welcome guests upon arrival]
+ServeFood[Serve freshly grilled food]
+ManageDrinks[Monitor beverage station]
+Entertainment[Run games and music activities]
+MonitorSafety{Any safety incidents?}
+ResolveIssue[Handle incident or first aid]
+DessertService[Present desserts and coffee]
+ThankGuests[Express appreciation to attendees]
+end
+
+SafetyCheck -->|Cleared| SetupArea
+SetupArea --> StartGrill
+StartGrill --> WelcomeGuests
+WelcomeGuests --> ServeFood
+ServeFood --> ManageDrinks
+ManageDrinks --> Entertainment
+Entertainment --> MonitorSafety
+MonitorSafety -->|Yes| ResolveIssue
+MonitorSafety -->|No| DessertService
+ResolveIssue --> DessertService
+DessertService --> ThankGuests
+
+subgraph Post Event
+CleanUp[Clean grill and dispose waste responsibly]
+FeedbackRequest[/Request guest feedback/]
+RecordExpenses[Log actual expenses]
+UpdateBudget[Update budget records]
+StoreEquipment[Store reusable equipment properly]
+end
+
+ThankGuests --> CleanUp
+CleanUp --> FeedbackRequest
+FeedbackRequest --> RecordExpenses
+RecordExpenses --> UpdateBudget
+UpdateBudget -->|Save| BudgetDB
+CleanUp --> StoreEquipment
+StoreEquipment --> End

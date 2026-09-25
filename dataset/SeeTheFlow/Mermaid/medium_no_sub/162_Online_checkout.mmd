@@ -1,0 +1,73 @@
+flowchart TD
+    A([Start Checkout])
+    B[/Customer initiates checkout/]
+    C[Display checkout page]
+    D{User logged in?}
+    E[Prompt user to log in]
+    F[Continue as guest]
+    G[/Capture billing information/]
+    H[/Capture shipping information/]
+    I{Shipping same as billing?}
+    J[Copy billing to shipping]
+    K[Enter separate shipping address]
+    L[(Customer Database)]
+    M[Validate address format]
+    N{Address valid?}
+    O[Show address error message]
+    P[Select shipping method]
+    Q[(Shipping Rates Database)]
+    R[Calculate shipping cost]
+    S[Apply promo code]
+    T{Promo code valid?}
+    U[Apply discount to order]
+    V[Display invalid promo message]
+    W[Review order summary]
+    X{Confirm order details?}
+    Y[[Process payment]]
+    Z[(Payment Gateway)]
+    AA{Payment authorized?}
+    BB[Display payment failure]
+    CC[Generate order record]
+    DD[(Orders Database)]
+    EE[/Send confirmation email/]
+    FF([Order Completed])
+    GG([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> G
+    D -- No --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I -- Yes --> J
+    I -- No --> K
+    J --> L
+    K --> L
+    L --> M
+    M --> N
+    N -- No --> O
+    N -- Yes --> P
+    O --> H
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T -- Valid --> U
+    T -- Invalid --> V
+    U --> W
+    V --> W
+    W --> X
+    X -- No --> C
+    X -- Yes --> Y
+    Y --> Z
+    Z --> AA
+    AA -- No --> BB
+    AA -- Yes --> CC
+    BB --> Y
+    CC --> DD
+    DD --> EE
+    EE --> FF
+    FF --> GG

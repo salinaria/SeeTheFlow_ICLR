@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+WeatherDB[(WeatherDB)]
+PlantDB[(PlantDB)]
+
+Start --> Pause
+Pause --> AssessGoal
+WeatherDB --> CheckWeather
+PlantDB --> ChoosePlants
+
+AssessGoal[AssessGoal]
+AssessGoal -->|e| EvaluateSpace
+EvaluateSpace[EvaluateSpace]
+EvaluateSpace --> CheckSunlight
+CheckSunlight[CheckSunlight]
+CheckSunlight -->|e| TestSoil
+TestSoil[/TestSoil/]
+TestSoil --> SoilResults
+SoilResults[(SoilResults)]
+SoilResults --> AnalyzeSoil
+AnalyzeSoil[AnalyzeSoil]
+AnalyzeSoil -->|e| ImproveSoil
+AnalyzeSoil -->|e| PlanLayout
+
+subgraph Planning Phase
+PlanLayout[PlanLayout]
+PlanLayout --> ChoosePlants
+ChoosePlants[ChoosePlants]
+ChoosePlants -->|e| CheckWeather
+CheckWeather{CheckWeather}
+CheckWeather -->|e| DelayPlanting
+CheckWeather -->|e| CreateSchedule
+DelayPlanting[DelayPlanting]
+DelayPlanting --> CreateSchedule
+CreateSchedule[CreateSchedule]
+CreateSchedule --> GatherTools
+GatherTools[GatherTools]
+GatherTools --> BuySupplies
+BuySupplies[/BuySupplies/]
+BuySupplies --> StoreInventory
+StoreInventory[(StoreInventory)]
+end
+
+subgraph Soil Preparation
+ImproveSoil[ImproveSoil]
+ImproveSoil --> TillSoil
+TillSoil[TillSoil]
+TillSoil --> LevelGround
+LevelGround[LevelGround]
+LevelGround --> MarkBeds
+MarkBeds[MarkBeds]
+MarkBeds --> InstallIrrigation
+InstallIrrigation[[InstallIrrigation]]
+InstallIrrigation --> TestIrrigation
+TestIrrigation{TestIrrigation}
+TestIrrigation -->|e| FixIrrigation
+TestIrrigation -->|e| ReadyToPlant
+FixIrrigation[FixIrrigation]
+FixIrrigation --> TestIrrigation
+ReadyToPlant[ReadyToPlant]
+end
+
+subgraph Planting and Maintenance
+ReadyToPlant --> PlantSeeds
+PlantSeeds[PlantSeeds]
+PlantSeeds --> WaterPlants
+WaterPlants[WaterPlants]
+WaterPlants --> MulchBeds
+MulchBeds[MulchBeds]
+MulchBeds --> MonitorGrowth
+MonitorGrowth[MonitorGrowth]
+MonitorGrowth --> PestCheck
+PestCheck{PestCheck}
+PestCheck -->|e| TreatPests
+PestCheck -->|e| Fertilize
+TreatPests[[TreatPests]]
+TreatPests --> Fertilize
+Fertilize[Fertilize]
+Fertilize --> PrunePlants
+PrunePlants[PrunePlants]
+PrunePlants --> HarvestCheck
+HarvestCheck{HarvestCheck}
+HarvestCheck -->|e| MonitorGrowth
+HarvestCheck -->|e| Harvest
+Harvest[/Harvest/]
+Harvest --> StoreProduce
+StoreProduce[(StoreProduce)]
+StoreProduce --> Cleanup
+Cleanup[Cleanup]
+Cleanup --> End
+end

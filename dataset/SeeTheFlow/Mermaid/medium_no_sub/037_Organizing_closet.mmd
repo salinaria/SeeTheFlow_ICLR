@@ -1,0 +1,68 @@
+flowchart TD
+    Start([Start Organizing Project])
+    Empty1([ ])
+    AssessSpace[Evaluate available closet space and constraints]
+    InventoryData[/Capture list of all clothing and accessories/]
+    CurrentInventoryDB[(Current Inventory)]
+    Empty2([ ])
+    SortByCategory[Group items by type and usage]
+    KeepDecision{Is the item worth keeping?}
+    DonateSell[Route items to donation or resale process]
+    RepairClean[Clean or repair selected items]
+    DiscardItems[Dispose of unusable items responsibly]
+    StoragePlanDoc[/Draft storage layout plan/]
+    DefineZones[Define zones for clothing categories]
+    AllocateShelves[Assign shelves and hanging areas]
+    InstallOrganizers[Install bins, dividers, and hooks]
+    OrganizerInventoryDB[(Organizer Assets)]
+    Empty3([ ])
+    ArrangeByFrequency[Place frequently used items at eye level]
+    FoldHangProcess[[Standard folding and hanging procedure]]
+    LabelSections[Create clear section labels]
+    LabelPrinterIO[/Print physical labels/]
+    QualityCheckDecision{Does the layout support easy access?}
+    ReorganizeAdjust[Adjust layout based on accessibility review]
+    MaintenanceSchedule[Create recurring maintenance routine]
+    CalendarDB[(Maintenance Calendar)]
+    SeasonalReview[Conduct seasonal wardrobe review]
+    TriggerSeasonDecision{Is season changing?}
+    RotateItems[Rotate seasonal items]
+    UpdateInventoryDB[(Updated Inventory)]
+    BackupDataSubroutine[[Backup inventory records]] 
+    EndEmpty([ ])
+    End([Organized Closet Achieved])
+
+    Start --> Empty1
+    Empty1 --> AssessSpace
+    AssessSpace -- Space assessed --> InventoryData
+    InventoryData --> CurrentInventoryDB
+    CurrentInventoryDB -- Data stored --> Empty2
+    Empty2 --> SortByCategory
+    SortByCategory --> KeepDecision
+    KeepDecision -- Yes --> RepairClean
+    KeepDecision -- No --> DonateSell
+    DonateSell --> DiscardItems
+    RepairClean --> StoragePlanDoc
+    DiscardItems --> StoragePlanDoc
+    StoragePlanDoc -- Plan approved --> DefineZones
+    DefineZones --> AllocateShelves
+    AllocateShelves --> InstallOrganizers
+    InstallOrganizers --> OrganizerInventoryDB
+    OrganizerInventoryDB -- Assets logged --> Empty3
+    Empty3 --> ArrangeByFrequency
+    ArrangeByFrequency --> FoldHangProcess
+    FoldHangProcess -- Items prepared --> LabelSections
+    LabelSections --> LabelPrinterIO
+    LabelPrinterIO -- Labels printed --> QualityCheckDecision
+    QualityCheckDecision -- No --> ReorganizeAdjust
+    ReorganizeAdjust --> ArrangeByFrequency
+    QualityCheckDecision -- Yes --> MaintenanceSchedule
+    MaintenanceSchedule --> CalendarDB
+    CalendarDB -- Reminder set --> SeasonalReview
+    SeasonalReview --> TriggerSeasonDecision
+    TriggerSeasonDecision -- Yes --> RotateItems
+    TriggerSeasonDecision -- No --> EndEmpty
+    RotateItems --> UpdateInventoryDB
+    UpdateInventoryDB --> BackupDataSubroutine
+    BackupDataSubroutine -- Backup complete --> EndEmpty
+    EndEmpty --> End

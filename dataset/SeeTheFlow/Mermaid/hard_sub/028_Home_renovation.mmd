@@ -1,0 +1,124 @@
+flowchart TD
+    Start([Home Renovation Request Received])
+    InitialInquiry[Capture initial client inquiry]
+    Empty1([ ])
+    DefineVision[Define renovation vision and success criteria]
+    NeedsList[/Document space needs and preferences/]
+    FeasibilityCheck[Conduct preliminary feasibility assessment]
+    DecisionScope{Is renovation scope realistic?}
+    EndNo([Project Closed Without Action])
+    ProceedApproval[Approve project initiation]
+    BudgetDB[(Budget Database)]
+    CostEstimate[Prepare detailed cost estimate]
+    BudgetDecision{Does estimate fit budget?}
+    Financing[/Secure financing or adjust budget/]
+    FinalReview[Conduct final project evaluation]
+    Empty2([ ])
+    End([Renovation Completed Successfully])
+
+    subgraph Design Phase
+        DesignKickoff[Hold design kickoff meeting with stakeholders]
+        SiteSurvey[Perform site survey and measurements]
+        ConceptDrawings[Develop concept drawings]
+        ClientReview[Client reviews proposed concepts]
+        DesignDecision{Approve design concept?}
+        ReviseDesign[Revise drawings based on feedback]
+        DetailedPlans[Produce detailed construction plans]
+        EngineeringReview[[Engineering validation and compliance check]]
+    end
+
+    subgraph Permits and Approvals
+        PermitResearch[Research local building regulations]
+        PrepareApplications[Prepare permit applications]
+        SubmitPermits[/Submit documents to authorities/]
+        AuthorityReview[Authority reviews submission]
+        PermitDecision{Permit approved?}
+        ReviseSubmission[Revise and resubmit documents]
+        PermitApproval[Receive official permit approval]
+    end
+
+    subgraph Construction Execution
+        ContractorSelection[Select qualified contractor]
+        BidsReceived[/Receive contractor bids/]
+        BidEvaluation[Evaluate bids against criteria]
+        ContractSign[[Sign construction contract]]
+        Mobilization[Site mobilization and setup]
+        Demolition[Perform demolition work]
+        StructuralWork[Complete structural modifications]
+        MEPInstall[Install mechanical, electrical, plumbing systems]
+        Inspections[/Schedule mandatory inspections/]
+        InspectionDecision{Inspection passed?}
+        Rework[Address inspection deficiencies]
+        Finishes[Install finishes and fixtures]
+        QualityCheck[Perform internal quality check]
+        QualityDecision{Meets quality standards?}
+    end
+
+    subgraph Project Closeout
+        PunchList[Create punch list of remaining items]
+        FinalCorrections[Complete final corrections]
+        ClientWalkthrough[Conduct client walkthrough]
+        HandoverDocs[/Provide warranties and manuals/]
+        WarrantySetup[(Warranty Records Database)]
+        ArchiveRecords[Archive project documentation]
+    end
+
+    Start --> InitialInquiry
+    InitialInquiry --> Empty1
+    Empty1 --> DefineVision
+    DefineVision --> NeedsList
+    NeedsList --> FeasibilityCheck
+    FeasibilityCheck --> DecisionScope
+    DecisionScope -- No --> EndNo
+    DecisionScope -- Yes --> ProceedApproval
+    ProceedApproval --> CostEstimate
+    CostEstimate --> BudgetDB
+    BudgetDB --> BudgetDecision
+    BudgetDecision -- No --> Financing
+    Financing --> CostEstimate
+    BudgetDecision -- Yes --> DesignKickoff
+
+    DesignKickoff --> SiteSurvey
+    SiteSurvey --> ConceptDrawings
+    ConceptDrawings --> ClientReview
+    ClientReview --> DesignDecision
+    DesignDecision -- No --> ReviseDesign
+    ReviseDesign --> ConceptDrawings
+    DesignDecision -- Yes --> DetailedPlans
+    DetailedPlans --> EngineeringReview
+    EngineeringReview --> PermitResearch
+
+    PermitResearch --> PrepareApplications
+    PrepareApplications --> SubmitPermits
+    SubmitPermits --> AuthorityReview
+    AuthorityReview --> PermitDecision
+    PermitDecision -- No --> ReviseSubmission
+    ReviseSubmission --> SubmitPermits
+    PermitDecision -- Yes --> PermitApproval
+    PermitApproval --> ContractorSelection
+
+    ContractorSelection --> BidsReceived
+    BidsReceived --> BidEvaluation
+    BidEvaluation --> ContractSign
+    ContractSign --> Mobilization
+    Mobilization --> Demolition
+    Demolition --> StructuralWork
+    StructuralWork --> MEPInstall
+    MEPInstall --> Inspections
+    Inspections --> InspectionDecision
+    InspectionDecision -- No --> Rework
+    Rework --> Inspections
+    InspectionDecision -- Yes --> Finishes
+    Finishes --> QualityCheck
+    QualityCheck --> QualityDecision
+    QualityDecision -- No --> Rework
+    QualityDecision -- Yes --> PunchList
+
+    PunchList --> FinalCorrections
+    FinalCorrections --> ClientWalkthrough
+    ClientWalkthrough --> HandoverDocs
+    HandoverDocs --> WarrantySetup
+    WarrantySetup --> ArchiveRecords
+    ArchiveRecords --> FinalReview
+    FinalReview --> Empty2
+    Empty2 --> End

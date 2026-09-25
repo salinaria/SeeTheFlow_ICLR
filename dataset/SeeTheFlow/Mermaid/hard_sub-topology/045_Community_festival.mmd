@@ -1,0 +1,124 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+SponsorsDB[(SponsorsDB)]
+VendorsDB[(VendorsDB)]
+AttendeesDB[(AttendeesDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> ConceptApproval
+Start -- Idea Proposed --> Transition1
+Transition1 --> ConceptApproval
+
+ConceptApproval{ConceptApproval}
+ConceptApproval -- Yes --> FormCommittee
+ConceptApproval -- No --> ReviseConcept
+ReviseConcept[ReviseConcept]
+ReviseConcept --> ConceptApproval
+
+FormCommittee[FormCommittee]
+FormCommittee --> AssignRoles
+AssignRoles[AssignRoles]
+AssignRoles --> BudgetDraft
+
+subgraph Planning Phase
+BudgetDraft[BudgetDraft]
+BudgetReview{BudgetReview}
+BudgetAdjust[BudgetAdjust]
+VenueResearch[VenueResearch]
+VenueSelect{VenueSelect}
+BookVenue[BookVenue]
+PermitsIdentify[PermitsIdentify]
+PermitsApply[PermitsApply]
+PermitsApproved{PermitsApproved}
+InsuranceArrange[InsuranceArrange]
+ProgramDesign[ProgramDesign]
+GuestInvite[GuestInvite]
+MarketingPlan[MarketingPlan]
+MarketingLaunch[MarketingLaunch]
+SponsorOutreach[SponsorOutreach]
+SponsorConfirm{SponsorConfirm}
+UpdateBudget[UpdateBudget]
+BudgetDraft --> BudgetReview
+BudgetReview -- No --> BudgetAdjust
+BudgetAdjust --> BudgetDraft
+BudgetReview -- Yes --> VenueResearch
+VenueResearch --> VenueSelect
+VenueSelect -- Available --> BookVenue
+VenueSelect -- Not Available --> VenueResearch
+BookVenue --> PermitsIdentify
+PermitsIdentify --> PermitsApply
+PermitsApply --> PermitsApproved
+PermitsApproved -- No --> PermitsApply
+PermitsApproved -- Yes --> InsuranceArrange
+InsuranceArrange --> ProgramDesign
+ProgramDesign --> GuestInvite
+GuestInvite --> MarketingPlan
+MarketingPlan --> MarketingLaunch
+MarketingLaunch --> SponsorOutreach
+SponsorOutreach --> SponsorConfirm
+SponsorConfirm -- Yes --> UpdateBudget
+SponsorConfirm -- No --> SponsorOutreach
+UpdateBudget --> BudgetDB
+end
+
+subgraph Vendor and Logistics
+VendorCall[VendorCall]
+VendorReview{VendorReview}
+VendorApprove[VendorApprove]
+VendorNotify[/VendorNotify/]
+LogisticsPlan[LogisticsPlan]
+EquipmentRent[EquipmentRent]
+SecurityHire[SecurityHire]
+VolunteerRecruit[VolunteerRecruit]
+VolunteerTrain[[VolunteerTrain]]
+VendorCall --> VendorReview
+VendorReview -- Yes --> VendorApprove
+VendorReview -- No --> VendorCall
+VendorApprove --> VendorNotify
+VendorNotify --> VendorsDB
+VendorApprove --> LogisticsPlan
+LogisticsPlan --> EquipmentRent
+EquipmentRent --> SecurityHire
+SecurityHire --> VolunteerRecruit
+VolunteerRecruit --> VolunteerTrain
+end
+
+subgraph Event Day Operations
+SetupSite[SetupSite]
+SoundCheck[SoundCheck]
+RegistrationDesk[/RegistrationDesk/]
+MonitorCrowd[MonitorCrowd]
+ManageProgram[ManageProgram]
+HandleIssues{HandleIssues}
+ResolveIssue[ResolveIssue]
+CollectFeedback[/CollectFeedback/]
+CloseEvent[CloseEvent]
+SetupSite --> SoundCheck
+SoundCheck --> RegistrationDesk
+RegistrationDesk --> AttendeesDB
+RegistrationDesk --> MonitorCrowd
+MonitorCrowd --> ManageProgram
+ManageProgram --> HandleIssues
+HandleIssues -- Yes --> ResolveIssue
+ResolveIssue --> MonitorCrowd
+HandleIssues -- No --> CollectFeedback
+CollectFeedback --> CloseEvent
+end
+
+BookVenue --> SetupSite
+VolunteerTrain --> SetupSite
+UpdateBudget --> SponsorsDB
+CloseEvent --> FinancialReconcile
+CollectFeedback --> FeedbackReview
+
+FinancialReconcile[FinancialReconcile]
+FeedbackReview[FeedbackReview]
+FinancialReconcile --> BudgetDB
+FinancialReconcile --> FeedbackReview
+FeedbackReview --> ReportCreate
+ReportCreate[[ReportCreate]]
+ReportCreate --> End
+CloseEvent --> End

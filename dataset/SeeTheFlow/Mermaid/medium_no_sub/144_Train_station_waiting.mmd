@@ -1,0 +1,68 @@
+flowchart TD
+A([Start Journey]) 
+B[/Check departure time and platform information/]
+C[Review ticket details]
+D{Is ticket already purchased?}
+E[/Buy ticket at counter or machine/]
+F[(Ticketing System Database)]
+G[[Process Payment]]
+H{Payment successful?}
+I[Receive printed or digital ticket]
+J([ ])
+K[Enter station building]
+L[Pass through security check]
+M{Security issue detected?}
+N[Resolve security issue with staff]
+O[Access waiting hall]
+P[Locate platform display board]
+Q[/Monitor real-time train updates/]
+R[(Train Schedule Database)]
+S{Is platform announced?}
+T[Move to assigned platform]
+U{Is train delayed?}
+V[Wait in seating area]
+W[Purchase snacks or drinks]
+X[Listen for boarding announcement]
+Y{Boarding started?}
+Z[Queue near designated coach area]
+AA[[Validate Ticket at Gate]]
+AB{Ticket valid?}
+AC[Board the train]
+AD([End Waiting Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> K
+E --> G
+G --> H
+H -- Success --> F
+H -- Failure --> E
+F --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> O
+N --> O
+O --> P
+P --> Q
+Q -- Retrieve data --> R
+R --> S
+S -- Yes --> T
+S -- No --> Q
+T --> U
+U -- Yes --> V
+U -- No --> X
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> V
+Z --> AA
+AA --> AB
+AB -- Valid --> AC
+AB -- Invalid --> N
+AC --> AD

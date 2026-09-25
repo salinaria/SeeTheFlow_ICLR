@@ -1,0 +1,81 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Start])
+End([End])
+Buffer([Buffer])
+ResultsDB[(ResultsDB)]
+QuestionBank[(QuestionBank)]
+
+Start --> Buffer
+Buffer --> IDCheck
+
+%% Preparation Phase
+subgraph Preparation Phase
+IDCheck[/IDCheck/]
+Eligibility{Eligibility}
+RegisterIssue[RegisterIssue]
+SeatAssign[SeatAssign]
+Instructions[[Instructions]]
+ReadyCheck{ReadyCheck}
+EndPrep([EndPrep])
+end
+
+IDCheck --> Eligibility
+Eligibility -- No --> RegisterIssue
+RegisterIssue --> Eligibility
+Eligibility -- Yes --> SeatAssign
+SeatAssign --> Instructions
+Instructions --> ReadyCheck
+ReadyCheck -- Not ready --> Instructions
+ReadyCheck -- Ready --> EndPrep
+
+%% Exam Execution Phase
+subgraph Exam Execution
+LoadPaper[[LoadPaper]]
+Distribute[Distribute]
+ReadTime[ReadTime]
+Questions[/Questions/]
+TimeCheck{TimeCheck}
+Review[Review]
+Submit{Submit}
+AutoSubmit[AutoSubmit]
+EndExec([EndExec])
+end
+
+EndPrep --> LoadPaper
+LoadPaper -- Fetch questions --> QuestionBank
+LoadPaper --> Distribute
+Distribute --> ReadTime
+ReadTime --> Questions
+Questions --> TimeCheck
+TimeCheck -- Yes --> Questions
+TimeCheck -- No --> Review
+Review --> Submit
+Submit -- Yes --> EndExec
+Submit -- No --> Questions
+TimeCheck -- Time expired --> AutoSubmit
+AutoSubmit --> EndExec
+
+%% Evaluation Phase
+subgraph Evaluation and Closure
+Collect[Collect]
+Grade[[Grade]]
+ScoreCalc[ScoreCalc]
+PassCheck{PassCheck}
+Notify[/Notify/]
+Archive[Archive]
+EndPhase([EndPhase])
+end
+
+EndExec --> Collect
+Collect --> Grade
+Grade --> ScoreCalc
+ScoreCalc --> PassCheck
+PassCheck -- Pass --> Notify
+PassCheck -- Fail --> Notify
+Notify --> ResultsDB
+ResultsDB --> Archive
+Archive --> EndPhase
+
+EndPhase --> End

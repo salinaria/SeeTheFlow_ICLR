@@ -1,0 +1,82 @@
+flowchart TD
+
+Start([Appointment Need Identified])
+End([Visit Closed])
+Void([ ])
+
+PatientDB[(Patient Records Database)]
+ScheduleDB[(Scheduling System)]
+
+Start --> ContactChoice
+
+subgraph Appointment_Request_Phase
+    ContactChoice{Preferred contact method?}
+    CallClinic[/Call clinic desk/]
+    OnlinePortal[/Access online portal/]
+    ProvideInfo[Provide personal and insurance details]
+    CheckPatient[[Verify patient profile]]
+    NewPatient{Existing patient?}
+    CreateProfile[Create new patient record]
+end
+
+subgraph Scheduling_and_Confirmation
+    CheckAvailability[[Check provider availability]]
+    SlotAvailable{Time slot available?}
+    OfferAlternatives[Offer alternative dates]
+    SelectSlot[Select appointment slot]
+    ConfirmAppointment[Send confirmation message]
+    UpdateSchedule[Update calendar system]
+end
+
+subgraph Visit_and_Follow_Up
+    Arrival[Patient arrives at clinic]
+    CheckIn[/Complete check-in form/]
+    VerifyInsurance[[Validate insurance coverage]]
+    CopayDue{Copay required?}
+    CollectCopay[Process copay payment]
+    Consultation[Doctor consultation]
+    TestsRequired{Additional tests needed?}
+    OrderTests[Order diagnostic tests]
+    PrescribeTreatment[Provide prescription and advice]
+    ScheduleFollowUp{Follow-up required?}
+    BookFollowUp[Schedule follow-up visit]
+end
+
+ContactChoice -- Phone --> CallClinic
+ContactChoice -- Online --> OnlinePortal
+CallClinic --> ProvideInfo
+OnlinePortal --> ProvideInfo
+ProvideInfo --> CheckPatient
+CheckPatient --> PatientDB
+CheckPatient --> NewPatient
+NewPatient -- No --> CheckAvailability
+NewPatient -- Yes --> CreateProfile
+CreateProfile --> PatientDB
+CreateProfile --> CheckAvailability
+
+CheckAvailability --> ScheduleDB
+CheckAvailability --> SlotAvailable
+SlotAvailable -- No --> OfferAlternatives
+OfferAlternatives --> SelectSlot
+SlotAvailable -- Yes --> SelectSlot
+SelectSlot --> UpdateSchedule
+UpdateSchedule --> ScheduleDB
+UpdateSchedule --> ConfirmAppointment
+ConfirmAppointment --> Arrival
+
+Arrival --> CheckIn
+CheckIn --> VerifyInsurance
+VerifyInsurance --> CopayDue
+CopayDue -- Yes --> CollectCopay
+CopayDue -- No --> Consultation
+CollectCopay --> Consultation
+Consultation --> TestsRequired
+TestsRequired -- Yes --> OrderTests
+TestsRequired -- No --> PrescribeTreatment
+OrderTests --> PrescribeTreatment
+PrescribeTreatment --> ScheduleFollowUp
+ScheduleFollowUp -- Yes --> BookFollowUp
+ScheduleFollowUp -- No --> End
+BookFollowUp --> End
+
+End --> Void

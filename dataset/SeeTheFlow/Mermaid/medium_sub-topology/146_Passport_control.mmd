@@ -1,0 +1,100 @@
+flowchart TD
+
+%% مستقل nodes outside subgraphs
+START([START])
+ENDAPPROVED([ENDAPPROVED])
+ENDDENIED([ENDDENIED])
+E0([E0])
+CENTRALDB[(CENTRALDB)]
+WATCHLIST[(WATCHLIST)]
+AIRLINE[(AIRLINE)]
+SUPERVISOR[[SUPERVISOR]]
+
+%% -------------------- Primary Inspection --------------------
+subgraph PRIMARY[PRIMARY]
+P1[P1]
+P2[P2]
+P3[/P3/]
+P4[P4]
+P5[P5]
+P6{P6}
+P7[P7]
+P8{P8}
+P9[P9]
+P10{P10}
+end
+
+%% -------------------- Identity & Security Checks --------------------
+subgraph SECURITY[SECURITY]
+S1[[S1]]
+S2[/S2/]
+S3[S3]
+S4{S4}
+S5{S5}
+S6[S6]
+S7[S7]
+S8{S8}
+S9{S9}
+S10[S10]
+end
+
+%% -------------------- Secondary Inspection --------------------
+subgraph SECONDARY[SECONDARY]
+T1[T1]
+T2[T2]
+T3[/T3/]
+T4[T4]
+T5{T5}
+T6[T6]
+T7{T7}
+T8[T8]
+end
+
+%% -------------------- Flow Connections --------------------
+START --> P1
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 --> P5
+P5 --> P6
+P6 -- No --> P7
+P6 -- Yes --> P8
+P7 --> P8
+P8 -- No --> S6
+P8 -- Yes --> P9
+P9 --> P10
+P10 -- Yes --> S6
+P10 -- No --> S2
+
+S2 --> CENTRALDB
+S2 --> WATCHLIST
+S2 --> AIRLINE
+CENTRALDB --> S3
+WATCHLIST --> S5
+AIRLINE --> S3
+S3 --> S4
+S4 -- Match --> S6
+S4 -- Clear --> S8
+S5 -- Alert --> S6
+S5 -- No Alert --> S8
+S8 -- Yes --> S9
+S8 -- No --> S10
+S9 -- No --> S6
+S9 -- Yes --> S10
+S10 --> S7
+S7 --> ENDAPPROVED
+
+S6 --> T1
+T1 --> T2
+T2 --> T3
+T3 --> T4
+T4 --> T5
+T5 -- Yes --> T6
+T5 -- No --> T7
+T6 --> T7
+T7 -- Yes --> SUPERVISOR
+T7 -- No --> T8
+SUPERVISOR --> T8
+T8 -- Approve --> ENDAPPROVED
+T8 -- Refuse --> ENDDENIED
+ENDDENIED --> E0

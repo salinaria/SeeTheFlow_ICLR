@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Community Festival Initiated])
+Vision[/Draft vision and objectives/]
+CoreTeam[Form organizing committee]
+Approval{Is proposal approved by city council?}
+BudgetDB[(Budget Database)]
+SponsorsDB[(Sponsor Database)]
+Transition1([ ])
+ArchiveDB[(Event Archive)]
+End([Festival Closed Successfully])
+
+Start --> Vision
+Vision --> CoreTeam
+CoreTeam --> Approval
+Approval -- Yes --> BudgetDB
+Approval -- No --> Vision
+BudgetDB --> SponsorsDB
+SponsorsDB --> Transition1
+
+subgraph Strategic Planning Phase
+    VenueSearch[Identify and evaluate potential venues]
+    VenueConfirm{Is preferred venue available?}
+    PermitApply[/Submit permit applications/]
+    PermitStatus{Permits approved?}
+    SafetyPlan[Develop comprehensive safety plan]
+    Insurance[[Obtain event insurance policy]]
+    VendorList[(Vendor Database)]
+    VendorSelect[Select food and merchandise vendors]
+    ContractSign[Sign vendor agreements]
+    LogisticsPlan[Coordinate logistics and site layout]
+end
+
+Transition1 --> VenueSearch
+VenueSearch --> VenueConfirm
+VenueConfirm -- Available --> PermitApply
+VenueConfirm -- Not Available --> VenueSearch
+PermitApply --> PermitStatus
+PermitStatus -- Approved --> SafetyPlan
+PermitStatus -- Rejected --> PermitApply
+SafetyPlan --> Insurance
+Insurance --> VendorList
+VendorList --> VendorSelect
+VendorSelect --> ContractSign
+ContractSign --> LogisticsPlan
+
+subgraph Marketing and Community Outreach
+    MarketingPlan[Create integrated marketing strategy]
+    MediaContact[/Contact local media outlets/]
+    SocialLaunch[Launch social media campaign]
+    TicketSetup[[Configure ticketing platform]]
+    SalesCheck{Are ticket sales on target?}
+    PromoBoost[Increase promotional activities]
+end
+
+LogisticsPlan --> MarketingPlan
+MarketingPlan --> MediaContact
+MarketingPlan --> SocialLaunch
+SocialLaunch --> TicketSetup
+TicketSetup --> SalesCheck
+SalesCheck -- No --> PromoBoost
+PromoBoost --> SocialLaunch
+SalesCheck -- Yes --> Transition2([ ])
+
+subgraph Event Day Operations
+    SetupCrew[Set up stages, booths, and signage]
+    TechCheck[[Run sound and lighting checks]]
+    VolunteerBrief[Brief volunteers and staff]
+    GateOpen([ ])
+    CrowdMonitor{Is crowd flow safe?}
+    IncidentReport[/Log incidents in system/]
+    Entertainment[Manage performances and activities]
+    Cleanup[Coordinate post-event cleanup]
+end
+
+Transition2 --> SetupCrew
+SetupCrew --> TechCheck
+TechCheck --> VolunteerBrief
+VolunteerBrief --> GateOpen
+GateOpen --> CrowdMonitor
+CrowdMonitor -- Issue Detected --> IncidentReport
+IncidentReport --> CrowdMonitor
+CrowdMonitor -- Safe --> Entertainment
+Entertainment --> Cleanup
+Cleanup --> ArchiveDB
+ArchiveDB --> End

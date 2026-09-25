@@ -1,0 +1,74 @@
+graph TD
+    N0([Invoice Generation])
+    N1[[Payment Gateway Reconciliation]]
+    N2(Stock Replenishment)
+    N3[(Customer Review)]
+    N4{A or B Testing}
+    N5[Delivery Rescheduling]
+    N6(Gift Card Purchase)
+    N7[(Cross_selling Recommendation)]
+    N8([Subscription Service])
+    M0(( ))
+    M1(( ))
+    subgraph Wishlist Management
+        nest0_0[Supplier Onboarding]
+        nest0_1[[User Account Management]]
+        nest0_2[[Payment]]
+        nest0_3([Package Return])
+    end
+    N0 -.-> N1
+    N1 --> |refunds| N2
+    N2 --> |monitors| N3
+    N3 -.-> |inventories| N4
+    N4 --> N5
+    N5 -.-> |routes| N6
+    N6 -.-> N7
+    N7 -.-> N8
+    nest0_0 --> |tracks| nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 --> nest0_3
+    N2 --> |authenticates| nest0_0
+    nest0_3 --> N1
+    N4 --> M0
+    N3 --> M0
+    M0 --> N6
+    N0 --> M1
+    N3 --> M1
+    N1 --> |sorts| M1
+    M1 --> N7
+    style N0 fill:#D1C4E9,stroke:#7E57C2
+    style N1 fill:#D1C4E9,stroke:#7E57C2
+    style N2 fill:#D1C4E9,stroke:#7E57C2
+    style N3 fill:#D1C4E9,stroke:#7E57C2
+    style N4 fill:#F8BBD0,stroke:#E91E63
+    style N5 fill:#D1C4E9,stroke:#7E57C2
+    style N6 fill:#F8BBD0,stroke:#E91E63
+    style N7 fill:#D1C4E9,stroke:#7E57C2
+    style N8 fill:#F8BBD0,stroke:#E91E63
+    style M0 fill:#FFCDD2,stroke:#F44336
+    style M1 fill:#D1C4E9,stroke:#7E57C2
+    style nest0_0 fill:#D1C4E9,stroke:#7E57C2
+    style nest0_1 fill:#F8BBD0,stroke:#E91E63
+    style nest0_2 fill:#D1C4E9,stroke:#7E57C2
+    style nest0_3 fill:#D1C4E9,stroke:#7E57C2
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#F44336,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#E91E63,stroke-width:2px,fill:none;

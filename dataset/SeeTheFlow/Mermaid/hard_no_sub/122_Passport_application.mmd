@@ -1,0 +1,112 @@
+flowchart TD
+A([Start Passport Application]) 
+B[Access official passport portal]
+C[/Enter personal details/]
+D[Provide full legal name, date of birth, and nationality]
+E{Are mandatory fields complete?}
+F[Display missing information message]
+G[/Upload identity documents/]
+H[Scan and attach birth certificate]
+I{Are documents legible and valid?}
+J[Request clearer copies]
+K[/Capture passport photo/]
+L[Ensure photo meets biometric standards]
+M{Does photo meet requirements?}
+N[Prompt user to retake photo]
+O[Create applicant record]
+P[(Applicant Database)]
+Q[Store application data securely]
+R[[Verify Identity Service]]
+S{Identity verified successfully?}
+T[Flag record for manual review]
+U[[Background Check Process]]
+V[(Security Database)]
+W{Any security concerns found?}
+X[Mark as restricted case]
+Y[/Select application type/]
+Z[Choose standard or expedited processing]
+AA{Expedited selected?}
+AB[Calculate expedited fee]
+AC[Calculate standard fee]
+AD[/Display total fee/]
+AE[/Process online payment/]
+AF{Payment successful?}
+AG[Notify payment failure]
+AH[(Payment Records)]
+AI[Issue payment receipt]
+AJ[[Schedule Appointment Module]]
+AK[/Select appointment date and location/]
+AL{Appointment confirmed?}
+AM[Offer alternative dates]
+AN[Send confirmation email with details]
+AO[Applicant attends biometric appointment]
+AP[/Capture fingerprints and signature/]
+AQ[Update biometric records]
+AR{All checks completed?}
+AS[Approve passport issuance]
+AT[Reject application with reason]
+AU[(Passport Printing System)]
+AV[Print passport booklet]
+AW[/Dispatch passport via courier/]
+AX([End Process])
+AY([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> C
+E -- Yes --> G
+G --> H
+H --> I
+I -- No --> J
+J --> G
+I -- Yes --> K
+K --> L
+L --> M
+M -- No --> N
+N --> K
+M -- Yes --> O
+O --> Q
+Q --> P
+Q --> R
+R -- Verified --> S
+S -- No --> T
+T --> U
+S -- Yes --> U
+U --> V
+U --> W
+W -- Yes --> X
+W -- No --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA -- Yes --> AB
+AA -- No --> AC
+AB --> AD
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- No --> AG
+AG --> AE
+AF -- Yes --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- No --> AM
+AM --> AK
+AL -- Yes --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AT
+AS --> AU
+AU --> AV
+AV --> AW
+AW --> AX
+AT --> AX
+AX --> AY

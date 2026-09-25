@@ -1,0 +1,72 @@
+{
+  "index": 194,
+  "context": "Creating a website",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Project Initiated])\n    B([ ])\n    C[Define project vision and measurable goals]\n    D[Requirements]\n    E[/Gather stakeholder inputs and expectations/]\n    F{Scope approved?}\n    G[Revise requirements document]\n    H[Create sitemap and user journeys]\n    I[Wireframes]\n    J[[Design UI mockups and brand guidelines]]\n    K{Design approved?}\n    L[Refine visual assets]\n    M[Frontend Dev]\n    N[Backend Dev]\n    O[(Project Database)]\n    P[/Integrate APIs and external services/]\n    Q{Testing passed?}\n    R[[Deploy to production environment]]\n    S[/Monitor performance and collect feedback/]\n    T([Website Live])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> D\n    F -- Yes --> H\n    H --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    L --> J\n    K -- Yes --> M\n    M --> N\n    N --> O\n    N --> P\n    P --> Q\n    Q -- Fail --> M\n    Q -- Pass --> R\n    R --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Project idea emerges])\nIntake[/Gather business requirements and goals/]\nApproval{Scope approved?}\nEnd([Website live and monitored])\nAbort([ ])\nHosting[(Hosting Server)]\nRepo[(Source Code Repository)]\n\nStart --> Intake\nIntake --> Approval\nApproval -- No --> Abort\nApproval -- Yes --> Hosting\n\nsubgraph Planning and Strategy\n    Research[Conduct market and user research]\n    Personas[Define target audience personas]\n    Sitemap[Create sitemap structure]\n    Features{Complex features required?}\n    Backlog[[Create prioritized product backlog]]\nend\n\nIntake --> Research\nResearch --> Personas\nPersonas --> Sitemap\nSitemap --> Features\nFeatures -- Yes --> Backlog\nFeatures -- No --> Backlog\n\nsubgraph Design and Content\n    Wireframes[Design wireframes for key pages]\n    UIUX[Create high fidelity UI design]\n    ContentPlan[Develop content strategy]\n    Assets[/Collect media and brand assets/]\n    DesignReview{Design approved?}\nend\n\nBacklog --> Wireframes\nWireframes --> UIUX\nUIUX --> DesignReview\nDesignReview -- Revisions needed --> Wireframes\nDesignReview -- Approved --> ContentPlan\nContentPlan --> Assets\n\nsubgraph Development and Testing\n    SetupEnv[Setup development environment]\n    Frontend[Implement frontend components]\n    Backend[Develop backend services]\n    Database[(Application Database)]\n    Integrations[[Integrate third party services]]\n    Testing{All tests pass?}\nend\n\nAssets --> SetupEnv\nSetupEnv --> Repo\nRepo --> Frontend\nRepo --> Backend\nBackend --> Database\nFrontend --> Integrations\nBackend --> Integrations\nIntegrations --> Testing\nTesting -- No --> Frontend\nTesting -- Yes --> Hosting\n\nHosting --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Project Initiation])\nB[Define website vision and measurable goals]\nC[/Gather stakeholder requirements/]\nD{Are requirements clear and approved?}\nE[Conduct discovery workshops]\nF[Create project scope document]\nG{Scope approved?}\nH[Revise scope and clarify constraints]\nI[Select technology stack]\nJ{Custom build or CMS?}\nK[Configure CMS platform]\nL[Set up custom development environment]\nM[(Project Repository)]\nN[Design information architecture]\nO[Create wireframes for key pages]\nP{Wireframes approved?}\nQ[Refine layouts based on feedback]\nR[Produce high fidelity UI design]\nS[/Collect brand assets and content/]\nT{Design approved?}\nU[Adjust visual elements and branding]\nV[[Develop frontend components]] \nW[[Implement backend logic]]\nX[(Application Database)]\nY[/Integrate APIs and third party services/]\nZ{All features implemented?}\nAA[Perform functional testing]\nAB{Bugs detected?}\nAC[Fix defects and refactor code]\nAD[/Conduct user acceptance testing/]\nAE{Client approval received?}\nAF[Prepare hosting environment]\nAG[Deploy to production server]\nAH{Deployment successful?}\nAI[Rollback and resolve deployment issues]\nAJ[Monitor performance and security]\nAK([Website Live])\nAL([ ])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> C\nD -- Yes --> F\nF --> G\nG -- No --> H\nH --> F\nG -- Yes --> I\nI --> J\nJ -- CMS --> K\nJ -- Custom --> L\nK --> M\nL --> M\nM --> N\nN --> O\nO --> P\nP -- No --> Q\nQ --> O\nP -- Yes --> R\nR --> S\nS --> T\nT -- No --> U\nU --> R\nT -- Yes --> V\nV --> W\nW --> X\nW --> Y\nY --> Z\nZ -- No --> V\nZ -- Yes --> AA\nAA --> AB\nAB -- Yes --> AC\nAC --> AA\nAB -- No --> AD\nAD --> AE\nAE -- No --> V\nAE -- Yes --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AI\nAI --> AG\nAH -- Yes --> AJ\nAJ --> AK\nAK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Project Idea Emerges])\nEnd([Website Live and Maintained])\nVoid([ ])\n\nClientInput[/Collect client requirements and expectations/]\nContentRepo[(Content Repository Database)]\nUserDB[(User Account Database)]\n\nStart --> ClientInput\nStart --> Void\n\nsubgraph Planning and Discovery\nA1[Define business goals and success metrics]\nA2[Identify target audience profiles]\nA3[Conduct competitor research]\nA4[Create feature list]\nA5{Scope approved?}\nA6[Adjust scope and priorities]\nA7[Create project timeline]\nA8[[Stakeholder review meeting]]\nend\n\nClientInput -- Requirements received --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A6\nA6 --> A4\nA5 -- Yes --> A7\nA7 --> A8\n\nsubgraph Design Phase\nB1[Create wireframes for key pages]\nB2[Design visual style and branding]\nB3[Prepare responsive layouts]\nB4{Design approved?}\nB5[Revise design based on feedback]\nB6[[Prototype demonstration]]\nend\n\nA8 -- Approved plan --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B6\nB6 --> B4\nB4 -- No --> B5\nB5 --> B2\nB4 -- Yes --> C1\n\nsubgraph Development Phase\nC1[Set up development environment]\nC2[Implement frontend components]\nC3[Develop backend logic]\nC4[Integrate database connections]\nC5[[API integration module]]\nC6{Build successful?}\nC7[Fix bugs and refactor code]\nend\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> ContentRepo\nC4 --> UserDB\nC3 --> C5\nC5 --> C6\nC6 -- No --> C7\nC7 --> C2\nC6 -- Yes --> D1\n\nsubgraph Testing and Deployment\nD1[Perform functional testing]\nD2[Conduct usability testing with users]\nD3[Optimize performance and SEO]\nD4{All tests passed?}\nD5[Resolve identified issues]\nD6[Deploy to production server]\nD7[/Collect user feedback after launch/]\nend\n\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 -- No --> D5\nD5 --> C2\nD4 -- Yes --> D6\nD6 -- Deployment successful --> End\nD6 --> D7\nD7 -- Continuous improvement --> D1\nEnd --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nStart([Project Initiated])\n\nA1[Define project vision and goals]\nA2[Identify target audience]\nA3[Conduct market research]\nA4[Analyze competitors]\nD1{Is there a clear value proposition?}\nA5[Refine unique selling points]\nA6[Approve project scope]\nDB1[(Requirements Repository)]\nA7[Create sitemap structure]\nA8[Outline user journeys]\nD2{Are user flows complete?}\nA9[Revise user flows]\nA10[Design wireframes]\nA11[Review layout with stakeholders]\nD3{Wireframes approved?}\nA12[Update wireframes]\nA13[Create visual design mockups]\nA14[Define design system]\nDB2[(Asset Library)]\nA15[Prepare media assets]\nD4{Design approved?}\nA16[Revise visual design]\nA17[Set up development environment]\nA18[Configure version control]\nA19[Develop frontend components]\nA20[Develop backend services]\nDB3[(Application Database)]\nA21[Integrate APIs]\nD5{Integration successful?}\nA22[Fix integration issues]\nA23[Implement CMS]\nA24[Enter website content]\nD6{Content complete?}\nA25[Request missing content]\nA26[Perform functional testing]\nA27[Conduct usability testing]\nD7{Critical issues found?}\nA28[Resolve defects]\nA29[Optimize performance]\nA30[Ensure security compliance]\nD8{Security checks passed?}\nA31[Patch vulnerabilities]\nA32[Prepare deployment plan]\nA33[Deploy to production server]\nA34[Configure domain and DNS]\nA35[Monitor live environment]\nD9{Post-launch issues?}\nA36[Apply hotfixes]\nA37[Collect user feedback]\nA38[Plan continuous improvements]\nEnd([Website Live and Maintained])\nEmpty([ ])\n\nStart --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> D1\nD1 -- No --> A5\nA5 --> A6\nD1 -- Yes --> A6\nA6 --> DB1\nDB1 --> A7\nA7 --> A8\nA8 --> D2\nD2 -- No --> A9\nA9 --> A8\nD2 -- Yes --> A10\nA10 --> A11\nA11 --> D3\nD3 -- No --> A12\nA12 --> A10\nD3 -- Yes --> A13\nA13 --> A14\nA14 --> DB2\nDB2 --> A15\nA15 --> D4\nD4 -- No --> A16\nA16 --> A13\nD4 -- Yes --> A17\nA17 --> A18\nA18 --> A19\nA19 --> A20\nA20 --> DB3\nDB3 --> A21\nA21 --> D5\nD5 -- Error --> A22\nA22 --> A21\nD5 -- Success --> A23\nA23 --> A24\nA24 --> D6\nD6 -- No --> A25\nA25 --> A24\nD6 -- Yes --> A26\nA26 --> A27\nA27 --> D7\nD7 -- Yes --> A28\nA28 --> A26\nD7 -- No --> A29\nA29 --> A30\nA30 --> D8\nD8 -- No --> A31\nA31 --> A30\nD8 -- Yes --> A32\nA32 --> A33\nA33 --> A34\nA34 --> A35\nA35 --> D9\nD9 -- Yes --> A36\nA36 --> A35\nD9 -- No --> A37\nA37 --> A38\nA38 --> End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 53,
+        "edges": 61,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Project Initiated])\nEnd([Website Live])\nVoid([ ])\n\nStakeholders[/Stakeholder Input/]\nHostingDB[(Hosting Environment)]\nUserDB[(User Database)]\nAnalyticsDB[(Analytics Data Store)]\n\nStart --> Stakeholders\nStakeholders --> Vision\n\nsubgraph Planning and Discovery\nVision[Define vision and business goals]\nScope[Project scope]\nBudget[Estimate budget and timeline]\nTeam[Assemble project team]\nRequirements[/Gather functional requirements/]\nResearch[Market and competitor research]\nPersonas[Define user personas]\nSitemap[Create sitemap]\nApproval{Stakeholder approval?}\nPlanDoc[[Project Plan Document]]\n\nVision --> Scope\nScope --> Budget\nBudget --> Team\nTeam --> Requirements\nRequirements --> Research\nResearch --> Personas\nPersonas --> Sitemap\nSitemap --> PlanDoc\nPlanDoc --> Approval\nApproval -- Approved --> DesignBrief\nApproval -- Revisions needed --> Vision\nend\n\nsubgraph Design Phase\nDesignBrief[Create detailed design brief]\nWireframes[Design wireframes]\nPrototype[[Interactive prototype]]\nDesignReview{Design approved?}\nUIUX[High fidelity UI design]\nAssets[/Prepare visual assets/]\n\nDesignBrief --> Wireframes\nWireframes --> Prototype\nPrototype --> DesignReview\nDesignReview -- Yes --> UIUX\nDesignReview -- No --> Wireframes\nUIUX --> Assets\nend\n\nsubgraph Development Phase\nSetupEnv[Set up development environment]\nRepo[Initialize repository]\nFrontend[Develop frontend components]\nBackend[Develop backend services]\nAPI[[API Integration Module]]\nDatabaseDesign[Design database schema]\nContentEntry[/Content creation and entry/]\nAuth[Implement authentication]\nResponsive[Ensure responsive behavior]\nDevComplete{Development complete?}\n\nSetupEnv --> Repo\nRepo --> Frontend\nRepo --> Backend\nBackend --> DatabaseDesign\nBackend --> API\nDatabaseDesign --> UserDB\nFrontend --> API\nFrontend --> Responsive\nBackend --> Auth\nAssets --> Frontend\nUIUX --> SetupEnv\nFrontend --> DevComplete\nBackend --> DevComplete\nDevComplete -- No --> Frontend\nend\n\nsubgraph Testing and Quality Assurance\nTestPlan[Create test plan]\nUnitTest[Run unit tests]\nIntegrationTest[Perform integration testing]\nBugReport[/Log defects/]\nFixBugs[Resolve identified bugs]\nUAT[User acceptance testing]\nQAApproval{QA approved?}\n\nDevComplete -- Yes --> TestPlan\nTestPlan --> UnitTest\nUnitTest --> IntegrationTest\nIntegrationTest --> BugReport\nBugReport --> FixBugs\nFixBugs --> IntegrationTest\nIntegrationTest --> UAT\nUAT --> QAApproval\nQAApproval -- No --> FixBugs\nend\n\nsubgraph Deployment and Launch\nDeployPrep[Prepare production environment]\nDomain[Configure domain and DNS]\nSecurity[Apply security configurations]\nDeploy[[Deployment Pipeline]]\nSmokeTest[Run smoke tests]\nLaunchDecision{Ready for launch?}\nGoLive[Publish website to production]\nMonitor[Monitor performance and uptime]\nBackup[Configure automated backups]\n\nQAApproval -- Yes --> DeployPrep\nDeployPrep --> HostingDB\nDeployPrep --> Domain\nDeployPrep --> Security\nSecurity --> Deploy\nDeploy --> SmokeTest\nSmokeTest --> LaunchDecision\nLaunchDecision -- Yes --> GoLive\nLaunchDecision -- No --> DeployPrep\nGoLive --> Monitor\nMonitor --> AnalyticsDB\nMonitor --> Backup\nend\n\nMonitor -- Stable --> End\nMonitor -- Issues detected --> FixBugs\nEnd --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 57,
+        "subgraphs": 5,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

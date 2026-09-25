@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+UserDB[(UserDB)]
+ContentRepo[(ContentRepo)]
+AnalyticsDB[(AnalyticsDB)]
+
+Start --> Transition
+Transition --> A1
+
+subgraph PreSessionPreparation [PreSessionPreparation]
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[[A6]]
+A7[A7]
+A8{A8}
+A9[A9]
+A10[A10]
+A11[/A11/]
+end
+
+subgraph LiveSessionExecution [LiveSessionExecution]
+B1[B1]
+B2[[B2]]
+B3[/B3/]
+B4[B4]
+B5[B5]
+B6{B6}
+B7[B7]
+B8[[B8]]
+B9{B9}
+B10[B10]
+B11[B11]
+B12[/B12/]
+end
+
+subgraph PostSessionFollowUp [PostSessionFollowUp]
+C1[C1]
+C2[[C2]]
+C3[/C3/]
+C4[C4]
+C5[C5]
+C6{C6}
+C7[C7]
+C8[C8]
+C9[C9]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A2
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A8 -- Yes --> A10
+A9 --> A10
+A10 --> A11
+A11 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- Yes --> B7
+B6 -- No --> B8
+B7 --> B8
+B8 --> B9
+B9 -- Yes --> B10
+B9 -- No --> B11
+B10 --> B11
+B11 --> B12
+B12 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 --> ContentRepo
+C1 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> AnalyticsDB
+C8 --> AnalyticsDB
+AnalyticsDB --> C9
+C9 --> UserDB
+C9 --> End

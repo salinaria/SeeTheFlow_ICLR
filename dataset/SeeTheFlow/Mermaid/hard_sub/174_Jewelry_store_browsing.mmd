@@ -1,0 +1,113 @@
+flowchart TD
+
+Start([Customer enters store])
+End([Purchase completed and customer exits])
+ExitNoBuy([Customer leaves without purchase])
+Idle([ ])
+InventoryDB[(Inventory Database)]
+CustomerDB[(Customer Profiles Database)]
+PaymentGateway[(Payment Processing System)]
+
+Start --> EntranceScan
+EntranceScan[/Greets customer and observes entry/]
+EntranceScan --> BrowseIntent{Is customer browsing or seeking help?}
+
+BrowseIntent -- Browsing --> DisplayExplore
+BrowseIntent -- Needs assistance --> AssignAssociate
+
+subgraph Store_Browsing_Phase [Store Browsing Phase]
+DisplayExplore[Walk through display sections]
+CategorySelect{Select jewelry category?}
+NecklaceSection[Necklace displays]
+RingSection[Ring displays]
+BraceletSection[Bracelet displays]
+WatchSection[Watch displays]
+FilterOptions[/Apply filters: price, metal, gemstone/]
+ViewItem[Inspect specific jewelry item]
+CheckAvailability[[Check real-time availability]]
+StockLookup[/Retrieve stock details/]
+DisplayDetails[Show price and specifications]
+CompareItems[Compare multiple pieces]
+SaveWishlist[Add item to wishlist]
+DisplayExplore --> CategorySelect
+CategorySelect -- Necklaces --> NecklaceSection
+CategorySelect -- Rings --> RingSection
+CategorySelect -- Bracelets --> BraceletSection
+CategorySelect -- Watches --> WatchSection
+NecklaceSection --> FilterOptions
+RingSection --> FilterOptions
+BraceletSection --> FilterOptions
+WatchSection --> FilterOptions
+FilterOptions --> ViewItem
+ViewItem --> CheckAvailability
+CheckAvailability --> StockLookup
+StockLookup --> InventoryDB
+StockLookup --> DisplayDetails
+DisplayDetails --> CompareItems
+CompareItems --> SaveWishlist
+SaveWishlist --> DecisionInterest
+end
+
+subgraph Assisted_Sales_Process [Assisted Sales Process]
+AssignAssociate[Sales associate approaches customer]
+UnderstandNeeds[/Discuss style, occasion, budget/]
+RecommendItems[Present curated selections]
+TryOnJewelry[Customer tries on jewelry]
+MirrorReview[/Provide mirror and styling advice/]
+AdjustSize[[Ring sizing or strap adjustment]]
+OfferCustomization{Request customization?}
+CustomizationForm[/Collect engraving or design details/]
+QuotePrice[Provide pricing and timeline]
+AssignAssociate --> UnderstandNeeds
+UnderstandNeeds --> RecommendItems
+RecommendItems --> TryOnJewelry
+TryOnJewelry --> MirrorReview
+MirrorReview --> DecisionInterest
+MirrorReview --> AdjustSize
+AdjustSize --> DecisionInterest
+OfferCustomization -- Yes --> CustomizationForm
+OfferCustomization -- No --> QuotePrice
+CustomizationForm --> QuotePrice
+QuotePrice --> DecisionInterest
+end
+
+subgraph Checkout_Process [Checkout and Payment Process]
+DecisionInterest{Proceed to purchase?}
+AddToCart[Add selected item to cart]
+CollectDetails[/Capture customer information/]
+LoyaltyCheck{Loyalty member?}
+RetrieveProfile[[Fetch customer profile]]
+CreateProfile[Create new customer profile]
+ApplyDiscount[/Apply eligible promotions/]
+SelectPayment{Select payment method}
+ProcessPayment[[Authorize transaction]]
+PaymentResult{Payment successful?}
+GenerateReceipt[/Print or email receipt/]
+PackageItem[Secure packaging and certification]
+OfferWarranty[/Explain warranty and care plan/]
+DecisionInterest -- Yes --> AddToCart
+DecisionInterest -- No --> ExitNoBuy
+AddToCart --> CollectDetails
+CollectDetails --> LoyaltyCheck
+LoyaltyCheck -- Existing --> RetrieveProfile
+RetrieveProfile --> CustomerDB
+LoyaltyCheck -- New --> CreateProfile
+CreateProfile --> CustomerDB
+RetrieveProfile --> ApplyDiscount
+CreateProfile --> ApplyDiscount
+ApplyDiscount --> SelectPayment
+SelectPayment --> ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentResult
+PaymentResult -- Approved --> GenerateReceipt
+PaymentResult -- Declined --> SelectPayment
+GenerateReceipt --> PackageItem
+PackageItem --> OfferWarranty
+OfferWarranty --> End
+end
+
+DecisionInterest -- Wants customization --> OfferCustomization
+DecisionInterest -- Continue browsing --> DisplayExplore
+DisplayExplore --> Idle
+Idle --> ExitNoBuy
+ExitNoBuy --> End

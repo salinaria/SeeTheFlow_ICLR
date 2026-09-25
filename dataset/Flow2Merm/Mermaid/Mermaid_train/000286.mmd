@@ -1,0 +1,15 @@
+flowchart TD
+    Start(["Start"]) --> InputString[/"Input: string"/]
+    InputString --> InitializeCounters["Process: Set alphabets = 0, digits = 0, special = 0"]
+    InitializeCounters --> ForLoop["Process: For each index in the range of the length of the string"]
+    ForLoop --> GetChar["Process: Get the character at the current index"]
+    GetChar --> IsAlphabet{"Decision: Is the character an alphabet (letter)?"}
+    IsAlphabet -->|"Yes"| IncrementAlphabet["Process: Increment the alphabets counter by 1"]
+    IncrementAlphabet --> ForLoop
+    IsAlphabet -->|"No"| IsDigit{"Decision: Is the character a digit (number)?"}
+    IsDigit -->|"Yes"| IncrementDigit["Process: Increment the digits counter by 1"]
+    IncrementDigit --> ForLoop
+    IsDigit -->|"No"| IncrementSpecial["Process: Increment the special characters counter by 1"]
+    IncrementSpecial --> ForLoop
+    ForLoop --> OutputCount[/"Output: Return (alphabets, digits, special)"/]
+    OutputCount --> End(["End"])

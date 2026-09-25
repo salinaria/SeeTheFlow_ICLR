@@ -1,0 +1,79 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Client wants a hair appointment])
+Z([Appointment completed successfully])
+DB[(Salon Booking Database)]
+X([ ])
+
+A --> B
+Z --> X
+
+%% Booking Phase
+subgraph Booking Phase
+B[/Browse services and stylists online/]
+C[Select desired service]
+D[/Choose preferred date and time/]
+E{Time slot available?}
+F[Create booking request]
+G[[Send confirmation notification]]
+H[Offer alternative slots]
+
+B --> C
+C --> D
+D --> E
+E -- Yes --> F
+E -- No --> H
+H --> D
+F --> G
+end
+
+F -- Save --> DB
+G -- Confirmation sent --> I
+
+%% Pre-Appointment Preparation
+subgraph Pre-Appointment Preparation
+I[Appointment confirmed]
+J[/Send reminder 24 hours before visit/]
+K{Client confirms attendance?}
+L[Mark as confirmed]
+M[Release time slot]
+N[[Update booking status]]
+
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> N
+M -- Update --> DB
+N --> DB
+end
+
+L --> O
+
+%% Salon Visit and Service
+subgraph Salon Visit and Service
+O([Client arrives at salon])
+P[/Check in at reception/]
+Q{Stylist available?}
+R[Assign stylist]
+S[Client waits in lounge]
+T[[Perform hair service]]
+U[/Process payment/]
+V{Payment approved?}
+W[Issue receipt]
+
+O --> P
+P --> Q
+Q -- Yes --> R
+Q -- No --> S
+S --> R
+R --> T
+T --> U
+U --> V
+V -- Approved --> W
+V -- Declined --> U
+W --> Z
+end
+
+W -- Record transaction --> DB

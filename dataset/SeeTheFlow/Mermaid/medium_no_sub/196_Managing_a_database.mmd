@@ -1,0 +1,76 @@
+flowchart TD
+    A([Start Database Management])
+    B[Define database objectives and scope]
+    C[Requirements Analysis]
+    D[/Collect business and technical requirements/]
+    E{Requirements approved?}
+    F[Revise requirements with stakeholders]
+    G[Design logical data model]
+    H[ER Modeling]
+    I{Model validated?}
+    J[Refine entity relationships and constraints]
+    K[Design physical schema for performance]
+    L[Schema Design]
+    M[(Primary Database)]
+    N[Provision database instance]
+    O[/Configure storage, memory, and access/]
+    P{Configuration successful?}
+    Q[Adjust infrastructure settings]
+    R[[Implement security policies]] 
+    S[Create users and roles]
+    T{Access controls verified?}
+    U[Fix permission gaps]
+    V[Load initial datasets into the system]
+    W[/Import Data/]
+    X{Data validation errors?}
+    Y[Clean and transform data]
+    Z[[Set up backup and recovery jobs]]
+    AA[(Backup Repository)]
+    AB{Backup completed?}
+    AC[Investigate backup failure]
+    AD[Monitor performance metrics continuously]
+    AE{Performance acceptable?}
+    AF[Optimize queries and indexing]
+    AG([End Database Management])
+    AH([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> D
+    E -- Yes --> G
+    G --> H
+    H --> I
+    I -- No --> J
+    J --> G
+    I -- Yes --> K
+    K --> L
+    L --> N
+    N --> M
+    N --> O
+    O --> P
+    P -- No --> Q
+    Q --> O
+    P -- Yes --> R
+    R --> S
+    S --> T
+    T -- No --> U
+    U --> S
+    T -- Yes --> V
+    V --> W
+    W --> X
+    X -- Yes --> Y
+    Y --> W
+    X -- No --> Z
+    Z --> AA
+    AA --> AB
+    AB -- No --> AC
+    AC --> Z
+    AB -- Yes --> AD
+    AD --> AE
+    AE -- No --> AF
+    AF --> AD
+    AE -- Yes --> AG
+    AG --> AH

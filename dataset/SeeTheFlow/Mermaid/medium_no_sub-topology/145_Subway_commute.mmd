@@ -1,0 +1,86 @@
+flowchart TD
+    Start([Start])
+    PlanTrip[PlanTrip]
+    CheckBalance[/CheckBalance/]
+    BalanceOK{BalanceOK}
+    TopUp[TopUp]
+    PaymentGateway[[PaymentGateway]]
+    CardDB[(CardDB)]
+    LoadFunds[LoadFunds]
+    FundsLoaded[/FundsLoaded/]
+    WalkStation[WalkStation]
+    EnterStation[EnterStation]
+    GateDecision{GateDecision}
+    TapCard[/TapCard/]
+    GateOpen[GateOpen]
+    GateClosed[GateClosed]
+    SeekHelp[SeekHelp]
+    HelpDesk[[HelpDesk]]
+    BuyTicket[BuyTicket]
+    TicketMachine[[TicketMachine]]
+    TicketIssued[/TicketIssued/]
+    ProceedPlatform[ProceedPlatform]
+    CheckBoard[/CheckBoard/]
+    TrainArrives[TrainArrives]
+    BoardTrain[BoardTrain]
+    FindSeat[FindSeat]
+    RideTrain[RideTrain]
+    ArrivalAnnounce[/ArrivalAnnounce/]
+    ExitTrain[ExitTrain]
+    FollowSigns[FollowSigns]
+    ExitGateDecision{ExitGateDecision}
+    TapOut[/TapOut/]
+    FareCalc[[FareCalc]]
+    FareDB[(FareDB)]
+    ExitOpen[ExitOpen]
+    ExitClosed[ExitClosed]
+    RechargeNotice[/RechargeNotice/]
+    LeaveStation[LeaveStation]
+    End([End])
+    Empty1([Empty1])
+    Empty2([Empty2])
+
+    Start --> PlanTrip
+    PlanTrip --> CheckBalance
+    CheckBalance --> BalanceOK
+    BalanceOK -- Yes --> WalkStation
+    BalanceOK -- No --> TopUp
+    TopUp --> PaymentGateway
+    PaymentGateway -- Authorization approved --> CardDB
+    CardDB --> LoadFunds
+    LoadFunds --> FundsLoaded
+    FundsLoaded -- Success --> WalkStation
+    WalkStation --> EnterStation
+    EnterStation --> GateDecision
+    GateDecision -- Open --> TapCard
+    GateDecision -- Closed --> SeekHelp
+    SeekHelp --> HelpDesk
+    HelpDesk -- Recommend ticket --> BuyTicket
+    BuyTicket --> TicketMachine
+    TicketMachine --> TicketIssued
+    TicketIssued --> ProceedPlatform
+    TapCard --> GateOpen
+    TapCard -- Error --> GateClosed
+    GateClosed --> SeekHelp
+    GateOpen --> ProceedPlatform
+    ProceedPlatform --> CheckBoard
+    CheckBoard --> TrainArrives
+    TrainArrives --> BoardTrain
+    BoardTrain --> FindSeat
+    FindSeat --> RideTrain
+    RideTrain --> ArrivalAnnounce
+    ArrivalAnnounce --> ExitTrain
+    ExitTrain --> FollowSigns
+    FollowSigns --> ExitGateDecision
+    ExitGateDecision -- Valid --> TapOut
+    ExitGateDecision -- Blocked --> SeekHelp
+    TapOut --> FareCalc
+    FareCalc --> FareDB
+    FareDB --> ExitOpen
+    FareDB -- Insufficient balance --> ExitClosed
+    ExitClosed --> RechargeNotice
+    RechargeNotice --> TopUp
+    ExitOpen --> LeaveStation
+    LeaveStation --> End
+    End --> Empty1
+    Empty1 --> Empty2

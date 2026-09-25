@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Team Building Initiative Triggered])
+End([Event Closed Successfully])
+Archive([ ])
+ParticipantsDB[(Participants Database)]
+BudgetDB[(Budget Records)]
+
+Start --> NeedsAssessment
+Start --> ParticipantsDB
+
+subgraph Planning Phase
+    NeedsAssessment[Assess team needs and objectives]
+    DefineGoals[Define success criteria]
+    BudgetPlan[Prepare budget estimate]
+    ApproveBudget{Budget approved?}
+    ReviseBudget[Adjust budget proposal]
+    SelectDate[Select suitable date]
+    BookVenue[Secure venue and logistics]
+end
+
+NeedsAssessment --> DefineGoals
+DefineGoals --> BudgetPlan
+BudgetPlan --> ApproveBudget
+ApproveBudget -- No --> ReviseBudget
+ReviseBudget --> BudgetPlan
+ApproveBudget -- Yes --> SelectDate
+SelectDate --> BookVenue
+BookVenue --> BudgetDB
+
+subgraph Preparation Phase
+    DesignAgenda[Design event agenda]
+    VendorCoord[[Coordinate vendors and facilitators]]
+    SendInvites[/Send invitations to participants/]
+    TrackRSVP[/Collect RSVP responses/]
+    ConfirmAttendance{Minimum attendance reached?}
+    AdjustPlan[Modify activities or capacity]
+end
+
+BookVenue --> DesignAgenda
+DesignAgenda --> VendorCoord
+VendorCoord --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP --> ConfirmAttendance
+ConfirmAttendance -- No --> AdjustPlan
+AdjustPlan --> SendInvites
+ConfirmAttendance -- Yes --> ExecuteEvent
+
+subgraph Execution Phase
+    ExecuteEvent[Run team building activities]
+    MonitorEngagement[Monitor participation and morale]
+    IssueResolution{Any issues detected?}
+    ResolveIssues[Resolve logistical or team issues]
+    CollectFeedback[/Gather participant feedback/]
+end
+
+ExecuteEvent --> MonitorEngagement
+MonitorEngagement --> IssueResolution
+IssueResolution -- Yes --> ResolveIssues
+ResolveIssues --> MonitorEngagement
+IssueResolution -- No --> CollectFeedback
+CollectFeedback --> ParticipantsDB
+
+CollectFeedback --> EvaluateResults
+EvaluateResults[Evaluate outcomes against goals]
+EvaluateResults --> End
+End --> Archive

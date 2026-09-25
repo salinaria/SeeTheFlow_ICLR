@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+AccountDB[(AccountDB)]
+MeetingDB[(MeetingDB)]
+
+Start --> LaunchApp
+LaunchApp[LaunchApp] --> AuthCheck{AuthCheck}
+
+AuthCheck -- No --> Login[/Login/]
+Login --> VerifyCreds[[VerifyCreds]]
+VerifyCreds -- Success --> Dashboard
+VerifyCreds -- Failure --> AuthError[AuthError]
+AuthError --> End
+
+AuthCheck -- Yes --> Dashboard[Dashboard]
+
+subgraph Meeting_Setup_Phase [Meeting_Setup_Phase]
+CreateChoice{CreateChoice}
+Schedule[/Schedule/]
+SaveMeeting[[SaveMeeting]]
+JoinInput[/JoinInput/]
+ValidateMeeting[[ValidateMeeting]]
+InvalidMeeting[InvalidMeeting]
+end
+
+Dashboard --> CreateChoice
+
+CreateChoice -- Host --> Schedule
+Schedule --> SaveMeeting
+SaveMeeting --> MeetingDB
+SaveMeeting --> WaitingRoom
+
+CreateChoice -- Join --> JoinInput
+JoinInput --> ValidateMeeting
+ValidateMeeting -- Valid --> WaitingRoom
+ValidateMeeting -- Invalid --> InvalidMeeting
+InvalidMeeting --> End
+
+subgraph Pre_Meeting_Configuration [Pre_Meeting_Configuration]
+WaitingRoom[WaitingRoom]
+AdmitDecision{AdmitDecision}
+DeviceSetup[/DeviceSetup/]
+PermissionCheck{PermissionCheck}
+FixDevices[FixDevices]
+end
+
+WaitingRoom --> AdmitDecision
+AdmitDecision -- Approved --> DeviceSetup
+AdmitDecision -- Denied --> End
+
+DeviceSetup --> PermissionCheck
+PermissionCheck -- Yes --> LiveSession
+PermissionCheck -- No --> FixDevices
+FixDevices --> DeviceSetup
+
+subgraph Live_Meeting_Session [Live_Meeting_Session]
+LiveSession[LiveSession]
+RecordOption{RecordOption}
+StartRecording[[StartRecording]]
+ScreenShare[ScreenShare]
+ChatFeature[ChatFeature]
+EndDecision{EndDecision}
+end
+
+LiveSession --> RecordOption
+RecordOption -- Yes --> StartRecording
+RecordOption -- No --> ScreenShare
+StartRecording --> ScreenShare
+
+ScreenShare --> ChatFeature
+ChatFeature --> EndDecision
+
+EndDecision -- Yes --> SaveRecording
+EndDecision -- No --> LiveSession
+
+SaveRecording[/SaveRecording/]
+SaveRecording --> AccountDB
+SaveRecording --> End
+End --> Empty

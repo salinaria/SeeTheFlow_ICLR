@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+LibraryDB[(LibraryDB)]
+SleepTrigger([SleepTrigger])
+
+Start --> PrepDecision
+
+PrepDecision{PrepDecision}
+
+PrepDecision -- No --> AdjustEnv
+PrepDecision -- Yes --> SelectBook
+
+AdjustEnv[AdjustEnv]
+AdjustEnv --> Pause
+Pause --> SelectBook
+
+SelectBook[/SelectBook/]
+SelectBook --> LibraryDB
+LibraryDB -- Retrieve title --> PositionBed
+
+subgraph Preparation Phase
+PositionBed[PositionBed]
+CheckLighting{CheckLighting}
+TuneLighting[TuneLighting]
+PositionBed --> CheckLighting
+CheckLighting -- No --> TuneLighting
+CheckLighting -- Yes --> ReadyToRead
+TuneLighting --> ReadyToRead
+ReadyToRead[[ReadyToRead]]
+end
+
+ReadyToRead --> OpenBook
+
+subgraph Reading Session
+OpenBook[OpenBook]
+ReadContent[ReadContent]
+ComprehensionCheck{ComprehensionCheck}
+RereadSection[RereadSection]
+Annotate[/Annotate/]
+OpenBook --> ReadContent
+ReadContent --> ComprehensionCheck
+ComprehensionCheck -- No --> RereadSection
+ComprehensionCheck -- Yes --> Annotate
+RereadSection --> ReadContent
+Annotate --> ContinueDecision
+ContinueDecision{ContinueDecision}
+ContinueDecision -- Yes --> ReadContent
+end
+
+ContinueDecision -- No --> SleepTrigger
+
+subgraph Closure
+BookmarkPage[BookmarkPage]
+TurnOffLight[TurnOffLight]
+StoreBook[StoreBook]
+BookmarkPage --> TurnOffLight
+TurnOffLight --> StoreBook
+end
+
+SleepTrigger -- Triggered --> BookmarkPage
+StoreBook --> End

@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Customer enters jewelry store])
+End([Customer leaves store])
+EmptyExit([ ])
+
+InventoryDB[(Inventory Database)]
+CustomerDB[(Customer Profiles Database)]
+
+Start --> EntranceScan
+EntranceScan[/Customer observes storefront displays/]
+EntranceScan --> WelcomeDesk
+
+subgraph InStore_Engagement ["In-Store Engagement"]
+WelcomeDesk[Sales associate greets customer]
+OfferHelp{Does customer want assistance?}
+BrowseIndependently[Customer browses showcases freely]
+AssignAssociate[[Assign dedicated sales consultant]]
+CapturePreferences[/Ask about occasion and budget/]
+RecordProfile[Update preferences in system]
+WelcomeDesk --> OfferHelp
+OfferHelp -- Yes --> AssignAssociate
+OfferHelp -- No --> BrowseIndependently
+AssignAssociate --> CapturePreferences
+CapturePreferences --> RecordProfile
+RecordProfile --> CustomerDB
+BrowseIndependently --> DisplayView
+end
+
+subgraph Product_Discovery ["Product Discovery"]
+DisplayView[Customer examines jewelry display]
+RequestItem[/Request specific item to view/]
+FetchItem[[Retrieve item from secure cabinet]]
+PresentItem[Show item on presentation tray]
+ExplainDetails[Describe materials and craftsmanship]
+CheckInterest{Is customer interested?}
+DisplayView --> RequestItem
+RequestItem --> FetchItem
+FetchItem --> PresentItem
+PresentItem --> ExplainDetails
+ExplainDetails --> CheckInterest
+end
+
+subgraph Evaluation_and_Decision ["Evaluation and Decision"]
+OfferMirror[Provide mirror for fitting]
+TryOn[Customer tries on jewelry]
+CheckFit{Does the piece fit well?}
+SuggestAdjustment[Recommend resizing or customization]
+CustomizationProcess[[Initiate customization workflow]]
+PriceDiscussion[/Discuss price and warranty/]
+PurchaseDecision{Proceed with purchase?}
+OfferMirror --> TryOn
+TryOn --> CheckFit
+CheckFit -- No --> SuggestAdjustment
+SuggestAdjustment --> CustomizationProcess
+CheckFit -- Yes --> PriceDiscussion
+CustomizationProcess --> PriceDiscussion
+PriceDiscussion --> PurchaseDecision
+end
+
+subgraph Checkout_Process ["Checkout Process"]
+CreateInvoice[Generate sales invoice]
+ProcessPayment[/Process payment transaction/]
+PaymentApproved{Payment approved?}
+ProvideReceipt[Print and hand over receipt]
+PackageItem[Carefully package jewelry]
+UpdateInventory[Deduct item from inventory]
+CreateInvoice --> ProcessPayment
+ProcessPayment --> PaymentApproved
+PaymentApproved -- Yes --> ProvideReceipt
+ProvideReceipt --> PackageItem
+PackageItem --> UpdateInventory
+UpdateInventory --> InventoryDB
+end
+
+DisplayView --> OfferMirror
+CheckInterest -- No --> DisplayView
+CheckInterest -- Yes --> OfferMirror
+PurchaseDecision -- No --> BrowseIndependently
+PurchaseDecision -- Yes --> CreateInvoice
+PaymentApproved -- No --> ProcessPayment
+UpdateInventory --> End
+BrowseIndependently --> End
+End --> EmptyExit

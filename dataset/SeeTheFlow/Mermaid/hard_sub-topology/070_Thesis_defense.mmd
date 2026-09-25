@@ -1,0 +1,127 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+PolicyDB[(PolicyDB)]
+ArchiveDB[(ArchiveDB)]
+End([End])
+Void1([Void1])
+Void2([Void2])
+
+Start --> Trigger
+Trigger -- Verify rules --> PolicyDB
+PolicyDB --> Void1
+Void1 --> A1
+
+subgraph Preparation Phase
+A1[A1]
+A2{A2}
+A3[A3]
+A4[A4]
+A5[/A5/]
+A6{A6}
+A7[A7]
+A8[[A8]]
+A9[/A9/]
+A10[A10]
+A11[(A11)] 
+A12{A12}
+A13[A13]
+A14[A14]
+A15[A15]
+end
+
+Void1 --> A1
+A1 --> A2
+A2 -- No --> A3
+A3 --> A1
+A2 -- Yes --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A4
+A6 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 -- No --> A13
+A13 --> A10
+A12 -- Yes --> A14
+A14 --> A15
+A15 --> Void2
+
+subgraph Review and Pre-Defense Evaluation
+B1[B1]
+B2{B2}
+B3[B3]
+B4[B4]
+B5{B5}
+B6[B6]
+B7[/B7/]
+end
+
+Void2 --> B1
+B1 --> B2
+B2 -- Yes --> B3
+B3 --> B4
+B4 --> B1
+B2 -- No --> B5
+B5 -- Confirmed --> B6
+B6 --> B7
+
+subgraph Defense Day Execution
+C1([C1])
+C2[C2]
+C3[C3]
+C4[/C4/]
+C5[C5]
+C6{C6}
+C7[C7]
+C8{C8}
+C9[C9]
+C10[C10]
+C11[C11]
+C12([C12])
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Proceed --> C7
+C7 --> C8
+C8 -- Pass --> C9
+C8 -- Conditional --> C10
+C8 -- Fail --> C11
+C9 --> C12
+C10 --> C12
+C11 --> C12
+
+subgraph Post-Defense Processing
+D1{D1}
+D2[D2]
+D3[/D3/]
+D4[[D4]]
+D5{D5}
+D6[D6]
+D7[/D7/]
+D8[(D8)]
+D9[D9]
+end
+
+C12 --> D1
+D1 -- Yes --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- No --> D2
+D5 -- Yes --> D6
+D1 -- No corrections --> D6
+D6 --> ArchiveDB
+D6 --> D7
+D7 --> D8
+D8 --> D9
+D9 --> End

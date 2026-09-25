@@ -1,0 +1,138 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+Z([Z])
+DB1[(DB1)]
+DB2[(DB2)]
+LOG[/LOG/]
+EXIT([EXIT])
+
+A --> B
+Z --> EXIT
+
+%% Pre-Trial Phase
+subgraph Pre-Trial Phase
+B[B]
+C[/C/]
+D[D]
+E{E}
+F[F]
+G[(G)]
+H[H]
+I[/I/]
+J{J}
+K[K]
+L[L]
+M[[M]]
+N[N]
+O{O}
+P[P]
+Q[Q]
+end
+
+B --> C
+C --> D
+D --> E
+E -- Yes --> F
+E -- No --> LOG
+LOG --> C
+F --> G
+G --> H
+H --> I
+I --> J
+J -- No response --> K
+J -- Response filed --> L
+K --> DB1
+L --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+P --> DB1
+Q --> DB1
+
+%% Trial Preparation Phase
+subgraph Trial Preparation
+R[R]
+S[/S/]
+T[T]
+U[[U]]
+V{V}
+W[W]
+X[X]
+Y[(Y)]
+AA[AA]
+AB[AB]
+AC{AC}
+AD[AD]
+AE[AE]
+end
+
+DB1 --> R
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V -- No --> W
+V -- Yes --> X
+W --> DB1
+X --> Y
+Y --> AA
+AA --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> AB
+AE --> AB
+
+%% Courtroom Proceedings
+subgraph Courtroom Proceedings
+BA([BA])
+BB[BB]
+BC[/BC/]
+BD[BD]
+BE[BE]
+BF[BF]
+BG[BG]
+BH[BH]
+BI{BI}
+BJ[BJ]
+BK[BK]
+BL[[BL]]
+BM{BM}
+BN[BN]
+BO[/BO/]
+BP{BP}
+BQ[BQ]
+BR{BR}
+BS[BS]
+BT[BT]
+end
+
+AB --> BA
+BA --> BB
+BB --> BC
+BC --> BD
+BD --> BE
+BE --> BF
+BF --> BG
+BG --> BH
+BH --> BI
+BI -- Yes --> BJ
+BI -- No --> BK
+BJ --> BK
+BK --> BL
+BL --> BM
+BM -- Guilty or Liable --> BN
+BM -- Not Guilty or Not Liable --> BN
+BN --> BO
+BO --> BP
+BP -- Yes --> BQ
+BP -- No --> BR
+BQ --> BR
+BR -- Yes --> BS
+BR -- No --> BT
+BS --> DB1
+BT --> Z
+BO --> LOG

@@ -1,0 +1,16 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input str1, str2"/]
+    B --> C["Set N to the length of str1"]
+    C --> D["Set M to the length of str2"]
+    D --> E{"Is N % M not equal to 0?"}
+    E -->|Yes| F[/"Output False"/]
+    F --> G(["End"])
+    E -->|No| H["Initialize i to 0"]
+    H --> I{"Is i less than N?"}
+    I -->|Yes| J{"Is str1[i] not equal to str2[i % M]?"}
+    J -->|Yes| K[/"Output False"/]
+    K --> G
+    J -->|No| L["Increment i by 1"]
+    L --> I
+    I -->|No| M[/"Output True"/]
+    M --> G

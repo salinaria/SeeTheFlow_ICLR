@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start"]) --> B["Display 'Schedule a Bill or Deposit' dialog"]
+    B --> C["Select 'Account to Use'"]
+    C --> D{"Transaction an invoice?"}
+    D -->|Yes| E["Select 'Invoice' in 'Method' field"]
+    E --> F[/"Record invoice scheduling details"/]
+    F --> G["Return to 'Schedule a Bill or Deposit' dialog"]
+    G --> H["Confirm and Save Scheduling Details"]
+    H --> I(["End"])
+    D -->|No| J{"Transaction a payment to an invoice?"}
+    J -->|Yes| K["Select 'Payment' in 'Method' field for invoice"]
+    K --> L[/"Record payment scheduling details"/]
+    L --> G
+    J -->|No| M{"Transaction a business bill?"}
+    M -->|Yes| N["Select 'Business Bill' in 'Method' field"]
+    N --> O[/"Record business bill scheduling details"/]
+    O --> G
+    M -->|No| P{"Transaction a payment for a business bill?"}
+    P -->|Yes| Q["Select 'Payment' in 'Method' field for business bill"]
+    Q --> R[/"Record payment for business bill scheduling details"/]
+    R --> G
+    P -->|No| S(["End - Undefined transaction type"])

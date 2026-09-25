@@ -1,0 +1,85 @@
+flowchart TD
+S([Start Learning Journey])
+ProfileCheck[Check existing learner profile]
+NewUser{Is learner new to platform?}
+CollectProfile[/Enter background and preferences/]
+SaveProfile[Create learner record]
+UserDB[(User Database)]
+LoadProfile[Retrieve learner data]
+GoalInput[/Describe learning goal and timeline/]
+AnalyzeGoal[[Interpret goals with AI engine]]
+GoalClear{Are objectives clear and measurable?}
+ClarifyPrompt[Request clarification and examples]
+DiagnosticTest[Launch adaptive diagnostic]
+AnalyzeResults[[Evaluate strengths and gaps]]
+LevelDecision{Determine proficiency level}
+BeginnerPath[Assign beginner pathway]
+IntermediatePath[Assign intermediate pathway]
+AdvancedPath[Assign advanced pathway]
+GeneratePlan[[Generate personalized study plan]]
+PlanDB[(Learning Plan Repository)]
+PresentPlan[/Display roadmap and milestones/]
+AcceptPlan{Does learner approve plan?}
+RefinePlan[Adjust pace or topics]
+ScheduleSession[Schedule first session]
+LearningLoop([ ])
+DeliverLesson[Present interactive lesson]
+ContentRepo[(Content Library)]
+PracticeTask[Provide guided practice]
+CaptureResponse[/Submit answers and reflections/]
+EvaluateResponse[[Auto grade and analyze response]]
+FeedbackGood{Is performance satisfactory?}
+ProvideFeedback[Deliver detailed feedback]
+AdaptiveHint[Offer scaffolded hint]
+UpdateProgress[Update mastery metrics]
+ProgressDB[(Progress Database)]
+MasteryCheck{Has module mastery been achieved?}
+NextModule{Proceed to next module?}
+RecommendReview[Recommend targeted review session]
+E([End Learning Session])
+
+S --> ProfileCheck
+ProfileCheck --> NewUser
+NewUser -- Yes --> CollectProfile
+CollectProfile --> SaveProfile
+SaveProfile --> UserDB
+UserDB --> LoadProfile
+NewUser -- No --> LoadProfile
+LoadProfile --> GoalInput
+GoalInput --> AnalyzeGoal
+AnalyzeGoal --> GoalClear
+GoalClear -- No --> ClarifyPrompt
+ClarifyPrompt --> GoalInput
+GoalClear -- Yes --> DiagnosticTest
+DiagnosticTest --> AnalyzeResults
+AnalyzeResults --> LevelDecision
+LevelDecision -- Beginner --> BeginnerPath
+LevelDecision -- Intermediate --> IntermediatePath
+LevelDecision -- Advanced --> AdvancedPath
+BeginnerPath --> GeneratePlan
+IntermediatePath --> GeneratePlan
+AdvancedPath --> GeneratePlan
+GeneratePlan --> PlanDB
+PlanDB --> PresentPlan
+PresentPlan --> AcceptPlan
+AcceptPlan -- No --> RefinePlan
+RefinePlan --> GeneratePlan
+AcceptPlan -- Yes --> ScheduleSession
+ScheduleSession --> LearningLoop
+LearningLoop --> DeliverLesson
+DeliverLesson --> ContentRepo
+DeliverLesson --> PracticeTask
+PracticeTask --> CaptureResponse
+CaptureResponse --> EvaluateResponse
+EvaluateResponse --> FeedbackGood
+FeedbackGood -- Yes --> ProvideFeedback
+FeedbackGood -- No --> AdaptiveHint
+AdaptiveHint --> ProvideFeedback
+ProvideFeedback --> UpdateProgress
+UpdateProgress --> ProgressDB
+ProgressDB --> MasteryCheck
+MasteryCheck -- No --> RecommendReview
+RecommendReview --> LearningLoop
+MasteryCheck -- Yes --> NextModule
+NextModule -- Yes --> DeliverLesson
+NextModule -- No --> E

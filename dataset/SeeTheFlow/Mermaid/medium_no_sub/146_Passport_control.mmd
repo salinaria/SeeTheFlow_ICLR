@@ -1,0 +1,62 @@
+flowchart TD
+Start1([Passenger reaches passport control])
+Empty1([ ])
+Arrive[Approach passport control area]
+Queue[Join inspection queue]
+DirectToBooth[Proceed to assigned booth]
+Wait[Wait for officer signal]
+OfficerGreet[Officer greets traveler and initiates control]
+RequestPassport[Request travel document]
+ReceivePassportData[/Passport and boarding pass received/]
+ScanPassport[Scan document MRZ]
+ReadChip[Read embedded RFID chip]
+CaptureImage[Capture live facial image]
+BiometricDB[(Biometric database)]
+CheckWatchlist[Run security watchlist check]
+ImmigrationDB[(Immigration records database)]
+CompareBiometrics{Biometric match confirmed?}
+AuthenticDoc{Document authentic?}
+ValidVisa{Visa or entry permit valid?}
+OverstayCheck[Check previous overstay records]
+PurposeInterview[Conduct short purpose of travel interview]
+AllowEntry{Grant entry approval?}
+SecondaryReferral[Refer traveler to secondary inspection]
+SecondaryProcess[[Perform secondary inspection procedure]]
+Detain{Detention required?}
+StampPassport[Stamp passport with entry seal]
+UpdateSystem[Update border control system]
+ReturnPassport[Return documents to traveler]
+End1([Cleared to enter country])
+End2([Entry refused])
+
+Start1 -- Traveler arrives --> Arrive
+Arrive --> Queue
+Queue -- When called --> DirectToBooth
+DirectToBooth -- Proceed --> Wait
+Wait --> OfficerGreet
+OfficerGreet --> RequestPassport
+RequestPassport --> ReceivePassportData
+ReceivePassportData -- Data captured --> ScanPassport
+ScanPassport --> ReadChip
+ReadChip --> CaptureImage
+CaptureImage --> CompareBiometrics
+CompareBiometrics -- Match --> CheckWatchlist
+CompareBiometrics -- No match --> SecondaryReferral
+CheckWatchlist -- Query --> ImmigrationDB
+ImmigrationDB --> AuthenticDoc
+AuthenticDoc -- Genuine --> ValidVisa
+AuthenticDoc -- Fraud suspected --> SecondaryReferral
+ValidVisa -- Valid --> OverstayCheck
+ValidVisa -- Expired --> SecondaryReferral
+OverstayCheck --> PurposeInterview
+PurposeInterview --> AllowEntry
+AllowEntry -- Approved --> StampPassport
+AllowEntry -- Denied --> SecondaryReferral
+SecondaryReferral --> SecondaryProcess
+SecondaryProcess --> Detain
+Detain -- Release --> StampPassport
+Detain -- Hold for removal --> End2
+StampPassport -- Entry recorded --> UpdateSystem
+UpdateSystem --> ReturnPassport
+ReturnPassport --> End1
+End1 --> Empty1

@@ -1,0 +1,119 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+Announcement[/Announcement/]
+RegistrationDB[(RegistrationDB)]
+FeedbackDB[(FeedbackDB)]
+FinanceDB[(FinanceDB)]
+
+Start --> Announcement
+Announcement -- Published --> RegistrationPortal
+RegistrationPortal[/RegistrationPortal/] --> RegistrationDB
+RegistrationDB -- Data stored --> ReviewRegistrations
+ReviewRegistrations[ReviewRegistrations]
+
+ReviewRegistrations -- Approved --> ConfirmationEmail[/ConfirmationEmail/]
+ReviewRegistrations -- Rejected --> RejectionNotice[/RejectionNotice/]
+ConfirmationEmail --> Transition
+RejectionNotice --> Transition
+
+subgraph Planning Phase
+VenueSelection[VenueSelection]
+BudgetPlan[BudgetPlan]
+SpeakerInvite[SpeakerInvite]
+VolunteerRecruit[VolunteerRecruit]
+RiskAssessment[RiskAssessment]
+ScheduleDraft[ScheduleDraft]
+ApprovalDecision{ApprovalDecision}
+ContractSign[[ContractSign]]
+Insurance[[Insurance]]
+Procurement[Procurement]
+LogisticsPlan[LogisticsPlan]
+SecurityPlan[SecurityPlan]
+HealthPlan[HealthPlan]
+ComplianceCheck{ComplianceCheck}
+Permits[/Permits/]
+end
+
+Transition --> VenueSelection
+VenueSelection --> BudgetPlan
+BudgetPlan --> ApprovalDecision
+ApprovalDecision -- Yes --> SpeakerInvite
+ApprovalDecision -- No --> BudgetRevision[BudgetRevision]
+BudgetRevision --> BudgetPlan
+SpeakerInvite --> VolunteerRecruit
+VolunteerRecruit --> RiskAssessment
+RiskAssessment --> ScheduleDraft
+ScheduleDraft --> ComplianceCheck
+ComplianceCheck -- No --> Permits
+Permits --> ComplianceCheck
+ComplianceCheck -- Yes --> ContractSign
+ContractSign --> Insurance
+Insurance --> Procurement
+Procurement --> LogisticsPlan
+LogisticsPlan --> SecurityPlan
+SecurityPlan --> HealthPlan
+
+subgraph Event Execution
+SetupVenue[SetupVenue]
+CheckInDesk[CheckInDesk]
+BadgePrint[/BadgePrint/]
+OpeningPrayer[OpeningPrayer]
+Sermon[Sermon]
+BreakSessions[BreakSessions]
+DonationCollection[/DonationCollection/]
+DonationDecision{DonationDecision}
+RecordDonations[RecordDonations]
+CrowdMonitor[CrowdMonitor]
+IssueDecision{IssueDecision}
+IncidentResponse[[IncidentResponse]]
+MedicalAid[[MedicalAid]]
+ClosingRemarks[ClosingRemarks]
+Cleanup[Cleanup]
+ThankVolunteers[ThankVolunteers]
+end
+
+HealthPlan --> SetupVenue
+SetupVenue --> CheckInDesk
+CheckInDesk --> BadgePrint
+BadgePrint --> OpeningPrayer
+OpeningPrayer --> Sermon
+Sermon --> BreakSessions
+BreakSessions --> DonationCollection
+DonationCollection --> DonationDecision
+DonationDecision -- Yes --> RecordDonations
+DonationDecision -- No --> ManualReview[ManualReview]
+ManualReview --> RecordDonations
+RecordDonations --> FinanceDB
+BreakSessions --> CrowdMonitor
+CrowdMonitor --> IssueDecision
+IssueDecision -- Yes --> IncidentResponse
+IncidentResponse --> MedicalAid
+MedicalAid --> CrowdMonitor
+IssueDecision -- No --> ClosingRemarks
+ClosingRemarks --> Cleanup
+Cleanup --> ThankVolunteers
+ThankVolunteers --> Transition
+
+subgraph Post Event Activities
+FeedbackForm[/FeedbackForm/]
+CollectFeedback[CollectFeedback]
+AnalyzeFeedback[AnalyzeFeedback]
+ReportCreate[ReportCreate]
+FinancialAudit[[FinancialAudit]]
+ArchiveDocs[ArchiveDocs]
+ImprovementPlan[ImprovementPlan]
+end
+
+Transition --> FeedbackForm
+FeedbackForm --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB -- Data available --> AnalyzeFeedback
+AnalyzeFeedback --> ReportCreate
+ReportCreate --> FinancialAudit
+FinancialAudit --> ArchiveDocs
+ArchiveDocs --> ImprovementPlan
+ImprovementPlan --> End

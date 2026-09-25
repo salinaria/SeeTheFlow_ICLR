@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([User Opens Online Banking])
+End([Session Closed])
+EmptyEnd([ ])
+
+Internet[/Internet Connection/]
+CoreDB[(Core Banking Database)]
+AuthDB[(Authentication Database)]
+AuditDB[(Audit Log Database)]
+NotifyService[[Notification Service]]
+
+Start --> Internet
+Internet --> L1[Load banking homepage]
+L1 --> L2[/Display login form/]
+L2 --> D1{Existing customer?}
+D1 -- Yes --> LoginInput[/Enter username and password/]
+D1 -- No --> RegStart[Begin account registration]
+
+subgraph User Authentication
+A1[Validate input format]
+A2{Credentials valid?}
+A3[Generate OTP]
+A4[/Enter OTP code/]
+A5{OTP verified?}
+A6[Create secure session]
+A7[Log failed attempt]
+A8[[Fraud detection check]]
+end
+
+LoginInput --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A7
+A7 --> NotifyService
+A3 --> A4
+A4 --> A5
+A5 -- Verified --> A6
+A5 -- Invalid --> A7
+A6 --> A8
+A8 -- Clear --> Dashboard[Display user dashboard]
+A8 -- Suspicious --> NotifyService
+
+subgraph Registration Process
+R1[/Collect personal details/]
+R2[Verify identity information]
+R3{Identity confirmed?}
+R4[Create online profile]
+R5[Store credentials securely]
+R6[[Send welcome notification]]
+end
+
+RegStart --> R1
+R1 --> R2
+R2 --> R3
+R3 -- Yes --> R4
+R3 -- No --> EmptyEnd
+R4 --> R5
+R5 --> AuthDB
+R5 --> R6
+R6 --> Dashboard
+
+subgraph Account Services
+S1{Select banking service}
+S2[View account summary]
+S3[/Retrieve account data/]
+S4[Initiate funds transfer]
+S5[/Enter transfer details/]
+S6{Sufficient balance?}
+S7[Debit source account]
+S8[Credit destination account]
+S9[[Process bill payment]]
+S10[Download account statement]
+S11[/Generate PDF statement/]
+end
+
+Dashboard --> S1
+S1 -- View Summary --> S2
+S1 -- Transfer Funds --> S4
+S1 -- Pay Bills --> S9
+S1 -- Download Statement --> S10
+
+S2 --> S3
+S3 --> CoreDB
+CoreDB --> S2
+
+S4 --> S5
+S5 --> S6
+S6 -- Yes --> S7
+S6 -- No --> NotifyService
+S7 --> CoreDB
+S7 --> S8
+S8 --> CoreDB
+S8 --> NotifyService
+
+S9 --> CoreDB
+S9 --> NotifyService
+
+S10 --> S11
+S11 --> CoreDB
+
+subgraph Security and Monitoring
+M1[Monitor session activity]
+M2{Session timeout?}
+M3[Invalidate session]
+M4[Record transaction log]
+end
+
+Dashboard --> M1
+M1 --> M2
+M2 -- Yes --> M3
+M2 -- No --> S1
+M3 --> End
+
+S7 --> M4
+S8 --> M4
+S9 --> M4
+M4 --> AuditDB
+
+NotifyService --> AuditDB
+A6 --> AuthDB
+A7 --> AuditDB
+
+Dashboard --> End
+End --> EmptyEnd

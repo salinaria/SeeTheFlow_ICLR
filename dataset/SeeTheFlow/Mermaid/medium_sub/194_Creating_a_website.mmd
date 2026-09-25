@@ -1,0 +1,93 @@
+flowchart TD
+
+Start([Project Idea Emerges])
+End([Website Live and Maintained])
+Void([ ])
+
+ClientInput[/Collect client requirements and expectations/]
+ContentRepo[(Content Repository Database)]
+UserDB[(User Account Database)]
+
+Start --> ClientInput
+Start --> Void
+
+subgraph Planning and Discovery
+A1[Define business goals and success metrics]
+A2[Identify target audience profiles]
+A3[Conduct competitor research]
+A4[Create feature list]
+A5{Scope approved?}
+A6[Adjust scope and priorities]
+A7[Create project timeline]
+A8[[Stakeholder review meeting]]
+end
+
+ClientInput -- Requirements received --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A4
+A5 -- Yes --> A7
+A7 --> A8
+
+subgraph Design Phase
+B1[Create wireframes for key pages]
+B2[Design visual style and branding]
+B3[Prepare responsive layouts]
+B4{Design approved?}
+B5[Revise design based on feedback]
+B6[[Prototype demonstration]]
+end
+
+A8 -- Approved plan --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B6
+B6 --> B4
+B4 -- No --> B5
+B5 --> B2
+B4 -- Yes --> C1
+
+subgraph Development Phase
+C1[Set up development environment]
+C2[Implement frontend components]
+C3[Develop backend logic]
+C4[Integrate database connections]
+C5[[API integration module]]
+C6{Build successful?}
+C7[Fix bugs and refactor code]
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> ContentRepo
+C4 --> UserDB
+C3 --> C5
+C5 --> C6
+C6 -- No --> C7
+C7 --> C2
+C6 -- Yes --> D1
+
+subgraph Testing and Deployment
+D1[Perform functional testing]
+D2[Conduct usability testing with users]
+D3[Optimize performance and SEO]
+D4{All tests passed?}
+D5[Resolve identified issues]
+D6[Deploy to production server]
+D7[/Collect user feedback after launch/]
+end
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -- No --> D5
+D5 --> C2
+D4 -- Yes --> D6
+D6 -- Deployment successful --> End
+D6 --> D7
+D7 -- Continuous improvement --> D1
+End --> Void

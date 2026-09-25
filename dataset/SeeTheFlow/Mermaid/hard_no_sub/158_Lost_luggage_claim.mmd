@@ -1,0 +1,96 @@
+flowchart TD
+Start([Lost luggage reported])
+ReportLoss[/Passenger submits loss report/]
+CaptureDetails[Collect passenger contact details and itinerary]
+CollectBagInfo[/Enter baggage tag number and description/]
+IssuePIR[Generate Property Irregularity Report]
+ProvideRef[/Provide claim reference number to passenger/]
+CreateCase[Open claim case in system]
+CaseDB[(Claims database)]
+VerifyFlight[Validate flight and baggage records]
+FlightValid{Flight data valid?}
+RequestDocs[Request supporting documents]
+ReceiveDocs[/Receive receipts and identification copies/]
+DocsComplete{All required documents received?}
+Investigate[Conduct baggage tracing investigation]
+CheckTracking[[Run global baggage tracking search]] 
+BagLocated{Bag located?}
+ArrangeDelivery[Coordinate baggage return]
+ConfirmAddress[/Confirm delivery address and availability/]
+DispatchCourier[Dispatch courier service]
+DeliveryConfirmed{Delivery confirmed?}
+CloseRecovered[Close case as recovered]
+CompensationEval[Initiate compensation assessment]
+LiabilityCheck{Airline liability confirmed?}
+Eligible{Passenger eligible for compensation?}
+CalculateAmount[Calculate compensation amount]
+OfferComp[/Send compensation offer to passenger/]
+CustomerAccepts{Passenger accepts offer?}
+ProcessPayment[Authorize compensation payment]
+PaymentGateway[(Payment processing system)]
+PaymentSuccess{Payment successful?}
+ClosePaid[Close case as paid]
+RejectClaim[Reject compensation claim]
+NotifyRejection[/Send rejection notification with reason/]
+AppealOption{Passenger files appeal?}
+AppealReceived[/Receive appeal submission/]
+ReviewAppeal[[Conduct secondary review]]
+AppealApproved{Appeal approved?}
+EscalateInsurance[Escalate claim to insurance provider]
+InsuranceDecision{Insurance approves payment?}
+CloseDenied[Close case as denied]
+End([Case closed])
+EmptyEnd([ ])
+
+Start --> ReportLoss
+ReportLoss --> CaptureDetails
+CaptureDetails --> CollectBagInfo
+CollectBagInfo --> IssuePIR
+IssuePIR --> ProvideRef
+ProvideRef --> CreateCase
+CreateCase --> CaseDB
+CaseDB --> VerifyFlight
+VerifyFlight --> FlightValid
+FlightValid -- Yes --> Investigate
+FlightValid -- No --> RequestDocs
+RequestDocs --> ReceiveDocs
+ReceiveDocs --> DocsComplete
+DocsComplete -- No --> RequestDocs
+DocsComplete -- Yes --> Investigate
+Investigate --> CheckTracking
+CheckTracking --> BagLocated
+BagLocated -- Yes --> ArrangeDelivery
+BagLocated -- No --> CompensationEval
+ArrangeDelivery --> ConfirmAddress
+ConfirmAddress --> DispatchCourier
+DispatchCourier --> DeliveryConfirmed
+DeliveryConfirmed -- Yes --> CloseRecovered
+DeliveryConfirmed -- No --> ArrangeDelivery
+CloseRecovered --> End
+CompensationEval --> LiabilityCheck
+LiabilityCheck -- No --> RejectClaim
+LiabilityCheck -- Yes --> Eligible
+Eligible -- No --> RejectClaim
+Eligible -- Yes --> CalculateAmount
+CalculateAmount --> OfferComp
+OfferComp --> CustomerAccepts
+CustomerAccepts -- Yes --> ProcessPayment
+CustomerAccepts -- No --> RejectClaim
+ProcessPayment --> PaymentGateway
+PaymentGateway --> PaymentSuccess
+PaymentSuccess -- Yes --> ClosePaid
+PaymentSuccess -- No --> ProcessPayment
+ClosePaid --> End
+RejectClaim --> NotifyRejection
+NotifyRejection --> AppealOption
+AppealOption -- Yes --> AppealReceived
+AppealOption -- No --> CloseDenied
+AppealReceived --> ReviewAppeal
+ReviewAppeal --> AppealApproved
+AppealApproved -- Yes --> EscalateInsurance
+AppealApproved -- No --> CloseDenied
+EscalateInsurance --> InsuranceDecision
+InsuranceDecision -- Yes --> ProcessPayment
+InsuranceDecision -- No --> CloseDenied
+CloseDenied --> End
+End --> EmptyEnd

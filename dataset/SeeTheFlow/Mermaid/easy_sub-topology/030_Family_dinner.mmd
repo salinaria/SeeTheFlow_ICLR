@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Start])
+Calendar[(Calendar)]
+End([End])
+Transition([Transition])
+
+Start --> Calendar
+Calendar -->|e| GuestConfirm[/GuestConfirm/]
+GuestConfirm -->|e| Headcount{Headcount}
+Headcount -->|e| FollowUp[FollowUp]
+FollowUp --> Headcount
+Headcount -->|e| Transition
+
+subgraph Planning and Preparation
+    MenuPlan[MenuPlan]
+    DietaryCheck{DietaryCheck}
+    AdjustMenu[AdjustMenu]
+    ShoppingList[[ShoppingList]]
+    BudgetCheck{BudgetCheck}
+    ReviseMenu[ReviseMenu]
+    StoreVisit[/StoreVisit/]
+    ReceiptDB[(ReceiptDB)]
+end
+
+Transition --> MenuPlan
+MenuPlan --> DietaryCheck
+DietaryCheck -->|e| AdjustMenu
+DietaryCheck -->|e| ShoppingList
+AdjustMenu --> ShoppingList
+ShoppingList --> BudgetCheck
+BudgetCheck -->|e| ReviseMenu
+ReviseMenu --> ShoppingList
+BudgetCheck -->|e| StoreVisit
+StoreVisit -->|e| ReceiptDB
+
+subgraph Cooking and Setup
+    PrepIngredients[PrepIngredients]
+    CookMeal[[CookMeal]]
+    TasteCheck{TasteCheck}
+    AdjustSeasoning[AdjustSeasoning]
+    SetTable[SetTable]
+    Ambience[/Ambience/]
+end
+
+ReceiptDB --> PrepIngredients
+PrepIngredients --> CookMeal
+CookMeal --> TasteCheck
+TasteCheck -->|e| AdjustSeasoning
+AdjustSeasoning --> CookMeal
+TasteCheck -->|e| SetTable
+SetTable --> Ambience
+
+subgraph Dinner and Closure
+    WelcomeGuests[WelcomeGuests]
+    ServeFood[ServeFood]
+    EnjoyConversation[EnjoyConversation]
+    DessertDecision{DessertDecision}
+    ServeDessert[ServeDessert]
+    CleanUp[[CleanUp]]
+    Leftovers[/Leftovers/]
+end
+
+Ambience --> WelcomeGuests
+WelcomeGuests --> ServeFood
+ServeFood --> EnjoyConversation
+EnjoyConversation --> DessertDecision
+DessertDecision -->|e| ServeDessert
+DessertDecision -->|e| CleanUp
+ServeDessert --> CleanUp
+CleanUp --> Leftovers
+Leftovers -->|e| End

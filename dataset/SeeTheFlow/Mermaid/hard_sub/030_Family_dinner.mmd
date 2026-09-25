@@ -1,0 +1,137 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Family Dinner Begins])
+B[(Family Recipes Database)]
+C[(Grocery Inventory)]
+D([Dinner Completed])
+E([ ])
+F[/Incoming Guest Confirmations/]
+G{All guests confirmed?}
+H[/Update guest list/]
+
+A --> F
+F --> G
+G -- No --> H
+H --> G
+G -- Yes --> I
+A --> B
+A --> C
+
+%% Planning Phase
+subgraph Planning Phase
+I[Discuss dinner theme and preferences]
+J{Special dietary needs?}
+K[/Collect dietary requirements/]
+L[Select suitable recipes]
+M[[Plan Menu Structure]]
+N[/Create shopping list/]
+O{Ingredients available at home?}
+P[Review pantry and fridge]
+Q[/List missing ingredients/]
+R[Finalize menu decision]
+
+I --> J
+J -- Yes --> K
+J -- No --> L
+K --> L
+L --> M
+M --> N
+N --> O
+O -- Check inventory --> P
+P --> O
+O -- Missing items --> Q
+O -- All available --> R
+Q --> R
+end
+
+R --> S
+
+%% Preparation Phase
+subgraph Preparation and Setup
+S[Purchase groceries]
+T[/Receive store confirmation/]
+U[Store ingredients properly]
+V{Any pre cooking required?}
+W[[Prepare ingredients in advance]]
+X[Chop vegetables]
+Y[Marinate proteins]
+Z[Set dining table]
+AA[/Arrange plates and utensils/]
+AB{Guests arriving soon?}
+AC[Light candles and adjust lighting]
+AD([ ])
+
+S --> T
+T --> U
+U --> V
+V -- Yes --> W
+V -- No --> Z
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> Z
+AC --> AD
+end
+
+R -- Proceed --> S
+
+%% Cooking and Dining Phase
+subgraph Cooking and Dining
+AE[[Cook Main Course]]
+AF[[Prepare Side Dishes]]
+AG[[Prepare Dessert]]
+AH{Food ready on time?}
+AI[/Notify guests to be seated/]
+AJ[Serve appetizers]
+AK[Serve main course]
+AL[Serve dessert]
+AM{Need additional seasoning?}
+AN[Adjust seasoning]
+AO([ ])
+
+AD --> AE
+AD --> AF
+AD --> AG
+AE --> AH
+AF --> AH
+AG --> AH
+AH -- No --> AE
+AH -- Yes --> AI
+AI --> AJ
+AJ --> AK
+AK --> AM
+AM -- Yes --> AN
+AM -- No --> AL
+AN --> AL
+AL --> AO
+end
+
+AO --> AP
+
+%% Post Dinner Phase
+subgraph Cleanup and Closure
+AP[Clear the table]
+AQ[/Store leftovers/]
+AR{Leftovers safe to store?}
+AS[Discard spoiled food]
+AT[Wash dishes]
+AU[[Run dishwasher cycle]]
+AV[Wipe surfaces]
+AW([ ])
+
+AP --> AQ
+AQ --> AR
+AR -- No --> AS
+AR -- Yes --> AT
+AS --> AT
+AT --> AU
+AU --> AV
+AV --> AW
+end
+
+AW --> D
+D --> E

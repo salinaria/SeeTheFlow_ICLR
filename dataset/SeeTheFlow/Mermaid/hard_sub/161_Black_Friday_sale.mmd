@@ -1,0 +1,133 @@
+flowchart TD
+
+%% مستقل nodes خارج subgraphs
+START([Black Friday Campaign Triggered])
+END([Sale Closed Successfully])
+ABORT([Campaign Aborted])
+GLOBALDB[(Central Commerce Database)]
+ANALYTICS[(Analytics Warehouse)]
+PAYMENTGW[(Payment Gateway)]
+SHIPAPI[(Shipping Provider API)]
+EMPTY([ ])
+
+START --> PL1
+END --> ANALYTICS
+ABORT --> ANALYTICS
+GLOBALDB --> INV1
+PAYMENTGW --> PAY6
+SHIPAPI --> FUL3
+
+subgraph Planning Phase
+PL1[Define revenue targets and KPIs]
+PL2[Analyze last year performance]
+PL3[/Collect market trends data/]
+PL4{Are targets realistic?}
+PL5[Adjust pricing strategy]
+PL6[Approve promotional calendar]
+PL7[[Coordinate cross functional teams]]
+PL8[Lock campaign scope]
+PL1 --> PL2
+PL2 --> PL3
+PL3 --> PL4
+PL4 -- No --> PL5
+PL5 --> PL4
+PL4 -- Yes --> PL6
+PL6 --> PL7
+PL7 --> PL8
+end
+
+subgraph Marketing and Traffic Generation
+M1[Segment customer database]
+M2[/Export email lists/]
+M3[Design ad creatives]
+M4{Creative approved?}
+M5[Revise messaging]
+M6[[Launch email campaigns]]
+M7[[Activate paid ads]]
+M8[Schedule social media posts]
+M9{Traffic spike detected?}
+M1 --> M2
+M2 --> M3
+M3 --> M4
+M4 -- No --> M5
+M5 --> M3
+M4 -- Yes --> M6
+M6 --> M7
+M7 --> M8
+M8 --> M9
+end
+
+subgraph Website and Inventory Preparation
+INV1[Update product catalog]
+INV2[Sync warehouse quantities]
+INV3[(Inventory Database)]
+INV4{Stock sufficient?}
+INV5[Trigger urgent replenishment]
+WEB1[[Load testing routine]]
+WEB2{Site stable under load?}
+WEB3[Scale cloud infrastructure]
+WEB4[Enable countdown banners]
+INV1 --> INV2
+INV2 --> INV3
+INV3 --> INV4
+INV4 -- No --> INV5
+INV5 --> INV4
+INV4 -- Yes --> WEB1
+WEB1 --> WEB2
+WEB2 -- No --> WEB3
+WEB3 --> WEB2
+WEB2 -- Yes --> WEB4
+end
+
+subgraph Order Processing and Fulfillment
+ORD1[/Customer places order/]
+ORD2{Payment authorized?}
+PAY6[[Process payment request]]
+ORD3[Generate order confirmation]
+ORD4[(Order Database)]
+FUL1[Allocate inventory]
+FUL2{Item available?}
+FUL3[[Create shipping label]]
+FUL4[/Send tracking email/]
+FUL5[Close order]
+ORD1 --> ORD2
+ORD2 -- Yes --> PAY6
+ORD2 -- No --> EMPTY
+PAY6 -- Success --> ORD3
+PAY6 -- Failure --> ORD2
+ORD3 --> ORD4
+ORD4 --> FUL1
+FUL1 --> FUL2
+FUL2 -- No --> INV5
+FUL2 -- Yes --> FUL3
+FUL3 --> FUL4
+FUL4 --> FUL5
+end
+
+subgraph Monitoring and Optimization
+MON1[Track real time sales]
+MON2[/Collect conversion metrics/]
+MON3{Conversion rate dropping?}
+MON4[Adjust homepage offers]
+MON5[Increase ad budget]
+MON6[[Fraud detection check]]
+MON7{Fraud detected?}
+MON8[Block suspicious transaction]
+MON1 --> MON2
+MON2 --> MON3
+MON3 -- Yes --> MON4
+MON4 --> MON5
+MON3 -- No --> MON6
+MON6 --> MON7
+MON7 -- Yes --> MON8
+MON7 -- No --> MON1
+end
+
+PL8 --> M1
+PL8 --> INV1
+M9 -- Yes --> MON1
+M9 -- No --> MON1
+WEB4 --> ORD1
+FUL5 --> MON1
+MON5 --> END
+MON8 --> ABORT

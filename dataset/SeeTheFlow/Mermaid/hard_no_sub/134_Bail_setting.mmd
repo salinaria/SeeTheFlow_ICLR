@@ -1,0 +1,100 @@
+flowchart TD
+
+A([Bail Process Initiated])
+B([ ])
+C[Arrest recorded by law enforcement]
+D[/Booking information collected/]
+E[(Criminal Records Database)]
+F[Verify defendant identity]
+G{Is charge bailable?}
+H[Statutory review]
+I[Prepare detention report]
+J[[Schedule bail hearing]]
+K[Notify prosecution and defense]
+L[/Risk assessment report/]
+M[(Risk Assessment Database)]
+N[Evaluate flight risk]
+O{Flight risk high?}
+P[Evaluate danger to community]
+Q{Public safety concern?}
+R[Review prior convictions]
+S[Check pending cases]
+T[/Victim impact statement/]
+U[Assess financial capacity]
+V{Eligible for release?}
+W[Set monetary bail amount]
+X[Define non-monetary conditions]
+Y[Impose travel restrictions]
+Z[Order electronic monitoring]
+AA[Require periodic reporting]
+AB[Document judicial findings]
+AC[(Court Case Management System)]
+AD[Issue bail order]
+AE{Defendant accepts conditions?}
+AF[Process bail payment]
+AG[(Financial Transactions Database)]
+AH{Payment confirmed?}
+AI[Release authorization sent]
+AJ[Detain in custody]
+AK[Schedule compliance review]
+AL{Violation reported?}
+AM[Initiate revocation hearing]
+AN[Reassess bail terms]
+AO[Modify conditions]
+AP[Revoke bail]
+AQ[Continue monitoring]
+AR([Bail Process Concluded])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G -- No --> I
+G -- Yes --> H
+H --> J
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> R
+P --> Q
+Q -- Yes --> R
+Q -- No --> U
+R --> S
+S --> T
+T --> U
+U --> V
+V -- No --> AJ
+V -- Yes --> W
+W --> X
+X --> Y
+X --> Z
+X --> AA
+Y --> AB
+Z --> AB
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AJ
+AE -- Yes --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AJ
+AH -- Yes --> AI
+AI --> AK
+AJ --> AR
+AK --> AL
+AL -- Yes --> AM
+AL -- No --> AQ
+AM --> AN
+AN --> AO
+AN --> AP
+AO --> AQ
+AP --> AJ
+AQ --> AR

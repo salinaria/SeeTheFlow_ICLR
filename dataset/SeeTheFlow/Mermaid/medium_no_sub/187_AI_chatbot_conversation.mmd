@@ -1,0 +1,76 @@
+flowchart TD
+Start([Start Conversation])
+UserInput[/User sends message through channel/]
+ChannelCheck{Supported channel?}
+AuthCheck{User authenticated?}
+AuthProcess[Validate credentials and tokens]
+AuthDB[(User Identity Store)]
+AuthDecision{Authentication successful?}
+SessionCreate[Initialize session context]
+SessionStore[(Session Database)]
+NLUProcess[[Run natural language understanding pipeline]]
+IntentModel[[Intent classification model]]
+EntityModel[[Entity extraction model]]
+ContextDB[(Conversation Context Store)]
+ConfidenceCheck{Is intent confidence high?}
+ClarifyPrompt[Ask user for clarification]
+UserClarification[/User provides more details/]
+KnowledgeBase[(Knowledge Repository)]
+RetrievalProcess[[Retrieve relevant documents]]
+PolicyCheck[[Apply business rules and policies]]
+EscalationDecision{Requires human escalation?}
+Handoff[Transfer conversation to human agent]
+AgentQueue[(Agent Queue System)]
+ResponseDraft[Compose response draft]
+SafetyFilter[[Run safety and moderation checks]]
+ComplianceDB[(Compliance Rules Database)]
+SafetyDecision{Content safe and compliant?}
+ResponseRefine[Refine and personalize response]
+LogConversation[Log interaction details]
+AnalyticsDB[(Analytics Data Warehouse)]
+FeedbackRequest[Request user feedback]
+UserFeedback[/User submits rating or comment/]
+FeedbackStore[(Feedback Database)]
+End([End Conversation])
+Empty([ ])
+
+Start --> UserInput
+UserInput --> ChannelCheck
+ChannelCheck -- Yes --> AuthCheck
+ChannelCheck -- No --> End
+AuthCheck -- Yes --> SessionCreate
+AuthCheck -- No --> AuthProcess
+AuthProcess --> AuthDB
+AuthDB --> AuthDecision
+AuthDecision -- Success --> SessionCreate
+AuthDecision -- Failure --> End
+SessionCreate --> SessionStore
+SessionStore --> NLUProcess
+NLUProcess --> IntentModel
+NLUProcess --> EntityModel
+IntentModel --> ConfidenceCheck
+EntityModel --> ContextDB
+ContextDB --> ConfidenceCheck
+ConfidenceCheck -- High --> RetrievalProcess
+ConfidenceCheck -- Low --> ClarifyPrompt
+ClarifyPrompt --> UserClarification
+UserClarification -- New input --> NLUProcess
+RetrievalProcess --> KnowledgeBase
+KnowledgeBase --> PolicyCheck
+PolicyCheck --> EscalationDecision
+EscalationDecision -- Yes --> Handoff
+Handoff --> AgentQueue
+AgentQueue --> LogConversation
+EscalationDecision -- No --> ResponseDraft
+ResponseDraft --> SafetyFilter
+SafetyFilter --> ComplianceDB
+ComplianceDB --> SafetyDecision
+SafetyDecision -- Approved --> ResponseRefine
+SafetyDecision -- Rejected --> ResponseDraft
+ResponseRefine --> LogConversation
+LogConversation --> AnalyticsDB
+AnalyticsDB --> FeedbackRequest
+FeedbackRequest --> UserFeedback
+UserFeedback --> FeedbackStore
+FeedbackStore --> End
+End --> Empty

@@ -1,0 +1,78 @@
+flowchart TD
+
+    Start([Client expresses interest])
+    End([Onboarding completed])
+    Exit([ ])
+    CRM[(CRM Database)]
+    DocStore[(Document Repository)]
+
+    Start --> IntakeForm
+
+    IntakeForm[/Client submits onboarding form/]
+    IntakeForm -->|Form received| CreateRecord
+
+    CreateRecord[Create client profile in system]
+    CreateRecord --> CRM
+
+    CRM --> AssignRM
+
+    AssignRM[Assign relationship manager]
+    AssignRM --> KYCStart
+
+    subgraph Initial Assessment
+        KYCStart[[Initiate KYC procedure]]
+        CollectDocs[/Collect identification documents/]
+        VerifyDocs[Verify document authenticity]
+        Completeness{All documents complete?}
+        RequestMore[/Request missing information/]
+
+        KYCStart --> CollectDocs
+        CollectDocs --> VerifyDocs
+        VerifyDocs --> Completeness
+        Completeness -- No --> RequestMore
+        RequestMore --> CollectDocs
+    end
+
+    Completeness -- Yes --> RiskAssessment
+
+    subgraph Risk and Compliance Review
+        RiskAssessment[Perform risk assessment]
+        SanctionsCheck[[Run sanctions screening]]
+        RiskLevel{Risk level acceptable?}
+        ComplianceApproval[Compliance approval]
+        RejectClient[Reject application]
+
+        RiskAssessment --> SanctionsCheck
+        SanctionsCheck --> RiskLevel
+        RiskLevel -- High --> RejectClient
+        RiskLevel -- Low or Medium --> ComplianceApproval
+    end
+
+    RejectClient -->|Notify rejection| Exit
+
+    ComplianceApproval -->|Approved| ContractPrep
+
+    subgraph Agreement and Setup
+        ContractPrep[Prepare service agreement]
+        SendContract[/Send contract to client/]
+        ContractSigned{Contract signed?}
+        Reminder[/Send signature reminder/]
+        AccountSetup[[Provision client account]]
+        StoreDocs[Archive signed documents]
+
+        ContractPrep --> SendContract
+        SendContract --> ContractSigned
+        ContractSigned -- No --> Reminder
+        Reminder --> SendContract
+        ContractSigned -- Yes --> AccountSetup
+        AccountSetup --> StoreDocs
+    end
+
+    StoreDocs --> DocStore
+    AccountSetup --> ActivateServices
+
+    ActivateServices[Activate products and services]
+    ActivateServices -->|Services live| WelcomeCall
+
+    WelcomeCall[Conduct welcome call and orientation]
+    WelcomeCall --> End

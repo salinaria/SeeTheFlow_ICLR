@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B["Composition and Symmetry Consideration"]
+    B --> C["Use Lasso Tool to Select Subject"]
+    C --> D["Feather Selection"]
+    D --> E{"Is Feather Value Appropriate?"}
+    E -->|"Yes"| F["Apply Gaussian Blur"]
+    E -->|"No"| D
+    F --> G{"Is Background Appropriately Blurred?"}
+    G -->|"Yes"| H["Desaturate Background"]
+    G -->|"No"| F
+    H --> I{"Is Background Desaturation Subtle?"}
+    I -->|"Yes"| J[/"Enhanced Image"/]
+    I -->|"No"| H
+    J --> K(["End"])

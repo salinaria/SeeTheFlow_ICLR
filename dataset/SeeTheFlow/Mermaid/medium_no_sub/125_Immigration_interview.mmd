@@ -1,0 +1,81 @@
+flowchart TD
+A([Start Interview Process])
+B[/Applicant arrives at immigration office/]
+C[Verify appointment details]
+D{Appointment valid?}
+E[Reschedule interview]
+F([ ])
+G[Conduct security screening]
+H{Security cleared?}
+I[Escalate to security supervisor]
+J[(Security Log Database)]
+K[Register applicant check-in]
+L[(Case Management System)]
+M[Collect identification documents]
+N{Documents complete?}
+O[Request missing documents]
+P[[Document Verification Procedure]]
+Q{Authenticity confirmed?}
+R[Flag suspected fraud]
+S[(Fraud Investigation Database)]
+T[Begin formal interview]
+U[/Capture biometric data/]
+V[(Biometric Records)]
+W[Ask eligibility questions]
+X{Eligibility criteria met?}
+Y[Record inconsistencies]
+Z[[Background Check Routine]]
+AA{Background clear?}
+AB[Prepare approval recommendation]
+AC[Prepare refusal recommendation]
+AD[/Generate interview summary report/]
+AE[(Digital Archive)]
+AF{Supervisor review required?}
+AG[[Supervisor Review]]
+AH{Final decision approved?}
+AI[Issue visa approval notice]
+AJ[Issue refusal notice]
+AK([End Interview Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> B
+D -- Yes --> G
+G --> H
+H -- No --> I
+I --> J
+H -- Yes --> K
+K --> L
+L --> M
+M --> N
+N -- No --> O
+O --> F
+N -- Yes --> P
+P --> Q
+Q -- No --> R
+R --> S
+Q -- Yes --> T
+T --> U
+U --> V
+V --> W
+W --> X
+X -- No --> Y
+Y --> Z
+X -- Yes --> Z
+Z --> AA
+AA -- No --> AC
+AA -- Yes --> AB
+AB --> AD
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AG --> AH
+AF -- No --> AH
+AH -- Yes --> AI
+AH -- No --> AJ
+AI --> AK
+AJ --> AK

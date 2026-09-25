@@ -1,0 +1,111 @@
+flowchart TD
+
+Start([Start])
+CheckSupplies[CheckSupplies]
+NeedFood{NeedFood}
+NeedToys{NeedToys}
+NeedMedication{NeedMedication}
+CreateList[CreateList]
+ReviewBudget[ReviewBudget]
+BudgetOK{BudgetOK}
+AdjustList[AdjustList]
+SetBudget[SetBudget]
+GrabWallet[GrabWallet]
+CheckCash[/CheckCash/]
+EnoughCash{EnoughCash}
+WithdrawCash[WithdrawCash]
+BankDB[(BankDB)]
+PackBags[PackBags]
+TravelStore[TravelStore]
+ArriveStore([ArriveStore])
+GetCart[GetCart]
+NavigateAisles[NavigateAisles]
+FindFood[FindFood]
+FoodInStock{FoodInStock}
+AskStaff[AskStaff]
+StaffAssist[[StaffAssist]]
+AddFoodCart[AddFoodCart]
+FindToys[FindToys]
+ComparePrices[/ComparePrices/]
+ChooseToy[ChooseToy]
+AddToyCart[AddToyCart]
+VisitPharmacy[VisitPharmacy]
+PrescriptionRequired{PrescriptionRequired}
+VerifyPrescription[[VerifyPrescription]]
+VetDB[(VetDB)]
+AddMedicationCart[AddMedicationCart]
+ReviewCart[ReviewCart]
+ApplyCoupons[/ApplyCoupons/]
+CouponValid{CouponValid}
+UpdateTotal[UpdateTotal]
+CheckoutQueue[CheckoutQueue]
+WaitTurn[WaitTurn]
+PaymentProcess[[PaymentProcess]]
+PaymentApproved{PaymentApproved}
+PrintReceipt[/PrintReceipt/]
+SaveReceipt[SaveReceipt]
+ExitStore([ExitStore])
+TravelHome[TravelHome]
+UnloadItems[UnloadItems]
+StoreItems[StoreItems]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> CheckSupplies
+CheckSupplies --> NeedFood
+NeedFood -- Yes --> CreateList
+NeedFood -- No --> NeedToys
+NeedToys -- Yes --> CreateList
+NeedToys -- No --> NeedMedication
+NeedMedication -- Yes --> CreateList
+NeedMedication -- No --> ReviewBudget
+CreateList --> ReviewBudget
+ReviewBudget --> BudgetOK
+BudgetOK -- No --> AdjustList
+AdjustList --> SetBudget
+BudgetOK -- Yes --> SetBudget
+SetBudget --> GrabWallet
+GrabWallet --> CheckCash
+CheckCash --> EnoughCash
+EnoughCash -- No --> WithdrawCash
+WithdrawCash --> BankDB
+BankDB --> PackBags
+EnoughCash -- Yes --> PackBags
+PackBags --> TravelStore
+TravelStore --> ArriveStore
+ArriveStore --> GetCart
+GetCart --> NavigateAisles
+NavigateAisles --> FindFood
+FindFood --> FoodInStock
+FoodInStock -- No --> AskStaff
+AskStaff --> StaffAssist
+StaffAssist -- Available --> AddFoodCart
+FoodInStock -- Yes --> AddFoodCart
+AddFoodCart --> FindToys
+FindToys --> ComparePrices
+ComparePrices --> ChooseToy
+ChooseToy --> AddToyCart
+AddToyCart --> VisitPharmacy
+VisitPharmacy --> PrescriptionRequired
+PrescriptionRequired -- Yes --> VerifyPrescription
+VerifyPrescription --> VetDB
+VetDB --> AddMedicationCart
+PrescriptionRequired -- No --> AddMedicationCart
+AddMedicationCart --> ReviewCart
+ReviewCart --> ApplyCoupons
+ApplyCoupons --> CouponValid
+CouponValid -- Invalid --> UpdateTotal
+CouponValid -- Valid --> UpdateTotal
+UpdateTotal --> CheckoutQueue
+CheckoutQueue --> WaitTurn
+WaitTurn --> PaymentProcess
+PaymentProcess --> PaymentApproved
+PaymentApproved -- No --> PaymentProcess
+PaymentApproved -- Yes --> PrintReceipt
+PrintReceipt --> SaveReceipt
+SaveReceipt --> ExitStore
+ExitStore --> TravelHome
+TravelHome --> UnloadItems
+UnloadItems --> StoreItems
+StoreItems --> End
+End --> EmptyEnd

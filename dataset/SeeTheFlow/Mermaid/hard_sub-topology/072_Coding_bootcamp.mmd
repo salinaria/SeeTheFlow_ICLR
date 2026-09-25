@@ -1,0 +1,144 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Transition1([Transition1])
+AlumniDB[(AlumniDB)]
+StudentDB[(StudentDB)]
+EmployerDB[(EmployerDB)]
+PaymentGateway[[PaymentGateway]]
+LMS[(LMS)]
+Certification[[Certification]]
+
+Start --> Transition1
+Transition1 --> MKT1
+Certification --> AlumniDB
+AlumniDB --> End
+
+%% Marketing and Admissions
+subgraph Marketing_and_Admissions [Marketing_and_Admissions]
+
+MKT1[MKT1]
+MKT2[/MKT2/]
+MKT3{MKT3}
+MKT4[MKT4]
+MKT5[MKT5]
+MKT6[MKT6]
+MKT7{MKT7}
+MKT8[MKT8]
+MKT9[/MKT9/]
+MKT10{MKT10}
+MKT11[MKT11]
+
+MKT1 --> MKT2
+MKT2 --> MKT3
+MKT3 -- Yes --> MKT4
+MKT3 -- No --> MKT5
+MKT4 --> MKT6
+MKT6 --> MKT7
+MKT7 -- Pass --> MKT8
+MKT7 -- Fail --> MKT5
+MKT8 --> MKT9
+MKT9 --> PaymentGateway
+PaymentGateway -- Success --> MKT10
+PaymentGateway -- Failure --> MKT9
+MKT10 -- Confirmed --> MKT11
+MKT10 -- Pending --> PaymentGateway
+
+end
+
+MKT11 --> StudentDB
+StudentDB --> BOOT1
+
+%% Bootcamp Delivery
+subgraph Bootcamp_Delivery [Bootcamp_Delivery]
+
+BOOT1[BOOT1]
+BOOT2[BOOT2]
+BOOT3[/BOOT3/]
+BOOT4{BOOT4}
+BOOT5[BOOT5]
+BOOT6[BOOT6]
+BOOT7[BOOT7]
+BOOT8[BOOT8]
+BOOT9{BOOT9}
+BOOT10[BOOT10]
+BOOT11[BOOT11]
+BOOT12[[BOOT12]]
+BOOT13{BOOT13}
+BOOT14[BOOT14]
+BOOT15[BOOT15]
+BOOT16[/BOOT16/]
+BOOT17{BOOT17}
+
+BOOT1 --> BOOT2
+BOOT2 --> LMS
+LMS --> BOOT3
+BOOT3 --> BOOT4
+BOOT4 -- Yes --> BOOT6
+BOOT4 -- No --> BOOT5
+BOOT5 --> BOOT6
+BOOT6 --> BOOT7
+BOOT7 --> BOOT8
+BOOT8 --> BOOT9
+BOOT9 -- Yes --> BOOT11
+BOOT9 -- No --> BOOT10
+BOOT10 --> BOOT8
+BOOT11 --> BOOT12
+BOOT12 --> BOOT13
+BOOT13 -- Pass --> BOOT15
+BOOT13 -- Fail --> BOOT14
+BOOT14 --> BOOT12
+BOOT15 --> BOOT16
+BOOT16 --> BOOT17
+BOOT17 -- Yes --> Transition2
+BOOT17 -- No --> BOOT14
+
+end
+
+Transition2([Transition2])
+Transition2 --> CAR1
+
+%% Career Services
+subgraph Career_Services [Career_Services]
+
+CAR1[CAR1]
+CAR2[/CAR2/]
+CAR3[CAR3]
+CAR4[CAR4]
+CAR5[[CAR5]]
+CAR6{CAR6}
+CAR7[CAR7]
+CAR8[CAR8]
+CAR9[CAR9]
+CAR10[/CAR10/]
+CAR11{CAR11}
+CAR12[CAR12]
+CAR13{CAR13}
+CAR14[CAR14]
+CAR15[CAR15]
+
+CAR1 --> CAR2
+CAR2 --> CAR3
+CAR3 --> CAR4
+CAR4 --> CAR5
+CAR5 --> CAR6
+CAR6 -- No --> CAR7
+CAR7 --> CAR8
+CAR6 -- Yes --> CAR9
+CAR8 --> CAR9
+CAR9 --> EmployerDB
+EmployerDB --> CAR10
+CAR10 --> CAR11
+CAR11 -- No --> CAR10
+CAR11 -- Yes --> CAR12
+CAR12 --> CAR13
+CAR13 -- Yes --> CAR14
+CAR13 -- No --> CAR10
+CAR14 --> CAR15
+
+end
+
+CAR15 --> Certification
+Certification -- Completed --> End

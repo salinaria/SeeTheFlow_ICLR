@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Open Reddit])
+End([Close Session])
+Idle([ ])
+RedditDB[(Reddit Database)]
+AdServer[(Ad Server)]
+
+Start --> HomeLoad
+Start --> Idle
+
+HomeLoad[Load Reddit homepage]
+HomeLoad --> CheckAuth{User logged in?}
+
+CheckAuth -- Yes --> PersonalFeed
+CheckAuth -- No --> PublicFeed
+
+subgraph Account_Access ["Account Access"]
+LoginPage[/Enter username and password/]
+ValidateCreds[[Authenticate User]]
+AuthSuccess{Credentials valid?}
+CreateAccount[Register new account]
+SaveUser[(User Database)]
+SessionInit[Initialize user session]
+ErrorMsg[/Display authentication error/]
+
+LoginPage --> ValidateCreds
+ValidateCreds --> AuthSuccess
+AuthSuccess -- Yes --> SessionInit
+AuthSuccess -- No --> ErrorMsg
+CreateAccount --> SaveUser
+SaveUser --> SessionInit
+end
+
+CheckAuth -- Needs login --> LoginPage
+AuthSuccess -- Retry --> LoginPage
+SessionInit --> PersonalFeed
+
+subgraph Feed_Browsing ["Feed Browsing"]
+PublicFeed[Display popular posts]
+PersonalFeed[Generate personalized feed]
+FetchPosts[[Fetch posts from database]]
+RenderFeed[Render posts on screen]
+ScrollAction[User scrolls through feed]
+LoadMore{More posts available?}
+FetchMore[[Fetch additional posts]]
+ViewPost[Open selected post]
+TrackView[/Log post view event/]
+
+PublicFeed --> FetchPosts
+PersonalFeed --> FetchPosts
+FetchPosts --> RedditDB
+FetchPosts --> RenderFeed
+RenderFeed --> ScrollAction
+ScrollAction --> LoadMore
+LoadMore -- Yes --> FetchMore
+FetchMore --> RedditDB
+FetchMore --> RenderFeed
+LoadMore -- No --> Idle
+RenderFeed -- Select post --> ViewPost
+ViewPost --> TrackView
+TrackView --> RedditDB
+end
+
+subgraph Post_Interaction ["Post Interaction"]
+DisplayPost[Show post details and comments]
+Vote{Upvote or downvote?}
+SavePost[Save post to profile]
+SharePost[/Share link externally/]
+AddComment[/Write a comment/]
+SubmitComment[[Submit comment]]
+UpdateKarma[Update post score]
+ConfirmAction[/Show confirmation message/]
+
+ViewPost --> DisplayPost
+DisplayPost --> Vote
+Vote -- Upvote --> UpdateKarma
+Vote -- Downvote --> UpdateKarma
+UpdateKarma --> RedditDB
+DisplayPost -- Save --> SavePost
+SavePost --> ConfirmAction
+DisplayPost -- Comment --> AddComment
+AddComment --> SubmitComment
+SubmitComment --> RedditDB
+SubmitComment -- Success --> ConfirmAction
+DisplayPost -- Share --> SharePost
+end
+
+RenderFeed --> AdRequest
+AdRequest[/Request advertisements/]
+AdRequest --> AdServer
+AdServer -- Return ads --> RenderFeed
+
+DisplayPost -- Back to feed --> RenderFeed
+Idle --> End
+RenderFeed -- User exits --> End

@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Start Watering Process])
+End([Watering Complete])
+Transition1([ ])
+Transition2([ ])
+
+WeatherDB[(Weather Records Database)]
+PlantDB[(Plant Care Log Database)]
+
+Start --> Transition1
+Transition1 --> CheckSchedule
+CheckSchedule{Is watering scheduled today?}
+CheckSchedule -- No --> End
+CheckSchedule -- Yes --> ReviewWeather
+
+ReviewWeather[/Retrieve weather forecast/]
+ReviewWeather --> WeatherDB
+WeatherDB --> AnalyzeRain
+AnalyzeRain{Rain expected soon?}
+AnalyzeRain -- Yes --> DelayWatering
+AnalyzeRain -- No --> InspectPlants
+
+DelayWatering[Postpone watering task]
+DelayWatering --> LogDelay
+LogDelay[[Record postponement reason]]
+LogDelay --> PlantDB
+PlantDB --> End
+
+subgraph Preparation Phase
+InspectPlants[Inspect overall plant condition]
+CheckSoil{Is soil dry?}
+GatherTools[Collect watering can or hose]
+CheckWaterSource{Water source available?}
+FillCan[Fill watering can]
+AttachHose[Connect hose to tap]
+TestFlow[Open valve and test flow]
+AdjustNozzle[Adjust spray pattern]
+TransitionPrep([ ])
+end
+
+InspectPlants --> CheckSoil
+CheckSoil -- No --> SkipWatering
+CheckSoil -- Yes --> GatherTools
+GatherTools --> CheckWaterSource
+CheckWaterSource -- No --> ResolveSupply
+CheckWaterSource -- Yes --> FillCan
+FillCan --> TestFlow
+TestFlow -- Adequate --> AdjustNozzle
+TestFlow -- Weak --> ResolveSupply
+AdjustNozzle --> TransitionPrep
+
+ResolveSupply[Resolve water supply issue]
+ResolveSupply --> End
+
+SkipWatering[Skip watering for moist soil]
+SkipWatering --> LogSkip
+LogSkip[[Update plant log]]
+LogSkip --> PlantDB
+PlantDB --> End
+
+subgraph Watering Execution
+IdentifyZones[Identify plant zones]
+ZoneDecision{Multiple zones?}
+SelectZone[Select next zone]
+WaterBase[Water at plant base]
+AvoidLeaves[Keep foliage dry]
+ControlAmount{Correct amount applied?}
+ReduceFlow[Reduce water flow]
+IncreaseFlow[Increase water flow]
+CheckDrainage{Water draining properly?}
+FixDrainage[Loosen soil to improve drainage]
+TransitionExec([ ])
+end
+
+TransitionPrep --> IdentifyZones
+IdentifyZones --> ZoneDecision
+ZoneDecision -- Yes --> SelectZone
+ZoneDecision -- No --> WaterBase
+SelectZone --> WaterBase
+WaterBase --> AvoidLeaves
+AvoidLeaves --> ControlAmount
+ControlAmount -- Too much --> ReduceFlow
+ControlAmount -- Too little --> IncreaseFlow
+ControlAmount -- Correct --> CheckDrainage
+ReduceFlow --> CheckDrainage
+IncreaseFlow --> CheckDrainage
+CheckDrainage -- No --> FixDrainage
+CheckDrainage -- Yes --> TransitionExec
+FixDrainage --> TransitionExec
+
+subgraph Post-Watering Tasks
+TurnOff[Turn off water supply]
+DrainHose[Drain remaining water]
+StoreTools[Store equipment properly]
+FinalInspection[Inspect plants after watering]
+UpdateLog[[Log watering details]]
+TransitionPost([ ])
+end
+
+TransitionExec --> TurnOff
+TurnOff --> DrainHose
+DrainHose --> StoreTools
+StoreTools --> FinalInspection
+FinalInspection --> UpdateLog
+UpdateLog --> PlantDB
+PlantDB --> TransitionPost
+TransitionPost --> End

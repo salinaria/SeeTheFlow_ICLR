@@ -1,0 +1,70 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+C([C])
+D[(D)]
+E[(E)]
+F([F])
+G[[G]]
+
+A --> H
+Z --> B
+Y --> C
+
+subgraph Pre-Arrival and Documentation
+H[/H/] --> I[I]
+I -->|e| D
+D --> J{J}
+J -- Yes --> K[K]
+J -- No --> Y
+K --> L[/L/]
+L --> M[M]
+M --> N[N]
+end
+
+subgraph Security and Compliance Screening
+N --> O[O]
+O --> P[/P/]
+P --> Q{Q}
+Q -- Yes --> R[R]
+Q -- No --> S[S]
+R --> S
+S --> T{T}
+T -- Yes --> U[U]
+T -- No --> V[V]
+U --> V
+V --> W[/W/]
+W --> X{X}
+X -- Yes --> G
+X -- No --> AA[AA]
+end
+
+subgraph Check-In and Boarding Authorization
+AA --> AB[AB]
+AB --> AC[/AC/]
+AC --> AD{AD}
+AD -- No --> Y
+AD -- Yes --> AE[AE]
+AE --> AF[(AF)]
+AF --> AG[AG]
+AG --> AH{AH}
+AH -- No --> Y
+AH -- Yes --> AI[AI]
+AI --> AJ[[AJ]]
+AJ --> AK[/AK/]
+AK --> AL[AL]
+AL --> AM{AM}
+AM -- No --> AN[AN]
+AN --> AM
+AM -- Yes --> Z[Z]
+end
+
+Z -->|e| B
+Z -->|e| Y
+Q -- Severe Threat --> G
+X -- Medical Emergency --> G
+G --> C
+B --> F
+C --> F

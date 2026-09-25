@@ -1,0 +1,103 @@
+flowchart TD
+
+START([Health Checkup Begins])
+END([Checkup Completed])
+EXIT([ ])
+DB[(Electronic Health Record Database)]
+
+START --> REG
+
+subgraph Registration and Intake
+REG[Patient arrives at clinic reception]
+APPT[/Verify appointment details/]
+NEWPT{Is patient new?}
+CREATE[Create new patient profile]
+UPDATE[Update existing demographic data]
+CONSENT[/Collect consent forms and signatures/]
+VITALS[Record vital signs]
+QUEUE[Add patient to medical queue]
+end
+
+REG --> APPT
+APPT --> NEWPT
+NEWPT -- Yes --> CREATE
+NEWPT -- No --> UPDATE
+CREATE --> CONSENT
+UPDATE --> CONSENT
+CONSENT --> VITALS
+VITALS --> QUEUE
+CREATE -- Save --> DB
+UPDATE -- Update --> DB
+
+QUEUE --> TRIAGE
+
+subgraph Clinical Assessment
+TRIAGE[Initial nursing assessment]
+SYMPTOMS[/Document symptoms and concerns/]
+HISTORY[Review medical history]
+EXAM[Perform physical examination]
+RISK{Any risk factors identified?}
+ROUTINE[Proceed with routine evaluation]
+ALERT[Flag for priority review]
+ORDERLAB[[Order laboratory tests]]
+ORDERIMG[[Order imaging studies]]
+end
+
+TRIAGE --> SYMPTOMS
+SYMPTOMS --> HISTORY
+HISTORY --> EXAM
+EXAM --> RISK
+RISK -- No --> ROUTINE
+RISK -- Yes --> ALERT
+ALERT --> ORDERLAB
+ALERT --> ORDERIMG
+ROUTINE --> ORDERLAB
+
+ORDERLAB -- Request --> LAB
+ORDERIMG -- Request --> IMG
+
+subgraph Diagnostics and Results
+LAB[Collect blood and urine samples]
+IMG[Perform imaging procedures]
+LABRES[/Analyze laboratory results/]
+IMGRES[/Radiology report generation/]
+ABNORMAL{Are results abnormal?}
+NORMAL[Results within normal range]
+CRITICAL[Critical findings detected]
+end
+
+LAB --> LABRES
+IMG --> IMGRES
+LABRES --> ABNORMAL
+IMGRES --> ABNORMAL
+ABNORMAL -- No --> NORMAL
+ABNORMAL -- Yes --> CRITICAL
+CRITICAL -- Immediate action --> FOLLOW
+NORMAL --> REVIEW
+
+NORMAL -- Store --> DB
+CRITICAL -- Store --> DB
+
+REVIEW[Physician reviews all findings]
+FOLLOW[Initiate follow up care plan]
+
+REVIEW --> COUNSEL
+FOLLOW --> COUNSEL
+
+subgraph Consultation and Closure
+COUNSEL[Discuss results with patient]
+ADVICE[Provide lifestyle and preventive guidance]
+PRESCRIBE{Medication required?}
+SCRIPT[Issue prescription]
+SCHEDULE[/Schedule follow up appointment/]
+BILLING[Process billing and insurance claims]
+end
+
+COUNSEL --> ADVICE
+ADVICE --> PRESCRIBE
+PRESCRIBE -- Yes --> SCRIPT
+PRESCRIBE -- No --> SCHEDULE
+SCRIPT --> SCHEDULE
+SCHEDULE --> BILLING
+BILLING --> END
+END --> EXIT

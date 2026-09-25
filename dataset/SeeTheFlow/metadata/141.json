@@ -1,0 +1,72 @@
+{
+  "index": 141,
+  "context": "Boarding an airplane",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Boarding process begins])\n    Arrive[Arrive at the departure airport]\n    CheckInDecision{Check-in completed?}\n    OnlineCheck[Online check-in confirmed]\n    CounterCheck[Check-in at service counter]\n    ProvideDocuments[/Present ID and booking reference/]\n    VerifyBooking[(Reservation system)]\n    IssueBoardingPass[/Receive boarding pass/]\n    BaggageDrop[Drop off checked baggage]\n    SecurityScreening[Proceed through security screening]\n    SecurityClearDecision{Security clearance granted?}\n    SecondaryInspection[Additional security inspection]\n    ProceedToGate[Go to assigned departure gate]\n    GateAnnouncement[/Listen for boarding announcements/]\n    BoardingGroupDecision{Boarding group called?}\n    ScanBoardingPass[Scan boarding pass at gate]\n    ScanSystem[(Gate validation system)]\n    BoardingPassValid{Boarding pass valid?}\n    ResolveIssue[[Resolve boarding issue with gate agent]]\n    WalkJetBridge[Walk through jet bridge]\n    EnterAircraft[Enter the aircraft cabin]\n    FindSeat[Locate assigned seat]\n    StowLuggage[Store carry-on luggage securely]\n    End([Seated and ready for departure])\n    EmptyTerminal([ ])\n\n    Start -- Begin journey --> Arrive\n    Arrive --> CheckInDecision\n    CheckInDecision -- Checked in online --> OnlineCheck\n    CheckInDecision -- Need counter service --> CounterCheck\n    OnlineCheck --> BaggageDrop\n    CounterCheck --> ProvideDocuments\n    ProvideDocuments -- Submitted --> VerifyBooking\n    VerifyBooking -- Confirmed --> IssueBoardingPass\n    IssueBoardingPass --> BaggageDrop\n    BaggageDrop --> SecurityScreening\n    SecurityScreening --> SecurityClearDecision\n    SecurityClearDecision -- Cleared --> ProceedToGate\n    SecurityClearDecision -- Flagged --> SecondaryInspection\n    SecondaryInspection -- Resolved --> ProceedToGate\n    ProceedToGate --> GateAnnouncement\n    GateAnnouncement --> BoardingGroupDecision\n    BoardingGroupDecision -- Group called --> ScanBoardingPass\n    BoardingGroupDecision -- Wait --> GateAnnouncement\n    ScanBoardingPass --> ScanSystem\n    ScanSystem --> BoardingPassValid\n    BoardingPassValid -- Valid --> WalkJetBridge\n    BoardingPassValid -- Invalid --> ResolveIssue\n    ResolveIssue -- Cleared to board --> WalkJetBridge\n    WalkJetBridge -- Proceed --> EnterAircraft\n    EnterAircraft --> FindSeat\n    FindSeat --> StowLuggage\n    StowLuggage --> End\n    End --> EmptyTerminal",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Arrive at Departure Airport])\nEnd([Boarded and Seated])\nEmpty([ ])\n\nPassengerDB[(Passenger Reservation Database)]\n\nStart --> CheckInDecision\n\nsubgraph Check_In_Phase [Check-In and Baggage Processing]\n    CheckInDecision{Checked in online?}\n    OnlineCheck[/Mobile boarding pass displayed/]\n    CounterCheck[Verify identity at check-in counter]\n    IssuePass[[Generate boarding pass]]\n    BagDecision{Checked baggage?}\n    BagDrop[Drop off baggage at counter]\n    BaggageTag[/Print and attach bag tag/]\nend\n\nsubgraph Security_Phase [Security Screening]\n    SecurityQueue[Join security queue]\n    IDCheck[/Present ID and boarding pass/]\n    SecurityScan[Place items in screening bins]\n    ScanDecision{Alarm triggered?}\n    SecondaryScreen[[Conduct secondary inspection]]\n    ClearedSecurity[Proceed to secure area]\nend\n\nsubgraph Boarding_Phase [Gate and Aircraft Boarding]\n    LocateGate[Walk to assigned gate]\n    GateInfo[/Review boarding information display/]\n    BoardingCall{Group number announced?}\n    LineUp[Form boarding line]\n    GateScan[[Scan boarding pass at gate]]\n    FinalApproval{Boarding pass valid?}\n    JetBridge[Walk through jet bridge]\n    FindSeat[Locate assigned seat]\n    StowLuggage[Store carry-on baggage]\n    Seatbelt[Fasten seatbelt and prepare for departure]\nend\n\nStart --> CheckInDecision\nCheckInDecision -- Yes --> OnlineCheck\nCheckInDecision -- No --> CounterCheck\nOnlineCheck --> BagDecision\nCounterCheck --> IssuePass\nIssuePass --> PassengerDB\nPassengerDB --> BagDecision\nBagDecision -- Yes --> BagDrop\nBagDecision -- No --> SecurityQueue\nBagDrop --> BaggageTag\nBaggageTag --> SecurityQueue\nSecurityQueue --> IDCheck\nIDCheck --> SecurityScan\nSecurityScan --> ScanDecision\nScanDecision -- Yes --> SecondaryScreen\nScanDecision -- No --> ClearedSecurity\nSecondaryScreen --> ClearedSecurity\nClearedSecurity --> LocateGate\nLocateGate --> GateInfo\nGateInfo --> BoardingCall\nBoardingCall -- Yes --> LineUp\nBoardingCall -- Wait --> GateInfo\nLineUp --> GateScan\nGateScan --> FinalApproval\nFinalApproval -- Approved --> JetBridge\nFinalApproval -- Denied --> CounterCheck\nJetBridge --> FindSeat\nFindSeat --> StowLuggage\nStowLuggage --> Seatbelt\nSeatbelt --> End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 32,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Passenger arrives at departure airport])\n    B[Enter terminal building]\n    C[/Provide travel documents/]\n    D{Valid ID and ticket?}\n    E[[Resolve documentation issue]]\n    F[Proceed to check-in area]\n    G{Checked baggage?}\n    H[/Place baggage on scale/]\n    I{Baggage within allowance?}\n    J[Collect excess baggage fee]\n    K[(Airline reservation system)]\n    L[[Issue boarding pass]]\n    M[/Receive boarding pass and baggage tag/]\n    N[Move to security checkpoint]\n    O[/Place items in screening bins/]\n    P{Security clearance granted?}\n    Q[[Secondary screening procedure]]\n    R[Repack personal belongings]\n    S[Walk to departure gate]\n    T{Boarding started?}\n    U[Wait in seating area]\n    V[/Listen for boarding announcement/]\n    W[/Present boarding pass for scanning/]\n    X{Boarding pass valid?}\n    Y[[Resolve boarding issue at counter]]\n    Z[Walk through jet bridge]\n    AA[Locate assigned seat]\n    AB[/Store carry-on luggage/]\n    AC[Fasten seatbelt and prepare for departure]\n    AD([Aircraft boarding completed])\n    AE([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> C\n    D -- Yes --> F\n    F --> G\n    G -- Yes --> H\n    G -- No --> K\n    H --> I\n    I -- No --> J\n    J --> K\n    I -- Yes --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> Q\n    Q --> P\n    P -- Yes --> R\n    R --> S\n    S --> T\n    T -- No --> U\n    U --> V\n    V --> T\n    T -- Yes --> W\n    W --> X\n    X -- No --> Y\n    Y --> W\n    X -- Yes --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Passenger decides to travel])\nEnd([Passenger seated on aircraft])\nSystemDB[(Airline Reservation System)]\nSecurityDB[(Security Watchlist Database)]\nBoardingClosed([ ])\n\nStart --> A1\nBoardingClosed --> End\n\nsubgraph Booking and Preparation\nA1[Search available flights online]\nA2[/Enter passenger and payment details/]\nA3{Payment authorized?}\nA4[Issue electronic ticket]\nA5[(Booking Database)]\nA6[/Receive e-ticket by email/]\nA7[Review baggage policy and restrictions]\nA8[[Online Check-in Process]]\nA9[/Download or print boarding pass/]\nA10{Add checked baggage?}\n\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A4\nA3 -- No --> A2\nA4 --> A5\nA4 --> SystemDB\nA4 --> A6\nA6 --> A7\nA7 --> A8\nA8 --> A9\nA9 --> A10\nend\n\nsubgraph Airport Check-in and Baggage\nB1[Arrive at departure airport]\nB2{Checked baggage required?}\nB3[Proceed to bag drop counter]\nB4[/Print baggage tag/]\nB5[Place bag on conveyor belt]\nB6[(Baggage Handling System)]\nB7[Receive baggage receipt]\nB8[Proceed to security checkpoint]\n\nB1 --> B2\nA10 -- Yes --> B3\nA10 -- No --> B8\nB2 -- Yes --> B3\nB2 -- No --> B8\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB5 --> B7\nB7 --> B8\nend\n\nsubgraph Security and Departure Gate\nC1[Present ID and boarding pass]\nC2{Identity verified?}\nC3[(Security Watchlist Database)]\nC4[Screen carry-on luggage]\nC5{Prohibited items detected?}\nC6[Secondary inspection process]\nC7[Access departure lounge]\nC8[/Monitor boarding announcements/]\nC9[Queue at boarding gate]\nC10[[Gate Boarding Validation]]\nC11{Boarding pass valid?}\nC12[Walk through jet bridge]\nC13[Locate assigned seat]\nC14[Store carry-on baggage]\nC15[Fasten seatbelt and prepare for departure]\n\nB8 --> C1\nC1 --> C2\nC2 -- Check --> C3\nC2 -- Verified --> C4\nC2 -- Denied --> BoardingClosed\nC4 --> C5\nC5 -- Yes --> C6\nC5 -- No --> C7\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> C10\nC10 --> C11\nC11 -- Valid --> C12\nC11 -- Invalid --> BoardingClosed\nC12 --> C13\nC13 --> C14\nC14 --> C15\nend\n\nC15 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Journey]) \nB[Arrive at departure airport]\nC[/Present ID and booking reference/]\nD{Online check-in completed?}\nE[Check-in counter]\nF[[Self-service kiosk]]\nG[/Print boarding pass/]\nH[(Airline Reservation System)]\nI{Baggage to check?}\nJ[Tag checked baggage]\nK[/Place luggage on belt/]\nL[(Baggage Handling System)]\nM[Proceed to security checkpoint]\nN[/Submit ID and boarding pass/]\nO{Security clearance granted?}\nP[Secondary screening]\nQ[Collect belongings]\nR[Walk to departure gate]\nS{Gate open for boarding?}\nT[Wait in seating area]\nU[/Monitor flight information screens/]\nV[(Flight Information Display System)]\nW[Boarding announcement made]\nX{Passenger group called?}\nY[Queue in boarding lane]\nZ[/Scan boarding pass/]\nAA{Scan valid?}\nAB[Resolve boarding issue]\nAC[[Gate agent assistance]]\nAD[Walk through jet bridge]\nAE[Enter aircraft cabin]\nAF[Locate assigned seat]\nAG[/Place carry-on in overhead bin/]\nAH[Fasten seatbelt]\nAI{Cabin secured?}\nAJ[Cabin crew final check]\nAK([Flight Ready for Departure])\nAL([ ])\nAM[Flight manifest update]\nAN[(Departure Control Database)]\nAO[Security log update]\nAP[(Security Database)]\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> G\nD -- No --> E\nE --> H\nH --> G\nE --> F\nF -- Boarding pass printed --> G\nG --> I\nI -- Yes --> J\nI -- No --> M\nJ --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nO -- Yes --> Q\nP --> Q\nQ --> AO\nAO --> AP\nQ --> R\nR --> S\nS -- No --> T\nS -- Yes --> W\nT --> U\nU --> V\nV --> S\nW --> X\nX -- No --> T\nX -- Yes --> Y\nY --> Z\nZ --> AA\nAA -- No --> AB\nAA -- Yes --> AM\nAB --> AC\nAC -- Issue resolved --> Z\nAM --> AN\nAM --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI -- No --> AJ\nAJ --> AI\nAI -- Yes --> AK\nAK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Passenger arrives at departure airport])\nEnd([Passenger seated on aircraft])\nAirlineDB[(Airline Reservation Database)]\nSecurityDB[(Government Security Database)]\nFlightOpen([Boarding process initiated])\nGateClosed([Gate closed])\nBuffer([ ])\n\nStart --> A1\nFlightOpen --> C1\nC12 --> AirlineDB\nB9 --> SecurityDB\nC15 --> GateClosed\nGateClosed --> End\nEnd --> Buffer\n\nsubgraph Pre-Airport Preparation\nA1[Enter terminal building]\nA2[/Display flight information screen/]\nA3{Is check-in completed online?}\nA4[Proceed to self-service kiosk]\nA5[Approach staffed check-in counter]\nA6[[Verify travel documents]] \nA7[/Issue boarding pass/]\nA8{Any checked baggage?}\nA9[Attach baggage tags]\nA10[Drop baggage at conveyor belt]\nA11[Proceed to security checkpoint]\n\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A8\nA3 -- No --> A4\nA4 --> A6\nA5 --> A6\nA6 -- Verified --> A7\nA7 --> A8\nA8 -- Yes --> A9\nA8 -- No --> A11\nA9 --> A10\nA10 --> A11\nend\n\nsubgraph Security and Immigration\nB1[Join security queue]\nB2[/Present boarding pass and ID/]\nB3{Documents valid?}\nB4[Resolve document issue at service desk]\nB5[Place items in screening bins]\nB6[Walk through body scanner]\nB7{Alarm triggered?}\nB8[Conduct secondary screening]\nB9[[Run security watchlist check]]\nB10{Cleared by security?}\nB11[Collect belongings]\nB12[Enter departure lounge]\nB13{International flight?}\nB14[Proceed to passport control]\nB15[[Immigration verification]]\nB16{Immigration cleared?}\nB17[Resolve immigration hold]\n\nA11 --> B1\nB1 --> B2\nB2 --> B3\nB3 -- No --> B4\nB3 -- Yes --> B5\nB5 --> B6\nB6 --> B7\nB7 -- Yes --> B8\nB7 -- No --> B9\nB8 --> B9\nB9 --> B10\nB10 -- No --> B4\nB10 -- Yes --> B11\nB11 --> B12\nB12 --> B13\nB13 -- Yes --> B14\nB13 -- No --> C1\nB14 --> B15\nB15 --> B16\nB16 -- No --> B17\nB16 -- Yes --> C1\nend\n\nsubgraph Gate and Boarding\nC1[Locate assigned gate]\nC2[/Monitor boarding announcements/]\nC3{Gate changed?}\nC4[Walk to new gate location]\nC5[Wait in seating area]\nC6{Boarding group called?}\nC7[Queue at boarding lane]\nC8[/Scan boarding pass/]\nC9{Scan successful?}\nC10[Resolve boarding pass error]\nC11[[Validate passenger manifest]]\nC12[Update passenger status]\nC13[Walk through jet bridge]\nC14[Find assigned seat]\nC15[Secure carry-on luggage]\nC16[Fasten seatbelt and prepare for departure]\n\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- No --> C5\nC4 --> C5\nC5 --> C6\nC6 -- No --> C5\nC6 -- Yes --> C7\nC7 --> C8\nC8 --> C9\nC9 -- No --> C10\nC9 -- Yes --> C11\nC10 --> C11\nC11 --> C12\nC12 -- Confirmed --> C13\nC13 --> C14\nC14 --> C15\nC15 --> C16\nC16 --> End\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 51,
+        "edges": 59,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,127 @@
+flowchart TD
+    A([Start Grocery Shopping])
+    B[Identify household needs and preferences]
+    C[/Review pantry and refrigerator contents/]
+    D[(Inventory Database)]
+    E{Are essential items missing?}
+    F[Create shopping list]
+    G[Update digital list app]
+    H[[Sync List Across Devices]] 
+    I{Check current budget limits?}
+    J[/Retrieve monthly budget data/]
+    K[(Budget Records)]
+    L{Is budget sufficient?}
+    M[Adjust quantities or remove non-essentials]
+    N([ ])
+    O[Choose preferred store]
+    P{Compare prices online?}
+    Q[/Browse store websites and apps/]
+    R[(Price Database)]
+    S[Select best value store]
+    T[Plan travel route]
+    U{Need reusable bags?}
+    V[Gather reusable bags]
+    W[Travel to store]
+    X([Arrive at Store])
+    Y[Sanitize cart handle]
+    Z{Follow shopping list order?}
+    AA[Navigate to first aisle]
+    AB[Locate product on shelf]
+    AC{Is item in stock?}
+    AD[Place item in cart]
+    AE[Check for discounts]
+    AF{Discount available?}
+    AG[Apply coupon or promotion]
+    AH[Search for substitute item]
+    AI{Accept substitute?}
+    AJ[Add substitute to cart]
+    AK[Mark item as unavailable]
+    AL{All items collected?}
+    AM[Proceed to checkout]
+    AN{Self-checkout or cashier?}
+    AO[[Scan Items at Kiosk]]
+    AP[Unload cart onto conveyor belt]
+    AQ[/Scan and total items/]
+    AR[(Transaction Log)]
+    AS{Payment method valid?}
+    AT[Process payment]
+    AU{Payment approved?}
+    AV[Retry or choose another method]
+    AW[Receive receipt]
+    AX[/Store receipt digitally/]
+    AY[Bag groceries securely]
+    AZ[Return cart]
+    BA[Travel home]
+    BB[Unload groceries]
+    BC[Store items appropriately]
+    BD[Update home inventory]
+    BE([End Shopping Process])
+
+    A --> B
+    B --> C
+    C -- Retrieve data --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> N
+    F --> G
+    G -- Sync --> H
+    H --> I
+    N --> O
+    I -- Check budget --> J
+    J --> K
+    K --> L
+    L -- No --> M
+    L -- Yes --> O
+    M --> O
+    O --> P
+    P -- Yes --> Q
+    P -- No --> S
+    Q --> R
+    R --> S
+    S --> T
+    T --> U
+    U -- Yes --> V
+    U -- No --> W
+    V --> W
+    W --> X
+    X --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    Z -- No --> AA
+    AA --> AB
+    AB --> AC
+    AC -- Yes --> AD
+    AC -- No --> AH
+    AD --> AE
+    AE --> AF
+    AF -- Yes --> AG
+    AF -- No --> AL
+    AG --> AL
+    AH --> AI
+    AI -- Yes --> AJ
+    AI -- No --> AK
+    AJ --> AL
+    AK --> AL
+    AL -- No --> AA
+    AL -- Yes --> AM
+    AM --> AN
+    AN -- Self --> AO
+    AN -- Cashier --> AP
+    AO --> AQ
+    AP --> AQ
+    AQ -- Record sale --> AR
+    AR --> AS
+    AS -- Yes --> AT
+    AS -- No --> AV
+    AT --> AU
+    AU -- Approved --> AW
+    AU -- Declined --> AV
+    AV --> AT
+    AW --> AX
+    AX --> AY
+    AY --> AZ
+    AZ --> BA
+    BA --> BB
+    BB --> BC
+    BC --> BD
+    BD --> BE

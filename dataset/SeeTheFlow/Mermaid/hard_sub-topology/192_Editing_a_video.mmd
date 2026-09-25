@@ -1,0 +1,115 @@
+flowchart TD
+
+Start([Start])
+ProjectApproved{ProjectApproved}
+End([End])
+Abort([Abort])
+ArchiveDB[(ArchiveDB)]
+AssetLibraryDB[(AssetLibraryDB)]
+DeliveryPlatformDB[(DeliveryPlatformDB)]
+
+Start --> ProjectApproved
+ProjectApproved -- No --> Abort
+ProjectApproved -- Yes --> DefineScope
+
+subgraph Pre-Production Setup
+    DefineScope[DefineScope]
+    GatherRequirements[/GatherRequirements/]
+    CreateProject[[CreateProject]]
+    SetupFolders[SetupFolders]
+    ConfigureSettings[ConfigureSettings]
+    ImportBrandAssets[/ImportBrandAssets/]
+    ReviewBrief{ReviewBrief}
+    ClarifyBrief[ClarifyBrief]
+end
+
+DefineScope --> GatherRequirements
+GatherRequirements --> ReviewBrief
+ReviewBrief -- No --> ClarifyBrief
+ClarifyBrief --> ReviewBrief
+ReviewBrief -- Yes --> CreateProject
+CreateProject --> SetupFolders
+SetupFolders --> ConfigureSettings
+ConfigureSettings --> ImportBrandAssets
+ImportBrandAssets --> AssetLibraryDB
+
+subgraph Media Ingestion
+    ReceiveFootage[/ReceiveFootage/]
+    VerifyIntegrity{VerifyIntegrity}
+    RequestResend[RequestResend]
+    BackupMedia[[BackupMedia]]
+    OrganizeClips[OrganizeClips]
+    SyncAudio[[SyncAudio]]
+    LogFootage[LogFootage]
+    UpdateAssetDB[UpdateAssetDB]
+end
+
+ImportBrandAssets --> ReceiveFootage
+ReceiveFootage --> VerifyIntegrity
+VerifyIntegrity -- No --> RequestResend
+RequestResend --> ReceiveFootage
+VerifyIntegrity -- Yes --> BackupMedia
+BackupMedia --> OrganizeClips
+OrganizeClips --> SyncAudio
+SyncAudio --> LogFootage
+LogFootage --> UpdateAssetDB
+UpdateAssetDB --> AssetLibraryDB
+
+subgraph Editing Workflow
+    CreateRoughCut[CreateRoughCut]
+    InternalReview{InternalReview}
+    RefineStructure[RefineStructure]
+    AddBroll[AddBroll]
+    AddMusic[/AddMusic/]
+    AdjustAudio[AdjustAudio]
+    AddGraphics[AddGraphics]
+    ColorCorrection[[ColorCorrection]]
+    ApplyEffects[ApplyEffects]
+    ClientPreview[/ClientPreview/]
+    ClientFeedback{ClientFeedback}
+    ImplementChanges[ImplementChanges]
+end
+
+UpdateAssetDB --> CreateRoughCut
+CreateRoughCut --> InternalReview
+InternalReview -- No --> RefineStructure
+RefineStructure --> AddBroll
+AddBroll --> AddMusic
+AddMusic --> AdjustAudio
+AdjustAudio --> AddGraphics
+AddGraphics --> ColorCorrection
+ColorCorrection --> ApplyEffects
+ApplyEffects --> InternalReview
+InternalReview -- Yes --> ClientPreview
+ClientPreview --> ClientFeedback
+ClientFeedback -- Revisions --> ImplementChanges
+ImplementChanges --> CreateRoughCut
+ClientFeedback -- Approved --> FinalizeEdit
+
+subgraph Post-Production and Delivery
+    FinalizeEdit[FinalizeEdit]
+    QualityCheck{QualityCheck}
+    FixIssues[FixIssues]
+    ExportMaster[/ExportMaster/]
+    CreateVersions[CreateVersions]
+    CompressFiles[[CompressFiles]]
+    UploadContent[/UploadContent/]
+    ConfirmUpload{ConfirmUpload}
+    NotifyClient[NotifyClient]
+    ArchiveProject[ArchiveProject]
+end
+
+FinalizeEdit --> QualityCheck
+QualityCheck -- No --> FixIssues
+FixIssues --> QualityCheck
+QualityCheck -- Yes --> ExportMaster
+ExportMaster --> CreateVersions
+CreateVersions --> CompressFiles
+CompressFiles --> UploadContent
+UploadContent --> ConfirmUpload
+ConfirmUpload -- No --> UploadContent
+ConfirmUpload -- Yes --> NotifyClient
+NotifyClient --> ArchiveProject
+ArchiveProject --> ArchiveDB
+UploadContent --> DeliveryPlatformDB
+ArchiveProject --> End

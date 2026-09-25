@@ -1,0 +1,43 @@
+flowchart TD
+    Start([Start Legal Consultation])
+    ClientInquiry[/Client provides case details and objectives/]
+    OpenCaseFile[Create and register new case file]
+    ConflictCheck{Conflict check required?}
+    ConflictDB[(Client Conflict Database)]
+    ConflictExists{Conflict exists}
+    DeclineRepresentation[Decline representation and notify client]
+    EngagementLetter[/Engagement letter and fee structure/]
+    SignAgreement[Execute engagement agreement]
+    ConsultationPrep[[Prepare for consultation session]]
+    CollectDocuments[/Collect relevant documents and evidence/]
+    LegalResearch[[Conduct legal research]]
+    StrategyDB[(Knowledge Base)]
+    DevelopStrategy[Develop legal strategy]
+    ConsultationMeeting[Hold consultation meeting with client]
+    FurtherAction{Further action needed?}
+    FollowUpTasks[Perform follow-up tasks]
+    CloseCase[Close case and archive records]
+    End([End Consultation Process])
+    Empty([ ])
+
+    Start -- Inquiry received --> ClientInquiry
+    ClientInquiry -- Submit details --> OpenCaseFile
+    OpenCaseFile -- Initiate review --> ConflictCheck
+    ConflictCheck -- Search records --> ConflictDB
+    ConflictDB --> ConflictExists
+    ConflictExists -- Yes --> DeclineRepresentation
+    DeclineRepresentation --> End
+    ConflictExists -- No --> EngagementLetter
+    EngagementLetter --> SignAgreement
+    SignAgreement -- Signed --> ConsultationPrep
+    ConsultationPrep --> CollectDocuments
+    CollectDocuments --> LegalResearch
+    LegalResearch --> StrategyDB
+    StrategyDB --> DevelopStrategy
+    DevelopStrategy -- Strategy ready --> ConsultationMeeting
+    ConsultationMeeting -- Discuss findings --> FurtherAction
+    FurtherAction -- Additional work required --> FollowUpTasks
+    FollowUpTasks --> ConsultationPrep
+    FurtherAction -- Matter resolved --> CloseCase
+    CloseCase --> End
+    End --> Empty

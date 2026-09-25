@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Public Hearing Initiated])
+End([Hearing Closed])
+Archive[(Official Records Database)]
+NoticeBoard[/Public Notice Issued/]
+ComplaintBox[/Public Submissions/]
+Oversight[[Independent Oversight Review]]
+EmptyEnd([ ])
+
+Start --> NoticeBoard
+NoticeBoard -- Published --> ComplaintBox
+ComplaintBox --> Archive
+Archive --> Oversight
+Oversight -- Recommendations --> Start
+
+subgraph PreHearingPreparation [Pre-Hearing Preparation]
+A1[Receive petition or regulatory requirement]
+A2{Is hearing legally required?}
+A3[Obtain executive authorization]
+A4[/Draft public notice and agenda/]
+A5[Schedule date and venue]
+A6[Appoint hearing panel members]
+A7[[Legal compliance review]]
+A8[(Stakeholder Registry Database)]
+A9[/Notify stakeholders and media/]
+
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> EmptyEnd
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- Approved --> A8
+A7 -- Revisions needed --> A4
+A8 --> A9
+A9 -- Notifications sent --> Start
+end
+
+subgraph HearingExecution [Hearing Execution]
+B1[Open the public session]
+B2[/Register attendees/]
+B3[Explain procedures and rules]
+B4{Quorum present?}
+B5[Proceed with presentations]
+B6[/Collect oral testimonies/]
+B7[/Collect written statements/]
+B8[Panel questions participants]
+B9{Disruptions occur?}
+B10[Issue warning to disruptor]
+B11[Pause session temporarily]
+B12[Close evidence submission]
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B11
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 -- Yes --> B10
+B10 --> B11
+B9 -- No --> B12
+B11 -- Session resumed --> B5
+B12 --> Archive
+end
+
+subgraph PostHearingActivities [Post-Hearing Activities]
+C1[Review all submitted evidence]
+C2[[Expert technical assessment]]
+C3{Is additional information required?}
+C4[/Request supplementary documents/]
+C5[Deliberate on findings]
+C6[Draft official report]
+C7[(Decision Archive)]
+C8[/Publish final decision/]
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C1
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Public release --> End
+end

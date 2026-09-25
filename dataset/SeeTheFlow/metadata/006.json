@@ -1,0 +1,72 @@
+{
+  "index": 6,
+  "context": "Running marathon",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Marathon Goal Set])\nB([ ])\nC[Research race options and requirements]\nD[/Submit registration form/]\nE[(Registration Database)]\nF{Medical clearance approved?}\nG[[Complete medical evaluation]]\nH[Design structured training plan]\nI[[Weekly training cycle]]\nJ{Injury detected?}\nK[Adjust training intensity]\nL[/Track pace and distance data/]\nM[(Training Log Database)]\nN[Maintain balanced nutrition and hydration]\nO{Race day arrived?}\nP[Travel to race location]\nQ([ ])\nR[Warm up and mental preparation]\nS[Run marathon at planned pace]\nT{Energy levels critical?}\nU[Apply fueling strategy]\nV([Finish Line Crossed])\nW[/Record official race results/]\nX[(Results Archive)]\nY[Celebrate achievement and recover]\n\nA --> B\nB --> C\nC --> D\nD -- Data saved --> E\nE --> F\nF -- No --> G\nG --> F\nF -- Yes --> H\nH --> I\nI --> J\nJ -- Yes --> K\nK --> I\nJ -- No --> L\nL -- Sync data --> M\nM --> N\nN --> O\nO -- No --> I\nO -- Yes --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- Yes --> U\nU --> S\nT -- No --> V\nV --> W\nW -- Archive results --> X\nX --> Y",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Marathon Journey])\nEnd([Finish Line Crossed])\nTransition([ ])\nRaceDB[(Training Log Database)]\n\nStart --> A1\n\nsubgraph Preparation Phase\nA1[Set marathon goal and target time]\nA2[/Register for marathon event/]\nA3[Create structured training plan]\nA4[[Consult coach or training app]]\nA5[Build weekly mileage gradually]\nA6{Injury or pain detected?}\nA7[Adjust training intensity]\nA8[Continue scheduled workouts]\nA9[(Store training metrics)]\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 -- Yes --> A7\nA6 -- No --> A8\nA7 --> A8\nA8 --> A9\nA9 --> RaceDB\nend\n\nA9 --> Transition\n\nsubgraph Pre-Race Preparation\nB1[Follow carbohydrate loading strategy]\nB2[/Prepare race kit and bib number/]\nB3[Review race route and elevation]\nB4{Weather forecast acceptable?}\nB5[Adjust clothing and hydration plan]\nB6[Sleep early before race day]\nTransition --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB5 --> B6\nend\n\nB6 --> C1\n\nsubgraph Race Execution\nC1[Arrive at starting area early]\nC2[/Warm up and stretch lightly/]\nC3{Start signal given?}\nC4[Maintain planned pace]\nC5[Hydrate at aid stations]\nC6{Energy level critical?}\nC7[Reduce pace and refuel]\nC8[Push toward final kilometers]\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- Wait --> C3\nC4 --> C5\nC5 --> C6\nC6 -- Yes --> C7\nC6 -- No --> C8\nC7 --> C8\nend\n\nC8 -- Final sprint --> End\nEnd -- Record results --> RaceDB",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 31,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Marathon Journey])\n    B([ ])\n    C[Define personal marathon goal]\n    D{Is this your first marathon?}\n    E[Research beginner training plans]\n    F[Optimize advanced performance plan]\n    G[[Create structured training schedule]]\n    H[/Register for marathon event/]\n    I[(Training Log Database)]\n    J[Begin weekly training cycle]\n    K[Complete long-distance run]\n    L[Perform speed workout]\n    M[Strength training session]\n    N{Injury detected?}\n    O[Consult sports physician]\n    P[Modify training intensity]\n    Q[Continue planned workouts]\n    R[/Track nutrition and hydration/]\n    S[(Nutrition Records)]\n    T{Energy levels adequate?}\n    U[Adjust calorie intake]\n    V[Maintain balanced diet]\n    W[Prepare race gear and kit]\n    X[/Check weather forecast/]\n    Y{Adverse conditions expected?}\n    Z[Adapt race strategy]\n    AA[Attend pre-race briefing]\n    AB([ ])\n    AC[Start race at steady pace]\n    AD{Mid-race fatigue?}\n    AE[Apply pacing strategy]\n    AF[Hydrate at aid station]\n    AG[Push through final kilometers]\n    AH([Finish Marathon])\n    AI[/Record finishing time/]\n    AJ[(Performance Database)]\n    AK[[Post-race recovery routine]]\n    AL([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    E --> G\n    F --> G\n    G --> H\n    H -- Registration confirmed --> J\n    J --> K\n    J --> L\n    J --> M\n    K --> I\n    L --> I\n    M --> I\n    J --> N\n    N -- Yes --> O\n    O --> P\n    P --> Q\n    N -- No --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T -- No --> U\n    T -- Yes --> V\n    U --> J\n    V --> W\n    W --> X\n    X --> Y\n    Y -- Yes --> Z\n    Y -- No --> AA\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD -- Yes --> AE\n    AD -- No --> AF\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 44,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Start Marathon Journey])\nB[(Training Log Database)]\nC([Finish Line Celebration])\nD([ ])\nE[/Register for Official Marathon/]\n\nA --> D\nD --> E\nE -- Confirmation received --> B\n\n%% Preparation Phase\nsubgraph Preparation Phase\nP1[Assess current fitness level]\nP2{Medical clearance required?}\nP3[/Schedule health check/]\nP4[Set realistic marathon goal]\nP5[[Create structured training plan]]\nP6[Purchase running shoes and gear]\nP7[(Nutrition Plan Database)]\nP8[Establish balanced diet]\nP9[Hydration strategy]\nP10{Injury detected?}\nend\n\nE --> P1\nP1 --> P2\nP2 -- Yes --> P3\nP2 -- No --> P4\nP3 --> P4\nP4 --> P5\nP5 -- Plan stored --> B\nP5 --> P6\nP6 --> P8\nP8 --> P7\nP8 --> P9\nP9 --> P10\n\n%% Training Phase\nsubgraph Training Phase\nT1[Weekly mileage build-up]\nT2[Long endurance run]\nT3[Interval training session]\nT4[Strength conditioning]\nT5{Fatigue level high?}\nT6[Active recovery day]\nT7[[Monitor heart rate and pace]]\nT8[/Log training results/]\nT9[Adjust plan if needed]\nend\n\nP10 -- Yes --> T6\nP10 -- No --> T1\nT1 --> T2\nT2 --> T3\nT3 --> T4\nT4 --> T5\nT5 -- Yes --> T6\nT5 -- No --> T7\nT6 --> T7\nT7 --> T8\nT8 -- Data saved --> B\nT8 --> T9\nT9 --> T1\n\n%% Race Day Execution\nsubgraph Race Day Execution\nR1[Pre-race warm-up routine]\nR2[/Consume pre-race nutrition/]\nR3{Weather conditions favorable?}\nR4[Adjust pacing strategy]\nR5[Maintain steady pace]\nR6[Hydrate at aid stations]\nR7{Energy crash?}\nR8[Use energy gel]\nR9[Final sprint push]\nend\n\nT9 -- Taper complete --> R1\nR1 --> R2\nR2 --> R3\nR3 -- No --> R4\nR3 -- Yes --> R5\nR4 --> R5\nR5 --> R6\nR6 --> R7\nR7 -- Yes --> R8\nR7 -- No --> R9\nR8 --> R9\nR9 --> C",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Marathon Journey])\nB[/Register for marathon event/]\nC[Confirm race category and distance]\nD[(Runner Database)]\nE[Receive confirmation email]\nF{Is medical clearance required?}\nG[Schedule medical examination]\nH[/Upload medical certificate/]\nI{Medical approved?}\nJ[Begin structured training plan]\nK[[Weekly Training Cycle]]\nL[Long distance run]\nM[Speed workout]\nN[Strength training session]\nO[Rest and recovery day]\nP[(Training Log)]\nQ{Injury detected?}\nR[Consult physiotherapist]\nS[Adjust training intensity]\nT[Purchase running gear]\nU[/Hydration and nutrition plan/]\nV[[Pre-Race Preparation Routine]]\nW[Carbohydrate loading]\nX[Prepare race kit]\nY[Sleep adequately before race]\nZ([Race Day Start])\nAA[/Arrive at starting line/]\nAB[Warm up muscles]\nAC{Weather conditions safe?}\nAD[Adjust pacing strategy]\nAE[Begin marathon run]\nAF[Maintain steady pace]\nAG[/Hydrate at aid station/]\nAH{Energy level stable?}\nAI[Consume energy gel]\nAJ[Reduce pace temporarily]\nAK{Severe pain or cramps?}\nAL[Seek medical support]\nAM([ ])\nAN[Resume controlled running]\nAO[Approach final kilometers]\nAP[Increase effort gradually]\nAQ([Finish Line])\nAR[/Record finish time/]\nAS[(Race Results Database)]\nAT[Cool down walk]\nAU[Post-race stretching]\nAV[[Recovery Protocol]]\nAW([ ])\nAX([End Marathon Process])\n\nA --> B\nB -->|Registration completed| C\nC --> D\nD -->|Data stored| E\nE --> F\nF -->|Yes| G\nF -->|No| J\nG --> H\nH --> I\nI -->|Approved| J\nI -->|Rejected| G\nJ --> K\nK --> L\nK --> M\nK --> N\nK --> O\nL --> P\nM --> P\nN --> P\nO --> P\nP --> Q\nQ -->|Yes| R\nQ -->|No| T\nR --> S\nS --> K\nT --> U\nU --> V\nV --> W\nV --> X\nV --> Y\nW --> Z\nX --> Z\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC -->|No| AD\nAC -->|Yes| AE\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -->|Yes| AF\nAH -->|No| AI\nAI --> AF\nAF --> AK\nAK -->|Yes| AL\nAK -->|No| AN\nAL --> AM\nAM --> AX\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW\nAW --> AX",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 60,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Race Day Begins])\nB([Finish Line Crossed])\nC[(Training Log Database)]\nD[(Medical Records Database)]\nE([ ])\nF([ ])\nG[[Emergency Response Procedure]]\n\nA --> E\nE --> H\nY --> B\nB --> F\n\n%% Registration and Preparation\nsubgraph Registration_and_Planning [Registration and Planning Phase]\nH[Research suitable marathon events]\nI{Is the runner registered?}\nJ[/Complete online registration form/]\nK[/Pay registration fee/]\nL[Receive confirmation email]\nM[(Race Registration Database)]\nN[Download training plan]\nO[[Create personalized training schedule]]\nP[Set performance goal]\nend\n\nH --> I\nI -- No --> J\nJ --> K\nK --> M\nM --> L\nI -- Yes --> N\nL --> N\nN --> O\nO --> P\nP --> Q\n\n%% Training Phase\nsubgraph Training_and_Conditioning [Training and Conditioning Phase]\nQ[Begin structured training program]\nR[Weekly long run]\nS[Speed workout session]\nT[Strength training routine]\nU[Rest and recovery day]\nV{Injury detected?}\nW[/Consult sports physician/]\nX[(Medical Records Database)]\nY1[Adjust training intensity]\nZ[Track progress metrics]\nAA[/Log workout data/]\nAB[Monitor nutrition intake]\nAC[Hydration management]\nend\n\nQ --> R\nQ --> S\nQ --> T\nR --> Z\nS --> Z\nT --> Z\nZ --> AA\nAA --> C\nQ --> U\nU --> V\nV -- Yes --> W\nW --> X\nX --> Y1\nY1 --> Q\nV -- No --> AB\nAB --> AC\nAC --> Q\n\n%% Pre-Race Preparation\nsubgraph Pre_Race_Preparation [Pre-Race Preparation]\nAD[Reduce mileage during taper]\nAE[Prepare race gear]\nAF[/Check weather forecast/]\nAG{Weather conditions acceptable?}\nAH[Adjust clothing strategy]\nAI[Pack race kit bag]\nAJ[Review race route map]\nAK[[Mental visualization routine]]\nend\n\nQ --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- No --> AH\nAG -- Yes --> AI\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\n\n%% Race Execution\nsubgraph Race_Execution [Race Execution Phase]\nAL[Arrive at starting area]\nAM[/Warm up exercises/]\nAN{Start signal given?}\nAO[Begin running]\nAP[Maintain planned pace]\nAQ{Energy level stable?}\nAR[Consume energy gel]\nAS[Hydrate at aid station]\nAT{Severe pain or distress?}\nAU[[Emergency Response Procedure]]\nAV[Push through final kilometers]\nAW[Final sprint effort]\nend\n\nAL --> AM\nAM --> AN\nAN -- Yes --> AO\nAN -- Wait --> AM\nAO --> AP\nAP --> AQ\nAQ -- No --> AR\nAR --> AS\nAQ -- Yes --> AS\nAS --> AT\nAT -- Yes --> AU\nAU --> G\nAT -- No --> AV\nAV --> AW\nAW --> Y\n\n%% Post-Race Activities\nsubgraph Post_Race_Recovery [Post-Race Recovery]\nY[Cross timing mat]\nAZ[/Receive finisher medal/]\nBA[Cool down walk]\nBB[Stretch major muscle groups]\nBC[Rehydrate and refuel]\nBD[/Review official race results/]\nBE[Analyze performance data]\nBF[Update training log]\nend\n\nY --> AZ\nAZ --> BA\nBA --> BB\nBB --> BC\nBC --> BD\nBD --> BE\nBE --> BF\nBF --> C\nC --> B",
+      "validation": {
+        "ok": true,
+        "nodes": 57,
+        "edges": 65,
+        "subgraphs": 5,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

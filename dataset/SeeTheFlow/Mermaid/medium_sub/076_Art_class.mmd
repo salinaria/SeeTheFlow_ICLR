@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Art Class Begins])
+End([Class Concludes])
+Transition1([ ])
+Archive[(Artwork Archive Database)]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Preparation Phase
+A1[Welcome students and introduce the theme]
+A2[/Display agenda and objectives/]
+A3[Check materials availability]
+A4{Are all supplies ready?}
+A5[Distribute art kits]
+A6[Arrange seating for collaboration]
+A7[[Review safety guidelines]] 
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- Yes --> A5
+A4 -- No --> A3
+A5 --> A6
+A6 --> A7
+end
+
+subgraph Instruction Phase
+B1[Explain artistic concept with examples]
+B2[/Show reference images/]
+B3[Demonstrate core techniques]
+B4{Do students understand the concept?}
+B5[Clarify questions with live demo]
+B6[[Technique Practice Routine]]
+B7[Provide individual guidance]
+B8{Is additional support required?}
+
+A7 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B5
+end
+
+subgraph Creation and Review Phase
+C1[Students begin creating artwork]
+C2[/Collect progress feedback/]
+C3{Is progress satisfactory?}
+C4[Offer constructive critique]
+C5[Encourage creative adjustments]
+C6[[Peer Review Session]]
+C7[Finalize artwork]
+C8[/Submit finished pieces/]
+C9[(Class Portfolio Database)]
+C10{Time remaining?}
+
+B8 -- No --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C6
+C4 --> C5
+C5 --> C1
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- Yes --> C1
+end
+
+C10 -- No --> D1
+
+D1[Lead reflection discussion]
+D2[/Gather student feedback forms/]
+D3[Summarize key learning outcomes]
+D4[[Cleanup Procedure]]
+D5{Materials returned?}
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- No --> D4
+D5 -- Yes --> Archive
+Archive --> End

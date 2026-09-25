@@ -1,0 +1,50 @@
+graph LR
+    N0([start])
+    N1[[Workout Planning]]
+    N2([Senior Fitness Programs])
+    N3([Wearable Fitness Devices])
+    N4[(Posture Correction)]
+    N5([Cross_Training])
+    N6([end])
+    S0(( ))
+    S1(( ))
+    subgraph Hydration for Exercise
+        nest0_0(Running Coaching)
+        nest0_1[/Fitness Equipment Maintenance/]
+        nest0_2[[Group Fitness Classes]]
+    end
+    N0 -.-> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 -.-> |yes| N6
+    nest0_0 --> |no| nest0_1
+    nest0_1 -.-> |yes| nest0_2
+    N3 --> nest0_0
+    nest0_2 -.-> |no| N4
+    N0 --> S0
+    S0 --> N6
+    S0 -.-> N3
+    N2 --> S1
+    S1 --> |no| N4
+    S1 -.-> |no| N5
+    style S0 fill:#ECEFF1,stroke:#90A4AE
+    style S1 fill:#FFDCD6,stroke:#FFB2A5
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#90A4AE,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#90A4AE,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#90A4AE,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#3F51B5,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#90A4AE,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#90A4AE,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#90A4AE,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#3F51B5,stroke-width:2px,fill:none;

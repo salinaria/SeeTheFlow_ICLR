@@ -1,0 +1,74 @@
+flowchart TD
+    A([Start Browsing Session])
+    B[/Enter reddit.com URL in browser/]
+    C[Load Homepage]
+    D{Authenticated?}
+    E[Display personalized home feed based on subscriptions]
+    F[Show popular posts from default communities]
+    G[/Enter username and password/]
+    H[Validate Credentials]
+    I{Login Successful?}
+    J[Display login error message and retry option]
+    K[(User Database)]
+    L[(Post Database)]
+    M[Render Feed]
+    N{Select a Post?}
+    O[Open Post Detail]
+    P[Load Comments]
+    Q{Add Comment?}
+    R[/Submit comment text/]
+    S[Save Comment]
+    T[[Run Moderation Checks]]
+    U{Content Approved?}
+    V[Publish Comment]
+    W[Notify user of policy violation]
+    X{Upvote or Downvote?}
+    Y[Update Vote Count]
+    Z{Navigate to Subreddit?}
+    AA[Open Subreddit Page]
+    AB[Filter Posts]
+    AC([End Session])
+    AD([ ])
+    AE[Search Reddit]
+    AF[/Enter search query/]
+    AG[Display search results]
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> M
+    F --> M
+    M --> N
+    N -- Yes --> O
+    N -- No --> Z
+    O --> P
+    P --> Q
+    Q -- Yes --> R
+    Q -- No --> X
+    R --> T
+    T --> U
+    U -- Approved --> S
+    U -- Rejected --> W
+    S --> V
+    V --> X
+    X -- Vote Cast --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    Z -- No --> AE
+    AE --> AF
+    AF --> AG
+    AG --> N
+    D -- Login Required --> G
+    G --> H
+    H --> K
+    H --> I
+    I -- Success --> E
+    I -- Failure --> J
+    J --> G
+    O --> L
+    AA --> AB
+    AB --> M
+    Z -- Exit --> AC
+    AC --> AD

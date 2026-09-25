@@ -1,0 +1,64 @@
+flowchart TD
+
+%% Independent Nodes
+A([A]) 
+B[/B/]
+C[(C)]
+Z([Z])
+Y([Y])
+
+A --> B
+B -- Store data --> C
+
+subgraph Pre_Cleaning_Assessment [Pre_Cleaning_Assessment]
+    D[D]
+    E[E]
+    F[F]
+    G{G}
+    H[H]
+    I[I]
+end
+
+B --> D
+D --> E
+E --> F
+F --> G
+G -- No issues --> H
+G -- Yes --> I
+I --> H
+
+subgraph Cleaning_Procedure [Cleaning_Procedure]
+    J[J]
+    K[[K]]
+    L[L]
+    M[/M/]
+    N{N}
+    O[O]
+    P[P]
+end
+
+H --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> P
+
+subgraph Post_Cleaning_and_Education [Post_Cleaning_and_Education]
+    Q[Q]
+    R[[R]]
+    S[/S/]
+    T{T}
+    U[U]
+end
+
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> Y
+U --> Y
+Y --> Z

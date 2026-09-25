@@ -1,0 +1,126 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+TicketDB[(TicketDB)]
+ArtistDB[(ArtistDB)]
+InventoryDB[(InventoryDB)]
+SalesDB[(SalesDB)]
+
+Start --> Arrival
+Arrival[Arrival]
+Arrival --> SecurityCheck
+
+subgraph Pre-Event Preparation
+    Prep1[Prep1]
+    Prep2[Prep2]
+    Prep3[[Prep3]] 
+    Prep4{Prep4}
+    Prep5[Prep5]
+    Prep6[Prep6]
+    Prep7[/Prep7/]
+    Prep8{Prep8}
+    Prep9[Prep9]
+    Prep10[Prep10]
+end
+
+subgraph Guest Entry and Validation
+    SecurityCheck[SecurityCheck]
+    ScanTicket[/ScanTicket/]
+    ValidateTicket{ValidateTicket}
+    DenyEntry[DenyEntry]
+    AllowEntry[AllowEntry]
+    UpdateDB[UpdateDB]
+    CrowdControl[CrowdControl]
+end
+
+subgraph Live Performance Management
+    Intro[Intro]
+    Performer1[Performer1]
+    TransitionAct[TransitionAct]
+    Performer2[Performer2]
+    MonitorCrowd[MonitorCrowd]
+    IssueDetected{IssueDetected}
+    TechFix[[TechFix]]
+    ContinueShow[ContinueShow]
+    Encore{Encore}
+    EncorePlay[EncorePlay]
+end
+
+subgraph Operations and Sales
+    MerchOpen[MerchOpen]
+    FoodOpen[FoodOpen]
+    ProcessSale[/ProcessSale/]
+    UpdateInventory[UpdateInventory]
+    Restock{Restock}
+    RefillStock[RefillStock]
+    RecordSale[RecordSale]
+end
+
+subgraph Post-Event Closure
+    Outro[Outro]
+    GuideExit[GuideExit]
+    ClearVenue[ClearVenue]
+    Dismantle[Dismantle]
+    FinalReport[[FinalReport]]
+    ArchiveData[ArchiveData]
+end
+
+Arrival --> Prep1
+Prep1 --> Prep2
+Prep2 --> Prep3
+Prep3 --> Prep4
+Prep4 -- No --> Prep5
+Prep5 --> Prep3
+Prep4 -- Yes --> Prep6
+Prep6 --> Prep7
+Prep7 --> Prep8
+Prep8 -- No --> Prep9
+Prep9 --> Prep8
+Prep8 -- Yes --> Prep10
+Prep10 --> SecurityCheck
+
+SecurityCheck --> ScanTicket
+ScanTicket --> ValidateTicket
+ValidateTicket -- No --> DenyEntry
+ValidateTicket -- Yes --> AllowEntry
+AllowEntry --> UpdateDB
+UpdateDB --> TicketDB
+AllowEntry --> CrowdControl
+DenyEntry --> Transition
+
+CrowdControl --> Intro
+Intro --> Performer1
+Performer1 --> TransitionAct
+TransitionAct --> Performer2
+Performer2 --> MonitorCrowd
+MonitorCrowd --> IssueDetected
+IssueDetected -- Yes --> TechFix
+TechFix --> ContinueShow
+IssueDetected -- No --> ContinueShow
+ContinueShow --> Encore
+Encore -- Yes --> EncorePlay
+Encore -- No --> Outro
+EncorePlay --> Outro
+
+MerchOpen --> ProcessSale
+FoodOpen --> ProcessSale
+ProcessSale --> UpdateInventory
+UpdateInventory --> InventoryDB
+UpdateInventory --> Restock
+Restock -- Yes --> RefillStock
+Restock -- No --> RecordSale
+RefillStock --> RecordSale
+RecordSale --> SalesDB
+
+Arrival -- Gates open --> MerchOpen
+Arrival -- Concessions ready --> FoodOpen
+
+Outro --> GuideExit
+GuideExit --> ClearVenue
+ClearVenue --> Dismantle
+Dismantle --> FinalReport
+FinalReport --> ArchiveData
+ArchiveData --> End

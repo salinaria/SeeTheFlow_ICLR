@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive 'arr' and 'n'"/]
+    B --> C["Initialize loop index 'i' to 0"]
+    C --> D{"Check if arr[i] == i"}
+    D -->|"Yes"| E[/"Return index 'i' as fixed point"/]
+    E --> F(["End"])
+    D -->|"No"| G["Increment 'i'"]
+    G --> H{"i < n"}
+    H -->|"Yes"| D
+    H -->|"No"| I[/"Return -1 as no fixed point found"/]
+    I --> F

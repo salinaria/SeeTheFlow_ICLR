@@ -1,0 +1,112 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([START])
+END([END])
+EMPTY([EMPTY])
+CentralDB[(CentralDB)]
+AuditLog[(AuditLog)]
+EmergencyExit([EmergencyExit])
+
+START -->|e| A1
+END --> EMPTY
+
+%% Passenger Services Subgraph
+subgraph Passenger_Services [Passenger_Services]
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[/A5/]
+A6[A6]
+A7{A7}
+A8[A8]
+A9[A9]
+A10[A10]
+A11{A11}
+A12[A12]
+A13[A13]
+A14[[A14]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 -->|e| CentralDB
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A9
+A8 -->|e| A9
+A9 --> A10
+A10 --> A11
+A11 -- No --> A12
+A11 -- Yes --> A13
+A12 --> A13
+A3 -->|e| A14
+A14 --> A9
+
+%% Operations Management Subgraph
+subgraph Operations_Management [Operations_Management]
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4[B4]
+B5{B5}
+B6[[B6]]
+B7[B7]
+B8[/B8/]
+B9[B9]
+B10[B10]
+B11{B11}
+B12[B12]
+end
+
+A13 -->|e| B10
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B6
+B5 -- No --> B7
+B6 -->|e| B7
+B7 --> B8
+B8 --> B9
+B9 --> CentralDB
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> B1
+B12 --> AuditLog
+
+%% Support Services Subgraph
+subgraph Support_Services [Support_Services]
+C1[C1]
+C2{C2}
+C3[C3]
+C4[/C4/]
+C5[C5]
+C6[/C6/]
+C7[C7]
+C8[[C8]]
+C9{C9}
+C10[C10]
+end
+
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C5
+C3 --> C4
+C4 --> AuditLog
+C5 --> C6
+C6 --> CentralDB
+C7 --> CentralDB
+C8 --> END
+C1 --> C9
+C9 -- Yes --> C10
+C10 --> EmergencyExit
+C9 -- No --> C7
+
+B1 -->|e| CentralDB
+CentralDB -->|e| C8
+A13 -->|e| END

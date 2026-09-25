@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive([Archive])
+MediaDB[(MediaDB)]
+ExportDB[(ExportDB)]
+
+Start --> MediaDB
+Start --> ProjectSetup
+
+subgraph Pre-Production Setup
+    ProjectSetup[ProjectSetup]
+    ImportFootage[/ImportFootage/]
+    OrganizeClips[OrganizeClips]
+    VerifyMedia{VerifyMedia}
+    MissingAssets[/MissingAssets/]
+end
+
+MediaDB -- Retrieve assets --> ImportFootage
+ProjectSetup --> ImportFootage
+ImportFootage --> OrganizeClips
+OrganizeClips --> VerifyMedia
+VerifyMedia -- No --> MissingAssets
+MissingAssets -- Resolved --> ImportFootage
+VerifyMedia -- Yes --> TimelineAssembly
+
+subgraph Editing and Assembly
+    TimelineAssembly[TimelineAssembly]
+    RoughCut[RoughCut]
+    ReviewCut{ReviewCut}
+    TrimClips[TrimClips]
+    AddAudio[/AddAudio/]
+    AudioSync{AudioSync}
+    FixAudio[FixAudio]
+end
+
+TimelineAssembly --> RoughCut
+RoughCut --> ReviewCut
+ReviewCut -- No --> TrimClips
+TrimClips --> RoughCut
+ReviewCut -- Yes --> AddAudio
+AddAudio --> AudioSync
+AudioSync -- No --> FixAudio
+FixAudio --> AddAudio
+AudioSync -- Yes --> ColorPhase
+
+subgraph Post-Production and Delivery
+    ColorPhase[ColorPhase]
+    ApplyPreset[[ApplyPreset]]
+    AddGraphics[AddGraphics]
+    QualityCheck{QualityCheck}
+    FinalAdjustments[FinalAdjustments]
+    ExportVideo[/ExportVideo/]
+end
+
+ColorPhase --> ApplyPreset
+ApplyPreset --> AddGraphics
+AddGraphics --> QualityCheck
+QualityCheck -- No --> FinalAdjustments
+FinalAdjustments --> ColorPhase
+QualityCheck -- Yes --> ExportVideo
+ExportVideo -- Success --> ExportDB
+ExportVideo -- Failure --> FinalAdjustments
+ExportDB --> End
+End --> Archive

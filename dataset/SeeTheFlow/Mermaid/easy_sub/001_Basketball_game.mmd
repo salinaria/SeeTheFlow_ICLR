@@ -1,0 +1,74 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+StatsDB[(Game Statistics Database)]
+ReplayCenter[[Instant Replay Review]]
+
+Start --> Transition
+Transition --> Arrival[/Teams arrive and check in/]
+Arrival --> Warmup[Players warm up on court]
+
+subgraph Pre-Game Preparation
+    Lineup[Confirm starting lineup]
+    StrategyMeeting[Discuss tactics and assignments]
+    UniformCheck{Uniforms compliant with rules?}
+    FixIssues[Resolve uniform or equipment issues]
+    ReadySignal[Notify officials of readiness]
+end
+
+Warmup --> Lineup
+Lineup --> StrategyMeeting
+StrategyMeeting --> UniformCheck
+UniformCheck -- No --> FixIssues
+FixIssues --> UniformCheck
+UniformCheck -- Yes --> ReadySignal
+
+ReadySignal --> TipOff([ ])
+
+subgraph Game Play
+    OpeningTip[Opening tip-off]
+    Possession[Team gains possession]
+    ShotAttempt[Attempt shot]
+    ScoreUpdate[/Update scoreboard/]
+    Turnover[Change possession]
+    FoulCheck{Foul committed?}
+    FreeThrows[Execute free throws]
+    QuarterEnd{Quarter time expired?}
+end
+
+TipOff --> OpeningTip
+OpeningTip --> Possession
+Possession --> ShotAttempt
+ShotAttempt -- Successful --> ScoreUpdate
+ShotAttempt -- Missed --> Turnover
+Turnover --> Possession
+Possession --> FoulCheck
+FoulCheck -- Yes --> FreeThrows
+FreeThrows --> ScoreUpdate
+FoulCheck -- No --> QuarterEnd
+ScoreUpdate --> StatsDB
+QuarterEnd -- No --> Possession
+
+subgraph Game Management
+    TimeoutCall[Coach calls timeout]
+    ReviewDecision{Play under review?}
+    AdjustStrategy[Adjust strategy]
+    RecordStats[/Log player statistics/]
+end
+
+QuarterEnd -- Yes --> TimeoutCall
+TimeoutCall --> AdjustStrategy
+AdjustStrategy --> Possession
+ScoreUpdate --> RecordStats
+RecordStats --> StatsDB
+FoulCheck --> ReviewDecision
+ReviewDecision -- Yes --> ReplayCenter
+ReplayCenter --> ScoreUpdate
+ReviewDecision -- No --> Possession
+
+OvertimeCheck{Tie at final buzzer?}
+QuarterEnd --> OvertimeCheck
+OvertimeCheck -- Yes --> OpeningTip
+OvertimeCheck -- No --> End

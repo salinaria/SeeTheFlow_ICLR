@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B[/"Enter number to check (num)"/]
+    B --> C{"Is num equal to 0?"}
+    C -->|Yes| D[/"Fibonacci Number"/]
+    C -->|No| E{"Is num equal to 1?"}
+    E -->|Yes| F[/"Fibonacci Number"/]
+    E -->|No| G["Initialize a to 0, b to 1, c to 0"]
+    G --> H{"Is c less than num?"}
+    H -->|Yes| I["c = a + b"]
+    I --> J["a = b"]
+    J --> K["b = c"]
+    K --> H
+    H -->|No| L{"Is c equal to num?"}
+    L -->|Yes| M[/"Fibonacci Number"/]
+    L -->|No| N[/"Not a Fibonacci Number"/]
+    D --> O(["End"])
+    F --> O
+    M --> O
+    N --> O

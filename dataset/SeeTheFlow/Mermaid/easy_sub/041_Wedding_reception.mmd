@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Wedding Reception Begins])
+End([Reception Concludes])
+Transition([ ])
+GuestDB[(Guest List Database)]
+
+Start --> ArrivalCheck
+Start --> GuestDB
+
+subgraph Guest_Arrival_and_Welcome
+    ArrivalCheck[/Guest arrival and check-in/]
+    VerifyRSVP{RSVP confirmed?}
+    UpdateGuestLog[[Update attendance record]]
+    IssueEscort[Provide seating guidance]
+    ResolveSeating[Handle unlisted guest]
+end
+
+ArrivalCheck --> VerifyRSVP
+VerifyRSVP -- Yes --> UpdateGuestLog
+VerifyRSVP -- No --> ResolveSeating
+ResolveSeating -- Resolved --> UpdateGuestLog
+UpdateGuestLog --> IssueEscort
+IssueEscort --> Transition
+
+subgraph Ceremony_Opening_and_Dining
+    GrandEntrance[Announce couple entrance]
+    OpeningSpeech[Welcome speech by host]
+    Blessing{Religious blessing included?}
+    ConductBlessing[[Coordinate blessing ritual]]
+    ServeDinner[/Dinner service begins/]
+    MealQualityCheck{Catering satisfactory?}
+    AddressCateringIssue[Resolve catering issue]
+end
+
+Transition --> GrandEntrance
+GrandEntrance --> OpeningSpeech
+OpeningSpeech --> Blessing
+Blessing -- Yes --> ConductBlessing
+Blessing -- No --> ServeDinner
+ConductBlessing --> ServeDinner
+ServeDinner --> MealQualityCheck
+MealQualityCheck -- Issue detected --> AddressCateringIssue
+MealQualityCheck -- All good --> Toasts
+AddressCateringIssue --> Toasts
+
+subgraph Celebration_and_Entertainment
+    Toasts[Speeches and toasts]
+    FirstDance[Couple first dance]
+    OpenDanceFloor[Open dance floor]
+    EntertainmentCheck{Special performance scheduled?}
+    LivePerformance[[Manage live performance]]
+    CakeCutting[/Cake cutting ceremony/]
+    BouquetToss[Organize bouquet toss]
+end
+
+Toasts --> FirstDance
+FirstDance --> OpenDanceFloor
+OpenDanceFloor --> EntertainmentCheck
+EntertainmentCheck -- Yes --> LivePerformance
+EntertainmentCheck -- No --> CakeCutting
+LivePerformance --> CakeCutting
+CakeCutting --> BouquetToss
+BouquetToss --> End

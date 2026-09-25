@@ -1,0 +1,75 @@
+flowchart TD
+    A([Start])
+    B[Applicant reviews travel purpose and timeline]
+    C[/Access official immigration website/]
+    D[Research visa requirements]
+    E{Select appropriate visa category?}
+    F[Tourist visa]
+    G[Work visa]
+    H[Study visa]
+    I[Create online account]
+    J[[Complete digital application form]] 
+    K[/Upload required documents/]
+    L[(Document Repository)]
+    M[Schedule biometric appointment]
+    N[/Pay visa processing fee/]
+    O[(Payment Gateway)]
+    P[(Payment Records)]
+    Q[Submit application package]
+    R[Immigration officer reviews submission]
+    S{Application complete?}
+    T[/Request additional information/]
+    U[Provide missing documents]
+    V[Attend biometric session]
+    W{Interview required?}
+    X[Attend visa interview]
+    Y[Conduct background and security checks]
+    Z[(Security Database)]
+    AA{Visa approved?}
+    BB[Issue visa vignette]
+    CC[/Notify applicant of decision/]
+    DD[Collect passport with visa]
+    EE[Reject application and record reason]
+    FF[Close case file]
+    GG([End])
+    HH([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Tourist --> F
+    E -- Work --> G
+    E -- Study --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O -- Payment success --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- No --> T
+    T --> U
+    U --> Q
+    S -- Yes --> V
+    V --> W
+    W -- Yes --> X
+    W -- No --> Y
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA -- Approved --> BB
+    AA -- Rejected --> EE
+    BB --> CC
+    EE --> CC
+    CC --> DD
+    DD --> FF
+    EE --> FF
+    FF --> GG
+    GG --> HH

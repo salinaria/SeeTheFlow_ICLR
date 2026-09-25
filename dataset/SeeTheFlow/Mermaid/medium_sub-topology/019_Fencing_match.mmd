@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+ScoreDB[(ScoreDB)]
+VideoDB[(VideoDB)]
+Medical([Medical])
+
+Start --> CheckIn
+
+subgraph Pre_Bout_Preparation [Pre_Bout_Preparation]
+CheckIn[CheckIn]
+GearInspect{GearInspect}
+FixGear[FixGear]
+WeaponTest[WeaponTest]
+AssignRef[AssignRef]
+ReadyCall[ReadyCall]
+Salute[Salute]
+RuleBrief[[RuleBrief]]
+CheckIn --> GearInspect
+GearInspect -- No --> FixGear
+FixGear --> GearInspect
+GearInspect -- Yes --> WeaponTest
+WeaponTest --> AssignRef
+AssignRef --> RuleBrief
+RuleBrief --> ReadyCall
+ReadyCall --> Salute
+end
+
+Salute --> Transition
+Transition --> StartBout
+
+subgraph Bout_Execution [Bout_Execution]
+StartBout[StartBout]
+TimerStart[TimerStart]
+Exchange[Exchange]
+TouchScored{TouchScored}
+AwardPoint[AwardPoint]
+UpdateScore[/UpdateScore/]
+ScoreCheck{ScoreCheck}
+PeriodEnd{PeriodEnd}
+InjuryCheck{InjuryCheck}
+VideoReview[[VideoReview]]
+Penalty[Penalty]
+PriorityCheck{PriorityCheck}
+SuddenDeath[SuddenDeath]
+StartBout --> TimerStart
+TimerStart --> Exchange
+Exchange --> TouchScored
+TouchScored -- Yes --> AwardPoint
+TouchScored -- No --> Exchange
+AwardPoint --> UpdateScore
+UpdateScore --> ScoreCheck
+ScoreCheck -- No --> Exchange
+ScoreCheck -- Yes --> PeriodEnd
+Exchange -- Foul detected --> Penalty
+Penalty --> UpdateScore
+Exchange -- Injury observed --> InjuryCheck
+InjuryCheck -- Yes --> Medical
+InjuryCheck -- No --> Exchange
+AwardPoint -- Disputed --> VideoReview
+VideoReview --> AwardPoint
+PeriodEnd -- Time remaining --> Exchange
+PeriodEnd -- Final period over --> PriorityCheck
+PriorityCheck -- Tie --> SuddenDeath
+SuddenDeath --> UpdateScore
+end
+
+ScoreCheck -- Victory --> ConfirmWinner
+PriorityCheck -- Winner decided --> ConfirmWinner
+
+subgraph Post_Bout_Processing [Post_Bout_Processing]
+ConfirmWinner[ConfirmWinner]
+RecordResult[/RecordResult/]
+UploadData[UploadData]
+Sportsmanship[Sportsmanship]
+Announce[Announce]
+ArchiveVideo[ArchiveVideo]
+ConfirmWinner --> Sportsmanship
+Sportsmanship --> RecordResult
+RecordResult --> UploadData
+UploadData --> ArchiveVideo
+ArchiveVideo --> Announce
+end
+
+UpdateScore --> ScoreDB
+ArchiveVideo --> VideoDB
+Medical --> End
+Announce --> End

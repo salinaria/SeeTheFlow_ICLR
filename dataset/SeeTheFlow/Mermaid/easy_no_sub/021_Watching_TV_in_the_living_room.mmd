@@ -1,0 +1,48 @@
+flowchart TD
+    A([Start watching TV])
+    B([ ])
+    C[Enter the living room and assess the environment]
+    D{Is the TV powered on?}
+    E[Press the power button on the remote]
+    F[TV Power On]
+    G{Is the remote working?}
+    H[Replace batteries in the remote]
+    I[[Troubleshoot Remote Control]]
+    J[/Select input source/]
+    K{Correct input selected?}
+    L[Open streaming app or cable service]
+    M[(Streaming Service Database)]
+    N[/Browse available channels/]
+    O{Found desired program?}
+    P[Adjust volume and picture settings]
+    Q[[Configure Audio Settings]]
+    R[Enjoy the selected program]
+    S{Need subtitles?}
+    T[Enable subtitles from settings]
+    U([End viewing session])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    D -- Yes --> F
+    E -- Power restored --> F
+    F --> G
+    G -- No --> H
+    G -- Yes --> J
+    H --> I
+    I -- Issue fixed --> J
+    J --> K
+    K -- No --> J
+    K -- Yes --> L
+    L --> M
+    M -- Content loaded --> N
+    N --> O
+    O -- No --> N
+    O -- Yes --> P
+    P --> S
+    S -- Yes --> T
+    S -- No --> R
+    T --> Q
+    Q -- Settings saved --> R
+    R --> U

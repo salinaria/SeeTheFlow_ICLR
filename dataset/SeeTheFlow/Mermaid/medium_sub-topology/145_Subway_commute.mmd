@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+End([End])
+TransitDB[(TransitDB)]
+PaymentDB[(PaymentDB)]
+WeatherAPI[/WeatherAPI/]
+ExitStation([ExitStation])
+
+Start --> WeatherAPI
+WeatherAPI --> CheckWeather{CheckWeather}
+CheckWeather -- Yes --> PlanDelay[PlanDelay]
+CheckWeather -- No --> LeaveHome[LeaveHome]
+PlanDelay --> LeaveHome
+
+subgraph Pre-Departure Preparation
+    CheckBalance[/CheckBalance/]
+    BalanceOK{BalanceOK}
+    ReloadCard[[ReloadCard]]
+    PackItems[PackItems]
+    GrabItems[GrabItems]
+    WalkToStation[WalkToStation]
+end
+
+LeaveHome --> CheckBalance
+CheckBalance --> BalanceOK
+BalanceOK -- No --> ReloadCard
+ReloadCard -- Payment approved --> PaymentDB
+PaymentDB --> CheckBalance
+BalanceOK -- Yes --> PackItems
+PackItems --> GrabItems
+GrabItems --> WalkToStation
+
+subgraph Station Entry and Ticketing
+    EnterStation[EnterStation]
+    ViewMap[/ViewMap/]
+    SelectRoute[SelectRoute]
+    ServiceCheck{ServiceCheck}
+    AlternateRoute[AlternateRoute]
+    TapIn[[TapIn]]
+    GateOpen{GateOpen}
+    SeekHelp[SeekHelp]
+end
+
+WalkToStation --> EnterStation
+EnterStation --> ViewMap
+ViewMap --> SelectRoute
+SelectRoute --> ServiceCheck
+ServiceCheck -- Yes --> AlternateRoute
+ServiceCheck -- No --> TapIn
+AlternateRoute --> TapIn
+TapIn -- Validate fare --> GateOpen
+GateOpen -- No --> SeekHelp
+SeekHelp --> TapIn
+GateOpen -- Yes --> TransitDB
+
+subgraph Platform and Boarding
+    GoToPlatform[GoToPlatform]
+    WaitTrain[WaitTrain]
+    TrainArrives([TrainArrives])
+    CrowdLevel{CrowdLevel}
+    BoardTrain[BoardTrain]
+    WaitNext[WaitNext]
+end
+
+TransitDB --> GoToPlatform
+GoToPlatform --> WaitTrain
+WaitTrain --> TrainArrives
+TrainArrives --> CrowdLevel
+CrowdLevel -- Yes --> WaitNext
+WaitNext --> WaitTrain
+CrowdLevel -- No --> BoardTrain
+
+subgraph Riding and Arrival
+    RideTrain[RideTrain]
+    MonitorStops[/MonitorStops/]
+    DestinationNear{DestinationNear}
+    MoveToDoor[MoveToDoor]
+    ExitTrain[ExitTrain]
+    TapOut[[TapOut]]
+    FareCheck{FareCheck}
+end
+
+BoardTrain --> RideTrain
+RideTrain --> MonitorStops
+MonitorStops --> DestinationNear
+DestinationNear -- No --> RideTrain
+DestinationNear -- Yes --> MoveToDoor
+MoveToDoor --> ExitTrain
+ExitTrain --> TapOut
+TapOut -- Process fare --> FareCheck
+FareCheck -- Error --> SeekHelp
+FareCheck -- Success --> ExitStation
+ExitStation --> End

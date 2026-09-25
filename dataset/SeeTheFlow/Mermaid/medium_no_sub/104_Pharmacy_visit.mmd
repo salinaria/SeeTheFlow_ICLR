@@ -1,0 +1,71 @@
+flowchart TD
+    A([Patient decides to visit pharmacy])
+    B[Enter pharmacy store]
+    C[/Describe symptoms or present prescription/]
+    D{Is there a valid prescription?}
+    E[Provide prescription document]
+    F[Request over the counter medication]
+    G[Pharmacist reviews prescription details]
+    H{Is prescription authentic and complete?}
+    I[Reject prescription and explain issue]
+    J([Visit ends without purchase])
+    K[Check patient medication history]
+    L[(Patient Medication Database)]
+    M{Potential drug interaction detected?}
+    N[Consult patient about current medications]
+    O[Contact prescribing physician]
+    P{Physician confirms modification?}
+    Q[Update prescription instructions]
+    R[رفض modification and cancel dispensing]
+    S([Process terminated])
+    T[Select medication from inventory]
+    U[(Inventory System)]
+    V{Medication in stock?}
+    W[Offer alternative or order medication]
+    X{Patient accepts alternative?}
+    Y[Prepare medication package]
+    Z[[Process insurance claim]]
+    AA{Insurance approved?}
+    AB[/Collect payment from patient/]
+    AC[Provide usage counseling and warnings]
+    AD[/Print receipt and information leaflet/]
+    AE([Patient leaves pharmacy])
+    AF([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> G
+    G --> H
+    H -- No --> I
+    I --> J
+    H -- Yes --> K
+    K --> L
+    L --> M
+    M -- Yes --> N
+    M -- No --> T
+    N --> O
+    O --> P
+    P -- Approved --> Q
+    P -- Rejected --> R
+    R --> S
+    Q --> T
+    T --> U
+    U --> V
+    V -- No --> W
+    V -- Yes --> Y
+    W --> X
+    X -- Accepts --> Y
+    X -- Declines --> S
+    Y --> Z
+    Z --> AA
+    AA -- Approved --> AB
+    AA -- Denied --> AB
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    J --> AF
+    S --> AF
+    AE --> AF

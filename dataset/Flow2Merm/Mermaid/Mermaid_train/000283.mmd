@@ -1,0 +1,30 @@
+flowchart TD
+    A(["Start"]) --> B1[/"Determine Your Exit Code"/]
+    B1 --> B2{"Calling from US, CA, DO, GU, PR?"}
+    B2 -->|"Yes"| C1[/"Exit code is 011"/]
+    B2 -->|"No"| C2["Visit https://countrycode.org/"]
+    C2 --> C3[/"Enter your country"/]
+    C3 --> C4[/"Obtain exit code"/]
+    
+    C1 --> D1{"Using a cellphone?"}
+    C4 --> D1
+    D1 -->|"Yes"| E1[/"Press & hold '+' for exit code"/]
+    D1 -->|"No"| E2["Manual entry of exit code"]
+    
+    E1 --> F1[/"Enter Country Code for France (33)"/]
+    E2 --> F1
+    F1 --> G1[/"Enter City Code"/]
+    G1 --> H1{"City code starts with 0?"}
+    H1 -->|"Yes"| I1["Start with second digit"]
+    H1 -->|"No"| I2["Use first two digits"]
+    
+    I1 --> J1[/"Enter Phone Number"/]
+    I2 --> J1
+    J1 --> K1{"Numbers separated?"}
+    K1 -->|"Yes"| L1["Ignore separators"]
+    K1 -->|"No"| L2["Ready to dial as is"]
+    
+    L1 --> M1["Dial complete number"]
+    L2 --> M1
+    M1 --> N1[/"Make the Call"/]
+    N1 --> O(["End"])

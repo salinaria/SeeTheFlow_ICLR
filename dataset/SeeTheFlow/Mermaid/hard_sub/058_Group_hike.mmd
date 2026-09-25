@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Group Hike Initiated])
+End([Hike Completed])
+Transition([ ])
+Archive[(Hike Records Database)]
+
+Start --> Transition
+Transition --> IdeaCapture[/Collect hike idea and goals/]
+
+IdeaCapture --> PlanDecision{Is the hike feasible?}
+PlanDecision -- No --> CancelHike[Cancel or postpone event]
+CancelHike --> End
+PlanDecision -- Yes --> DefineScope[Define objectives and expectations]
+
+DefineScope --> Archive
+
+subgraph Planning Phase
+    SelectTrail[Select suitable trail]
+    CheckSeason[/Review seasonal conditions/]
+    RiskAssessment[Conduct risk assessment]
+    PermitCheck{Permit required?}
+    ApplyPermit[[Submit permit application]]
+    ConfirmPermit[/Receive permit confirmation/]
+    SetDate[Schedule hike date]
+    BudgetPlan[Prepare cost estimate]
+    ArrangeTransport[Arrange transportation]
+    BookGuide[[Engage certified guide]]
+    CreateItinerary[Draft detailed itinerary]
+    EquipmentList[Prepare gear checklist]
+end
+
+DefineScope --> SelectTrail
+SelectTrail --> CheckSeason
+CheckSeason --> RiskAssessment
+RiskAssessment --> PermitCheck
+PermitCheck -- Yes --> ApplyPermit
+ApplyPermit --> ConfirmPermit
+ConfirmPermit --> SetDate
+PermitCheck -- No --> SetDate
+SetDate --> BudgetPlan
+BudgetPlan --> ArrangeTransport
+ArrangeTransport --> BookGuide
+BookGuide --> CreateItinerary
+CreateItinerary --> EquipmentList
+
+subgraph Participant Coordination
+    AnnounceEvent[/Publish hike announcement/]
+    RegistrationDB[(Participant Registry)]
+    CollectRSVP[/Collect registrations/]
+    CapacityCheck{Capacity reached?}
+    ConfirmSpots[Confirm participant spots]
+    Waitlist[Manage waiting list]
+    MedicalInfo[/Gather medical disclosures/]
+    FitnessCheck{Participants fit?}
+    ProvideGuidelines[Share preparation guidelines]
+    CollectFees[/Process participation fees/]
+end
+
+EquipmentList --> AnnounceEvent
+AnnounceEvent --> CollectRSVP
+CollectRSVP --> RegistrationDB
+RegistrationDB --> CapacityCheck
+CapacityCheck -- Yes --> Waitlist
+CapacityCheck -- No --> ConfirmSpots
+ConfirmSpots --> MedicalInfo
+MedicalInfo --> FitnessCheck
+FitnessCheck -- No --> ProvideGuidelines
+FitnessCheck -- Yes --> CollectFees
+Waitlist --> End
+
+subgraph Pre Hike Preparation
+    WeatherCheck[/Monitor weather forecast/]
+    WeatherDecision{Weather safe?}
+    EmergencyPlan[[Prepare emergency response plan]]
+    SafetyBrief[Conduct safety briefing]
+    PackGear[Pack equipment and supplies]
+    FinalHeadcount[Confirm final attendance]
+end
+
+CollectFees --> WeatherCheck
+WeatherCheck --> WeatherDecision
+WeatherDecision -- Unsafe --> CancelHike
+WeatherDecision -- Safe --> EmergencyPlan
+EmergencyPlan --> SafetyBrief
+SafetyBrief --> PackGear
+PackGear --> FinalHeadcount
+
+subgraph Hike Execution
+    MeetPoint[Gather at meeting point]
+    TravelTrail[Travel to trailhead]
+    StartHike([Begin hiking])
+    PaceControl[Maintain group pace]
+    RestStops[Schedule rest breaks]
+    IncidentCheck{Any incidents?}
+    FirstAid[[Provide first aid]]
+    AdjustRoute[Adjust route if required]
+    ReachSummit([Reach destination point])
+    ReturnTrip[Hike back to trailhead]
+end
+
+FinalHeadcount --> MeetPoint
+MeetPoint --> TravelTrail
+TravelTrail --> StartHike
+StartHike --> PaceControl
+PaceControl --> RestStops
+RestStops --> IncidentCheck
+IncidentCheck -- Yes --> FirstAid
+FirstAid --> AdjustRoute
+AdjustRoute --> ReturnTrip
+IncidentCheck -- No --> ReachSummit
+ReachSummit --> ReturnTrip
+
+ReturnTrip --> Debrief[/Conduct group debrief/]
+Debrief --> FeedbackCollect[/Collect participant feedback/]
+FeedbackCollect --> Archive
+Archive --> End

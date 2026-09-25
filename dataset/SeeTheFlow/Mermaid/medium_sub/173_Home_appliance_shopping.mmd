@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start Home Appliance Shopping])
+End([Purchase Completed])
+Abort([ ])
+CustomerDB[(Customer Database)]
+InventoryDB[(Inventory System)]
+PaymentGateway[(Payment Gateway)]
+WarrantyDB[(Warranty Records)]
+
+Start --> BrowseTrigger
+BrowseTrigger[Customer decides to buy a home appliance] --> NeedsAssessment
+
+subgraph Research and Planning
+NeedsAssessment[Assess household needs and space requirements]
+BudgetCheck[Define budget range]
+EnergyReview[Review energy efficiency preferences]
+FeatureList[Create list of desired features]
+BrandResearch[Research brands and reliability ratings]
+ReadReviews[/Read customer reviews and expert opinions/]
+CompareModels[[Compare appliance models]]
+DecisionReady{Ready to shortlist models?}
+NeedsAssessment --> BudgetCheck
+BudgetCheck --> EnergyReview
+EnergyReview --> FeatureList
+FeatureList --> BrandResearch
+BrandResearch --> ReadReviews
+ReadReviews --> CompareModels
+CompareModels --> DecisionReady
+DecisionReady -- No --> BrandResearch
+end
+
+DecisionReady -- Yes --> VisitStore
+
+subgraph Shopping and Evaluation
+VisitStore[Visit online store or physical retailer]
+CheckAvailability[/Check product availability/]
+InventoryDB --> CheckAvailability
+AvailabilityDecision{Item in stock?}
+RequestAssistance[Consult sales representative]
+DemoProduct[[Product demonstration]]
+EvaluateOptions[Evaluate price and features]
+PriceMatch{Request price match?}
+ApplyDiscount[Apply discount or promotion]
+AddToCart[Add appliance to cart]
+VisitStore --> CheckAvailability
+CheckAvailability --> AvailabilityDecision
+AvailabilityDecision -- No --> BrowseAlternatives
+AvailabilityDecision -- Yes --> RequestAssistance
+RequestAssistance --> DemoProduct
+DemoProduct --> EvaluateOptions
+EvaluateOptions --> PriceMatch
+PriceMatch -- Yes --> ApplyDiscount
+PriceMatch -- No --> AddToCart
+ApplyDiscount --> AddToCart
+end
+
+BrowseAlternatives[Browse alternative models]
+BrowseAlternatives --> CompareModels
+
+subgraph Checkout and Fulfillment
+ProceedCheckout[Proceed to checkout]
+EnterDetails[/Enter shipping and contact information/]
+CustomerDB --> EnterDetails
+SelectDelivery[Select delivery or pickup option]
+WarrantyOffer[Review extended warranty options]
+WarrantyDecision{Add extended warranty?}
+ProcessPayment[[Process payment securely]]
+PaymentGateway --> ProcessPayment
+PaymentStatus{Payment approved?}
+ScheduleDelivery[Schedule delivery date]
+UpdateInventory[Update inventory records]
+GenerateInvoice[/Generate invoice and receipt/]
+RegisterWarranty[Register warranty]
+AddToCart --> ProceedCheckout
+ProceedCheckout --> EnterDetails
+EnterDetails --> SelectDelivery
+SelectDelivery --> WarrantyOffer
+WarrantyOffer --> WarrantyDecision
+WarrantyDecision -- Yes --> RegisterWarranty
+WarrantyDecision -- No --> ProcessPayment
+RegisterWarranty --> WarrantyDB
+RegisterWarranty --> ProcessPayment
+ProcessPayment --> PaymentStatus
+PaymentStatus -- Approved --> ScheduleDelivery
+PaymentStatus -- Declined --> EnterDetails
+ScheduleDelivery --> UpdateInventory
+UpdateInventory --> InventoryDB
+UpdateInventory --> GenerateInvoice
+GenerateInvoice --> End
+end

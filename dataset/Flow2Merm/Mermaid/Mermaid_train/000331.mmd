@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive a list of tuples 'Input' and an integer 'k'"/]
+    B --> C["Define the function 'find_equal_tuple'"]
+    C --> D{"Check if current tuple's length is not equal to 'k'"}
+    D -->|Yes| E["Set flag to 0 and break the loop"]
+    E --> F["Return the value of 'flag'"]
+    D -->|No| G["Continue to next tuple"]
+    G --> D
+    F --> H["Define the function 'get_equal'"]
+    H --> I{"Call 'find_equal_tuple(Input, k)' and check the result"}
+    I -->|Yes| J[/"All tuples have same length"/]
+    I -->|No| K[/"All tuples do not have same length"/]
+    J --> L(["End"])
+    K --> L

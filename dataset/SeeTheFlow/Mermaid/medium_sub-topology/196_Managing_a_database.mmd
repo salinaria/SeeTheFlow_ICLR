@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+MainDB[(MainDB)]
+BackupStore[(BackupStore)]
+
+Start --> GovernanceCheck
+GovernanceCheck -- Approved --> StrategyPlan
+GovernanceCheck -- Rejected --> Abort
+
+GovernanceCheck{GovernanceCheck}
+Abort --> End
+
+subgraph Planning_and_Design [Planning_and_Design]
+StrategyPlan[StrategyPlan]
+Requirements[/Requirements/]
+DataModel[DataModel]
+SchemaDesign[SchemaDesign]
+TechSelect{TechSelect}
+CapacityPlan[CapacityPlan]
+SecurityPlan[SecurityPlan]
+ApprovalGate{ApprovalGate}
+end
+
+StrategyPlan --> Requirements
+Requirements --> DataModel
+DataModel --> SchemaDesign
+SchemaDesign --> TechSelect
+TechSelect -- Relational --> CapacityPlan
+TechSelect -- NoSQL --> CapacityPlan
+CapacityPlan --> SecurityPlan
+SecurityPlan --> ApprovalGate
+ApprovalGate -- Yes --> Provision
+ApprovalGate -- No --> DataModel
+
+subgraph Implementation_and_Deployment [Implementation_and_Deployment]
+Provision[Provision]
+InstallDB[InstallDB]
+CreateDB[[CreateDB]]
+ConfigParams[ConfigParams]
+UserSetup[UserSetup]
+DataMigration[/DataMigration/]
+TestDeploy{TestDeploy}
+end
+
+Provision --> InstallDB
+InstallDB --> CreateDB
+CreateDB --> MainDB
+CreateDB --> ConfigParams
+ConfigParams --> UserSetup
+UserSetup --> DataMigration
+DataMigration --> TestDeploy
+TestDeploy -- Yes --> GoLive
+TestDeploy -- No --> InstallDB
+
+GoLive[GoLive]
+GoLive --> MainDB
+
+subgraph Operations_and_Maintenance [Operations_and_Maintenance]
+Monitor[Monitor]
+Metrics[/Metrics/]
+Optimize[[Optimize]]
+BackupPlan[BackupPlan]
+PerformBackup[/PerformBackup/]
+RestoreTest{RestoreTest}
+PatchManage[PatchManage]
+Incident{Incident}
+ResolveIssue[ResolveIssue]
+Audit[Audit]
+Archive[Archive]
+end
+
+MainDB --> Monitor
+Monitor --> Metrics
+Metrics --> Optimize
+Optimize --> Monitor
+Monitor --> Incident
+Incident -- Yes --> ResolveIssue
+Incident -- No --> BackupPlan
+ResolveIssue --> Monitor
+BackupPlan --> PerformBackup
+PerformBackup --> BackupStore
+PerformBackup --> RestoreTest
+RestoreTest -- Pass --> PatchManage
+RestoreTest -- Fail --> PerformBackup
+PatchManage --> Audit
+Audit --> Archive
+Archive --> Monitor
+
+Monitor -- Decommission request --> Decommission
+Decommission[Decommission]
+Decommission --> End

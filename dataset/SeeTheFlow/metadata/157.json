@@ -1,0 +1,72 @@
+{
+  "index": 157,
+  "context": "Visa application",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Visa Application]) \nB[/Submit personal information and travel details/]\nC[Create applicant profile]\nD[(Applicant Database)]\nE{Is passport valid?}\nF[Renew passport before proceeding]\nG{Select visa category}\nH[[Check eligibility criteria]]\nI{Eligible for selected visa?}\nJ[/Upload supporting documents/]\nK[(Document Repository)]\nL[Pay visa processing fee]\nM[/Receive payment confirmation/]\nN{Payment successful?}\nO[Schedule biometric appointment]\nP[[Conduct background verification]]\nQ{Background check cleared?}\nR[Consular officer reviews application]\nS{Approved?}\nT([Issue visa and notify applicant])\nU([Reject application and notify applicant])\nV([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nE -- Yes --> G\nF --> G\nG --> H\nH --> I\nI -- No --> U\nI -- Yes --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- No --> L\nN -- Yes --> O\nO --> P\nP --> Q\nQ -- No --> U\nQ -- Yes --> R\nR --> S\nS -- Approved --> T\nS -- Rejected --> U\nT --> V\nU --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Visa Application])\nEnd([Visa Process Completed])\nExit([ ])\nVisaDB[(Visa Application Database)]\nPaymentGateway[(Payment Gateway)]\nNotificationService[[Send Notification Service]]\n\nStart --> ApplicantIntent\n\nApplicantIntent[/Applicant submits visa request online/]\nApplicantIntent --> AccountCheck{Existing account?}\n\nAccountCheck -- No --> CreateAccount[Create user profile]\nAccountCheck -- Yes --> Login[User login]\n\nCreateAccount --> Login\nLogin --> FillForm[Complete visa application form]\n\nsubgraph Document_Preparation [\"Document Preparation Phase\"]\nUploadDocs[/Upload required documents/]\nDocChecklist[Review document checklist]\nBiometricSchedule[Schedule biometric appointment]\nUploadDocs --> DocChecklist\nDocChecklist -- Complete --> BiometricSchedule\nDocChecklist -- Missing files --> UploadDocs\nend\n\nFillForm --> UploadDocs\n\nsubgraph Fee_and_Submission [\"Fee and Submission Phase\"]\nFeeCalculation[Calculate visa fee]\nPaymentProcess[/Process payment/]\nPaymentConfirm{Payment successful?}\nSubmitApp[Submit application]\nFeeCalculation --> PaymentProcess\nPaymentProcess --> PaymentConfirm\nPaymentConfirm -- Yes --> SubmitApp\nPaymentConfirm -- No --> PaymentProcess\nend\n\nBiometricSchedule --> FeeCalculation\n\nSubmitApp --> SaveRecord\nSaveRecord[Store application data]\nSaveRecord --> VisaDB\n\nsubgraph Review_and_Decision [\"Review and Decision Phase\"]\nInitialReview[Initial completeness check]\nEligibilityCheck{Meets eligibility criteria?}\nBackgroundCheck[[Conduct background verification]]\nFinalDecision{Approved?}\nInitialReview --> EligibilityCheck\nEligibilityCheck -- Yes --> BackgroundCheck\nEligibilityCheck -- No --> FinalDecision\nBackgroundCheck --> FinalDecision\nend\n\nVisaDB --> InitialReview\n\nFinalDecision -- Approved --> IssueVisa[Issue visa stamp]\nFinalDecision -- Rejected --> RejectNotice[Prepare refusal notice]\n\nIssueVisa --> NotificationService\nRejectNotice --> NotificationService\n\nNotificationService --> End\nNotificationService --> Exit",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B[Applicant reviews travel purpose and timeline]\n    C[/Access official immigration website/]\n    D[Research visa requirements]\n    E{Select appropriate visa category?}\n    F[Tourist visa]\n    G[Work visa]\n    H[Study visa]\n    I[Create online account]\n    J[[Complete digital application form]] \n    K[/Upload required documents/]\n    L[(Document Repository)]\n    M[Schedule biometric appointment]\n    N[/Pay visa processing fee/]\n    O[(Payment Gateway)]\n    P[(Payment Records)]\n    Q[Submit application package]\n    R[Immigration officer reviews submission]\n    S{Application complete?}\n    T[/Request additional information/]\n    U[Provide missing documents]\n    V[Attend biometric session]\n    W{Interview required?}\n    X[Attend visa interview]\n    Y[Conduct background and security checks]\n    Z[(Security Database)]\n    AA{Visa approved?}\n    BB[Issue visa vignette]\n    CC[/Notify applicant of decision/]\n    DD[Collect passport with visa]\n    EE[Reject application and record reason]\n    FF[Close case file]\n    GG([End])\n    HH([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Tourist --> F\n    E -- Work --> G\n    E -- Study --> H\n    F --> I\n    G --> I\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O -- Payment success --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- No --> T\n    T --> U\n    U --> Q\n    S -- Yes --> V\n    V --> W\n    W -- Yes --> X\n    W -- No --> Y\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- Approved --> BB\n    AA -- Rejected --> EE\n    BB --> CC\n    EE --> CC\n    CC --> DD\n    DD --> FF\n    EE --> FF\n    FF --> GG\n    GG --> HH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Visa Application])\nEnd([Visa Process Closed])\nEmptyEnd([ ])\n\nGlobalDB[(Immigration Database)]\nPaymentGateway[(Payment Gateway)]\nNotificationSystem[[Send Notifications]]\nInterviewSystem[[Schedule Interview]]\nSecurityCheck[[Run Security Screening]]\n\nStart --> A1\nA25 -- Approved --> End\nA26 -- Rejected --> End\nEnd --> EmptyEnd\n\nsubgraph Applicant_Preparation [Applicant Preparation]\nA1[Review visa requirements and eligibility criteria]\nA2{Eligible for visa type?}\nA3[Select visa category]\nA4[/Complete online application form/]\nA5[/Upload supporting documents/]\nA6[Validate document completeness]\nA7{All documents provided?}\nA8[Collect missing documents]\nA9[Submit application]\nA1 --> A2\nA2 -- Yes --> A3\nA2 -- No --> A26\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 -- No --> A8\nA8 --> A5\nA7 -- Yes --> A9\nend\n\nsubgraph Fee_and_Registration [Fee and Registration]\nA10[/Calculate visa fee/]\nA11[/Process payment/]\nA12{Payment successful?}\nA13[Generate receipt]\nA14[Create application record]\nA9 --> A10\nA10 --> A11\nA11 --> PaymentGateway\nPaymentGateway -- Confirmation --> A12\nA12 -- No --> A11\nA12 -- Yes --> A13\nA13 --> A14\nA14 --> GlobalDB\nend\n\nsubgraph Processing_and_Decision [Processing and Decision]\nA15[Initial review by visa officer]\nA16{Additional documents required?}\nA17[/Request additional documents/]\nA18[Receive additional documents]\nA19{Interview required?}\nA20[[Conduct interview]]\nA21[[Run background and security checks]]\nA22{Security clearance passed?}\nA23[Final evaluation]\nA24{Approve visa?}\nA25([Issue visa and notify applicant])\nA26([Send rejection notice])\nGlobalDB --> A15\nA15 --> A16\nA16 -- Yes --> A17\nA17 --> NotificationSystem\nNotificationSystem --> A18\nA18 --> A15\nA16 -- No --> A19\nA19 -- Yes --> InterviewSystem\nInterviewSystem --> A20\nA20 --> A21\nA19 -- No --> A21\nA21 --> SecurityCheck\nSecurityCheck --> A22\nA22 -- No --> A26\nA22 -- Yes --> A23\nA23 --> A24\nA24 -- Yes --> A25\nA24 -- No --> A26\nA25 --> NotificationSystem\nA26 --> NotificationSystem\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA1([Start Visa Application])\nA2[Access official visa portal]\nA3[/Create user account/]\nA4[Verify email address]\nA5{Email verified?}\nA6[Activate applicant profile]\nA7([ ])\nA8[Select visa category]\nA9{Correct visa type selected?}\nA10[Review visa requirements]\nA11[/Download checklist/]\nA12[Prepare supporting documents]\nA13[[Document validation procedure]]\nA14{All documents complete?}\nA15[Collect missing documents]\nA16[/Fill online application form/]\nA17{Form validation errors?}\nA18[Correct application errors]\nA19[(Applicant Database)]\nA20[Save application draft]\nA21[Upload required documents]\nA22{Files meet format rules?}\nA23[Reformat or resize files]\nA24[Submit visa application]\nA25[(Visa Processing System)]\nA26[/Pay visa fee/]\nA27{Payment successful?}\nA28[Retry payment]\nA29[(Payment Gateway)]\nA30[Schedule biometric appointment]\nA31[/Receive appointment confirmation/]\nA32[Attend biometric session]\nA33[(Biometric Database)]\nA34[Background check process]\nA35{Background check cleared?}\nA36[Administrative review]\nA37{Interview required?}\nA38[Schedule visa interview]\nA39[Attend visa interview]\nA40{Visa approved?}\nA41[Issue visa and notify applicant]\nA42[Send refusal notice with reasons]\nA43([End Process])\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -- Yes --> A6\nA5 -- No --> A7\nA7 --> A3\nA6 --> A8\nA8 --> A9\nA9 -- Yes --> A10\nA9 -- No --> A8\nA10 --> A11\nA11 --> A12\nA12 --> A13\nA13 --> A14\nA14 -- No --> A15\nA15 --> A12\nA14 -- Yes --> A16\nA16 --> A17\nA17 -- Errors found --> A18\nA18 --> A16\nA17 -- No errors --> A19\nA19 --> A20\nA20 --> A21\nA21 --> A22\nA22 -- No --> A23\nA23 --> A21\nA22 -- Yes --> A24\nA24 --> A25\nA25 --> A26\nA26 --> A29\nA29 --> A27\nA27 -- No --> A28\nA28 --> A26\nA27 -- Yes --> A30\nA30 --> A31\nA31 --> A32\nA32 --> A33\nA33 --> A34\nA34 --> A35\nA35 -- No --> A36\nA35 -- Yes --> A37\nA37 -- Yes --> A38\nA38 --> A39\nA39 --> A40\nA37 -- No --> A40\nA40 -- Approved --> A41\nA40 -- Rejected --> A42\nA41 --> A43\nA42 --> A43",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Visa Process Initiated])\nEnd([Visa Issued and Closed])\nRejectEnd([Application Refused])\nWithdrawn([ ])\nVisaDB[(Visa Application Database)]\nPaymentGateway[(Payment Gateway)]\nNotificationSystem[[Send Notification Service]]\n\nStart --> ApplicantIntent{Determine travel purpose?}\n\nApplicantIntent -- Tourism --> SelectTourist[Select tourist visa type]\nApplicantIntent -- Business --> SelectBusiness[Select business visa type]\nApplicantIntent -- Study --> SelectStudy[Select study visa type]\nApplicantIntent -- Other --> SelectOther[Select appropriate visa category]\n\nSelectTourist --> CreateAccount\nSelectBusiness --> CreateAccount\nSelectStudy --> CreateAccount\nSelectOther --> CreateAccount\n\nsubgraph Phase 1 - Account and Application Setup\nCreateAccount[Create online account]\nVerifyEmail[/Confirm email address/]\nLoginPortal[Access visa portal]\nStartForm[Begin application form]\nFillPersonal[Enter personal information]\nFillTravel[Provide travel details]\nUploadDocs[/Upload required documents/]\nSaveDraft[Save draft application]\nReviewForm[Review entered data carefully]\nSubmitForm[Submit completed application]\nIncompleteCheck{Is application complete?}\nReturnToEdit[Return to edit missing data]\nEndSub1([ ])\nend\n\nCreateAccount --> VerifyEmail -- Verified --> LoginPortal\nLoginPortal --> StartForm\nStartForm --> FillPersonal\nFillPersonal --> FillTravel\nFillTravel --> UploadDocs\nUploadDocs --> SaveDraft\nSaveDraft --> ReviewForm\nReviewForm --> SubmitForm\nSubmitForm --> IncompleteCheck\nIncompleteCheck -- No --> ReturnToEdit\nReturnToEdit --> FillPersonal\nIncompleteCheck -- Yes --> VisaDB\nEndSub1 --> VisaDB\n\nsubgraph Phase 2 - Payment and Biometrics\nFeeCalculation[Calculate visa fee]\nDisplayFee[/Display payable amount/]\nMakePayment[Process payment]\nPaymentStatus{Payment successful?}\nRetryPayment[Retry transaction]\nScheduleBiometrics[Schedule biometrics appointment]\nAttendBiometrics[Attend biometrics center]\nCaptureBiometrics[/Capture fingerprints and photo/]\nBiometricCheck{Biometrics valid?}\nReschedule[Reschedule appointment]\nEndSub2([ ])\nend\n\nVisaDB --> FeeCalculation\nFeeCalculation --> DisplayFee\nDisplayFee --> MakePayment\nMakePayment --> PaymentGateway\nPaymentGateway -- Response --> PaymentStatus\nPaymentStatus -- No --> RetryPayment\nRetryPayment --> MakePayment\nPaymentStatus -- Yes --> ScheduleBiometrics\nScheduleBiometrics --> AttendBiometrics\nAttendBiometrics --> CaptureBiometrics\nCaptureBiometrics --> BiometricCheck\nBiometricCheck -- No --> Reschedule\nReschedule --> ScheduleBiometrics\nBiometricCheck -- Yes --> VisaDB\nEndSub2 --> VisaDB\n\nsubgraph Phase 3 - Review and Decision\nAssignOfficer[Assign case officer]\nPreliminaryReview[Conduct preliminary review]\nBackgroundCheck[[Run background verification]]\nSecurityDB[(Security Database)]\nEligibilityCheck{Meets eligibility criteria?}\nRequestMoreInfo[Request additional documents]\nReceiveInfo[/Receive additional information/]\nFinalAssessment[Perform final assessment]\nDecisionNode{Approve visa?}\nGenerateVisa[Generate visa vignette]\nRecordRefusal[Record refusal reasons]\nArchiveCase[Archive case file]\nEndSub3([ ])\nend\n\nVisaDB --> AssignOfficer\nAssignOfficer --> PreliminaryReview\nPreliminaryReview --> BackgroundCheck\nBackgroundCheck --> SecurityDB\nSecurityDB -- Report --> EligibilityCheck\nEligibilityCheck -- No --> RequestMoreInfo\nRequestMoreInfo --> NotificationSystem\nNotificationSystem -- Applicant responds --> ReceiveInfo\nReceiveInfo --> PreliminaryReview\nEligibilityCheck -- Yes --> FinalAssessment\nFinalAssessment --> DecisionNode\nDecisionNode -- Approved --> GenerateVisa\nDecisionNode -- Refused --> RecordRefusal\nGenerateVisa --> ArchiveCase\nRecordRefusal --> ArchiveCase\nArchiveCase --> VisaDB\n\nGenerateVisa -- Notify approval --> NotificationSystem\nRecordRefusal -- Notify refusal --> NotificationSystem\nNotificationSystem --> End\nRecordRefusal --> RejectEnd\nStart -- Applicant withdraws --> Withdrawn\nWithdrawn --> ArchiveCase",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 60,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

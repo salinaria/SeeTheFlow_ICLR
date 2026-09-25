@@ -1,0 +1,72 @@
+{
+  "index": 1,
+  "context": "Basketball game",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Stadiums])\n    B([ ])\n    C[Teams arrive and warm up on court]\n    D[/Collect player roster and game data/]\n    E[(League Database)]\n    F[Confirm starting lineups]\n    G{All players eligible?}\n    H[Resolve eligibility issues]\n    I[[Pre-game Strategy Briefing]]\n    J[Tip-off]\n    K{Ball legally controlled?}\n    L[Begin offensive possession]\n    M[Execute play]\n    N{Shot attempted?}\n    O[/Record shot attempt/]\n    P{Shot scored?}\n    Q[Update scoreboard]\n    R[(Game Statistics)]\n    S[Defensive transition]\n    T{Foul committed?}\n    U[/Record foul/]\n    V[[Video Review]]\n    W([ ])\n    X([Stadiums])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G -- No --> H\n    G -- Yes --> I\n    H --> I\n    I --> J\n    J --> K\n    K -- Yes --> L\n    K -- No --> J\n    L --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> S\n    O --> P\n    P -- Yes --> Q\n    P -- No --> S\n    Q --> R\n    R --> T\n    S --> T\n    T -- Yes --> U\n    T -- No --> L\n    U --> V\n    V --> W\n    W --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 28,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition([ ])\nStatsDB[(Game Statistics Database)]\nReplayCenter[[Instant Replay Review]]\n\nStart --> Transition\nTransition --> Arrival[/Teams arrive and check in/]\nArrival --> Warmup[Players warm up on court]\n\nsubgraph Pre-Game Preparation\n    Lineup[Confirm starting lineup]\n    StrategyMeeting[Discuss tactics and assignments]\n    UniformCheck{Uniforms compliant with rules?}\n    FixIssues[Resolve uniform or equipment issues]\n    ReadySignal[Notify officials of readiness]\nend\n\nWarmup --> Lineup\nLineup --> StrategyMeeting\nStrategyMeeting --> UniformCheck\nUniformCheck -- No --> FixIssues\nFixIssues --> UniformCheck\nUniformCheck -- Yes --> ReadySignal\n\nReadySignal --> TipOff([ ])\n\nsubgraph Game Play\n    OpeningTip[Opening tip-off]\n    Possession[Team gains possession]\n    ShotAttempt[Attempt shot]\n    ScoreUpdate[/Update scoreboard/]\n    Turnover[Change possession]\n    FoulCheck{Foul committed?}\n    FreeThrows[Execute free throws]\n    QuarterEnd{Quarter time expired?}\nend\n\nTipOff --> OpeningTip\nOpeningTip --> Possession\nPossession --> ShotAttempt\nShotAttempt -- Successful --> ScoreUpdate\nShotAttempt -- Missed --> Turnover\nTurnover --> Possession\nPossession --> FoulCheck\nFoulCheck -- Yes --> FreeThrows\nFreeThrows --> ScoreUpdate\nFoulCheck -- No --> QuarterEnd\nScoreUpdate --> StatsDB\nQuarterEnd -- No --> Possession\n\nsubgraph Game Management\n    TimeoutCall[Coach calls timeout]\n    ReviewDecision{Play under review?}\n    AdjustStrategy[Adjust strategy]\n    RecordStats[/Log player statistics/]\nend\n\nQuarterEnd -- Yes --> TimeoutCall\nTimeoutCall --> AdjustStrategy\nAdjustStrategy --> Possession\nScoreUpdate --> RecordStats\nRecordStats --> StatsDB\nFoulCheck --> ReviewDecision\nReviewDecision -- Yes --> ReplayCenter\nReplayCenter --> ScoreUpdate\nReviewDecision -- No --> Possession\n\nOvertimeCheck{Tie at final buzzer?}\nQuarterEnd --> OvertimeCheck\nOvertimeCheck -- Yes --> OpeningTip\nOvertimeCheck -- No --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Teams arrive and enter locker rooms]\nD[/Player roster submission/]\nE[(League Database)]\nF[Verify player eligibility]\nG{All players eligible?}\nH[Resolve roster issues with officials]\nI[[Pre-game warm-up routine]]\nJ[Coaches outline game strategy]\nK[Referee conducts equipment check]\nL{Equipment compliant?}\nM[Correct equipment issues]\nN([ ])\nO[Opening tip-off]\nP[Live gameplay execution]\nQ{Foul committed?}\nR[Record foul and stop clock]\nS{Shooting foul?}\nT[Free throw attempts]\nU[Inbound play restart]\nV{Ball out of bounds?}\nW[Update possession arrow]\nX{Score made?}\nY[/Update scoreboard/]\nZ[(Game Statistics Database)]\nAA[Timeout requested]\nAB[[Team timeout huddle]]\nAC{End of quarter?}\nAD[Quarter break activities]\nAE{Game tied at final buzzer?}\nAF[Overtime period]\nAG[Declare winner]\nAH([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- No --> H\nG -- Yes --> I\nH --> D\nI --> J\nJ --> K\nK --> L\nL -- No --> M\nL -- Yes --> N\nM --> K\nN --> O\nO --> P\nP --> Q\nQ -- Yes --> R\nQ -- No --> V\nR --> S\nS -- Yes --> T\nS -- No --> U\nT --> U\nU --> P\nV -- Yes --> W\nV -- No --> X\nW --> P\nX -- Yes --> Y\nX -- No --> AA\nY --> Z\nZ --> AA\nAA -- Approved --> AB\nAA -- Denied --> P\nAB --> P\nP --> AC\nAC -- Yes --> AD\nAC -- No --> Q\nAD --> P\nP --> AE\nAE -- Yes --> AF\nAE -- No --> AG\nAF --> P\nAG --> AH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 44,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition([ ])\nStatsDB[(Game Statistics Database)]\nRefSystem[[Instant Replay Review]]\nTicketSystem[[Ticket Validation Service]]\n\nStart --> GateOpen\nGateOpen --> TicketCheck\nTicketCheck -- Valid --> EntryAllowed\nTicketCheck -- Invalid --> DenyEntry\nDenyEntry --> End\nEntryAllowed --> Transition\nTransition --> WarmupStart\nStatsDB --> PostGameReport\nPostGameReport --> End\n\nsubgraph Pre_Game_Preparation\nGateOpen[Open arena gates and prepare facilities]\nTicketCheck[/Scan spectator tickets/]\nEntryAllowed[Allow fan entry to seating areas]\nDenyEntry[Reject invalid ticket holders]\nWarmupStart[Teams begin coordinated warm up drills]\nRosterConfirm[Confirm official team rosters]\nEquipmentCheck[Inspect balls, hoops, and shot clocks]\nRefBriefing[Officials review rules and assignments]\nNationalAnthem[Perform national anthem ceremony]\nTipOffReady{Are both teams ready for tip off?}\nend\n\nWarmupStart --> RosterConfirm\nRosterConfirm --> EquipmentCheck\nEquipmentCheck --> RefBriefing\nRefBriefing --> NationalAnthem\nNationalAnthem --> TipOffReady\nTipOffReady -- Yes --> TipOff\nTipOffReady -- No --> WarmupStart\n\nsubgraph Game_Play\nTipOff[Execute opening tip off]\nPossession{Which team gains possession?}\nOffensePlay[Run offensive strategy]\nDefenseSetup[Set up defensive formation]\nShotAttempt[Player attempts a field goal]\nScoreUpdate[/Update scoreboard points/]\nMissedShot[Rebound after missed attempt]\nFoulCheck{Foul committed?}\nFreeThrows[Conduct free throw attempts]\nTimeoutCall[Coach calls timeout]\nQuarterEnd{Quarter time expired?}\nOvertimeCheck{Is the game tied?}\nend\n\nTipOff --> Possession\nPossession -- Home --> OffensePlay\nPossession -- Away --> OffensePlay\nOffensePlay --> DefenseSetup\nDefenseSetup --> ShotAttempt\nShotAttempt -- Scored --> ScoreUpdate\nShotAttempt -- Missed --> MissedShot\nMissedShot --> Possession\nScoreUpdate --> FoulCheck\nFoulCheck -- Yes --> FreeThrows\nFoulCheck -- No --> QuarterEnd\nFreeThrows --> ScoreUpdate\nQuarterEnd -- No --> Possession\nQuarterEnd -- Yes --> OvertimeCheck\nOvertimeCheck -- Yes --> TipOff\nOvertimeCheck -- No --> FinalBuzzer\n\nsubgraph Post_Game_Process\nFinalBuzzer[Sound final buzzer]\nHandshake[Teams display sportsmanship handshake]\nStatCollection[/Collect detailed player statistics/]\nDataStorage[Store results in database]\nPostGameReport[Generate performance analytics report]\nPressConference[Conduct media press conference]\nend\n\nFinalBuzzer --> Handshake\nHandshake --> StatCollection\nStatCollection --> DataStorage\nDataStorage -- Save --> StatsDB\nStatsDB -- Retrieve --> PostGameReport\nPostGameReport --> PressConference\nPressConference --> End\n\nFoulCheck -- Disputed --> RefSystem\nRefSystem -- Decision --> ScoreUpdate\nTicketCheck -- System Check --> TicketSystem\nTicketSystem -- Response --> EntryAllowed",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 43,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Stadiums])\nB([ ])\nC[/Game schedule/]\nD[Teams arrive at arena]\nE[/Player roster check/]\nF{All players eligible?}\nG[Resolve eligibility issues]\nH[(League database)]\nI[Warm-up session]\nJ[Coaches confirm starting lineup]\nK[/Starting lineup card/]\nL{Officials ready?}\nM[Delay game start]\nN([ ])\nO[Opening tip-off]\nP{Possession secured?}\nQ[Offensive play execution]\nR[Defensive setup]\nS{Shot attempt?}\nT[Field goal attempt]\nU{Shot successful?}\nV[Update scoreboard]\nW[(Score database)]\nX[Inbound ball]\nY{Foul committed?}\nZ[Call foul]\nAA{Free throws awarded?}\nAB[Free throw attempt]\nAC{Free throw made?}\nAD[Rebound play]\nAE{Turnover?}\nAF[Fast break]\nAG[Timeout requested]\nAH[[Review play]]\nAI{Challenge initiated?}\nAJ[Video review process]\nAK{Call overturned?}\nAL[Adjust score or possession]\nAM[Resume play]\nAN{Quarter ended?}\nAO[Quarter break]\nAP{Halftime reached?}\nAQ[Halftime analysis]\nAR[Second half kickoff]\nAS{Game tied at end?}\nAT[Overtime period]\nAU[Declare winner]\nAV[/Game statistics report/]\nAW[(Statistics database)]\nAX([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nG --> H\nH --> I\nF -- Yes --> I\nI --> J\nJ --> K\nK --> L\nL -- No --> M\nM --> N\nN --> O\nL -- Yes --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nQ --> S\nR --> S\nS -- Yes --> T\nS -- No --> Y\nT --> U\nU -- Yes --> V\nV --> W\nW --> X\nU -- No --> AD\nX --> Y\nY -- Yes --> Z\nY -- No --> AE\nZ --> AA\nAA -- Yes --> AB\nAA -- No --> AM\nAB --> AC\nAC -- Yes --> V\nAC -- No --> AD\nAD --> AE\nAE -- Yes --> AF\nAE -- No --> AG\nAF --> S\nAG --> AH\nAH --> AI\nAI -- Yes --> AJ\nAI -- No --> AM\nAJ --> AK\nAK -- Yes --> AL\nAK -- No --> AM\nAL --> AM\nAM --> AN\nAN -- No --> S\nAN -- Yes --> AO\nAO --> AP\nAP -- Yes --> AQ\nAP -- No --> O\nAQ --> AR\nAR --> O\nAN -- End of 4th quarter --> AS\nAS -- Yes --> AT\nAS -- No --> AU\nAT --> O\nAU --> AV\nAV --> AW\nAW --> AX",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 64,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Stadiums])\nEND([Stadiums])\nTRANSITION1([ ])\nTRANSITION2([ ])\nStatsDB[(Game Statistics Database)]\nReplayDB[(Video Replay Archive)]\n\nSTART --> TRANSITION1\nTRANSITION1 --> PREP1\nGAMEEND --> TRANSITION2\nTRANSITION2 --> END\n\n%% =======================\nsubgraph Pre_Game_Preparation\nPREP1[Teams arrive at arena]\nPREP2[/Verify player eligibility/]\nPREP3[Warm-up session begins]\nPREP4[[Medical and fitness check]]\nPREP5{All players fit to play?}\nPREP6[Adjust starting lineup]\nPREP7[Confirm starting five]\nPREP8[/Upload roster to system/]\nPREP9[(Official Score System)]\nPREP10[Coaches discuss strategy]\n\nPREP1 --> PREP2\nPREP2 --> PREP3\nPREP3 --> PREP4\nPREP4 --> PREP5\nPREP5 -- No --> PREP6\nPREP6 --> PREP7\nPREP5 -- Yes --> PREP7\nPREP7 --> PREP8\nPREP8 --> PREP9\nPREP7 --> PREP10\nPREP10 --> TIP1\nend\n\n%% =======================\nsubgraph Game_Play\nTIP1[Opening tip-off]\nTIP2{Possession secured?}\nOFF1[Half-court offense]\nOFF2[Attempt shot]\nOFF3{Shot successful?}\nOFF4[Update scoreboard]\nOFF5[/Record scoring play/]\nDEF1[Transition defense]\nFOUL1{Foul committed?}\nFOUL2[Call foul]\nFOUL3{Free throws awarded?}\nFT1[Attempt free throw]\nREB1{Rebound secured?}\nTURN1{Turnover occurred?}\nSUB1[[Player substitution routine]]\nTIME1{Timeout requested?}\nTIME2[Conduct timeout huddle]\nCLOCK1[Game clock running]\nQTR1{End of quarter?}\nBREAK1[Quarter break activities]\n\nTIP1 --> TIP2\nTIP2 -- Yes --> OFF1\nTIP2 -- No --> DEF1\nOFF1 --> OFF2\nOFF2 --> OFF3\nOFF3 -- Yes --> OFF4\nOFF4 --> OFF5\nOFF5 --> StatsDB\nOFF3 -- No --> REB1\nREB1 -- Yes --> OFF1\nREB1 -- No --> DEF1\nDEF1 --> TURN1\nTURN1 -- Yes --> OFF1\nTURN1 -- No --> FOUL1\nFOUL1 -- Yes --> FOUL2\nFOUL2 --> FOUL3\nFOUL3 -- Yes --> FT1\nFT1 --> OFF4\nFOUL3 -- No --> OFF1\nFOUL1 -- No --> OFF1\nOFF1 --> TIME1\nTIME1 -- Yes --> TIME2\nTIME2 --> OFF1\nTIME1 -- No --> CLOCK1\nCLOCK1 --> QTR1\nQTR1 -- No --> OFF1\nQTR1 -- Yes --> BREAK1\nBREAK1 --> TIP1\nOFF1 --> SUB1\nSUB1 --> OFF1\nOFF2 --> ReplayDB\nend\n\n%% =======================\nsubgraph Game_Conclusion\nENDCHK{Final buzzer sounded?}\nWIN1{Tie game?}\nOT1[Start overtime period]\nWIN2[Determine winning team]\nCER1[Post-game handshake]\nCER2[/Publish final statistics/]\nMEDIA1[[Media interview process]]\nARCH1[Archive match data]\nGAMEEND[Game officially closed]\n\nBREAK1 --> ENDCHK\nENDCHK -- No --> TIP1\nENDCHK -- Yes --> WIN1\nWIN1 -- Yes --> OT1\nOT1 --> TIP1\nWIN1 -- No --> WIN2\nWIN2 --> CER1\nCER1 --> CER2\nCER2 --> StatsDB\nCER2 --> MEDIA1\nMEDIA1 --> ARCH1\nARCH1 --> ReplayDB\nARCH1 --> GAMEEND\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 59,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

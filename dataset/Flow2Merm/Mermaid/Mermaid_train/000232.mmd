@@ -1,0 +1,32 @@
+flowchart TD
+    A(["Start"]) --> B["Ensure physical access to target's computer"]
+    B --> C["Wait for target to leave room"]
+    C --> D["Open default browser"]
+    D --> E{"Is the browser Internet Explorer?"}
+    E -->|Yes| F["Access Password Manager in Internet Explorer"]
+    F --> G["Use Internet Explorer steps"]
+    E -->|No| H{"Is the browser Chrome?"}
+    H -->|Yes| I["Access Password Manager in Chrome"]
+    I --> J["Use Chrome steps"]
+    H -->|No| K{"Is the browser Firefox?"}
+    K -->|Yes| L["Access Password Manager in Firefox"]
+    L --> M["Use Firefox steps"]
+    K -->|No| N{"Is the browser Safari?"}
+    N -->|Yes| O["Access Password Manager in Safari"]
+    O --> P["Use Safari steps"]
+    N -->|No| Q(["End - Browser not supported"])
+    P --> R["Find Google Account in Password Manager"]
+    R --> S["Search for 'google'"]
+    S --> T["Locate 'accounts.google.com' entry"]
+    T --> U["Reveal Password"]
+    U --> V{"Is Administrator Password Required?"}
+    V -->|Yes| W["Enter Administrator Password"]
+    V -->|No| X["Record Gmail Password and Address"]
+    W --> X
+    X --> Y["Close Password Manager"]
+    Y --> Z{"Is Two-Factor Authentication Enabled?"}
+    Z -->|Yes| AA["Acknowledge access not possible without code"]
+    Z -->|No| AB["Attempt to login to Gmail account"]
+    AB --> AC{"Potential Notification of Login to Target"}
+    AC --> AD(["End - Process completed"])
+    AA --> AD

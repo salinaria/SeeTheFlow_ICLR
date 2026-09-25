@@ -1,0 +1,72 @@
+{
+  "index": 118,
+  "context": "Prescription refill",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start]) \n    B[/Receive refill request from patient/]\n    C[Capture prescription details]\n    D[(Patient Database)]\n    E[Verify patient identity]\n    F{Valid patient?}\n    G[Check remaining refills]\n    H{Refills available?}\n    I[Check prescription expiration date]\n    J{Prescription expired?}\n    K[[Contact prescriber for authorization]]\n    L{Approval received?}\n    M[Update prescription record]\n    N[Perform insurance eligibility check]\n    O{Insurance valid?}\n    P[Calculate copay amount]\n    Q[/Process payment/]\n    R{Payment successful?}\n    S[Prepare medication for dispensing]\n    T[(Inventory Database)]\n    U{Medication in stock?}\n    V[Notify patient about delay]\n    W[Dispense medication to patient]\n    X([End])\n    Y([ ])\n\n    A --> B\n    B -- Request logged --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- Yes --> G\n    F -- No --> Y\n    G --> H\n    H -- No refills --> K\n    H -- Refills available --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> N\n    K --> L\n    L -- Approved --> M\n    L -- Denied --> Y\n    M --> N\n    N --> O\n    O -- Valid --> P\n    O -- Invalid --> Y\n    P --> Q\n    Q --> R\n    R -- Success --> S\n    R -- Failure --> Y\n    S --> T\n    T --> U\n    U -- In stock --> W\n    U -- Out of stock --> V\n    V --> X\n    W --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 30,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Refill Request Initiated])\nEnd([Refill Process Closed])\nEmptyEnd([ ])\n\nPrescriptionDB[(Prescription Database)]\nInventoryDB[(Pharmacy Inventory DB)]\nNotificationSystem[[Send Notification Service]]\n\nStart --> RequestChannel\n\nsubgraph Request_Intake_Phase [\"Request Intake\"]\nRequestChannel[/Receive refill request via app, phone, or in person/]\nCaptureDetails[Record patient and medication details]\nValidateIdentity{Is patient identity verified?}\nRejectRequest[Decline request and log reason]\nEndIntake([Intake Complete])\nend\n\nRequestChannel --> CaptureDetails\nCaptureDetails --> ValidateIdentity\nValidateIdentity -- No --> RejectRequest\nRejectRequest --> EndIntake\nValidateIdentity -- Yes --> EndIntake\n\nEndIntake --> CheckPrescription\n\nsubgraph Clinical_Verification [\"Clinical Verification\"]\nCheckPrescription[Retrieve prescription record]\nReviewValidity{Is prescription still valid?}\nCheckRefills{Refills remaining?}\nContactProvider[[Request provider authorization]]\nAuthorizationReceived{Authorization approved?}\nClinicalHold[Place request on clinical hold]\nend\n\nCheckPrescription --> PrescriptionDB\nPrescriptionDB --> ReviewValidity\nReviewValidity -- Expired --> ContactProvider\nReviewValidity -- Valid --> CheckRefills\nCheckRefills -- None left --> ContactProvider\nCheckRefills -- Refills available --> InventoryCheck\nContactProvider --> AuthorizationReceived\nAuthorizationReceived -- Denied --> ClinicalHold\nAuthorizationReceived -- Approved --> InventoryCheck\n\nsubgraph Dispensing_and_Billing [\"Dispensing and Billing\"]\nInventoryCheck[Verify medication stock]\nStockAvailable{Medication in stock?}\nOrderStock[Initiate stock replenishment]\nPrepareMedication[Fill and label medication]\nPerformSafetyCheck[[Conduct pharmacist verification]]\nProcessPayment[/Process insurance claim or payment/]\nPaymentApproved{Payment successful?}\nend\n\nInventoryCheck --> InventoryDB\nInventoryDB --> StockAvailable\nStockAvailable -- No --> OrderStock\nOrderStock --> EmptyEnd\nStockAvailable -- Yes --> PrepareMedication\nPrepareMedication --> PerformSafetyCheck\nPerformSafetyCheck --> ProcessPayment\nProcessPayment --> PaymentApproved\nPaymentApproved -- Rejected --> ClinicalHold\nPaymentApproved -- Approved --> NotifyPatient\n\nNotifyPatient[Inform patient prescription is ready]\nPickupOrDelivery{Pickup or delivery selected?}\nCompleteHandover[Release medication to patient]\nArchiveRecord[Update records and archive transaction]\n\nNotifyPatient --> NotificationSystem\nNotificationSystem --> PickupOrDelivery\nPickupOrDelivery -- Pickup --> CompleteHandover\nPickupOrDelivery -- Delivery --> CompleteHandover\nCompleteHandover --> ArchiveRecord\nArchiveRecord --> End\nClinicalHold --> End\nEmptyEnd --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Refill Request]) \nB[/Receive refill request from patient/]\nC[Capture patient identifiers]\nD{Is patient identity verified?}\nE[Request additional verification details]\nF([ ])\nG[Open patient profile]\nH[(Patient Records Database)]\nI[Retrieve active prescriptions]\nJ{Is prescription on file?}\nK[Notify patient prescription not found]\nL[Check refill eligibility rules]\nM{Refills remaining?}\nN{Within refill time window?}\nO[Check prescriber authorization status]\nP{Authorization valid?}\nQ[Send renewal request to prescriber]\nR[[Process electronic renewal workflow]]\nS{Prescriber approved?}\nT[Update prescription record]\nU[(Pharmacy Inventory Database)]\nV[Check medication stock]\nW{In stock?}\nX[Initiate stock replenishment]\nY[Generate refill order]\nZ[[Process insurance claim]]\nAA{Insurance approved?}\nAB[Notify patient of insurance issue]\nAC[Calculate patient copay]\nAD[/Send payment request to patient/]\nAE{Payment received?}\nAF[Prepare medication for pickup or delivery]\nAG[/Send pickup or delivery notification/]\nAH[Dispense medication]\nAI[Update refill count and logs]\nAJ([End Refill Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> D\nD -- Yes --> G\nG --> H\nH --> I\nI --> J\nJ -- No --> K\nK --> F\nJ -- Yes --> L\nL --> M\nM -- No --> K\nM -- Yes --> N\nN -- No --> K\nN -- Yes --> O\nO --> P\nP -- No --> Q\nQ --> R\nR --> S\nS -- Rejected --> K\nS -- Approved --> T\nP -- Yes --> T\nT --> U\nU --> V\nV -- No --> X\nX --> Y\nV -- Yes --> Y\nY --> Z\nZ --> AA\nAA -- No --> AB\nAB --> F\nAA -- Yes --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AB\nAE -- Yes --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Prescription refill requested])\nEND([Refill completed])\nABORT([ ])\nPATIENTDB[(Patient Records Database)]\nRXDB[(Prescription Database)]\nPAYDB[(Billing Database)]\nINSDB[(Insurance Database)]\n\nSTART -->|Request received| R1\nEND --> ABORT\n\nsubgraph Request_Intake[\"Request Intake and Validation\"]\nR1[/Receive refill request via portal, phone, or in person/]\nR2[Capture patient identifiers]\nR3{Identity verified?}\nR4[Authenticate patient credentials]\nR5[Log refill request]\nR6[/Collect medication name and prescription number/]\nR7{Prescription found?}\nend\n\nsubgraph Clinical_Review[\"Clinical Review and Authorization\"]\nC1[Retrieve prescription details]\nC2{Refills remaining?}\nC3{Prescription expired?}\nC4[[Contact prescriber for authorization]]\nC5{Prescriber approved?}\nC6[Update prescription record]\nC7[Reject refill request]\nend\n\nsubgraph Fulfillment_and_Billing[\"Fulfillment and Billing\"]\nF1[Queue prescription for filling]\nF2[[Drug utilization review]]\nF3{Clinical issues detected?}\nF4[Resolve drug therapy problem]\nF5[Prepare medication]\nF6[/Generate prescription label/]\nF7[Pharmacist final verification]\nF8{Verification successful?}\nF9[Process insurance claim]\nF10{Insurance approved?}\nF11[Notify patient of delay or denial]\nF12[Collect payment]\nF13[Dispense medication to patient]\nF14[Update inventory levels]\nF15[Archive transaction record]\nend\n\n%% Connections Intake\nR1 --> R2\nR2 --> R3\nR3 -- No --> R4\nR4 -->|Credentials valid| R5\nR3 -- Yes --> R5\nR5 --> R6\nR6 --> R7\nR7 -- No --> C7\nR7 -- Yes --> C1\n\n%% Database Links\nC1 --> RXDB\nR2 --> PATIENTDB\nF9 --> INSDB\nF12 --> PAYDB\nC6 --> RXDB\n\n%% Clinical Review Connections\nC1 --> C2\nC2 -- No --> C4\nC2 -- Yes --> C3\nC3 -- Yes --> C4\nC3 -- No --> F1\nC4 --> C5\nC5 -- Denied --> C7\nC5 -- Approved --> C6\nC6 -->|Authorization recorded| F1\nC7 -->|Notify patient| END\n\n%% Fulfillment Connections\nF1 --> F2\nF2 --> F3\nF3 -- Yes --> F4\nF4 --> F2\nF3 -- No --> F5\nF5 --> F6\nF6 --> F7\nF7 --> F8\nF8 -- No --> F5\nF8 -- Yes --> F9\nF9 --> F10\nF10 -- No --> F11\nF11 --> END\nF10 -- Yes --> F12\nF12 --> F13\nF13 --> F14\nF14 --> F15\nF15 -->|Refill closed successfully| END",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 44,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Refill Request])\nB[/Patient submits refill request via portal or phone/]\nC[Capture patient identifiers]\nD[Verify patient identity]\nE{Identity verified?}\nF[Request additional identification details]\nG([ ])\nH[Locate patient profile]\nI[(Patient Database)]\nJ{Active prescription on file?}\nK[Notify patient no active prescription exists]\nL([End Process])\nM[Check remaining refills]\nN{Refills remaining?}\nO[Create refill task]\nP[Route request to prescribing provider]\nQ[[Clinical Review Procedure]]\nR[Review patient medication history]\nS[(Medication History DB)]\nT{Clinical issues identified?}\nU[Flag potential interaction or allergy]\nV{Provider approval granted?}\nW[Document denial reason]\nX[/Notify patient of denial/]\nY[Generate refill authorization]\nZ[(Prescription Records DB)]\nAA[Transmit refill to pharmacy system]\nAB[(Pharmacy System DB)]\nAC{Transmission successful?}\nAD[Log transmission error]\nAE[Retry transmission]\nAF{Retry successful?}\nAG[Escalate to pharmacy support]\nAH[/Confirm refill ready notification to patient/]\nAI[Update refill count]\nAJ[Schedule next eligible refill date]\nAK[(Audit Log DB)]\nAL[Record audit trail entry]\nAM[Close refill task]\nAN([Refill Completed])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nG --> C\nE -- Yes --> H\nH --> I\nI --> J\nJ -- No --> K\nK --> L\nJ -- Yes --> M\nM --> N\nN -- No --> K\nN -- Yes --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- Yes --> U\nU --> V\nT -- No --> V\nV -- No --> W\nW --> X\nX --> L\nV -- Yes --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAA --> AC\nAC -- No --> AD\nAD --> AE\nAE --> AF\nAF -- No --> AG\nAG --> L\nAF -- Yes --> AH\nAC -- Yes --> AH\nAH --> AI\nAI --> AJ\nAJ --> AL\nAL --> AK\nAK --> AM\nAM --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 45,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Prescription refill requested])\nB[(Patient Database)]\nC[(Prescription Records)]\nD[(Inventory Database)]\nE[(Insurance Database)]\nF([Refill completed successfully])\nG([Refill request closed])\nH([ ])\nI([Process terminated])\n\nA -->|Request received| J\nF --> H\nH --> G\nG --> I\n\n%% Intake and Validation\nsubgraph Intake and Validation\nJ[/Receive refill request via phone, app, or in person/]\nK[Capture patient identifiers]\nL{Is patient profile found?}\nM[Create temporary intake record]\nN[/Collect missing demographic details/]\nO[[Verify patient identity]]\nP{Identity verified?}\nQ[Reject request due to failed verification]\nR[Log verification failure]\nS[Proceed to prescription lookup]\n\nJ --> K\nK --> L\nL -- Yes --> O\nL -- No --> N\nN --> B\nB --> O\nO --> P\nP -- Yes --> S\nP -- No --> Q\nQ --> R\nR --> G\nS --> C\nend\n\n%% Prescription Review\nsubgraph Prescription Review and Authorization\nT[Retrieve active prescription]\nU{Is prescription active?}\nV[Check remaining refills]\nW{Refills remaining?}\nX[Contact prescriber for authorization]\nY[[Send authorization request]]\nZ{Authorization approved?}\nAA[Update prescription record]\nAB[Notify patient of denial]\nAC[Document prescriber response]\nAD[Continue to insurance review]\n\nC --> T\nT --> U\nU -- No --> AB\nAB --> G\nU -- Yes --> V\nV --> W\nW -- No --> X\nX --> Y\nY --> Z\nZ -- Approved --> AA\nZ -- Denied --> AB\nAA --> AC\nAC --> AD\nW -- Yes --> AD\nend\n\n%% Insurance and Payment\nsubgraph Insurance and Payment Processing\nAE[/Submit claim to insurance provider/]\nAF{Insurance valid?}\nAG[Calculate patient copay]\nAH{Claim approved?}\nAI[Resolve claim rejection]\nAJ[[Contact insurance helpdesk]]\nAK[Inform patient of coverage issue]\nAL[Proceed as cash payment]\nAM[Record payment method]\nAN[Payment confirmed]\n\nAD --> AE\nAE --> E\nE --> AF\nAF -- No --> AK\nAK --> AL\nAL --> AM\nAF -- Yes --> AH\nAH -- Approved --> AG\nAH -- Rejected --> AI\nAI --> AJ\nAJ --> AH\nAG --> AM\nAM --> AN\nend\n\n%% Fulfillment\nsubgraph Dispensing and Pickup\nAO[Generate refill order]\nAP[(Inventory Database)]\nAQ{Medication in stock?}\nAR[Reserve medication quantity]\nAS[Initiate partial fill process]\nAT[Notify patient of delay]\nAU[[Prepare medication label]]\nAV[Pharmacist performs final verification]\nAW{Verification complete?}\nAX[Release medication to patient]\nAY[/Collect patient signature/]\nAZ[Update dispensing records]\n\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ -- Yes --> AR\nAQ -- No --> AS\nAS --> AT\nAT --> G\nAR --> AU\nAU --> AV\nAV --> AW\nAW -- Yes --> AX\nAW -- No --> AV\nAX --> AY\nAY --> AZ\nAZ --> F\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 52,
+        "edges": 58,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,128 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start Souvenir Shopping])
+END([Shopping Complete])
+ABORT([Exit Without Purchase])
+DB[(Inventory Database)]
+PAYDB[(Payment Records)]
+FEEDBACKDB[(Customer Feedback Store)]
+EMPTY([ ])
+
+START --> NEED
+NEED[Recognize need for souvenirs after trip]
+NEED --> BUDGET
+
+%% Phase 1: Planning and Research
+subgraph Planning and Research
+    BUDGET[Set overall budget]
+    LIST[Create souvenir list]
+    RESEARCH[Research local specialties and popular items]
+    SRC[/Browse travel blogs and forums/]
+    ASK[/Ask friends for recommendations/]
+    DECIDEONLINE{Shop online or in-store?}
+    CHECKTIME{Is there enough time before departure?}
+    PRIORITY[Prioritize recipients]
+    COMPARE[Compare price ranges]
+end
+
+BUDGET --> LIST
+LIST --> PRIORITY
+PRIORITY --> RESEARCH
+RESEARCH --> SRC
+RESEARCH --> ASK
+SRC --> COMPARE
+ASK --> COMPARE
+COMPARE --> DECIDEONLINE
+DECIDEONLINE -- Online --> CHECKTIME
+DECIDEONLINE -- In-Store --> STORESEARCH
+CHECKTIME -- Enough time --> ONLINEFLOW
+CHECKTIME -- Not enough time --> STORESEARCH
+
+%% Phase 2: Store or Online Selection
+subgraph Store and Online Selection
+    STORESEARCH[Search nearby souvenir shops]
+    MAP[/Check maps and store hours/]
+    VISIT[Visit selected store]
+    ONLINEFLOW[[Online Ordering Process]]
+    SEARCHITEM[Search for specific items]
+    FILTER[Apply filters for price and rating]
+    AVAIL{Item available?}
+    ALT[Look for alternative item]
+    INSPECT[Inspect product quality]
+    AUTH{Authentic and good quality?}
+    PRICECHECK{Within budget?}
+    REVIEW[/Read customer reviews/]
+    SELECT[Add item to cart]
+end
+
+STORESEARCH --> MAP
+MAP --> VISIT
+VISIT --> SEARCHITEM
+ONLINEFLOW --> SEARCHITEM
+SEARCHITEM --> FILTER
+FILTER --> AVAIL
+AVAIL -- No --> ALT
+ALT --> SEARCHITEM
+AVAIL -- Yes --> REVIEW
+REVIEW --> INSPECT
+INSPECT --> AUTH
+AUTH -- No --> ALT
+AUTH -- Yes --> PRICECHECK
+PRICECHECK -- Over budget --> ALT
+PRICECHECK -- Acceptable --> SELECT
+SELECT --> DB
+DB --> STOCK{Stock confirmed?}
+STOCK -- No --> ALT
+STOCK -- Yes --> CHECKOUT
+
+%% Phase 3: Checkout and Payment
+subgraph Checkout and Payment
+    CHECKOUT[Proceed to checkout]
+    INFO[/Enter shipping or billing details/]
+    GIFT{Gift wrap required?}
+    WRAP[Add gift wrapping service]
+    PAYMENTMETHOD{Select payment method}
+    PAY[Process payment]
+    CONFIRM{Payment successful?}
+    RECEIPT[/Generate receipt/]
+    SHIP{Ship to home address?}
+    DELIVERY[Arrange delivery]
+    PICKUP[Prepare in-store pickup]
+end
+
+CHECKOUT --> INFO
+INFO --> GIFT
+GIFT -- Yes --> WRAP
+GIFT -- No --> PAYMENTMETHOD
+WRAP --> PAYMENTMETHOD
+PAYMENTMETHOD --> PAY
+PAY --> PAYDB
+PAYDB --> CONFIRM
+CONFIRM -- Failed --> PAYMENTMETHOD
+CONFIRM -- Success --> RECEIPT
+RECEIPT --> SHIP
+SHIP -- Yes --> DELIVERY
+SHIP -- No --> PICKUP
+DELIVERY --> COMPLETE
+PICKUP --> COMPLETE
+
+%% Phase 4: Completion and Feedback
+subgraph Completion and Feedback
+    COMPLETE[Receive or collect souvenirs]
+    SATISFY{Satisfied with purchase?}
+    RETURN[Initiate return or exchange]
+    REFUND[Process refund]
+    REVIEWPOST[/Leave store review/]
+end
+
+COMPLETE --> SATISFY
+SATISFY -- No --> RETURN
+RETURN --> REFUND
+REFUND --> PAYDB
+SATISFY -- Yes --> REVIEWPOST
+REVIEWPOST --> FEEDBACKDB
+FEEDBACKDB --> END
+RETURN --> ABORT
+END --> EMPTY
+ABORT --> EMPTY

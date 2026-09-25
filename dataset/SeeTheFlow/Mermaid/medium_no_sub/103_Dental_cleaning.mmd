@@ -1,0 +1,67 @@
+flowchart TD
+S([Patient arrives for dental cleaning])
+A1[Welcome patient and confirm appointment details]
+IO1[/Collect medical history and consent forms/]
+A2[Verify insurance and identification]
+DB1[(Patient Record Database)]
+A3[Review medical and dental history]
+D1{Are there updated medical conditions?}
+A4[Document new medical information]
+A5[Assess vital signs and overall health status]
+D2{Any contraindications for cleaning?}
+A6[Consult dentist before proceeding]
+SR1[[Medical Clearance Review]] 
+A7[Escort patient to operatory]
+A8[Prepare sterilized instruments and PPE]
+A9[Position patient comfortably in dental chair]
+A10[Perform initial oral examination]
+A11[Periodontal charting]
+D3{Is there significant tartar buildup?}
+A12[Use ultrasonic scaler to remove heavy deposits]
+A13[Perform manual scaling with hand instruments]
+A14[Polish teeth with prophylaxis paste]
+D4{Is fluoride treatment indicated?}
+A15[Apply topical fluoride treatment]
+A16[Floss between all teeth thoroughly]
+A17[Conduct final rinse and suction]
+IO2[/Provide post cleaning instructions/]
+A18[Discuss oral hygiene techniques]
+A19[Schedule next hygiene appointment]
+A20[Disinfect operatory and dispose of waste]
+E([Cleaning process completed])
+T1([ ])
+
+S -- Patient arrives --> A1
+A1 -- Provide forms --> IO1
+IO1 -- Completed forms --> A2
+A2 -- Record data --> DB1
+DB1 --> A3
+A3 -- Assessment complete --> D1
+D1 -- Yes --> A4
+D1 -- No --> A5
+A4 --> A5
+A5 -- Review history --> D2
+D2 -- Medical risk identified --> A6
+D2 -- No risk --> A7
+A6 --> SR1
+SR1 -- Clearance received --> A7
+A7 -- Proceed to operatory --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 --> D3
+D3 -- Heavy buildup --> A12
+D3 -- Light buildup --> A13
+A12 --> A14
+A13 --> A14
+A14 --> D4
+D4 -- Yes --> A15
+D4 -- No --> A16
+A15 --> A16
+A16 --> A17
+A17 --> IO2
+IO2 -- Instructions acknowledged --> A18
+A18 --> A19
+A19 --> A20
+A20 --> E
+E --> T1

@@ -1,0 +1,72 @@
+{
+  "index": 62,
+  "context": "Group project meeting",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Project meeting begins])\nB([ ])\nC[Clarify meeting objectives and expected outcomes]\nD{Is the quorum present?}\nE[/Share agenda and scope/]\nF[Reschedule session and notify members]\nG[[Review project status reports]]\nH{Are deliverables on track?}\nI[/Document risks and mitigation actions/]\nJ[Assign corrective tasks to owners]\nK[Facilitate open discussion and idea exchange]\nL{Any resource or timeline gaps identified?}\nM[Escalate constraints to sponsor]\nN[(Project documentation repository)]\nO{Do all members agree on next steps?}\nP[Summarize decisions and responsibilities]\nQ[Revise action plan based on feedback]\nR[/Distribute meeting minutes and action list/]\nS[(Central knowledge base)]\nT([Meeting closed])\n\nA -- Initiate --> B\nB -- Meeting scheduled --> C\nC -- Agenda drafted --> D\nD -- Yes --> E\nD -- No --> F\nE --> G\nF --> G\nG --> H\nH -- Approved --> I\nH -- Rework --> J\nJ --> G\nI --> K\nK --> L\nL -- Gaps found --> M\nL -- No gaps --> N\nM --> K\nN --> O\nO -- Confirmed --> P\nO -- Changes requested --> Q\nQ --> K\nP --> R\nR -- Archived --> S\nS --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Project Meeting Scheduled])\nCalendar[/Meeting invitation sent to members/]\nTransition([ ])\nEnd([Meeting Closed])\n\nProjectRepo[(Project Repository)]\n\nStart -->|Trigger| Calendar\nCalendar --> Transition\n\nsubgraph Preparation Phase\nA1[Review agenda and objectives]\nA2[/Collect progress updates from members/]\nA3[Prepare presentation materials]\nA4{Are all key members available?}\nA5[Reschedule meeting]\nA6[Confirm attendance]\nend\n\nTransition --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA4 -- Yes --> A6\n\nsubgraph Discussion Phase\nB1([Meeting Begins])\nB2[Present current project status]\nB3[/Share screen and documents/]\nB4{Are milestones on track?}\nB5[Identify risks and blockers]\nB6[[Brainstorm solutions]]\nB7[Assign action items]\nend\n\nA6 -->|Confirmed| B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB5 --> B6\nB6 --> B7\nB4 -- Yes --> B7\n\nsubgraph Wrap-Up Phase\nC1[Summarize decisions and outcomes]\nC2[/Document meeting minutes/]\nC3[Validate responsibilities and deadlines]\nC4{Any open critical issues?}\nC5[Escalate to project sponsor]\nC6[Send follow-up email]\nend\n\nB7 --> C1\nC1 --> C2\nC2 --> ProjectRepo\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C6\nC5 -->|Escalated| C6\nC6 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Meeting])\n    B([ ])\n    C[Welcome participants and confirm availability]\n    D[/Attendance Sheet/]\n    E{Is quorum reached?}\n    F[Reschedule meeting]\n    G([End Meeting])\n    H[Review agenda items]\n    I[/Agenda Document/]\n    J{Agenda approved?}\n    K[Revise agenda based on feedback]\n    L[Define meeting objectives clearly]\n    M[Project Goals]\n    N[Discuss current progress updates]\n    O[/Progress Reports/]\n    P{Any blockers identified?}\n    Q[Document blockers]\n    R[[Conflict Resolution Routine]]\n    S{Blocker resolved?}\n    T[Assign action items]\n    U[/Task List/]\n    V[(Minutes Archive)]\n    W[Summarize key decisions]\n    X{Need additional research?}\n    Y[Assign research tasks]\n    Z[Set next meeting date]\n    AA[/Calendar Invite/]\n    AB[Collect feedback from members]\n    AC{Improvements suggested?}\n    AD[Log improvement ideas]\n    AE([ ])\n    AF([Close Session])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    E -- Yes --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> H\n    J -- Yes --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    Q --> R\n    R --> S\n    S -- No --> T\n    S -- Yes --> T\n    P -- No --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -- Yes --> Y\n    Y --> Z\n    X -- No --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC -- Yes --> AD\n    AD --> AE\n    AC -- No --> AE\n    AE --> AF\n    AF --> G",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 37,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Project meeting scheduled])\nCalendarDB[(Shared Calendar System)]\nEnd([Meeting concluded])\nArchiveDB[(Project Documentation Repository)]\nTransition([ ])\n\nStart -->|Trigger| CalendarDB\nCalendarDB -->|Notification sent| Transition\nTransition --> A1\n\nsubgraph Preparation Phase\nA1[Review project objectives and milestones]\nA2[/Collect agenda items from members/]\nA3{Is agenda complete?}\nA4[Send reminder for missing inputs]\nA5[Finalize meeting agenda document]\nA6[/Distribute agenda to participants/]\nA7[[Prepare presentation materials]]\nA8[Confirm attendance]\nA9{Quorum confirmed?}\nA10[Reschedule meeting]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A2\nA3 -- Yes --> A5\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 --> A9\nA9 -- No --> A10\nA10 --> End\nA9 -- Yes --> B1\n\nsubgraph Meeting Execution\nB1[Open the session and restate objectives]\nB2[/Present current progress updates/]\nB3[Discuss blockers and risks]\nB4{Are there critical issues?}\nB5[Brainstorm solutions collaboratively]\nB6[[Assign action items]]\nB7[Review timeline and milestones]\nB8{Scope change required?}\nB9[Document proposed scope adjustments]\nB10[Validate decisions with team]\nB11[/Record key decisions in minutes/]\nend\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB5 --> B6\nB4 -- No --> B7\nB6 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB9 --> B10\nB8 -- No --> B10\nB10 --> B11\nB11 --> C1\n\nsubgraph Closure and Follow Up\nC1[Summarize agreements and responsibilities]\nC2[/Confirm deadlines with owners/]\nC3{All questions resolved?}\nC4[Clarify open concerns]\nC5[Approve final meeting minutes]\nC6[[Distribute follow up summary]]\nC7[Update project tracking tools]\nend\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C3\nC3 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 -->|Save records| ArchiveDB\nArchiveDB -->|Archived| End",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 37,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nStart([Group Project Meeting Begins])\nEmpty1([ ])\nDefineAgenda[Facilitator outlines the proposed agenda]\nShareDocs[Share relevant documents with participants]\nProjectRepo[(Shared Project Repository)]\nReviewPrevious[Review previous action items and outcomes]\nDecisionQuorum{Is quorum present?}\nReschedule[Reschedule meeting and notify members]\nConfirmObjectives[Confirm meeting objectives and expected outcomes]\nClarifyScope[Discuss current project scope in detail]\nDecisionScopeClear{Is the scope clearly defined?}\nRefineScope[Refine and document scope boundaries]\nAssignRoles[Assign roles and responsibilities]\nRoleMatrix[(Role Responsibility Matrix)]\nDiscussMilestones[Discuss key milestones and deliverables]\nTimelineDoc[/Project Timeline Document/]\nDecisionFeasible{Is the timeline feasible?}\nAdjustTimeline[Adjust milestones to realistic dates]\nRiskReview[Conduct comprehensive risk review]\nRiskLog[(Risk Log Database)]\nDecisionHighRisk{Are there high priority risks?}\nMitigationPlan[Develop mitigation strategies]\nBudgetReview[Review current budget status]\nBudgetSheet[/Budget Spreadsheet/]\nDecisionBudgetOk{Is the budget sufficient?}\nReviseBudget[Revise cost estimates and allocations]\nTechDiscussion[Discuss technical approach and architecture]\nPrototypeDemo[/Prototype Demonstration/]\nDecisionTechApproved{Is the technical approach approved?}\nResearchTask[Assign research task for alternative solutions]\nActionItems[Define clear action items]\nTaskBoard[(Task Management Board)]\nCommunicationPlan[Agree on communication plan]\nChannelsList[/Communication Channels List/]\nDecisionConflicts{Are there unresolved conflicts?}\nConflictResolution[[Conflict Resolution Process]]\nFeedbackRound[Invite feedback from all participants]\nDecisionConsensus{Is consensus achieved?}\nVotingProcess[[Formal Voting Procedure]]\nFinalizeMinutes[Finalize and distribute meeting minutes]\nMinutesDoc[/Meeting Minutes Document/]\nEndEmpty([ ])\nEnd([Meeting Adjourned])\n\nStart --> Empty1\nEmpty1 --> DefineAgenda\nDefineAgenda --> ShareDocs\nShareDocs --> ProjectRepo\nProjectRepo --> ReviewPrevious\nReviewPrevious --> DecisionQuorum\nDecisionQuorum -- No --> Reschedule\nReschedule --> End\nDecisionQuorum -- Yes --> ConfirmObjectives\nConfirmObjectives --> ClarifyScope\nClarifyScope --> DecisionScopeClear\nDecisionScopeClear -- No --> RefineScope\nRefineScope --> ClarifyScope\nDecisionScopeClear -- Yes --> AssignRoles\nAssignRoles --> RoleMatrix\nRoleMatrix --> DiscussMilestones\nDiscussMilestones --> TimelineDoc\nTimelineDoc --> DecisionFeasible\nDecisionFeasible -- No --> AdjustTimeline\nAdjustTimeline --> DiscussMilestones\nDecisionFeasible -- Yes --> RiskReview\nRiskReview --> RiskLog\nRiskLog --> DecisionHighRisk\nDecisionHighRisk -- Yes --> MitigationPlan\nMitigationPlan --> BudgetReview\nDecisionHighRisk -- No --> BudgetReview\nBudgetReview --> BudgetSheet\nBudgetSheet --> DecisionBudgetOk\nDecisionBudgetOk -- No --> ReviseBudget\nReviseBudget --> BudgetReview\nDecisionBudgetOk -- Yes --> TechDiscussion\nTechDiscussion --> PrototypeDemo\nPrototypeDemo --> DecisionTechApproved\nDecisionTechApproved -- No --> ResearchTask\nResearchTask --> TechDiscussion\nDecisionTechApproved -- Yes --> ActionItems\nActionItems --> TaskBoard\nTaskBoard --> CommunicationPlan\nCommunicationPlan --> ChannelsList\nChannelsList --> DecisionConflicts\nDecisionConflicts -- Yes --> ConflictResolution\nConflictResolution --> FeedbackRound\nDecisionConflicts -- No --> FeedbackRound\nFeedbackRound --> DecisionConsensus\nDecisionConsensus -- No --> VotingProcess\nVotingProcess --> FinalizeMinutes\nDecisionConsensus -- Yes --> FinalizeMinutes\nFinalizeMinutes --> MinutesDoc\nMinutesDoc --> EndEmpty\nEndEmpty --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Project Meeting Triggered])\nCalendarDB[(Shared Calendar)]\nStart -->|Meeting scheduled| CalendarDB\nCalendarDB --> NotifyTeam[/Send calendar notifications/]\nNotifyTeam --> ConfirmAttendance{Has everyone responded?}\n\nConfirmAttendance -- No --> Reminder[/Send reminder email/]\nReminder --> ConfirmAttendance\nConfirmAttendance -- Yes --> PrepPhaseEntry([ ])\n\nPrepPhaseEntry --> A1\n\nsubgraph Preparation Phase\nA1[Review project objectives and scope]\nA2[Collect progress updates]\nA3[/Upload documents to shared drive/]\nA4[(Project Repository)]\nA5{Are materials complete?}\nA6[Request missing inputs]\nA7[[Prepare meeting agenda]]\nA8[/Distribute agenda to participants/]\nA9{Are risks identified beforehand?}\nA10[Document initial risks]\nA11[Define desired outcomes]\nA12[Assign presentation roles]\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A6\nA6 --> A3\nA5 -- Yes --> A7\nA7 --> A8\nA8 --> A9\nA9 -- No --> A10\nA9 -- Yes --> A11\nA10 --> A11\nA11 --> A12\nend\n\nA12 --> MeetingStart([Meeting Session Begins])\n\nsubgraph Discussion and Collaboration\nB1[Welcome participants and confirm agenda]\nB2{Is quorum present?}\nB3[Reschedule meeting]\nB4[Review previous action items]\nB5{Were previous tasks completed?}\nB6[Discuss blockers]\nB7[Capture decisions in notes]\nB8[/Share screen for presentation/]\nB9[Present progress updates]\nB10{Are milestones on track?}\nB11[Identify corrective actions]\nB12[[Brainstorm solutions]]\nB13[Evaluate proposed ideas]\nB14{Consensus reached?}\nB15[Facilitate structured voting]\nB16[Summarize agreed actions]\nB17[(Meeting Minutes Database)]\nB18[/Record key decisions/]\n\nB1 --> B2\nB2 -- No --> B3\nB2 -- Yes --> B4\nB4 --> B5\nB5 -- No --> B6\nB5 -- Yes --> B8\nB6 --> B8\nB8 --> B9\nB9 --> B10\nB10 -- No --> B11\nB10 -- Yes --> B12\nB11 --> B12\nB12 --> B13\nB13 --> B14\nB14 -- No --> B15\nB14 -- Yes --> B16\nB15 --> B16\nB16 --> B18\nB18 --> B17\nend\n\nB3 --> End([Meeting Closed])\n\nB17 --> C1\n\nsubgraph Closure and Follow Up\nC1[Assign new action items]\nC2[/Distribute meeting minutes/]\nC3{Are responsibilities clear?}\nC4[Clarify ownership and deadlines]\nC5[Update task management system]\nC6[(Task Tracker Database)]\nC7{Any unresolved issues?}\nC8[Schedule follow up meeting]\nC9[[Monitor progress asynchronously]]\nC10[Collect feedback on meeting effectiveness]\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC3 -- Yes --> C5\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 -- Yes --> C8\nC7 -- No --> C9\nC8 --> C9\nC9 --> C10\nend\n\nC10 --> End\nEnd([Project Meeting Concluded])",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 54,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

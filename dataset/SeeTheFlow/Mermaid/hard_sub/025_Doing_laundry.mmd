@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Laundry Needed])
+Trigger[/Notice dirty clothes accumulating/]
+DecisionLoad{Is there enough laundry for a full load?}
+SmallLoadAction[Wash a small priority load]
+WaitMore[Wait for more clothes]
+End([Laundry Complete])
+Transition1([ ])
+
+Start --> Trigger
+Trigger --> DecisionLoad
+DecisionLoad -- Yes --> Transition1
+DecisionLoad -- No --> WaitMore
+WaitMore --> End
+Transition1 --> SortStart
+
+subgraph Preparation Phase
+SortStart[Sort clothes by color and fabric]
+CheckLabels[Read care labels carefully]
+RemoveItems[Empty all pockets]
+CloseZippers[Close zippers and fasten buttons]
+Pretreat[Apply stain remover to visible stains]
+StainDecision{Are there stubborn stains?}
+SoakClothes[Soak heavily soiled items]
+LoadBasket[Place sorted clothes into laundry basket]
+MeasureLoad[/Estimate load size/]
+ConsultManual[[Review washing machine manual]]
+DetergentDB[(Detergent Guidelines Database)]
+end
+
+SortStart --> CheckLabels
+CheckLabels --> RemoveItems
+RemoveItems --> CloseZippers
+CloseZippers --> Pretreat
+Pretreat --> StainDecision
+StainDecision -- Yes --> SoakClothes
+StainDecision -- No --> LoadBasket
+SoakClothes --> LoadBasket
+LoadBasket --> MeasureLoad
+MeasureLoad --> ConsultManual
+ConsultManual --> DetergentDB
+DetergentDB -- Recommended amount --> MachinePrep
+
+subgraph Washing Phase
+MachinePrep[Open washing machine lid or door]
+AddClothes[Load clothes evenly into drum]
+AddDetergent[/Add measured detergent/]
+AddSoftener[/Add fabric softener if desired/]
+SelectCycle[Select appropriate wash cycle]
+SelectTemp[Choose water temperature]
+CycleDecision{Delicate or heavy duty?}
+AdjustSettings[Adjust spin speed and duration]
+StartMachine[Press start button]
+WashProcess[[Automated wash cycle runs]]
+ErrorCheck{Did an error occur?}
+ResolveError[Resolve machine error]
+DrainWater[Water drains from drum]
+SpinCycle[High speed spin cycle]
+end
+
+MachinePrep --> AddClothes
+AddClothes --> AddDetergent
+AddDetergent --> AddSoftener
+AddSoftener --> SelectCycle
+SelectCycle --> SelectTemp
+SelectTemp --> CycleDecision
+CycleDecision -- Delicate --> AdjustSettings
+CycleDecision -- Heavy --> AdjustSettings
+AdjustSettings --> StartMachine
+StartMachine -- Cycle started --> WashProcess
+WashProcess --> ErrorCheck
+ErrorCheck -- Yes --> ResolveError
+ErrorCheck -- No --> DrainWater
+ResolveError --> DrainWater
+DrainWater --> SpinCycle
+SpinCycle --> TransferDecision
+
+TransferDecision{Dryer safe?}
+
+subgraph Drying Phase
+MoveToDryer[Transfer clothes to dryer]
+CleanLint[Clean lint filter]
+SelectDryCycle[Select drying cycle]
+StartDryer[Start dryer]
+DryProcess[[Automated drying cycle]]
+AirDry[Hang clothes on drying rack]
+CheckDryness{Are clothes completely dry?}
+FoldClothes[Fold and organize clothes]
+IronClothes[Iron wrinkled garments]
+StoreClothes[Place clothes in closet or drawers]
+end
+
+TransferDecision -- Yes --> MoveToDryer
+TransferDecision -- No --> AirDry
+MoveToDryer --> CleanLint
+CleanLint --> SelectDryCycle
+SelectDryCycle --> StartDryer
+StartDryer --> DryProcess
+DryProcess --> CheckDryness
+AirDry --> CheckDryness
+CheckDryness -- No --> StartDryer
+CheckDryness -- Yes --> FoldClothes
+FoldClothes --> IronClothes
+IronClothes --> StoreClothes
+StoreClothes --> End

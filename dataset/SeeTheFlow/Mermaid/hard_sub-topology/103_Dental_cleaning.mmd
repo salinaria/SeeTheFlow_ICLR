@@ -1,0 +1,123 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Start])
+End([End])
+Exit([Exit])
+PatientDB[(PatientDB)]
+BillingDB[(BillingDB)]
+UpdateRecords[[UpdateRecords]]
+ProcessPayment[[ProcessPayment]]
+EmergencyProtocol[[EmergencyProtocol]]
+
+Start --> CheckIn
+
+%% Reception Phase
+subgraph Reception and Intake
+CheckIn[CheckIn]
+InsuranceVerify[/InsuranceVerify/]
+ConsentForm[/ConsentForm/]
+MedicalHistory[/MedicalHistory/]
+AllergiesCheck{AllergiesCheck}
+Vitals[Vitals]
+ChartRetrieve[[ChartRetrieve]]
+WaitingArea[WaitingArea]
+end
+
+CheckIn --> InsuranceVerify
+InsuranceVerify -- Valid --> ConsentForm
+InsuranceVerify -- Invalid --> BillingNotice[/BillingNotice/]
+BillingNotice --> ConsentForm
+ConsentForm --> MedicalHistory
+MedicalHistory --> AllergiesCheck
+AllergiesCheck -- Yes --> AlertDentist[AlertDentist]
+AllergiesCheck -- No --> Vitals
+AlertDentist --> Vitals
+Vitals --> ChartRetrieve
+ChartRetrieve -->|e| PatientDB
+ChartRetrieve --> WaitingArea
+WaitingArea --> CallPatient
+
+%% Clinical Preparation
+subgraph Clinical Preparation
+CallPatient[CallPatient]
+SeatPatient[SeatPatient]
+PPE[PPE]
+PreRinse[/PreRinse/]
+ExplainProcedure[ExplainProcedure]
+ComfortCheck{ComfortCheck}
+AdjustChair[AdjustChair]
+end
+
+CallPatient --> SeatPatient
+SeatPatient --> PPE
+PPE --> PreRinse
+PreRinse --> ExplainProcedure
+ExplainProcedure --> ComfortCheck
+ComfortCheck -- No --> AdjustChair
+AdjustChair --> ComfortCheck
+ComfortCheck -- Yes --> Assessment
+
+%% Assessment and Cleaning
+subgraph Assessment and Cleaning
+Assessment[Assessment]
+XrayCheck{XrayCheck}
+TakeXray[[TakeXray]]
+ReviewXray[ReviewXray]
+PlaqueAssess[PlaqueAssess]
+UltrasonicScaling[UltrasonicScaling]
+HandScaling[HandScaling]
+Polishing[Polishing]
+Flossing[Flossing]
+Irrigation[/Irrigation/]
+FluorideCheck{FluorideCheck}
+ApplyFluoride[ApplyFluoride]
+Rinse[Rinse]
+QualityReview[QualityReview]
+end
+
+Assessment --> XrayCheck
+XrayCheck -- Yes --> TakeXray
+TakeXray --> ReviewXray
+ReviewXray --> PlaqueAssess
+XrayCheck -- No --> PlaqueAssess
+PlaqueAssess --> UltrasonicScaling
+UltrasonicScaling --> HandScaling
+HandScaling --> Polishing
+Polishing --> Flossing
+Flossing --> Irrigation
+Irrigation --> FluorideCheck
+FluorideCheck -- Yes --> ApplyFluoride
+FluorideCheck -- No --> Rinse
+ApplyFluoride --> Rinse
+Rinse --> QualityReview
+
+QualityReview -->|e| Assessment
+QualityReview -->|e| PostCare
+
+%% Post Treatment and Checkout
+subgraph Post Treatment and Checkout
+PostCare[PostCare]
+ProductRecommend[/ProductRecommend/]
+ScheduleNext[/ScheduleNext/]
+Billing[Billing]
+PaymentMethod{PaymentMethod}
+Receipt[/Receipt/]
+end
+
+PostCare --> ProductRecommend
+ProductRecommend --> ScheduleNext
+ScheduleNext --> Billing
+Billing -->|e| BillingDB
+Billing --> PaymentMethod
+PaymentMethod -- Card --> ProcessPayment
+PaymentMethod -- Cash --> Receipt
+ProcessPayment -->|e| Receipt
+ProcessPayment -->|e| Billing
+Receipt --> UpdateRecords
+UpdateRecords -->|e| PatientDB
+UpdateRecords --> End
+
+%% Exception Handling
+Assessment -->|e| EmergencyProtocol
+EmergencyProtocol --> Exit

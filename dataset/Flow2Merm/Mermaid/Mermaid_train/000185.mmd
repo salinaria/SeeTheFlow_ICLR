@@ -1,0 +1,12 @@
+flowchart TD
+    Start(["Start"]) --> InputArray["Accept 'arr', the array of elements"]
+    InputArray --> InputN["Accept 'n', the number of elements in 'arr'"]
+    InputN --> InitializeCnt["Initialize 'cnt' to 0"]
+    InitializeCnt --> ForILoop["Start loop with index 'i' from 0 to 'n-1'"]
+    ForILoop --> ForJLoop["Start inner loop with index 'j' from 'i+1' to 'n-1'"]
+    ForJLoop --> CheckUnequal{"Check if 'arr[i]' and 'arr[j]' are unequal"}
+    CheckUnequal -->|"Yes"| IncrementCnt["Increment 'cnt' by 1"]
+    IncrementCnt --> ForJLoop
+    CheckUnequal -->|"No"| ForJLoop
+    ForILoop -->|End of Loop| OutputCnt[/"Return the value of 'cnt'"/]
+    OutputCnt --> End(["End"])

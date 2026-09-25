@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+StudentDB[(StudentDB)]
+SessionLog[(SessionLog)]
+
+Start --> Transition
+Transition --> IntakeForm[/IntakeForm/]
+IntakeForm -->|e| StudentDB
+StudentDB --> CheckAvailability{CheckAvailability}
+
+subgraph Pre-Session Preparation
+A1[A1]
+A2[A2]
+A3[[A3]]
+A4[/A4/]
+A5{A5}
+A6[A6]
+A7[A7]
+end
+
+CheckAvailability -->|e| A1
+CheckAvailability -->|e| Reschedule[Reschedule]
+Reschedule -->|e| A7
+Reschedule -->|e| End
+
+A1 --> A2
+A2 --> A3
+A3 --> A5
+A5 -->|e| A6
+A6 --> A4
+A5 -->|e| A4
+A4 --> A7
+A7 --> SessionStart([SessionStart])
+
+subgraph Live Tutoring Session
+B1[B1]
+B2[B2]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[[B6]]
+B7[/B7/]
+B8{B8}
+B9[B9]
+B10[B10]
+B11[B11]
+end
+
+SessionStart --> B1
+B1 --> B2
+B2 --> B3
+B3 -->|e| B6
+B3 -->|e| B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -->|e| B9
+B9 --> B8
+B8 -->|e| B10
+B10 --> B11
+B11 --> SessionWrap([SessionWrap])
+
+subgraph Post-Session Follow-Up
+C1[/C1/]
+C2{C2}
+C3[C3]
+C4[[C4]]
+C5[/C5/]
+C6[C6]
+end
+
+SessionWrap --> C1
+C1 --> C2
+C2 -->|e| C3
+C2 -->|e| C4
+C3 --> C4
+C4 -->|e| SessionLog
+SessionLog --> C5
+C5 --> C6
+C6 --> End

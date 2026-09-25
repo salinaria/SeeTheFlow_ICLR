@@ -1,0 +1,60 @@
+flowchart TD
+
+    Start([Start])
+    End([End])
+    Archive[(Archive)]
+    PublicRecord[/PublicRecord/]
+    EmptyEnd([EmptyEnd])
+
+    Start --> ClerkCall
+    ClerkCall -- Case confirmed --> JudgeEntry
+    JudgeEntry --> ChargesRead
+    ChargesRead -- Defendant responds --> PleaDecision
+    PleaDecision -- Guilty --> Sentencing
+    PleaDecision -- Not guilty --> TrialProceed
+    PleaDecision -- Plea bargain --> PleaReview
+    PleaReview -- Approved --> Sentencing
+    PleaReview -- Rejected --> TrialProceed
+
+    subgraph Pre-Trial Procedures
+        ClerkCall[ClerkCall]
+        JudgeEntry[JudgeEntry]
+        ChargesRead[/ChargesRead/]
+        PleaDecision{PleaDecision}
+        PleaReview[[PleaReview]]
+    end
+
+    subgraph Trial Proceedings
+        TrialProceed[TrialProceed]
+        ProsecutionCase[ProsecutionCase]
+        DefenseCase[DefenseCase]
+        CrossExam[[CrossExam]]
+        Objection{Objection}
+        JudgeRuling[JudgeRuling]
+    end
+
+    subgraph Deliberation and Verdict
+        ClosingArgs[ClosingArgs]
+        JuryCharge[JuryCharge]
+        JuryDeliberation[[JuryDeliberation]]
+        Verdict{Verdict}
+        Sentencing[Sentencing]
+    end
+
+    TrialProceed --> ProsecutionCase
+    ProsecutionCase --> CrossExam
+    CrossExam --> DefenseCase
+    DefenseCase --> Objection
+    Objection -- Yes --> JudgeRuling
+    JudgeRuling -- Sustained or Overruled --> DefenseCase
+    Objection -- No --> ClosingArgs
+    DefenseCase --> ClosingArgs
+    ClosingArgs --> JuryCharge
+    JuryCharge --> JuryDeliberation
+    JuryDeliberation --> Verdict
+    Verdict -- Guilty --> Sentencing
+    Verdict -- Not Guilty --> End
+    Sentencing --> PublicRecord
+    PublicRecord --> Archive
+    Archive --> End
+    End --> EmptyEnd

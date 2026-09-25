@@ -1,0 +1,51 @@
+flowchart TD
+A([Start Zoom Meeting Process])
+B[Open Zoom application on device]
+C{User authenticated?}
+D[/Enter login credentials/]
+E[(User Account Database)]
+F[Home Dashboard]
+G{Schedule or Instant meeting?}
+H[Configure meeting settings]
+I[/Enter meeting topic and time/]
+J[(Meeting Data Store)]
+K[Generate meeting link]
+L[/Share invitation link/]
+M[[Launch Meeting Session]]
+N{Host joined successfully?}
+O[Admit participants from waiting room]
+P{Participants present?}
+Q[Enable audio and video controls]
+R[[Screen Sharing Module]]
+S[Record session to cloud storage]
+T[(Cloud Recording Database)]
+U[End meeting for all]
+V([End Process])
+W([ ])
+
+A --> B
+B --> C
+C -- No --> D
+D --> E
+E -- Valid credentials --> F
+C -- Yes --> F
+F --> G
+G -- Schedule --> H
+G -- Instant --> M
+H --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Success --> O
+N -- Error --> W
+O --> P
+P -- Yes --> Q
+P -- No --> U
+Q --> R
+Q --> S
+S --> T
+R --> U
+T --> U
+U --> V

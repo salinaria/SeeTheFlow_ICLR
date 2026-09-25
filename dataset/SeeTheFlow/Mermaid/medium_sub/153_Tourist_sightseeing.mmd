@@ -1,0 +1,105 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Start Sightseeing Trip])
+B[(Tourism Information Database)]
+C([Trip Completed])
+D([ ])
+E[[Emergency Assistance Service]]
+
+A -->|Initiate plan| F
+C --> D
+
+%% Planning Phase
+subgraph Planning Phase
+F[Define travel goals and interests]
+G[/Search attractions and landmarks/]
+H[Review destination options]
+I{Select destination?}
+J[Create travel itinerary]
+K[/Estimate budget and duration/]
+L{Budget sufficient?}
+M[Adjust plans to fit budget]
+N[[Book transportation and lodging]]
+O[(Booking Records Database)]
+end
+
+F --> G
+G --> H
+H --> I
+I -- Yes --> J
+I -- No --> G
+J --> K
+K --> L
+L -- Yes --> N
+L -- No --> M
+M --> K
+N --> O
+O -->|Confirmation received| P
+
+%% Preparation Phase
+subgraph Preparation Phase
+P[Prepare travel documents]
+Q{Documents valid?}
+R[Renew or update documents]
+S[/Pack luggage and essentials/]
+T[Arrange local transportation]
+U[[Download travel apps]]
+V[Check weather forecast]
+end
+
+P --> Q
+Q -- Valid --> S
+Q -- Invalid --> R
+R --> P
+S --> T
+T --> U
+U --> V
+V -->|Ready to depart| W
+
+%% Sightseeing Experience
+subgraph Sightseeing Experience
+W([Arrive at destination])
+X[/Visit planned attractions/]
+Y{Attraction open?}
+Z[Explore site and take photos]
+AA[Attend guided tour]
+AB[/Purchase tickets or passes/]
+AC{Need assistance?}
+AD[Contact local support]
+AE[Enjoy local cuisine]
+AF[Shop for souvenirs]
+AG[Capture memories and notes]
+AH{Continue exploring?}
+end
+
+W --> X
+X --> Y
+Y -- Yes --> AB
+Y -- No --> AE
+AB --> Z
+Z --> AA
+AA --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> E
+AE --> AF
+AF --> AG
+AG --> AH
+AH -- Yes --> X
+AH -- No --> AI
+
+%% Post-Trip Phase
+subgraph Post-Trip Activities
+AI[Return home]
+AJ[/Upload photos and share experiences/]
+AK[Write travel review]
+AL[(Customer Feedback Database)]
+AM[[Archive itinerary and expenses]]
+end
+
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM -->|Closure| C

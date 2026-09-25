@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyStart([EmptyStart])
+EmptyEnd([EmptyEnd])
+
+CoreBanking[(CoreBanking)]
+AuditLogs[(AuditLogs)]
+
+Start --> EmptyStart
+EmptyStart --> LP
+
+subgraph Authentication Phase
+LP[/LP/]
+ValidateInput[ValidateInput]
+AuthService[[AuthService]]
+CheckCreds{CheckCreds}
+SendOTP[/SendOTP/]
+VerifyOTP[/VerifyOTP/]
+OTPDecision{OTPDecision}
+AuthFail[AuthFail]
+LockAccount[LockAccount]
+end
+
+LP --> ValidateInput
+ValidateInput --> AuthService
+AuthService --> CheckCreds
+CheckCreds -- No --> AuthFail
+AuthFail --> LockAccount
+CheckCreds -- Yes --> SendOTP
+SendOTP --> VerifyOTP
+VerifyOTP --> OTPDecision
+OTPDecision -- No --> AuthFail
+OTPDecision -- Yes --> Dashboard
+
+subgraph Account Services
+Dashboard[Dashboard]
+SelectService{SelectService}
+ViewBalance[[ViewBalance]]
+TransactionHistory[[TransactionHistory]]
+InitiateTransfer[InitiateTransfer]
+end
+
+Dashboard --> SelectService
+SelectService -- View Balance --> ViewBalance
+SelectService -- View History --> TransactionHistory
+SelectService -- Transfer Funds --> InitiateTransfer
+
+ViewBalance --> CoreBanking
+TransactionHistory --> CoreBanking
+
+subgraph Transaction Processing
+EnterDetails[/EnterDetails/]
+ValidateFunds{ValidateFunds}
+ProcessTransfer[[ProcessTransfer]]
+UpdateLedger[UpdateLedger]
+GenerateReceipt[/GenerateReceipt/]
+TransferFail[TransferFail]
+end
+
+InitiateTransfer --> EnterDetails
+EnterDetails --> ValidateFunds
+ValidateFunds -- No --> TransferFail
+ValidateFunds -- Yes --> ProcessTransfer
+ProcessTransfer --> CoreBanking
+ProcessTransfer --> UpdateLedger
+UpdateLedger --> GenerateReceipt
+GenerateReceipt --> AuditLogs
+
+TransferFail --> Dashboard
+GenerateReceipt --> Dashboard
+
+Dashboard --> End
+End --> EmptyEnd

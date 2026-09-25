@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+ArrestReport[/ArrestReport/]
+ChargesFiled[/ChargesFiled/]
+CriminalDB[(CriminalDB)]
+CourtCalendar[(CourtCalendar)]
+
+Start --> ArrestReport
+ArrestReport --> ChargesFiled
+ChargesFiled --> CourtCalendar
+ChargesFiled --> CriminalDB
+CourtCalendar --> HearingScheduled
+CriminalDB --> PriorHistoryCheck
+
+HearingScheduled[HearingScheduled]
+PriorHistoryCheck[PriorHistoryCheck]
+
+subgraph Pre-Hearing Review
+    CaseFileReview[CaseFileReview]
+    VerifyIdentity[VerifyIdentity]
+    RiskAssessmentInit[RiskAssessmentInit]
+    ValidateCharges{ValidateCharges}
+    EvidenceSummary[/EvidenceSummary/]
+    DefenseInputRequest[DefenseInputRequest]
+    VictimImpactCheck[/VictimImpactCheck/]
+    CommunityTiesReview[CommunityTiesReview]
+    EmploymentStatus[/EmploymentStatus/]
+    ImmigrationStatus[/ImmigrationStatus/]
+end
+
+HearingScheduled --> CaseFileReview
+CaseFileReview --> VerifyIdentity
+VerifyIdentity --> RiskAssessmentInit
+RiskAssessmentInit --> ValidateCharges
+ValidateCharges -- Yes --> EvidenceSummary
+ValidateCharges -- No --> ReleaseNoBail
+EvidenceSummary --> DefenseInputRequest
+DefenseInputRequest --> VictimImpactCheck
+VictimImpactCheck --> CommunityTiesReview
+CommunityTiesReview --> EmploymentStatus
+EmploymentStatus --> ImmigrationStatus
+ImmigrationStatus --> PriorHistoryCheck
+
+subgraph Bail Hearing Proceedings
+    OpenHearing([OpenHearing])
+    ProsecutionArgument[ProsecutionArgument]
+    DefenseArgument[DefenseArgument]
+    FlightRiskEval{FlightRiskEval}
+    DangerAssessment{DangerAssessment}
+    FinancialAssessment[/FinancialAssessment/]
+    BailGuidelines[[BailGuidelines]]
+    ConsiderAlternatives[ConsiderAlternatives]
+    PublicSafetyReview[PublicSafetyReview]
+    JudicialQuestions[JudicialQuestions]
+end
+
+PriorHistoryCheck --> OpenHearing
+OpenHearing --> ProsecutionArgument
+ProsecutionArgument --> DefenseArgument
+DefenseArgument --> JudicialQuestions
+JudicialQuestions --> FlightRiskEval
+FlightRiskEval -- High --> DangerAssessment
+FlightRiskEval -- Low --> FinancialAssessment
+DangerAssessment -- Significant --> PublicSafetyReview
+DangerAssessment -- Minimal --> FinancialAssessment
+PublicSafetyReview --> BailGuidelines
+FinancialAssessment --> BailGuidelines
+BailGuidelines --> ConsiderAlternatives
+
+subgraph Decision and Conditions
+    ReleaseNoBail[ReleaseNoBail]
+    SetMonetaryBail[SetMonetaryBail]
+    DenyBail[DenyBail]
+    SetConditions[SetConditions]
+    ElectronicMonitoring[[ElectronicMonitoring]]
+    TravelRestrictions[TravelRestrictions]
+    ReportingRequirements[ReportingRequirements]
+    WrittenOrder[/WrittenOrder/]
+    NotifyParties[NotifyParties]
+end
+
+ConsiderAlternatives --> ReleaseNoBail
+ConsiderAlternatives --> SetMonetaryBail
+PublicSafetyReview -- Extreme risk --> DenyBail
+SetMonetaryBail --> SetConditions
+ReleaseNoBail --> SetConditions
+SetConditions --> ElectronicMonitoring
+SetConditions --> TravelRestrictions
+SetConditions --> ReportingRequirements
+ElectronicMonitoring --> WrittenOrder
+TravelRestrictions --> WrittenOrder
+ReportingRequirements --> WrittenOrder
+DenyBail --> WrittenOrder
+WrittenOrder --> NotifyParties
+NotifyParties --> End
+ReleaseNoBail --> End
+DenyBail --> End
+End --> EmptyEnd

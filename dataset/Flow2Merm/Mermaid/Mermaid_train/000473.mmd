@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Read `arr`, the array for which inversions need to be counted"/]
+    B --> C[/"Read `n`, the number of elements in `arr`"/]
+    C --> D["Set `inv_count` to 0"]
+    D --> E{"For `i` from 0 to `n-1`"}
+    E -->|"For each `i`"| F{"For `j` from `i+1` to `n-1`"}
+    F -->|"For each `j`"| G{"Check if `arr[i]` > `arr[j]`"}
+    G -->|"Yes"| H["Add 1 to `inv_count`"]
+    H --> F
+    G -->|"No"| F
+    F -->|"No more `j`"| E
+    E -->|"No more `i`"| I[/"Output `inv_count`"/]
+    I --> J(["End"])

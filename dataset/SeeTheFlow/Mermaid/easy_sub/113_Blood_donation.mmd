@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Donor Arrives at Blood Center])
+End([Donation Process Completed])
+ExitEmpty([ ])
+CentralDB[(Central Blood Bank Database)]
+
+Start --> CheckIn
+
+subgraph Registration and Screening
+    CheckIn[Register donor identity]
+    DonorForm[/Complete donor questionnaire/]
+    VerifyID[Verify identification documents]
+    Eligibility{Eligible to donate?}
+    Defer[Provide deferral explanation]
+    RecordDeferral[(Deferral Records Database)]
+end
+
+subgraph Medical Assessment
+    VitalsCheck[Measure vital signs]
+    HbTest[/Hemoglobin test sample/]
+    MedicalReview[[Medical history review]]
+    FitToDonate{Medically fit?}
+    TemporaryHold[Advise temporary hold]
+end
+
+subgraph Collection and Processing
+    PrepArm[Prepare venipuncture site]
+    CollectBlood[[Perform blood collection procedure]]
+    MonitorDonor[Monitor donor during donation]
+    AdverseEvent{Adverse reaction?}
+    ManageReaction[Provide medical assistance]
+    LabelUnit[Label and barcode blood unit]
+    StoreBlood[(Blood Inventory Database)]
+    Refreshments[Provide post-donation refreshments]
+end
+
+CheckIn --> DonorForm
+DonorForm --> VerifyID
+VerifyID --> Eligibility
+Eligibility -- No --> Defer
+Defer --> RecordDeferral
+RecordDeferral --> ExitEmpty
+Eligibility -- Yes --> VitalsCheck
+
+VitalsCheck --> HbTest
+HbTest --> MedicalReview
+MedicalReview --> FitToDonate
+FitToDonate -- No --> TemporaryHold
+TemporaryHold --> CentralDB
+FitToDonate -- Yes --> PrepArm
+
+PrepArm --> CollectBlood
+CollectBlood --> MonitorDonor
+MonitorDonor --> AdverseEvent
+AdverseEvent -- Yes --> ManageReaction
+ManageReaction --> MonitorDonor
+AdverseEvent -- No --> LabelUnit
+LabelUnit --> StoreBlood
+StoreBlood --> CentralDB
+MonitorDonor --> Refreshments
+Refreshments --> End

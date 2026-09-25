@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Bootcamp Journey Begins])
+End([Program Completion])
+Transition([ ])
+
+CRM[(Student CRM Database)]
+LMS[(Learning Management System)]
+
+Start --> MarketingLead[/Capture marketing leads from campaigns/]
+MarketingLead --> CRM
+CRM --> ApplicationForm[/Submit online application form/]
+
+subgraph Admissions and Enrollment
+A1[Review application details]
+A2{Meets admission criteria?}
+A3[Schedule technical interview]
+A4[[Conduct technical assessment]]
+A5{Interview passed?}
+A6[Send acceptance offer]
+A7[Provide rejection feedback]
+A8[/Receive signed enrollment agreement/]
+end
+
+ApplicationForm --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A7
+A3 --> A4
+A4 --> A5
+A5 -- Passed --> A6
+A5 -- Failed --> A7
+A6 --> A8
+A8 -- Signed --> Transition
+
+subgraph Onboarding Phase
+B1[Create student account]
+B2[/Collect tuition payment/]
+B3{Payment confirmed?}
+B4[[Grant platform access]]
+B5[Assign orientation session]
+end
+
+Transition --> B1
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B2
+B4 --> LMS
+B4 --> B5
+
+subgraph Training and Evaluation
+C1[Attend live coding sessions]
+C2[Complete weekly projects]
+C3[[Automated code review]]
+C4{Project approved?}
+C5[Provide mentor feedback]
+C6[Unlock next module]
+C7[/Final capstone submission/]
+C8{Capstone successful?}
+end
+
+B5 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C5 --> C2
+C4 -- Yes --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Yes --> CareerSupport[Provide career coaching and job referrals]
+C8 -- No --> C5
+
+CareerSupport --> End

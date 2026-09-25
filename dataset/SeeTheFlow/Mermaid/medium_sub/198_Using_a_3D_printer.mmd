@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start 3D Printing Process])
+End([Print Completed Successfully])
+Abort([Print Job Terminated])
+Blank([ ])
+
+DesignDB[(Model Repository)]
+MaterialDB[(Material Profiles Database)]
+
+Start --> LoadModel
+Start --> DesignDB
+DesignDB --> LoadModel
+
+LoadModel[/Import 3D model file/]
+CheckFile{Is file format supported?}
+ConvertFile[[Convert to compatible format]]
+SliceModel[Slice Model]
+ReviewSettings[Review slicing parameters]
+ExportGcode[/Generate G-code/]
+SaveGcode[(G-code Storage)]
+
+subgraph Design_and_Preparation [Design and File Preparation]
+    LoadModel
+    CheckFile
+    ConvertFile
+    SliceModel
+    ReviewSettings
+    ExportGcode
+end
+
+LoadModel --> CheckFile
+CheckFile -- No --> ConvertFile
+ConvertFile --> SliceModel
+CheckFile -- Yes --> SliceModel
+SliceModel --> ReviewSettings
+ReviewSettings -- Approved --> ExportGcode
+ExportGcode --> SaveGcode
+
+subgraph Printer_Setup [Printer Setup and Calibration]
+    PowerOn[Power on printer]
+    SelfTest[Run self-diagnostic]
+    TestOK{Diagnostic passed?}
+    LoadFilament[Load filament spool]
+    SelectMaterial[/Select material profile/]
+    BedLevel[Level print bed]
+    Preheat[Preheat nozzle and bed]
+end
+
+SaveGcode --> PowerOn
+PowerOn --> SelfTest
+SelfTest --> TestOK
+TestOK -- No --> Abort
+TestOK -- Yes --> LoadFilament
+LoadFilament --> SelectMaterial
+SelectMaterial --> MaterialDB
+MaterialDB --> BedLevel
+BedLevel --> Preheat
+
+subgraph Printing_Process [Printing and Monitoring]
+    StartPrint[[Start print job]]
+    Extrude[Extrude filament]
+    LayerBuild[Build layers sequentially]
+    MonitorPrint[Monitor print quality]
+    IssueDetected{Any print issue detected?}
+    PausePrint[[Pause and adjust settings]]
+    ResumePrint[[Resume print job]]
+end
+
+Preheat --> StartPrint
+StartPrint --> Extrude
+Extrude --> LayerBuild
+LayerBuild --> MonitorPrint
+MonitorPrint --> IssueDetected
+IssueDetected -- Yes --> PausePrint
+PausePrint --> ResumePrint
+ResumePrint --> LayerBuild
+IssueDetected -- No --> Cooling
+
+Cooling[Cool down components]
+RemovePart[Remove printed object]
+PostProcess[Post-processing and cleanup]
+QualityCheck{Does part meet specifications?}
+StorePart[/Store or deliver part/]
+RecycleMaterial[Recycle waste material]
+
+LayerBuild -- Final layer --> Cooling
+Cooling --> RemovePart
+RemovePart --> PostProcess
+PostProcess --> QualityCheck
+QualityCheck -- Yes --> StorePart
+QualityCheck -- No --> RecycleMaterial
+RecycleMaterial --> Abort
+StorePart --> End
+End --> Blank

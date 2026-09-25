@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Begin Reading in Bed])
+End([End Session])
+Pause([ ])
+LibraryDB[(Personal Library)]
+SleepLogDB[(Sleep Log Database)]
+
+Start --> PrepDecision
+Start --> LibraryDB
+
+PrepDecision{Is the bed ready for comfort?}
+
+PrepDecision -- No --> AdjustPillows
+PrepDecision -- Yes --> SelectBook
+
+AdjustPillows[Adjust pillows and blankets for support]
+AdjustLighting[Set bedside lamp to warm brightness]
+SilencePhone[Enable silent mode]
+PlaceBookmark[Prepare bookmark nearby]
+Hydrate[/Bring a glass of water/]
+
+AdjustPillows --> AdjustLighting
+AdjustLighting --> SilencePhone
+SilencePhone --> Hydrate
+Hydrate --> SelectBook
+
+subgraph Book_Selection_Phase [Book Selection Phase]
+
+SelectBook[Choose reading material]
+BrowseShelf[/Scan physical or digital shelf/]
+CheckProgress{Continue previous book?}
+OpenNewBook[Open a new title]
+ResumeBook[Resume current chapter]
+LoadEReader[[Launch e-reader app]]
+SyncProgress[[Sync last page read]]
+
+SelectBook --> BrowseShelf
+BrowseShelf --> CheckProgress
+CheckProgress -- Yes --> ResumeBook
+CheckProgress -- No --> OpenNewBook
+OpenNewBook --> LoadEReader
+ResumeBook --> SyncProgress
+LoadEReader --> SyncProgress
+SyncProgress --> Pause
+
+end
+
+Pause --> ReadingLoop
+
+subgraph Reading_Phase [Immersive Reading Phase]
+
+ReadingLoop[Read several pages attentively]
+TrackTime[/Monitor time casually/]
+ComfortCheck{Still physically comfortable?}
+AdjustPosition[Shift sleeping position gently]
+HighlightQuote[Mark meaningful passage]
+ReflectContent[Reflect on key ideas]
+DrowsyCheck{Feeling sleepy?}
+
+ReadingLoop --> TrackTime
+TrackTime --> ComfortCheck
+ComfortCheck -- No --> AdjustPosition
+ComfortCheck -- Yes --> HighlightQuote
+AdjustPosition --> HighlightQuote
+HighlightQuote --> ReflectContent
+ReflectContent --> DrowsyCheck
+DrowsyCheck -- No --> ReadingLoop
+
+end
+
+DrowsyCheck -- Yes --> CloseBook
+
+subgraph Closure_Phase [Session Closure Phase]
+
+CloseBook[Close the book softly]
+InsertBookmark[Place bookmark accurately]
+TurnOffLamp[Switch off bedside lamp]
+LogProgress[/Record pages read/]
+StoreBook[Return book to nightstand]
+
+CloseBook --> InsertBookmark
+InsertBookmark --> TurnOffLamp
+TurnOffLamp --> LogProgress
+LogProgress --> SleepLogDB
+StoreBook --> End
+
+end
+
+CloseBook --> StoreBook
+SleepLogDB --> End

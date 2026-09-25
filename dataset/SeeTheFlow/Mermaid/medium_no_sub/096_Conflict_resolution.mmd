@@ -1,0 +1,71 @@
+flowchart TD
+    Start([Conflict identified and resolution process begins])
+    Intake[/Receive conflict report/]
+    LogDB[(Case Records Database)]
+    Assess[Assess conflict scope and impact]
+    Urgent{Is immediate intervention required?}
+    Escalate[[Escalate to senior authority]]
+    AssignMediator[Assign mediator]
+    NotifyParties[/Notify involved parties/]
+    ScheduleMeeting[Schedule mediation meeting]
+    Availability{Are all parties available?}
+    Reschedule[Adjust schedule]
+    PrepareDocs[Prepare background documents]
+    CollectStatements[/Collect written statements/]
+    StoreStatementsDB[(Statements Repository)]
+    AnalyzeIssues[Analyze root causes and key issues]
+    IdentifyInterests[Identify underlying interests]
+    JointSession{Use joint mediation session?}
+    ConductJointSession[Facilitate joint discussion]
+    SeparateSessions[Conduct private caucuses]
+    GenerateOptions[Develop resolution options]
+    OptionsViable{Are options mutually acceptable?}
+    DraftAgreement[Draft resolution agreement]
+    ReviewAgreement[[Legal and policy review]]
+    AgreementAccepted{Do parties accept the agreement?}
+    FinalizeAgreement[Formalize and sign agreement]
+    ArchiveCase[(Archive case documentation)]
+    MonitorCompliance[Monitor compliance and commitments]
+    Compliance{Is compliance satisfactory?}
+    CloseCase[Close conflict case]
+    FollowUpAction[Initiate corrective actions]
+    End([Conflict resolution process completed])
+    EmptyTerm([ ])
+
+    Start --> Intake
+    Intake --> LogDB
+    LogDB --> Assess
+    Assess --> Urgent
+    Urgent -- Yes --> Escalate
+    Urgent -- No --> AssignMediator
+    Escalate --> AssignMediator
+    AssignMediator --> NotifyParties
+    NotifyParties --> ScheduleMeeting
+    ScheduleMeeting --> Availability
+    Availability -- No --> Reschedule
+    Reschedule --> ScheduleMeeting
+    Availability -- Yes --> PrepareDocs
+    PrepareDocs --> CollectStatements
+    CollectStatements --> StoreStatementsDB
+    StoreStatementsDB --> AnalyzeIssues
+    AnalyzeIssues --> IdentifyInterests
+    IdentifyInterests --> JointSession
+    JointSession -- Yes --> ConductJointSession
+    JointSession -- No --> SeparateSessions
+    ConductJointSession --> GenerateOptions
+    SeparateSessions --> GenerateOptions
+    GenerateOptions --> OptionsViable
+    OptionsViable -- No --> AnalyzeIssues
+    OptionsViable -- Yes --> DraftAgreement
+    DraftAgreement --> ReviewAgreement
+    ReviewAgreement --> AgreementAccepted
+    AgreementAccepted -- No --> GenerateOptions
+    AgreementAccepted -- Yes --> FinalizeAgreement
+    FinalizeAgreement --> ArchiveCase
+    ArchiveCase --> MonitorCompliance
+    MonitorCompliance --> Compliance
+    Compliance -- Yes --> CloseCase
+    Compliance -- No --> FollowUpAction
+    FollowUpAction --> MonitorCompliance
+    CloseCase --> End
+    End --> EmptyTerm

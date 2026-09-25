@@ -1,0 +1,80 @@
+flowchart TD
+    A([Deposition Process Initiated])
+    B[Case preparation and strategy alignment]
+    C[/Notice of deposition drafted/]
+    D{Is deposition mandatory?}
+    E[Coordinate with opposing counsel]
+    F[/Select date, time, and location/]
+    G[(Case Management Database)]
+    H[Issue formal deposition notice]
+    I{Witness available?}
+    J[Reschedule deposition session]
+    K[Confirm logistics and attendance]
+    L[[Prepare witness outline]]
+    M[[Review relevant documents]]
+    N[(Evidence Repository)]
+    O[Arrange court reporter services]
+    P[Arrange interpreter if required]
+    Q{Interpreter needed?}
+    R([Deposition session begins])
+    S[Administer oath to witness]
+    T[/Record testimony transcript/]
+    U[Conduct direct examination]
+    V[Conduct cross examination]
+    W{Objections raised?}
+    X[State objection for the record]
+    Y[Provide clarification on question]
+    Z[Mark exhibits for identification]
+    AA[(Exhibit Archive)]
+    AB{Need follow up questions?}
+    AC[Conclude questioning phase]
+    AD[/Review transcript for accuracy/]
+    AE{Corrections requested?}
+    AF[Submit errata sheet]
+    AG[Finalize certified transcript]
+    AH[(Transcript Database)]
+    AI[Distribute transcript to parties]
+    AJ([Deposition closed])
+    AK([ ])
+
+    A --> B
+    B --> C
+    C -- Filed --> G
+    C --> D
+    D -- Yes --> E
+    D -- No --> AK
+    E --> F
+    F --> H
+    H -- Notice served --> I
+    I -- No --> J
+    J --> F
+    I -- Yes --> K
+    K --> L
+    L --> M
+    M -- Retrieve evidence --> N
+    K --> O
+    O --> Q
+    Q -- Yes --> P
+    Q -- No --> R
+    P --> R
+    R --> S
+    S --> T
+    T -- Transcript captured --> U
+    U --> V
+    V --> W
+    W -- Yes --> X
+    W -- No --> Z
+    X --> Y
+    Y --> Z
+    Z -- Store exhibit --> AA
+    Z --> AB
+    AB -- Yes --> U
+    AB -- No --> AC
+    AC --> AD
+    AD --> AE
+    AE -- Yes --> AF
+    AE -- No --> AG
+    AF --> AG
+    AG -- Archive transcript --> AH
+    AH --> AI
+    AI --> AJ

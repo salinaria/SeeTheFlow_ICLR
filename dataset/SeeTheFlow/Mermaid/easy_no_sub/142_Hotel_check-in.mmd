@@ -1,0 +1,42 @@
+flowchart TD
+    A([Guest arrives at hotel]) 
+    B[/Collect reservation details/] 
+    C{Reservation found?}
+    D[(Reservation Database)]
+    E[Create new booking record]
+    F[/Request identification and payment method/]
+    G{Valid ID and payment?}
+    H[[Verify payment authorization]]
+    I{Authorization approved?}
+    J[Assign available room]
+    K[(Room Inventory Database)]
+    L[Prepare registration card]
+    M[/Guest signs registration form/]
+    N[Issue room key card]
+    O[Provide check-in information and amenities overview]
+    P([Check-in completed])
+    Q([ ])
+    R[Escalate to manager for resolution]
+    S[Update guest profile]
+
+    A --> B
+    B -- Search --> D
+    D --> C
+    C -- Yes --> F
+    C -- No --> E
+    E --> K
+    K -- Room available --> J
+    K -- No availability --> R
+    R --> Q
+    J --> F
+    F --> G
+    G -- Valid --> H
+    G -- Invalid --> R
+    H --> I
+    I -- Approved --> L
+    I -- Declined --> R
+    L --> M
+    M --> S
+    S --> N
+    N --> O
+    O --> P

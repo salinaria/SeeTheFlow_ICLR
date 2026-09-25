@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Patient Arrives for Eye Exam])
+End([Exam Completed and Patient Discharged])
+EmptyEnd([ ])
+
+EyeRecord[(Electronic Health Record)]
+InsuranceDB[(Insurance Database)]
+FollowUpTrigger[Generate Follow-Up Reminder]
+
+Start --> CheckIn
+
+subgraph Registration and Intake
+CheckIn[Front desk verifies patient identity]
+CollectInfo[/Collect demographics and insurance information/]
+InsuranceCheck{Insurance valid?}
+UpdateInsurance[Update insurance details]
+ConsentForm[[Obtain signed consent forms]]
+CreateVisit[Create visit encounter in system]
+EndReg([ ])
+end
+
+CheckIn --> CollectInfo
+CollectInfo --> InsuranceCheck
+InsuranceCheck -- Valid --> ConsentForm
+InsuranceCheck -- Invalid --> UpdateInsurance
+UpdateInsurance --> ConsentForm
+ConsentForm --> CreateVisit
+CreateVisit --> EndReg
+CollectInfo -- Store data --> InsuranceDB
+
+EndReg --> PreTestStart
+
+subgraph Pre-Examination Testing
+PreTestStart([Begin Pre-Testing])
+VisualAcuity[Measure visual acuity]
+AutoRefraction[Auto-refraction test]
+IOP[/Measure intraocular pressure/]
+HistoryReview[Review medical and ocular history with patient]
+DilationDecision{Is dilation required?}
+DilatePupil[Administer dilating drops]
+WaitDilate[Allow time for pupil dilation]
+PreTestEnd([ ])
+end
+
+PreTestStart --> VisualAcuity
+VisualAcuity --> AutoRefraction
+AutoRefraction --> IOP
+IOP --> HistoryReview
+HistoryReview --> DilationDecision
+DilationDecision -- Yes --> DilatePupil
+DilatePupil --> WaitDilate
+WaitDilate --> PreTestEnd
+DilationDecision -- No --> PreTestEnd
+
+PreTestEnd --> ExamStart
+
+subgraph Clinical Examination
+ExamStart([Comprehensive Eye Examination])
+SlitLamp[Perform slit lamp examination]
+RetinalExam[Examine retina and optic nerve]
+RefractionTest[[Perform subjective refraction]]
+DiagnosisDecision{Any abnormal findings?}
+DocumentFindings[/Document findings in record/]
+PrescribeGlasses[Generate eyeglass prescription]
+MedicalTreatment[Initiate medical treatment plan]
+SpecialistReferral[[Refer to ophthalmology specialist]]
+ExamEnd([ ])
+end
+
+ExamStart --> SlitLamp
+SlitLamp --> RetinalExam
+RetinalExam --> RefractionTest
+RefractionTest --> DiagnosisDecision
+DiagnosisDecision -- No abnormalities --> PrescribeGlasses
+DiagnosisDecision -- Condition detected --> MedicalTreatment
+MedicalTreatment -- Complex case --> SpecialistReferral
+PrescribeGlasses --> DocumentFindings
+MedicalTreatment --> DocumentFindings
+SpecialistReferral --> DocumentFindings
+DocumentFindings --> ExamEnd
+DocumentFindings -- Save --> EyeRecord
+
+ExamEnd --> Checkout
+
+subgraph Checkout and Follow-Up
+Checkout[Discuss results and recommendations with patient]
+Billing[/Process billing and payment/]
+ScheduleFollowUp{Follow-up required?}
+BookAppointment[Schedule follow-up appointment]
+ProvideInstructions[Provide care instructions]
+CheckoutEnd([ ])
+end
+
+Checkout --> Billing
+Billing --> ScheduleFollowUp
+ScheduleFollowUp -- Yes --> BookAppointment
+ScheduleFollowUp -- No --> ProvideInstructions
+BookAppointment --> ProvideInstructions
+ProvideInstructions --> CheckoutEnd
+
+CheckoutEnd --> FollowUpTrigger
+FollowUpTrigger --> End
+End --> EmptyEnd

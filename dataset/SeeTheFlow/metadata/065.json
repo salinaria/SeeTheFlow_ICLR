@@ -1,0 +1,72 @@
+{
+  "index": 65,
+  "context": "Online course session",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Online course session begins])\n    Empty1([ ])\n    LoginPage[Access the learning platform login page]\n    EnterCreds[/Enter username and password/]\n    AuthService[[Authentication Service]]\n    AuthDB[(User Accounts Database)]\n    AuthDecision{Are credentials valid?}\n    Dashboard[User dashboard]\n    CourseCatalog[/Browse available sessions/]\n    SelectSession[Select desired session]\n    EnrollmentDecision{Is the learner already enrolled?}\n    PaymentIO[/Provide payment details/]\n    PaymentGateway[[Payment Processing Gateway]]\n    EnrollmentDB[(Enrollment Records)]\n    VirtualClassroom[Join virtual classroom]\n    TechCheck{Is audio and video working properly?}\n    ResolveIssues[Resolve technical issues]\n    LiveSession[Participate in live instruction and activities]\n    SessionRecording[(Session Recording Storage)]\n    FeedbackForm[/Submit course feedback form/]\n    Certificate[[Certificate Generation Module]]\n    EndEmpty([ ])\n    End([Session completed])\n\n    Start -- Begin session --> Empty1\n    Empty1 --> LoginPage\n    LoginPage -- Credentials requested --> EnterCreds\n    EnterCreds --> AuthService\n    AuthService -- Validate --> AuthDB\n    AuthDB --> AuthDecision\n    AuthDecision -- Valid --> Dashboard\n    AuthDecision -- Invalid --> LoginPage\n    Dashboard -- View catalog --> CourseCatalog\n    CourseCatalog --> SelectSession\n    SelectSession --> EnrollmentDecision\n    EnrollmentDecision -- Already Enrolled --> VirtualClassroom\n    EnrollmentDecision -- Payment Required --> PaymentIO\n    PaymentIO --> PaymentGateway\n    PaymentGateway -- Success --> EnrollmentDB\n    PaymentGateway -- Failure --> PaymentIO\n    EnrollmentDB --> VirtualClassroom\n    VirtualClassroom --> TechCheck\n    TechCheck -- Issues Found --> ResolveIssues\n    TechCheck -- Ready --> LiveSession\n    ResolveIssues --> LiveSession\n    LiveSession --> SessionRecording\n    LiveSession -- Provide feedback --> FeedbackForm\n    FeedbackForm --> Certificate\n    Certificate -- Issued --> EndEmpty\n    SessionRecording --> EndEmpty\n    EndEmpty --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Session Start])\nEnd([Session Closed])\nTransition([ ])\nCourseDB[(Course Database)]\nSessionLogDB[(Session Logs Database)]\n\nStart --> LoginPage\nLoginPage --> AuthCheck\n\nLoginPage[/Enter credentials and access link/]\nAuthCheck{Are credentials valid?}\n\nAuthCheck -- No --> AuthError\nAuthCheck -- Yes --> LoadDashboard\n\nAuthError[Display authentication error message]\nAuthError --> End\n\nsubgraph Pre-Session Preparation\nLoadDashboard[Open student dashboard]\nSelectCourse[Select scheduled course]\nVerifyEnrollment{Enrollment confirmed?}\nEnrollmentError[Show enrollment issue notice]\nLoadMaterials[[Fetch course materials]]\nPrepareInterface[Initialize video and audio settings]\nEndPrep([ ])\nend\n\nLoadDashboard --> SelectCourse\nSelectCourse --> VerifyEnrollment\nVerifyEnrollment -- No --> EnrollmentError\nEnrollmentError --> End\nVerifyEnrollment -- Yes --> LoadMaterials\nLoadMaterials --> PrepareInterface\nPrepareInterface --> EndPrep\n\nEndPrep --> JoinSession\n\nsubgraph Live Session Activities\nJoinSession[Join live session room]\nNotifyInstructor[/Notify instructor of participant entry/]\nStartStream[[Start video stream]]\nConnectionCheck{Is connection stable?}\nReconnect[Attempt reconnection process]\nEngageContent[Participate in lecture and discussion]\nSubmitQuestions[/Submit questions via chat/]\nRecordAttendance[[Log attendance record]]\nEndLive([ ])\nend\n\nJoinSession --> NotifyInstructor\nNotifyInstructor --> StartStream\nStartStream --> ConnectionCheck\nConnectionCheck -- Unstable --> Reconnect\nReconnect --> ConnectionCheck\nConnectionCheck -- Stable --> EngageContent\nEngageContent --> SubmitQuestions\nSubmitQuestions --> RecordAttendance\nRecordAttendance --> EndLive\n\nEndLive --> Transition\nTransition --> SaveSession\n\nsubgraph Post-Session Wrap-Up\nSaveSession[Save session progress]\nStoreLogs[[Persist logs to database]]\nCollectFeedback[/Complete feedback form/]\nIssueCertificate{Completion criteria met?}\nGenerateCertificate[[Generate digital certificate]]\nCloseSession[Close session interface]\nend\n\nSaveSession --> StoreLogs\nStoreLogs --> SessionLogDB\nSaveSession --> CourseDB\nStoreLogs --> CollectFeedback\nCollectFeedback --> IssueCertificate\nIssueCertificate -- Yes --> GenerateCertificate\nIssueCertificate -- No --> CloseSession\nGenerateCertificate --> CloseSession\nCloseSession --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Online session begins])\nB([ ])\nC[/Login credentials entered/]\nD{Are credentials valid?}\nE[Display login error message]\nF[[Authenticate User]]\nG[(User Database)]\nH[Load user dashboard]\nI[/Course selection input/]\nJ{Course available?}\nK[Show course not found notice]\nL[Enroll or resume course]\nM[[Initialize Live Session]]\nN[(Course Content Repository)]\nO[Prepare virtual classroom environment]\nP[Notify instructor and participants]\nQ{Instructor joined?}\nR[Send reminder notification]\nS{Minimum participants met?}\nT[Reschedule session]\nU[Start live video stream]\nV[/Real-time audio and video data/]\nW[Monitor chat and Q and A panel]\nX{Technical issue detected?}\nY[Display troubleshooting guide]\nZ[[Connect to Support Service]]\nAA[Continue lesson delivery]\nAB[Record session for archive]\nAC[(Session Recordings Database)]\nAD[Collect feedback form responses]\nAE[/Feedback submission data/]\nAF{Session completed successfully?}\nAG[Generate completion certificate]\nAH[(Certificate Database)]\nAI([Session ends])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> C\nD -- Yes --> F\nF --> G\nG --> H\nH --> I\nI --> J\nJ -- No --> K\nK --> I\nJ -- Yes --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- No --> R\nR --> Q\nQ -- Yes --> S\nS -- No --> T\nT --> AI\nS -- Yes --> U\nU --> V\nV --> W\nW --> X\nX -- Yes --> Y\nY --> Z\nZ --> AA\nX -- No --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF -- Yes --> AG\nAG --> AH\nAH --> AI\nAF -- No --> AI",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 40,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Online Session Triggered])\nEnd([Session Closed])\nTransition([ ])\nUserDB[(User Database)]\nContentRepo[(Content Repository)]\nAnalyticsDB[(Analytics Database)]\n\nStart --> Transition\nTransition --> A1\n\nsubgraph PreSessionPreparation [Pre-Session Preparation]\nA1[Access course dashboard]\nA2[/Enter login credentials/]\nA3{Are credentials valid?}\nA4[Display authentication error]\nA5[Load user profile and enrollments]\nA6[[Initialize session environment]]\nA7[Check device compatibility]\nA8{Device supported?}\nA9[Show compatibility guidance]\nA10[Open virtual classroom lobby]\nA11[/Notify instructor and participants/]\nend\n\nsubgraph LiveSessionExecution [Live Session Execution]\nB1[Instructor starts live session]\nB2[[Activate video streaming service]]\nB3[/Stream audio and video/]\nB4[Display presentation slides]\nB5[Enable chat and reactions]\nB6{Participant asks question?}\nB7[Instructor responds verbally]\nB8[[Launch breakout rooms]]\nB9{Technical issue detected?}\nB10[Provide troubleshooting steps]\nB11[Record session content]\nB12[/Capture attendance data/]\nend\n\nsubgraph PostSessionFollowUp [Post-Session Follow-Up]\nC1[End live broadcast]\nC2[[Process recording file]]\nC3[/Upload recording to repository/]\nC4[Send session summary email]\nC5[Collect participant feedback]\nC6{Feedback submitted?}\nC7[Store feedback results]\nC8[Generate analytics report]\nC9[Update course progress status]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA3 -- Yes --> A5\nA4 --> A2\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA8 -- Yes --> A10\nA9 --> A10\nA10 --> A11\nA11 --> B1\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 -- Yes --> B7\nB6 -- No --> B8\nB7 --> B8\nB8 --> B9\nB9 -- Yes --> B10\nB9 -- No --> B11\nB10 --> B11\nB11 --> B12\nB12 --> C1\n\nC1 --> C2\nC2 --> C3\nC3 --> ContentRepo\nC1 --> C4\nC4 --> C5\nC5 --> C6\nC6 -- Yes --> C7\nC6 -- No --> C8\nC7 --> AnalyticsDB\nC8 --> AnalyticsDB\nAnalyticsDB --> C9\nC9 --> UserDB\nC9 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Session Start]) \nB([ ]) \nC[/Student opens course platform/] \nD[Load login page] \nE{Valid credentials provided?} \nF[/Display login error message/] \nG[Authenticate user] \nH[(User Database)] \nI{Account active?} \nJ[Show account suspension notice] \nK[Initialize user session] \nL[[Load User Profile]] \nM[(Course Database)] \nN[Retrieve enrolled courses] \nO{Session scheduled now?} \nP[Display upcoming schedule] \nQ[Open virtual classroom] \nR([ ]) \nS[Initialize video conferencing tool] \nT{Camera and microphone accessible?} \nU[Prompt for device permissions] \nV[Confirm device settings] \nW[Display live session interface] \nX[[Sync Course Materials]] \nY[(Content Repository)] \nZ[Load presentation slides] \nAA[Enable chat panel] \nAB[Enable participant list] \nAC{Instructor joined?} \nAD[Notify students instructor absent] \nAE[Start session recording] \nAF[(Recording Storage)] \nAG[Instructor delivers lecture content] \nAH[Students submit questions via chat] \nAI{Question requires clarification?} \nAJ[Instructor provides detailed explanation] \nAK[Continue lecture flow] \nAL{Interactive quiz planned?} \nAM[[Launch Live Quiz]] \nAN[(Quiz Database)] \nAO[/Collect quiz responses/] \nAP[Evaluate quiz results] \nAQ[Display aggregated feedback] \nAR{Session time completed?} \nAS[Summarize key takeaways] \nAT[/Send attendance data/] \nAU[(Attendance Records)] \nAV[Stop recording] \nAW[Upload recording to storage] \nAX[/Send session feedback form/] \nAY{Feedback submitted?} \nAZ[Store feedback entries] \nBA[(Feedback Database)] \nBB[Close virtual classroom] \nBC([Session End]) \n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> C\nE -- Yes --> G\nG --> H\nH --> I\nI -- No --> J\nJ --> BC\nI -- Yes --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nP --> BC\nO -- Yes --> Q\nQ --> R\nR --> S\nS --> T\nT -- No --> U\nU --> V\nV --> W\nT -- Yes --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAD --> AB\nAC -- Yes --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI -- Yes --> AJ\nAJ --> AK\nAI -- No --> AK\nAK --> AL\nAL -- Yes --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AG\nAL -- No --> AG\nAG --> AR\nAR -- No --> AH\nAR -- Yes --> AS\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW\nAW --> AX\nAX --> AY\nAY -- Yes --> AZ\nAZ --> BA\nAY -- No --> BB\nBA --> BB\nBB --> BC",
+      "validation": {
+        "ok": true,
+        "nodes": 55,
+        "edges": 64,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Start Online Session])\nB[/Student opens course URL/]\nC{User authenticated?}\nD[[Authenticate User]]\nE[(User Database)]\nF([ ])\nG[(Session Logs Database)]\nH([End Session])\n\nA --> B\nB --> C\nC -- No --> D\nD -- Verify credentials --> E\nE -- Auth success --> F\nC -- Yes --> F\nF --> G\n\n%% Pre-Session Preparation\nsubgraph Pre-Session Setup\nP1[Load course dashboard]\nP2[/Retrieve enrolled courses/]\nP3[(Course Catalog DB)]\nP4{Session available now?}\nP5[Display upcoming schedule]\nP6[Notify student about start time]\nP7[[Initialize session environment]]\nP8[Check device compatibility]\nP9{Compatibility issues detected?}\nP10[Provide troubleshooting guide]\nP11[Confirm readiness status]\nend\n\nF --> P1\nP1 --> P2\nP2 --> P3\nP3 -- Return course list --> P4\nP4 -- No --> P5\nP5 --> P6\nP4 -- Yes --> P7\nP7 --> P8\nP8 --> P9\nP9 -- Yes --> P10\nP10 --> P11\nP9 -- No --> P11\nP11 --> G\n\n%% Live Session Execution\nsubgraph Live Session\nL1([Session Goes Live])\nL2[Join virtual classroom]\nL3[/Stream video and audio/]\nL4[(Media Server)]\nL5{Connection stable?}\nL6[Attempt reconnection]\nL7[[Engage live interaction tools]]\nL8[Participate in chat discussion]\nL9[Respond to live polls]\nL10[Access shared resources]\nL11[/Download session materials/]\nL12{Instructor launches breakout rooms?}\nL13[Join breakout group]\nL14[Collaborate on activity]\nL15[Return to main room]\nend\n\nP11 --> L1\nL1 --> L2\nL2 --> L3\nL3 --> L4\nL4 -- Streaming active --> L5\nL5 -- No --> L6\nL6 -- Retry --> L3\nL5 -- Yes --> L7\nL7 --> L8\nL7 --> L9\nL7 --> L10\nL10 --> L11\nL7 --> L12\nL12 -- Yes --> L13\nL13 --> L14\nL14 --> L15\nL12 -- No --> L15\n\n%% Post-Session Activities\nsubgraph Post-Session\nS1[Conclude live stream]\nS2[/Upload attendance record/]\nS3[(Attendance Database)]\nS4[Provide session recording]\nS5{Feedback required?}\nS6[/Complete feedback form/]\nS7[(Feedback Repository)]\nS8[[Generate participation certificate]]\nS9[Update progress tracker]\nend\n\nL15 --> S1\nS1 --> S2\nS2 --> S3\nS1 --> S4\nS4 --> S5\nS5 -- Yes --> S6\nS6 --> S7\nS5 -- No --> S8\nS7 --> S8\nS8 --> S9\nS9 -- Log completion --> G\nS9 --> H",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 49,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

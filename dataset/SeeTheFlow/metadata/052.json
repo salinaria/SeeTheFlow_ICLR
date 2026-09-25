@@ -1,0 +1,72 @@
+{
+  "index": 52,
+  "context": "Club night",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Club Night Begins])\n    B([ ])\n    C[/Online reservations and guest list data/]\n    D[(Member Database)]\n    E[Verify bookings and walk-in guests]\n    F{Valid reservation?}\n    G[Grant entry wristband]\n    H[Politely decline entry]\n    I{Capacity reached?}\n    J[Activate waiting queue]\n    K[Security screening procedure]\n    L{Security check passed?}\n    M[Escalate to security supervisor]\n    N[[Handle VIP guests]]\n    O[Assign tables and seating]\n    P[/Process payments and tabs/]\n    Q[(Transaction Records)]\n    R[Live DJ performance and lighting control]\n    S{Incident reported?}\n    T[Resolve issue and document details]\n    U([ ])\n    V([Club Night Closes])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- Yes --> G\n    F -- No --> H\n    G --> I\n    H --> U\n    I -- Yes --> J\n    I -- No --> K\n    J --> K\n    K --> L\n    L -- Pass --> N\n    L -- Fail --> M\n    M --> U\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> U\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Club Night Begins])\nEnd([Night Closed])\nTransition([ ])\nArchive[(Event Archive Database)]\n\nStart --> EntranceCheck\nStart --> StaffingPrep\n\nsubgraph Pre-Event Preparation\n    StaffingPrep[Assign staff roles and brief the team]\n    TechSetup[Set up sound and lighting systems]\n    InventoryCheck[Check bar inventory levels]\n    PromoPush[/Publish last-minute promotions/]\n    TicketDB[(Ticketing Database)]\n    TechRun[[Run full technical rehearsal]]\nend\n\nStaffingPrep --> TechSetup\nTechSetup --> TechRun\nTechRun -- Success --> InventoryCheck\nInventoryCheck --> PromoPush\nPromoPush --> TicketDB\n\nsubgraph Guest Arrival and Entry\n    EntranceCheck[Verify guest tickets at entrance]\n    TicketScan[/Scan digital or printed ticket/]\n    ValidTicket{Is ticket valid?}\n    SecurityCheck[Perform security screening]\n    WristbandIssue[Issue wristbands]\n    DenyEntry[Politely refuse entry]\nend\n\nEntranceCheck --> TicketScan\nTicketScan --> ValidTicket\nValidTicket -- Yes --> SecurityCheck\nValidTicket -- No --> DenyEntry\nSecurityCheck --> WristbandIssue\nDenyEntry --> Transition\n\nsubgraph Live Operations\n    OpenFloor[Open dance floor]\n    DJStart[[DJ performance routine]]\n    MonitorCrowd[Monitor crowd behavior continuously]\n    Incident{Any incidents reported?}\n    ResolveIssue[Handle incident and document]\n    BarService[Serve drinks at bar]\n    RestockBar{Stock running low?}\n    RefillInventory[Refill bar inventory]\nend\n\nWristbandIssue --> OpenFloor\nOpenFloor --> DJStart\nDJStart --> MonitorCrowd\nMonitorCrowd --> Incident\nIncident -- Yes --> ResolveIssue\nIncident -- No --> BarService\nBarService --> RestockBar\nRestockBar -- Yes --> RefillInventory\nRestockBar -- No --> MonitorCrowd\nResolveIssue --> MonitorCrowd\n\nsubgraph Closing Procedures\n    LastCall[Announce last call for drinks]\n    MusicFade[Gradually lower music volume]\n    ClearFloor[Guide guests to exit calmly]\n    CashReconcile[Reconcile cash and digital payments]\n    Cleanup[Clean venue and reset layout]\n    Report[[Generate end-of-night report]]\nend\n\nMonitorCrowd -- Closing time --> LastCall\nLastCall --> MusicFade\nMusicFade --> ClearFloor\nClearFloor --> CashReconcile\nCashReconcile --> Cleanup\nCleanup --> Report\nReport --> Archive\nArchive --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 31,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Club Night Begins])\n    B([ ])\n    C[Define event concept and target audience]\n    D[Theme Selection]\n    E{Is budget approved?}\n    F[/Budget proposal document/]\n    G[(Finance Database)]\n    H[Secure venue and confirm capacity]\n    I[Venue Booking]\n    J{Is venue available?}\n    K[Select alternate venue]\n    L[[Vendor Management]]\n    M[Negotiate contracts with suppliers]\n    N[/Signed contracts/]\n    O[(Vendor Records)]\n    P[Launch marketing campaign across channels]\n    Q[Marketing Assets]\n    R[/Ticket sales report/]\n    S[(Ticketing System)]\n    T{Are ticket sales on target?}\n    U[Adjust promotions and partnerships]\n    V[Prepare event schedule and run sheet]\n    W[[Staff Coordination]]\n    X[Brief security and operations team]\n    Y{All staff confirmed?}\n    Z[Resolve staffing gaps]\n    AA[Set up lighting, sound, and decor]\n    AB[/Technical checklist/]\n    AC{Technical test successful?}\n    AD[Fix technical issues]\n    AE[Open doors and welcome guests]\n    AF[/Guest check-in data/]\n    AG[(Attendance Log)]\n    AH[Monitor live event experience]\n    AI{Any incidents reported?}\n    AJ[Activate incident response plan]\n    AK[Close event and clear venue]\n    AL[Collect feedback from attendees]\n    AM[/Feedback forms/]\n    AN[(Feedback Database)]\n    AO[Analyze performance and profitability]\n    AP([Club Night Concludes])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> F\n    F -->|Submit| E\n    E -->|Approved| H\n    E -->|Rejected| F\n    F --> G\n    H --> I\n    I --> J\n    J -->|Available| L\n    J -->|Not available| K\n    K --> H\n    L --> M\n    M --> N\n    N --> O\n    O -->|Recorded| P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T -->|No| U\n    T -->|Yes| V\n    U --> P\n    V --> W\n    W --> X\n    X --> Y\n    Y -->|No| Z\n    Y -->|Yes| AA\n    Z --> W\n    AA --> AB\n    AB --> AC\n    AC -->|Fail| AD\n    AC -->|Pass| AE\n    AD --> AA\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI -->|Yes| AJ\n    AI -->|No| AK\n    AJ --> AH\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AP",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Club Night Announced])\nTrigger[/Event Date and Theme Confirmed/]\nBudget[(Event Budget Database)]\nEnd([Night Closed Successfully])\nVoid([ ])\n\nStart --> Trigger\nTrigger -- Store details --> Budget\nBudget --> Void\n\nsubgraph Planning and Promotion\n    A1[Define target audience and music genre]\n    A2[Book headline DJ]\n    A3[[Negotiate performance contract]]\n    A4{Is contract signed?}\n    A5[Confirm supporting DJs]\n    A6[Design promotional campaign]\n    A7[/Publish event on social media/]\n    A8[/Open online ticket sales/]\n    A9[(Ticketing System)]\n    A10{Are early sales strong?}\n    A11[Increase marketing spend]\n    A12[Maintain current strategy]\n\n    A1 --> A2\n    A2 --> A3\n    A3 --> A4\n    A4 -- Yes --> A5\n    A4 -- No --> A2\n    A5 --> A6\n    A6 --> A7\n    A7 --> A8\n    A8 -- Sync --> A9\n    A9 --> A10\n    A10 -- No --> A11\n    A10 -- Yes --> A12\nend\n\nsubgraph Venue Preparation\n    B1[Inspect venue layout]\n    B2[Arrange stage and lighting]\n    B3[[Install sound system]]\n    B4{Sound check passed?}\n    B5[Fix audio issues]\n    B6[Hire security staff]\n    B7[Set up bar stations]\n    B8[/Receive beverage inventory/]\n    B9[(Inventory Database)]\n    B10[Brief staff on schedule]\n\n    B1 --> B2\n    B2 --> B3\n    B3 --> B4\n    B4 -- No --> B5\n    B5 --> B3\n    B4 -- Yes --> B6\n    B6 --> B7\n    B7 --> B8\n    B8 -- Update stock --> B9\n    B9 --> B10\nend\n\nsubgraph Event Night Operations\n    C1([Doors Open])\n    C2[/Scan tickets at entrance/]\n    C3{Valid ticket?}\n    C4[Grant entry wristband]\n    C5[Redirect to ticket desk]\n    C6[/Process on-site ticket purchase/]\n    C7[(Guest List Database)]\n    C8[DJ performance begins]\n    C9[Monitor crowd energy]\n    C10{Any incidents reported?}\n    C11[Security intervenes]\n    C12[Adjust music or lighting]\n    C13([Last Call Announced])\n    C14[Close bar and clear floor]\n\n    C1 --> C2\n    C2 --> C3\n    C3 -- Yes --> C4\n    C3 -- No --> C5\n    C5 --> C6\n    C6 -- Record sale --> C7\n    C4 --> C8\n    C8 --> C9\n    C9 --> C10\n    C10 -- Yes --> C11\n    C10 -- No --> C12\n    C11 --> C9\n    C12 --> C13\n    C13 --> C14\nend\n\nA11 --> B1\nA12 --> B1\nB10 --> C1\nC14 --> Void\nVoid --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 44,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Club Night Begins])\nB([ ])\nC[Define event concept and theme]\nD[Concept Approval]\nE{Is theme approved?}\nF[Revise theme and positioning]\nG[Book venue]\nH[/Venue availability request/]\nI{Is venue available?}\nJ[Select alternate venue]\nK[Confirm booking contract]\nL[(Venue Contracts DB)]\nM[Set event budget]\nN[(Budget Records)]\nO[Secure headline DJ]\nP{DJ confirmed?}\nQ[Negotiate with alternate DJ]\nR[Sign artist agreement]\nS[(Artist Contracts DB)]\nT[Plan marketing campaign]\nU[[Design promotional materials]]\nV[/Publish ads on social media/]\nW[Open ticket sales]\nX[(Ticketing System)]\nY{Ticket sales on target?}\nZ[Launch promotional discount]\nAA[Arrange security staff]\nAB[Arrange bar and catering]\nAC[Order sound and lighting equipment]\nAD[[Technical setup planning]]\nAE[Schedule staff briefing]\nAF[Prepare guest list]\nAG[(Guest List Database)]\nAH[Open doors to guests]\nAI[/Scan tickets at entrance/]\nAJ{Valid ticket?}\nAK[Grant entry and wristband]\nAL[Redirect to ticket support desk]\nAM[Monitor crowd and safety]\nAN{Any incidents reported?}\nAO[Activate incident response protocol]\nAP[Continue event operations]\nAQ[Close bar and music]\nAR[Process final payments]\nAS[(Financial Records)]\nAT[Collect feedback from guests]\nAU[/Send post-event survey/]\nAV[Analyze event performance]\nAW([Club Night Ends])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> C\nE -- Yes --> G\nG --> H\nH --> I\nI -- No --> J\nJ --> G\nI -- Yes --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP -- No --> Q\nQ --> O\nP -- Yes --> R\nR --> S\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY -- No --> Z\nZ -- Boost Sales --> W\nY -- Yes --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- Doors Open --> AI\nAI --> AJ\nAJ -- Yes --> AK\nAJ -- No --> AL\nAK --> AM\nAL --> AM\nAM --> AN\nAN -- Yes --> AO\nAO --> AP\nAN -- No --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Club Night Announced])\nB[/Online Promotion Channels/]\nC[(Guest Database)]\nD[(Ticketing System)]\nE([Doors Closed and Event Archived])\nF([ ])\nG[(Incident Log Database)]\n\nA -->|Launch campaign| B\nA -->|Sync event details| D\nB -->|Collect RSVPs| C\nD -->|Store ticket records| C\n\n%% Pre-Event Planning\nsubgraph Planning and Preparation\nP1[Define event concept and theme]\nP2[Set budget framework]\nP3{Budget approved?}\nP4[Adjust allocations]\nP5[Book headline DJ]\nP6[[Confirm artist contracts]] \nP7[Arrange technical equipment]\nP8[/Request permits from authorities/]\nP9{Permits granted?}\nP10[Revise compliance documents]\nP11[Design marketing materials]\nP12[Launch ticket sales]\nP13[Recruit event staff]\nP14[Conduct staff briefing session]\nP15([ ])\nend\n\nA --> P1\nP1 --> P2\nP2 --> P3\nP3 -- No --> P4\nP4 --> P2\nP3 -- Yes --> P5\nP5 --> P6\nP6 --> P7\nP7 --> P8\nP8 --> P9\nP9 -- No --> P10\nP10 --> P8\nP9 -- Yes --> P11\nP11 --> P12\nP12 -->|Ticket data| D\nP12 --> P13\nP13 --> P14\nP14 --> P15\n\n%% Guest Arrival and Entry\nsubgraph Entry and Guest Management\nE1[Open venue doors]\nE2[/Scan digital tickets/]\nE3{Valid ticket?}\nE4[Resolve ticket issue]\nE5[Apply wristband]\nE6[Security screening process]\nE7{Security cleared?}\nE8[Escalate to security lead]\nE9[Grant entry to main floor]\nE10[(Capacity Counter)]\nE11{Capacity reached?}\nE12[Hold guests in queue]\nE13([ ])\nend\n\nP15 --> E1\nE1 --> E2\nE2 --> E3\nE3 -- No --> E4\nE4 --> E2\nE3 -- Yes --> E5\nE5 --> E6\nE6 --> E7\nE7 -- No --> E8\nE8 --> G\nE7 -- Yes --> E9\nE9 --> E10\nE10 --> E11\nE11 -- Yes --> E12\nE12 --> E10\nE11 -- No --> E13\n\n%% Live Event Operations\nsubgraph Live Operations and Experience\nL1[Start opening set]\nL2[Monitor sound levels]\nL3{Sound within limits?}\nL4[Adjust audio mixer]\nL5[Activate lighting effects]\nL6[/Serve drinks at bar/]\nL7[(POS System)]\nL8[Engage crowd with host]\nL9{Emergency detected?}\nL10[Initiate emergency protocol]\nL11[[Contact emergency services]]\nL12[Document incident details]\nL13([ ])\nend\n\nE13 --> L1\nL1 --> L2\nL2 --> L3\nL3 -- No --> L4\nL4 --> L2\nL3 -- Yes --> L5\nL5 --> L6\nL6 -->|Process payments| L7\nL5 --> L8\nL8 --> L9\nL9 -- Yes --> L10\nL10 --> L11\nL11 --> L12\nL12 --> G\nL9 -- No --> L13\n\n%% Closing Phase\nsubgraph Closure and Post-Event\nC1[Announce last call]\nC2[Gradually increase lights]\nC3[Stop music performance]\nC4[Guide guests to exits]\nC5[Clean and reset venue]\nC6[Reconcile cash and digital sales]\nC7[/Collect guest feedback/]\nC8[[Generate performance report]]\nC9([ ])\nend\n\nL13 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C5\nC5 --> C6\nC6 --> L7\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> E",
+      "validation": {
+        "ok": true,
+        "nodes": 57,
+        "edges": 64,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

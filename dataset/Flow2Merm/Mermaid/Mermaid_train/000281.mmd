@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B["Identify Window Switch Location"]
+    B --> C["Remove Window Switch"]
+    C --> D{"Window Switch Removed Without Damage?"}
+    D -->|"Yes"| E["Test Electrical Connectors"]
+    D -->|"No"| Z(["End - Attempt Removal Again"])
+    E --> F["Measure Voltage with Multi-meter"]
+    F --> G{"Connector Providing 12 volts?"}
+    G -->|"Yes"| H["Tighten Connections and Clear Corrosion"]
+    G -->|"No"| Y(["End - Diagnose Power Supply Issues"])
+    H --> I["Test with Alternate Switch"]
+    I --> J{"Window Operates with Alternate Switch?"}
+    J -->|"Yes"| K["Original Switch is Faulty"]
+    J -->|"No"| X(["End - Further Diagnosis Required"])
+    K --> L["Acquire New Window Switch"]
+    L --> M["Install New Window Switch"]
+    M --> N{"New Window Switch Operates Window Correctly?"}
+    N -->|"Yes"| W(["End - Process Complete"])
+    N -->|"No"| V(["End - Further Troubleshooting Necessary"])

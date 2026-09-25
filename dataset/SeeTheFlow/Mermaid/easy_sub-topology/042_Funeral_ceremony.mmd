@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+RecordsDB[(RecordsDB)]
+
+Start --> IntakeForm
+Start -- Notification received --> RecordsDB
+
+IntakeForm[/IntakeForm/]
+VerifyDeath{VerifyDeath}
+RequestDocs[RequestDocs]
+StoreRecord[StoreRecord]
+AssignDirector[[AssignDirector]]
+
+IntakeForm --> VerifyDeath
+VerifyDeath -- No --> RequestDocs
+VerifyDeath -- Yes --> StoreRecord
+RequestDocs --> StoreRecord
+StoreRecord --> AssignDirector
+AssignDirector -- Case opened --> Transition1
+
+subgraph Preparation Phase
+CremationChoice{CremationChoice}
+SelectCasket[SelectCasket]
+PrepareBody[[PrepareBody]]
+ScheduleService[ScheduleService]
+ObituaryNotice[/ObituaryNotice/]
+End subgraph
+
+Transition1 --> CremationChoice
+CremationChoice -- Burial --> SelectCasket
+CremationChoice -- Cremation --> SelectCasket
+SelectCasket --> PrepareBody
+PrepareBody -- Completed --> ScheduleService
+ScheduleService --> ObituaryNotice
+
+subgraph Ceremony Arrangements
+ArrangeTransport[ArrangeTransport]
+SetupVenue[SetupVenue]
+AudioVisual[/AudioVisual/]
+ReligiousRites[[ReligiousRites]]
+GuestArrival{GuestArrival}
+End subgraph
+
+ObituaryNotice --> ArrangeTransport
+ArrangeTransport --> SetupVenue
+SetupVenue --> AudioVisual
+AudioVisual --> ReligiousRites
+ReligiousRites --> GuestArrival
+
+subgraph Ceremony Execution
+Procession[Procession]
+DeliverEulogy[DeliverEulogy]
+MomentSilence[MomentSilence]
+CommittalService[[CommittalService]]
+End subgraph
+
+GuestArrival -- Yes --> Procession
+GuestArrival -- Delay --> ArrangeTransport
+Procession --> DeliverEulogy
+DeliverEulogy --> MomentSilence
+MomentSilence --> CommittalService
+
+CommittalService --> CloseRecords
+CloseRecords[CloseRecords]
+CloseRecords --> RecordsDB
+CloseRecords -- Archive complete --> End

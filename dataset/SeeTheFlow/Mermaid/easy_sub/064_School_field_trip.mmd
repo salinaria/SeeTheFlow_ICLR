@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Field Trip Idea Proposed])
+Trigger[/Teacher submits trip proposal form/]
+DB[(Student & Parent Database)]
+Transition([ ])
+
+Start --> Trigger
+Trigger --> DB
+DB --> ReviewCheck{Principal approval?}
+
+ReviewCheck -- Approved --> Transition
+ReviewCheck -- Rejected --> End([Trip Cancelled])
+
+Transition --> PlanStart
+
+subgraph Planning Phase
+PlanStart[Define educational objectives and destination]
+BudgetCalc[Budget estimation]
+VendorContact[Contact venue and transport providers]
+RiskAssess[Conduct risk assessment]
+ApprovalBoard{School board approval required?}
+BoardReview[[Board Review Process]]
+ConfirmVendors[Confirm bookings and contracts]
+end
+
+PlanStart --> BudgetCalc
+BudgetCalc --> VendorContact
+VendorContact --> RiskAssess
+RiskAssess --> ApprovalBoard
+ApprovalBoard -- Yes --> BoardReview
+ApprovalBoard -- No --> ConfirmVendors
+BoardReview -- Approved --> ConfirmVendors
+BoardReview -- Denied --> End
+
+subgraph Preparation Phase
+NotifyParents[/Send permission slips to parents/]
+CollectForms[Collect signed consent forms]
+PaymentProcess[/Receive payments/]
+MedicalInfo[/Gather medical and dietary information/]
+FormCheck{All documents complete?}
+Reminder[[Send reminders to parents]]
+FinalizeList[Finalize student list]
+end
+
+ConfirmVendors --> NotifyParents
+NotifyParents --> CollectForms
+CollectForms --> PaymentProcess
+PaymentProcess --> MedicalInfo
+MedicalInfo --> FormCheck
+FormCheck -- No --> Reminder
+Reminder --> CollectForms
+FormCheck -- Yes --> FinalizeList
+
+subgraph Execution Phase
+PreTripBrief[Conduct pre-trip briefing]
+Depart([ ])
+Travel[Travel to destination]
+AttendActivities[Participate in scheduled activities]
+SafetyCheck{Any incidents reported?}
+IncidentReport[[Incident Management Procedure]]
+ReturnSchool[Return to school campus]
+end
+
+FinalizeList --> PreTripBrief
+PreTripBrief --> Depart
+Depart --> Travel
+Travel --> AttendActivities
+AttendActivities --> SafetyCheck
+SafetyCheck -- Yes --> IncidentReport
+IncidentReport --> ReturnSchool
+SafetyCheck -- No --> ReturnSchool
+
+ReturnSchool --> Feedback[/Collect feedback from students and staff/]
+Feedback --> Archive[(Trip Records Archive)]
+Archive --> EndSuccess([Trip Completed Successfully])

@@ -1,0 +1,68 @@
+flowchart TD
+    Start([Start])
+    End([End])
+    Transition([Transition])
+    LogDB[(LogDB)]
+
+    Start -->|e| A1
+    A3 -->|e| End
+    C5 -->|e| D1
+    D3 -->|e| End
+
+    subgraph Preparation Phase
+        A1[A1]
+        A2[/A2/]
+        A3{A3}
+        A4[A4]
+        A5[[A5]]
+    end
+
+    subgraph Approach and Setup
+        B1[B1]
+        B2[B2]
+        B3{B3}
+        B4[B4]
+        B5[[B5]]
+    end
+
+    subgraph Climbing Execution
+        C1[C1]
+        C2[/C2/]
+        C3{C3}
+        C4[C4]
+        C5[C5]
+        C6[C6]
+    end
+
+    subgraph Post-Climb Review
+        D1[D1]
+        D2[/D2/]
+        D3[[D3]]
+    end
+
+    A1 --> A2
+    A2 --> A3
+    A3 -->|e| A4
+    A4 --> A5
+    A5 -->|e| B1
+
+    B1 --> B2
+    B2 --> B3
+    B3 -->|e| B4
+    B3 -->|e| B5
+    B4 --> B5
+    B5 -->|e| C1
+
+    C1 --> C2
+    C2 --> C3
+    C3 -->|e| C4
+    C3 -->|e| C5
+    C4 --> Transition
+    Transition --> D1
+    C5 -->|e| C6
+    C6 --> D1
+
+    D1 --> D2
+    D2 --> LogDB
+    LogDB --> D3
+    D3 --> End

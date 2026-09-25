@@ -1,0 +1,66 @@
+flowchart TD
+    A([Start Consultation Process])
+    B[/Client submits inquiry form/]
+    C[Log inquiry in system]
+    D[(Client Database)]
+    E{Existing client?}
+    F[Create new client profile]
+    G[Retrieve client record]
+    H[/Schedule initial consultation/]
+    I{Conflict of interest?}
+    J[Perform conflict check]
+    K([ ])
+    L[Notify client of conflict]
+    M[Assign responsible attorney]
+    N[[Conduct Initial Consultation]]
+    O[/Collect case documents/]
+    P[(Document Repository)]
+    Q[Review facts and evidence]
+    R{Sufficient information?}
+    S[Request additional documents]
+    T[Assess legal position]
+    U{Case viable?}
+    V[Provide legal advice]
+    W[Explain risks and options]
+    X[/Send engagement agreement/]
+    Y{Agreement signed?}
+    Z[Open legal matter file]
+    AA[(Case Management System)]
+    AB[Develop action plan]
+    AC[Define fee structure]
+    AD([Close Consultation])
+
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    E -- No --> F
+    E -- Yes --> G
+    F --> H
+    G --> H
+    H --> J
+    J --> I
+    I -- Yes --> L
+    I -- No --> M
+    L --> K
+    K --> AD
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    S --> O
+    R -- Yes --> T
+    T --> U
+    U -- No --> V
+    U -- Yes --> AC
+    V --> W
+    AC --> X
+    W --> X
+    X --> Y
+    Y -- No --> AD
+    Y -- Yes --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AD

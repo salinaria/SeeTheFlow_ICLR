@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Homeowner decides to renovate])
+End([Project Closed])
+Transition([ ])
+
+BudgetDB[(Budget Records)]
+DocDB[(Project Documents)]
+
+Start --> Transition
+Transition --> Needs[/Capture renovation goals and wishlist/]
+Needs --> BudgetCheck{Is budget defined?}
+
+BudgetCheck -- No --> DefineBudget[Create preliminary budget estimate]
+DefineBudget --> BudgetDB
+BudgetCheck -- Yes --> ScopeDraft[Outline renovation scope]
+BudgetDB --> ScopeDraft
+
+ScopeDraft --> DesignPhase
+
+subgraph Planning and Design
+    DesignPhase[Develop detailed design concept]
+    HireDesigner[[Engage architect or designer]]
+    SiteMeasure[/Conduct site measurements/]
+    DesignReview{Approve design proposal?}
+    ReviseDesign[Refine drawings and specifications]
+    PermitDocs[/Prepare permit documentation/]
+    PermitSubmit[Submit permits to authorities]
+    PermitApproval{Permits approved?}
+
+    DesignPhase --> HireDesigner
+    HireDesigner --> SiteMeasure
+    SiteMeasure --> DesignReview
+    DesignReview -- No --> ReviseDesign
+    ReviseDesign --> DesignPhase
+    DesignReview -- Yes --> PermitDocs
+    PermitDocs --> PermitSubmit
+    PermitSubmit --> PermitApproval
+end
+
+PermitApproval -- Rejected --> ReviseDesign
+PermitApproval -- Approved --> ContractorPhase
+
+subgraph Contractor Selection
+    ContractorPhase[Identify qualified contractors]
+    BidRequest[/Issue request for quotation/]
+    ReceiveBids[/Collect contractor bids/]
+    EvaluateBids[Compare cost, timeline, references]
+    SelectContractor{Select preferred contractor?}
+    SignContract[[Execute construction agreement]]
+
+    ContractorPhase --> BidRequest
+    BidRequest --> ReceiveBids
+    ReceiveBids --> EvaluateBids
+    EvaluateBids --> SelectContractor
+    SelectContractor -- No --> BidRequest
+    SelectContractor -- Yes --> SignContract
+end
+
+SignContract --> ConstructionPhase
+SignContract --> DocDB
+
+subgraph Construction and Execution
+    ConstructionPhase[Begin renovation works]
+    SitePrep[Prepare and secure site]
+    StructuralWork[Complete structural modifications]
+    InstallSystems[Install electrical and plumbing systems]
+    InteriorFinishes[Apply finishes and fixtures]
+    QualityCheck{Pass quality inspection?}
+    Rework[Correct identified defects]
+    FinalWalkthrough[/Conduct final walkthrough with homeowner/]
+
+    ConstructionPhase --> SitePrep
+    SitePrep --> StructuralWork
+    StructuralWork --> InstallSystems
+    InstallSystems --> InteriorFinishes
+    InteriorFinishes --> QualityCheck
+    QualityCheck -- No --> Rework
+    Rework --> InteriorFinishes
+    QualityCheck -- Yes --> FinalWalkthrough
+end
+
+FinalWalkthrough --> Approval{Client satisfied?}
+Approval -- No --> Rework
+Approval -- Yes --> Handover[Handover keys and documentation]
+
+Handover --> DocDB
+Handover --> End

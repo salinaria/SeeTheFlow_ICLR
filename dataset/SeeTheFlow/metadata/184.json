@@ -1,0 +1,72 @@
+{
+  "index": 184,
+  "context": "Cybersecurity breach",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Cybersecurity Incident Detected])\n    B[/Security alert from monitoring systems/]\n    C[Validate the authenticity of the alert]\n    D{False positive?}\n    E[Close the incident and document findings]\n    F([ ])\n    G[Escalate to incident response team]\n    H[(Incident Record Database)]\n    I[[Activate Incident Response Plan]]\n    J[Contain the affected systems]\n    K{Systems isolated successfully?}\n    L[/Collect forensic images and logs/]\n    M[(Evidence Repository)]\n    N[Eradicate malware and remove persistence]\n    O[Patch vulnerabilities and reset credentials]\n    P[Restore systems to production]\n    Q{Recovery successful?}\n    R[/Notify executives and stakeholders/]\n    S[Submit regulatory breach report]\n    T[[Conduct lessons learned review]]\n    U[Update security controls and monitoring rules]\n    V([Incident Closed])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> G\n    E --> F\n    F --> V\n    G --> H\n    G --> I\n    I --> J\n    J --> K\n    K -- No --> J\n    K -- Yes --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> N\n    Q -- Yes --> R\n    R --> S\n    S --> T\n    T --> U\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Security Event Detected])\nExternalAlert[/Third-party notification/]\nSecurityLogDB[(Security Logs Repository)]\nEnd([Incident Closed])\nEmpty([ ])\n\nStart -->|Automated alert| TriageQueue\nExternalAlert -->|Reported breach| TriageQueue\n\nsubgraph Identification and Triage\nTriageQueue[Initial triage by SOC analyst]\nValidateAlert{Is the alert credible?}\nCollectArtifacts[/Collect logs and evidence/]\nFalsePositive[Close as false positive]\nEscalateIR[Escalate to incident response team]\nDocumentCase[[Create incident record]]\nend\n\nTriageQueue --> ValidateAlert\nValidateAlert -- No --> FalsePositive\nFalsePositive -->|Documented| End\nValidateAlert -- Yes --> CollectArtifacts\nCollectArtifacts --> EscalateIR\nEscalateIR --> DocumentCase\n\nsubgraph Containment and Analysis\nIsolateAssets[Isolate affected systems]\nContainmentCheck{Is containment effective?}\nDeepAnalysis[[Perform forensic analysis]]\nIdentifyVector[Identify attack vector]\nCheckLateral{Lateral movement detected?}\nBlockAccess[Disable compromised accounts]\nend\n\nDocumentCase -->|IR engaged| IsolateAssets\nIsolateAssets --> ContainmentCheck\nContainmentCheck -- No --> BlockAccess\nBlockAccess --> IsolateAssets\nContainmentCheck -- Yes --> DeepAnalysis\nDeepAnalysis --> IdentifyVector\nIdentifyVector --> CheckLateral\nCheckLateral -- Yes -->|Expand scope| IsolateAssets\nCheckLateral -- No --> EradicationPlan\n\nsubgraph Eradication and Recovery\nEradicationPlan[Define eradication plan]\nRemoveMalware[Remove malicious artifacts]\nPatchSystems[Apply security patches]\nRestoreServices[/Restore services to production/]\nRecoveryCheck{Systems fully operational?}\nLessonsLearned[[Conduct post-incident review]]\nend\n\nEradicationPlan --> RemoveMalware\nRemoveMalware --> PatchSystems\nPatchSystems --> RestoreServices\nRestoreServices --> RecoveryCheck\nRecoveryCheck -- No -->|Reassess issues| DeepAnalysis\nRecoveryCheck -- Yes --> LessonsLearned\nLessonsLearned -->|Update controls| SecurityLogDB\nSecurityLogDB --> End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Cybersecurity Incident Detected]) \nB[/User reports suspicious activity/]\nC[Log anomaly detected by monitoring system]\nD{Is the alert credible?}\nE[Initiate incident response process]\nF([ ])\nG[Close false positive alert]\nH[[Activate Incident Response Team]]\nI[Classify severity level]\nJ{Is critical infrastructure affected?}\nK[Escalate to executive leadership]\nL[Handle as standard incident]\nM[/Collect system and network logs/]\nN[Preserve forensic evidence]\nO[(Security Event Database)]\nP[Analyze indicators of compromise]\nQ{Is malware confirmed?}\nR[Isolate affected systems]\nS[Block malicious IP addresses]\nT[Perform root cause analysis]\nU[[Engage external cybersecurity partner]]\nV{Was data exfiltrated?}\nW[Notify legal and compliance teams]\nX[/Prepare regulatory notification/]\nY[Eradicate malware and artifacts]\nZ[Restore systems from clean backups]\nAA[(Backup Repository)]\nAB{Are systems fully restored?}\nAC[Conduct post-incident review meeting]\nAD[Update security controls and policies]\nAE[/Communicate incident summary to stakeholders/]\nAF([Incident Closed])\n\nA --> B\nA --> C\nB --> D\nC --> D\nD -- No --> G\nD -- Yes --> E\nG --> F\nE --> H\nH --> I\nI --> J\nJ -- Yes --> K\nJ -- No --> L\nK --> M\nL --> M\nM --> O\nM --> N\nN --> P\nP --> Q\nQ -- Yes --> R\nQ -- No --> T\nR --> S\nS --> T\nT --> V\nV -- Yes --> W\nV -- No --> Y\nW --> X\nX --> U\nU --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB -- No --> Z\nAB -- Yes --> AC\nAC --> AD\nAD --> AE\nAE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Security Event Detected])\nExtAlert[/External Threat Intelligence Alert/]\nEnd([Incident Closed])\nPostReview([ ])\n\nRiskDB[(Risk Register Database)]\nEvidenceDB[(Forensic Evidence Repository)]\nLogDB[(Central Log Database)]\n\nStart --> SIEMAlert\nExtAlert --> SIEMAlert\nSIEMAlert --> LogDB\n\nsubgraph Detection and Analysis\nSIEMAlert[/SIEM generates high severity alert/]\nUserReport[/Employee reports suspicious activity/]\nCollectLogs[Collect system and application logs]\nAnalyzeTraffic[Analyze network traffic patterns]\nCorrelateEvents[Correlate events across systems]\nInitialAssessment{Is this a confirmed breach?}\nClassifySeverity[Determine incident severity level]\nFalsePositive[Close as false positive]\nNotifySOC[Notify SOC manager immediately]\nUserReport --> CollectLogs\nCollectLogs --> AnalyzeTraffic\nAnalyzeTraffic --> CorrelateEvents\nCorrelateEvents --> InitialAssessment\nInitialAssessment -- No --> FalsePositive\nInitialAssessment -- Yes --> ClassifySeverity\nClassifySeverity --> NotifySOC\nFalsePositive --> End\nend\n\nsubgraph Containment\nActivateIRP[[Activate Incident Response Plan]]\nIsolateHosts[Isolate affected endpoints]\nDisableAccounts[Disable compromised accounts]\nBlockIPs[Block malicious IP addresses]\nContainmentCheck{Is threat contained?}\nEscalateMgmt[Inform executive management]\nNotifyLegal[Engage legal counsel]\nNotifySOC --> ActivateIRP\nActivateIRP --> IsolateHosts\nIsolateHosts --> DisableAccounts\nDisableAccounts --> BlockIPs\nBlockIPs --> ContainmentCheck\nContainmentCheck -- No --> IsolateHosts\nContainmentCheck -- Yes --> EscalateMgmt\nEscalateMgmt --> NotifyLegal\nend\n\nsubgraph Eradication and Recovery\nRootCause[Identify root cause of breach]\nRemoveMalware[Eradicate malware artifacts]\nPatchSystems[Apply security patches]\nResetCreds[Force credential reset]\nRestoreSystems[Restore systems from clean backups]\nValidateIntegrity{Systems fully restored?}\nMonitorSystems[Enhanced monitoring for recurrence]\nLessonsLearned[Conduct lessons learned session]\nNotifyLegal --> RootCause\nRootCause --> EvidenceDB\nRootCause --> RemoveMalware\nRemoveMalware --> PatchSystems\nPatchSystems --> ResetCreds\nResetCreds --> RestoreSystems\nRestoreSystems --> ValidateIntegrity\nValidateIntegrity -- No --> RestoreSystems\nValidateIntegrity -- Yes --> MonitorSystems\nMonitorSystems --> LessonsLearned\nend\n\nLessonsLearned --> RiskDB\nLessonsLearned --> PostReview\nPostReview --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 32,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Cybersecurity Incident Detected]) \nB[/Security alert received from monitoring system/]\nC[Log initial incident details]\nD{Is alert credible?}\nE[Escalate to security operations]\nF[Close as false positive]\nG([ ])\nH[Assemble incident response team]\nI[[Activate Incident Response Plan]]\nJ[Classify incident severity]\nK{Is sensitive data involved?}\nL[Notify executive leadership]\nM[Continue technical investigation]\nN[/Collect system and network logs/]\nO[Preserve forensic evidence]\nP[(Security Information and Event Management Database)]\nQ[Analyze indicators of compromise]\nR{Is threat contained?}\nS[Isolate affected systems]\nT[Disable compromised accounts]\nU[Block malicious IP addresses]\nV[Apply temporary containment controls]\nW{Is business impact critical?}\nX[Activate business continuity plan]\nY[Communicate with stakeholders]\nZ[/Regulatory notification required?/]\nAA{Report to authorities?}\nAB[Submit regulatory breach report]\nAC[Engage legal counsel]\nAD[[Engage external forensic experts]]\nAE[Eradicate malware and persistence]\nAF[Patch vulnerabilities]\nAG[Reset credentials enterprise-wide]\nAH{Systems clean?}\nAI[Restore systems from backups]\nAJ[(Backup Repository)]\nAK[Validate system integrity]\nAL{Recovery successful?}\nAM[Resume normal operations]\nAN[Conduct post-incident review]\nAO[Update security controls and policies]\nAP[Provide employee awareness training]\nAQ[Document lessons learned]\nAR([Incident Closed])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> F\nF --> G\nE --> H\nH --> I\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> M\nL --> Y\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR -- No --> S\nR -- Yes --> W\nS --> T\nT --> U\nU --> V\nV --> W\nW -- Yes --> X\nW -- No --> Y\nX --> Y\nY --> Z\nZ --> AA\nAA -- Yes --> AB\nAA -- No --> AC\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AE\nAH -- Yes --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL -- No --> AI\nAL -- Yes --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Cybersecurity Incident Detected])\nExtAlert[/External threat intelligence alert/]\nSIEM[(SIEM Database)]\nForensicsDB[(Forensic Evidence Repository)]\nLessons[(Lessons Learned Archive)]\nEnd([Incident Closed])\nAbort([ ])\n\nStart -->|Trigger| Triage\nExtAlert -->|Alert received| Triage\nSIEM -->|Log correlation| Triage\n\nsubgraph Identification and Triage\nTriage[Initiate incident triage and assign severity]\nValidate{Is this a real security incident?}\nScope[Determine affected systems and data]\nClassify[Classify incident type]\nNotifyStakeholders[Notify executive and legal stakeholders]\nLogCase[/Create incident ticket/]\nUpdateSIEM[Update SIEM case notes]\nEscalate[[Escalate to Incident Response Team]]\nTriage --> Validate\nValidate -- No --> CloseFalsePositive\nValidate -- Yes --> Scope\nScope --> Classify\nClassify --> LogCase\nLogCase --> UpdateSIEM\nUpdateSIEM --> Escalate\nEscalate --> NotifyStakeholders\nend\n\nCloseFalsePositive[Document and close as false positive]\nCloseFalsePositive --> End\n\nsubgraph Containment\nIsolate[Isolate affected endpoints]\nDisableAccounts[Disable compromised accounts]\nBlockIPs[Block malicious IP addresses]\nApplyFirewall[Update firewall rules]\nContainCheck{Is containment successful?}\nShortTerm[Short term containment actions]\nLongTerm[Long term containment strategy]\nEscalateMgmt[[Escalate to crisis management]]\nNotifyStakeholders --> Isolate\nIsolate --> DisableAccounts\nDisableAccounts --> BlockIPs\nBlockIPs --> ApplyFirewall\nApplyFirewall --> ContainCheck\nContainCheck -- Yes --> ShortTerm\nContainCheck -- No --> EscalateMgmt\nEscalateMgmt --> LongTerm\nShortTerm --> LongTerm\nend\n\nsubgraph Eradication and Recovery\nRootCause[Perform root cause analysis]\nRemoveMalware[Remove malware artifacts]\nPatchSystems[Apply security patches]\nResetCreds[Reset credentials]\nRestoreData[/Restore data from backups/]\nRecoveryCheck{Are systems stable and clean?}\nMonitor[Increase monitoring level]\nValidateBusiness[Validate business functionality]\nRootCause --> RemoveMalware\nRemoveMalware --> PatchSystems\nPatchSystems --> ResetCreds\nResetCreds --> RestoreData\nRestoreData --> RecoveryCheck\nRecoveryCheck -- No --> RootCause\nRecoveryCheck -- Yes --> Monitor\nMonitor --> ValidateBusiness\nend\n\nsubgraph Post Incident Activities\nCollectEvidence[Collect and preserve evidence]\nForensicAnalysis[[Conduct detailed forensic analysis]]\nRegulatory{Is regulatory notification required?}\nNotifyAuthorities[Notify regulatory authorities]\nCustomerNotice[Notify affected customers]\nInternalReport[Prepare internal incident report]\nLessonsReview[Conduct lessons learned meeting]\nUpdateControls[Improve security controls]\nCollectEvidence --> ForensicAnalysis\nForensicAnalysis --> Regulatory\nRegulatory -- Yes --> NotifyAuthorities\nRegulatory -- No --> InternalReport\nNotifyAuthorities --> CustomerNotice\nCustomerNotice --> InternalReport\nInternalReport --> LessonsReview\nLessonsReview --> UpdateControls\nend\n\nLongTerm --> RootCause\nValidateBusiness --> CollectEvidence\nForensicAnalysis --> ForensicsDB\nUpdateControls --> Lessons\nLessonsReview --> Lessons\nUpdateControls --> End\nEnd --> Abort",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 44,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

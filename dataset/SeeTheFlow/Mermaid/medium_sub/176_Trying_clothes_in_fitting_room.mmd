@@ -1,0 +1,83 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Customer enters store])
+Browse[/Browse clothing racks/]
+InventoryDB[(Inventory System)]
+End([Purchase completed and customer leaves])
+Exit([Customer exits without purchase])
+Empty([ ])
+
+Start --> Browse
+Browse --> CheckItem{Item selected?}
+CheckItem -- No --> Exit
+CheckItem -- Yes --> RequestRoom
+
+subgraph Preparation Phase
+    RequestRoom[Request fitting room access]
+    WaitQueue{Fitting room available?}
+    WaitArea[Wait in designated area]
+    AssignRoom[Assign fitting room number]
+    ProvideTag[/Issue garment count tag/]
+    LogItems[[Record items in tracking system]]
+end
+
+RequestRoom --> WaitQueue
+WaitQueue -- No --> WaitArea
+WaitArea --> WaitQueue
+WaitQueue -- Yes --> AssignRoom
+AssignRoom --> ProvideTag
+ProvideTag --> LogItems
+LogItems --> InventoryDB
+
+subgraph Fitting Room Activities
+    EnterRoom[Enter fitting room]
+    HangItems[Hang clothes on hooks]
+    TryGarment[Try on selected garment]
+    MirrorCheck[Check fit in mirror]
+    FitDecision{Does the garment fit well?}
+    ComfortCheck{Is it comfortable and suitable?}
+    KeepItem[Place item in keep pile]
+    RejectItem[Place item in return pile]
+    RequestAlt{Need different size or color?}
+    CallAssociate[/Request assistance via button or door/]
+    ReceiveAlt[Receive alternative item]
+end
+
+LogItems --> EnterRoom
+EnterRoom --> HangItems
+HangItems --> TryGarment
+TryGarment --> MirrorCheck
+MirrorCheck --> FitDecision
+FitDecision -- No --> RequestAlt
+FitDecision -- Yes --> ComfortCheck
+ComfortCheck -- Yes --> KeepItem
+ComfortCheck -- No --> RejectItem
+RequestAlt -- Yes --> CallAssociate
+RequestAlt -- No --> RejectItem
+CallAssociate --> ReceiveAlt
+ReceiveAlt --> TryGarment
+
+subgraph Post Fitting Evaluation
+    FinalDecision{Proceed to purchase?}
+    DressBack[Change back into own clothes]
+    OrganizeItems[Organize keep and return piles]
+    ExitRoom[Exit fitting room]
+    ReturnItems[/Hand unwanted items to staff/]
+    UpdateInventory[[Update inventory records]]
+    ProceedCheckout[Go to checkout counter]
+end
+
+KeepItem --> FinalDecision
+RejectItem --> FinalDecision
+FinalDecision -- No --> DressBack
+FinalDecision -- Yes --> DressBack
+DressBack --> OrganizeItems
+OrganizeItems --> ExitRoom
+ExitRoom --> ReturnItems
+ReturnItems --> UpdateInventory
+UpdateInventory --> InventoryDB
+FinalDecision -- Purchase --> ProceedCheckout
+ProceedCheckout --> End
+FinalDecision -- Cancel --> Exit
+Exit --> Empty

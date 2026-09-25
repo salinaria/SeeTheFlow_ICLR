@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Stadium Gates Open])
+End([Game Concludes])
+Transition([ ])
+DB[(Season Statistics Database)]
+
+Start --> PregameSetup
+Start --> TicketIO
+
+TicketIO[/Ticket Scanning Data/] -->|Validated| CrowdSeated
+TicketIO -->|Invalid Ticket| ResolveEntry
+
+ResolveEntry[Resolve entry issue at gate] --> CrowdSeated
+CrowdSeated[Fans take their seats across the stadium] --> Transition
+Transition --> PregameSetup
+
+subgraph PreGame Phase
+    PregameSetup[Prepare field and equipment]
+    Anthem[Perform national anthem ceremony]
+    LineupCard[/Official lineup cards submitted/]
+    UmpireCheck{Are lineups official?}
+    FirstPitchReady[Announce first pitch readiness]
+    
+    PregameSetup --> Anthem
+    Anthem --> LineupCard
+    LineupCard --> UmpireCheck
+    UmpireCheck -->|Yes| FirstPitchReady
+    UmpireCheck -->|No| PregameSetup
+end
+
+FirstPitchReady --> PlayBall
+
+subgraph Regulation Play
+    PlayBall[Play Ball]
+    AtBat[Conduct player at bat]
+    HitResult{Ball put into play?}
+    PitchSequence[Pitch sequence]
+    BaseRunning[Execute base running plays]
+    ScoreUpdate[Update scoreboard and statistics]
+    ThirdOut{Three outs recorded?}
+    SwitchSides[Teams switch offense and defense]
+    
+    PlayBall --> AtBat
+    AtBat --> HitResult
+    HitResult -->|No| PitchSequence
+    PitchSequence --> AtBat
+    HitResult -->|Yes| BaseRunning
+    BaseRunning --> ScoreUpdate
+    ScoreUpdate --> DB
+    ScoreUpdate --> ThirdOut
+    ThirdOut -->|No| AtBat
+    ThirdOut -->|Yes| SwitchSides
+    SwitchSides --> PlayBall
+end
+
+SwitchSides -->|After 9 innings| ExtraInningsCheck
+
+subgraph Special Events
+    ExtraInningsCheck{Is the game tied?}
+    ExtraInnings[Initiate extra innings]
+    Replay[[Instant Replay Review]]
+    Challenge{Manager challenge?}
+    
+    ExtraInningsCheck -->|Yes| ExtraInnings
+    ExtraInningsCheck -->|No| FinalScore
+    ExtraInnings --> PlayBall
+    HitResult -->|Close Call| Challenge
+    Challenge -->|Approved| Replay
+    Replay --> ScoreUpdate
+end
+
+FinalScore[/Final score recorded/]
+FinalScore --> DB
+FinalScore --> End

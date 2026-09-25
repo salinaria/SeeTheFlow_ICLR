@@ -1,0 +1,90 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Overtime Need Identified])
+End([Overtime Process Closed])
+Empty([ ])
+PayrollDB[(Payroll Records Database)]
+TimeDB[(Time Tracking Database)]
+
+Start --> A1
+
+subgraph Request_and_Approval_Phase [Request and Approval Phase]
+A1[Employee recognizes additional workload requirement]
+A2[/Submit overtime request form/]
+A3[Manager reviews request]
+A4{Is overtime justified?}
+A5[Request additional clarification]
+A6[Update request details]
+A7[Approve overtime request]
+A8[Reject overtime request]
+A9[/Notify employee of decision/]
+A10[[Escalate to senior management]]
+end
+
+subgraph Planning_and_Execution_Phase [Planning and Execution Phase]
+B1[Schedule overtime hours]
+B2[/Log planned hours in system/]
+B3[Employee performs assigned overtime work]
+B4[Supervisor monitors performance]
+B5{Were tasks completed successfully?}
+B6[Document incomplete tasks]
+B7[Extend overtime assignment]
+B8[Confirm task completion]
+B9[[Quality assurance review]]
+end
+
+subgraph Compensation_and_Closure_Phase [Compensation and Closure Phase]
+C1[/Submit actual hours worked/]
+C2[Validate reported hours]
+C3{Are reported hours accurate?}
+C4[Request correction from employee]
+C5[Approve timesheet]
+C6[/Calculate overtime pay/]
+C7[Process payroll adjustment]
+C8[/Send payment confirmation/]
+C9[Archive overtime documentation]
+end
+
+%% Flow Connections
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A8
+A4 -- Yes --> A7
+A4 -- Need details --> A5
+A5 --> A6
+A6 --> A3
+A7 --> A9
+A8 --> A9
+A9 -- Approved --> B1
+A9 -- Rejected --> End
+A7 -- Escalation required --> A10
+A10 --> A7
+
+B1 --> B2
+B2 --> TimeDB
+B1 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No --> B6
+B6 --> B7
+B7 --> B3
+B5 -- Yes --> B8
+B8 --> B9
+B9 -- Passed --> C1
+B9 -- Failed --> B6
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C1
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> PayrollDB
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> End
+
+End --> Empty

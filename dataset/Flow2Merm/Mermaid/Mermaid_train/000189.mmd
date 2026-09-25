@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input 'dir_list' and 'fname'"/]
+    B --> C{"Loop through 'dir_list'"}
+    C --> D{"Check if 'fname' is in current 'dirname'?"}
+    D -->|"Yes"| E[/"Output 'True'"/]
+    E --> F(["End"])
+    D -->|"No"| C
+    C -->|"No more directories"| G[/"Output 'False'"/]
+    G --> F

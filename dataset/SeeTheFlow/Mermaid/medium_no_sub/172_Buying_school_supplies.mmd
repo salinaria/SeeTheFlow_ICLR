@@ -1,0 +1,76 @@
+flowchart TD
+    A([Start school supply purchase])
+    B[Create a detailed shopping list]
+    C[Review supplies at home]
+    D{Are additional items needed?}
+    E[Check available budget]
+    F{Is the budget sufficient?}
+    G[Adjust or set spending limit]
+    H[Research nearby stores]
+    I[Compare prices and promotions]
+    J[Select preferred store]
+    K{Is online shopping preferred?}
+    L[Visit physical store]
+    M[Browse store aisles]
+    N[Locate required items]
+    O{Is the item in stock?}
+    P[Consult store staff]
+    Q{Is a substitute acceptable?}
+    R[Add item to cart]
+    S[Remove unavailable item]
+    T[Update shopping cart]
+    U[Review cart contents]
+    V[Apply coupons or discounts]
+    W[(Customer Account Database)]
+    X[Calculate total cost]
+    Y{Is total within budget?}
+    Z[Remove optional items]
+    AA[Proceed to checkout]
+    BB[Select payment method]
+    CC[[Process payment transaction]]
+    DD{Was payment successful?}
+    EE[/Receive printed or digital receipt/]
+    FF[(Purchase History Database)]
+    GG([Purchase completed])
+    HH([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> AA
+    E --> F
+    F -- No --> G
+    F -- Yes --> H
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- Yes --> N
+    K -- No --> L
+    L --> M
+    M --> N
+    N --> O
+    O -- No --> P
+    O -- Yes --> R
+    P --> Q
+    Q -- Yes --> R
+    Q -- No --> S
+    S --> T
+    R --> T
+    T --> U
+    U --> V
+    V -- Validate member --> W
+    W -- അംഗ data --> X
+    V --> X
+    X --> Y
+    Y -- No --> Z
+    Y -- Yes --> AA
+    Z --> U
+    AA --> BB
+    BB --> CC
+    CC --> DD
+    DD -- Success --> EE
+    DD -- Failure --> HH
+    EE --> FF
+    FF --> GG

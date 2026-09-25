@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Start"]) --> B[/"User's desire to book a cabin getaway"/]
+    B --> C["Gather Information"]
+    C --> D{"Is the user within the 30-day window?"}
+    D -->|Yes| E[/"Inform user cancellation may not be possible"/]
+    E --> F(["End"])
+    D -->|No| G["Continue with the booking process"]
+    G --> H["Understand Pricing"]
+    H --> I[/"Pricing details and potential deals for longer stays"/]
+    I --> J{"Is booking for a longer period more cost-effective?"}
+    J -->|Yes| K["Consider extending the stay"]
+    K --> L["Budget Optimization"]
+    J -->|No| M["Book the intended number of nights"]
+    M --> L
+    L --> N{"Is the cabin too large for one person?"}
+    N -->|Yes| O{"Is the user willing to invite others?"}
+    O -->|Yes| P["Invite family or friends to split costs"]
+    P --> Q[/"Final decision on cabin rental"/]
+    O -->|No| R[/"Look for a smaller, more affordable cabin"/]
+    R --> F
+    N -->|No| S["Proceed with renting the cabin for oneself"]
+    S --> Q
+    Q --> F

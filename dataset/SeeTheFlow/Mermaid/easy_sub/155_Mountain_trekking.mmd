@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Trailhead Arrival])
+End([Safe Return Home])
+Abort([ ])
+WeatherDB[(Weather Data Service)]
+MapDB[(Route Maps Database)]
+
+Start --> PlanCheck
+
+subgraph Preparation Phase
+    PlanCheck[Review trekking plan and objectives]
+    GearPack[Pack essential gear and supplies]
+    FitnessCheck{Is physical condition adequate?}
+    Permit[/Obtain permits and register itinerary/]
+    GuideBook[[Consult experienced guide]]
+end
+
+subgraph Ascent Phase
+    TrailStart[Begin ascent on marked trail]
+    PaceControl[Maintain steady trekking pace]
+    Hydration[/Drink water and refuel/]
+    WeatherCheck{Weather conditions safe?}
+    RouteAdjust[Adjust route if necessary]
+    EmergencyCall[[Initiate emergency protocol]]
+end
+
+subgraph Summit and Descent Phase
+    SummitReach[Reach summit and assess condition]
+    PhotoLog[/Capture photos and log achievement/]
+    DescentStart[Start controlled descent]
+    FatigueCheck{Signs of severe fatigue?}
+    RestPoint[Take recovery break]
+    TrailEnd[Return to base camp]
+end
+
+PlanCheck --> GearPack
+GearPack --> FitnessCheck
+FitnessCheck -- Yes --> Permit
+FitnessCheck -- No --> Abort
+Permit --> GuideBook
+GuideBook -->|Approved| TrailStart
+Permit -->|Registered| WeatherDB
+WeatherDB -->|Forecast data| WeatherCheck
+TrailStart --> PaceControl
+PaceControl --> Hydration
+Hydration --> WeatherCheck
+WeatherCheck -- Stable --> RouteAdjust
+WeatherCheck -- Severe storm --> EmergencyCall
+RouteAdjust -->|On track| SummitReach
+EmergencyCall --> Abort
+SummitReach --> PhotoLog
+PhotoLog --> DescentStart
+DescentStart --> FatigueCheck
+FatigueCheck -- Yes --> RestPoint
+FatigueCheck -- No --> TrailEnd
+RestPoint -->|Recovered| TrailEnd
+TrailEnd --> End
+TrailStart -->|Load route| MapDB
+MapDB --> RouteAdjust

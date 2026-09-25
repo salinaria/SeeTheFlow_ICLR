@@ -1,0 +1,124 @@
+flowchart TD
+
+Start([User initiates video call])
+End([Call session closed])
+Abort([ ])
+CDN[(Media Relay Servers)]
+UserDB[(User Database)]
+CallDB[(Call Records Database)]
+
+Start --> OpenApp
+OpenApp[Open communication application] --> AuthCheck{User authenticated?}
+
+AuthCheck -- No --> LoginScreen[/Enter credentials/]
+LoginScreen --> VerifyCreds[[Validate credentials]]
+VerifyCreds -- Valid --> LoadProfile
+VerifyCreds -- Invalid --> AuthFail[Show authentication error]
+AuthFail --> End
+
+AuthCheck -- Yes --> LoadProfile[Load user profile]
+LoadProfile --> FetchContacts[/Retrieve contact list/]
+FetchContacts --> UserDB
+UserDB --> SelectContact
+
+SelectContact[Select contact for video call] --> CreateSession
+CreateSession[[Initialize call session]] --> CallDB
+CreateSession --> SendInvite[/Send call invitation/]
+
+subgraph Signaling and Setup
+InviteDelivered{Invitation delivered?}
+Ringing[Notify recipient of incoming call]
+RecipientDecision{Recipient accepts call?}
+DeclineMsg[Send decline response]
+Timeout{No response timeout?}
+CancelSession[Cancel call session]
+SignalExchange[[Exchange signaling data]]
+Negotiate[Negotiate codecs and capabilities]
+SessionReady{Session parameters agreed?}
+end
+
+SendInvite --> InviteDelivered
+InviteDelivered -- Yes --> Ringing
+InviteDelivered -- No --> CancelSession
+CancelSession --> End
+
+Ringing --> RecipientDecision
+RecipientDecision -- Accept --> SignalExchange
+RecipientDecision -- Decline --> DeclineMsg
+DeclineMsg --> End
+
+Ringing --> Timeout
+Timeout -- Yes --> CancelSession
+Timeout -- No --> RecipientDecision
+
+SignalExchange --> Negotiate
+Negotiate --> SessionReady
+SessionReady -- Yes --> StartMedia
+SessionReady -- No --> CancelSession
+
+subgraph Media Transmission
+StartMedia[Start media engines]
+AccessDevices[/Access camera and microphone/]
+PermissionCheck{Permissions granted?}
+CaptureAV[Capture audio and video streams]
+EncodeMedia[[Encode media streams]]
+SendMedia[Transmit media packets]
+ReceiveMedia[Receive remote media packets]
+DecodeMedia[[Decode incoming streams]]
+RenderMedia[Render video and audio to user]
+QualityMonitor[Monitor call quality metrics]
+AdjustBitrate[Adjust bitrate dynamically]
+NetworkIssue{Network degradation detected?}
+end
+
+StartMedia --> AccessDevices
+AccessDevices --> PermissionCheck
+PermissionCheck -- Yes --> CaptureAV
+PermissionCheck -- No --> CancelSession
+
+CaptureAV --> EncodeMedia
+EncodeMedia --> SendMedia
+SendMedia --> CDN
+CDN --> ReceiveMedia
+ReceiveMedia --> DecodeMedia
+DecodeMedia --> RenderMedia
+
+RenderMedia --> QualityMonitor
+QualityMonitor --> NetworkIssue
+NetworkIssue -- Yes --> AdjustBitrate
+AdjustBitrate --> SendMedia
+NetworkIssue -- No --> ContinueCall
+
+ContinueCall[Maintain stable media flow] --> UserAction
+
+subgraph In-Call Controls
+UserAction{User triggers in-call action?}
+MuteToggle[Toggle mute or unmute]
+VideoToggle[Enable or disable camera]
+ScreenShare[[Start screen sharing]]
+ChatMessage[/Send in-call chat message/]
+UpdateSettings[Apply updated media settings]
+end
+
+UserAction -- Mute --> MuteToggle
+UserAction -- Video --> VideoToggle
+UserAction -- Share Screen --> ScreenShare
+UserAction -- Send Chat --> ChatMessage
+UserAction -- None --> ContinueCall
+
+MuteToggle --> UpdateSettings
+VideoToggle --> UpdateSettings
+ScreenShare --> UpdateSettings
+ChatMessage --> ContinueCall
+UpdateSettings --> ContinueCall
+
+ContinueCall --> EndDecision
+EndDecision{Call ended by any participant?}
+EndDecision -- Yes --> TerminateMedia
+EndDecision -- No --> ContinueCall
+
+TerminateMedia[Stop media transmission] --> ReleaseDevices
+ReleaseDevices[Release camera and microphone] --> SaveRecord
+SaveRecord[/Store call metadata/]
+SaveRecord --> CallDB
+SaveRecord --> End

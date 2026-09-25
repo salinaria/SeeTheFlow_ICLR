@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+
+EHR[(EHR)]
+AudiogramDB[(AudiogramDB)]
+
+Start --> CheckIn
+CheckIn[CheckIn] --> IntakeForm
+IntakeForm[/IntakeForm/]
+IntakeForm --> EHR
+EHR --> PreScreen
+
+subgraph Pre-Assessment Phase
+PreScreen[PreScreen]
+PreScreen --> Symptoms{Symptoms}
+Symptoms -- Yes --> ReferPhysician[ReferPhysician]
+Symptoms -- No --> Otoscopy
+Otoscopy[Otoscopy]
+Otoscopy --> Obstruction{Obstruction}
+Obstruction -- Yes --> WaxRemoval[[WaxRemoval]]
+Obstruction -- No --> ExplainProcedure
+WaxRemoval --> ExplainProcedure
+ExplainProcedure[ExplainProcedure]
+ExplainProcedure --> ConsentSigned{ConsentSigned}
+ConsentSigned -- No --> ExitEmpty
+ConsentSigned -- Yes --> MoveBooth
+MoveBooth[MoveBooth]
+end
+
+MoveBooth --> EquipmentCheck
+
+subgraph Test Preparation
+EquipmentCheck[EquipmentCheck]
+EquipmentCheck --> CalibrationOK{CalibrationOK}
+CalibrationOK -- No --> Recalibrate[[Recalibrate]]
+Recalibrate --> CalibrationOK
+CalibrationOK -- Yes --> PositionPatient
+PositionPatient[PositionPatient]
+PositionPatient --> Instruction[/Instruction/]
+Instruction --> ReadyCheck{ReadyCheck}
+ReadyCheck -- No --> ReExplain[ReExplain]
+ReExplain --> ReadyCheck
+ReadyCheck -- Yes --> StartAudiometry
+end
+
+subgraph Audiometric Evaluation
+StartAudiometry[[StartAudiometry]]
+StartAudiometry --> AirTest[AirTest]
+AirTest --> BoneNeeded{BoneNeeded}
+BoneNeeded -- Yes --> BoneTest[BoneTest]
+BoneNeeded -- No --> SpeechTest
+BoneTest --> SpeechTest
+SpeechTest[SpeechTest]
+SpeechTest --> WordRec[WordRec]
+WordRec --> Reliability{Reliability}
+Reliability -- No --> Reinstruct[Reinstruct]
+Reinstruct --> AirTest
+Reliability -- Yes --> TympanometryCheck{TympanometryCheck}
+TympanometryCheck -- Yes --> Tympanometry[Tympanometry]
+TympanometryCheck -- No --> CompileResults
+Tympanometry --> CompileResults
+CompileResults[CompileResults]
+CompileResults --> AudiogramDB
+end
+
+AudiogramDB --> Interpretation
+Interpretation[Interpretation]
+Interpretation --> HearingLoss{HearingLoss}
+HearingLoss -- No --> NormalCounsel[NormalCounsel]
+HearingLoss -- Yes --> DiscussOptions[DiscussOptions]
+
+NormalCounsel --> Document
+DiscussOptions --> Document
+Document[/Document/]
+Document --> EHR
+EHR --> End

@@ -1,0 +1,44 @@
+flowchart TD
+    A([Blood Donation Process Begins])
+    B[/Donor arrives at donation center/]
+    C[Registration]
+    D[/Provide identification and personal information/]
+    E[(Donor Database)]
+    F[Complete health questionnaire]
+    G{Eligibility Check}
+    H[Medical screening]
+    I[/Measure hemoglobin level and vital signs/]
+    J{Fit to Donate?}
+    K[[Prepare Donation Station]]
+    L[Collect blood unit]
+    M[(Blood Inventory)]
+    N[/Label and barcode blood bag/]
+    O[[Laboratory Testing]]
+    P{Test Results Acceptable?}
+    Q[Store blood for distribution]
+    R[Notify donor of deferral]
+    S([Donation Completed])
+    T([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -->|Store data| E
+    E --> F
+    F --> G
+    G -- Eligible --> H
+    G -- Not eligible --> R
+    H --> I
+    I --> J
+    J -- Yes --> K
+    J -- No --> R
+    K --> L
+    L --> N
+    N -->|Update inventory| M
+    M --> O
+    O --> P
+    P -- Approved --> Q
+    P -- Rejected --> R
+    Q --> S
+    R --> T
+    S --> T

@@ -1,0 +1,40 @@
+flowchart TD
+    Start(["Do you have a skill or hobby that can produce sellable items?"]) --> IdentifyItems["Items listed online"]
+    IdentifyItems --> CheckCondition{"Create and Sell Homemade Products"}
+    CheckCondition --> |"No"| ChooseSalesVenue["Are homemade products ready for sale?"]
+    CheckCondition --> |"Yes"| EndNoSaleableItems(["Is consignment an option?"])
+    
+    ChooseSalesVenue --> GarageSaleAvailable{"Arrange sales and delivery"}
+    GarageSaleAvailable --> |"No"| SecuredGarageSaleSpace[/"Advertise the products"/]
+    GarageSaleAvailable --> |"Yes"| ConsignmentOption{"Develop a product plan"}
+    
+    ConsignmentOption --> |"No"| ItemsInConsignment[/"Are the items in sellable condition?"/]
+    ConsignmentOption --> |"Yes"| SellingOnlineFeasible{"Secured space at the garage sale"}
+    SellingOnlineFeasible --> |"No"| ItemsListedOnline[/"End"/]
+    SellingOnlineFeasible --> |"Yes"| EndNoSalesVenue(["Is consignment an option?"])
+
+    SecuredGarageSaleSpace --> CreateSellProducts["Market and Sell Homemade Products"]
+    ItemsInConsignment --> CreateSellProducts
+    ItemsListedOnline --> CreateSellProducts
+    
+    CreateSellProducts --> HaveSellableSkill{"Customers informed about the products"}
+    HaveSellableSkill --> |"No"| DevelopProductPlan["Identify potential customers"]
+    HaveSellableSkill --> |"Yes"| EndNoSellableSkill(["Is consignment an option?"])
+    
+    DevelopProductPlan --> DetermineSkills[/"Identify Potential Items for Sale"/]
+    DetermineSkills --> ChooseItemsToMake[/"Determine which skills can be monetized"/]
+    ChooseItemsToMake --> MarketDemand{"Choose specific items to make"}
+    MarketDemand --> |"No"| ProductsReadyForSale[/"Start"/]
+    MarketDemand --> |"Yes"| EndNoMarketDemand(["Is consignment an option?"])
+    
+    ProductsReadyForSale --> MarketSellHomemade["Homemade products ready for sale"]
+    MarketSellHomemade --> HomemadeProductsReady{"Is there a garage sale opportunity available?"}
+    HomemadeProductsReady --> |"No"| MarketToCustomers["Choose a Sales Venue"]
+    HomemadeProductsReady --> |"Yes"| EndNoReadyProducts(["Is consignment an option?"])
+    
+    MarketToCustomers --> IdentifyCustomers[/"Is selling online feasible?"/]
+    IdentifyCustomers --> AdvertiseProducts["Items placed in consignment"]
+    AdvertiseProducts --> InformedCustomers[/"Products sold and delivered"/]
+    InformedCustomers --> ArrangeSalesDelivery["Market to potential customers"]
+    ArrangeSalesDelivery --> ProductsSoldDelivered[/"Is there a market for these products?"/]
+    ProductsSoldDelivered --> EndSuccess(["Is consignment an option?"])

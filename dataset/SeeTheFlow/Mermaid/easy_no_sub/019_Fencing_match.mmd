@@ -1,0 +1,46 @@
+flowchart TD
+    A([Fencing Match Begins])
+    B([ ])
+    C[/Register fencers and verify equipment/]
+    D[Initialize scoring apparatus]
+    E[(Athlete Database)]
+    F{Are both fencers compliant?}
+    G[Resolve equipment or uniform issues]
+    H[Referee calls athletes to en garde position]
+    I{Ready to start bout?}
+    J[Start timer and allow engagement]
+    K[Exchange of attacks and defenses]
+    L{Valid touch detected?}
+    M[Update score display]
+    N[(Score Database)]
+    O{Reached target score or time expired?}
+    P[[Video Review Procedure]]
+    Q{Is there a challenge from a fencer?}
+    R[Announce bout result]
+    S[/Record final score and statistics/]
+    T([Fencing Match Ends])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    F -- Yes --> H
+    G --> H
+    H --> I
+    I -- Yes --> J
+    I -- No --> H
+    J --> K
+    K --> L
+    L -- Yes --> M
+    L -- No --> K
+    M --> N
+    N --> Q
+    Q -- Challenge --> P
+    Q -- No Challenge --> O
+    P --> O
+    O -- No --> J
+    O -- Yes --> R
+    R --> S
+    S --> T

@@ -1,0 +1,97 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Applicant arrives at immigration office])
+ApplicationDB[(Application Records Database)]
+SecurityDB[(National Security Database)]
+ArchiveDB[(Archived Case Files)]
+ExitApproved([Visa or residency approved])
+ExitDenied([Application refused])
+EmptyEnd([ ])
+
+Start --> CheckIn
+
+%% المرحلة 1: التحضير قبل المقابلة
+subgraph Pre-Interview Preparation
+    CheckIn[Reception verifies appointment]
+    TicketIssue[/Issue queue number/]
+    WaitArea[Applicant waits in designated area]
+    CallApplicant[/Call applicant to counter/]
+    IdentityCheck[Officer verifies identity documents]
+    CaptureBiometrics[[Capture biometrics]]
+    BiometricsData[/Fingerprint and photo data/]
+    CompletenessCheck{Are required documents complete?}
+    RequestMissing[Request missing documents]
+    RescheduleInterview[Reschedule interview]
+    CreateCaseFile[Open digital case file]
+end
+
+CheckIn --> TicketIssue
+TicketIssue --> WaitArea
+WaitArea --> CallApplicant
+CallApplicant --> IdentityCheck
+IdentityCheck --> CaptureBiometrics
+CaptureBiometrics --> BiometricsData
+BiometricsData --> CompletenessCheck
+CompletenessCheck -- No --> RequestMissing
+RequestMissing --> RescheduleInterview
+RescheduleInterview --> EmptyEnd
+CompletenessCheck -- Yes --> CreateCaseFile
+CreateCaseFile --> ApplicationDB
+
+%% المرحلة 2: جلسة المقابلة
+subgraph Interview Session
+    AssignOfficer[Assign interviewing officer]
+    ReviewApplication[[Review submitted application]]
+    OpenQuestions[Ask background questions]
+    TravelHistory[/Collect travel history details/]
+    PurposeAssessment{Is purpose of stay credible?}
+    FinancialReview[Evaluate financial evidence]
+    FundsProof[/Proof of funds documents/]
+    SecurityQuestions[Conduct security-related questioning]
+    RecordResponses[/Record responses in system/]
+    CredibilityCheck{Are answers consistent?}
+    EscalateSupervisor[[Refer case to supervisor]]
+end
+
+ApplicationDB --> AssignOfficer
+AssignOfficer --> ReviewApplication
+ReviewApplication --> OpenQuestions
+OpenQuestions --> TravelHistory
+TravelHistory --> PurposeAssessment
+PurposeAssessment -- No --> CredibilityCheck
+PurposeAssessment -- Yes --> FinancialReview
+FinancialReview --> FundsProof
+FundsProof --> SecurityQuestions
+SecurityQuestions --> RecordResponses
+RecordResponses --> CredibilityCheck
+CredibilityCheck -- Inconsistent --> EscalateSupervisor
+CredibilityCheck -- Consistent --> PostReviewStart
+
+%% المرحلة 3: المراجعة بعد المقابلة
+subgraph Post-Interview Review
+    PostReviewStart[Begin post-interview evaluation]
+    SecurityCheck[[Run security screening]]
+    BackgroundResult[/Background check result/]
+    RiskAssessment{Any security concerns detected?}
+    ApproveCase[Approve application]
+    RefuseCase[Refuse application]
+    UpdateSystem[/Update case management system/]
+    NotifyApplicant[/Send decision notification/]
+end
+
+EscalateSupervisor --> PostReviewStart
+PostReviewStart --> SecurityCheck
+SecurityCheck --> SecurityDB
+SecurityDB --> BackgroundResult
+BackgroundResult --> RiskAssessment
+RiskAssessment -- Yes --> RefuseCase
+RiskAssessment -- No --> ApproveCase
+ApproveCase --> UpdateSystem
+RefuseCase --> UpdateSystem
+UpdateSystem --> ArchiveDB
+ArchiveDB --> NotifyApplicant
+NotifyApplicant -- Approved --> ExitApproved
+NotifyApplicant -- Refused --> ExitDenied
+ExitApproved --> EmptyEnd
+ExitDenied --> EmptyEnd

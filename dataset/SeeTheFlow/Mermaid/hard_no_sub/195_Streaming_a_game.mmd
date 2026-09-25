@@ -1,0 +1,97 @@
+flowchart TD
+A([Start Streaming Session])
+B[Launch streaming software]
+C[/Capture video input/]
+D[/Capture audio input/]
+E[Select game source]
+F{Is the game running?}
+G[Open the game application]
+H[Verify scene configuration]
+I[[Load saved streaming profile]] 
+J[Adjust resolution and bitrate settings]
+K{Is internet connection stable?}
+L[Run bandwidth test]
+M[(Stream Settings Database)]
+N[Apply optimal encoder settings]
+O{Using hardware encoder?}
+P[Enable hardware acceleration]
+Q[Use software encoding]
+R[Compose overlays and alerts]
+S[[Initialize chat integration module]]
+T[/Retrieve stream key/]
+U[(Platform Credentials DB)]
+V[Authenticate with streaming platform]
+W{Authentication successful?}
+X[Display authentication error]
+Y[Connect to streaming server]
+Z{Server connection stable?}
+AA[Switch to backup ingest server]
+AB[Start broadcasting live gameplay]
+AC([ ])
+AD[/Monitor CPU and GPU usage/]
+AE{Performance within limits?}
+AF[Lower bitrate dynamically]
+AG[Notify viewers of quality adjustment]
+AH[/Track live chat messages/]
+AI[Engage with audience verbally]
+AJ{Stream interruption detected?}
+AK[Attempt automatic reconnection]
+AL{Reconnection successful?}
+AM[Notify viewers about interruption]
+AN[Resume live broadcast]
+AO[Save stream recording locally]
+AP[(Archived Streams Storage)]
+AQ[Stop streaming session]
+AR([End Streaming Session])
+
+A --> B
+B --> C
+B --> D
+C --> E
+E --> F
+F -- No --> G
+F -- Yes --> H
+G --> H
+H --> I
+I --> J
+J --> K
+K -- No --> L
+K -- Yes --> N
+L --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+P --> R
+Q --> R
+R --> S
+S --> T
+T --> V
+T --> U
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> Y
+X --> T
+Y --> Z
+Z -- No --> AA
+Z -- Yes --> AB
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AF
+AE -- Yes --> AH
+AF --> AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AO
+AK --> AL
+AL -- Yes --> AN
+AL -- No --> AM
+AN --> AO
+AM --> AO
+AO --> AP
+AO --> AQ
+AQ --> AR

@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive([Archive])
+CentralDB[(CentralDB)]
+
+Start --> Setup
+
+subgraph Pre-Voting Preparation
+    Setup[Setup]
+    StaffBrief[StaffBrief]
+    VerifySupplies{VerifySupplies}
+    RequestSupport[/RequestSupport/]
+    ReadyToOpen[ReadyToOpen]
+
+    Setup --> StaffBrief
+    StaffBrief --> VerifySupplies
+    VerifySupplies -- No --> RequestSupport
+    RequestSupport --> ReadyToOpen
+    VerifySupplies -- Yes --> ReadyToOpen
+end
+
+ReadyToOpen --> OpenDoors[OpenDoors]
+
+subgraph Voter Processing
+    CheckIn[/CheckIn/]
+    ValidateID{ValidateID}
+    AccessRegistry[(AccessRegistry)]
+    IssueBallot[IssueBallot]
+    DenyBallot[DenyBallot]
+    LogIssue[[LogIssue]]
+
+    OpenDoors --> CheckIn
+    CheckIn --> ValidateID
+    ValidateID -- Verify --> AccessRegistry
+    AccessRegistry --> ValidateID
+    ValidateID -- Approved --> IssueBallot
+    ValidateID -- Rejected --> DenyBallot
+    DenyBallot --> LogIssue
+end
+
+subgraph Voting and Collection
+    MarkBallot[MarkBallot]
+    Assistance{Assistance}
+    ProvideAssistance[[ProvideAssistance]]
+    SubmitBallot[/SubmitBallot/]
+    ConfirmSubmission[ConfirmSubmission]
+
+    IssueBallot --> MarkBallot
+    MarkBallot --> Assistance
+    Assistance -- Yes --> ProvideAssistance
+    ProvideAssistance --> SubmitBallot
+    Assistance -- No --> SubmitBallot
+    SubmitBallot --> ConfirmSubmission
+end
+
+ConfirmSubmission --> CheckIn
+
+OpenDoors -->|e| CloseAccess[CloseAccess]
+CloseAccess --> CountBallots[CountBallots]
+CountBallots --> ReportResults[/ReportResults/]
+ReportResults -->|e| CentralDB
+CentralDB --> End
+End --> Archive

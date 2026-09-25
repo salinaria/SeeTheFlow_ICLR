@@ -1,0 +1,106 @@
+flowchart TD
+    A([Code change ready for review])
+    B[Developer pushes branch to repository]
+    C[/Pull request created/]
+    D[Notify reviewers]
+    E{Is target branch correct?}
+    F[Correct target branch]
+    G[Assign reviewers]
+    H{Are reviewers available?}
+    I[Select alternate reviewers]
+    J[/Review checklist loaded/]
+    K[[Automated CI pipeline]]
+    L{Did build succeed?}
+    M[Fix build errors]
+    N[(CI Results Database)]
+    O[Run static analysis]
+    P{Critical issues found?}
+    Q[Resolve critical issues]
+    R[Conduct manual code review]
+    S{Code follows standards?}
+    T[Request style corrections]
+    U{Logic defects identified?}
+    V[Request logic changes]
+    W{Security concerns detected?}
+    X[[Security review process]]
+    Y{Performance impact acceptable?}
+    Z[Recommend performance improvements]
+    AA{Tests included?}
+    AB[Request unit tests]
+    AC[/Reviewer comments documented/]
+    AD{Major rework required?}
+    AE[Developer updates code]
+    AF[/Updated commit pushed/]
+    AG{All discussions resolved?}
+    AH[Approve pull request]
+    AI{More approvals needed?}
+    AJ[Request additional approval]
+    AK[(Approval Log Database)]
+    AL[Merge to target branch]
+    AM[[Post-merge validation]]
+    AN{Deployment pipeline green?}
+    AO[Rollback merge]
+    AP([Code review completed])
+    AQ([ ])
+    AR([ ])
+    AS[Close pull request]
+    AT[/Notification sent to stakeholders/]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> G
+    E -- Yes --> G
+    G --> H
+    H -- No --> I
+    I --> G
+    H -- Yes --> J
+    J --> K
+    K --> L
+    L -- No --> M
+    M --> AF
+    AF --> K
+    L -- Yes --> N
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    Q --> AF
+    P -- No --> R
+    R --> S
+    S -- No --> T
+    T --> AC
+    S -- Yes --> U
+    U -- Yes --> V
+    V --> AC
+    U -- No --> W
+    W -- Yes --> X
+    X --> AC
+    W -- No --> Y
+    Y -- No --> Z
+    Z --> AC
+    Y -- Yes --> AA
+    AA -- No --> AB
+    AB --> AC
+    AA -- Yes --> AC
+    AC --> AD
+    AD -- Yes --> AE
+    AE --> AF
+    AF --> AG
+    AD -- No --> AG
+    AG -- No --> AE
+    AG -- Yes --> AH
+    AH --> AK
+    AK --> AI
+    AI -- Yes --> AJ
+    AJ --> G
+    AI -- No --> AL
+    AL --> AM
+    AM --> AN
+    AN -- No --> AO
+    AO --> AQ
+    AN -- Yes --> AS
+    AS --> AT
+    AT --> AP
+    AP --> AR

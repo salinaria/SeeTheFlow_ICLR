@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B[/"INPUT the number to check for Armstrong Number (`num`)."/]
+    B --> C["PROCESS: Initialize `nums` to hold the original value of `num`."]
+    C --> D["PROCESS: Initialize `order` to 0."]
+    D --> E{"WHILE `num` is not equal to 0"}
+    E -->|"Yes"| F["PROCESS: Increment `order` by 1."]
+    F --> G["PROCESS: Divide `num` by 10."]
+    G --> E
+    E -->|"No"| H["PROCESS: Reset `num` to the value stored in `nums`."]
+    H --> I["PROCESS: Initialize `sum` to 0."]
+    I --> J{"WHILE `num` is not equal to 0"}
+    J -->|"Yes"| K["PROCESS: Calculate `digit` and `sum`."]
+    K --> L["PROCESS: Divide `num` by 10."]
+    L --> J
+    J -->|"No"| M{"IF `sum` is equal to `nums`"}
+    M -->|"Yes"| N[/"OUTPUT: 'Armstrong Number'."/]
+    M -->|"No"| O[/"OUTPUT: 'Not an Armstrong Number'."/]
+    N --> P(["End"])
+    O --> P

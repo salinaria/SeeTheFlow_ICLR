@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+SupportDB[(SupportDB)]
+ReflectionLog[(ReflectionLog)]
+
+Start --> PrepCheck
+Start -- Triggered by ongoing conflict --> ReflectionLog
+
+subgraph Preparation Phase
+PrepCheck{PrepCheck}
+SelfReflect[SelfReflect]
+JournalFeelings[/JournalFeelings/]
+SeekCounsel[[SeekCounsel]]
+ChooseSetting[ChooseSetting]
+ScheduleTalk[/ScheduleTalk/]
+EmotionalReady{EmotionalReady}
+Grounding[Grounding]
+PrepComplete([PrepComplete])
+end
+
+PrepCheck -- No --> SelfReflect
+SelfReflect --> JournalFeelings
+JournalFeelings --> SeekCounsel
+SeekCounsel --> PrepCheck
+PrepCheck -- Yes --> EmotionalReady
+EmotionalReady -- No --> Grounding
+Grounding --> EmotionalReady
+EmotionalReady -- Yes --> ChooseSetting
+ChooseSetting --> ScheduleTalk
+ScheduleTalk --> PrepComplete
+
+PrepComplete --> Pause
+Pause --> OpenConversation
+
+subgraph Conversation Phase
+OpenConversation[OpenConversation]
+ExpressDecision[ExpressDecision]
+UseITone[/UseITone/]
+PartnerReaction{PartnerReaction}
+CalmResponse[CalmResponse]
+AngerResponse[AngerResponse]
+BargainingResponse[BargainingResponse]
+SafetyRisk{SafetyRisk}
+Deescalate[Deescalate]
+ConfirmFinal[ConfirmFinal]
+DiscussLogistics[DiscussLogistics]
+end
+
+OpenConversation --> ExpressDecision
+ExpressDecision --> UseITone
+UseITone --> PartnerReaction
+
+PartnerReaction -- Calm or sad --> CalmResponse
+PartnerReaction -- Angry --> AngerResponse
+PartnerReaction -- Bargaining --> BargainingResponse
+
+CalmResponse --> ConfirmFinal
+AngerResponse --> SafetyRisk
+BargainingResponse --> ConfirmFinal
+
+SafetyRisk -- Yes --> Deescalate
+SafetyRisk -- No --> ConfirmFinal
+Deescalate --> ConfirmFinal
+
+ConfirmFinal --> DiscussLogistics
+
+subgraph Closure Phase
+SetBoundaries[SetBoundaries]
+NoContactPlan[/NoContactPlan/]
+CollectItems[CollectItems]
+InformOthers[InformOthers]
+SelfCare[[SelfCare]]
+EmotionalAftermath{EmotionalAftermath}
+AccessSupport[AccessSupport]
+PersonalGrowth[PersonalGrowth]
+ClosureComplete([ClosureComplete])
+end
+
+DiscussLogistics --> SetBoundaries
+SetBoundaries --> NoContactPlan
+NoContactPlan --> CollectItems
+CollectItems --> InformOthers
+InformOthers --> SelfCare
+SelfCare --> EmotionalAftermath
+
+EmotionalAftermath -- Yes --> AccessSupport
+EmotionalAftermath -- No --> PersonalGrowth
+AccessSupport --> SupportDB
+SupportDB --> PersonalGrowth
+PersonalGrowth --> ClosureComplete
+
+ClosureComplete --> ReflectionLog
+ReflectionLog --> End

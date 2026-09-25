@@ -1,0 +1,43 @@
+flowchart TD
+
+A([Start Demo])
+B[Welcome customer and introduce store concept]
+C[/Capture customer requirements/]
+D{Needs identified?}
+E[Product Overview]
+F[Recommend suitable devices]
+G[/Display product specifications/]
+H{Product in stock?}
+I[[Check Inventory System]]
+J[(Inventory Database)]
+K[Offer alternative or preorder option]
+L[Hands-on demonstration]
+M[/Collect customer feedback/]
+N{Purchase decision?}
+O[Process Payment]
+P[(Sales Records Database)]
+Q[Generate receipt and warranty details]
+R([End Demo])
+S([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> B
+E --> F
+F --> G
+G --> H
+H -- Yes --> L
+H -- No --> I
+I --> J
+J --> K
+K --> M
+L --> M
+M --> N
+N -- Confirm --> O
+N -- Decline --> S
+O --> P
+P --> Q
+Q -- Completed --> R
+S --> R

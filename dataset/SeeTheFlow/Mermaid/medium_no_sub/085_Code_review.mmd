@@ -1,0 +1,80 @@
+flowchart TD
+    A([Code review request received]) 
+    B[Author pushes changes to repository]
+    C[/Pull request details submitted/]
+    D{Is the branch up to date?}
+    E[Merge latest target branch]
+    F[Proceed with current branch]
+    G[[Automated CI pipeline]]
+    H[/Build and test results/]
+    I{Did automated checks pass?}
+    J[Fix build or test failures]
+    K[(Version Control System)]
+    L[Assign reviewers]
+    M[/Notification sent to reviewers/]
+    N{Reviewer available?}
+    O[Select alternate reviewer]
+    P[Reviewer examines code changes]
+    Q[Check coding standards compliance]
+    R{Meets coding standards?}
+    S[Request refactoring]
+    T[Assess logic and architecture]
+    U{Design concerns identified?}
+    V[Document design feedback]
+    W[Evaluate test coverage]
+    X{Sufficient test coverage?}
+    Y[Request additional tests]
+    Z[[Security scan process]]
+    AA{Security issues found?}
+    AB[Log security findings]
+    AC[(Review comments database)]
+    AD[/Consolidated feedback report/]
+    AE{Author addressed feedback?}
+    AF[Update pull request with revisions]
+    AG([Approve and merge changes])
+    AH([Close review without merge])
+    AI([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    D -- Yes --> F
+    E --> G
+    F --> G
+    G --> H
+    H --> I
+    I -- No --> J
+    J --> K
+    K --> AF
+    AF --> G
+    I -- Yes --> L
+    L --> M
+    M --> N
+    N -- No --> O
+    N -- Yes --> P
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    R -- Yes --> T
+    S --> AC
+    T --> U
+    U -- Yes --> V
+    U -- No --> W
+    V --> AC
+    W --> X
+    X -- No --> Y
+    X -- Yes --> Z
+    Y --> AC
+    Z --> AA
+    AA -- Yes --> AB
+    AA -- No --> AD
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE -- No --> AF
+    AE -- Yes --> AG
+    AG --> AI
+    J -- Review canceled --> AH
+    AH --> AI

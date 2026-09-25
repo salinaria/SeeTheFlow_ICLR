@@ -1,0 +1,121 @@
+flowchart TD
+
+START([START])
+END([END])
+TRANS1([TRANS1])
+TRANS2([TRANS2])
+DB1[(DB1)]
+DB2[(DB2)]
+
+START --> TRANS1
+TRANS1 --> A1
+
+subgraph Preparation Phase
+A1[A1]
+A2[A2]
+A3[/A3/]
+A4[A4]
+A5{A5}
+A6[A6]
+A7[A7]
+A8[[A8]]
+A9[A9]
+A10[/A10/]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A7
+A7 --> A5
+A5 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+end
+
+A10 --> TRANS2
+TRANS2 --> B1
+
+subgraph Setup and Soundcheck
+B1[B1]
+B2[B2]
+B3[B3]
+B4[B4]
+B5{B5}
+B6[B6]
+B7[B7]
+B8[[B8]]
+B9[/B9/]
+B10[B10]
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No --> B6
+B6 --> B7
+B7 --> B4
+B5 -- Yes --> B8
+B8 --> B9
+B9 --> B10
+end
+
+B10 --> DB2
+DB2 --> C1
+
+subgraph Practice and Refinement
+C1[C1]
+C2[C2]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[[C6]]
+C7[C7]
+C8[C8]
+C9{C9}
+C10[C10]
+C11[/C11/]
+C12[C12]
+C13{C13}
+C14[C14]
+C15[C15]
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- No --> C7
+C9 -- Yes --> C10
+C3 -- No --> C10
+C10 --> C11
+C11 --> DB1
+DB1 --> C12
+C12 --> C13
+C13 -- No --> C14
+C14 --> C10
+C13 -- Yes --> C15
+end
+
+C15 --> D1
+D1[D1]
+D2[/D2/]
+D3[D3]
+D4[D4]
+D5{D5}
+D6[D6]
+D7[D7]
+
+C15 --> D1
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- No --> D4
+D5 -- Yes --> D6
+D6 --> D7
+D7 --> END

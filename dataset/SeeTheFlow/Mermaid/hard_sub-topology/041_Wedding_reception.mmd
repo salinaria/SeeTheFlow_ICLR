@@ -1,0 +1,114 @@
+flowchart TD
+
+Start([Start])
+End([End])
+
+GuestList[(GuestList)]
+BudgetDB[(BudgetDB)]
+GiftDB[(GiftDB)]
+
+InvitationSent[/InvitationSent/]
+RSVPCollected[/RSVPCollected/]
+SeatingChart[/SeatingChart/]
+
+Transition1([Transition1])
+Transition2([Transition2])
+
+Start --> InvitationSent
+InvitationSent -- Responses received --> RSVPCollected
+RSVPCollected --> GuestList
+GuestList --> SeatingChart
+SeatingChart --> Transition1
+
+subgraph Pre-Reception Coordination
+    VenueConfirm[VenueConfirm]
+    VendorArrivals[VendorArrivals]
+    DecorSetup[DecorSetup]
+    CateringPrep[CateringPrep]
+    AVSetup[AVSetup]
+    PhotoSetup[PhotoSetup]
+    GiftTable[GiftTable]
+    BarSetup[BarSetup]
+    StaffBrief[StaffBrief]
+    FinalInspection{FinalInspection}
+end
+
+Transition1 --> VenueConfirm
+VenueConfirm --> VendorArrivals
+VendorArrivals --> DecorSetup
+DecorSetup --> CateringPrep
+CateringPrep --> AVSetup
+AVSetup --> PhotoSetup
+PhotoSetup --> GiftTable
+GiftTable --> BarSetup
+BarSetup --> StaffBrief
+StaffBrief --> FinalInspection
+FinalInspection -- No --> DecorSetup
+FinalInspection -- Yes --> Transition2
+
+subgraph Guest Arrival & Welcome
+    GuestArrival[GuestArrival]
+    WelcomeDrinks[WelcomeDrinks]
+    GuestBook[/GuestBook/]
+    UshersGuide[UshersGuide]
+    SeatingIssue{SeatingIssue}
+    ResolveSeating[[ResolveSeating]]
+    PreDinnerMusic[PreDinnerMusic]
+end
+
+Transition2 --> GuestArrival
+GuestArrival --> WelcomeDrinks
+WelcomeDrinks --> GuestBook
+GuestBook --> UshersGuide
+UshersGuide --> SeatingIssue
+SeatingIssue -- Yes --> ResolveSeating
+ResolveSeating --> UshersGuide
+SeatingIssue -- No --> PreDinnerMusic
+
+subgraph Main Program
+    CoupleEntrance[CoupleEntrance]
+    FirstDance[FirstDance]
+    WelcomeSpeech[WelcomeSpeech]
+    DinnerService[DinnerService]
+    Toasts[Toasts]
+    CakeCutting[CakeCutting]
+    OpenDance[OpenDance]
+    BouquetToss[BouquetToss]
+    SpecialPerformance{SpecialPerformance}
+    Performance[[Performance]]
+end
+
+PreDinnerMusic --> CoupleEntrance
+CoupleEntrance --> FirstDance
+FirstDance --> WelcomeSpeech
+WelcomeSpeech --> DinnerService
+DinnerService --> Toasts
+Toasts --> CakeCutting
+CakeCutting --> SpecialPerformance
+SpecialPerformance -- Yes --> Performance
+Performance --> OpenDance
+SpecialPerformance -- No --> OpenDance
+OpenDance --> BouquetToss
+
+subgraph Operations & Monitoring
+    BudgetCheck[BudgetCheck]
+    UpdateBudget[/UpdateBudget/]
+    IncidentCheck{IncidentCheck}
+    ResolveIncident[[ResolveIncident]]
+    VendorPayment[VendorPayment]
+    RecordGifts[/RecordGifts/]
+end
+
+BouquetToss --> BudgetCheck
+BudgetCheck --> UpdateBudget
+UpdateBudget --> BudgetDB
+BudgetCheck --> IncidentCheck
+IncidentCheck -- Yes --> ResolveIncident
+ResolveIncident --> OpenDance
+IncidentCheck -- No --> VendorPayment
+VendorPayment --> BudgetDB
+BouquetToss --> RecordGifts
+RecordGifts --> GiftDB
+
+OpenDance --> VendorPayment
+VendorPayment --> End

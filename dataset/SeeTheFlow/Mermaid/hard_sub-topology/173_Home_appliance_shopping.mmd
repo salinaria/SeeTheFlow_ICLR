@@ -1,0 +1,118 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+CustomerDB[(CustomerDB)]
+ProductDB[(ProductDB)]
+PaymentGateway[(PaymentGateway)]
+WarrantyDB[(WarrantyDB)]
+
+Start --> NeedIdentify
+NeedIdentify[NeedIdentify]
+
+NeedIdentify -->|e| BudgetCheck
+NeedIdentify -->|e| BudgetCheck
+NeedIdentify -->|e| BudgetCheck
+
+subgraph Planning and Research
+BudgetCheck[BudgetCheck]
+ResearchOnline[ResearchOnline]
+VisitStore[VisitStore]
+CompareModels[CompareModels]
+EnergyRatingCheck[EnergyRatingCheck]
+FeatureMatch{FeatureMatch}
+Shortlist[Shortlist]
+ReadReviews[/ReadReviews/]
+AskAdvice[AskAdvice]
+AvailabilityCheck[/AvailabilityCheck/]
+StockDecision{StockDecision}
+end
+
+BudgetCheck --> ResearchOnline
+BudgetCheck --> VisitStore
+ResearchOnline --> CompareModels
+VisitStore --> CompareModels
+CompareModels --> EnergyRatingCheck
+EnergyRatingCheck --> FeatureMatch
+FeatureMatch -->|e| Shortlist
+FeatureMatch -->|e| CompareModels
+Shortlist --> ReadReviews
+ReadReviews --> AskAdvice
+AskAdvice --> AvailabilityCheck
+AvailabilityCheck --> StockDecision
+StockDecision -->|e| PricingPhase
+StockDecision -->|e| ResearchOnline
+
+subgraph Pricing and Evaluation
+PricingPhase[PricingPhase]
+DiscountCheck{DiscountCheck}
+ApplyCoupon[ApplyCoupon]
+PriceMatchRequest[PriceMatchRequest]
+FinancingOption{FinancingOption}
+CalculateInstallment[CalculateInstallment]
+TotalCostReview[TotalCostReview]
+AddAccessories[AddAccessories]
+ProtectionPlan[[ProtectionPlan]]
+DecisionBuy{DecisionBuy}
+end
+
+PricingPhase --> DiscountCheck
+DiscountCheck -->|e| ApplyCoupon
+DiscountCheck -->|e| PriceMatchRequest
+ApplyCoupon --> TotalCostReview
+PriceMatchRequest --> TotalCostReview
+TotalCostReview --> FinancingOption
+FinancingOption -->|e| CalculateInstallment
+FinancingOption -->|e| AddAccessories
+CalculateInstallment --> AddAccessories
+AddAccessories --> ProtectionPlan
+ProtectionPlan --> DecisionBuy
+DecisionBuy -->|e| ResearchOnline
+DecisionBuy -->|e| CheckoutStart
+
+subgraph Checkout and Fulfillment
+CheckoutStart[CheckoutStart]
+LoginAccount{LoginAccount}
+CreateAccount[CreateAccount]
+RetrieveCustomer[/RetrieveCustomer/]
+EnterShipping[/EnterShipping/]
+SelectDelivery[SelectDelivery]
+InstallService{InstallService}
+ScheduleInstall[ScheduleInstall]
+ReviewOrder[ReviewOrder]
+ConfirmOrder{ConfirmOrder}
+ProcessPayment[[ProcessPayment]]
+PaymentStatus{PaymentStatus}
+GenerateInvoice[/GenerateInvoice/]
+ArrangeDelivery[ArrangeDelivery]
+DeliveryComplete([DeliveryComplete])
+RegisterWarranty[[RegisterWarranty]]
+end
+
+CheckoutStart --> LoginAccount
+LoginAccount -->|e| RetrieveCustomer
+LoginAccount -->|e| CreateAccount
+CreateAccount --> CustomerDB
+RetrieveCustomer --> EnterShipping
+EnterShipping --> SelectDelivery
+SelectDelivery --> InstallService
+InstallService -->|e| ScheduleInstall
+InstallService -->|e| ReviewOrder
+ScheduleInstall --> ReviewOrder
+ReviewOrder --> ConfirmOrder
+ConfirmOrder -->|e| CheckoutStart
+ConfirmOrder -->|e| ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentStatus
+PaymentStatus -->|e| GenerateInvoice
+PaymentStatus -->|e| ProcessPayment
+GenerateInvoice --> ArrangeDelivery
+ArrangeDelivery --> DeliveryComplete
+DeliveryComplete --> RegisterWarranty
+RegisterWarranty --> WarrantyDB
+RegisterWarranty --> End
+
+ResearchOnline --> ProductDB
+CompareModels --> ProductDB
+CreateAccount --> CustomerDB

@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Session Start])
+End([Session Closed])
+Transition([ ])
+CourseDB[(Course Database)]
+SessionLogDB[(Session Logs Database)]
+
+Start --> LoginPage
+LoginPage --> AuthCheck
+
+LoginPage[/Enter credentials and access link/]
+AuthCheck{Are credentials valid?}
+
+AuthCheck -- No --> AuthError
+AuthCheck -- Yes --> LoadDashboard
+
+AuthError[Display authentication error message]
+AuthError --> End
+
+subgraph Pre-Session Preparation
+LoadDashboard[Open student dashboard]
+SelectCourse[Select scheduled course]
+VerifyEnrollment{Enrollment confirmed?}
+EnrollmentError[Show enrollment issue notice]
+LoadMaterials[[Fetch course materials]]
+PrepareInterface[Initialize video and audio settings]
+EndPrep([ ])
+end
+
+LoadDashboard --> SelectCourse
+SelectCourse --> VerifyEnrollment
+VerifyEnrollment -- No --> EnrollmentError
+EnrollmentError --> End
+VerifyEnrollment -- Yes --> LoadMaterials
+LoadMaterials --> PrepareInterface
+PrepareInterface --> EndPrep
+
+EndPrep --> JoinSession
+
+subgraph Live Session Activities
+JoinSession[Join live session room]
+NotifyInstructor[/Notify instructor of participant entry/]
+StartStream[[Start video stream]]
+ConnectionCheck{Is connection stable?}
+Reconnect[Attempt reconnection process]
+EngageContent[Participate in lecture and discussion]
+SubmitQuestions[/Submit questions via chat/]
+RecordAttendance[[Log attendance record]]
+EndLive([ ])
+end
+
+JoinSession --> NotifyInstructor
+NotifyInstructor --> StartStream
+StartStream --> ConnectionCheck
+ConnectionCheck -- Unstable --> Reconnect
+Reconnect --> ConnectionCheck
+ConnectionCheck -- Stable --> EngageContent
+EngageContent --> SubmitQuestions
+SubmitQuestions --> RecordAttendance
+RecordAttendance --> EndLive
+
+EndLive --> Transition
+Transition --> SaveSession
+
+subgraph Post-Session Wrap-Up
+SaveSession[Save session progress]
+StoreLogs[[Persist logs to database]]
+CollectFeedback[/Complete feedback form/]
+IssueCertificate{Completion criteria met?}
+GenerateCertificate[[Generate digital certificate]]
+CloseSession[Close session interface]
+end
+
+SaveSession --> StoreLogs
+StoreLogs --> SessionLogDB
+SaveSession --> CourseDB
+StoreLogs --> CollectFeedback
+CollectFeedback --> IssueCertificate
+IssueCertificate -- Yes --> GenerateCertificate
+IssueCertificate -- No --> CloseSession
+GenerateCertificate --> CloseSession
+CloseSession --> End

@@ -1,0 +1,119 @@
+flowchart TD
+
+Start([Code change ready for review])
+Trigger[/Pull request created in repository/]
+Notify[Notify reviewers automatically]
+Repo[(Source Code Repository)]
+End([Review process completed])
+Abort([ ])
+Metrics[(Engineering Metrics Database)]
+
+Start --> Trigger
+Trigger --> Repo
+Trigger --> Notify
+Notify -- Notification sent --> ReviewerCheck
+Repo --> BranchCheck
+End --> Metrics
+
+subgraph Preparation Phase
+BranchCheck{Target branch correct?}
+FixBranch[Update target branch]
+TemplateCheck{Pull request template completed?}
+CompleteTemplate[Fill required sections]
+CITrigger[Trigger automated checks]
+CIStatus{All automated checks passing?}
+FixBuild[Fix build or test failures]
+ReadyReview[[Mark pull request ready for review]]
+ReviewerCheck{Reviewers assigned?}
+AssignReviewers[Assign appropriate reviewers]
+ContextReview[Review description and linked tickets]
+ScopeCheck{Scope appropriate?}
+ReduceScope[Split changes into smaller pull requests]
+end
+
+subgraph Detailed Review Phase
+CodeRead[Examine modified files carefully]
+StandardsCheck{Follows coding standards?}
+RequestStyleChanges[Request style improvements]
+LogicReview[Validate business logic correctness]
+BugRisk{Potential defects identified?}
+RaiseIssues[Document defects in comments]
+SecurityReview[Assess security implications]
+SecurityRisk{Security concerns found?}
+EscalateSecurity[Escalate to security specialist]
+PerformanceReview[Evaluate performance impact]
+PerfIssue{Performance degradation risk?}
+SuggestOptimization[Suggest optimization changes]
+TestCoverageReview[Review automated test coverage]
+TestsAdequate{Sufficient tests included?}
+RequestTests[Request additional test cases]
+Discussion[[Conduct clarification discussion]]
+end
+
+subgraph Resolution and Approval Phase
+AuthorUpdates[Author addresses review comments]
+RecheckChanges[Review updated commits]
+AllResolved{All comments resolved?}
+FurtherChanges[Request further adjustments]
+ApprovalDecision{Approve pull request?}
+ApprovePR[Approve changes]
+RejectPR[Reject pull request]
+MergePR[Merge into target branch]
+ClosePR[Close pull request without merge]
+PostMergeChecks[Run post-merge validation]
+end
+
+BranchCheck -- No --> FixBranch
+BranchCheck -- Yes --> TemplateCheck
+FixBranch --> TemplateCheck
+TemplateCheck -- No --> CompleteTemplate
+TemplateCheck -- Yes --> CITrigger
+CompleteTemplate --> CITrigger
+CITrigger --> CIStatus
+CIStatus -- Fail --> FixBuild
+CIStatus -- Pass --> ReviewerCheck
+FixBuild --> CITrigger
+ReviewerCheck -- No --> AssignReviewers
+ReviewerCheck -- Yes --> ContextReview
+AssignReviewers --> ContextReview
+ContextReview --> ScopeCheck
+ScopeCheck -- Too large --> ReduceScope
+ScopeCheck -- Acceptable --> ReadyReview
+ReduceScope --> ReadyReview
+ReadyReview --> CodeRead
+
+CodeRead --> StandardsCheck
+StandardsCheck -- No --> RequestStyleChanges
+StandardsCheck -- Yes --> LogicReview
+RequestStyleChanges --> AuthorUpdates
+LogicReview --> BugRisk
+BugRisk -- Yes --> RaiseIssues
+BugRisk -- No --> SecurityReview
+RaiseIssues --> AuthorUpdates
+SecurityReview --> SecurityRisk
+SecurityRisk -- Yes --> EscalateSecurity
+SecurityRisk -- No --> PerformanceReview
+EscalateSecurity --> Discussion
+Discussion --> AuthorUpdates
+PerformanceReview --> PerfIssue
+PerfIssue -- Yes --> SuggestOptimization
+PerfIssue -- No --> TestCoverageReview
+SuggestOptimization --> AuthorUpdates
+TestCoverageReview --> TestsAdequate
+TestsAdequate -- No --> RequestTests
+TestsAdequate -- Yes --> ApprovalDecision
+RequestTests --> AuthorUpdates
+
+AuthorUpdates --> RecheckChanges
+RecheckChanges --> AllResolved
+AllResolved -- No --> FurtherChanges
+AllResolved -- Yes --> ApprovalDecision
+FurtherChanges --> AuthorUpdates
+
+ApprovalDecision -- Approve --> ApprovePR
+ApprovalDecision -- Reject --> RejectPR
+ApprovePR --> MergePR
+RejectPR --> ClosePR
+MergePR --> PostMergeChecks
+PostMergeChecks --> End
+ClosePR --> End

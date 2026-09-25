@@ -1,0 +1,89 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Arrest Process Initiated])
+ENDPROC([Arrest Procedure Concluded])
+VOID([ ])
+WARRANTDB[(Warrant Database)]
+RECORDSYS[(Records Management System)]
+PROSDB[(Prosecution Database)]
+
+START --> TRIGGER
+VOID --> START
+
+%% Phase 1: Pre-Arrest Assessment
+subgraph Pre-Arrest Assessment
+    TRIGGER[Incident reported or officer observes violation]
+    VERIFY[Verify legal grounds]
+    PC{Probable cause established?}
+    CHECKWARRANT[/Check active warrant/]
+    WARRANTFOUND{Valid warrant located?}
+    IDENTIFY[Confirm suspect identity]
+    RISK[Assess threat level]
+    BACKUP{Backup required?}
+    CALLBACKUP[Request additional units]
+    PLAN[Plan safe approach]
+end
+
+TRIGGER --> VERIFY
+VERIFY --> PC
+PC -- No --> ENDPROC
+PC -- Yes --> CHECKWARRANT
+CHECKWARRANT --> WARRANTDB
+WARRANTDB -- Match found --> WARRANTFOUND
+WARRANTDB -- No match --> IDENTIFY
+WARRANTFOUND -- Yes --> IDENTIFY
+WARRANTFOUND -- No --> IDENTIFY
+IDENTIFY --> RISK
+RISK --> BACKUP
+BACKUP -- Yes --> CALLBACKUP
+BACKUP -- No --> PLAN
+CALLBACKUP --> PLAN
+
+%% Phase 2: Arrest Execution
+subgraph Arrest Execution
+    APPROACH[Approach suspect safely]
+    ANNOUNCE[Announce authority and intent]
+    COMPLY{Suspect complies?}
+    RESTRAIN[Apply restraints]
+    FORCE[[Use of force protocol]]
+    SEARCH[Conduct lawful search]
+    SEIZE[/Collect evidence/]
+    RIGHTS[Read legal rights]
+end
+
+PLAN --> APPROACH
+APPROACH --> ANNOUNCE
+ANNOUNCE --> COMPLY
+COMPLY -- Yes --> RESTRAIN
+COMPLY -- No --> FORCE
+FORCE --> RESTRAIN
+RESTRAIN --> SEARCH
+SEARCH --> SEIZE
+SEIZE --> RIGHTS
+
+%% Phase 3: Post-Arrest Processing
+subgraph Post-Arrest Processing
+    TRANSPORT[Transport to facility]
+    BOOKING[Perform booking procedure]
+    BIOMETRIC[/Capture fingerprints and photo/]
+    MEDICAL{Medical attention needed?}
+    PROVIDECARE[Arrange medical evaluation]
+    INVENTORY[Inventory personal property]
+    REPORT[Complete arrest report]
+    FILECASE[[Submit case file]]
+end
+
+RIGHTS --> TRANSPORT
+TRANSPORT --> BOOKING
+BOOKING --> BIOMETRIC
+BIOMETRIC --> MEDICAL
+MEDICAL -- Yes --> PROVIDECARE
+MEDICAL -- No --> INVENTORY
+PROVIDECARE --> INVENTORY
+INVENTORY --> REPORT
+REPORT --> RECORDSYS
+RECORDSYS --> FILECASE
+FILECASE --> PROSDB
+PROSDB -- Filed --> ENDPROC
+PROSDB -- Rejected --> VOID

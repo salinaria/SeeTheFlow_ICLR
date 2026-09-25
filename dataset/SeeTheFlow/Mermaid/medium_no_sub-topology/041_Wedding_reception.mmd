@@ -1,0 +1,66 @@
+flowchart TD
+    Start([Start])
+    GuestArrival[GuestArrival]
+    WelcomeDesk[WelcomeDesk]
+    GuestListDB[(GuestListDB)]
+    CheckRSVP{CheckRSVP}
+    RSVPConfirmed[RSVPConfirmed]
+    IssueBadge[IssueBadge]
+    DirectCocktail[DirectCocktail]
+    WaitArea[WaitArea]
+    CeremonyTransition([CeremonyTransition])
+    CeremonyStart[CeremonyStart]
+    Empty1([Empty1])
+    PhotoSession[PhotoSession]
+    MoveReceptionHall[MoveReceptionHall]
+    SeatingChart[/SeatingChart/]
+    AssignTable[AssignTable]
+    TableDB[(TableDB)]
+    GrandEntrance[GrandEntrance]
+    DinnerService[[DinnerService]]
+    DietaryCheck{DietaryCheck}
+    SpecialMeal[SpecialMeal]
+    StandardMeal[StandardMeal]
+    Toasts[Toasts]
+    Entertainment[[Entertainment]]
+    DanceFloor[DanceFloor]
+    CakeCutting[CakeCutting]
+    GiftCollection[/GiftCollection/]
+    GiftDB[(GiftDB)]
+    VendorCoord[[VendorCoord]]
+    PaymentProcess[PaymentProcess]
+    FeedbackForm[/FeedbackForm/]
+    End([End])
+
+    Start --> GuestArrival
+    GuestArrival --> WelcomeDesk
+    WelcomeDesk --> CheckRSVP
+    CheckRSVP -- Yes --> RSVPConfirmed
+    CheckRSVP -- No --> IssueBadge
+    RSVPConfirmed --> IssueBadge
+    IssueBadge --> DirectCocktail
+    DirectCocktail --> WaitArea
+    WaitArea --> CeremonyTransition
+    CeremonyTransition --> CeremonyStart
+    CeremonyStart --> Empty1
+    Empty1 --> PhotoSession
+    PhotoSession --> MoveReceptionHall
+    MoveReceptionHall --> SeatingChart
+    SeatingChart --> AssignTable
+    AssignTable --> TableDB
+    AssignTable --> GrandEntrance
+    GrandEntrance --> DinnerService
+    DinnerService --> DietaryCheck
+    DietaryCheck -- Yes --> SpecialMeal
+    DietaryCheck -- No --> StandardMeal
+    SpecialMeal --> Toasts
+    StandardMeal --> Toasts
+    Toasts --> Entertainment
+    Entertainment --> DanceFloor
+    DanceFloor --> CakeCutting
+    CakeCutting --> GiftCollection
+    GiftCollection --> GiftDB
+    GiftDB --> VendorCoord
+    VendorCoord --> PaymentProcess
+    PaymentProcess -- Completed --> FeedbackForm
+    FeedbackForm --> End

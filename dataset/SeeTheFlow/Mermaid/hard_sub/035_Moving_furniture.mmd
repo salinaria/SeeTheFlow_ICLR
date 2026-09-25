@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Move Requested])
+Trigger[/Customer submits moving request/]
+DB[(Client Records Database)]
+Transition1([ ])
+End([Move Completed Successfully])
+
+Start --> Trigger
+Trigger --> DB
+DB --> Transition1
+
+subgraph Planning and Assessment
+A1[Collect move details]
+A2[/Record inventory list/]
+A3{Is on-site survey required?}
+A4[Schedule on-site survey]
+A5[Conduct virtual assessment]
+A6[/Capture photos and measurements/]
+A7[Estimate volume and weight]
+A8{Are special items included?}
+A9[Flag fragile or high-value items]
+A10[[Generate cost estimate]]
+A11[/Send quotation to customer/]
+A12{Customer approves quote?}
+A13[Revise quotation]
+A14([ ])
+end
+
+Transition1 --> A1
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- Yes --> A9
+A8 -- No --> A10
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 -- No --> A13
+A13 --> A11
+A12 -- Yes --> A14
+
+subgraph Preparation and Packing
+B1[Confirm moving date]
+B2[/Issue service agreement/]
+B3{Deposit received?}
+B4[(Payment Records)]
+B5[Assign moving crew]
+B6[Reserve truck and equipment]
+B7[Prepare packing materials]
+B8[[Dispatch packing team]]
+B9[Pack non-essential items in advance]
+B10{All items packed?}
+B11[Label boxes by room]
+B12([ ])
+end
+
+A14 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B2
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 --> B10
+B10 -- No --> B9
+B10 -- Yes --> B11
+B11 --> B12
+
+subgraph Moving Day Operations
+C1([Crew Arrival])
+C2[Conduct pre-move walkthrough]
+C3{Any access restrictions?}
+C4[Arrange permits or elevator booking]
+C5[Protect floors and walls]
+C6[Load boxes into truck]
+C7[Secure furniture with straps]
+C8{Truck fully loaded?}
+C9[Transport to destination]
+C10{Traffic or delay encountered?}
+C11[Notify customer of delay]
+C12[Arrive at destination]
+C13[Unload items carefully]
+C14{Any visible damage?}
+C15[/Document damages/]
+C16[[Assemble furniture]]
+C17[Place items in designated rooms]
+C18([ ])
+end
+
+B12 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- No --> C6
+C8 -- Yes --> C9
+C9 --> C10
+C10 -- Yes --> C11
+C10 -- No --> C12
+C11 --> C12
+C12 --> C13
+C13 --> C14
+C14 -- Yes --> C15
+C14 -- No --> C16
+C15 --> C16
+C16 --> C17
+C17 --> C18
+
+C18 --> End

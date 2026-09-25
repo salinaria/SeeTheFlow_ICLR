@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B["Quantify Inventory"]
+    B -->|Inventory Items| C["Estimate Inventory Amount"]
+    C -->|Estimated Square Footage Required| D["Calculate Square Footage of Booths"]
+    D -->|Dimensions of Booths| E["Calculate Square Footage for Each Booth"]
+    E -->|Square Footage of Each Booth| F{"Chosen Booth Right Size?"}
+    F -->|"Yes"| G["Include Fair Details"]
+    F -->|"No"| B
+    G -->|Fair Details| H["Record Fair Details"]
+    H --> I["Read and Understand Contract"]
+    I -->|Contract| J["Review Contract Responsibilities"]
+    J -->|Understanding of Fair Expectations| K{"Concerns With Contract?"}
+    K -->|"Yes"| L["Contact Organization"]
+    K -->|"No"| M["Send Paperwork and Payment"]
+    L -.-> M
+    M -->|Completed Paperwork and Payment| N["Submit by Deadline"]
+    N -->|Reserved Booth Space| O{"Paperwork Submitted On Time?"}
+    O -->|"Yes"| P(["End"])
+    O -->|"No"| Q["Contact Organization to Address Issues"]
+    Q -.-> P

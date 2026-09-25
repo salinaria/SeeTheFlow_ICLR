@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([User opens chat interface])
+End([Conversation closed])
+Empty([ ])
+
+UserDB[(User Profile Database)]
+KnowledgeDB[(Knowledge Base)]
+LogDB[(Conversation Logs)]
+
+Start --> UI[/User enters message/]
+UI -- Message submitted --> InputCheck{Is input valid?}
+
+InputCheck -- No --> ErrorMsg[Prompt user to rephrase message]
+ErrorMsg --> UI
+InputCheck -- Yes --> Preprocess[Clean and normalize text]
+
+subgraph Understanding Phase
+    Intent[[Intent Classification Module]]
+    Entities[[Entity Recognition]]
+    Context[Retrieve conversation context]
+    ContextDB[(Context Store)]
+    Preprocess --> Intent
+    Intent --> Entities
+    Entities -- Extracted data --> Context
+    Context --> ContextDB
+end
+
+subgraph Processing and Retrieval
+    DecisionKB{Is external knowledge required?}
+    QueryKB[Query knowledge base]
+    FetchProfile[Load user profile]
+    Intent --> DecisionKB
+    DecisionKB -- Yes --> QueryKB
+    QueryKB --> KnowledgeDB
+    DecisionKB -- No --> FetchProfile
+    FetchProfile --> UserDB
+end
+
+subgraph Response Generation
+    Compose[Generate response text]
+    SafetyCheck{Pass safety filters?}
+    Refine[Revise unsafe content]
+    Format[/Format response for channel/]
+    DecisionKB --> Compose
+    KnowledgeDB --> Compose
+    UserDB --> Compose
+    Compose --> SafetyCheck
+    SafetyCheck -- No --> Refine
+    Refine --> Compose
+    SafetyCheck -- Yes --> Format
+end
+
+Format --> Output[/Send reply to user/]
+Output --> Log[Store interaction record]
+Log --> LogDB
+LogDB --> End
+
+Output -- Await next input --> UI
+End --> Empty

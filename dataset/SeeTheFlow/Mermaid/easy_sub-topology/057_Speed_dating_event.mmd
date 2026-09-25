@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Buffer([Buffer])
+MatchesDB[(MatchesDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> Buffer
+Buffer --> RegOpen
+
+subgraph Registration Phase
+    RegOpen[RegOpen]
+    CollectInfo[/CollectInfo/]
+    VerifyID{VerifyID}
+    IssueBadge[IssueBadge]
+    RejectEntry[RejectEntry]
+    UpdateDB[[UpdateDB]]
+end
+
+RegOpen --> CollectInfo
+CollectInfo --> VerifyID
+VerifyID -- Yes --> IssueBadge
+VerifyID -- No --> RejectEntry
+IssueBadge --> UpdateDB
+UpdateDB -- Saved --> MatchesDB
+
+subgraph Event Preparation
+    ArrangeSeating[ArrangeSeating]
+    BriefParticipants[BriefParticipants]
+    AssignTables[[AssignTables]]
+end
+
+MatchesDB --> AssignTables
+AssignTables --> ArrangeSeating
+ArrangeSeating --> BriefParticipants
+
+subgraph Speed Dating Rounds
+    StartRounds[StartRounds]
+    Timer{Timer}
+    RotateParticipants[RotateParticipants]
+    RecordInterest[/RecordInterest/]
+    ContinueRounds{ContinueRounds}
+end
+
+BriefParticipants --> StartRounds
+StartRounds --> Timer
+Timer -- Yes --> RecordInterest
+Timer -- No --> StartRounds
+RecordInterest --> RotateParticipants
+RotateParticipants --> ContinueRounds
+ContinueRounds -- Yes --> StartRounds
+ContinueRounds -- No --> CollectCards
+
+CollectCards[CollectCards]
+ProcessMatches[[ProcessMatches]]
+NotifyMatches[/NotifyMatches/]
+CollectFeedback[/CollectFeedback/]
+
+ContinueRounds -->|e| CollectCards
+CollectCards --> ProcessMatches
+ProcessMatches -- Matches found --> MatchesDB
+ProcessMatches --> NotifyMatches
+NotifyMatches --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB --> End

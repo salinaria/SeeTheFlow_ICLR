@@ -1,0 +1,90 @@
+flowchart TD
+ST([Farmers Market Day Begins])
+ET([ ])
+END([Market Closes Successfully])
+A1[Review seasonal produce plan]
+A2[Vendor Registration]
+D1{Are vendor applications complete?}
+A3[Request missing documents]
+DB1[(Vendor Database)]
+A4[Assign stall locations]
+A5[Publish vendor list online]
+IO1[/Receive customer inquiries/]
+A6[Respond to inquiries promptly]
+A7[Prepare site layout and signage]
+A8[Inspect safety and hygiene standards]
+D2{Safety inspection passed?}
+A9[Issue corrective action notice]
+A10[Confirm compliance updates]
+A11[Arrange utilities and waste stations]
+A12[Coordinate with local authorities]
+IO2[/Obtain event permits/]
+D3{Permits approved?}
+A13[Revise permit application]
+DB2[(Permit Records)]
+A14[Launch marketing campaign]
+IO3[/Collect pre orders/]
+A15[Aggregate demand forecast]
+A16[Schedule vendor arrival times]
+A17[On site check in vendors]
+D4{Stall setup complete?}
+A18[Provide setup assistance]
+A19[Open gates to customers]
+IO4[/Process customer payments/]
+DB3[(Sales Transactions)]
+A20[Monitor crowd flow and safety]
+D5{Any incidents reported?}
+A21[Activate incident response plan]
+A22[[Conduct live entertainment program]]
+A23[Gather customer feedback]
+IO5[/Distribute feedback forms/]
+A24[Analyze sales and attendance data]
+A25[Settle vendor fees and commissions]
+A26[Clean site and manage waste disposal]
+
+ST --> A1
+A1 --> A2
+A2 --> D1
+D1 -- No --> A3
+A3 --> A2
+D1 -- Yes --> DB1
+DB1 --> A4
+A4 --> A5
+A5 --> IO1
+IO1 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> D2
+D2 -- No --> A9
+A9 --> A10
+A10 -- Reinspect --> A8
+D2 -- Yes --> A11
+A11 --> A12
+A12 --> IO2
+IO2 --> D3
+D3 -- No --> A13
+A13 --> IO2
+D3 -- Yes --> DB2
+DB2 --> A14
+A14 --> IO3
+IO3 --> A15
+A15 --> A16
+A16 --> A17
+A17 --> D4
+D4 -- No --> A18
+A18 --> A17
+D4 -- Yes --> A19
+A19 --> IO4
+IO4 --> DB3
+DB3 --> A20
+A20 --> D5
+D5 -- Yes --> A21
+A21 --> A20
+D5 -- No --> A22
+A22 --> A23
+A23 --> IO5
+IO5 --> A24
+A24 --> A25
+A25 --> A26
+A26 --> END
+END --> ET

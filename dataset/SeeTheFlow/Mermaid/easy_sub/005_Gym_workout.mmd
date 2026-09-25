@@ -1,0 +1,68 @@
+flowchart TD
+
+    %% Independent Global Nodes
+    A([Start Workout Day])
+    Z([End Session])
+    DB[(Workout Log Database)]
+    T([ ])
+
+    A --> B[/Review workout plan on mobile app/]
+
+    %% Preparation Phase
+    subgraph Preparation Phase
+        B --> C{Membership card available?}
+        C -- No --> D[Request assistance at front desk]
+        C -- Yes --> E[Scan access card at entrance]
+        D --> E
+        E --> F{Access granted?}
+        F -- No --> G[Resolve access issue]
+        F -- Yes --> H[Enter locker room]
+        H --> I[Change into workout clothes]
+        I --> J[/Store belongings in locker/]
+        J --> K([ ])
+    end
+
+    K --> L[Walk to training area]
+
+    %% Warm-Up Phase
+    subgraph Warm-Up Phase
+        L --> M[Light cardio warm-up]
+        M --> N[Dynamic stretching routine]
+        N --> O{Body feels ready?}
+        O -- No --> P[Extend warm-up duration]
+        O -- Yes --> Q[[Activate muscle groups]]
+        P --> N
+    end
+
+    Q --> R([ ])
+
+    %% Strength Training Phase
+    subgraph Strength Training
+        R --> S[Load weights according to plan]
+        S --> U[Perform strength sets]
+        U --> V{Proper form maintained?}
+        V -- No --> W[Reduce weight and adjust posture]
+        V -- Yes --> X[Complete planned repetitions]
+        W --> U
+        X --> Y[/Hydrate between sets/]
+        Y --> AA{More exercises scheduled?}
+        AA -- Yes --> S
+        AA -- No --> AB[[Core workout routine]]
+    end
+
+    AB --> AC([ ])
+
+    %% Cool Down Phase
+    subgraph Recovery Phase
+        AC --> AD[Gradually lower heart rate]
+        AD --> AE[Static stretching]
+        AE --> AF[/Log workout details/]
+        AF --> DB
+        DB --> AG{Performance goals met?}
+        AG -- Yes --> AH[Plan progression for next session]
+        AG -- No --> AI[Adjust future training load]
+        AH --> AJ([ ])
+        AI --> AJ
+    end
+
+    AJ --> Z

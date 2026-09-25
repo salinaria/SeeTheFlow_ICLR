@@ -1,0 +1,106 @@
+flowchart TD
+Start([Start Coding Initiative])
+ReceiveReq[/Receive feature request or bug report/]
+ClarifyScope[Clarify objectives and expected outcomes]
+ScopeClear{Is the scope clearly defined?}
+GatherReq[Collect detailed functional requirements]
+AnalyzeConstraints[Analyze technical and business constraints]
+DefineCriteria[Define acceptance criteria]
+CreateTasks[Break down work into manageable tasks]
+SelectTech[Select technology stack]
+TechApproved{Technology approved?}
+ResearchTech[Research alternative tools and frameworks]
+SetupRepo[[Initialize repository structure]]
+InitProject[Bootstrap project]
+ConfigureEnv[Configure local development environment]
+EnvReady{Environment working correctly?}
+InstallDeps[Install and verify dependencies]
+DesignArch[Design system architecture]
+ReviewArch[[Conduct architecture review]]
+ArchApproved{Architecture approved?}
+RefineArch[Refine architecture design]
+CreateBranch[Create feature branch]
+ImplementFeature[Implement core feature logic]
+WriteFunction[Write clean and modular functions]
+FollowStandards[Apply coding standards and conventions]
+RunLocalBuild[Run local build process]
+BuildSuccess{Did the build succeed?}
+DebugCode[Debug and resolve build errors]
+WriteUnitTests[Write unit tests]
+RunUnitTests[Execute unit test suite]
+TestsPass{All tests passing?}
+FixFailures[Fix failing tests]
+CommitChanges[Commit changes with meaningful message]
+PushRepo[/Push branch to remote repository/]
+OpenPR[/Open pull request/]
+PeerReview[[Perform peer code review]]
+ReviewApproved{Review approved?}
+AddressComments[Address review feedback]
+MergeBranch[Merge branch into main]
+DeployStaging[/Deploy to staging environment/]
+StagingStable{Is staging stable?}
+FixStagingIssues[Resolve staging defects]
+UpdateDocs[Update technical documentation]
+PrepareRelease[Prepare release notes]
+DeployProd[/Deploy to production/]
+ProdHealthy{Production healthy?}
+Rollback[Execute rollback plan]
+End([Coding Cycle Complete])
+Empty([ ])
+
+Start --> ReceiveReq
+ReceiveReq --> ClarifyScope
+ClarifyScope --> ScopeClear
+ScopeClear -- No --> GatherReq
+GatherReq --> AnalyzeConstraints
+AnalyzeConstraints --> DefineCriteria
+DefineCriteria --> CreateTasks
+ScopeClear -- Yes --> CreateTasks
+CreateTasks --> SelectTech
+SelectTech --> TechApproved
+TechApproved -- No --> ResearchTech
+ResearchTech --> SelectTech
+TechApproved -- Yes --> SetupRepo
+SetupRepo --> InitProject
+InitProject --> ConfigureEnv
+ConfigureEnv --> EnvReady
+EnvReady -- No --> InstallDeps
+InstallDeps --> ConfigureEnv
+EnvReady -- Yes --> DesignArch
+DesignArch --> ReviewArch
+ReviewArch --> ArchApproved
+ArchApproved -- No --> RefineArch
+RefineArch --> DesignArch
+ArchApproved -- Yes --> CreateBranch
+CreateBranch --> ImplementFeature
+ImplementFeature --> WriteFunction
+WriteFunction --> FollowStandards
+FollowStandards --> RunLocalBuild
+RunLocalBuild --> BuildSuccess
+BuildSuccess -- No --> DebugCode
+DebugCode --> RunLocalBuild
+BuildSuccess -- Yes --> WriteUnitTests
+WriteUnitTests --> RunUnitTests
+RunUnitTests --> TestsPass
+TestsPass -- No --> FixFailures
+FixFailures --> RunUnitTests
+TestsPass -- Yes --> CommitChanges
+CommitChanges --> PushRepo
+PushRepo --> OpenPR
+OpenPR --> PeerReview
+PeerReview --> ReviewApproved
+ReviewApproved -- No --> AddressComments
+AddressComments --> CommitChanges
+ReviewApproved -- Yes --> MergeBranch
+MergeBranch --> DeployStaging
+DeployStaging --> StagingStable
+StagingStable -- No --> FixStagingIssues
+FixStagingIssues --> DeployStaging
+StagingStable -- Yes --> UpdateDocs
+UpdateDocs --> PrepareRelease
+PrepareRelease --> DeployProd
+DeployProd --> ProdHealthy
+ProdHealthy -- No --> Rollback
+Rollback --> Empty
+ProdHealthy -- Yes --> End
+Empty --> End

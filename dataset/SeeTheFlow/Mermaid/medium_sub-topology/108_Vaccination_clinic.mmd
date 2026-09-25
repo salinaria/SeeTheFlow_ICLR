@@ -1,0 +1,110 @@
+flowchart TD
+
+%% Global Nodes
+START([START])
+END([END])
+E0([E0])
+InventoryDB[(InventoryDB)]
+PatientDB[(PatientDB)]
+PublicHealthDB[(PublicHealthDB)]
+AdverseEventDB[(AdverseEventDB)]
+
+START --> R1
+END --> E0
+
+%% Registration Phase
+subgraph Registration and Check-In
+R1[/R1/]
+R2[R2]
+R3{R3}
+R4[R4]
+R5[/R5/]
+R6[R6]
+R7{R7}
+R8[R8]
+R9[[R9]] 
+R10[R10]
+R11{R11}
+end
+
+R1 --> R2
+R2 --> R3
+R3 -- Walk-in --> R4
+R3 -- Scheduled --> R5
+R4 --> R5
+R5 --> R6
+R6 --> R7
+R7 -- No --> R8
+R7 -- Yes --> R9
+R8 --> R9
+R9 --> R10
+R10 --> R11
+R11 -- No --> END
+R11 -- Yes --> C1
+R9 -- Save --> PatientDB
+
+%% Clinical Assessment
+subgraph Clinical Screening and Assessment
+C1[/C1/]
+C2[C2]
+C3{C3}
+C4[C4]
+C5{C5}
+C6[C6]
+C7[/C7/]
+C8[[C8]]
+end
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C6
+C4 --> C5
+C5 -- Not cleared --> END
+C5 -- Cleared --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Update --> PatientDB
+C6 -- Check stock --> InventoryDB
+C6 --> A1
+
+%% Vaccine Administration
+subgraph Vaccine Preparation and Administration
+A1[A1]
+A2{A2}
+A3[A3]
+A4[/A4/]
+A5[A5]
+A6[[A6]]
+A7[/A7/]
+end
+
+A1 --> A2
+A2 -- No --> InventoryDB
+A2 -- Yes --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- Record --> PatientDB
+A6 --> A7
+A7 --> O1
+
+%% Post Vaccination
+subgraph Observation and Reporting
+O1[O1]
+O2{O2}
+O3[O3]
+O4[[O4]]
+O5[O5]
+O6[/O6/]
+end
+
+O1 --> O2
+O2 -- Yes --> O3
+O2 -- No --> O5
+O3 --> O4
+O4 -- Report --> AdverseEventDB
+O4 --> O5
+O5 --> O6
+O6 -- Submit --> PublicHealthDB
+O6 --> END

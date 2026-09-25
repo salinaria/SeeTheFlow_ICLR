@@ -1,0 +1,42 @@
+flowchart TD
+S([Daily Standup Begins])
+A1[Prepare agenda and confirm participants]
+A2[Review sprint board]
+DB1[(Metrics Repository)]
+IO1[/Collect key updates from tracking tools/]
+P1[Team assembles in meeting space]
+SR1[[Facilitate daily standup routine]]
+P2[Each member shares progress, plans, and blockers]
+D1{Any blockers raised?}
+IO2[/Document blockers and impacted tasks/]
+P3[Assign owner for each blocker]
+D2{Requires escalation?}
+P4[Escalate issue to leadership]
+DB2[(Parking Lot Log)]
+D3{Within allocated time?}
+P5[Confirm next steps and commitments]
+IO3[/Share summarized action items with team/]
+E([Standup Concludes])
+Tempty([ ])
+
+S -- Trigger --> A1
+A1 -- Agenda ready --> A2
+A2 --> DB1
+DB1 -- Metrics loaded --> IO1
+IO1 --> P1
+P1 -- Meeting started --> SR1
+SR1 --> P2
+P2 --> D1
+D1 -- Yes --> IO2
+D1 -- No --> D3
+IO2 --> P3
+P3 --> D2
+D2 -- Escalate --> P4
+D2 -- Log only --> DB2
+P4 --> DB2
+DB2 --> D3
+D3 -- Within time --> P5
+D3 -- Exceeds time --> DB2
+P5 --> IO3
+IO3 -- Summary shared --> E
+E --> Tempty

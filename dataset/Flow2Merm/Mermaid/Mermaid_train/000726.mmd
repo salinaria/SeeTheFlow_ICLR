@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept input parameter `limit`"/]
+    B --> C{"Is `limit` an integer?"}
+    C -->|"Yes"| D{"Is `limit` greater than 0?"}
+    D -->|"No"| E1[/"Output 'Input must be bigger than 0!'" /]
+    E1 --> F1(["End"])
+    C -->|"No"| E2[/"Output 'Input is not an integer!'" /]
+    E2 --> F2(["End"])
+    D -->|"Yes"| F["Initialize `amicables` as an empty set"]
+    F --> G{"For each `num` in 2 to `limit`"}
+    G -->|Loop Start| H{"Is `num` in `amicables`?"}
+    H -->|"No"| I["Calculate sum of factors `sum_fact` for `num`"]
+    I --> J["Calculate sum of factors `sum_fact2` for `sum_fact`"]
+    J --> K{"Are `num` and `sum_fact2` equal and `num` not equal to `sum_fact`?"}
+    K -->|"Yes"| L["Add `num` and `sum_fact` to `amicables`"]
+    L --> M[/"Continue to next iteration"/] --> G
+    K -->|"No"| M
+    H -->|"Yes"| M
+    G -->|Loop End| N[/"Calculate and return sum of `amicables`"/]
+    N --> O(["End"])

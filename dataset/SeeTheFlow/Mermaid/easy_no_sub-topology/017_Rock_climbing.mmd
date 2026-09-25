@@ -1,0 +1,47 @@
+flowchart TD
+    ST([ST])
+    TR1([TR1])
+    A1[A1]
+    D1{D1}
+    A2[A2]
+    DB1[(DB1)]
+    A3[A3]
+    IO1[/IO1/]
+    D2{D2}
+    A4[A4]
+    DB2[(DB2)]
+    SR1[[SR1]]
+    A5[A5]
+    D3{D3}
+    A6[A6]
+    A7[A7]
+    A8[A8]
+    D4{D4}
+    A9[A9]
+    A10[A10]
+    END([END])
+
+    ST --> TR1
+    TR1 --> A1
+    A1 --> D1
+    D1 -- No --> A2
+    A2 --> DB1
+    DB1 -- Updated --> D1
+    D1 -- Yes --> A3
+    A3 --> IO1
+    IO1 --> D2
+    D2 -- Switch to indoor --> A4
+    D2 -- Yes --> A4
+    A4 --> DB2
+    DB2 -- Route Selected --> SR1
+    SR1 --> A5
+    A5 --> D3
+    D3 -- No --> A6
+    A6 -- Reinspect --> A5
+    D3 -- Yes --> A7
+    A7 --> A8
+    A8 --> D4
+    D4 -- Controlled Descent --> A9
+    D4 -- Yes --> A9
+    A9 --> A10
+    A10 --> END

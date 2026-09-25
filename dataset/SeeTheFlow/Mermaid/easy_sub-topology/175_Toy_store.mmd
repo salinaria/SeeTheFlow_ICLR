@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([START])
+END([END])
+EXIT([EXIT])
+E0([E0])
+INVDB[(INVDB)]
+CUSTDB[(CUSTDB)]
+
+START --> BROWSE
+END --> E0
+
+%% Sales Floor Operations
+subgraph Sales_Floor_Operations [Sales_Floor_Operations]
+    BROWSE[BROWSE]
+    ASSIST[[ASSIST]]
+    NEEDHELP{NEEDHELP}
+    SELECT[SELECT]
+    CHECKPRICE[/CHECKPRICE/]
+    STOCKCHECK{STOCKCHECK}
+    HOLD[HOLD]
+end
+
+BROWSE --> NEEDHELP
+NEEDHELP -- Yes --> ASSIST
+NEEDHELP -- No --> SELECT
+ASSIST --> SELECT
+SELECT --> CHECKPRICE
+CHECKPRICE --> STOCKCHECK
+STOCKCHECK -- Available --> HOLD
+STOCKCHECK -- Out of stock --> ORDER
+
+%% Inventory and Ordering
+subgraph Inventory_and_Ordering [Inventory_and_Ordering]
+    ORDER[[ORDER]]
+    CAPTURE[/CAPTURE/]
+    UPDATEINV[UPDATEINV]
+    CONFIRM{CONFIRM}
+    NOTIFY[NOTIFY]
+end
+
+ORDER --> CAPTURE
+CAPTURE --> CONFIRM
+CONFIRM -- Yes --> UPDATEINV
+CONFIRM -- No --> EXIT
+UPDATEINV --> INVDB
+UPDATEINV --> NOTIFY
+NOTIFY -- Item ready --> END
+
+%% Checkout and Payment
+subgraph Checkout_and_Payment [Checkout_and_Payment]
+    QUEUE[QUEUE]
+    SCAN[SCAN]
+    TOTAL[/TOTAL/]
+    MEMBER{MEMBER}
+    LOOKUP[/LOOKUP/]
+    PAYMENT{PAYMENT}
+    RECEIPT[RECEIPT]
+end
+
+HOLD --> QUEUE
+QUEUE --> SCAN
+SCAN --> TOTAL
+TOTAL --> MEMBER
+MEMBER -- Yes --> LOOKUP
+MEMBER -- No --> PAYMENT
+LOOKUP --> CUSTDB
+LOOKUP --> PAYMENT
+PAYMENT -- Approved --> RECEIPT
+PAYMENT -- Declined --> PAYMENT
+RECEIPT --> END
+RECEIPT -- Customer cancels --> EXIT

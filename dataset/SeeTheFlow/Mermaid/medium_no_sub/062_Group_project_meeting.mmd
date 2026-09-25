@@ -1,0 +1,71 @@
+flowchart TD
+    A([Start Meeting])
+    B([ ])
+    C[Welcome participants and confirm availability]
+    D[/Attendance Sheet/]
+    E{Is quorum reached?}
+    F[Reschedule meeting]
+    G([End Meeting])
+    H[Review agenda items]
+    I[/Agenda Document/]
+    J{Agenda approved?}
+    K[Revise agenda based on feedback]
+    L[Define meeting objectives clearly]
+    M[Project Goals]
+    N[Discuss current progress updates]
+    O[/Progress Reports/]
+    P{Any blockers identified?}
+    Q[Document blockers]
+    R[[Conflict Resolution Routine]]
+    S{Blocker resolved?}
+    T[Assign action items]
+    U[/Task List/]
+    V[(Minutes Archive)]
+    W[Summarize key decisions]
+    X{Need additional research?}
+    Y[Assign research tasks]
+    Z[Set next meeting date]
+    AA[/Calendar Invite/]
+    AB[Collect feedback from members]
+    AC{Improvements suggested?}
+    AD[Log improvement ideas]
+    AE([ ])
+    AF([Close Session])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> G
+    E -- Yes --> H
+    H --> I
+    I --> J
+    J -- No --> K
+    K --> H
+    J -- Yes --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    Q --> R
+    R --> S
+    S -- No --> T
+    S -- Yes --> T
+    P -- No --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X -- Yes --> Y
+    Y --> Z
+    X -- No --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC -- Yes --> AD
+    AD --> AE
+    AC -- No --> AE
+    AE --> AF
+    AF --> G

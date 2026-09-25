@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Customer Arrives at Boutique])
+End([Visit Completed])
+FeedbackDB[(Customer Feedback Database)]
+InventoryDB[(Inventory Database)]
+CRM[(CRM System)]
+PaymentGateway[(Payment Gateway)]
+ExitEmpty([ ])
+
+Start --> EntryDecision
+
+EntryDecision{Store open?}
+EntryDecision -- No --> ExitEmpty
+EntryDecision -- Yes --> Welcome
+
+%% Subgraph 1: Entry & Orientation
+subgraph Entry_and_Orientation [Entry & Orientation]
+Welcome[Sales associate greets customer]
+OfferHelp{Need assistance?}
+BrowseAlone[Customer browses independently]
+ExplainLayout[Explain store layout and sections]
+ProvideBasket[Offer basket or shopping bag]
+CheckProfile[/Retrieve loyalty profile/]
+UpdateCRM[[Log visit in CRM]]
+
+Welcome --> OfferHelp
+OfferHelp -- Yes --> ExplainLayout
+OfferHelp -- No --> BrowseAlone
+ExplainLayout --> ProvideBasket
+ProvideBasket --> CheckProfile
+CheckProfile --> UpdateCRM
+end
+
+EntryDecision -->|Open| Welcome
+
+%% Subgraph 2: Product Discovery
+subgraph Product_Discovery [Product Discovery]
+ExploreSections[Customer explores product sections]
+AskQuestions[Discuss preferences and requirements]
+RecommendItems[[Personalized recommendations]]
+ShowProduct[Present selected item]
+CheckStock[/Verify stock availability/]
+StockDecision{Item in stock?}
+OfferAlternative[Suggest alternative product]
+ReserveItem[Reserve item for fitting]
+UpdateInventory[[Adjust temporary stock]]
+
+ExploreSections --> AskQuestions
+AskQuestions --> RecommendItems
+RecommendItems --> ShowProduct
+ShowProduct --> CheckStock
+CheckStock --> StockDecision
+StockDecision -- No --> OfferAlternative
+StockDecision -- Yes --> ReserveItem
+ReserveItem --> UpdateInventory
+OfferAlternative --> RecommendItems
+end
+
+BrowseAlone --> ExploreSections
+UpdateCRM --> ExploreSections
+
+%% Subgraph 3: Fitting & Evaluation
+subgraph Fitting_and_Evaluation [Fitting & Evaluation]
+DirectToFitting[Guide customer to fitting room]
+TryOn[Customer tries product]
+FitDecision{Fits well?}
+RequestSize[Request different size]
+CheckAltStock[/Check size availability/]
+MirrorFeedback[Customer evaluates in mirror]
+ConsultCompanion[Discuss with companion]
+ConfirmChoice[Confirm purchase decision]
+
+DirectToFitting --> TryOn
+TryOn --> FitDecision
+FitDecision -- No --> RequestSize
+FitDecision -- Yes --> MirrorFeedback
+RequestSize --> CheckAltStock
+CheckAltStock -->|Available| TryOn
+CheckAltStock -->|Unavailable| OfferAlternative
+MirrorFeedback --> ConsultCompanion
+ConsultCompanion --> ConfirmChoice
+end
+
+UpdateInventory --> DirectToFitting
+OfferAlternative --> DirectToFitting
+
+%% Subgraph 4: Checkout & Payment
+subgraph Checkout_and_Payment [Checkout & Payment]
+ProceedCheckout[Proceed to checkout counter]
+ScanItems[/Scan product barcodes/]
+CalculateTotal[Calculate total amount]
+ApplyDiscount{Loyalty discount?}
+ApplyPromo[Apply promotional code]
+SelectPayment{Select payment method}
+ProcessPayment[[Process transaction]]
+PaymentStatus{Payment successful?}
+PrintReceipt[/Print or email receipt/]
+PackageItems[Package purchased items]
+ThankCustomer[Thank customer warmly]
+RequestFeedback[Request service feedback]
+
+ProceedCheckout --> ScanItems
+ScanItems --> CalculateTotal
+CalculateTotal --> ApplyDiscount
+ApplyDiscount -- Yes --> ApplyPromo
+ApplyDiscount -- No --> SelectPayment
+ApplyPromo --> SelectPayment
+SelectPayment --> ProcessPayment
+ProcessPayment --> PaymentGateway
+PaymentGateway --> PaymentStatus
+PaymentStatus -- Success --> PrintReceipt
+PaymentStatus -- Failure --> SelectPayment
+PrintReceipt --> PackageItems
+PackageItems --> ThankCustomer
+ThankCustomer --> RequestFeedback
+end
+
+ConfirmChoice -->|Approved| ProceedCheckout
+ConfirmChoice -- Not buying --> End
+RequestFeedback --> FeedbackDB
+RequestFeedback --> End
+End --> ExitEmpty

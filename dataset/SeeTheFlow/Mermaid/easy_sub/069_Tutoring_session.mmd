@@ -1,0 +1,71 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Session Request Received])
+B[(Student Database)]
+C[(Learning Materials Repository)]
+Z([Session Closed])
+T([ ])
+
+A -->|New booking| D
+Z --> T
+
+%% Phase 1: Preparation
+subgraph Preparation Phase
+D[/Collect student goals and availability/]
+E[Review prior performance records]
+F{Is tutor available?}
+G[Assign tutor]
+H[[Reschedule Session]]
+I[/Send confirmation email to student/]
+end
+
+D --> E
+E --> F
+F -- Yes --> G
+F -- No --> H
+H -->|Notify student| I
+G --> I
+I -->|Confirmed| J
+
+E -->|Fetch history| B
+
+%% Phase 2: Session Execution
+subgraph Live Tutoring Session
+J([Start Tutoring Session])
+K[Establish learning objectives]
+L[/Share materials and resources/]
+M{Does student understand topic?}
+N[Provide explanation and examples]
+O[[Interactive Practice Activity]]
+P[/Collect student responses/]
+end
+
+J --> K
+K --> L
+L -->|Access content| C
+L --> M
+M -- No --> N
+N --> O
+O --> P
+P --> M
+M -- Yes --> Q
+
+%% Phase 3: Evaluation and Follow-up
+subgraph Evaluation and Follow-up
+Q[Summarize key concepts]
+R[/Assign homework tasks/]
+S{Is additional support required?}
+U[Schedule follow-up session]
+V[/Send session summary report/]
+W[Update student progress record]
+end
+
+Q --> R
+R --> S
+S -- Yes --> U
+S -- No --> V
+U -->|Book next date| V
+V --> W
+W -->|Save updates| B
+W --> Z

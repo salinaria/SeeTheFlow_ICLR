@@ -1,0 +1,72 @@
+{
+  "index": 53,
+  "context": "Book club",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Book Club Process Begins])\n    B[Define the purpose and theme of the book club]\n    C{Is the objective clearly defined?}\n    D[Refine goals and expected outcomes]\n    E[Select book genres]\n    F[/Collect member book preferences/]\n    G[(Member Database)]\n    H[Analyze collected preferences]\n    I{Is there consensus on a book?}\n    J[Facilitate voting session]\n    K[Confirm selected book]\n    L[[Schedule Meetings]]\n    M[/Send invitations and calendar invites/]\n    N{Have all members confirmed attendance?}\n    O[Adjust meeting schedule]\n    P[Prepare discussion questions and materials]\n    Q[Host the book discussion session]\n    R[/Gather feedback from participants/]\n    S[(Feedback Repository)]\n    T[[Evaluate Session Outcomes]]\n    U{Continue with next book?}\n    V([Cycle Completed])\n    W([ ])\n    X([Book Club Ends])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    D --> B\n    C -- Yes --> E\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    I -- No consensus --> J\n    J --> K\n    I -- Consensus reached --> K\n    K --> L\n    L --> M\n    M --> N\n    N -- No --> O\n    O --> L\n    N -- Yes --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- Yes --> W\n    W --> E\n    U -- No --> V\n    V --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Book Club Cycle Begins])\nEnd([Season Concludes])\nTransition([ ])\nArchive[(Book Archive Database)]\n\nStart --> Transition\nTransition --> PlanKickoff\n\nsubgraph Planning Phase\n    PlanKickoff[Organize planning meeting for upcoming month]\n    CollectSuggestions[/Gather book suggestions from members/]\n    StoreSuggestions[(Suggestion Records)]\n    ReviewCriteria{Does the book meet club criteria?}\n    Shortlist[Create shortlist]\n    ScheduleVote[[Prepare voting session]]\n\n    PlanKickoff --> CollectSuggestions\n    CollectSuggestions --> StoreSuggestions\n    StoreSuggestions --> ReviewCriteria\n    ReviewCriteria -- Yes --> Shortlist\n    ReviewCriteria -- No --> CollectSuggestions\n    Shortlist --> ScheduleVote\nend\n\nScheduleVote --> OpenVoting\n\nsubgraph Selection Phase\n    OpenVoting[/Open online voting form/]\n    MonitorVotes[Track participation rate]\n    QuorumCheck{Is quorum reached?}\n    CloseVoting[Close voting process]\n    AnnounceWinner[Announce selected book to members]\n\n    OpenVoting --> MonitorVotes\n    MonitorVotes --> QuorumCheck\n    QuorumCheck -- No --> OpenVoting\n    QuorumCheck -- Yes --> CloseVoting\n    CloseVoting --> AnnounceWinner\nend\n\nAnnounceWinner --> UpdateArchive\n\nsubgraph Discussion Phase\n    UpdateArchive[Record selected title]\n    DistributeReadingPlan[/Share reading schedule and guidelines/]\n    PrepareSession[[Facilitate discussion session]]\n    ConductMeeting[Host monthly discussion meeting]\n    FeedbackForm[/Collect member feedback/]\n    SatisfactionCheck{Are members satisfied?}\n\n    UpdateArchive --> DistributeReadingPlan\n    DistributeReadingPlan --> PrepareSession\n    PrepareSession --> ConductMeeting\n    ConductMeeting --> FeedbackForm\n    FeedbackForm --> SatisfactionCheck\nend\n\nSatisfactionCheck -- Yes --> Archive\nSatisfactionCheck -- No --> PlanKickoff\nArchive --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Book Club Process Begins])\n    B([ ])\n    C[Define vision and reading goals for the club]\n    D[Create charter document]\n    E[/Collect member interest forms/]\n    F[(Member Database)]\n    G{Minimum members reached?}\n    H[Adjust recruitment strategy]\n    I[/Publish invitations and announcements/]\n    J[Register participants]\n    K[[Onboard New Members]]\n    L[Schedule first meeting]\n    M[/Send calendar invites/]\n    N{Venue confirmed?}\n    O[Book physical or virtual venue]\n    P[(Event Schedule Database)]\n    Q[Select first book title]\n    R[/Gather book suggestions/]\n    S{Vote completed?}\n    T[Announce selected book]\n    U[Members read the book independently]\n    V[[Prepare Discussion Guide]]\n    W[Host discussion meeting]\n    X[/Capture feedback and insights/]\n    Y[(Feedback Repository)]\n    Z{Continue next cycle?}\n    AA[Plan next reading cycle]\n    AB([ ])\n    AC([Book Club Session Closed])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Publish --> I\n    I --> E\n    E -- Store --> F\n    F --> G\n    G -- No --> H\n    H -- Retry --> I\n    G -- Yes --> J\n    J --> K\n    K -- Complete --> L\n    L --> M\n    M --> N\n    N -- No --> O\n    O -- Confirm --> P\n    N -- Yes --> P\n    P --> R\n    R --> S\n    S -- No --> R\n    S -- Yes --> Q\n    Q -- Announce --> T\n    T --> U\n    U -- After reading --> V\n    V --> W\n    W --> X\n    X -- Store --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    AA -- Restart cycle --> L\n    Z -- No --> AB\n    AB --> AC",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 32,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Book Club Cycle Begins])\nTrigger([ ])\nEnd([Club Cycle Closed])\nGlobalDB[(Member Database)]\nArchiveDB[(Reading Archive)]\nFeedbackDB[(Feedback Repository)]\n\nStart --> Trigger\nTrigger --> GlobalDB\nArchiveDB --> PlanningStart\nFeedbackDB --> PlanningStart\n\nsubgraph Planning and Preparation\nPlanningStart([Define vision and goals for the season])\nCollectSuggestions[/Collect book suggestions from members/]\nReviewArchive[Review previously read titles]\nCheckAvailability{Is the book available?}\nSelectBook[Select monthly book]\nConfirmTheme[[Confirm thematic alignment]]\nScheduleSessions[Create reading schedule]\nAnnounceSelection[/Announce selected book to members/]\nPlanningComplete([Planning phase completed])\n\nPlanningStart --> CollectSuggestions\nCollectSuggestions -- Store ideas --> ArchiveDB\nCollectSuggestions --> ReviewArchive\nReviewArchive --> CheckAvailability\nCheckAvailability -- Yes --> SelectBook\nCheckAvailability -- No --> CollectSuggestions\nSelectBook --> ConfirmTheme\nConfirmTheme -- Approved --> ScheduleSessions\nScheduleSessions --> AnnounceSelection\nAnnounceSelection --> PlanningComplete\nend\n\nsubgraph Membership and Communication\nMemberStart([Manage member participation])\nOpenRegistration[/Open registration form/]\nValidateMember{Is membership valid?}\nAddToDatabase[Add or update member record]\nSendWelcomeEmail[/Send welcome package/]\nCreateDiscussionChannel[Create online discussion space]\nAssignRoles[[Assign facilitator and note taker]]\nMembershipReady([Membership setup complete])\n\nPlanningComplete --> MemberStart\nMemberStart --> OpenRegistration\nOpenRegistration --> ValidateMember\nValidateMember -- Valid --> AddToDatabase\nValidateMember -- Invalid --> OpenRegistration\nAddToDatabase --> GlobalDB\nAddToDatabase --> SendWelcomeEmail\nSendWelcomeEmail --> CreateDiscussionChannel\nCreateDiscussionChannel --> AssignRoles\nAssignRoles --> MembershipReady\nend\n\nsubgraph Reading and Discussion Sessions\nSessionStart([Begin reading cycle])\nDistributeBook[/Distribute physical or digital copies/]\nTrackProgress[Monitor reading progress]\nMidpointCheck{Are members on track?}\nSendReminder[/Send reminder message/]\nHostMeeting[[Facilitate discussion meeting]]\nCaptureInsights[/Document key insights and quotes/]\nCollectFeedback[/Collect session feedback/]\nEvaluateSession{Was the session effective?}\nPlanImprovements[Plan improvements for next session]\nSessionComplete([Session concluded])\n\nMembershipReady --> SessionStart\nSessionStart --> DistributeBook\nDistributeBook --> TrackProgress\nTrackProgress --> MidpointCheck\nMidpointCheck -- No --> SendReminder\nMidpointCheck -- Yes --> HostMeeting\nSendReminder --> HostMeeting\nHostMeeting --> CaptureInsights\nCaptureInsights --> CollectFeedback\nCollectFeedback --> FeedbackDB\nCollectFeedback --> EvaluateSession\nEvaluateSession -- Yes --> SessionComplete\nEvaluateSession -- No --> PlanImprovements\nPlanImprovements --> SessionComplete\nend\n\nSessionComplete --> ArchiveDB\nSessionComplete --> End\nEnd --> ([ ])",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Book Club Journey Begins])\nB([ ])\nC[Define vision and reading goals]\nD[Mission Statement]\nE{Is there a clear purpose?}\nF[Refine purpose with core members]\nG[[Facilitate Vision Workshop]]\nH[/Collect member expectations/]\nI[(Member Database)]\nJ[Select club format]\nK{Online or in-person?}\nL[Choose virtual platform]\nM[Reserve physical venue]\nN[/Confirm logistics details/]\nO[Create annual reading plan]\nP[(Book Catalog)]\nQ[Nominate book titles]\nR{Are nominations sufficient?}\nS[Request more suggestions]\nT[Vote on monthly selection]\nU[/Publish selected book/]\nV[[Notify Members]]\nW[Schedule meeting date]\nX{Date conflict detected?}\nY[Adjust schedule]\nZ[Send calendar invites]\nAA[/Distribute reading guidelines/]\nAB[Prepare discussion questions]\nAC[[Facilitate Monthly Meeting]]\nAD{Quorum reached?}\nAE[Reschedule session]\nAF[Conduct discussion]\nAG[/Capture key insights/]\nAH[(Discussion Archive)]\nAI[Gather feedback from members]\nAJ{Feedback positive?}\nAK[Identify improvement actions]\nAL[Implement improvements]\nAM[Plan social engagement activity]\nAN[Host author Q and A session]\nAO[/Share meeting summary/]\nAP[Track attendance metrics]\nAQ[(Attendance Log)]\nAR{Continue next month?}\nAS[Plan next cycle]\nAT([ ])\nAU([Book Club Cycle Ends])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nG --> H\nH --> I\nE -- Yes --> J\nI --> J\nJ --> K\nK -- Online --> L\nK -- InPerson --> M\nL --> N\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR -- No --> S\nS --> Q\nR -- Yes --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX -- Yes --> Y\nY --> Z\nX -- No --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAE --> W\nAD -- Yes --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ -- No --> AK\nAK --> AL\nAL --> AM\nAJ -- Yes --> AM\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR -- Yes --> AS\nAS --> O\nAR -- No --> AT\nAT --> AU",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 53,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Book Club Journey Begins])\nEnd([Club Cycle Closed])\nPause([ ])\nMainDB[(Member and Book Database)]\nArchiveDB[(Historical Archive)]\nNotifySystem[[Notification Service]]\nPaymentGateway[[Payment Processor]]\n\nStart --> Pause\nPause --> IntakeForm[/Member submits interest form/]\nIntakeForm -- Data captured --> MainDB\n\nsubgraph Member_Onboarding [Member Onboarding and Engagement]\n\nA1[Review submitted application]\nA2{Is membership approved?}\nA3[Send welcome email with guidelines]\nA4[Request membership fee]\nA5{Payment successful?}\nA6[Activate member profile]\nA7[Grant platform access]\nA8[Schedule orientation session]\nA9[Conduct virtual orientation meeting]\nA10[Collect reading preferences survey]\nA11[Update member preferences]\nA12[Assign member ID]\n\nA1 --> A2\nA2 -- Yes --> A3\nA2 -- No --> A12\nA3 --> A4\nA4 --> PaymentGateway\nPaymentGateway -- Success --> A5\nPaymentGateway -- Failure --> A5\nA5 -- Yes --> A6\nA5 -- No --> A4\nA6 --> A7\nA7 --> A8\nA8 --> A9\nA9 --> A10\nA10 --> A11\nA11 -- Store data --> MainDB\nA6 --> A12\nA12 --> MainDB\n\nend\n\nsubgraph Book_Selection [Book Selection and Planning]\n\nB1[Collect book suggestions from members]\nB2[/Submit proposed titles/]\nB3[Compile shortlist of books]\nB4{Are there at least three options?}\nB5[Open voting poll]\nB6[/Members cast votes/]\nB7[Count votes transparently]\nB8{Is there a tie?}\nB9[Facilitator makes final decision]\nB10[Announce selected book]\nB11[Create reading schedule]\nB12[Publish discussion questions]\nB13[Update reading calendar]\nB14[Order physical copies if needed]\n\nB1 --> B2\nB2 -- Save suggestions --> MainDB\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB4 -- No --> B1\nB5 --> B6\nB6 -- Record vote --> MainDB\nB6 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB8 -- No --> B10\nB9 --> B10\nB10 --> NotifySystem\nB10 --> B11\nB11 --> B12\nB12 --> B13\nB13 -- Update system --> MainDB\nB10 --> B14\n\nend\n\nsubgraph Discussion_and_Activities [Discussion and Ongoing Activities]\n\nC1[Send meeting reminders]\nC2[/Reminder notification sent/]\nC3[Host monthly discussion session]\nC4{Minimum attendance reached?}\nC5[Facilitate structured discussion]\nC6[Encourage open reflections]\nC7[Document key insights]\nC8[/Upload session notes/]\nC9[Gather feedback survey]\nC10{Feedback positive?}\nC11[Identify improvement actions]\nC12[Plan social or themed event]\nC13[Execute community event]\nC14[Evaluate event success]\nC15{Continue next cycle?}\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C1\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 -- Store notes --> ArchiveDB\nC3 --> C9\nC9 --> C10\nC10 -- Yes --> C12\nC10 -- No --> C11\nC11 --> C12\nC12 --> C13\nC13 --> C14\nC14 --> C15\nC15 -- Yes --> B1\nC15 -- No --> End\n\nend\n\nMainDB --> B1\nA7 -- Access granted --> B1\nB13 --> C1\nArchiveDB --> C7\nNotifySystem --> C2\nEnd --> ArchiveDB",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 64,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

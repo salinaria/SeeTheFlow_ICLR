@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start Watching TV])
+End([End Session])
+Transition1([ ])
+StreamingServiceDB[(Streaming Service Database)]
+BroadcastSignalDB[(Broadcast Signal Source)]
+
+Start --> Transition1
+Transition1 --> EnterRoom[Enter the living room and approach the TV area]
+
+subgraph Preparation Phase
+    SitDown[Choose a comfortable seat]
+    CheckRemote{Is the remote control available?}
+    FindRemote[Search for the remote control]
+    PickRemote[Pick up the remote]
+    ManualPower[/Press power button on TV panel/]
+end
+
+EnterRoom --> SitDown
+SitDown --> CheckRemote
+CheckRemote -- No --> FindRemote
+FindRemote --> PickRemote
+CheckRemote -- Yes --> PickRemote
+PickRemote --> ManualPower
+
+subgraph Power and Setup
+    PowerOnTV[Turn on the television]
+    TVBoot[[Initialize TV system]]
+    TVOn{Did the TV power on successfully?}
+    Troubleshoot[[Perform basic troubleshooting]]
+end
+
+ManualPower --> PowerOnTV
+PowerOnTV --> TVBoot
+TVBoot --> TVOn
+TVOn -- No --> Troubleshoot
+Troubleshoot -- Retry --> PowerOnTV
+TVOn -- Yes --> SourceSelect[/Open input or home menu/]
+
+subgraph Content Selection
+    SourceSelect
+    ChooseSource{Select content source}
+    OpenStreamingApp[Launch streaming application]
+    SelectChannel[Switch to live channel]
+    BrowseContent[Browse available titles or programs]
+    ContentDecision{Is desired content found?}
+    PlayContent[[Start playback]]
+end
+
+SourceSelect --> ChooseSource
+ChooseSource -- Streaming --> OpenStreamingApp
+ChooseSource -- Live TV --> SelectChannel
+OpenStreamingApp --> StreamingServiceDB
+SelectChannel --> BroadcastSignalDB
+OpenStreamingApp --> BrowseContent
+SelectChannel --> BrowseContent
+BrowseContent --> ContentDecision
+ContentDecision -- No --> BrowseContent
+ContentDecision -- Yes --> PlayContent
+
+PlayContent --> AdjustVolume[/Adjust volume and picture settings/]
+AdjustVolume --> Enjoy[Watch and enjoy the program]
+Enjoy --> SessionEnd{Continue watching?}
+SessionEnd -- Yes --> Enjoy
+SessionEnd -- No --> TurnOff[Turn off the TV]
+TurnOff --> End

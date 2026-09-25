@@ -1,0 +1,131 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+Stakeholders[/Stakeholders/]
+HostingDB[(HostingDB)]
+UserDB[(UserDB)]
+AnalyticsDB[(AnalyticsDB)]
+
+Start --> Stakeholders
+Stakeholders --> Vision
+
+subgraph Planning and Discovery
+Vision[Vision]
+Scope[Scope]
+Budget[Budget]
+Team[Team]
+Requirements[/Requirements/]
+Research[Research]
+Personas[Personas]
+Sitemap[Sitemap]
+Approval{Approval}
+PlanDoc[[PlanDoc]]
+
+Vision --> Scope
+Scope --> Budget
+Budget --> Team
+Team --> Requirements
+Requirements --> Research
+Research --> Personas
+Personas --> Sitemap
+Sitemap --> PlanDoc
+PlanDoc --> Approval
+Approval -- Approved --> DesignBrief
+Approval -- Revisions needed --> Vision
+end
+
+subgraph Design Phase
+DesignBrief[DesignBrief]
+Wireframes[Wireframes]
+Prototype[[Prototype]]
+DesignReview{DesignReview}
+UIUX[UIUX]
+Assets[/Assets/]
+
+DesignBrief --> Wireframes
+Wireframes --> Prototype
+Prototype --> DesignReview
+DesignReview -- Yes --> UIUX
+DesignReview -- No --> Wireframes
+UIUX --> Assets
+end
+
+subgraph Development Phase
+SetupEnv[SetupEnv]
+Repo[Repo]
+Frontend[Frontend]
+Backend[Backend]
+API[[API]]
+DatabaseDesign[DatabaseDesign]
+ContentEntry[/ContentEntry/]
+Auth[Auth]
+Responsive[Responsive]
+DevComplete{DevComplete}
+
+SetupEnv --> Repo
+Repo --> Frontend
+Repo --> Backend
+Backend --> DatabaseDesign
+Backend --> API
+DatabaseDesign --> UserDB
+Frontend --> API
+Frontend --> Responsive
+Backend --> Auth
+Assets --> Frontend
+UIUX --> SetupEnv
+Frontend --> DevComplete
+Backend --> DevComplete
+DevComplete -- No --> Frontend
+end
+
+subgraph Testing and Quality Assurance
+TestPlan[TestPlan]
+UnitTest[UnitTest]
+IntegrationTest[IntegrationTest]
+BugReport[/BugReport/]
+FixBugs[FixBugs]
+UAT[UAT]
+QAApproval{QAApproval}
+
+DevComplete -- Yes --> TestPlan
+TestPlan --> UnitTest
+UnitTest --> IntegrationTest
+IntegrationTest --> BugReport
+BugReport --> FixBugs
+FixBugs --> IntegrationTest
+IntegrationTest --> UAT
+UAT --> QAApproval
+QAApproval -- No --> FixBugs
+end
+
+subgraph Deployment and Launch
+DeployPrep[DeployPrep]
+Domain[Domain]
+Security[Security]
+Deploy[[Deploy]]
+SmokeTest[SmokeTest]
+LaunchDecision{LaunchDecision}
+GoLive[GoLive]
+Monitor[Monitor]
+Backup[Backup]
+
+QAApproval -- Yes --> DeployPrep
+DeployPrep --> HostingDB
+DeployPrep --> Domain
+DeployPrep --> Security
+Security --> Deploy
+Deploy --> SmokeTest
+SmokeTest --> LaunchDecision
+LaunchDecision -- Yes --> GoLive
+LaunchDecision -- No --> DeployPrep
+GoLive --> Monitor
+Monitor --> AnalyticsDB
+Monitor --> Backup
+end
+
+Monitor -- Stable --> End
+Monitor -- Issues detected --> FixBugs
+End --> Void

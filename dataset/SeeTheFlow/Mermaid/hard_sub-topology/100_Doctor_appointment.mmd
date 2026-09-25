@@ -1,0 +1,118 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+PatientDB[(PatientDB)]
+ScheduleDB[(ScheduleDB)]
+BillingDB[(BillingDB)]
+InsuranceDB[(InsuranceDB)]
+
+Start -->|e| AccessPortal[/AccessPortal/]
+AccessPortal --> ChooseMethod{ChooseMethod}
+
+%% Booking Phase
+subgraph Booking Phase
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[/B6/]
+B7{B7}
+B8[B8]
+B9[[B9]]
+B10[B10]
+B11{B11}
+B12[B12]
+B13[B13]
+B14[/B14/]
+end
+
+ChooseMethod -->|e| B1
+ChooseMethod -->|e| B1
+B1 --> B2
+B2 --> B3
+B3 -->|e| B4
+B3 -->|e| B5
+B4 --> PatientDB
+B5 --> PatientDB
+B4 --> B6
+B5 --> B6
+B6 --> B7
+B7 -->|e| B8
+B7 -->|e| B9
+B9 -->|e| B8
+B9 -->|e| ExitEmpty
+B8 --> InsuranceDB
+B8 --> B10
+B10 --> B11
+B11 -->|e| B13
+B11 -->|e| B12
+B12 -->|e| B11
+B13 --> ScheduleDB
+B13 --> B14
+
+%% Pre-Visit Preparation
+subgraph Pre-Visit Preparation
+P1[P1]
+P2[/P2/]
+P3{P3}
+P4[P4]
+P5[[P5]]
+P6{P6}
+P7[P7]
+P8[P8]
+end
+
+B14 --> P1
+P1 --> P2
+P2 --> P3
+P3 -->|e| P4
+P4 --> P2
+P3 -->|e| P5
+P5 --> P6
+P6 -->|e| P7
+P6 -->|e| P8
+P7 -->|e| P8
+P7 -->|e| ExitEmpty
+P8 --> BillingDB
+
+%% Visit Execution
+subgraph Visit Execution
+V1([V1])
+V2[/V2/]
+V3{V3}
+V4[V4]
+V5[V5]
+V6[V6]
+V7[[V7]]
+V8[/V8/]
+V9{V9}
+V10[V10]
+V11[V11]
+V12[V12]
+V13[/V13/]
+V14([V14])
+end
+
+P8 --> V1
+V1 --> V2
+V2 --> V3
+V3 -->|e| V4
+V3 -->|e| V5
+V5 --> V3
+V4 --> V6
+V6 --> V7
+V7 --> V8
+V8 --> PatientDB
+V8 --> V9
+V9 -->|e| V10
+V9 -->|e| V12
+V10 --> V11
+V11 --> ScheduleDB
+V12 --> V13
+V11 --> V13
+V13 --> V14
+V14 --> End

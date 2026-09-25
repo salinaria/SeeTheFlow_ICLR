@@ -1,0 +1,152 @@
+graph RL
+    N0([start])
+    N1{Press Junket}
+    N2(Game Development)
+    N3{Talent Management}
+    N4(Budget Planning)
+    N5[[Sound Engineering]]
+    N6([Film Festival Submission])
+    N7[/Costume Design/]
+    N8[/Broadcast Scheduling/]
+    N9(Live Performance)
+    N10[Script Writing]
+    N11[(Trailer Production)]
+    N12{Marketing Campaign}
+    N13[Editing Process]
+    N14[(Premiere Event)]
+    N15(Footage Review)
+    N16([Location Scouting])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    M1(( ))
+    M2(( ))
+    subgraph Film Distribution
+        nest0_0[(Animation Production)]
+        nest0_1[Set Construction]
+        nest0_2[[Special Effects Design]]
+    end
+    subgraph Visual Effects
+        nest1_0[Audience Feedback]
+        nest1_1[/Lighting Setup/]
+        nest1_2[(Actor Rehearsal)]
+        nest1_3[Ticketing Sales]
+    end
+    N0 -.-> N1
+    N1 -.-> N2
+    N2 -.-> N3
+    N3 --> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 -.-> N8
+    N8 --> N9
+    N9 --> N10
+    N10 -.-> N11
+    N11 --> N12
+    N12 --> N13
+    N13 --> N14
+    N14 --> N15
+    N15 --> N16
+    nest0_0 --> nest0_1
+    nest0_1 --> nest0_2
+    N6 --> nest0_0
+    nest0_2 --> N5
+    nest1_0 --> nest1_1
+    nest1_1 -.-> nest1_2
+    nest1_2 -.-> nest1_3
+    N3 --> nest1_0
+    nest1_3 --> N9
+    N4 --> S0
+    S0 --> N12
+    S0 -.-> N8
+    S0 --> N13
+    N7 --> S1
+    S1 -.-> N14
+    S1 --> N9
+    N4 --> |licenses| M0
+    N3 -.-> M0
+    N0 -.-> M0
+    M0 -.-> N10
+    N5 -.-> |mixes| M1
+    N1 -.-> M1
+    M1 -.-> N7
+    N1 --> M2
+    N7 --> M2
+    N5 -.-> M2
+    N12 -.-> M2
+    M2 --> N15
+    style N0 fill:#EDE7F6,stroke:#7E57C2
+    style N1 fill:#F8FDD3,stroke:#D3EB9F
+    style N2 fill:#EDE7F6,stroke:#7E57C2
+    style N3 fill:#F8FDD3,stroke:#D3EB9F
+    style N4 fill:#EDE7F6,stroke:#7E57C2
+    style N5 fill:#E4E0DF,stroke:#BDAFA8
+    style N6 fill:#F8FDD3,stroke:#D3EB9F
+    style N7 fill:#E4E0DF,stroke:#BDAFA8
+    style N8 fill:#E4E0DF,stroke:#BDAFA8
+    style N9 fill:#E4E0DF,stroke:#BDAFA8
+    style N10 fill:#F8FDD3,stroke:#D3EB9F
+    style N11 fill:#EDE7F6,stroke:#7E57C2
+    style N12 fill:#F8FDD3,stroke:#D3EB9F
+    style N13 fill:#EDE7F6,stroke:#7E57C2
+    style N14 fill:#F8FDD3,stroke:#D3EB9F
+    style N15 fill:#E4E0DF,stroke:#BDAFA8
+    style N16 fill:#E4E0DF,stroke:#BDAFA8
+    style S0 fill:#EDE7F6,stroke:#7E57C2
+    style S1 fill:#F8FDD3,stroke:#D3EB9F
+    style M0 fill:#F8FDD3,stroke:#D3EB9F
+    style M1 fill:#F8FDD3,stroke:#D3EB9F
+    style M2 fill:#E4E0DF,stroke:#BDAFA8
+    style nest0_0 fill:#F8FDD3,stroke:#D3EB9F
+    style nest0_1 fill:#EDE7F6,stroke:#7E57C2
+    style nest0_2 fill:#F8FDD3,stroke:#D3EB9F
+    style nest1_0 fill:#E4E0DF,stroke:#BDAFA8
+    style nest1_1 fill:#E4E0DF,stroke:#BDAFA8
+    style nest1_2 fill:#E4E0DF,stroke:#BDAFA8
+    style nest1_3 fill:#E4E0DF,stroke:#BDAFA8
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 38 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 39 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 40 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 41 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 42 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 43 stroke:#BDAFA8,stroke-width:2px,fill:none;

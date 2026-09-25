@@ -1,0 +1,72 @@
+{
+  "index": 137,
+  "context": "Filing a lawsuit",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Lawsuit Process])\n    B[Identify legal dispute and desired outcome]\n    C{Is there a valid legal claim?}\n    D[[Consult with an attorney]]\n    E[/Collect evidence and documentation/]\n    F[(Evidence Repository)]\n    G[Draft complaint]\n    H[/Calculate filing fees/]\n    I{Can filing fees be paid?}\n    J[Submit fee waiver request]\n    K[File complaint with court clerk]\n    L[(Court Case Management System)]\n    M[/Receive case number and summons/]\n    N[Serve defendant with complaint and summons]\n    O{Was service successful?}\n    P[File proof of service]\n    Q[[Amend service method]]\n    R([Case Proceeds to Pretrial Phase])\n    S([ ])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    C -- Yes --> E\n    D --> E\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    I -- No --> J\n    I -- Yes --> K\n    J -- Approved --> K\n    J -- Denied --> S\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O -- Yes --> P\n    O -- No --> Q\n    Q --> N\n    P --> R",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Initiate legal action])\nEnd([Case closed])\nVoid([ ])\n\nCourtDB[(Court Case Management System)]\nPaymentDB[(Payment Records Database)]\n\nStart --> C1\n\nsubgraph Pre_Filing_Phase [Pre-Filing Assessment]\nC1[Identify legal issue]\nC2[Consult with an attorney for evaluation]\nC3{Is there a valid legal claim?}\nC4[Collect evidence and documentation]\nC5[/Client provides documents/]\nC6[[Legal research and case analysis]]\nend\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> End\nC3 -- Yes --> C4\nC4 --> C5\nC5 --> C6\n\nsubgraph Drafting_and_Preparation [Drafting and Preparation]\nD1[Draft complaint]\nD2[Review factual allegations and legal grounds]\nD3{Are revisions required?}\nD4[Revise complaint]\nD5[/Calculate filing fees/]\nD6[Prepare summons]\nend\n\nC6 --> D1\nD1 --> D2\nD2 --> D3\nD3 -- Yes --> D4\nD4 --> D1\nD3 -- No --> D5\nD5 --> D6\n\nsubgraph Filing_and_Service [Filing and Service]\nF1[/Submit complaint to court clerk/]\nF2{Clerk accepts filing?}\nF3[Receive case number]\nF4[(Court records updated)]\nF5[Serve defendant with summons and complaint]\nF6{Was service successful?}\nF7[Arrange alternative service method]\nend\n\nD6 --> F1\nF1 --> F2\nF2 -- Rejected --> D4\nF2 -- Accepted --> F3\nF3 --> CourtDB\nCourtDB --> F4\nF3 --> F5\nF5 --> F6\nF6 -- No --> F7\nF7 --> F5\nF6 -- Yes --> P1\n\nsubgraph Post_Filing [Post-Filing Procedures]\nP1[/Defendant files response/]\nP2{Is a motion to dismiss filed?}\nP3[[Court reviews motion]]\nP4{Motion granted?}\nP5[Proceed to discovery phase]\nend\n\nP1 --> P2\nP2 -- Yes --> P3\nP3 --> P4\nP4 -- Yes --> End\nP4 -- No --> P5\nP2 -- No --> P5\nP5 --> PaymentDB\nPaymentDB --> Void\nVoid --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 34,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Filing Process])\nB[Identify legal issue and desired outcome]\nC{Is there a valid legal claim?}\nD[Close matter without filing]\nE[Collect facts and supporting evidence]\nF[/Client information intake/]\nG[(Evidence Repository)]\nH[Research applicable laws and precedents]\nI[[Legal Research Module]]\nJ{Is the claim within statute of limitations?}\nK[Claim barred by time limit]\nL[Draft complaint document]\nM[/Prepare exhibits and attachments/]\nN[[Document Review Procedure]]\nO{Does complaint meet court requirements?}\nP[Revise complaint]\nQ[Calculate filing fees]\nR[/Submit complaint to court clerk/]\nS[(Court Case Management System)]\nT{Was filing accepted by clerk?}\nU[Correct filing deficiencies]\nV[Receive case number and summons]\nW[/Arrange service of process/]\nX{Was defendant properly served?}\nY[Attempt alternative service methods]\nZ[File proof of service]\nAA([Case officially commenced])\nAB([ ])\nAC[Monitor deadline for defendant response]\nAD{Did defendant respond on time?}\nAE[Request default judgment]\nAF[Proceed to pretrial phase]\n\nA --> B\nB --> C\nC -- No --> D\nC -- Yes --> E\nE --> F\nF --> G\nE --> H\nH --> I\nI --> J\nJ -- No --> K\nJ -- Yes --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nP --> L\nO -- Yes --> Q\nQ --> R\nR --> S\nS --> T\nT -- Rejected --> U\nU --> R\nT -- Accepted --> V\nV --> W\nW --> X\nX -- No --> Y\nY --> W\nX -- Yes --> Z\nZ --> AA\nAA --> AB\nAA --> AC\nAC --> AD\nAD -- No --> AE\nAD -- Yes --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Lawsuit Process])\nEnd([Case Closed])\nVoid([ ])\n\nTrigger[/Client submits complaint details/]\nDB[(Case Management Database)]\n\nStart --> Trigger\nTrigger --> DB\n\nsubgraph Pre-Filing Assessment\nA1[Conduct initial client consultation]\nA2[/Collect evidence and supporting documents/]\nA3{Is there legal standing?}\nA4[Identify proper jurisdiction and venue]\nA5{Within statute of limitations?}\nA6[[Legal Review and Strategy Approval]]\nA7[Estimate costs and filing fees]\nA8[/Engagement agreement signed/]\nend\n\nTrigger -- Intake --> A1\nA1 --> A2\nA2 --> A3\nA3 -- No --> Void\nA3 -- Yes --> A4\nA4 --> A5\nA5 -- No --> Void\nA5 -- Yes --> A6\nA6 --> A7\nA7 --> A8\nA8 -- Confirmed --> DB\n\nsubgraph Drafting and Filing\nB1[Draft complaint document]\nB2[/Prepare summons/]\nB3{Are claims properly stated?}\nB4[[Internal Quality Check]]\nB5[Calculate filing fees]\nB6[/Submit complaint to court clerk/]\nB7{Court accepts filing?}\nB8[(Court Record System)]\nend\n\nA8 --> B1\nB1 --> B2\nB2 --> B3\nB3 -- No --> B1\nB3 -- Yes --> B4\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 -- Rejected --> B1\nB7 -- Accepted --> B8\nB8 --> DB\n\nsubgraph Service of Process\nC1[Arrange service of summons and complaint]\nC2[/Deliver documents to defendant/]\nC3{Was service successful?}\nC4[File proof of service]\nC5{Defendant responds within deadline?}\nC6[[Prepare default motion]]\nend\n\nB7 -- Accepted --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C1\nC3 -- Yes --> C4\nC4 --> C5\nC5 -- No response --> C6\nC5 -- Response filed --> DB\nC6 --> DB\n\nDB --> End\nVoid --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 35,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Filing Process])\nB[Identify legal issue and desired remedy]\nC{Is there a valid legal claim?}\nD[Conduct preliminary legal research]\nE[/Collect relevant facts and documents/]\nF[(Evidence Repository)]\nG[Evaluate statute of limitations]\nH{Is the claim timely?}\nI[Consult with an attorney]\nJ[[Legal Case Assessment]]\nK{Proceed with representation?}\nL[Draft complaint document]\nM[/Prepare supporting exhibits/]\nN[(Court Rules Database)]\nO[Review jurisdiction and venue]\nP{Is the court appropriate?}\nQ[Calculate filing fees]\nR[/Prepare civil cover sheet/]\nS[File complaint with court clerk]\nT[(Court Case Management System)]\nU{Was filing accepted?}\nV[Correct filing deficiencies]\nW[Receive stamped summons]\nX[/Arrange service of process/]\nY{Was service successful?}\nZ[File proof of service]\nAA[(Service Records)]\nAB{Did defendant respond on time?}\nAC[Review defendant answer]\nAD[Prepare motion for default]\nAE{Court grants default?}\nAF[Proceed to discovery phase]\nAG([Case Ready for Pretrial])\nAH([End Process])\nAI([ ])\n\nA --> B\nB --> C\nC -- Yes --> D\nC -- No --> AH\nD --> E\nE --> F\nF --> G\nG --> H\nH -- Yes --> I\nH -- No --> AH\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> AH\nL --> M\nM --> O\nO --> P\nP -- Yes --> Q\nP -- No --> O\nQ --> R\nR --> S\nS --> T\nT --> U\nU -- Accepted --> W\nU -- Rejected --> V\nV --> S\nW --> X\nX --> Y\nY -- Yes --> Z\nY -- No --> X\nZ --> AA\nAA --> AB\nAB -- Yes --> AC\nAB -- No --> AD\nAD --> AE\nAE -- Granted --> AF\nAE -- Denied --> AC\nAC --> AF\nAF --> AG\nAG --> AH\nAH --> AI",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Lawsuit Process])\nConsider[Assess the dispute and desired outcome]\nADRDecision{Attempt alternative dispute resolution?}\nEndNoFile([Close matter without filing])\nEmptyEnd([ ])\n\nCaseDB[(Client and Matter Database)]\nEvidenceDB[(Evidence Repository)]\nDocketDB[(Court Docket System)]\nArchiveDB[(Closed Case Archive)]\n\nsubgraph PreFiling[Pre-Filing Assessment]\nHireAttorney[Retain legal counsel]\nSelfRep[Proceed pro se]\nFeeAgreement[/Sign engagement agreement/]\nLegalResearch[Conduct legal research]\nGatherFacts[Collect relevant facts and documents]\nDraftComplaint[Prepare initial complaint draft]\nReviewComplaint[Perform internal quality review]\nClaimsValid{Do claims meet legal standards?}\nReviseComplaint[Revise allegations and causes of action]\nCalculateDamages[Estimate damages and remedies]\nJurisdictionDecision{Proper subject matter jurisdiction?}\nVenueDecision{Is venue appropriate?}\nend\n\nsubgraph FilingPhase[Drafting and Court Filing]\nPrepareSummons[Generate summons]\nFilingFee[/Pay filing fee/]\nFeeWaiverDecision{Request fee waiver?}\nFeeWaiverApp[Submit fee waiver application]\nClerkReview[Clerk reviews submitted documents]\nFilingAccepted{Filing accepted by court?}\nCorrectErrors[Correct deficiencies identified by clerk]\nCaseNumber[/Receive official case number/]\nend\n\nsubgraph PostFiling[Service and Early Litigation]\nServiceProcess[[Coordinate service of process]]\nServeDefendant[Deliver summons and complaint]\nServiceProof[/File proof of service/]\nServiceValid{Was service legally sufficient?}\nReServe[Attempt re-service]\nWaitResponse[Monitor deadline for response]\nResponseReceived{Defendant filed response?}\nDefaultRequest[Request entry of default]\nScheduleConference[Attend case management conference]\nLitigationTrack{Assign to appropriate track?}\nMediation[Participate in mediation session]\nDiscoveryPlan[Develop discovery plan]\nDiscoveryProcess[[Exchange discovery materials]]\nPretrialMotions[File and argue pretrial motions]\nSettlementDecision{Settlement reached?}\nSettlementAgreement[Draft and sign settlement agreement]\nTrialPrep[Prepare witnesses and exhibits]\nTrial[Present case at trial]\nJudgment[Receive court judgment]\nCloseCase[Close active litigation file]\nend\n\nEnd([End Process])\n\nStart --> Consider\nConsider --> ADRDecision\nADRDecision -- Yes --> EndNoFile\nADRDecision -- No --> HireAttorney\nEndNoFile --> EmptyEnd\nHireAttorney --> FeeAgreement\nHireAttorney --> CaseDB\nSelfRep --> LegalResearch\nFeeAgreement --> LegalResearch\nLegalResearch --> GatherFacts\nGatherFacts --> EvidenceDB\nGatherFacts --> DraftComplaint\nDraftComplaint --> ReviewComplaint\nReviewComplaint --> ClaimsValid\nClaimsValid -- No --> ReviseComplaint\nReviseComplaint --> DraftComplaint\nClaimsValid -- Yes --> CalculateDamages\nCalculateDamages --> JurisdictionDecision\nJurisdictionDecision -- No --> ReviseComplaint\nJurisdictionDecision -- Yes --> VenueDecision\nVenueDecision -- No --> ReviseComplaint\nVenueDecision -- Yes --> PrepareSummons\nPrepareSummons --> FilingFee\nFilingFee --> FeeWaiverDecision\nFeeWaiverDecision -- Yes --> FeeWaiverApp\nFeeWaiverDecision -- No --> ClerkReview\nFeeWaiverApp --> ClerkReview\nClerkReview --> FilingAccepted\nFilingAccepted -- No --> CorrectErrors\nCorrectErrors --> ClerkReview\nFilingAccepted -- Yes --> CaseNumber\nCaseNumber --> DocketDB\nCaseNumber --> ServiceProcess\nServiceProcess --> ServeDefendant\nServeDefendant --> ServiceProof\nServiceProof --> ServiceValid\nServiceValid -- No --> ReServe\nReServe --> ServeDefendant\nServiceValid -- Yes --> WaitResponse\nWaitResponse --> ResponseReceived\nResponseReceived -- No --> DefaultRequest\nResponseReceived -- Yes --> ScheduleConference\nDefaultRequest --> Judgment\nScheduleConference --> LitigationTrack\nLitigationTrack -- Standard --> DiscoveryPlan\nLitigationTrack -- Expedited --> Mediation\nMediation --> SettlementDecision\nDiscoveryPlan --> DiscoveryProcess\nDiscoveryProcess --> PretrialMotions\nPretrialMotions --> SettlementDecision\nSettlementDecision -- Yes --> SettlementAgreement\nSettlementDecision -- No --> TrialPrep\nSettlementAgreement --> CloseCase\nTrialPrep --> Trial\nTrial --> Judgment\nJudgment --> CloseCase\nCloseCase --> ArchiveDB\nArchiveDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 58,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

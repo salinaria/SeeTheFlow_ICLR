@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+FanDB[(Fan Database)]
+StatsDB[(Match Statistics Database)]
+
+Start --> Ticketing
+Start --> BroadcastPrep
+Transition --> End
+
+subgraph Pre-Match Preparation
+Ticketing[/Sell match tickets online and at counters/]
+SecurityCheck[Conduct stadium security inspection]
+TeamArrival[Teams arrive at stadium]
+WarmUp[Players warm up on the pitch]
+LineupSubmit[[Submit official team lineup]]
+WeatherCheck{Is weather suitable for play?}
+DelayMatch[Delay kickoff until conditions improve]
+
+Ticketing --> FanDB
+SecurityCheck --> WarmUp
+TeamArrival --> WarmUp
+WarmUp --> LineupSubmit
+LineupSubmit --> WeatherCheck
+WeatherCheck -- No --> DelayMatch
+DelayMatch --> WeatherCheck
+WeatherCheck -- Yes --> Kickoff
+end
+
+subgraph First Half
+Kickoff[Kickoff]
+Possession[Ball possession phase]
+FoulCheck{Is there a foul?}
+AwardSetPiece[Referee awards free kick or penalty]
+GoalAttempt[Attempt on goal]
+GoalCheck{Is a goal scored?}
+UpdateScore[/Update scoreboard and notify audience/]
+
+Kickoff --> Possession
+Possession --> FoulCheck
+FoulCheck -- Yes --> AwardSetPiece
+FoulCheck -- No --> GoalAttempt
+AwardSetPiece --> GoalAttempt
+GoalAttempt --> GoalCheck
+GoalCheck -- Yes --> UpdateScore
+GoalCheck -- No --> Possession
+UpdateScore --> StatsDB
+UpdateScore --> Possession
+end
+
+subgraph Second Half and Closure
+Halftime[[Conduct halftime team talk]]
+SecondHalf[Second half kickoff]
+Substitution{Request substitution?}
+PlayerChange[Execute player substitution]
+FullTime[Full-time whistle]
+RecordStats[/Store final match statistics/]
+PublishReport[Publish match report to media]
+
+Possession -- Halftime --> Halftime
+Halftime --> SecondHalf
+SecondHalf --> Substitution
+Substitution -- Yes --> PlayerChange
+Substitution -- No --> FullTime
+PlayerChange --> SecondHalf
+FullTime --> RecordStats
+RecordStats --> StatsDB
+RecordStats --> PublishReport
+PublishReport --> Transition
+end
+
+BroadcastPrep[Prepare live broadcast coverage]
+BroadcastPrep --> Kickoff
+FullTime -- Match ends --> End

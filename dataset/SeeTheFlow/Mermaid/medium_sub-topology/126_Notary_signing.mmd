@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+Void([Void])
+
+ClientDB[(ClientDB)]
+DocRepo[(DocRepo)]
+AuditLog[(AuditLog)]
+
+Start --> IntakeForm
+Start -- Trigger request --> ClientDB
+
+subgraph PreSigning Preparation
+    IntakeForm[/IntakeForm/]
+    VerifyIdentity[VerifyIdentity]
+    IDCheck{IDCheck}
+    KYCCheck[KYCCheck]
+    ComplianceOK{ComplianceOK}
+    DraftDocs[DraftDocs]
+    ReviewDraft[[ReviewDraft]]
+    SendPreview[/SendPreview/]
+    ConfirmMeeting[ConfirmMeeting]
+end
+
+subgraph Signing Session
+    CheckIn[CheckIn]
+    ReconfirmID[ReconfirmID]
+    CapacityCheck{CapacityCheck}
+    ExplainTerms[ExplainTerms]
+    ConsentConfirm{ConsentConfirm}
+    ExecuteSign[ExecuteSign]
+    ApplySeal[ApplySeal]
+    CollectFees[/CollectFees/]
+end
+
+subgraph PostSigning Processing
+    RecordEntry[RecordEntry]
+    ScanDocs[/ScanDocs/]
+    StorePhysical[StorePhysical]
+    UpdateRegistry[[UpdateRegistry]]
+    IssueCopies[/IssueCopies/]
+    NotifyParties[NotifyParties]
+end
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity --> IDCheck
+IDCheck -- Yes --> KYCCheck
+IDCheck -- No --> Abort
+KYCCheck --> ComplianceOK
+ComplianceOK -- Approved --> DraftDocs
+ComplianceOK -- Rejected --> Abort
+DraftDocs --> ReviewDraft
+ReviewDraft -- Approved --> SendPreview
+ReviewDraft -- Revisions required --> DraftDocs
+SendPreview --> ConfirmMeeting
+ConfirmMeeting -- Confirmed --> CheckIn
+ConfirmMeeting -- Cancelled --> Abort
+
+CheckIn --> ReconfirmID
+ReconfirmID --> CapacityCheck
+CapacityCheck -- Yes --> ExplainTerms
+CapacityCheck -- No --> Abort
+ExplainTerms --> ConsentConfirm
+ConsentConfirm -- Agrees --> ExecuteSign
+ConsentConfirm -- Declines --> Abort
+ExecuteSign --> ApplySeal
+ApplySeal --> CollectFees
+CollectFees -- Payment received --> RecordEntry
+CollectFees -- Payment failed --> Void
+
+RecordEntry --> AuditLog
+RecordEntry --> ScanDocs
+ScanDocs --> StorePhysical
+StorePhysical --> DocRepo
+ScanDocs --> UpdateRegistry
+UpdateRegistry -- Success --> IssueCopies
+UpdateRegistry -- Error --> AuditLog
+IssueCopies --> NotifyParties
+NotifyParties --> ClientDB
+NotifyParties --> End
+Abort --> AuditLog
+Void --> Abort

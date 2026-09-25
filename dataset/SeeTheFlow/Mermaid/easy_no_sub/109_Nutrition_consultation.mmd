@@ -1,0 +1,46 @@
+flowchart TD
+    A([Start Consultation]) 
+    B[/Client books appointment online or by phone/]
+    C[Confirm appointment details and send intake forms]
+    D[(Client Records Database)]
+    E[[Review medical history and prior assessments]]
+    F[Conduct initial nutrition assessment interview]
+    G[/Collect anthropometric and lab data/]
+    H{Are there medical risk factors?}
+    I[Refer to physician for clearance]
+    J([ ])
+    K[Analyze dietary intake patterns]
+    L{Nutrition goals clearly defined?}
+    M[Clarify expectations and desired outcomes]
+    N[Develop personalized nutrition plan]
+    O[[Calculate caloric and macronutrient needs]]
+    P[/Provide meal plan and educational materials/]
+    Q[Schedule follow-up session]
+    R{Client adherence adequate?}
+    S[Adjust plan based on progress feedback]
+    T[(Progress Notes Repository)]
+    U([End Consultation Cycle])
+
+    A --> B
+    B -->|Appointment confirmed| C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H -->|Yes| I
+    H -->|No| K
+    I --> J
+    J -->|Clearance received| K
+    K --> L
+    L -->|No| M
+    L -->|Yes| N
+    M --> N
+    N --> O
+    O --> P
+    P -->|Plan delivered| Q
+    Q --> R
+    R -->|No| S
+    R -->|Yes| T
+    S -->|Update records| T
+    T --> U

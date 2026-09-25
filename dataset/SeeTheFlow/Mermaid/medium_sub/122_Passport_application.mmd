@@ -1,0 +1,112 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start Passport Application])
+EndApproved([Passport Issued])
+EndRejected([Application Closed])
+Abandon([ ])
+PassportDB[(National Passport Database)]
+CitizenDB[(Citizen Registry Database)]
+NotificationSystem[[Notification Service]]
+
+Start --> PrepEntry
+EndApproved --> NotificationSystem
+EndRejected --> NotificationSystem
+NotificationSystem --> Abandon
+
+%% Subgraph 1: Preparation Phase
+subgraph Preparation Phase
+PrepEntry[Access official passport portal]
+EligibilityCheck{Is applicant eligible?}
+CreateAccount[Create online account]
+LoginAccount[Log into existing account]
+FillForm[Complete passport application form]
+UploadDocs[/Upload required documents/]
+PhotoCheck{Does photo meet requirements?}
+FixPhoto[Provide compliant biometric photo]
+FeeCalculation[System calculates application fee]
+ReviewData[Review all entered information]
+ConfirmSubmit{Confirm submission?}
+CancelProcess[Cancel application request]
+end
+
+PrepEntry --> EligibilityCheck
+EligibilityCheck -- No --> CancelProcess
+EligibilityCheck -- Yes --> CreateAccount
+CreateAccount --> LoginAccount
+LoginAccount --> FillForm
+FillForm --> UploadDocs
+UploadDocs --> PhotoCheck
+PhotoCheck -- No --> FixPhoto
+FixPhoto --> PhotoCheck
+PhotoCheck -- Yes --> FeeCalculation
+FeeCalculation --> ReviewData
+ReviewData --> ConfirmSubmit
+ConfirmSubmit -- No --> CancelProcess
+ConfirmSubmit -- Yes --> PaymentEntry
+
+CancelProcess --> EndRejected
+
+%% Subgraph 2: Payment and Submission
+subgraph Payment and Submission
+PaymentEntry[/Enter payment details/]
+ProcessPayment[[Process online payment]]
+PaymentSuccess{Was payment successful?}
+GenerateReceipt[Generate digital receipt]
+StoreApplication[Save application record]
+end
+
+PaymentEntry --> ProcessPayment
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -- Failure --> PaymentEntry
+PaymentSuccess -- Success --> GenerateReceipt
+GenerateReceipt --> StoreApplication
+StoreApplication --> PassportDB
+StoreApplication --> VerificationEntry
+
+%% Subgraph 3: Verification and Background Checks
+subgraph Verification and Background Checks
+VerificationEntry[Begin administrative review]
+IdentityCheck[[Verify identity against registry]]
+CriminalCheck[[Run background screening]]
+DataMatch{Do records match?}
+RequestMoreInfo[/Request additional information/]
+ReceiveInfo[/Applicant submits additional data/]
+ApproveApplication[Approve passport application]
+RejectApplication[Reject due to discrepancies]
+end
+
+VerificationEntry --> IdentityCheck
+IdentityCheck --> CitizenDB
+IdentityCheck --> CriminalCheck
+CriminalCheck --> DataMatch
+DataMatch -- No --> RequestMoreInfo
+RequestMoreInfo --> ReceiveInfo
+ReceiveInfo --> IdentityCheck
+DataMatch -- Yes --> ApproveApplication
+DataMatch -- Fraud detected --> RejectApplication
+
+RejectApplication --> EndRejected
+ApproveApplication --> ProductionEntry
+
+%% Subgraph 4: Passport Production and Delivery
+subgraph Passport Production and Delivery
+ProductionEntry[Initiate passport production]
+PrintPassport[[Print secure passport booklet]]
+QualityCheck{Pass quality inspection?}
+ReprintPassport[Reprint passport booklet]
+DispatchPassport[Dispatch via secure courier]
+DeliveryConfirm{Delivery confirmed?}
+ArchiveRecord[Archive completed application]
+end
+
+ProductionEntry --> PrintPassport
+PrintPassport --> QualityCheck
+QualityCheck -- No --> ReprintPassport
+ReprintPassport --> PrintPassport
+QualityCheck -- Yes --> DispatchPassport
+DispatchPassport --> DeliveryConfirm
+DeliveryConfirm -- No --> DispatchPassport
+DeliveryConfirm -- Yes --> ArchiveRecord
+ArchiveRecord --> PassportDB
+ArchiveRecord --> EndApproved

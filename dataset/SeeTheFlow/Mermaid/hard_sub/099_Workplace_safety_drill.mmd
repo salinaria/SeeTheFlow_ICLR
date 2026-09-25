@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Safety Drill Initiated])
+End([Drill Closed])
+Archive([ ])
+RegDB[(Regulatory Requirements Database)]
+PolicyDB[(Corporate Safety Policy Repository)]
+LessonsDB[(Lessons Learned Database)]
+
+Start --> PlanTrigger{Is drill scheduled or incident-driven?}
+PlanTrigger -- Scheduled --> DefineScope
+PlanTrigger -- Incident-driven --> DefineScope
+PlanTrigger -- Compliance update --> ReviewRegulations
+
+ReviewRegulations[/Review applicable safety regulations/]
+ReviewRegulations --> RegDB
+RegDB --> DefineScope
+
+subgraph Planning Phase
+DefineScope[Define drill objectives and scope]
+RiskAssess[Conduct site risk assessment]
+IdentifyScenarios[Select emergency scenarios]
+StakeholderList[Identify key stakeholders]
+BudgetApproval{Budget approved?}
+ReviseBudget[Revise cost estimates]
+ApprovePlan[[Approve drill master plan]]
+SetDate[Schedule drill date and time]
+NotifyLeaders[/Notify department leaders/]
+EndPlanning([Planning complete])
+end
+
+DefineScope --> RiskAssess
+RiskAssess --> IdentifyScenarios
+IdentifyScenarios --> StakeholderList
+StakeholderList --> BudgetApproval
+BudgetApproval -- No --> ReviseBudget
+ReviseBudget --> BudgetApproval
+BudgetApproval -- Yes --> ApprovePlan
+ApprovePlan --> SetDate
+SetDate --> NotifyLeaders
+NotifyLeaders --> EndPlanning
+
+subgraph Preparation and Communication
+DevelopMaterials[Prepare drill materials and scripts]
+AssignRoles[Assign emergency roles]
+TrainWardens[[Conduct warden training session]]
+PrepareEquipment[Inspect safety equipment]
+CommsPlan[Establish communication plan]
+SendNotice[/Send drill announcement to staff/]
+ConfirmAttendance{All critical roles confirmed?}
+EscalateGaps[Escalate resource gaps]
+ReadyCheck([Preparation ready])
+end
+
+EndPlanning --> DevelopMaterials
+DevelopMaterials --> AssignRoles
+AssignRoles --> TrainWardens
+TrainWardens --> PrepareEquipment
+PrepareEquipment --> CommsPlan
+CommsPlan --> SendNotice
+SendNotice --> ConfirmAttendance
+ConfirmAttendance -- No --> EscalateGaps
+EscalateGaps --> ConfirmAttendance
+ConfirmAttendance -- Yes --> ReadyCheck
+
+subgraph Drill Execution
+ActivateAlarm[Activate alarm system]
+ObserveResponse[Monitor employee response]
+EvacuateStaff[Employees evacuate to assembly points]
+AccountHeadcount[/Collect headcount reports/]
+MissingPersons{Anyone missing?}
+SearchProcedure[Initiate search protocol]
+SimulateScenario[Simulate emergency conditions]
+EngageFirstAid[[Perform first aid simulation]]
+TimeTracking[/Record response times/]
+EndDrill([Drill execution complete])
+end
+
+ReadyCheck --> ActivateAlarm
+ActivateAlarm --> ObserveResponse
+ObserveResponse --> EvacuateStaff
+EvacuateStaff --> AccountHeadcount
+AccountHeadcount --> MissingPersons
+MissingPersons -- Yes --> SearchProcedure
+SearchProcedure --> AccountHeadcount
+MissingPersons -- No --> SimulateScenario
+SimulateScenario --> EngageFirstAid
+EngageFirstAid --> TimeTracking
+TimeTracking --> EndDrill
+
+subgraph Post-Drill Review
+CollectFeedback[/Gather participant feedback/]
+AnalyzePerformance[Analyze drill performance metrics]
+CompareStandards{Meet compliance standards?}
+DocumentFindings[Document findings and gaps]
+CreateActionPlan[Develop corrective action plan]
+AssignImprovements[Assign improvement owners]
+UpdatePolicies[[Update safety procedures]]
+ReportManagement[/Submit report to management/]
+CloseReview([Review finalized])
+end
+
+EndDrill --> CollectFeedback
+CollectFeedback --> AnalyzePerformance
+AnalyzePerformance --> CompareStandards
+CompareStandards -- No --> DocumentFindings
+CompareStandards -- Yes --> DocumentFindings
+DocumentFindings --> CreateActionPlan
+CreateActionPlan --> AssignImprovements
+AssignImprovements --> UpdatePolicies
+UpdatePolicies --> ReportManagement
+ReportManagement --> CloseReview
+
+CloseReview --> LessonsDB
+LessonsDB --> PolicyDB
+PolicyDB --> Archive
+Archive --> End

@@ -1,0 +1,60 @@
+flowchart TD
+    Start([Start])
+    Browse[Browse]
+    ViewCart[ViewCart]
+    CartDB[(CartDB)]
+    CheckStock[CheckStock]
+    StockOK{StockOK}
+    UpdateQty[UpdateQty]
+    EmptyCart{EmptyCart}
+    CheckoutStart[CheckoutStart]
+    LoginDecision{LoginDecision}
+    LoginPage[/LoginPage/]
+    AuthService[[AuthService]]
+    AuthOK{AuthOK}
+    ShippingForm[/ShippingForm/]
+    ValidateAddress[ValidateAddress]
+    AddressValid{AddressValid}
+    ShippingDB[(ShippingDB)]
+    PaymentForm[/PaymentForm/]
+    ProcessPayment[[ProcessPayment]]
+    PaymentGateway[(PaymentGateway)]
+    PaymentSuccess{PaymentSuccess}
+    CreateOrder[CreateOrder]
+    OrderDB[(OrderDB)]
+    SendEmail[[SendEmail]]
+    Confirmation[/Confirmation/]
+    EndSuccess([EndSuccess])
+    EndFail([EndFail])
+
+    Start --> Browse
+    Browse --> ViewCart
+    ViewCart --> CartDB
+    CartDB --> CheckStock
+    CheckStock --> StockOK
+    StockOK -- No --> UpdateQty
+    UpdateQty --> EmptyCart
+    StockOK -- Yes --> CheckoutStart
+    EmptyCart -- Yes --> EndFail
+    EmptyCart -- No --> CheckoutStart
+    CheckoutStart --> LoginDecision
+    LoginDecision -- No --> LoginPage
+    LoginPage --> AuthService
+    AuthService --> AuthOK
+    AuthOK -- Failed --> EndFail
+    AuthOK -- Success --> ShippingForm
+    LoginDecision -- Yes --> ShippingForm
+    ShippingForm --> ValidateAddress
+    ValidateAddress --> AddressValid
+    AddressValid -- No --> ShippingForm
+    AddressValid -- Yes --> ShippingDB
+    ShippingDB --> PaymentForm
+    PaymentForm --> ProcessPayment
+    ProcessPayment --> PaymentGateway
+    PaymentGateway --> PaymentSuccess
+    PaymentSuccess -- No --> EndFail
+    PaymentSuccess -- Yes --> CreateOrder
+    CreateOrder --> OrderDB
+    OrderDB --> SendEmail
+    SendEmail --> Confirmation
+    Confirmation --> EndSuccess

@@ -1,0 +1,33 @@
+flowchart TD
+    A(["Decide if interior has high buildup"]) --> B["Turn the electricity back on to the unit"]
+    B --> C{"Spray from the inside out after exterior is done"}
+    C -->|"No"| D["Is the unit clean?"]
+    C -->|"Yes"| E["Inspect the unit to ensure it is clean"]
+    E --> B
+    D --> F{"Is there high buildup?"}
+    F -->|"No"| G["Use a multimeter to check the voltage"]
+    F -->|"Yes"| H["Gather required tools"]
+    H --> D
+    G --> I["Start"]
+    I --> J{"Is the electricity off?"}
+    J -->|"No"| K["The AC unit is cleaned and reassembled"]
+    J -->|"Yes"| I
+    K --> L["Ensure the electricity to the AC unit is turned off"]
+    L --> M{"Is the unit free of electrical voltage?"}
+    M -->|"No"| N["Use the appropriate tool to remove screws from the metal shielding"]
+    M -->|"Yes"| L
+    N --> O{"Are all screws secured?"}
+    O -->|"No"| P["Spray from the inside out directly"]
+    O -->|"Yes"| Q["Are all screws removed?"]
+    P --> Q
+    Q --> R["Reattach the metal shielding with screws"]
+    R --> S["Turn off the electricity"]
+    S --> T["End"]
+    T --> U{"Use a garden hose with low/no pressure to clean the exterior"}
+    U -->|"No"| V["Clean out any debris at the bottom of the unit"]
+    U -->|"Yes"| S
+    V --> W{"Remove the metal shielding"}
+    W -->|"No"| X["Do not proceed until voltage is confirmed to be absent"]
+    W -->|"Yes"| V
+    X --> Y[/"Continue spraying until debris is removed and fins are clean"/]
+    Y --> Z(["Is the buildup peeling off?"])

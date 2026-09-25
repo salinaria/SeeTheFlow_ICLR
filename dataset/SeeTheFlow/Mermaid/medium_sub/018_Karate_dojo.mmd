@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Student Interested in Training])
+Inquiry[/Receive inquiry by phone or website/]
+DB[(Membership Database)]
+End([Student Journey Complete])
+Exit([ ])
+Certificate[/Issue rank certificate/]
+
+Start --> Inquiry
+Inquiry -- Store lead --> DB
+DB --> OrientationCheck{Schedule orientation session?}
+
+subgraph Enrollment and Onboarding
+    Orientation[Conduct dojo orientation tour]
+    TrialClass[Offer trial class participation]
+    Waiver[/Collect signed waiver form/]
+    MedicalCheck{Medical clearance required?}
+    Approve[Approve student enrollment]
+    Reject[Politely decline application]
+    Payment[/Process membership payment/]
+    CreateProfile[[Create student profile in system]]
+end
+
+subgraph Training Operations
+    Schedule[Assign to appropriate class level]
+    Warmup[Lead structured warm up session]
+    Basics[Practice kihon fundamentals]
+    Kata[Perform kata sequences]
+    Sparring{Sparring scheduled today?}
+    Kumite[Conduct supervised kumite drills]
+    Cooldown[Guide cooldown and reflection]
+    RecordAttendance[/Log attendance record/]
+    UpdateProgress[[Update progress tracking]]
+end
+
+subgraph Evaluation and Advancement
+    Eligibility{Eligible for belt examination?}
+    PrepClass[Organize exam preparation workshop]
+    Exam[Conduct formal belt examination]
+    Result{Did student pass evaluation?}
+    Promote[Award new belt rank]
+    Feedback[Provide improvement feedback]
+end
+
+OrientationCheck -- Yes --> Orientation
+OrientationCheck -- No --> Exit
+Orientation --> TrialClass
+TrialClass -- Interested --> Waiver
+TrialClass -- Not interested --> Exit
+Waiver --> MedicalCheck
+MedicalCheck -- Yes --> Approve
+MedicalCheck -- No --> Reject
+Reject --> End
+Approve --> Payment
+Payment -- Confirmed --> CreateProfile
+CreateProfile --> Schedule
+
+Schedule --> Warmup
+Warmup --> Basics
+Basics --> Kata
+Kata --> Sparring
+Sparring -- Yes --> Kumite
+Sparring -- No --> Cooldown
+Kumite --> Cooldown
+Cooldown --> RecordAttendance
+RecordAttendance --> UpdateProgress
+UpdateProgress --> Eligibility
+
+Eligibility -- Yes --> PrepClass
+Eligibility -- No --> Schedule
+PrepClass --> Exam
+Exam --> Result
+Result -- Pass --> Promote
+Result -- Fail --> Feedback
+Promote --> Certificate
+Certificate --> DB
+Feedback --> Schedule
+DB --> End

@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start])
+Queue[Queue]
+OfficerCall[OfficerCall]
+EndClear([EndClear])
+EndDeny([EndDeny])
+EmptyExit([EmptyExit])
+
+ImmigrationDB[(ImmigrationDB)]
+WatchlistDB[(WatchlistDB)]
+BiometricSystem[[BiometricSystem]]
+
+Start --> Queue
+Queue --> OfficerCall
+OfficerCall -- Proceed --> DocScan
+
+subgraph Document Inspection Phase
+DocScan[/DocScan/]
+CheckValidity[CheckValidity]
+ValidDoc{ValidDoc}
+InspectVisa[InspectVisa]
+VisaRequired{VisaRequired}
+VisaValid{VisaValid}
+end
+
+DocScan --> CheckValidity
+CheckValidity --> ValidDoc
+ValidDoc -- Yes --> InspectVisa
+ValidDoc -- No --> SecondaryReferral
+InspectVisa --> VisaRequired
+VisaRequired -- No --> SecurityCheck
+VisaRequired -- Yes --> VisaValid
+VisaValid -- Valid --> SecurityCheck
+VisaValid -- Invalid --> SecondaryReferral
+
+subgraph Security and Identity Verification
+SecurityCheck[SecurityCheck]
+QueryWatchlist[/QueryWatchlist/]
+WatchHit{WatchHit}
+CaptureBiometrics[CaptureBiometrics]
+VerifyBiometrics{VerifyBiometrics}
+end
+
+SecurityCheck --> QueryWatchlist
+QueryWatchlist --> WatchlistDB
+WatchlistDB --> WatchHit
+WatchHit -- No --> CaptureBiometrics
+WatchHit -- Yes --> SecondaryReferral
+CaptureBiometrics --> BiometricSystem
+BiometricSystem --> VerifyBiometrics
+VerifyBiometrics -- Match --> EntryDecision
+VerifyBiometrics -- Mismatch --> SecondaryReferral
+
+subgraph Decision and Outcome
+EntryDecision[EntryDecision]
+Admissible{Admissible}
+StampPassport[StampPassport]
+SecondaryReferral[[SecondaryReferral]]
+end
+
+EntryDecision --> Admissible
+Admissible -- Yes --> StampPassport
+Admissible -- No --> SecondaryReferral
+StampPassport --> ImmigrationDB
+ImmigrationDB --> EndClear
+SecondaryReferral --> EndDeny
+EndClear --> EmptyExit
+EndDeny --> EmptyExit

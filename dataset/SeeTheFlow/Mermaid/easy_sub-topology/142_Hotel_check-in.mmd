@@ -1,0 +1,51 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+DB[(DB)]
+PaymentDB[(PaymentDB)]
+
+Start --> A1
+
+subgraph Pre-Arrival and Verification
+A1[A1] --> A2[/A2/]
+A2 --> A3[A3]
+A3 --> DB
+DB --> A4{A4}
+A4 -- No --> A5[A5]
+A4 -- Yes --> A6[A6]
+A5 --> A6
+A6 --> A7{A7}
+A7 -- No --> A8[A8]
+A7 -- Yes --> B1
+A8 --> Exit
+end
+
+subgraph Booking and Payment Processing
+B1[B1] --> B2{B2}
+B2 -- Yes --> B3[B3]
+B2 -- No --> B4[B4]
+B3 --> DB
+DB --> B4
+B4 --> B5[/B5/]
+B5 --> B6{B6}
+B6 -- No --> B7[B7]
+B6 -- Approved --> B8[B8]
+B7 --> B5
+B8 --> PaymentDB
+PaymentDB --> C1
+end
+
+subgraph Room Allocation and Guest Services
+C1[C1] --> C2[[C2]]
+C2 --> C3[/C3/]
+C3 --> C4{C4}
+C4 -- Yes --> C5[C5]
+C4 -- No --> C6[C6]
+C5 --> C6
+C6 --> C7[/C7/]
+C7 --> C8[C8]
+C8 --> DB
+DB --> End
+end

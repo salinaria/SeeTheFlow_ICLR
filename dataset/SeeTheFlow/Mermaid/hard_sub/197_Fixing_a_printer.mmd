@@ -1,0 +1,115 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Start Printer Repair])
+UserReport[/User reports printing problem/]
+TicketDB[(Service Ticket Database)]
+KnowledgeBase[(Troubleshooting Knowledge Base)]
+EndSuccess([Printer Working Normally])
+EndFail([Escalate or Replace Printer])
+EmptyEnd([ ])
+
+Start --> UserReport
+UserReport -->|Log issue| TicketDB
+TicketDB --> DiagnoseStart
+KnowledgeBase --> DiagnoseStart
+
+%% =========================
+subgraph Initial_Assessment [Initial Assessment Phase]
+
+DiagnoseStart[Review the reported symptoms carefully]
+PowerCheck{Is the printer powered on?}
+TurnOn[Power on the printer]
+PowerCableCheck[Inspect power cable connection]
+OutletCheck{Is wall outlet functional?}
+TestOutlet[/Test outlet with another device/]
+PowerResolved{Power restored?}
+DisplayCheck{Any error message displayed?}
+RecordError[/Record error code shown/]
+
+DiagnoseStart --> PowerCheck
+PowerCheck -->|No| TurnOn
+PowerCheck -->|Yes| DisplayCheck
+TurnOn --> PowerCableCheck
+PowerCableCheck --> OutletCheck
+OutletCheck -->|No| TestOutlet
+OutletCheck -->|Yes| PowerResolved
+TestOutlet --> PowerResolved
+PowerResolved -->|No| EndFail
+PowerResolved -->|Yes| DisplayCheck
+DisplayCheck -->|Yes| RecordError
+DisplayCheck -->|No| BasicPrintTest
+
+end
+
+%% =========================
+subgraph Basic_Troubleshooting [Basic Troubleshooting Phase]
+
+BasicPrintTest[Attempt to print a test page]
+PrintSuccess{Did the test page print?}
+CheckPaper[Inspect paper tray and alignment]
+PaperJamCheck{Paper jam detected?}
+ClearJam[Carefully remove jammed paper]
+CheckInk[Check ink or toner levels]
+LowInk{Ink or toner low?}
+ReplaceInk[Replace ink or toner cartridge]
+CoverCloseCheck{Are all covers securely closed?}
+RestartPrinter[Restart the printer device]
+ReprintTest[Print test page again]
+
+BasicPrintTest --> PrintSuccess
+PrintSuccess -->|Yes| EndSuccess
+PrintSuccess -->|No| CheckPaper
+CheckPaper --> PaperJamCheck
+PaperJamCheck -->|Yes| ClearJam
+PaperJamCheck -->|No| CheckInk
+ClearJam --> RestartPrinter
+CheckInk --> LowInk
+LowInk -->|Yes| ReplaceInk
+LowInk -->|No| CoverCloseCheck
+ReplaceInk --> RestartPrinter
+CoverCloseCheck --> RestartPrinter
+RestartPrinter --> ReprintTest
+ReprintTest -->|Successful| EndSuccess
+ReprintTest -->|Still failing| ConnectionPhase
+
+end
+
+%% =========================
+subgraph Connection_and_Software [Connection and Software Diagnostics]
+
+ConnectionPhase[Investigate connectivity and drivers]
+ConnectionType{USB or Network printer?}
+CheckUSB[Inspect USB cable and port]
+ReconnectUSB[Reconnect USB cable securely]
+NetworkCheck[Verify network connection status]
+PingPrinter[/Ping printer IP address/]
+OnlineStatus{Printer reachable on network?}
+DriverCheck[Check installed printer driver]
+UpdateDriver[[Update or reinstall printer driver]]
+SpoolerCheck[[Restart print spooler service]]
+FirmwareCheck[[Check firmware updates]]
+AdvancedTest[Perform advanced diagnostic print]
+AdvancedSuccess{Issue resolved after diagnostics?}
+
+ConnectionPhase --> ConnectionType
+ConnectionType -->|USB| CheckUSB
+ConnectionType -->|Network| NetworkCheck
+CheckUSB --> ReconnectUSB
+ReconnectUSB --> DriverCheck
+NetworkCheck --> PingPrinter
+PingPrinter --> OnlineStatus
+OnlineStatus -->|No| EndFail
+OnlineStatus -->|Yes| DriverCheck
+DriverCheck --> UpdateDriver
+UpdateDriver --> SpoolerCheck
+SpoolerCheck --> FirmwareCheck
+FirmwareCheck --> AdvancedTest
+AdvancedTest --> AdvancedSuccess
+AdvancedSuccess -->|Yes| EndSuccess
+AdvancedSuccess -->|No| EndFail
+
+end
+
+EndSuccess --> EmptyEnd
+EndFail --> EmptyEnd

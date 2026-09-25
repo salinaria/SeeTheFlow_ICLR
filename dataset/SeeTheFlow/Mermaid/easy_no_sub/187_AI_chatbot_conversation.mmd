@@ -1,0 +1,43 @@
+flowchart TD
+    A([User opens chat interface])
+    B[/User submits message/]
+    C[Validate input format and length]
+    D{Input valid?}
+    E[Return validation error message]
+    F([ ])
+    G[Preprocess text and normalize tokens]
+    H[[Intent recognition module]]
+    I{Intent recognized?}
+    J[Trigger fallback response]
+    K[[Entity extraction service]]
+    L[(Conversation history database)]
+    M[Retrieve past context]
+    N[Compose prompt with context]
+    O[[Language model inference]]
+    P[/Generate response text/]
+    Q{Response safe and compliant?}
+    R[Apply content moderation filter]
+    S[/Send response to user/]
+    T([Conversation completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    D -- Yes --> G
+    G --> H
+    H --> I
+    I -- No --> J
+    J --> P
+    I -- Yes --> K
+    K --> M
+    M -- Fetch history --> L
+    L -- Return context --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- No --> R
+    R --> S
+    Q -- Yes --> S
+    S --> T

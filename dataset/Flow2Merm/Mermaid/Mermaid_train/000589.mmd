@@ -1,0 +1,8 @@
+flowchart TD
+    Start(["Start"]) --> InputKey[/"Accept 'key' as the identifier for the metric."/]
+    InputKey --> InputToAdd[/"Accept 'to_add' with a default value of 1, indicating the increment amount."/]
+    InputToAdd --> CheckKey{"Does the 'key' exist in 'self.value'?"}
+    CheckKey --> |"Yes"| IncrementMetric["Call the 'incr' method on 'self.value[key]' with 'to_add' as the argument."]
+    CheckKey --> |"No"| CreateCountMetric["Assign 'self.value[key]' to a new 'CountMetric' object."]
+    CreateCountMetric --> IncrementMetric
+    IncrementMetric --> End(["End"])

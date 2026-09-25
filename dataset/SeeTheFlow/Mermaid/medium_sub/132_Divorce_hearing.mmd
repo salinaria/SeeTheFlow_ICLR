@@ -1,0 +1,111 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Divorce Hearing Initiated])
+END([Divorce Finalized])
+CLOSE([Case Closed])
+APPEAL([Appeal Filed])
+ARCHIVE[(Court Records Database)]
+NOTICE[/Hearing Notice Sent to Parties/]
+EMPTY([ ])
+
+START --> NOTICE
+NOTICE -- Delivered --> A1
+NOTICE -- Failed Delivery --> RESCHED
+RESCHED[Reschedule Hearing Date]
+RESCHED --> NOTICE
+
+subgraph Pre-Hearing Preparation
+A1[Case filing reviewed by court clerk]
+A2{Jurisdiction valid?}
+A3[Assign family court judge]
+A4[/Notify both spouses of schedule/]
+A5[Exchange financial disclosures]
+A6{All documents submitted?}
+A7[[Request missing documentation]]
+A8[(Evidence Repository)]
+A9[Schedule mediation session]
+A10{Settlement reached?}
+A11[Prepare settlement agreement]
+A12[Proceed to contested hearing]
+end
+
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> CLOSE
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A5
+A6 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+A10 -- Yes --> A11
+A10 -- No --> A12
+
+subgraph Courtroom Proceedings
+B1([Court session begins])
+B2[Judge calls the case]
+B3[/Verify presence of both parties/]
+B4{Both parties present?}
+B5[Proceed in absence of one party]
+B6[Opening statements presented]
+B7[Petitioner presents evidence]
+B8[Respondent presents evidence]
+B9[[Witness testimony process]]
+B10{Children involved?}
+B11[Review custody arrangements]
+B12[Review financial support claims]
+B13{Additional evidence required?}
+B14[Schedule additional hearing date]
+B15[Closing arguments delivered]
+end
+
+A11 --> B1
+A12 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B6
+B4 -- No --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 --> B10
+B10 -- Yes --> B11
+B10 -- No --> B12
+B11 --> B12
+B12 --> B13
+B13 -- Yes --> B14
+B13 -- No --> B15
+B14 --> B1
+
+subgraph Judgment and Post-Hearing
+C1[Judge reviews all submitted materials]
+C2{Legal grounds satisfied?}
+C3[Draft divorce decree]
+C4[/Issue written judgment to parties/]
+C5[Determine asset division]
+C6[Determine custody and support orders]
+C7{Any party contests decision?}
+C8[[Initiate appeals process]]
+C9[Update civil status records]
+end
+
+B15 --> C1
+C1 --> C2
+C2 -- No --> CLOSE
+C2 -- Yes --> C3
+C3 --> C5
+C5 --> C6
+C6 --> C4
+C4 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> APPEAL
+C9 --> ARCHIVE
+ARCHIVE --> END
+END --> EMPTY
+CLOSE --> ARCHIVE

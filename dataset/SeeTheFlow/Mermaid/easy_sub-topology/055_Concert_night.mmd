@@ -1,0 +1,72 @@
+flowchart TD
+
+A([A])
+Z([Z])
+T1([T1])
+DB[(DB)]
+LOG[(LOG)]
+
+A -->|e| B
+B[/B/] --> C{C}
+C -- No --> R[R]
+C -- Yes --> D
+
+subgraph Pre-Event Preparation
+    D[D]
+    E{E}
+    F[F]
+    G[G]
+    H[/H/]
+    I[[I]]
+end
+
+D --> E
+E -- Yes --> F
+E -- No --> H
+H --> I
+I -- Verified --> G
+I -- Rejected --> R
+F --> G
+
+subgraph Guest Experience
+    J[J]
+    K[/K/]
+    L{L}
+    M[M]
+    N[N]
+    O[[O]]
+    P{P}
+    Q[Q]
+end
+
+G --> J
+J --> K
+J --> L
+L -- Yes --> M
+L -- No --> N
+M --> N
+N --> O
+O --> P
+P -- Approved --> Q
+P -- Declined --> N
+
+subgraph Live Performance Management
+    S[S]
+    U[/U/]
+    V{V}
+    W[W]
+    X[X]
+end
+
+Q --> S
+S --> U
+U --> V
+V -- Yes --> W
+V -- No --> X
+W -->|e| X
+X --> T1
+T1 -->|e| Y[Y]
+
+R --> LOG
+Y --> DB
+Y --> Z

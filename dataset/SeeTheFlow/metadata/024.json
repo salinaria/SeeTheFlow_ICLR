@@ -1,0 +1,72 @@
+{
+  "index": 24,
+  "context": "Gardening in the backyard",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Gardening Project])\n    B([ ])\n    C[Assess backyard conditions and sunlight exposure]\n    D[/Collect soil samples for testing/]\n    E{Is soil quality adequate?}\n    F[Amend soil with compost and nutrients]\n    G[[Design garden layout and plant selection]] \n    H[/Create planting schedule/] \n    I[Purchase seeds and gardening supplies]\n    J[(Gardening Inventory)]\n    K[Prepare garden beds and loosen soil]\n    L[Plant seeds or seedlings carefully]\n    M{Is irrigation system available?}\n    N[Install drip irrigation system]\n    O[Water plants consistently]\n    P{Are pests or diseases detected?}\n    Q[Apply organic pest control methods]\n    R[Monitor plant growth and health weekly]\n    S[/Record observations in garden log/]\n    T[(Garden Log Database)]\n    U{Are plants ready for harvest?}\n    V[Harvest mature vegetables and flowers]\n    W([Project Complete])\n\n    A --> B\n    B --> C\n    C -- Soil sampled --> D\n    D --> E\n    E -- No --> F\n    E -- Yes --> G\n    F --> G\n    G -- Layout approved --> H\n    H --> I\n    I -- Supplies acquired --> J\n    J --> K\n    K --> L\n    L --> M\n    M -- No --> N\n    M -- Yes --> O\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> R\n    Q --> R\n    R -- Weekly review --> S\n    S --> T\n    T --> U\n    U -- Yes --> V\n    U -- Not yet --> O\n    V --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Begin backyard gardening initiative])\nEmpty([ ])\nMotivationCheck{Is there time and commitment available?}\nWeatherMonitor{Are weather conditions suitable?}\nPlantDatabase[(Plant Knowledge Base)]\nToolShed[(Tool Inventory)]\nEnd([Garden cycle completed])\n\nStart --> Empty\nEmpty --> MotivationCheck\nMotivationCheck -- Yes --> AssessSpace\nMotivationCheck -- No --> End\nWeatherMonitor -- Favorable --> SowSeeds\nWeatherMonitor -- Unfavorable --> InstallIrrigation\nPlantSelection -- Reference --> PlantDatabase\nBuySupplies -- Check availability --> ToolShed\nHarvestProduce --> CompostWaste\nCompostWaste --> End\n\nsubgraph Planning Phase\nAssessSpace[Evaluate backyard size and layout]\nSoilTest[/Collect and analyze soil samples/]\nSunlightCheck{Does the area receive enough sunlight?}\nDesignLayout[Create a functional garden design]\nPlantSelection[Select suitable plants]\n\nAssessSpace --> SoilTest\nSoilTest --> SunlightCheck\nSunlightCheck -- Adequate --> DesignLayout\nSunlightCheck -- Limited --> PlantSelection\nDesignLayout --> PlantSelection\nend\n\nsubgraph Preparation Phase\nClearArea[Remove weeds and debris]\nImproveSoil[Amend soil with compost and nutrients]\nInstallIrrigation[Set up irrigation system]\nBuySupplies[/Purchase seeds and materials/]\nHireHelp[[Consult gardening specialist]]\n\nPlantSelection --> ClearArea\nClearArea --> ImproveSoil\nImproveSoil --> InstallIrrigation\nInstallIrrigation --> BuySupplies\nBuySupplies --> HireHelp\nHireHelp -- Guidance received --> WeatherMonitor\nend\n\nsubgraph Planting and Care Phase\nSowSeeds[Plant seeds according to layout]\nTransplantSeedlings[Move seedlings into prepared beds]\nWaterInitial[Water thoroughly after planting]\nMulchBeds[Apply mulch to retain moisture]\nPestDecision{Are pests or diseases detected?}\nApplyTreatment[[Apply organic pest control]]\nHealthyDecision{Are plants growing healthy?}\nHarvestProduce[Harvest mature vegetables and herbs]\nCompostWaste[Compost plant residues]\n\nSowSeeds --> TransplantSeedlings\nTransplantSeedlings --> WaterInitial\nWaterInitial --> MulchBeds\nMulchBeds --> PestDecision\nPestDecision -- Yes --> ApplyTreatment\nPestDecision -- No --> HealthyDecision\nApplyTreatment --> HealthyDecision\nHealthyDecision -- Thriving --> HarvestProduce\nHealthyDecision -- Issues detected --> HireHelp\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Backyard Gardening])\nB[Assess the backyard conditions and layout]\nC[/Collect soil samples for testing/]\nD[[Conduct soil analysis]]\nE[(Soil Test Records)]\nF{Is soil fertile and balanced?}\nG[Amend soil with compost and nutrients]\nH[Soil Prep]\nI[/Select suitable plants for climate/]\nJ[[Research plant compatibility]]\nK{Are plants in season?}\nL[Purchase seeds or seedlings]\nM[(Seed Inventory)]\nN[Design garden layout plan]\nO[Mark planting zones]\nP{Is irrigation system available?}\nQ[Install drip irrigation lines]\nR[Water Access]\nS[Plant seeds at proper depth]\nT[Transplant seedlings carefully]\nU[/Water thoroughly after planting/]\nV{Are pests visible?}\nW[[Apply organic pest control]]\nX[Mulching]\nY[Monitor plant growth weekly]\nZ{Are plants thriving?}\nAA[Adjust watering and nutrients]\nAB[Harvest mature produce]\nAC[/Store harvested crops properly/]\nAD([ ])\nAE([End Gardening Cycle])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI --> J\nJ --> K\nK -- No --> I\nK -- Yes --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP -- No --> Q\nP -- Yes --> R\nQ --> R\nR --> S\nS --> U\nR -- Using seedlings --> T\nT --> U\nU --> V\nV -- Yes --> W\nV -- No --> X\nW --> X\nX --> Y\nY --> Z\nZ -- No --> AA\nZ -- Yes --> AB\nAA --> Y\nAB --> AC\nAC --> AD\nAD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Gardening Project])\nEnd([Garden Maintenance Complete])\nTransition([ ])\n\nWeatherDB[(Local Climate Data)]\nGardenLog[(Garden Log Database)]\n\nStart --> WeatherDB\nWeatherDB -- Review data --> PlanCheck\nStart --> Transition\n\nsubgraph Planning Phase\n    PlanCheck{Is backyard suitable for gardening?}\n    SoilTest[/Collect soil sample and test nutrients/]\n    SunlightCheck[Assess sunlight exposure]\n    DrainageCheck[Check drainage conditions]\n    AmendSoil[[Soil Amendment Procedure]]\n    GardenDesign[Create garden layout plan]\n    ToolList[/List required tools and materials/]\n    PurchaseSupplies[Buy seeds, tools, compost]\nend\n\nTransition --> PlanCheck\nPlanCheck -- No --> End\nPlanCheck -- Yes --> SoilTest\nSoilTest --> SunlightCheck\nSunlightCheck --> DrainageCheck\nDrainageCheck -- Poor drainage --> AmendSoil\nDrainageCheck -- Good drainage --> GardenDesign\nAmendSoil --> GardenDesign\nGardenDesign --> ToolList\nToolList --> PurchaseSupplies\n\nsubgraph Preparation Phase\n    ClearArea[Remove weeds and debris]\n    MarkBeds[Mark garden beds]\n    TillSoil[[Till Soil Subroutine]]\n    AddCompost[Incorporate compost evenly]\n    InstallIrrigation[Install irrigation system]\n    BedInspection{Are beds properly prepared?}\nend\n\nPurchaseSupplies --> ClearArea\nClearArea --> MarkBeds\nMarkBeds --> TillSoil\nTillSoil --> AddCompost\nAddCompost --> InstallIrrigation\nInstallIrrigation --> BedInspection\nBedInspection -- No --> TillSoil\nBedInspection -- Yes --> PlantingStart\n\nsubgraph Planting and Care Phase\n    PlantingStart([Begin Planting])\n    SowSeeds[/Sow seeds or transplant seedlings/]\n    WaterPlants[Water thoroughly after planting]\n    MulchBeds[Apply mulch layer]\n    GrowthCheck{Are plants growing well?}\n    Fertilize[[Fertilization Routine]]\n    PestControl[[Pest Management Routine]]\n    Harvest[Harvest mature crops]\n    RecordYield[/Record yield and observations/]\nend\n\nBedInspection -- Approved --> PlantingStart\nPlantingStart --> SowSeeds\nSowSeeds --> WaterPlants\nWaterPlants --> MulchBeds\nMulchBeds --> GrowthCheck\nGrowthCheck -- No --> Fertilize\nFertilize --> PestControl\nPestControl --> GrowthCheck\nGrowthCheck -- Yes --> Harvest\nHarvest --> RecordYield\nRecordYield --> GardenLog\nGardenLog -- Store data --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Gardening Project])\nB([ ])\nC[Assess backyard conditions and sunlight exposure]\nD[/Collect soil samples/]\nE[[Test Soil Quality]]\nF[(Soil Test Records)]\nG{Is soil fertile?}\nH[Amend soil with compost and nutrients]\nI[Select suitable plants]\nJ[/Review climate data/]\nK[(Planting Calendar Database)]\nL{Is it planting season?}\nM[Purchase seeds or seedlings]\nN[/Gather gardening tools/]\nO[[Prepare Gardening Tools]]\nP[Clear weeds and debris]\nQ[Loosen and till the soil]\nR{Install irrigation system?}\nS[Set up drip irrigation lines]\nT[Mark planting layout]\nU[Dig planting holes]\nV[Place seeds or seedlings carefully]\nW[Cover roots and firm soil]\nX[Water thoroughly after planting]\nY([ ])\nZ{Apply mulch?}\nAA[Spread organic mulch evenly]\nAB[Monitor plant growth weekly]\nAC[/Record growth observations/]\nAD[(Garden Log Database)]\nAE{Are pests detected?}\nAF[Apply organic pest control]\nAG{Are plants healthy?}\nAH[Adjust watering and nutrients]\nAI[Prune and remove dead leaves]\nAJ[Harvest mature produce]\nAK[/Store harvested crops/]\nAL[(Storage Inventory)]\nAM[Clean and store tools]\nAN([End Gardening Cycle])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nE --> G\nG -- No --> H\nG -- Yes --> I\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- No --> I\nL -- Yes --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR -- Yes --> S\nR -- No --> T\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AB\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- Yes --> AF\nAE -- No --> AG\nAF --> AG\nAG -- No --> AH\nAG -- Yes --> AI\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 45,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Gardening Project])\nEnd([Garden Cycle Complete])\nPause([ ])\nWeatherDB[(Weather Records)]\nPlantDB[(Plant Selection Database)]\n\nStart --> Pause\nPause --> AssessGoal\nWeatherDB --> CheckWeather\nPlantDB --> ChoosePlants\n\nAssessGoal[Define your gardening goals and expectations]\nAssessGoal -->|Goals defined| EvaluateSpace\nEvaluateSpace[Assess available backyard space]\nEvaluateSpace --> CheckSunlight\nCheckSunlight[Observe sunlight exposure patterns]\nCheckSunlight -->|Data collected| TestSoil\nTestSoil[/Collect soil samples for testing/]\nTestSoil --> SoilResults\nSoilResults[(Soil Test Results)]\nSoilResults --> AnalyzeSoil\nAnalyzeSoil[Analyze soil quality and nutrients]\nAnalyzeSoil -->|Poor soil| ImproveSoil\nAnalyzeSoil -->|Healthy soil| PlanLayout\n\nsubgraph Planning Phase\nPlanLayout[Sketch the garden layout]\nPlanLayout --> ChoosePlants\nChoosePlants[Select suitable plants]\nChoosePlants -->|Based on climate| CheckWeather\nCheckWeather{Is upcoming weather suitable?}\nCheckWeather -->|No| DelayPlanting\nCheckWeather -->|Yes| CreateSchedule\nDelayPlanting[Adjust planting timeline]\nDelayPlanting --> CreateSchedule\nCreateSchedule[Create planting schedule]\nCreateSchedule --> GatherTools\nGatherTools[Prepare gardening tools]\nGatherTools --> BuySupplies\nBuySupplies[/Purchase seeds and materials/]\nBuySupplies --> StoreInventory\nStoreInventory[(Garden Inventory)]\nend\n\nsubgraph Soil Preparation\nImproveSoil[Add compost and organic matter]\nImproveSoil --> TillSoil\nTillSoil[Loosen and aerate soil]\nTillSoil --> LevelGround\nLevelGround[Level the planting surface]\nLevelGround --> MarkBeds\nMarkBeds[Mark garden beds and rows]\nMarkBeds --> InstallIrrigation\nInstallIrrigation[[Install irrigation system]]\nInstallIrrigation --> TestIrrigation\nTestIrrigation{Is irrigation functioning properly?}\nTestIrrigation -->|No| FixIrrigation\nTestIrrigation -->|Yes| ReadyToPlant\nFixIrrigation[Repair irrigation issues]\nFixIrrigation --> TestIrrigation\nReadyToPlant[Soil ready for planting]\nend\n\nsubgraph Planting and Maintenance\nReadyToPlant --> PlantSeeds\nPlantSeeds[Plant seeds or seedlings carefully]\nPlantSeeds --> WaterPlants\nWaterPlants[Water thoroughly after planting]\nWaterPlants --> MulchBeds\nMulchBeds[Apply mulch to retain moisture]\nMulchBeds --> MonitorGrowth\nMonitorGrowth[Monitor plant growth regularly]\nMonitorGrowth --> PestCheck\nPestCheck{Any signs of pests or disease?}\nPestCheck -->|Yes| TreatPests\nPestCheck -->|No| Fertilize\nTreatPests[[Apply pest control treatment]]\nTreatPests --> Fertilize\nFertilize[Add fertilizer as needed]\nFertilize --> PrunePlants\nPrunePlants[Trim and prune plants]\nPrunePlants --> HarvestCheck\nHarvestCheck{Are crops ready to harvest?}\nHarvestCheck -->|No| MonitorGrowth\nHarvestCheck -->|Yes| Harvest\nHarvest[/Harvest vegetables and flowers/]\nHarvest --> StoreProduce\nStoreProduce[(Stored Produce Log)]\nStoreProduce --> Cleanup\nCleanup[Clean tools and garden area]\nCleanup --> End\nend",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

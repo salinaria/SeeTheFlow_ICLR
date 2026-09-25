@@ -1,0 +1,71 @@
+flowchart TD
+A([First Aid Incident Occurs])
+B([ ])
+C[Ensure scene safety]
+D{Is the scene safe?}
+E[Remove hazards if possible]
+F[Do not approach and wait for professionals]
+G[Assess responsiveness]
+H{Is the person responsive?}
+I[Call emergency services]
+J[/Provide location and incident details/]
+K[Open airway]
+L[Check breathing for 10 seconds]
+M{Is the person breathing normally?}
+N[Place in recovery position]
+O[Monitor vital signs continuously]
+P[Begin CPR immediately]
+Q[[Perform 30 chest compressions]]
+R[[Provide 2 rescue breaths]]
+S{Is AED available?}
+T[Retrieve AED device]
+U[[Apply AED pads and follow prompts]]
+V[(Incident Report Database)]
+W[/Record time and actions taken/]
+X[Control severe bleeding]
+Y{Is there severe bleeding?}
+Z[Apply direct pressure to wound]
+AA[Use bandage or cloth dressing]
+AB{Has bleeding stopped?}
+AC[Continue monitoring until help arrives]
+AD([Handover to medical professionals])
+AE([End of First Aid Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> G
+E --> G
+G --> H
+H -- No response --> I
+H -- Responsive --> X
+I --> J
+J --> K
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> P
+N --> O
+O -- Condition worsens --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> Q
+T --> U
+U -- Shock advised --> P
+U -- No shock --> Q
+X --> Y
+Y -- Yes --> Z
+Y -- No --> G
+Z --> AA
+AA --> AB
+AB -- No --> Z
+AB -- Yes --> AC
+AC --> W
+P --> W
+N --> W
+W --> V
+V --> AD
+AD --> AE

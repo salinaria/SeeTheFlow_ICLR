@@ -1,0 +1,127 @@
+flowchart TD
+
+Start([Brainstorming Request Received])
+Trigger[/Idea Need Identified/]
+ContextDB[(Project Context Database)]
+InsightsDB[(Insights Repository)]
+ArchiveDB[(Archived Ideas Database)]
+End([Approved Ideas Implemented])
+EmptyEnd([ ])
+
+Start --> Trigger
+Trigger -- Log context --> ContextDB
+Trigger --> PrepKickoff
+ArchiveDB -- Reference past ideas --> PrepKickoff
+
+subgraph Preparation Phase
+PrepKickoff[Initiate brainstorming preparation]
+DefineGoal[Clarify session objective and success criteria]
+ScopeCheck{Is the scope clearly defined?}
+RefineScope[Refine and narrow the problem statement]
+SelectTeam[Select diverse participants]
+SendInvites[/Send calendar invitations/]
+SharePrework[/Distribute background materials/]
+PreReadConfirm{Pre-read completed?}
+Reminder[/Send reminder notifications/]
+SetupTools[Set up collaboration tools]
+ToolCheck{Tools configured properly?}
+FixTools[Resolve technical setup issues]
+AgendaDraft[Draft session agenda]
+AgendaReview{Agenda approved by sponsor?}
+ReviseAgenda[Revise agenda based on feedback]
+PrepComplete[[Preparation checklist completed]]
+end
+
+PrepKickoff --> DefineGoal
+DefineGoal --> ScopeCheck
+ScopeCheck -- No --> RefineScope
+RefineScope --> ScopeCheck
+ScopeCheck -- Yes --> SelectTeam
+SelectTeam --> SendInvites
+SendInvites --> SharePrework
+SharePrework --> PreReadConfirm
+PreReadConfirm -- No --> Reminder
+Reminder --> PreReadConfirm
+PreReadConfirm -- Yes --> SetupTools
+SetupTools --> ToolCheck
+ToolCheck -- No --> FixTools
+FixTools --> ToolCheck
+ToolCheck -- Yes --> AgendaDraft
+AgendaDraft --> AgendaReview
+AgendaReview -- No --> ReviseAgenda
+ReviseAgenda --> AgendaReview
+AgendaReview -- Yes --> PrepComplete
+
+PrepComplete --> SessionStart
+
+subgraph Ideation Session
+SessionStart([Facilitated session begins])
+Icebreaker[Run creative warm-up activity]
+RestateGoal[Restate objectives and ground rules]
+PresentContext[/Present key insights and constraints/]
+BrainstormRound1[Silent idea generation]
+CollectIdeas[/Capture ideas on board/]
+EnergyCheck{Energy level sufficient?}
+Energizer[Run short energizer exercise]
+BrainstormRound2[Open group ideation]
+EncourageWild[Encourage bold and unconventional ideas]
+TimeCheck{Time remaining?}
+ExtendTime[Extend session time if possible]
+CloseIdeation[[Close idea generation phase]]
+end
+
+SessionStart --> Icebreaker
+Icebreaker --> RestateGoal
+RestateGoal --> PresentContext
+PresentContext --> BrainstormRound1
+BrainstormRound1 --> CollectIdeas
+CollectIdeas --> EnergyCheck
+EnergyCheck -- No --> Energizer
+Energizer --> BrainstormRound2
+EnergyCheck -- Yes --> BrainstormRound2
+BrainstormRound2 --> EncourageWild
+EncourageWild --> TimeCheck
+TimeCheck -- Yes --> BrainstormRound2
+TimeCheck -- No --> CloseIdeation
+ExtendTime --> BrainstormRound2
+
+CloseIdeation --> ConsolidateStart
+
+subgraph Consolidation and Follow-up
+ConsolidateStart[Cluster similar ideas]
+ThemeGroup[Identify emerging themes]
+VoteIdeas[/Facilitate dot voting/]
+TopIdeas[Shortlist high-potential ideas]
+FeasibleCheck{Feasible within constraints?}
+RefineIdeas[Refine and combine concepts]
+RiskAssess[Assess risks and assumptions]
+Prioritize[Prioritize initiatives]
+ActionPlan[Create action plan with owners]
+DocumentResults[/Document session outcomes/]
+StoreInsights[(Store new insights)]
+ShareSummary[/Share summary with stakeholders/]
+FeedbackRequest{Stakeholder feedback positive?}
+AdjustPlan[Adjust plan based on feedback]
+Finalize[[Finalize approved initiatives]]
+end
+
+ConsolidateStart --> ThemeGroup
+ThemeGroup --> VoteIdeas
+VoteIdeas --> TopIdeas
+TopIdeas --> FeasibleCheck
+FeasibleCheck -- No --> RefineIdeas
+RefineIdeas --> FeasibleCheck
+FeasibleCheck -- Yes --> RiskAssess
+RiskAssess --> Prioritize
+Prioritize --> ActionPlan
+ActionPlan --> DocumentResults
+DocumentResults --> StoreInsights
+StoreInsights -- Save --> InsightsDB
+DocumentResults --> ShareSummary
+ShareSummary --> FeedbackRequest
+FeedbackRequest -- No --> AdjustPlan
+AdjustPlan --> Finalize
+FeedbackRequest -- Yes --> Finalize
+Finalize --> ArchiveDB
+Finalize --> End
+End --> EmptyEnd

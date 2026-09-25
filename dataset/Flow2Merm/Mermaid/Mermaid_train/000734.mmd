@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input 'src_path'"/]
+    B --> C["Process 'pages = list_slices(src_path)'"]
+    C --> D["Process 'slices = []'"]
+    D --> E{"For each 'page' in 'pages'"}
+    E -->|"Yes"| F["Process 'slices.extend(page.slices)'"]
+    F --> G{"Is there another page?"}
+    G -->|"Yes"| E
+    G -->|"No"| H[/"Output 'slices'"/]
+    H --> I(["End"])

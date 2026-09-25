@@ -1,0 +1,94 @@
+flowchart TD
+Start([Start])
+T1([T1])
+Plan[Plan]
+Budget[Budget]
+Sponsors[/Sponsors/]
+SponsorDB[(SponsorDB)]
+ApproveBudget{ApproveBudget}
+SecureVenue[SecureVenue]
+VenueDB[(VenueDB)]
+Schedule[Schedule]
+Announce[/Announce/]
+RegPortal[RegPortal]
+PlayerDB[(PlayerDB)]
+Eligibility{Eligibility}
+ConfirmEntry[ConfirmEntry]
+RejectEntry[RejectEntry]
+DrawSeeding[[DrawSeeding]]
+PublishDraw[/PublishDraw/]
+UmpireAssign[UmpireAssign]
+EquipmentCheck[EquipmentCheck]
+CourtSetup[CourtSetup]
+MedicalPrep[MedicalPrep]
+Briefing[Briefing]
+MatchReady{MatchReady}
+ConductMatch[ConductMatch]
+ScoreIO[/ScoreIO/]
+UpdateBracket[UpdateBracket]
+Injury{Injury}
+MedicalAssist[MedicalAssist]
+ResumeMatch[ResumeMatch]
+WalkoverProcess[WalkoverProcess]
+UpdateRankingDB[(UpdateRankingDB)]
+AntiDoping[AntiDoping]
+DopingResult{DopingResult}
+DisciplinaryPanel[[DisciplinaryPanel]]
+AwardCeremony[AwardCeremony]
+MediaCoverage[/MediaCoverage/]
+FeedbackIO[/FeedbackIO/]
+AnalyzeReport[[AnalyzeReport]]
+ArchiveDB[(ArchiveDB)]
+CloseEvent[CloseEvent]
+T2([T2])
+End([End])
+
+Start --> T1
+T1 --> Plan
+Plan --> Budget
+Budget --> Sponsors
+Sponsors --> SponsorDB
+SponsorDB --> ApproveBudget
+ApproveBudget -- Yes --> SecureVenue
+ApproveBudget -- No --> Budget
+SecureVenue --> VenueDB
+VenueDB --> Schedule
+Schedule --> Announce
+Announce --> RegPortal
+RegPortal --> PlayerDB
+PlayerDB --> Eligibility
+Eligibility -- Yes --> ConfirmEntry
+Eligibility -- No --> RejectEntry
+ConfirmEntry --> DrawSeeding
+RejectEntry --> RegPortal
+DrawSeeding --> PublishDraw
+PublishDraw --> UmpireAssign
+UmpireAssign --> EquipmentCheck
+EquipmentCheck --> CourtSetup
+CourtSetup --> MedicalPrep
+MedicalPrep --> Briefing
+Briefing --> MatchReady
+MatchReady -- Yes --> ConductMatch
+MatchReady -- No --> CourtSetup
+ConductMatch --> ScoreIO
+ScoreIO --> UpdateBracket
+UpdateBracket --> Injury
+Injury -- No --> AntiDoping
+Injury -- Yes --> MedicalAssist
+MedicalAssist --> ResumeMatch
+ResumeMatch -- Fit to play --> ConductMatch
+ResumeMatch -- Not fit --> WalkoverProcess
+WalkoverProcess --> UpdateBracket
+UpdateBracket --> UpdateRankingDB
+AntiDoping --> DopingResult
+DopingResult -- Yes --> AwardCeremony
+DopingResult -- No --> DisciplinaryPanel
+DisciplinaryPanel --> UpdateRankingDB
+UpdateRankingDB --> AwardCeremony
+AwardCeremony --> MediaCoverage
+MediaCoverage --> FeedbackIO
+FeedbackIO --> AnalyzeReport
+AnalyzeReport --> ArchiveDB
+ArchiveDB --> CloseEvent
+CloseEvent --> T2
+T2 --> End

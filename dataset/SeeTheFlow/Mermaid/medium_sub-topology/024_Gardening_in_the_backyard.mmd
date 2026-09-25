@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+WeatherDB[(WeatherDB)]
+GardenLog[(GardenLog)]
+
+Start --> WeatherDB
+WeatherDB -- Review data --> PlanCheck
+Start --> Transition
+
+subgraph Planning Phase
+    PlanCheck{PlanCheck}
+    SoilTest[/SoilTest/]
+    SunlightCheck[SunlightCheck]
+    DrainageCheck[DrainageCheck]
+    AmendSoil[[AmendSoil]]
+    GardenDesign[GardenDesign]
+    ToolList[/ToolList/]
+    PurchaseSupplies[PurchaseSupplies]
+end
+
+Transition --> PlanCheck
+PlanCheck -- No --> End
+PlanCheck -- Yes --> SoilTest
+SoilTest --> SunlightCheck
+SunlightCheck --> DrainageCheck
+DrainageCheck -- Poor drainage --> AmendSoil
+DrainageCheck -- Good drainage --> GardenDesign
+AmendSoil --> GardenDesign
+GardenDesign --> ToolList
+ToolList --> PurchaseSupplies
+
+subgraph Preparation Phase
+    ClearArea[ClearArea]
+    MarkBeds[MarkBeds]
+    TillSoil[[TillSoil]]
+    AddCompost[AddCompost]
+    InstallIrrigation[InstallIrrigation]
+    BedInspection{BedInspection}
+end
+
+PurchaseSupplies --> ClearArea
+ClearArea --> MarkBeds
+MarkBeds --> TillSoil
+TillSoil --> AddCompost
+AddCompost --> InstallIrrigation
+InstallIrrigation --> BedInspection
+BedInspection -- No --> TillSoil
+BedInspection -- Yes --> PlantingStart
+
+subgraph Planting and Care Phase
+    PlantingStart([PlantingStart])
+    SowSeeds[/SowSeeds/]
+    WaterPlants[WaterPlants]
+    MulchBeds[MulchBeds]
+    GrowthCheck{GrowthCheck}
+    Fertilize[[Fertilize]]
+    PestControl[[PestControl]]
+    Harvest[Harvest]
+    RecordYield[/RecordYield/]
+end
+
+BedInspection -- Approved --> PlantingStart
+PlantingStart --> SowSeeds
+SowSeeds --> WaterPlants
+WaterPlants --> MulchBeds
+MulchBeds --> GrowthCheck
+GrowthCheck -- No --> Fertilize
+Fertilize --> PestControl
+PestControl --> GrowthCheck
+GrowthCheck -- Yes --> Harvest
+Harvest --> RecordYield
+RecordYield --> GardenLog
+GardenLog -- Store data --> End

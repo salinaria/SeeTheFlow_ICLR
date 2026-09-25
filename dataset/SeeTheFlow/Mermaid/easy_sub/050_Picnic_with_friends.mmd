@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Picnic Idea Arises])
+End([Picnic Completed])
+Transition1([ ])
+MemoryDB[(Shared Memories Archive)]
+
+Start --> DecideGroup
+
+DecideGroup{Invite friends?}
+DecideGroup -- Yes --> CreateChat
+DecideGroup -- No --> End
+
+CreateChat[Create group chat and propose picnic plan]
+CreateChat --> CollectResponses[/Collect availability responses/]
+CollectResponses --> CheckInterest{Enough people confirmed?}
+CheckInterest -- No --> Reschedule
+CheckInterest -- Yes --> Transition1
+
+Reschedule[Suggest new date]
+Reschedule --> CollectResponses
+
+subgraph Planning Phase
+    SelectDate[Select suitable date]
+    ChooseLocation[Choose park or beach location]
+    WeatherCheck[/Check weather forecast/]
+    PrepareChecklist[[Prepare picnic checklist]]
+    BudgetReview[Estimate shared budget]
+    ConfirmPlan[Send final confirmation to group]
+end
+
+Transition1 --> SelectDate
+SelectDate --> ChooseLocation
+ChooseLocation --> WeatherCheck
+WeatherCheck -- Bad weather --> ChooseLocation
+WeatherCheck -- Clear forecast --> PrepareChecklist
+PrepareChecklist --> BudgetReview
+BudgetReview --> ConfirmPlan
+
+subgraph Preparation Phase
+    AssignItems[Assign food and equipment to each friend]
+    BuySupplies[Purchase food and drinks]
+    PackItems[Pack blankets, games, and utensils]
+    ChargeDevices[Charge speakers and phones]
+    TravelPlan[/Arrange transportation details/]
+end
+
+ConfirmPlan --> AssignItems
+AssignItems --> BuySupplies
+BuySupplies --> PackItems
+PackItems --> ChargeDevices
+ChargeDevices --> TravelPlan
+
+subgraph Picnic Day Activities
+    ArriveLocation([Arrive at picnic spot])
+    SetupArea[Set up blankets and seating area]
+    FoodSetup[Organize food and drinks]
+    EatAndChat[Enjoy food and conversations]
+    PlayGames[Play outdoor games]
+    CaptureMoments[/Take photos and videos/]
+    CleanUp[Clean area and collect trash]
+end
+
+TravelPlan --> ArriveLocation
+ArriveLocation --> SetupArea
+SetupArea --> FoodSetup
+FoodSetup --> EatAndChat
+EatAndChat --> PlayGames
+PlayGames --> CaptureMoments
+CaptureMoments --> CleanUp
+
+CleanUp -- Area clean --> StoreMemories
+StoreMemories[[Upload photos to shared album]]
+StoreMemories --> MemoryDB
+MemoryDB --> End

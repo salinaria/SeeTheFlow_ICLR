@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Printer malfunction detected])
+End([Printer operational])
+Abort([ ])
+ServiceDB[(Service History Database)]
+
+Start --> Intake
+
+subgraph Initial_Assessment ["Initial Assessment"]
+Intake[/User reports issue and symptoms/]
+LogIssue[Record issue details]
+CheckPower{Printer powers on?}
+InspectDisplay[Check control panel indicators]
+EndSub1([ ])
+end
+
+subgraph Basic_Troubleshooting ["Basic Troubleshooting"]
+CheckCables[Inspect power and USB cables]
+RestartPrinter[Restart printer device]
+PaperCheck{Paper jam present?}
+ClearJam[Remove jammed paper carefully]
+InkCheck{Ink or toner low?}
+ReplaceInk[Replace cartridge]
+RunTestPage[[Run diagnostic test page]]
+EndSub2([ ])
+end
+
+subgraph Advanced_Diagnostics ["Advanced Diagnostics"]
+DriverCheck{Driver installed correctly?}
+InstallDriver[Install or update driver]
+NetworkCheck{Network printer connected?}
+FixNetwork[Reset router and reconnect printer]
+HardwareFault{Hardware failure detected?}
+RepairHardware[[Perform hardware repair procedure]]
+Escalate[Escalate to certified technician]
+EndSub3([ ])
+end
+
+Intake --> LogIssue
+LogIssue --> CheckPower
+CheckPower -- No --> CheckCables
+CheckPower -- Yes --> InspectDisplay
+InspectDisplay --> RestartPrinter
+RestartPrinter --> PaperCheck
+PaperCheck -- Yes --> ClearJam
+PaperCheck -- No --> InkCheck
+ClearJam --> InkCheck
+InkCheck -- Yes --> ReplaceInk
+InkCheck -- No --> RunTestPage
+ReplaceInk --> RunTestPage
+RunTestPage -- Test failed --> DriverCheck
+RunTestPage -- Test successful --> ServiceDB
+DriverCheck -- No --> InstallDriver
+DriverCheck -- Yes --> NetworkCheck
+InstallDriver --> NetworkCheck
+NetworkCheck -- No --> FixNetwork
+NetworkCheck -- Yes --> HardwareFault
+FixNetwork --> HardwareFault
+HardwareFault -- Yes --> RepairHardware
+HardwareFault -- No --> ServiceDB
+RepairHardware --> Escalate
+Escalate --> Abort
+ServiceDB --> End
+EndSub1 --> RestartPrinter
+EndSub2 --> DriverCheck
+EndSub3 --> ServiceDB

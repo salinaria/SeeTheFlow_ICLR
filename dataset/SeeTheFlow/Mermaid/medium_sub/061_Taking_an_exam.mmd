@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Begin Exam Journey])
+End([Exam Process Completed])
+Transition([ ])
+ResultsDB[(Results Database)]
+PolicyDB[(Exam Policy Database)]
+
+Start --> CheckSchedule
+CheckSchedule[/Review exam schedule and location/]
+CheckSchedule -->|Confirmed| PrepareMaterials
+CheckSchedule -->|Not clear| ContactOffice
+ContactOffice[[Contact exam office]]
+ContactOffice --> CheckSchedule
+
+PrepareMaterials[Gather required materials]
+PrepareMaterials --> ReviewPolicies
+ReviewPolicies[/Read exam rules and allowed items/]
+ReviewPolicies --> PolicyDB
+PolicyDB -->|Policies verified| TravelCenter
+TravelCenter[Travel to exam center]
+TravelCenter --> ArriveCenter
+ArriveCenter[Arrive at test venue]
+ArriveCenter --> Transition
+
+subgraph Pre-Exam Procedures
+CheckIn[Complete check-in process]
+VerifyID{Valid identification provided?}
+StoreItems[Store prohibited items securely]
+SeatAssignment[Receive seat assignment]
+ReadInstructions[/Listen to supervisor instructions/]
+ClarifyDoubts[[Ask for clarification if needed]]
+ReadyState[Candidate ready at desk]
+end
+
+Transition --> CheckIn
+CheckIn --> VerifyID
+VerifyID -->|Yes| StoreItems
+VerifyID -->|No| ResolveIssue
+ResolveIssue[[Resolve identification issue]]
+ResolveIssue --> VerifyID
+StoreItems --> SeatAssignment
+SeatAssignment --> ReadInstructions
+ReadInstructions -->|Questions| ClarifyDoubts
+ReadInstructions -->|Understood| ReadyState
+ClarifyDoubts --> ReadyState
+
+subgraph During the Exam
+DistributePaper[Exam paper distributed]
+StartTimer[Timer started]
+ReadQuestions[/Read all questions carefully/]
+PlanAnswers[Plan answer strategy]
+AnswerQuestions[Write answers clearly]
+TimeCheck{Time remaining sufficient?}
+ReviewAnswers[Review and refine responses]
+HandleIssue[[Report technical issue]]
+SubmitExam[Submit answer sheet]
+end
+
+ReadyState --> DistributePaper
+DistributePaper --> StartTimer
+StartTimer --> ReadQuestions
+ReadQuestions --> PlanAnswers
+PlanAnswers --> AnswerQuestions
+AnswerQuestions --> TimeCheck
+TimeCheck -->|Yes| ContinueAnswering
+TimeCheck -->|No| ReviewAnswers
+ContinueAnswering[Continue answering questions]
+ContinueAnswering --> AnswerQuestions
+AnswerQuestions -->|Issue detected| HandleIssue
+HandleIssue --> AnswerQuestions
+ReviewAnswers --> SubmitExam
+
+subgraph Post-Exam Activities
+CollectPapers[Supervisor collects papers]
+ConfirmSubmission[/Confirm submission recorded/]
+ExitHall[Exit examination hall]
+Processing[[Grade exam papers]]
+PublishResults[Publish results online]
+end
+
+SubmitExam --> CollectPapers
+CollectPapers --> ConfirmSubmission
+ConfirmSubmission --> ExitHall
+ExitHall --> Processing
+Processing --> ResultsDB
+ResultsDB --> PublishResults
+PublishResults -->|Notification sent| End

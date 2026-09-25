@@ -1,0 +1,126 @@
+flowchart TD
+
+Start([Concert Night Begins])
+End([Concert Night Concludes])
+Transition([ ])
+
+TicketDB[(Ticket Database)]
+ArtistDB[(Artist Contracts DB)]
+InventoryDB[(Merch Inventory DB)]
+SalesDB[(Sales Records DB)]
+
+Start --> Arrival
+Arrival[Guests arrive at venue entrances]
+Arrival --> SecurityCheck
+
+subgraph Pre-Event Preparation
+    Prep1[Stage equipment unloaded]
+    Prep2[Lighting and sound systems configured]
+    Prep3[[Perform soundcheck routine]] 
+    Prep4{Is sound quality acceptable?}
+    Prep5[Adjust audio levels and speaker alignment]
+    Prep6[Confirm stage readiness]
+    Prep7[/Receive artist arrival confirmation/]
+    Prep8{All artists present?}
+    Prep9[Coordinate transport for delayed artist]
+    Prep10[Backstage hospitality prepared]
+end
+
+subgraph Guest Entry and Validation
+    SecurityCheck[Security screening at gates]
+    ScanTicket[/Scan digital or paper ticket/]
+    ValidateTicket{Ticket valid?}
+    DenyEntry[Politely deny entry]
+    AllowEntry[Grant wristband and entry]
+    UpdateDB[Log entry in ticket system]
+    CrowdControl[Direct guests to seating sections]
+end
+
+subgraph Live Performance Management
+    Intro[Play opening announcement]
+    Performer1[Opening act performs]
+    TransitionAct[Stage reset for headliner]
+    Performer2[Headliner performance begins]
+    MonitorCrowd[Monitor audience energy and safety]
+    IssueDetected{Technical issue detected?}
+    TechFix[[Execute technical recovery procedure]]
+    ContinueShow[Resume performance seamlessly]
+    Encore{Encore requested?}
+    EncorePlay[Perform encore set]
+end
+
+subgraph Operations and Sales
+    MerchOpen[Open merchandise booths]
+    FoodOpen[Activate food and beverage stands]
+    ProcessSale[/Process customer purchase/]
+    UpdateInventory[Deduct item from inventory]
+    Restock{Inventory below threshold?}
+    RefillStock[Restock from storage]
+    RecordSale[Record transaction details]
+end
+
+subgraph Post-Event Closure
+    Outro[Play closing announcement]
+    GuideExit[Guide audience to exits safely]
+    ClearVenue[Ensure venue is cleared]
+    Dismantle[Disassemble stage and equipment]
+    FinalReport[[Generate event performance report]]
+    ArchiveData[Archive financial and attendance data]
+end
+
+Arrival --> Prep1
+Prep1 --> Prep2
+Prep2 --> Prep3
+Prep3 --> Prep4
+Prep4 -- No --> Prep5
+Prep5 --> Prep3
+Prep4 -- Yes --> Prep6
+Prep6 --> Prep7
+Prep7 --> Prep8
+Prep8 -- No --> Prep9
+Prep9 --> Prep8
+Prep8 -- Yes --> Prep10
+Prep10 --> SecurityCheck
+
+SecurityCheck --> ScanTicket
+ScanTicket --> ValidateTicket
+ValidateTicket -- No --> DenyEntry
+ValidateTicket -- Yes --> AllowEntry
+AllowEntry --> UpdateDB
+UpdateDB --> TicketDB
+AllowEntry --> CrowdControl
+DenyEntry --> Transition
+
+CrowdControl --> Intro
+Intro --> Performer1
+Performer1 --> TransitionAct
+TransitionAct --> Performer2
+Performer2 --> MonitorCrowd
+MonitorCrowd --> IssueDetected
+IssueDetected -- Yes --> TechFix
+TechFix --> ContinueShow
+IssueDetected -- No --> ContinueShow
+ContinueShow --> Encore
+Encore -- Yes --> EncorePlay
+Encore -- No --> Outro
+EncorePlay --> Outro
+
+MerchOpen --> ProcessSale
+FoodOpen --> ProcessSale
+ProcessSale --> UpdateInventory
+UpdateInventory --> InventoryDB
+UpdateInventory --> Restock
+Restock -- Yes --> RefillStock
+Restock -- No --> RecordSale
+RefillStock --> RecordSale
+RecordSale --> SalesDB
+
+Arrival -- Gates open --> MerchOpen
+Arrival -- Concessions ready --> FoodOpen
+
+Outro --> GuideExit
+GuideExit --> ClearVenue
+ClearVenue --> Dismantle
+Dismantle --> FinalReport
+FinalReport --> ArchiveData
+ArchiveData --> End

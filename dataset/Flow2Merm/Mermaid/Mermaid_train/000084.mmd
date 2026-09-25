@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input string 's'"/]
+    B --> C["Initialize 'maxOcc' to 0"]
+    C --> D["Calculate length of 's' and store in 'n'"]
+    D --> E["Create array 'arr' of size 26 initialized to 0"]
+    E --> F["Iterate over each character in 's'"]
+    F --> G["Increment corresponding index in 'arr'"]
+    G --> H{"Iterate over 'arr' array"}
+    H -->|Yes| I["Update 'maxOcc' with 'arr[i]'"]
+    I --> J{"Check next character"}
+    H -->|No| J
+    J -->|End of array| K[/"Calculate minimized length by 'n - maxOcc'"/]
+    K --> L(["End"])

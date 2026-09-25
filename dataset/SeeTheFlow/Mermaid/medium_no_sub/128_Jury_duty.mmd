@@ -1,0 +1,70 @@
+flowchart TD
+    Start([Start Jury Duty])
+    ReceiveSummons[Receive official jury summons by mail]
+    SummonsData[/Summons details and response instructions/]
+    CheckEligibility[Review eligibility requirements and availability]
+    Eligible?{Eligible to serve?}
+    RequestDeferral[Submit deferral or excusal request]
+    DeferralDecision{Court approves deferral?}
+    UpdateDB[(Juror Management Database)]
+    ConfirmAttendance[Confirm attendance for assigned date]
+    ReminderNotice[/Reminder notification via mail or email/]
+    ArriveCourthouse[Arrive at courthouse on reporting date]
+    SecurityScreening[Pass through courthouse security screening]
+    CheckInDesk[Check in with jury administration desk]
+    JurorDB[(Juror Check-In Records)]
+    OrientationSession[[Juror orientation session]]
+    ProvideOath[Take juror oath]
+    VoirDire[Participate in voir dire questioning]
+    Selected?{Selected for trial panel?}
+    PanelAssignment[Assign juror to specific case panel]
+    Dismissed[Release juror from panel consideration]
+    CourtroomAssignment[Direct juror to assigned courtroom]
+    TrialProceedings[[Trial proceedings and instructions]]
+    PresentEvidence[Attorneys present evidence and arguments]
+    Deliberation[Deliberate with fellow jurors]
+    VerdictReached?{Verdict reached?}
+    AnnounceVerdict[Return to courtroom and announce verdict]
+    PostTrialSurvey[/Complete post-service feedback form/]
+    PaymentProcessing[Process juror compensation and mileage]
+    IssuePayment[/Issue payment and attendance certificate/]
+    EndService([Complete Jury Service])
+    ExcusalApproved[Grant excusal from current term]
+    RescheduleDate[Assign new reporting date]
+    Idle([ ])
+
+    Start -- Summons issued --> ReceiveSummons
+    ReceiveSummons --> SummonsData
+    SummonsData -- Recorded --> UpdateDB
+    ReceiveSummons --> CheckEligibility
+    CheckEligibility -- Eligible --> ConfirmAttendance
+    CheckEligibility -- Not eligible --> RequestDeferral
+    RequestDeferral --> DeferralDecision
+    DeferralDecision -- Approved --> ExcusalApproved
+    DeferralDecision -- Denied --> ConfirmAttendance
+    ExcusalApproved --> RescheduleDate
+    RescheduleDate -- New date set --> UpdateDB
+    ConfirmAttendance --> ReminderNotice
+    ReminderNotice -- Sent --> ArriveCourthouse
+    ArriveCourthouse --> SecurityScreening
+    SecurityScreening -- Cleared --> CheckInDesk
+    CheckInDesk --> JurorDB
+    JurorDB -- Verified --> OrientationSession
+    OrientationSession --> ProvideOath
+    ProvideOath --> VoirDire
+    VoirDire -- Questioned --> Selected?
+    Selected? -- Yes --> PanelAssignment
+    Selected? -- No --> Dismissed
+    Dismissed --> PaymentProcessing
+    PanelAssignment --> CourtroomAssignment
+    CourtroomAssignment -- Assigned --> TrialProceedings
+    TrialProceedings --> PresentEvidence
+    PresentEvidence --> Deliberation
+    Deliberation --> VerdictReached?
+    VerdictReached? -- Yes --> AnnounceVerdict
+    VerdictReached? -- No --> Deliberation
+    AnnounceVerdict --> PostTrialSurvey
+    PostTrialSurvey --> PaymentProcessing
+    PaymentProcessing --> IssuePayment
+    IssuePayment -- Completed --> EndService
+    EndService -- Archived --> Idle

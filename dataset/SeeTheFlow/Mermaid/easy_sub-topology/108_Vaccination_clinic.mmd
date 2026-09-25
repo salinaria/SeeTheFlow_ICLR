@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+Database[(Database)]
+
+Start --> Arrival
+
+subgraph Registration Phase
+Arrival[Arrival]
+CheckAppt{CheckAppt}
+WalkIn[/WalkIn/]
+VerifyID[/VerifyID/]
+ConsentForm[ConsentForm]
+ConsentSigned{ConsentSigned}
+CreateRecord[[CreateRecord]]
+Arrival --> CheckAppt
+CheckAppt -- No --> WalkIn
+CheckAppt -- Yes --> VerifyID
+WalkIn --> VerifyID
+VerifyID --> ConsentForm
+ConsentForm --> ConsentSigned
+ConsentSigned -- No --> EmptyEnd
+ConsentSigned -- Yes --> CreateRecord
+end
+
+CreateRecord --> Database
+Database --> Screening
+
+subgraph Clinical Assessment
+Screening[Screening]
+AllergyCheck{AllergyCheck}
+ConsultProvider[[ConsultProvider]]
+Eligible[Eligible]
+Screening --> AllergyCheck
+AllergyCheck -- Yes --> ConsultProvider
+AllergyCheck -- No --> Eligible
+ConsultProvider -- Cleared --> Eligible
+ConsultProvider -- Not cleared --> EmptyEnd
+end
+
+Eligible --> VaccinePrep
+
+subgraph Vaccine Administration
+VaccinePrep[VaccinePrep]
+VerifyVaccine[/VerifyVaccine/]
+Administer[Administer]
+RecordLot[/RecordLot/]
+Observe[Observe]
+Reaction{Reaction}
+EmergencyCare[[EmergencyCare]]
+VaccinePrep --> VerifyVaccine
+VerifyVaccine --> Administer
+Administer --> RecordLot
+RecordLot --> Database
+RecordLot --> Observe
+Observe --> Reaction
+Reaction -- Yes --> EmergencyCare
+Reaction -- No --> Discharge
+EmergencyCare --> Discharge
+end
+
+Discharge[Discharge]
+Discharge --> ScheduleNext
+
+ScheduleNext{ScheduleNext}
+ScheduleNext -- Yes --> BookNext[/BookNext/]
+ScheduleNext -- No --> End
+BookNext --> End

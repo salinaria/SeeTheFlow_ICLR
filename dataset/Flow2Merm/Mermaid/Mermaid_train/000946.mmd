@@ -1,0 +1,25 @@
+flowchart TD
+    A(["Start"]) --> B["Accumulate Charges"]
+    B --> C{"Is the person touching metal while exiting?"}
+    C -->|"Yes"| D[/"No Shock"/]
+    C -->|"No"| E["Exit Vehicle Without Discharge"]
+    E --> F{"Is the paint on the metal conductive?"}
+    F -->|"Yes"| G["Touch Conductive Metal"]
+    F -->|"No"| H["Find Bare Metal"]
+    G --> I[/"Discharge Static"/]
+    H --> J[/"Discharge Static on Bare Metal"/]
+    J --> K{"Does the person have a coin or metal object?"}
+    K -->|"Yes"| L["Use Coin/Metal Object"]
+    L --> M{"Is the metal object a key with an electronic chip?"}
+    M -->|"Yes"| N(["Do Not Use Key"])
+    M -->|"No"| O[/"Discharge with Coin/Metal Object"/]
+    K -->|"No"| P{"Is the person near the car window?"}
+    P -->|"Yes"| Q["Touch Car Window"]
+    P -->|"No"| R(["No Discharge Method Available"])
+    Q --> S[/"Discharge Through Glass"/]
+    D --> T(["Static Discharge Completed"])
+    I --> T
+    O --> T
+    S --> T
+    N -.-> T
+    R -.-> T

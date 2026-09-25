@@ -1,0 +1,119 @@
+flowchart TD
+
+Start([Start])
+OnlineCheckin[/OnlineCheckin/]
+KioskOption{KioskOption}
+EndProcess([EndProcess])
+EmptyEnd([EmptyEnd])
+
+CustomerDB[(CustomerDB)]
+ReservationDB[(ReservationDB)]
+VehicleDB[(VehicleDB)]
+PaymentGateway[(PaymentGateway)]
+
+Start --> OnlineCheckin
+OnlineCheckin --> KioskOption
+KioskOption -- Yes --> KioskStart
+KioskOption -- No --> CounterQueue
+
+subgraph Customer_Verification_Phase [Customer_Verification_Phase]
+
+KioskStart[[KioskStart]]
+CounterQueue[CounterQueue]
+AgentGreeting[AgentGreeting]
+CollectDocs[/CollectDocs/]
+ScanLicense[ScanLicense]
+ValidateLicense{ValidateLicense}
+CheckAge{CheckAge}
+PullReservation[PullReservation]
+VerifyIdentity{VerifyIdentity}
+FraudCheck[[FraudCheck]]
+VerificationComplete[VerificationComplete]
+
+KioskStart --> CollectDocs
+CounterQueue --> AgentGreeting
+AgentGreeting --> CollectDocs
+CollectDocs --> ScanLicense
+ScanLicense --> ValidateLicense
+ValidateLicense -- No --> RejectCustomer
+ValidateLicense -- Yes --> CheckAge
+CheckAge -- No --> RejectCustomer
+CheckAge -- Yes --> PullReservation
+PullReservation --> VerifyIdentity
+VerifyIdentity -- No --> RejectCustomer
+VerifyIdentity -- Yes --> FraudCheck
+FraudCheck --> VerificationComplete
+
+end
+
+subgraph Rental_Agreement_and_Payment [Rental_Agreement_and_Payment]
+
+DisplayAgreement[/DisplayAgreement/]
+AcceptTerms{AcceptTerms}
+SelectExtras[SelectExtras]
+UpdateReservation[UpdateReservation]
+CalculateTotal[CalculateTotal]
+PreAuthorize[[PreAuthorize]]
+PaymentApproved{PaymentApproved}
+IssueReceipt[/IssueReceipt/]
+AgreementFinalized[AgreementFinalized]
+
+VerificationComplete --> DisplayAgreement
+DisplayAgreement --> AcceptTerms
+AcceptTerms -- No --> CancelProcess
+AcceptTerms -- Yes --> SelectExtras
+SelectExtras --> UpdateReservation
+UpdateReservation --> CalculateTotal
+CalculateTotal --> PreAuthorize
+PreAuthorize --> PaymentApproved
+PaymentApproved -- No --> PaymentFailure
+PaymentApproved -- Yes --> IssueReceipt
+IssueReceipt --> AgreementFinalized
+
+end
+
+subgraph Vehicle_Assignment_and_Handover [Vehicle_Assignment_and_Handover]
+
+AssignVehicle[AssignVehicle]
+CheckAvailability{CheckAvailability}
+UpgradeOffer[UpgradeOffer]
+ConfirmVehicle[ConfirmVehicle]
+PrepareVehicle[[PrepareVehicle]]
+PrintContract[/PrintContract/]
+ExplainFeatures[ExplainFeatures]
+CaptureSignature[/CaptureSignature/]
+HandOverKeys[HandOverKeys]
+InspectVehicle{InspectVehicle}
+LogDamage[LogDamage]
+HandoverComplete[HandoverComplete]
+
+AgreementFinalized --> AssignVehicle
+AssignVehicle --> CheckAvailability
+CheckAvailability -- No --> UpgradeOffer
+CheckAvailability -- Yes --> ConfirmVehicle
+UpgradeOffer --> ConfirmVehicle
+ConfirmVehicle --> PrepareVehicle
+PrepareVehicle --> PrintContract
+PrintContract --> ExplainFeatures
+ExplainFeatures --> CaptureSignature
+CaptureSignature --> HandOverKeys
+HandOverKeys --> InspectVehicle
+InspectVehicle -- Yes --> LogDamage
+InspectVehicle -- No --> HandoverComplete
+LogDamage --> HandoverComplete
+
+end
+
+RejectCustomer[RejectCustomer]
+CancelProcess[CancelProcess]
+PaymentFailure[PaymentFailure]
+
+HandoverComplete --> EndProcess
+RejectCustomer --> EmptyEnd
+CancelProcess --> EmptyEnd
+PaymentFailure --> PreAuthorize
+
+ScanLicense -- Query --> CustomerDB
+PullReservation -- Fetch --> ReservationDB
+AssignVehicle -- Check --> VehicleDB
+PreAuthorize -- Connect --> PaymentGateway

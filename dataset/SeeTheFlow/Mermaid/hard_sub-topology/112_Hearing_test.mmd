@@ -1,0 +1,110 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+C[(C)]
+D[/D/]
+E([E])
+
+A -->|e| D
+D --> C
+C -->|e| F
+
+%% Subgraph 1: Pre-Test Preparation
+subgraph PREP [PREP]
+
+F[F]
+G{G}
+H[H]
+I[/I/]
+J[J]
+K{K}
+L[L]
+M[[M]]
+N[N]
+O[O]
+P[P]
+Q{Q}
+
+F --> G
+G -- No --> H
+G -- Yes --> I
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- No --> P
+Q -- Yes --> R
+
+end
+
+%% Subgraph 2: Pure Tone Audiometry
+subgraph PTA [PTA]
+
+R[R]
+S[/S/]
+T{T}
+U[U]
+V[V]
+W[W]
+X{X}
+Y[Y]
+Z{Z}
+
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> V
+U --> W
+V --> S
+W --> X
+X -- No --> S
+X -- Yes --> Y
+Y --> Z
+Z -- No --> S
+Z -- Yes --> AA
+
+end
+
+%% Subgraph 3: Speech and Advanced Testing
+subgraph SPEECH [SPEECH]
+
+AA[AA]
+AB[/AB/]
+AC{AC}
+AD[AD]
+AE[AE]
+AF{AF}
+AG[[AG]]
+AH[[AH]]
+AI[AI]
+AJ{AJ}
+AK[AK]
+AL[AL]
+
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AC -- Yes --> AE
+AD --> AB
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AI
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AL
+AK --> AL
+
+end
+
+AL -->|e| C
+AL --> B
+B --> E

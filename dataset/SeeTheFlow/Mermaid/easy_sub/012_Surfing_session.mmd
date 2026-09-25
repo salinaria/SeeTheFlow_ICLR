@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Start Surfing Day])
+WeatherDB[(Wave and Weather Database)]
+Transition([ ])
+End([Session Complete])
+
+Start --> WeatherDB
+WeatherDB -- Retrieve forecast --> CheckForecast[/Review tide, wind, and swell report/]
+CheckForecast --> GoNoGo{Are conditions safe and suitable?}
+GoNoGo -- No --> End
+GoNoGo -- Yes --> Transition
+
+subgraph Preparation Phase
+    A1[Pack surfboard, wetsuit, and leash]
+    A2[/Apply sunscreen and hydrate/]
+    A3{Is equipment in good condition?}
+    A4[Repair or replace damaged gear]
+    A5[[Transport to surf location]]
+end
+
+Transition --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A5
+
+subgraph Pre-Surf Setup
+    B1[Inspect shoreline and wave patterns]
+    B2{Assess rip currents and hazards}
+    B3[Select optimal entry point]
+    B4[/Secure leash to ankle/]
+end
+
+A5 --> B1
+B1 --> B2
+B2 -- Unsafe --> End
+B2 -- Safe --> B3
+B3 --> B4
+
+subgraph Active Surfing
+    C1[Enter water and paddle out]
+    C2{Position beyond breaking waves?}
+    C3[Duck dive or turtle roll]
+    C4[Wait for suitable wave]
+    C5{Catchable wave approaching?}
+    C6[Pop up and ride the wave]
+    C7[/Adjust stance and maintain balance/]
+    C8{Wipeout?}
+    C9[Recover board and resurface calmly]
+end
+
+B4 --> C1
+C1 --> C2
+C2 -- No --> C3
+C3 --> C2
+C2 -- Yes --> C4
+C4 --> C5
+C5 -- No --> C4
+C5 -- Yes --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C4
+C9 --> C4
+
+C4 -- Energy depleted or time elapsed --> D1
+
+subgraph Post-Surf Wrap-Up
+    D1[Return to shore]
+    D2[/Rinse board and wetsuit with fresh water/]
+    D3[[Log session details]]
+end
+
+D1 --> D2
+D2 --> D3
+D3 -- Save metrics --> WeatherDB
+D3 --> End

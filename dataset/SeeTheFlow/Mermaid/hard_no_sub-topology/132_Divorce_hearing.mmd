@@ -1,0 +1,108 @@
+flowchart TD
+    Start([Start])
+    PetitionFiled[/PetitionFiled/]
+    FilePetition[FilePetition]
+    CourtClerkReview[CourtClerkReview]
+    DocsComplete{DocsComplete}
+    NotifyPetitioner[NotifyPetitioner]
+    ServiceProcess[ServiceProcess]
+    ServiceCompleted{ServiceCompleted}
+    RespondentResponse[/RespondentResponse/]
+    ResponseFiled{ResponseFiled}
+    DefaultRequest[DefaultRequest]
+    ScheduleHearing[ScheduleHearing]
+    MediationRequired{MediationRequired}
+    MediationSession[[MediationSession]]
+    SettlementReached{SettlementReached}
+    DraftSettlement[DraftSettlement]
+    JudgeReviewSettlement[JudgeReviewSettlement]
+    SettlementApproved{SettlementApproved}
+    IssueSettlementDecree[IssueSettlementDecree]
+    PretrialConference[PretrialConference]
+    DiscoveryPhase[DiscoveryPhase]
+    EvidenceExchange[/EvidenceExchange/]
+    FinancialDisclosure[/FinancialDisclosure/]
+    ExpertReports[/ExpertReports/]
+    TrialPreparation[TrialPreparation]
+    WitnessList[/WitnessList/]
+    HearingDay([HearingDay])
+    CourtCallToOrder[CourtCallToOrder]
+    VerifyAttendance[VerifyAttendance]
+    BothPresent{BothPresent}
+    ProceedInAbsence[ProceedInAbsence]
+    OpeningStatements[OpeningStatements]
+    PresentEvidence[PresentEvidence]
+    CrossExamination[CrossExamination]
+    JudgeQuestions[JudgeQuestions]
+    ClosingArguments[ClosingArguments]
+    JudicialDeliberation[JudicialDeliberation]
+    TemporaryOrders{TemporaryOrders}
+    IssueTemporaryOrders[IssueTemporaryOrders]
+    FinalDecision[FinalDecision]
+    DraftFinalDecree[DraftFinalDecree]
+    CourtRecord[(CourtRecord)]
+    CourtRecordUpdate[CourtRecordUpdate]
+    NotifyParties[NotifyParties]
+    AppealFiled{AppealFiled}
+    ProcessAppeal[[ProcessAppeal]]
+    CloseCase[CloseCase]
+    End([End])
+    Empty([Empty])
+
+    Start --> PetitionFiled
+    PetitionFiled --> FilePetition
+    FilePetition --> CourtClerkReview
+    CourtClerkReview --> DocsComplete
+    DocsComplete -- No --> NotifyPetitioner
+    NotifyPetitioner --> PetitionFiled
+    DocsComplete -- Yes --> ServiceProcess
+    ServiceProcess --> ServiceCompleted
+    ServiceCompleted -- No --> ServiceProcess
+    ServiceCompleted -- Yes --> RespondentResponse
+    RespondentResponse --> ResponseFiled
+    ResponseFiled -- No --> DefaultRequest
+    DefaultRequest --> ScheduleHearing
+    ResponseFiled -- Yes --> ScheduleHearing
+    ScheduleHearing --> MediationRequired
+    MediationRequired -- Yes --> MediationSession
+    MediationRequired -- No --> PretrialConference
+    MediationSession --> SettlementReached
+    SettlementReached -- Yes --> DraftSettlement
+    DraftSettlement --> JudgeReviewSettlement
+    JudgeReviewSettlement --> SettlementApproved
+    SettlementApproved -- Yes --> IssueSettlementDecree
+    SettlementApproved -- No --> PretrialConference
+    SettlementReached -- No --> PretrialConference
+    PretrialConference --> DiscoveryPhase
+    DiscoveryPhase --> EvidenceExchange
+    EvidenceExchange --> FinancialDisclosure
+    FinancialDisclosure --> ExpertReports
+    ExpertReports --> TrialPreparation
+    TrialPreparation --> WitnessList
+    WitnessList --> HearingDay
+    IssueSettlementDecree --> CourtRecordUpdate
+    HearingDay --> CourtCallToOrder
+    CourtCallToOrder --> VerifyAttendance
+    VerifyAttendance --> BothPresent
+    BothPresent -- No --> ProceedInAbsence
+    BothPresent -- Yes --> OpeningStatements
+    ProceedInAbsence --> OpeningStatements
+    OpeningStatements --> PresentEvidence
+    PresentEvidence --> CrossExamination
+    CrossExamination --> JudgeQuestions
+    JudgeQuestions --> ClosingArguments
+    ClosingArguments --> JudicialDeliberation
+    JudicialDeliberation --> TemporaryOrders
+    TemporaryOrders -- Yes --> IssueTemporaryOrders
+    TemporaryOrders -- No --> FinalDecision
+    IssueTemporaryOrders --> FinalDecision
+    FinalDecision --> DraftFinalDecree
+    DraftFinalDecree --> CourtRecordUpdate
+    CourtRecordUpdate --> CourtRecord
+    CourtRecord --> NotifyParties
+    NotifyParties --> AppealFiled
+    AppealFiled -- Yes --> ProcessAppeal
+    ProcessAppeal --> CloseCase
+    AppealFiled -- No --> CloseCase
+    CloseCase --> End
+    End --> Empty

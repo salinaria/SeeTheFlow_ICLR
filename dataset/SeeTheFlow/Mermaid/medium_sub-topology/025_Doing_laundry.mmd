@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Start])
+ClothesHamper[/ClothesHamper/]
+End([End])
+Transition([Transition])
+
+DetergentDB[(DetergentDB)]
+MachineStatusDB[(MachineStatusDB)]
+
+Start --> ClothesHamper
+ClothesHamper --> Transition
+Transition --> SortColor
+
+subgraph Preparation Phase
+SortColor[SortColor]
+SortFabric[SortFabric]
+CheckPockets[CheckPockets]
+CloseZippers[CloseZippers]
+Pretreat[[Pretreat]]
+LoadBasket[/LoadBasket/]
+
+SortColor --> SortFabric
+SortFabric --> CheckPockets
+CheckPockets --> CloseZippers
+CloseZippers --> Pretreat
+Pretreat -- Stains treated --> LoadBasket
+end
+
+LoadBasket --> CheckMachine
+
+subgraph Machine Setup
+CheckMachine{CheckMachine}
+WaitTurn[WaitTurn]
+OpenDoor[OpenDoor]
+LoadDrum[LoadDrum]
+AddDetergent[/AddDetergent/]
+SelectProgram[SelectProgram]
+SetTemperature[SetTemperature]
+SetSpin[SetSpin]
+
+CheckMachine -- No --> WaitTurn
+WaitTurn --> CheckMachine
+CheckMachine -- Yes --> OpenDoor
+OpenDoor --> LoadDrum
+LoadDrum --> AddDetergent
+AddDetergent -- Sufficient stock --> SelectProgram
+AddDetergent -- Low stock --> DetergentDB
+SelectProgram --> SetTemperature
+SetTemperature --> SetSpin
+end
+
+DetergentDB --> SelectProgram
+
+SetSpin --> StartWash
+
+subgraph Washing and Drying
+StartWash[[StartWash]]
+MonitorCycle[MonitorCycle]
+CycleComplete{CycleComplete}
+HandleError[HandleError]
+UnloadWasher[UnloadWasher]
+LoadDryer[LoadDryer]
+CleanLint[CleanLint]
+StartDry[[StartDry]]
+DryComplete{DryComplete}
+ExtraDry[ExtraDry]
+FoldClothes[FoldClothes]
+
+StartWash --> MonitorCycle
+MonitorCycle --> CycleComplete
+CycleComplete -- No --> HandleError
+HandleError --> StartWash
+CycleComplete -- Yes --> UnloadWasher
+UnloadWasher --> LoadDryer
+LoadDryer --> CleanLint
+CleanLint --> StartDry
+StartDry --> DryComplete
+DryComplete -- No --> ExtraDry
+ExtraDry --> StartDry
+DryComplete -- Yes --> FoldClothes
+end
+
+FoldClothes --> StoreClothes[/StoreClothes/]
+StoreClothes --> MachineStatusDB
+MachineStatusDB --> End

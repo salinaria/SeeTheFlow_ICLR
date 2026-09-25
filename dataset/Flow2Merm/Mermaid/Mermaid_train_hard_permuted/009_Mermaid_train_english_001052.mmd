@@ -1,0 +1,41 @@
+flowchart TD
+    A(["Make Apartment/Villa Reservation"]) --> B["Conduct Internet Search for Hotels"]
+    B -->|"Yes"| I1[/"Hotel, B&B, Apartment/Villa"/]
+    B -->|Input Duration| I2[/"Search for Bed & Breakfasts"/]
+    B -->|Input Type Preference| I3[/"Search for Hotels"/]
+    B -->|Output Confirmation| I4[/"Read Hotel Reviews"/]
+    I1 --> C{"Search for Apartments/Villas"}
+    C -->|Input Location| D["Are Reviews Satisfactory?"]
+    C -->|Input Price Range| E{"Hotel Reservation Confirmation"}
+    D --> D1["Duration of Stay"]
+    D1 -->|"No"| I5[/"Desired Location(s)"/]
+    D1 --> D2["No Preference Selected; End Search"]
+    D2 --> D3["End Accommodation Arrangements"]
+    D3 --> D4{"Preference for a Bed & Breakfast?"}
+    D4 -->|Input Location| D5["Read Apartment/Villa Rental Reviews"]
+    D4 -->|Input Price Range| D1
+    D5 -->|Input Budget| O1[/"Budget Constraints"/]
+    E -->|Input Location| F["Read B&B Reviews"]
+    E -->|Input Price Range| G{"Preference for a Hotel?"}
+    F --> F1["Determine Accommodation Preferences"]
+    F1 -->|"No"| I6[/"Start Planning Accommodations in Sicily"/]
+    F1 --> F2["Price Range for B&Bs"]
+    F2 --> F3["B&B Reservation Confirmation"]
+    F3 --> F4{"Preference for a Bed & Breakfast?"}
+    F4 -->|Input Location| F5["Conduct Internet Search for Apartments/Villas"]
+    F4 -->|Input Price Range| F1
+    F5 -->|Input Budget| O2[/"Conduct Internet Search for B&Bs"/]
+    G -->|Input Location| H["Make B&B Reservation"]
+    G -->|Input Price Range| X[/"List of Potential Hotels"/]
+    H --> H1["Price Range for Hotels"]
+    H1 -->|"No"| I7[/"Price Range for Apartment/Villa Rentals"/]
+    H1 --> H2["Preference for an Apartment/Villa?"]
+    H2 --> H3["Make Hotel Reservation"]
+    H3 --> H4{"Preference for a Bed & Breakfast?"}
+    H4 -->|Input Location| H5["List of Potential Apartment/Villa Rentals"]
+    H4 -->|Input Price Range| H1
+    H5 -->|Input Budget| O3[/"Apartment/Villa Reservation Confirmation"/]
+    O1 --> Z(["List of Potential B&Bs"])
+    O2 --> Z
+    O3 --> Z
+    X --> Z

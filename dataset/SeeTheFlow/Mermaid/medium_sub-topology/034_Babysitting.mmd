@@ -1,0 +1,101 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Archive[(Archive)]
+PaymentDB[(PaymentDB)]
+Transition1([Transition1])
+Transition2([Transition2])
+
+Start --> Transition1
+Transition1 --> Inquiry[/Inquiry/]
+Inquiry -- Store request --> Archive
+
+%% Planning Phase
+subgraph Planning Phase
+    A1[A1]
+    A2{A2}
+    A3[A3]
+    A4[A4]
+    A5[/A5/]
+    A6[/A6/]
+    A7{A7}
+end
+
+Inquiry --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A4
+A3 --> A5
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- Yes --> Transition2
+A7 -- No --> End
+
+%% Preparation Phase
+subgraph Preparation Phase
+    B1[B1]
+    B2[B2]
+    B3[[B3]]
+    B4[/B4/]
+    B5{B5}
+    B6[B6]
+    B7[B7]
+end
+
+Transition2 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B7
+B5 -- No --> B6
+B6 --> B7
+
+%% Active Babysitting Phase
+subgraph Active Care Phase
+    C1[C1]
+    C2[/C2/]
+    C3{C3}
+    C4[C4]
+    C5{C5}
+    C6[[C6]]
+    C7[/C7/]
+    C8[C8]
+    C9[C9]
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C8
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> C8
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- Log details --> Archive
+
+%% Closing Phase
+subgraph Closing and Payment
+    D1[/D1/]
+    D2{D2}
+    D3[/D3/]
+    D4[/D4/]
+    D5[[D5]]
+    D6[D6]
+end
+
+C9 --> D1
+D1 --> D2
+D2 -- Cash --> D3
+D2 -- Digital --> D4
+D3 --> D5
+D4 --> D5
+D5 -- Record transaction --> PaymentDB
+D5 --> D6
+D6 --> End

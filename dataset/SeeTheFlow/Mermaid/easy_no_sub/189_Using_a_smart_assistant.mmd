@@ -1,0 +1,48 @@
+flowchart TD
+A([Start using smart assistant])
+B[/User submits request via text or voice/]
+C[Validate input format]
+D{Is input clear and complete?}
+E[Request clarification from user]
+F[/Receive additional details/]
+G[Preprocess query and detect intent]
+H[[Invoke language model reasoning]]
+I[(Knowledge Base)]
+J{Is external data required?}
+K[[Call external API services]]
+L[/Fetch real-time data/]
+M[Compose contextual response]
+N{Does response meet quality and safety checks?}
+O[Refine answer and adjust tone]
+P[/Deliver response to user/]
+Q{User satisfied?}
+R[Log interaction for learning]
+S[(Conversation History Database)]
+T([End session])
+U([ ])
+
+A --> B
+B -- Valid format --> C
+C --> D
+D -- No --> E
+E --> F
+F -- Details provided --> C
+D -- Yes --> G
+G --> H
+H --> I
+I --> J
+J -- Yes --> K
+K --> L
+L -- Data retrieved --> M
+J -- No --> M
+M --> N
+N -- No --> O
+O --> M
+N -- Yes --> P
+P --> Q
+Q -- No --> E
+Q -- Yes --> R
+R --> S
+S --> T
+E -- No response --> U
+U --> T

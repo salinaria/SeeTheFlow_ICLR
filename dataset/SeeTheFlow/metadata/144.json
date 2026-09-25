@@ -1,0 +1,72 @@
+{
+  "index": 144,
+  "context": "Train station waiting",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start waiting journey])\n    Arrive[Enter the train station concourse]\n    InfoDisplay[/Review digital departure board/]\n    CheckBoard[Scan departures for scheduled train]\n    ScheduleDB[(Train schedule database)]\n    DecisionPlatform{Is the platform number confirmed?}\n    AskStaff[Consult station staff for clarification]\n    UpdateInfo[Receive updated platform details]\n    GoPlatform[Walk to assigned platform]\n    TicketDecision{Is the ticket valid?}\n    PurchaseTicket[Buy ticket from kiosk]\n    PaymentGateway[[Process card payment]]\n    PrintTicket[/Receive printed ticket/]\n    HelpDesk[Resolve payment issue at help desk]\n    ProceedGate[Pass through access gate]\n    WaitArea[Stand in designated waiting area]\n    TrainArrives[/Train arrival announcement/]\n    BoardDecision{Is this the correct train?}\n    BoardTrain[Board the train coach]\n    EmptyEnd([ ])\n    End([End waiting process])\n\n    Start --> Arrive\n    Arrive -- View departures --> InfoDisplay\n    InfoDisplay --> CheckBoard\n    CheckBoard --> DecisionPlatform\n    DecisionPlatform -- Yes --> GoPlatform\n    DecisionPlatform -- No --> AskStaff\n    AskStaff --> UpdateInfo\n    UpdateInfo -- Platform confirmed --> GoPlatform\n    GoPlatform --> TicketDecision\n    TicketDecision -- Valid --> ProceedGate\n    TicketDecision -- Invalid --> PurchaseTicket\n    PurchaseTicket --> PaymentGateway\n    PaymentGateway -- Success --> PrintTicket\n    PaymentGateway -- Error --> HelpDesk\n    HelpDesk --> PrintTicket\n    PrintTicket --> ProceedGate\n    ProceedGate -- Access granted --> WaitArea\n    WaitArea --> TrainArrives\n    TrainArrives --> BoardDecision\n    BoardDecision -- Yes --> BoardTrain\n    BoardDecision -- No --> EmptyEnd\n    BoardTrain --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Arrive at train station])\nEnd([Leave station])\nIdle([ ])\n\nDB[(Schedule Database)]\n\nStart --> Entrance\n\nsubgraph Arrival and Preparation\nEntrance[Enter station building]\nObserve[/Check departure boards/]\nTicketCheck{Ticket available?}\nBuyTicket[[Purchase ticket at counter or machine]]\nValidate[Validate ticket at gate]\nSecurity[/Security screening/]\nEnd\n\nsubgraph Waiting Area Activities\nFindPlatform[Locate assigned platform]\nSeat[Take a seat in waiting area]\nTimeCheck{Is departure time near?}\nRefreshments[Buy snacks or drinks]\nRestroom[Visit restroom]\nMonitor[/Listen for announcements/]\nDelayCheck{Delay announced?}\nUpdateInfo[[Update schedule information]]\nRelax[Read, work, or relax while waiting]\nEnd\n\nsubgraph Boarding Process\nPreBoard[Move toward boarding zone]\nQueue[Stand in boarding line]\nBoardingCall{Boarding announced?}\nBoardTrain[Board the train]\nSettle[Find seat and store luggage]\nEnd\n\nEntrance --> Observe\nObserve --> TicketCheck\nTicketCheck -- No --> BuyTicket\nTicketCheck -- Yes --> Validate\nBuyTicket --> Validate\nValidate --> Security\nSecurity --> FindPlatform\n\nFindPlatform --> Seat\nSeat --> TimeCheck\nTimeCheck -- Not yet --> Relax\nTimeCheck -- Yes --> PreBoard\nRelax --> Monitor\nMonitor --> DelayCheck\nDelayCheck -- Yes --> UpdateInfo\nDelayCheck -- No --> TimeCheck\nUpdateInfo --> Seat\nSeat --> Refreshments\nSeat --> Restroom\n\nPreBoard --> BoardingCall\nBoardingCall -- Yes --> Queue\nBoardingCall -- No --> Monitor\nQueue --> BoardTrain\nBoardTrain --> Settle\nSettle --> End\n\nObserve --> DB\nUpdateInfo --> DB\nEnd --> Idle",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Journey]) \nB[/Check departure time and platform information/]\nC[Review ticket details]\nD{Is ticket already purchased?}\nE[/Buy ticket at counter or machine/]\nF[(Ticketing System Database)]\nG[[Process Payment]]\nH{Payment successful?}\nI[Receive printed or digital ticket]\nJ([ ])\nK[Enter station building]\nL[Pass through security check]\nM{Security issue detected?}\nN[Resolve security issue with staff]\nO[Access waiting hall]\nP[Locate platform display board]\nQ[/Monitor real-time train updates/]\nR[(Train Schedule Database)]\nS{Is platform announced?}\nT[Move to assigned platform]\nU{Is train delayed?}\nV[Wait in seating area]\nW[Purchase snacks or drinks]\nX[Listen for boarding announcement]\nY{Boarding started?}\nZ[Queue near designated coach area]\nAA[[Validate Ticket at Gate]]\nAB{Ticket valid?}\nAC[Board the train]\nAD([End Waiting Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nD -- Yes --> K\nE --> G\nG --> H\nH -- Success --> F\nH -- Failure --> E\nF --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM -- Yes --> N\nM -- No --> O\nN --> O\nO --> P\nP --> Q\nQ -- Retrieve data --> R\nR --> S\nS -- Yes --> T\nS -- No --> Q\nT --> U\nU -- Yes --> V\nU -- No --> X\nV --> W\nW --> X\nX --> Y\nY -- Yes --> Z\nY -- No --> V\nZ --> AA\nAA --> AB\nAB -- Valid --> AC\nAB -- Invalid --> N\nAC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Arrive at train station])\nEnd([Leave station])\nIdle([ ])\nScheduleDB[(Train Schedule Database)]\nAlertSystem[(Service Alert Database)]\n\nStart --> EntranceCheck\nStart --> ScheduleBoard\n\nsubgraph Entry and Ticketing\nEntranceCheck{Valid ticket available?}\nBuyTicket[/Purchase ticket at counter or machine/]\nTicketMachine[[Use self-service ticket machine]]\nSecurityCheck[Security screening]\nBagScan[/Scan luggage and personal items/]\nAccessGate{Access granted?}\nResolveIssue[Speak with station staff]\nTicketStored[(Ticket Validation System)]\nEntranceCheck -- No --> BuyTicket\nEntranceCheck -- Yes --> SecurityCheck\nBuyTicket --> TicketMachine\nTicketMachine -- Ticket issued --> TicketStored\nSecurityCheck --> BagScan\nBagScan --> AccessGate\nAccessGate -- No --> ResolveIssue\nAccessGate -- Yes --> ConcourseEntry[Enter main concourse]\nResolveIssue --> AccessGate\nend\n\nsubgraph Information and Planning\nScheduleBoard[/Check digital departure board/]\nMobileApp[[Open railway mobile application]]\nCheckPlatform[Confirm platform number]\nDelayCheck{Is the train delayed?}\nServiceAlert[/Read service announcements/]\nUpdateFromDB[[Sync with live schedule system]]\nScheduleBoard --> CheckPlatform\nMobileApp --> UpdateFromDB\nUpdateFromDB --> CheckPlatform\nCheckPlatform --> DelayCheck\nDelayCheck -- Yes --> ServiceAlert\nDelayCheck -- No --> PlatformProceed[Proceed to assigned platform]\nServiceAlert --> PlatformProceed\nend\n\nsubgraph Waiting and Amenities\nPlatformProceed --> FindSeat[Find available seating]\nFindSeat --> WaitLoop{Train arrived?}\nWaitLoop -- No --> TimeUse[Spend time productively or relax]\nTimeUse --> CoffeeShop[/Buy food or drinks/]\nTimeUse --> Restroom[Visit restroom]\nTimeUse --> ShopBrowse[Browse station shops]\nCoffeeShop --> WaitLoop\nRestroom --> WaitLoop\nShopBrowse --> WaitLoop\nAnnouncement[[Listen for boarding announcement]]\nWaitLoop -- Announcement heard --> Announcement\nAnnouncement --> PrepareBoarding[Gather belongings and approach edge safely]\nend\n\nConcourseEntry --> ScheduleBoard\nScheduleBoard --> ScheduleDB\nServiceAlert --> AlertSystem\nPlatformProceed --> Announcement\nPrepareBoarding --> BoardingCheck{Correct train arrived?}\nBoardingCheck -- Yes --> BoardTrain[Board the train]\nBoardingCheck -- No --> WaitLoop\nBoardTrain --> End\nBoardTrain --> Idle",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Waiting Journey])\n    B[Enter station entrance]\n    C[/View station information boards/]\n    D{Do you have a valid ticket?}\n    E[Purchase ticket]\n    F[/Select destination and time/]\n    G[Confirm payment]\n    H[(Ticketing Database)]\n    I[[Payment Processing Module]]\n    J[Receive printed or digital ticket]\n    K[Proceed to security check]\n    L{Security screening required?}\n    M[Place belongings on scanner]\n    N[Walk through metal detector]\n    O{Security issue detected?}\n    P[Resolve security concern]\n    Q[Access platform area]\n    R[/Check platform number/]\n    S{Platform assigned?}\n    T[Wait for platform announcement]\n    U[/Listen to audio announcements/]\n    V[Move to assigned platform]\n    W[Find seating area]\n    X{Seats available?}\n    Y[Stand in waiting zone]\n    Z[Sit on available seat]\n    AA[/Monitor train schedule display/]\n    AB{Train delayed?}\n    AC[Review updated departure time]\n    AD[(Train Schedule Database)]\n    AE[[Notification Service]]\n    AF[/Receive delay notification/]\n    AG[Purchase snacks or drinks]\n    AH[Use restroom facilities]\n    AI{Boarding announced?}\n    AJ[Queue near boarding point]\n    AK{Correct train arrived?}\n    AL[Verify train number]\n    AM[Board train carriage]\n    AN[Store luggage securely]\n    AO([End Waiting Process])\n    AP([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    D -- Yes --> K\n    E --> F\n    F --> G\n    G --> I\n    I -- Approved --> H\n    H --> J\n    J --> K\n    K --> L\n    L -- Yes --> M\n    L -- No --> Q\n    M --> N\n    N --> O\n    O -- Yes --> P\n    O -- No --> Q\n    P --> Q\n    Q --> R\n    R --> S\n    S -- No --> T\n    S -- Yes --> V\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -- No --> Y\n    X -- Yes --> Z\n    Y --> AA\n    Z --> AA\n    AA --> AB\n    AB -- Yes --> AC\n    AB -- No --> AI\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AI\n    AI -- Yes --> AJ\n    AI -- No --> AG\n    AG --> AH\n    AH --> AA\n    AJ --> AK\n    AK -- No --> AL\n    AK -- Yes --> AM\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AP",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Arrive at station])\nEnd([Board train and depart])\nAbort([Leave station without boarding])\nEmpty([ ])\n\nWeatherAPI[(Weather Data Service)]\nScheduleDB[(Train Schedule Database)]\nTicketDB[(Ticketing Database)]\n\nStart --> EntranceDecision\nEntranceDecision{Main entrance crowded?}\nEntranceDecision -- Yes --> AltEntrance[Use alternative entrance]\nEntranceDecision -- No --> MainEntrance[Enter through main gate]\nAltEntrance --> SecurityCheck\nMainEntrance --> SecurityCheck\n\nsubgraph Entry_and_Ticketing [Entry and Ticketing Phase]\nSecurityCheck[Pass security screening]\nSecurityCheck --> TicketCheck{Have valid ticket?}\n\nTicketCheck -- Yes --> ValidateTicket[Scan ticket at gate]\nTicketCheck -- No --> BuyDecision{Purchase ticket now?}\n\nBuyDecision -- Yes --> TicketCounter[/Request ticket at counter/]\nBuyDecision -- No --> Abort\n\nTicketCounter --> PaymentProcess[Process payment]\nPaymentProcess --> TicketDB\nTicketDB --> IssueTicket[Print or send digital ticket]\nIssueTicket --> ValidateTicket\n\nValidateTicket --> GateOpen{Gate opens successfully?}\nGateOpen -- Yes --> ConcourseEntry[Enter station concourse]\nGateOpen -- Error --> StaffAssist[[Resolve ticket issue]]\nStaffAssist --> ValidateTicket\nend\n\nConcourseEntry --> CheckBoard\n\nsubgraph Waiting_Area_Activities [Waiting and Monitoring Phase]\nCheckBoard[/Review departure board/]\nCheckBoard --> ScheduleDB\nScheduleDB --> PlatformInfo[Identify assigned platform]\n\nPlatformInfo --> PlatformAssigned{Platform assigned?}\nPlatformAssigned -- Yes --> GoPlatform[Walk to platform]\nPlatformAssigned -- No --> WaitAnnouncement[Wait for platform announcement]\n\nWaitAnnouncement --> AnnouncementHeard{Announcement received?}\nAnnouncementHeard -- Yes --> GoPlatform\nAnnouncementHeard -- No --> RecheckBoard[Recheck departure board]\nRecheckBoard --> CheckBoard\n\nGoPlatform --> FindSeat[Look for available seating]\nFindSeat --> SeatAvailable{Seat available?}\nSeatAvailable -- Yes --> SitDown[Take a seat]\nSeatAvailable -- No --> StandBy[Stand in waiting zone]\n\nSitDown --> TimeCheck[/Check current time/]\nStandBy --> TimeCheck\n\nTimeCheck --> EarlyArrival{Arrived early?}\nEarlyArrival -- Yes --> LeisureChoice{Engage in activity?}\nEarlyArrival -- No --> MonitorTrain[Continuously monitor train status]\n\nLeisureChoice -- Yes --> BuySnack[Purchase snacks or coffee]\nLeisureChoice -- No --> MonitorTrain\n\nBuySnack --> VendorPay[/Complete vendor payment/]\nVendorPay --> ReturnSeat[Return to waiting area]\nReturnSeat --> MonitorTrain\n\nMonitorTrain --> DelayCheck{Train delayed?}\nDelayCheck -- Yes --> DelayNotice[/Read delay notification/]\nDelayCheck -- No --> PreBoardPrep[Prepare belongings]\n\nDelayNotice --> WeatherAPI\nWeatherAPI --> ExtendedWait[Adjust plans for extended wait]\nExtendedWait --> MonitorTrain\n\nPreBoardPrep --> RestroomNeed{Need restroom?}\nRestroomNeed -- Yes --> RestroomVisit[[Visit restroom facilities]]\nRestroomNeed -- No --> LineUp\n\nRestroomVisit --> LineUp[Move toward boarding area]\nend\n\nLineUp --> BoardingCall{Boarding announced?}\nBoardingCall -- Yes --> QueueForm[Join boarding queue]\nBoardingCall -- No --> MonitorTrain\n\nQueueForm --> TicketInspect[Present ticket for inspection]\nTicketInspect --> ValidBoard{Ticket valid at boarding?}\nValidBoard -- Yes --> BoardTrain[Enter train carriage]\nValidBoard -- No --> StaffAssist\n\nBoardTrain --> End\nAbort --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 61,
+        "subgraphs": 2,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

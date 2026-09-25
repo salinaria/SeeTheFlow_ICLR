@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Security Event Detected])
+ExternalAlert[/Third-party notification/]
+SecurityLogDB[(Security Logs Repository)]
+End([Incident Closed])
+Empty([ ])
+
+Start -->|Automated alert| TriageQueue
+ExternalAlert -->|Reported breach| TriageQueue
+
+subgraph Identification and Triage
+TriageQueue[Initial triage by SOC analyst]
+ValidateAlert{Is the alert credible?}
+CollectArtifacts[/Collect logs and evidence/]
+FalsePositive[Close as false positive]
+EscalateIR[Escalate to incident response team]
+DocumentCase[[Create incident record]]
+end
+
+TriageQueue --> ValidateAlert
+ValidateAlert -- No --> FalsePositive
+FalsePositive -->|Documented| End
+ValidateAlert -- Yes --> CollectArtifacts
+CollectArtifacts --> EscalateIR
+EscalateIR --> DocumentCase
+
+subgraph Containment and Analysis
+IsolateAssets[Isolate affected systems]
+ContainmentCheck{Is containment effective?}
+DeepAnalysis[[Perform forensic analysis]]
+IdentifyVector[Identify attack vector]
+CheckLateral{Lateral movement detected?}
+BlockAccess[Disable compromised accounts]
+end
+
+DocumentCase -->|IR engaged| IsolateAssets
+IsolateAssets --> ContainmentCheck
+ContainmentCheck -- No --> BlockAccess
+BlockAccess --> IsolateAssets
+ContainmentCheck -- Yes --> DeepAnalysis
+DeepAnalysis --> IdentifyVector
+IdentifyVector --> CheckLateral
+CheckLateral -- Yes -->|Expand scope| IsolateAssets
+CheckLateral -- No --> EradicationPlan
+
+subgraph Eradication and Recovery
+EradicationPlan[Define eradication plan]
+RemoveMalware[Remove malicious artifacts]
+PatchSystems[Apply security patches]
+RestoreServices[/Restore services to production/]
+RecoveryCheck{Systems fully operational?}
+LessonsLearned[[Conduct post-incident review]]
+end
+
+EradicationPlan --> RemoveMalware
+RemoveMalware --> PatchSystems
+PatchSystems --> RestoreServices
+RestoreServices --> RecoveryCheck
+RecoveryCheck -- No -->|Reassess issues| DeepAnalysis
+RecoveryCheck -- Yes --> LessonsLearned
+LessonsLearned -->|Update controls| SecurityLogDB
+SecurityLogDB --> End
+End --> Empty

@@ -1,0 +1,72 @@
+{
+  "index": 95,
+  "context": "Filing documents",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Filing Process])\nB[/Receive documents from requester/]\nC[Log submission in tracking sheet]\nD{Are documents complete?}\nE[Notify requester about missing items]\nF([ ])\nG[Assign reference ID]\nH[[Validate document authenticity]]\nI{Authentic and legible?}\nJ[Reject submission and record reason]\nK[/Scan physical documents into PDF/]\nL[(Document Repository Database)]\nM[Upload files to repository]\nN[Update metadata fields]\nO{Approval required?}\nP[[Manager review procedure]]\nQ{Approved?}\nR[Archive physical copies]\nS([End Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nF --> B\nD -- Yes --> G\nG --> H\nH --> I\nI -- No --> J\nJ --> S\nI -- Yes --> K\nK --> M\nM --> L\nL --> N\nN --> O\nO -- Yes --> P\nP --> Q\nQ -- Approved --> R\nQ -- Rejected --> J\nO -- No --> R\nR --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Filing Process])\nEnd([Filing Completed])\nAbort([Process Terminated])\nArchiveDB[(Document Archive Database)]\nAuditDB[(Audit Log Database)]\n\nStart --> IntakeForm\n\nsubgraph Document Intake\nIntakeForm[/Receive documents from source/]\nCheckCompleteness{Are all required documents included?}\nRequestMissing[/Request missing documents/]\nLogReceipt[[Log document receipt]]\nIntakeForm --> CheckCompleteness\nCheckCompleteness -- No --> RequestMissing\nRequestMissing --> Abort\nCheckCompleteness -- Yes --> LogReceipt\nend\n\nLogReceipt --> Classification\n\nsubgraph Classification and Validation\nClassification[Classify document type]\nVerifyFormat{Valid format and naming?}\nConvertFormat[[Convert to approved format]]\nValidateContent[Review document content for accuracy]\nApproveDoc{Content approved?}\nClassification --> VerifyFormat\nVerifyFormat -- No --> ConvertFormat\nConvertFormat --> ValidateContent\nVerifyFormat -- Yes --> ValidateContent\nValidateContent --> ApproveDoc\nApproveDoc -- Rejected --> Abort\nend\n\nApproveDoc -- Approved --> Indexing\n\nsubgraph Indexing and Storage\nIndexing[Assign metadata and index tags]\nSelectLocation{Physical or digital storage?}\nStoreDigital[/Upload to digital repository/]\nStorePhysical[Place in physical archive cabinet]\nBackupFile[[Run backup procedure]]\nIndexing --> SelectLocation\nSelectLocation -- Digital --> StoreDigital\nSelectLocation -- Physical --> StorePhysical\nStoreDigital --> BackupFile\nStorePhysical --> BackupFile\nend\n\nBackupFile --> ArchiveDB\nBackupFile --> AuditDB\nArchiveDB --> Confirmation[/Send confirmation to requester/]\nAuditDB --> Confirmation\nConfirmation --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Filing Process])\n    B[Receive filing request from requester]\n    C[Identify document type]\n    D{Document type valid?}\n    E[Retrieve approved template]\n    F[Create new file]\n    G[Populate metadata fields]\n    H[Enter detailed content]\n    I[Attach supporting files]\n    J{All required information provided?}\n    K[Issue missing information notice]\n    L[/Receive additional information/]\n    M{Compliance check required?}\n    N[[Conduct legal and policy review]]\n    O{Approved by reviewer?}\n    P[Obtain managerial approval]\n    Q[Send rejection notice]\n    R[(Version control repository)]\n    S[(Save draft record)]\n    T[Finalize document for filing]\n    U[Convert to required format]\n    V[Perform quality assurance review]\n    W{Quality standards met?}\n    X[Apply necessary corrections]\n    Y[(Archive official record)]\n    Z[Update filing index and catalog]\n    AA[Notify stakeholders of filing status]\n    AB[/Send confirmation receipt/]\n    AC([End Filing Process])\n    AD([ ])\n\n    A -- Initiate --> B\n    B -- Log request --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> Q\n    E -- Template ready --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> L\n    L -- Resubmitted --> I\n    J -- Yes --> M\n    M -- Yes --> N\n    M -- No --> O\n    N --> O\n    O -- Yes --> P\n    O -- No --> Q\n    P -- Approved --> R\n    R --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W -- No --> X\n    X -- Rework complete --> V\n    W -- Yes --> Y\n    Y --> Z\n    Z --> AA\n    AA -- Email sent --> AB\n    AB --> AC\n    Q --> AD\n    AC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Filing process triggered])\nB{Document received?}\nC[/Intake form or upload/]\nD[(Central Document Repository)]\nE([Filing completed])\nF([ ])\nG[(Audit Log Database)]\n\nA --> B\nB -- Yes --> C\nB -- No --> F\nF --> A\nC --> H\n\n%% Phase 1: Document Intake and Validation\nsubgraph Intake and Validation\nH[Capture submission details]\nI[Assign temporary reference ID]\nJ{Format valid?}\nK[Request correct format from submitter]\nL[Perform virus and security scan]\nM{Security check passed?}\nN[Reject and notify compliance team]\nO[/Validated document data/]\nP[[Run validation checklist]]\nend\n\nH --> I\nI --> J\nJ -- No --> K\nJ -- Yes --> L\nK --> C\nL --> M\nM -- Failed --> N\nM -- Passed --> P\nP --> O\n\n%% Phase 2: Classification and Indexing\nsubgraph Classification and Indexing\nQ[Determine document category]\nR{Category identified?}\nS[Escalate to records officer]\nT[Assign classification code]\nU[Tag with metadata attributes]\nV[/Index entry created/]\nW[[Apply retention rules]]\nend\n\nO --> Q\nQ --> R\nR -- No --> S\nR -- Yes --> T\nS --> T\nT --> U\nU --> W\nW --> V\n\n%% Phase 3: Storage and Confirmation\nsubgraph Storage and Confirmation\nX[Store document in repository]\nY{Storage successful?}\nZ[Generate filing confirmation]\nAA[/Send confirmation to requester/]\nAB[Update tracking status]\nAC[[Schedule retention review]]\nend\n\nV --> X\nX --> Y\nY -- Error --> S\nY -- Success --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> D\n\n%% Cross-cutting and Logging\nI -- Log ID creation --> G\nN -- Log rejection --> G\nX -- Log storage event --> G\nAB -- Update audit trail --> G\nD --> E\nE --> F",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 36,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Filing Process])\n    B[/Receive document submission/]\n    C[Log receipt in intake register]\n    D{Is submission complete?}\n    E[Notify submitter of missing items]\n    F([ ])\n    G[/Collect missing information/]\n    H[Validate document format]\n    I{Format compliant?}\n    J[Return document for correction]\n    K[Assign document ID]\n    L[(Document Repository)]\n    M[Create metadata record]\n    N{Confidential content?}\n    O[Apply security classification]\n    P[Standard classification]\n    Q[Determine retention category]\n    R{Retention schedule defined?}\n    S[Consult records policy manual]\n    T[[Legal review procedure]]\n    U{Legal approval granted?}\n    V[Escalate to legal counsel]\n    W[Approve for filing]\n    X[/Scan physical document/]\n    Y{Is document physical?}\n    Z[Upload digital file]\n    AA[(Backup Archive)]\n    AB[Verify upload integrity]\n    AC{Upload successful?}\n    AD[Retry upload]\n    AE[Update index database]\n    AF[(Index Database)]\n    AG[Generate confirmation receipt]\n    AH[/Send confirmation to submitter/]\n    AI{Acknowledgment received?}\n    AJ[Follow up with submitter]\n    AK[Close filing case]\n    AL([End Process])\n    AM[Audit trail entry]\n    AN[(Audit Log)]\n    AO{Audit complete?}\n    AP[Initiate audit review]\n    AQ[[Records retention scheduler]]\n    AR[Schedule disposal review]\n    AS{Disposal due?}\n    AT[Authorize secure destruction]\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F --> G\n    G --> H\n    D -- Yes --> H\n    H --> I\n    I -- No --> J\n    J --> F\n    I -- Yes --> K\n    K --> M\n    M --> L\n    L --> N\n    N -- Yes --> O\n    N -- No --> P\n    O --> Q\n    P --> Q\n    Q --> R\n    R -- No --> S\n    S --> T\n    R -- Yes --> T\n    T --> U\n    U -- No --> V\n    V --> T\n    U -- Yes --> W\n    W --> Y\n    Y -- Yes --> X\n    Y -- No --> Z\n    X --> Z\n    Z --> AB\n    AB --> AC\n    AC -- No --> AD\n    AD --> Z\n    AC -- Yes --> AA\n    AA --> AE\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI -- No --> AJ\n    AJ --> AH\n    AI -- Yes --> AM\n    AM --> AN\n    AN --> AO\n    AO -- No --> AP\n    AP --> AN\n    AO -- Yes --> AQ\n    AQ --> AR\n    AR --> AS\n    AS -- Yes --> AT\n    AS -- No --> AK\n    AT --> AK\n    AK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 55,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Filing Request])\nEnd([Filing Completed])\nAbort([Process Terminated])\nArchiveDB[(Records Archive Database)]\nUserDB[(User Database)]\nAuditLog[(Audit Log Store)]\nNotificationSys[[Notification Service]]\nRetentionEngine[[Retention Policy Engine]]\nEmptyNode([ ])\n\nStart --> IntakeForm\n\n%% Independent Nodes Connections\nNotificationSys --> AuditLog\nRetentionEngine --> ArchiveDB\nUserDB --> IntakeReview\nArchiveDB --> Retrieval\nEnd --> EmptyNode\n\nsubgraph Submission Phase\nIntakeForm[/Receive documents from user/]\nVerifyIdentity[Verify submitter credentials]\nIdentityCheck{Is identity valid?}\nRejectAccess[Reject unauthorized access]\nProvideGuidance[Send correction instructions]\nDocChecklist[Document checklist validation]\nChecklistOK{All required files present?}\nRequestMissing[/Request missing documents/]\nReceiveAdditional[/Receive additional files/]\nFormatValidation[Validate file formats]\nFormatOK{Formats compliant?}\nRejectFormat[Reject invalid formats]\nMalwareScan[[Run security scan]]\nScanClean{Files clean?}\nQuarantineFiles[Quarantine suspicious files]\nEndSubmission([Submission Closed])\n\nIntakeForm --> VerifyIdentity\nVerifyIdentity --> IdentityCheck\nIdentityCheck -- No --> RejectAccess\nRejectAccess --> EndSubmission\nIdentityCheck -- Yes --> DocChecklist\nDocChecklist --> ChecklistOK\nChecklistOK -- No --> RequestMissing\nRequestMissing --> ReceiveAdditional\nReceiveAdditional --> DocChecklist\nChecklistOK -- Yes --> FormatValidation\nFormatValidation --> FormatOK\nFormatOK -- No --> RejectFormat\nRejectFormat --> ProvideGuidance\nProvideGuidance --> EndSubmission\nFormatOK -- Yes --> MalwareScan\nMalwareScan --> ScanClean\nScanClean -- No --> QuarantineFiles\nQuarantineFiles --> EndSubmission\nScanClean -- Yes --> IntakeReview\nend\n\nsubgraph Review and Classification\nIntakeReview[Initial intake review]\nAssignOfficer[Assign records officer]\nClassificationStep[Classify document type]\nPriorityCheck{High priority case?}\nExpediteProcess[Mark for expedited handling]\nStandardProcess[Proceed with standard queue]\nMetadataEntry[/Enter metadata details/]\nMetadataComplete{Metadata complete?}\nRequestClarification[/Request clarification from submitter/]\nQualityAudit[[Quality assurance review]]\nQAApproved{QA approved?}\nReturnForFix[Return file for correction]\nApprovalNode([Approved for Filing])\n\nIntakeReview --> AssignOfficer\nAssignOfficer --> ClassificationStep\nClassificationStep --> PriorityCheck\nPriorityCheck -- Yes --> ExpediteProcess\nPriorityCheck -- No --> StandardProcess\nExpediteProcess --> MetadataEntry\nStandardProcess --> MetadataEntry\nMetadataEntry --> MetadataComplete\nMetadataComplete -- No --> RequestClarification\nRequestClarification --> MetadataEntry\nMetadataComplete -- Yes --> QualityAudit\nQualityAudit --> QAApproved\nQAApproved -- No --> ReturnForFix\nReturnForFix --> MetadataEntry\nQAApproved -- Yes --> ApprovalNode\nend\n\nsubgraph Storage and Archiving\nStoreFiles[Store documents in repository]\nGenerateIndex[Generate search index]\nIndexSuccess{Index created successfully?}\nReindexProcess[[Rebuild index]]\nApplyRetention[Apply retention schedule]\nEncryptFiles[Encrypt stored files]\nBackupFiles[Perform secure backup]\nBackupOK{Backup successful?}\nRetryBackup[Retry backup operation]\nLogCompletion[Record completion in audit log]\nFinalizeNotice[/Send confirmation to submitter/]\nCloseCase([Case Closed])\n\nApprovalNode --> StoreFiles\nStoreFiles --> GenerateIndex\nGenerateIndex --> IndexSuccess\nIndexSuccess -- No --> ReindexProcess\nReindexProcess --> GenerateIndex\nIndexSuccess -- Yes --> ApplyRetention\nApplyRetention --> EncryptFiles\nEncryptFiles --> BackupFiles\nBackupFiles --> BackupOK\nBackupOK -- No --> RetryBackup\nRetryBackup --> BackupFiles\nBackupOK -- Yes --> LogCompletion\nLogCompletion --> FinalizeNotice\nFinalizeNotice --> CloseCase\nCloseCase --> End\nend\n\nRetrieval[Future retrieval request]\nRetrieval --> ArchiveDB",
+      "validation": {
+        "ok": true,
+        "nodes": 51,
+        "edges": 56,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

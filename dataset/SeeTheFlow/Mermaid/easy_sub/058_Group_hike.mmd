@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Group Hike Begins])
+End([Hike Completed])
+Transition([ ])
+WeatherDB[(Weather Forecast Database)]
+
+Start --> PlanKickoff
+PlanKickoff --> RouteSelect
+
+subgraph Planning Phase
+PlanKickoff[Define hike purpose and expectations]
+RouteSelect[Choose trail and distance]
+PermitCheck{Permit required?}
+ApplyPermit[Submit permit application]
+ConfirmPermit[/Receive permit confirmation/]
+GearList[Prepare recommended gear list]
+RiskPlan[[Create risk management plan]]
+end
+
+RouteSelect --> PermitCheck
+PermitCheck -- Yes --> ApplyPermit
+PermitCheck -- No --> GearList
+ApplyPermit --> ConfirmPermit
+ConfirmPermit -- Approved --> GearList
+ConfirmPermit -- Rejected --> RouteSelect
+GearList --> RiskPlan
+
+RiskPlan --> WeatherReview
+
+subgraph Pre-Hike Coordination
+WeatherReview[Review forecast and trail conditions]
+CheckWeather[/Request latest weather data/]
+ParticipantBrief[Send briefing to participants]
+CollectRSVP[/Collect confirmations and medical notes/]
+MedicalCheck{Any medical concerns?}
+AdjustPlan[Adjust pace and support roles]
+FinalizeHeadcount[Confirm final headcount]
+end
+
+WeatherReview --> CheckWeather
+CheckWeather --> WeatherDB
+WeatherDB -- Forecast data --> CheckWeather
+CheckWeather --> WeatherReview
+WeatherReview -- Severe weather --> RouteSelect
+WeatherReview -- Conditions acceptable --> ParticipantBrief
+ParticipantBrief --> CollectRSVP
+CollectRSVP --> MedicalCheck
+MedicalCheck -- Yes --> AdjustPlan
+MedicalCheck -- No --> FinalizeHeadcount
+AdjustPlan --> FinalizeHeadcount
+
+FinalizeHeadcount --> Transition
+Transition --> Arrival
+
+subgraph Hike Execution
+Arrival[Meet at trailhead and register attendance]
+SafetyTalk[Deliver safety briefing]
+StartHike[[Begin hiking as a group]]
+TrailDecision{Continue on planned route?}
+TakeBreak[Schedule rest and hydration break]
+Emergency{Incident occurs?}
+ProvideAid[Administer first aid]
+CallSupport[/Contact emergency services/]
+ResumeHike[Resume hike after resolution]
+ReturnTrail[Head back to trailhead]
+end
+
+Arrival --> SafetyTalk
+SafetyTalk --> StartHike
+StartHike --> TrailDecision
+TrailDecision -- Yes --> TakeBreak
+TrailDecision -- No --> ReturnTrail
+TakeBreak --> Emergency
+Emergency -- Yes --> ProvideAid
+ProvideAid --> CallSupport
+Emergency -- No --> ResumeHike
+CallSupport --> ReturnTrail
+ResumeHike --> TrailDecision
+ReturnTrail --> End

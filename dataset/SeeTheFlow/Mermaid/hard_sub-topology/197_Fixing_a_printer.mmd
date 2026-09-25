@@ -1,0 +1,115 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Start])
+UserReport[/UserReport/]
+TicketDB[(TicketDB)]
+KnowledgeBase[(KnowledgeBase)]
+EndSuccess([EndSuccess])
+EndFail([EndFail])
+EmptyEnd([EmptyEnd])
+
+Start --> UserReport
+UserReport -->|e| TicketDB
+TicketDB --> DiagnoseStart
+KnowledgeBase --> DiagnoseStart
+
+%% =========================
+subgraph Initial_Assessment [Initial_Assessment]
+
+DiagnoseStart[DiagnoseStart]
+PowerCheck{PowerCheck}
+TurnOn[TurnOn]
+PowerCableCheck[PowerCableCheck]
+OutletCheck{OutletCheck}
+TestOutlet[/TestOutlet/]
+PowerResolved{PowerResolved}
+DisplayCheck{DisplayCheck}
+RecordError[/RecordError/]
+
+DiagnoseStart --> PowerCheck
+PowerCheck -->|e| TurnOn
+PowerCheck -->|e| DisplayCheck
+TurnOn --> PowerCableCheck
+PowerCableCheck --> OutletCheck
+OutletCheck -->|e| TestOutlet
+OutletCheck -->|e| PowerResolved
+TestOutlet --> PowerResolved
+PowerResolved -->|e| EndFail
+PowerResolved -->|e| DisplayCheck
+DisplayCheck -->|e| RecordError
+DisplayCheck -->|e| BasicPrintTest
+
+end
+
+%% =========================
+subgraph Basic_Troubleshooting [Basic_Troubleshooting]
+
+BasicPrintTest[BasicPrintTest]
+PrintSuccess{PrintSuccess}
+CheckPaper[CheckPaper]
+PaperJamCheck{PaperJamCheck}
+ClearJam[ClearJam]
+CheckInk[CheckInk]
+LowInk{LowInk}
+ReplaceInk[ReplaceInk]
+CoverCloseCheck{CoverCloseCheck}
+RestartPrinter[RestartPrinter]
+ReprintTest[ReprintTest]
+
+BasicPrintTest --> PrintSuccess
+PrintSuccess -->|e| EndSuccess
+PrintSuccess -->|e| CheckPaper
+CheckPaper --> PaperJamCheck
+PaperJamCheck -->|e| ClearJam
+PaperJamCheck -->|e| CheckInk
+ClearJam --> RestartPrinter
+CheckInk --> LowInk
+LowInk -->|e| ReplaceInk
+LowInk -->|e| CoverCloseCheck
+ReplaceInk --> RestartPrinter
+CoverCloseCheck --> RestartPrinter
+RestartPrinter --> ReprintTest
+ReprintTest -->|e| EndSuccess
+ReprintTest -->|e| ConnectionPhase
+
+end
+
+%% =========================
+subgraph Connection_and_Software [Connection_and_Software]
+
+ConnectionPhase[ConnectionPhase]
+ConnectionType{ConnectionType}
+CheckUSB[CheckUSB]
+ReconnectUSB[ReconnectUSB]
+NetworkCheck[NetworkCheck]
+PingPrinter[/PingPrinter/]
+OnlineStatus{OnlineStatus}
+DriverCheck[DriverCheck]
+UpdateDriver[[UpdateDriver]]
+SpoolerCheck[[SpoolerCheck]]
+FirmwareCheck[[FirmwareCheck]]
+AdvancedTest[AdvancedTest]
+AdvancedSuccess{AdvancedSuccess}
+
+ConnectionPhase --> ConnectionType
+ConnectionType -->|e| CheckUSB
+ConnectionType -->|e| NetworkCheck
+CheckUSB --> ReconnectUSB
+ReconnectUSB --> DriverCheck
+NetworkCheck --> PingPrinter
+PingPrinter --> OnlineStatus
+OnlineStatus -->|e| EndFail
+OnlineStatus -->|e| DriverCheck
+DriverCheck --> UpdateDriver
+UpdateDriver --> SpoolerCheck
+SpoolerCheck --> FirmwareCheck
+FirmwareCheck --> AdvancedTest
+AdvancedTest --> AdvancedSuccess
+AdvancedSuccess -->|e| EndSuccess
+AdvancedSuccess -->|e| EndFail
+
+end
+
+EndSuccess --> EmptyEnd
+EndFail --> EmptyEnd

@@ -1,0 +1,138 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([User Launches Game Client])
+End([Chat Session Closed])
+GlobalDB[(Central Chat Database)]
+ModerationDB[(Moderation Logs Database)]
+NotificationService[[Push Notification Service]]
+EmptyA([ ])
+EmptyB([ ])
+
+Start --> EmptyA
+EmptyA --> LoginCheck
+End --> EmptyB
+
+%% Authentication and Session Setup
+subgraph Authentication and Session Management
+LoginCheck{User already authenticated?}
+EnterCredentials[/Enter login credentials/]
+ValidateCredentials[[Auth Service Validation]]
+AuthSuccess[Access granted to game services]
+AuthFail[Display authentication error message]
+CreateSession[[Initialize chat session context]]
+LoadProfile[/Retrieve user profile data/]
+PresenceOnline[Update user presence to online]
+SessionTimeout{Session expired?}
+RefreshToken[[Refresh authentication token]]
+LogoutUser[Terminate session and clear memory]
+
+LoginCheck -- No --> EnterCredentials
+LoginCheck -- Yes --> CreateSession
+EnterCredentials --> ValidateCredentials
+ValidateCredentials -- Success --> AuthSuccess
+ValidateCredentials -- Failure --> AuthFail
+AuthSuccess --> CreateSession
+CreateSession --> LoadProfile
+LoadProfile --> PresenceOnline
+PresenceOnline --> SessionTimeout
+SessionTimeout -- Yes --> RefreshToken
+SessionTimeout -- No --> OpenChatUI
+RefreshToken --> CreateSession
+SessionTimeout -- Logout --> LogoutUser
+end
+
+%% Chat Interface and Messaging
+subgraph Real Time Chat Operations
+OpenChatUI[Render chat interface for the player]
+SelectChannel{Select chat channel?}
+GlobalChannel[Join global chat room]
+TeamChannel[Join team chat]
+PrivateMessage[Start private conversation]
+InputMessage[/Type message in input field/]
+AttachMedia[/Attach image or file/]
+SendMessage[Submit message to server]
+MessageQueue[[Message Queue Processor]]
+ValidateContent[[Content validation service]]
+ContentClean{Is content compliant?}
+RejectMessage[Notify user about violation]
+EncryptMessage[[Encrypt message payload]]
+StoreMessage[Persist message to database]
+BroadcastMessage[[Broadcast to active participants]]
+ReceiveMessage[/Display incoming message/]
+TypingIndicator[Show typing indicator]
+UserMute{Is user muted?}
+ApplyMute[Block message submission]
+LeaveChannel[User leaves current channel]
+SwitchChannel[Change active chat room]
+
+OpenChatUI --> SelectChannel
+SelectChannel -- Global --> GlobalChannel
+SelectChannel -- Team --> TeamChannel
+SelectChannel -- Private --> PrivateMessage
+GlobalChannel --> InputMessage
+TeamChannel --> InputMessage
+PrivateMessage --> InputMessage
+InputMessage --> AttachMedia
+AttachMedia --> SendMessage
+SendMessage --> UserMute
+UserMute -- Yes --> ApplyMute
+UserMute -- No --> MessageQueue
+ApplyMute --> InputMessage
+MessageQueue --> ValidateContent
+ValidateContent --> ContentClean
+ContentClean -- No --> RejectMessage
+ContentClean -- Yes --> EncryptMessage
+RejectMessage --> InputMessage
+EncryptMessage --> StoreMessage
+StoreMessage --> GlobalDB
+StoreMessage --> BroadcastMessage
+BroadcastMessage --> ReceiveMessage
+ReceiveMessage --> TypingIndicator
+ReceiveMessage --> LeaveChannel
+LeaveChannel --> SwitchChannel
+SwitchChannel --> SelectChannel
+end
+
+%% Moderation and Safety
+subgraph Moderation and Safety Controls
+AutoModeration[[Automated moderation engine]]
+ReportUser[/Player submits abuse report/]
+FlagContent[Flag suspicious message]
+ReviewQueue[[Moderator review panel]]
+ModeratorDecision{Violation confirmed?}
+IssueWarning[Send warning notification]
+TemporaryBan[Apply temporary suspension]
+PermanentBan[Apply permanent ban]
+LogAction[Record moderation action]
+AppealRequest[/User submits appeal/]
+AppealReview[[Appeal evaluation process]]
+AppealDecision{Overturn decision?}
+RestoreAccess[Reinstate user privileges]
+
+ValidateContent --> AutoModeration
+AutoModeration -- Flagged --> FlagContent
+FlagContent --> ReviewQueue
+ReportUser --> ReviewQueue
+ReviewQueue --> ModeratorDecision
+ModeratorDecision -- Yes --> IssueWarning
+ModeratorDecision -- Severe --> TemporaryBan
+ModeratorDecision -- Extreme --> PermanentBan
+IssueWarning --> LogAction
+TemporaryBan --> LogAction
+PermanentBan --> LogAction
+LogAction --> ModerationDB
+TemporaryBan --> LogoutUser
+PermanentBan --> LogoutUser
+ModeratorDecision -- No --> BroadcastMessage
+AppealRequest --> AppealReview
+AppealReview --> AppealDecision
+AppealDecision -- Yes --> RestoreAccess
+AppealDecision -- No --> LogAction
+RestoreAccess --> CreateSession
+end
+
+%% Notifications and Presence Updates
+BroadcastMessage --> NotificationService
+NotificationService --> ReceiveMessage
+LogoutUser --> End

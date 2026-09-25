@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+Blank([Blank])
+
+DesignDB[(DesignDB)]
+MaterialDB[(MaterialDB)]
+
+Start --> LoadModel
+Start --> DesignDB
+DesignDB --> LoadModel
+
+LoadModel[/LoadModel/]
+CheckFile{CheckFile}
+ConvertFile[[ConvertFile]]
+SliceModel[SliceModel]
+ReviewSettings[ReviewSettings]
+ExportGcode[/ExportGcode/]
+SaveGcode[(SaveGcode)]
+
+subgraph Design_and_Preparation [Design_and_Preparation]
+    LoadModel
+    CheckFile
+    ConvertFile
+    SliceModel
+    ReviewSettings
+    ExportGcode
+end
+
+LoadModel --> CheckFile
+CheckFile -- No --> ConvertFile
+ConvertFile --> SliceModel
+CheckFile -- Yes --> SliceModel
+SliceModel --> ReviewSettings
+ReviewSettings -- Approved --> ExportGcode
+ExportGcode --> SaveGcode
+
+subgraph Printer_Setup [Printer_Setup]
+    PowerOn[PowerOn]
+    SelfTest[SelfTest]
+    TestOK{TestOK}
+    LoadFilament[LoadFilament]
+    SelectMaterial[/SelectMaterial/]
+    BedLevel[BedLevel]
+    Preheat[Preheat]
+end
+
+SaveGcode --> PowerOn
+PowerOn --> SelfTest
+SelfTest --> TestOK
+TestOK -- No --> Abort
+TestOK -- Yes --> LoadFilament
+LoadFilament --> SelectMaterial
+SelectMaterial --> MaterialDB
+MaterialDB --> BedLevel
+BedLevel --> Preheat
+
+subgraph Printing_Process [Printing_Process]
+    StartPrint[[StartPrint]]
+    Extrude[Extrude]
+    LayerBuild[LayerBuild]
+    MonitorPrint[MonitorPrint]
+    IssueDetected{IssueDetected}
+    PausePrint[[PausePrint]]
+    ResumePrint[[ResumePrint]]
+end
+
+Preheat --> StartPrint
+StartPrint --> Extrude
+Extrude --> LayerBuild
+LayerBuild --> MonitorPrint
+MonitorPrint --> IssueDetected
+IssueDetected -- Yes --> PausePrint
+PausePrint --> ResumePrint
+ResumePrint --> LayerBuild
+IssueDetected -- No --> Cooling
+
+Cooling[Cooling]
+RemovePart[RemovePart]
+PostProcess[PostProcess]
+QualityCheck{QualityCheck}
+StorePart[/StorePart/]
+RecycleMaterial[RecycleMaterial]
+
+LayerBuild -- Final layer --> Cooling
+Cooling --> RemovePart
+RemovePart --> PostProcess
+PostProcess --> QualityCheck
+QualityCheck -- Yes --> StorePart
+QualityCheck -- No --> RecycleMaterial
+RecycleMaterial --> Abort
+StorePart --> End
+End --> Blank

@@ -1,0 +1,72 @@
+{
+  "index": 103,
+  "context": "Dental cleaning",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Patient Arrives for Dental Cleaning])\n    B[/Collect patient information and medical history/]\n    C[(Patient Records Database)]\n    D[Review Medical History]\n    E{Any medical alerts?}\n    F[Update and confirm records]\n    G[[Prepare Treatment Room]]\n    H[Seat patient and provide protective bib]\n    I{Signs of gum disease?}\n    J[Perform periodontal charting]\n    K[Remove plaque and tartar]\n    L[[Ultrasonic Scaling Procedure]]\n    M[Hand scaling for residual deposits]\n    N[Polish teeth surfaces]\n    O[/Rinse and suction debris/]\n    P[Apply fluoride treatment]\n    Q{Fluoride approved?}\n    R[Provide oral hygiene instructions]\n    S[(Update Treatment Notes)]\n    T([Cleaning Completed])\n    U([ ])\n\n    A --> B\n    B -- Save data --> C\n    C --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> G\n    F --> G\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> K\n    J --> L\n    L -- Scaling complete --> M\n    K --> L\n    M --> N\n    N --> O\n    O --> Q\n    Q -- Approved --> P\n    Q -- Declined --> R\n    P --> R\n    R --> S\n    S -- Records updated --> T\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Nodes\nA([Patient Arrives]) \nB[/Collect medical history and consent/]\nC[(Dental Records Database)]\nZ([Patient Leaves Clinic])\nY([ ])\n\nA --> B\nB -- Store data --> C\n\nsubgraph Pre_Cleaning_Assessment [Pre-Cleaning Assessment]\n    D[Review medical history and previous notes]\n    E[Take vital signs]\n    F[Perform oral examination]\n    G{Any contraindications?}\n    H[Proceed with routine cleaning]\n    I[Consult dentist for special precautions]\nend\n\nB --> D\nD --> E\nE --> F\nF --> G\nG -- No issues --> H\nG -- Yes --> I\nI --> H\n\nsubgraph Cleaning_Procedure [Cleaning Procedure]\n    J[Prepare instruments and PPE]\n    K[[Ultrasonic Scaling]]\n    L[Hand Scaling]\n    M[/Rinse and suction debris/]\n    N{Excessive bleeding?}\n    O[Apply hemostatic measures]\n    P[Polishing teeth surfaces]\nend\n\nH --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> P\nO --> P\n\nsubgraph Post_Cleaning_and_Education [Post-Cleaning and Education]\n    Q[Fluoride Treatment]\n    R[[Oral Hygiene Instruction]]\n    S[/Provide aftercare guidelines/]\n    T{Follow-up required?}\n    U[Schedule next appointment]\nend\n\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> Y\nU --> Y\nY --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nS([Patient arrives for dental cleaning])\nA1[Welcome patient and confirm appointment details]\nIO1[/Collect medical history and consent forms/]\nA2[Verify insurance and identification]\nDB1[(Patient Record Database)]\nA3[Review medical and dental history]\nD1{Are there updated medical conditions?}\nA4[Document new medical information]\nA5[Assess vital signs and overall health status]\nD2{Any contraindications for cleaning?}\nA6[Consult dentist before proceeding]\nSR1[[Medical Clearance Review]] \nA7[Escort patient to operatory]\nA8[Prepare sterilized instruments and PPE]\nA9[Position patient comfortably in dental chair]\nA10[Perform initial oral examination]\nA11[Periodontal charting]\nD3{Is there significant tartar buildup?}\nA12[Use ultrasonic scaler to remove heavy deposits]\nA13[Perform manual scaling with hand instruments]\nA14[Polish teeth with prophylaxis paste]\nD4{Is fluoride treatment indicated?}\nA15[Apply topical fluoride treatment]\nA16[Floss between all teeth thoroughly]\nA17[Conduct final rinse and suction]\nIO2[/Provide post cleaning instructions/]\nA18[Discuss oral hygiene techniques]\nA19[Schedule next hygiene appointment]\nA20[Disinfect operatory and dispose of waste]\nE([Cleaning process completed])\nT1([ ])\n\nS -- Patient arrives --> A1\nA1 -- Provide forms --> IO1\nIO1 -- Completed forms --> A2\nA2 -- Record data --> DB1\nDB1 --> A3\nA3 -- Assessment complete --> D1\nD1 -- Yes --> A4\nD1 -- No --> A5\nA4 --> A5\nA5 -- Review history --> D2\nD2 -- Medical risk identified --> A6\nD2 -- No risk --> A7\nA6 --> SR1\nSR1 -- Clearance received --> A7\nA7 -- Proceed to operatory --> A8\nA8 --> A9\nA9 --> A10\nA10 --> A11\nA11 --> D3\nD3 -- Heavy buildup --> A12\nD3 -- Light buildup --> A13\nA12 --> A14\nA13 --> A14\nA14 --> D4\nD4 -- Yes --> A15\nD4 -- No --> A16\nA15 --> A16\nA16 --> A17\nA17 --> IO2\nIO2 -- Instructions acknowledged --> A18\nA18 --> A19\nA19 --> A20\nA20 --> E\nE --> T1",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Patient arrives at dental clinic])\nEnd([Cleaning visit completed])\nFollowUp([ ])\nPatientDB[(Patient Records Database)]\nInsuranceDB[(Insurance Database)]\n\nStart --> CheckIn\n\nsubgraph Administrative Phase\n    CheckIn[Confirm patient identity and appointment]\n    UpdateInfo[/Collect and verify contact information/]\n    VerifyInsurance{Insurance valid?}\n    CoPay[/Collect co-payment/]\n    Consent[Obtain signed treatment consent]\n    RecordUpdate[Update patient chart]\nend\n\nCheckIn --> UpdateInfo\nUpdateInfo --> VerifyInsurance\nVerifyInsurance -- Yes --> CoPay\nVerifyInsurance -- No --> RecordUpdate\nCoPay --> Consent\nConsent --> RecordUpdate\nRecordUpdate --> PatientDB\nVerifyInsurance -- Check policy --> InsuranceDB\n\nsubgraph Clinical Assessment\n    SeatPatient[Escort patient to operatory]\n    Vitals[/Record blood pressure and medical alerts/]\n    ReviewHistory[Review medical history with patient]\n    Exam[[Comprehensive oral examination]]\n    XrayDecision{Are new radiographs required?}\n    TakeXray[/Capture dental radiographs/]\n    Diagnose[Document findings in chart]\nend\n\nPatientDB --> SeatPatient\nRecordUpdate --> SeatPatient\nSeatPatient --> Vitals\nVitals --> ReviewHistory\nReviewHistory --> Exam\nExam --> XrayDecision\nXrayDecision -- Yes --> TakeXray\nXrayDecision -- No --> Diagnose\nTakeXray --> Diagnose\nDiagnose --> PatientDB\n\nsubgraph Cleaning Procedure\n    PreRinse[Ask patient to rinse with antimicrobial solution]\n    Scale[Remove plaque and tartar deposits]\n    Ultrasonic[[Ultrasonic scaling subroutine]]\n    HandScale[Hand scaling for fine debridement]\n    Polish[Polish teeth with prophy paste]\n    Floss[Floss interproximal surfaces]\n    FluorideDecision{Is fluoride indicated?}\n    ApplyFluoride[/Apply topical fluoride treatment/]\n    PostRinse[Provide final rinse]\nend\n\nDiagnose --> PreRinse\nPreRinse --> Scale\nScale --> Ultrasonic\nUltrasonic --> HandScale\nHandScale --> Polish\nPolish --> Floss\nFloss --> FluorideDecision\nFluorideDecision -- Yes --> ApplyFluoride\nFluorideDecision -- No --> PostRinse\nApplyFluoride --> PostRinse\n\nsubgraph Post Treatment and Education\n    HomeCare[Explain personalized oral hygiene instructions]\n    ProductRecommend[/Recommend dental care products/]\n    NextVisit{Schedule next hygiene visit?}\n    Schedule[/Book next appointment/]\n    Billing[Process remaining balance]\nend\n\nPostRinse --> HomeCare\nHomeCare --> ProductRecommend\nProductRecommend --> NextVisit\nNextVisit -- Yes --> Schedule\nNextVisit -- Later --> Billing\nSchedule --> Billing\nBilling --> PatientDB\nBilling --> FollowUp\nFollowUp --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 38,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Patient arrives at dental clinic])\nB([ ])\nC[/Patient checks in at reception/]\nD[Verify appointment details]\nE{Is appointment confirmed?}\nF[Update or create appointment record]\nG[(Patient database)]\nH[Escort patient to operatory]\nI[Review medical history form]\nJ{Medical history updated?}\nK[/Collect updated medical information/]\nL[Record vitals]\nM{Any contraindications?}\nN[Alert dentist for evaluation]\nO[[Clinical evaluation subroutine]]\nP[Seat patient comfortably]\nQ[Explain cleaning procedure]\nR{Patient consents to treatment?}\nS[/Obtain signed consent form/]\nT[Wear PPE]\nU[Perform oral examination]\nV{Signs of gum disease?}\nW[Measure periodontal pockets]\nX[Document findings]\nY[(Clinical records database)]\nZ[Apply disclosing solution]\nAA[Scale supragingival calculus]\nAB[Scale subgingival deposits]\nAC{Excessive bleeding?}\nAD[Apply hemostatic measures]\nAE[Polish teeth surfaces]\nAF[Floss interproximally]\nAG[Fluoride treatment]\nAH{Fluoride approved?}\nAI[Provide post-care instructions]\nAJ[/Schedule next appointment/]\nAK[Process payment]\nAL[(Billing system)]\nAM{Payment successful?}\nAN[Provide receipt]\nAO[[Sterilization cycle]]\nAP[Disinfect operatory]\nAQ([Patient leaves clinic])\nAR([End of visit])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nG --> H\nE -- Yes --> H\nH --> I\nI --> J\nJ -- No --> K\nK --> L\nJ -- Yes --> L\nL --> M\nM -- Yes --> N\nN --> O\nO --> P\nM -- No --> P\nP --> Q\nQ --> R\nR -- Yes --> S\nS --> T\nR -- No --> AQ\nT --> U\nU --> V\nV -- Yes --> W\nW --> X\nV -- No --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC -- Yes --> AD\nAD --> AE\nAC -- No --> AE\nAE --> AF\nAF --> AH\nAH -- Approved --> AG\nAH -- Skipped --> AI\nAG --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM -- Success --> AN\nAM -- Failure --> AK\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Nodes\nStart([Patient Arrives])\nEnd([Patient Leaves Clinic])\nExit([ ])\nPatientDB[(Patient Records Database)]\nBillingDB[(Billing System)]\nUpdateRecords[[Update Patient Chart]]\nProcessPayment[[Process Payment]]\nEmergencyProtocol[[Emergency Response Protocol]]\n\nStart --> CheckIn\n\n%% Reception Phase\nsubgraph Reception and Intake\nCheckIn[Confirm patient identity]\nInsuranceVerify[/Verify insurance coverage/]\nConsentForm[/Collect signed consent form/]\nMedicalHistory[/Update medical history/]\nAllergiesCheck{Any medical alerts?}\nVitals[Record vital signs]\nChartRetrieve[[Retrieve patient chart]]\nWaitingArea[Seat patient in waiting area]\nend\n\nCheckIn --> InsuranceVerify\nInsuranceVerify -- Valid --> ConsentForm\nInsuranceVerify -- Invalid --> BillingNotice[/Inform patient of self-pay/]\nBillingNotice --> ConsentForm\nConsentForm --> MedicalHistory\nMedicalHistory --> AllergiesCheck\nAllergiesCheck -- Yes --> AlertDentist[Notify clinical team]\nAllergiesCheck -- No --> Vitals\nAlertDentist --> Vitals\nVitals --> ChartRetrieve\nChartRetrieve -->|Fetch data| PatientDB\nChartRetrieve --> WaitingArea\nWaitingArea --> CallPatient\n\n%% Clinical Preparation\nsubgraph Clinical Preparation\nCallPatient[Escort patient to operatory]\nSeatPatient[Position patient in dental chair]\nPPE[Wear personal protective equipment]\nPreRinse[/Provide antimicrobial mouth rinse/]\nExplainProcedure[Explain cleaning process to patient]\nComfortCheck{Patient comfortable?}\nAdjustChair[Adjust chair and lighting]\nend\n\nCallPatient --> SeatPatient\nSeatPatient --> PPE\nPPE --> PreRinse\nPreRinse --> ExplainProcedure\nExplainProcedure --> ComfortCheck\nComfortCheck -- No --> AdjustChair\nAdjustChair --> ComfortCheck\nComfortCheck -- Yes --> Assessment\n\n%% Assessment and Cleaning\nsubgraph Assessment and Cleaning\nAssessment[Perform oral examination]\nXrayCheck{X-rays required?}\nTakeXray[[Capture dental radiographs]]\nReviewXray[Review radiographs]\nPlaqueAssess[Assess plaque and tartar levels]\nUltrasonicScaling[Remove calculus with ultrasonic scaler]\nHandScaling[Fine scale with hand instruments]\nPolishing[Polish teeth surfaces]\nFlossing[Professional flossing]\nIrrigation[/Irrigate and suction oral cavity/]\nFluorideCheck{Fluoride treatment indicated?}\nApplyFluoride[Apply topical fluoride]\nRinse[Final rinse]\nQualityReview[Conduct final quality check]\nend\n\nAssessment --> XrayCheck\nXrayCheck -- Yes --> TakeXray\nTakeXray --> ReviewXray\nReviewXray --> PlaqueAssess\nXrayCheck -- No --> PlaqueAssess\nPlaqueAssess --> UltrasonicScaling\nUltrasonicScaling --> HandScaling\nHandScaling --> Polishing\nPolishing --> Flossing\nFlossing --> Irrigation\nIrrigation --> FluorideCheck\nFluorideCheck -- Yes --> ApplyFluoride\nFluorideCheck -- No --> Rinse\nApplyFluoride --> Rinse\nRinse --> QualityReview\n\nQualityReview -->|Issues found| Assessment\nQualityReview -->|All good| PostCare\n\n%% Post Treatment and Checkout\nsubgraph Post Treatment and Checkout\nPostCare[Provide oral hygiene instructions]\nProductRecommend[/Recommend dental care products/]\nScheduleNext[/Schedule next appointment/]\nBilling[Generate billing summary]\nPaymentMethod{Select payment method}\nReceipt[/Issue receipt/]\nend\n\nPostCare --> ProductRecommend\nProductRecommend --> ScheduleNext\nScheduleNext --> Billing\nBilling -->|Send data| BillingDB\nBilling --> PaymentMethod\nPaymentMethod -- Card --> ProcessPayment\nPaymentMethod -- Cash --> Receipt\nProcessPayment -->|Approved| Receipt\nProcessPayment -->|Declined| Billing\nReceipt --> UpdateRecords\nUpdateRecords -->|Save updates| PatientDB\nUpdateRecords --> End\n\n%% Exception Handling\nAssessment -->|Medical emergency| EmergencyProtocol\nEmergencyProtocol --> Exit",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 53,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

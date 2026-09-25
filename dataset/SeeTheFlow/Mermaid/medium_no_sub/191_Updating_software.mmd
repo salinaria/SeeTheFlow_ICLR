@@ -1,0 +1,69 @@
+flowchart TD
+
+A([Start Update Process])
+B[Identify available software update]
+C[/Receive update notification/]
+D{Is update mandatory?}
+E[Review release notes and changes]
+F[/Download update package/]
+G[Verify system compatibility]
+H{Compatible with current environment?}
+I[Schedule update window]
+J[Notify stakeholders about downtime]
+K[[Backup Procedure]] 
+L[/Create full system backup/]
+M[(Backup Repository)]
+N{Backup successful?}
+O[Prepare rollback plan]
+P[[Run Pre-Update Checks]]
+Q{Pre-checks passed?}
+R[Install update]
+S[/Display installation progress/]
+T{Installation successful?}
+U[Log installation errors]
+V[Execute rollback procedure]
+W[(System Logs Database)]
+X[Restart system services]
+Y{System functioning correctly?}
+Z[Perform post-update validation tests]
+AA[/Collect user feedback/]
+AB[(Configuration Database)]
+AC[Document update results]
+AD([End Update Process])
+AE([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> I
+E --> F
+F --> G
+G --> H
+H -- No --> AE
+H -- Yes --> I
+I --> J
+J --> K
+K --> L
+L --> M
+L --> N
+N -- No --> AE
+N -- Yes --> O
+O --> P
+P --> Q
+Q -- Fail --> AE
+Q -- Pass --> R
+R --> S
+S --> T
+T -- Error --> U
+T -- Success --> X
+U --> W
+U -- Trigger --> V
+V --> M
+X --> Y
+Y -- No --> V
+Y -- Yes --> Z
+Z --> AA
+AA --> AB
+Z -- Completed --> AC
+AC --> AD

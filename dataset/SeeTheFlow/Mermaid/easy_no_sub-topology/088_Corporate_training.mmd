@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Start])
+    NeedsAssessment[NeedsAssessment]
+    CollectData[/CollectData/]
+    StakeholderInterviews[StakeholderInterviews]
+    PerformanceData[(PerformanceData)]
+    GapAnalysis{GapAnalysis}
+    DefineObjectives[DefineObjectives]
+    TrainingPlan[TrainingPlan]
+    BudgetApproval{BudgetApproval}
+    ApprovedPlan[/ApprovedPlan/]
+    VendorSelection[[VendorSelection]]
+    ContentDevelopment[ContentDevelopment]
+    LMSConfig[[LMSConfig]]
+    TrainingMaterials[(TrainingMaterials)]
+    ScheduleSessions[ScheduleSessions]
+    DeliverTraining[DeliverTraining]
+    AttendanceRecords[/AttendanceRecords/]
+    EvaluationSurvey[/EvaluationSurvey/]
+    EffectivenessReview{EffectivenessReview}
+    ImprovementActions[ImprovementActions]
+    ArchiveDocs[(ArchiveDocs)]
+    End([End])
+    Blank([Blank])
+
+    Start -- Launch Program --> NeedsAssessment
+    NeedsAssessment -- Initiate --> CollectData
+    CollectData -- Data Collected --> StakeholderInterviews
+    StakeholderInterviews -- Insights Logged --> PerformanceData
+    PerformanceData --> GapAnalysis
+    GapAnalysis -- Gaps Identified --> DefineObjectives
+    GapAnalysis -- No Gaps --> End
+    DefineObjectives -- Objectives Approved --> TrainingPlan
+    TrainingPlan --> BudgetApproval
+    BudgetApproval -- Approved --> ApprovedPlan
+    BudgetApproval -- Rejected --> NeedsAssessment
+    ApprovedPlan --> VendorSelection
+    VendorSelection -- Vendor Selected --> ContentDevelopment
+    ContentDevelopment --> LMSConfig
+    LMSConfig --> TrainingMaterials
+    TrainingMaterials --> ScheduleSessions
+    ScheduleSessions -- Sessions Confirmed --> DeliverTraining
+    DeliverTraining --> AttendanceRecords
+    AttendanceRecords --> EvaluationSurvey
+    EvaluationSurvey --> EffectivenessReview
+    EffectivenessReview -- Effective --> ArchiveDocs
+    EffectivenessReview -- Needs Improvement --> ImprovementActions
+    ImprovementActions --> ContentDevelopment
+    ArchiveDocs --> End
+    End --> Blank

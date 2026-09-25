@@ -1,0 +1,145 @@
+flowchart TD
+
+Start([Charity Event Initiated])
+Trigger[/Community need identified/]
+Empty1([ ])
+End([Event Closed])
+
+DonorDB[(Donor Database)]
+BudgetDB[(Budget Records)]
+RegDB[(Registration Data)]
+ReportArchive[(Impact Reports Archive)]
+
+Start --> Trigger
+Trigger --> Empty1
+Empty1 --> Vision
+
+subgraph Planning Phase
+Vision[Define vision and fundraising goal]
+Committee[Form organizing committee]
+Roles[Assign roles and responsibilities]
+Feasibility{Is the event feasible?}
+RevisePlan[Revise scope and expectations]
+ApproveConcept[Approve event concept]
+BudgetDraft[Prepare preliminary budget]
+SponsorTargets[Identify potential sponsors]
+RiskPlan[Create risk management plan]
+LegalCheck[Verify legal and permit requirements]
+VenueSearch[Research suitable venues]
+VenueConfirm[Confirm venue availability]
+ContractSign[[Sign venue contract]]
+PlanApproved([ ])
+
+Vision --> Committee
+Committee --> Roles
+Roles --> Feasibility
+Feasibility -- No --> RevisePlan
+RevisePlan --> Vision
+Feasibility -- Yes --> ApproveConcept
+ApproveConcept --> BudgetDraft
+BudgetDraft --> SponsorTargets
+SponsorTargets --> RiskPlan
+RiskPlan --> LegalCheck
+LegalCheck --> VenueSearch
+VenueSearch --> VenueConfirm
+VenueConfirm -- Available --> ContractSign
+VenueConfirm -- Not Available --> VenueSearch
+ContractSign --> PlanApproved
+end
+
+PlanApproved --> BudgetDB
+
+subgraph Funding and Marketing
+SponsorshipOutreach[Contact sponsors with proposal packages]
+SponsorDecision{Sponsor confirmed?}
+RecordSponsor[/Record sponsor commitment/]
+CrowdfundingLaunch[Launch online fundraising campaign]
+MarketingPlan[Develop marketing strategy]
+ContentCreate[Create promotional content]
+MediaOutreach[Engage media partners]
+TicketSetup[Configure ticketing system]
+RegistrationOpen[/Open attendee registration/]
+MonitorSales[Track ticket sales performance]
+AdjustCampaign{Are sales below target?}
+BoostMarketing[Increase promotional efforts]
+VolunteerRecruit[Recruit event volunteers]
+VolunteerTrain[[Conduct volunteer training]]
+ReadyForEvent([ ])
+
+SponsorshipOutreach --> SponsorDecision
+SponsorDecision -- Yes --> RecordSponsor
+RecordSponsor --> DonorDB
+SponsorDecision -- No --> SponsorshipOutreach
+SponsorshipOutreach --> CrowdfundingLaunch
+CrowdfundingLaunch --> MarketingPlan
+MarketingPlan --> ContentCreate
+ContentCreate --> MediaOutreach
+MediaOutreach --> TicketSetup
+TicketSetup --> RegistrationOpen
+RegistrationOpen --> RegDB
+RegistrationOpen --> MonitorSales
+MonitorSales --> AdjustCampaign
+AdjustCampaign -- Yes --> BoostMarketing
+BoostMarketing --> MonitorSales
+AdjustCampaign -- No --> VolunteerRecruit
+VolunteerRecruit --> VolunteerTrain
+VolunteerTrain --> ReadyForEvent
+end
+
+ReadyForEvent --> EventDay
+
+subgraph Event Execution
+EventDay([Event Day Begins])
+Setup[Prepare venue and equipment]
+VendorCheck[Coordinate with vendors]
+TechSetup[Install audio visual systems]
+GuestArrival[/Guests arrive and check in/]
+OpeningSpeech[Deliver opening remarks]
+ProgramFlow[Run scheduled performances]
+DonationDrive[Encourage live donations]
+IssueCheck{Any critical issues?}
+ResolveIssue[Resolve operational problems]
+Auction[[Conduct charity auction]]
+CloseProgram[Deliver closing speech]
+CollectFunds[/Collect and secure funds/]
+EventComplete([ ])
+
+EventDay --> Setup
+Setup --> VendorCheck
+VendorCheck --> TechSetup
+TechSetup --> GuestArrival
+GuestArrival --> OpeningSpeech
+OpeningSpeech --> ProgramFlow
+ProgramFlow --> DonationDrive
+DonationDrive --> IssueCheck
+IssueCheck -- Yes --> ResolveIssue
+ResolveIssue --> ProgramFlow
+IssueCheck -- No --> Auction
+Auction --> CloseProgram
+CloseProgram --> CollectFunds
+CollectFunds --> EventComplete
+end
+
+EventComplete --> BudgetDB
+CollectFunds --> DonorDB
+EventComplete --> Feedback
+
+Feedback[/Send thank you messages and surveys/]
+SurveyReview[Analyze participant feedback]
+ImpactCalc[Calculate total funds raised]
+CompareGoal{Was fundraising goal met?}
+ReportCreate[[Prepare impact report]]
+ArchiveReport[Store final documentation]
+CelebrateSuccess[Celebrate with team]
+ImprovePlan[Document lessons learned]
+
+Feedback --> SurveyReview
+SurveyReview --> ImpactCalc
+ImpactCalc --> CompareGoal
+CompareGoal -- Yes --> CelebrateSuccess
+CompareGoal -- No --> ImprovePlan
+CelebrateSuccess --> ReportCreate
+ImprovePlan --> ReportCreate
+ReportCreate --> ReportArchive
+ReportCreate --> ArchiveReport
+ArchiveReport --> End

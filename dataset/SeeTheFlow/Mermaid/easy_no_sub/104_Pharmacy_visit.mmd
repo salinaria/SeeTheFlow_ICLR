@@ -1,0 +1,48 @@
+flowchart TD
+    A([Customer arrives at pharmacy])
+    B[/Provide prescription or describe symptoms/]
+    C[Receive ticket number]
+    D{Prescription available?}
+    E[Collect over the counter request]
+    F[Submit prescription for review]
+    G[[Validate Prescription]]
+    H{Valid prescription?}
+    I[Clarify issues with customer]
+    J[/Enter patient data into system/]
+    K[(Patient Records Database)]
+    L[Check medication stock]
+    M{In stock?}
+    N[Prepare medication]
+    O[[Process Insurance Claim]]
+    P{Insurance approved?}
+    Q[/Collect payment/]
+    R[(Inventory System)]
+    S[Update stock levels]
+    T[Provide counseling and usage instructions]
+    U([Visit completed])
+    V([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> F
+    D -- No --> E
+    F --> G
+    G --> H
+    H -- No --> I
+    H -- Yes --> J
+    J --> K
+    K --> L
+    L --> M
+    M -- No --> I
+    M -- Yes --> N
+    N --> O
+    O --> P
+    P -- Approved --> Q
+    P -- Rejected --> I
+    Q --> S
+    S --> R
+    R --> T
+    T --> U
+    E --> Q
+    U --> V

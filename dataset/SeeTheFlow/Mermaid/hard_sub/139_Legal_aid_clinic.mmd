@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Client seeks legal assistance])
+End([Case closed and archived])
+Void([ ])
+
+Website[/Online intake form/]
+Hotline[/Call hotline/]
+WalkIn[/Walk-in request/]
+CaseDB[(Case Management Database)]
+DocRepo[(Document Repository)]
+ReportDB[(Reporting Database)]
+
+Start --> Website
+Start --> Hotline
+Start --> WalkIn
+
+Website -- Submit form --> IntakeReview
+Hotline -- Call logged --> IntakeReview
+WalkIn -- Front desk note --> IntakeReview
+
+IntakeReview[Initial intake review]
+ConflictCheck{Conflict of interest found?}
+EligibilityCheck{Client financially eligible?}
+UrgentCheck{Urgent legal risk?}
+RejectNotice[/Send rejection notice/]
+Waitlist[/Place on waitlist/]
+CreateRecord[Create digital case record]
+
+IntakeReview --> ConflictCheck
+ConflictCheck -- Yes --> RejectNotice
+ConflictCheck -- No --> EligibilityCheck
+EligibilityCheck -- No --> RejectNotice
+EligibilityCheck -- Yes --> UrgentCheck
+UrgentCheck -- Yes --> CreateRecord
+UrgentCheck -- No --> Waitlist
+CreateRecord --> CaseDB
+RejectNotice --> End
+Waitlist --> Void
+
+subgraph Intake_and_Eligibility
+ClientInterview[Conduct detailed client interview]
+CollectDocs[/Collect supporting documents/]
+VerifyIncome[Verify income documentation]
+RiskAssessment[Assess legal risks and deadlines]
+IntakeApproval{Approve case for representation?}
+End subgraph
+
+CreateRecord --> ClientInterview
+ClientInterview --> CollectDocs
+CollectDocs --> DocRepo
+CollectDocs --> VerifyIncome
+VerifyIncome --> RiskAssessment
+RiskAssessment --> IntakeApproval
+IntakeApproval -- No --> RejectNotice
+IntakeApproval -- Yes --> AssignAttorney
+
+subgraph Case_Preparation_and_Representation
+AssignAttorney[Assign staff attorney]
+AssignParalegal[Assign paralegal]
+StrategyMeeting[[Develop legal strategy]]
+DraftPleadings[Draft pleadings and motions]
+FileCourt[/File documents with court/]
+Negotiate[[Negotiate settlement]]
+HearingPrep[Prepare client for hearing]
+CourtHearing[Attend court hearing]
+SettlementDecision{Settlement reached?}
+JudgmentReceived[/Receive court judgment/]
+End subgraph
+
+AssignAttorney --> AssignParalegal
+AssignParalegal --> StrategyMeeting
+StrategyMeeting --> DraftPleadings
+DraftPleadings --> FileCourt
+FileCourt -- Accepted --> HearingPrep
+FileCourt -- Rejected --> DraftPleadings
+HearingPrep --> CourtHearing
+CourtHearing --> SettlementDecision
+SettlementDecision -- Yes --> Negotiate
+SettlementDecision -- No --> JudgmentReceived
+Negotiate -- Agreement signed --> JudgmentReceived
+JudgmentReceived --> CaseOutcome
+
+CaseOutcome{Favorable outcome?}
+CloseFile[Close case file]
+ClientFeedback[/Request client feedback/]
+UpdateDatabase[Update case records]
+GenerateReport[[Generate performance report]]
+ArchiveDocs[Archive documents securely]
+
+CaseOutcome -- Yes --> CloseFile
+CaseOutcome -- No --> CloseFile
+CloseFile --> ClientFeedback
+ClientFeedback --> UpdateDatabase
+UpdateDatabase --> CaseDB
+UpdateDatabase --> ReportDB
+CloseFile --> ArchiveDocs
+ArchiveDocs --> DocRepo
+GenerateReport --> ReportDB
+UpdateDatabase --> GenerateReport
+ArchiveDocs --> End

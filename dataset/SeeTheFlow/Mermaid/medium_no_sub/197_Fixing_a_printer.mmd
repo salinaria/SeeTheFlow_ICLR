@@ -1,0 +1,76 @@
+flowchart TD
+
+A([Start Printer Troubleshooting])
+B[Identify the reported printing issue]
+C[/Collect user description and error messages/]
+D{Is the printer powered on?}
+E[Turn on the printer]
+F{Does the printer display errors?}
+G[/Record error code from display/]
+H[[Check manufacturer error code guide]]
+I{Is the issue paper-related?}
+J[Inspect paper tray and paper type]
+K{Paper jam detected?}
+L[Remove jammed paper carefully]
+M[Check rollers for damage]
+N{Ink or toner low?}
+O[Replace ink or toner cartridge]
+P[Run cartridge alignment]
+Q{Print job stuck in queue?}
+R[/Open print queue on computer/]
+S[Clear pending print jobs]
+T[Restart printer spooler service]
+U{Network printer?}
+V[Verify network connection]
+W[Restart router and printer]
+X{Driver outdated or corrupted?}
+Y[[Reinstall or update printer driver]]
+Z[(Printer configuration database)]
+AA[/Print test page/]
+AB{Test page printed successfully?}
+AC[Escalate to hardware diagnostics]
+AD[[Contact technical support]]
+AE([Issue Resolved])
+AF([ ])
+
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> F
+E --> F
+F -- Yes --> G
+F -- No --> I
+G --> H
+H --> I
+I -- Yes --> J
+I -- No --> N
+J --> K
+K -- Yes --> L
+K -- No --> N
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> Q
+O --> P
+P --> Q
+Q -- Yes --> R
+Q -- No --> U
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+U -- No --> X
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> AA
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AE
+AB -- No --> AC
+AC --> AD
+AD --> AF
+AF --> AE

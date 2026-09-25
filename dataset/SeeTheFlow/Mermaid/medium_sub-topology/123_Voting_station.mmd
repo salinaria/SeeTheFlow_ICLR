@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+VoterDB[(VoterDB)]
+BallotDB[(BallotDB)]
+AuditDB[(AuditDB)]
+
+Start --> OpenStation
+OpenStation[OpenStation]
+OpenStation --> SetupBooths
+SetupBooths[SetupBooths]
+SetupBooths --> PowerOn
+PowerOn[[PowerOn]]
+PowerOn -- Success --> ReadyCheck
+PowerOn -- Failure --> TechSupport
+
+TechSupport[TechSupport]
+TechSupport --> PowerOn
+
+ReadyCheck{ReadyCheck}
+ReadyCheck -- Yes --> AwaitVoter
+ReadyCheck -- No --> DelayOpen
+DelayOpen[DelayOpen]
+DelayOpen --> ReadyCheck
+
+AwaitVoter[/AwaitVoter/]
+AwaitVoter --> IDCheck
+
+subgraph Voter_Processing
+IDCheck[/IDCheck/]
+VerifyReg[VerifyReg]
+Eligibility{Eligibility}
+IssueBallot[IssueBallot]
+ExplainProcess[ExplainProcess]
+MarkVoted[MarkVoted]
+HandleRejection[HandleRejection]
+EndInteraction([EndInteraction])
+
+IDCheck --> VerifyReg
+VerifyReg --> Eligibility
+Eligibility -- Yes --> IssueBallot
+Eligibility -- No --> HandleRejection
+HandleRejection --> EndInteraction
+IssueBallot --> ExplainProcess
+ExplainProcess --> MarkVoted
+MarkVoted --> EndInteraction
+end
+
+VerifyReg --> VoterDB
+MarkVoted --> BallotDB
+
+EndInteraction -- Next voter --> AwaitVoter
+
+subgraph Voting_Process
+EnterBooth[EnterBooth]
+CastVote[/CastVote/]
+ScanBallot[[ScanBallot]]
+BallotValid{BallotValid}
+StoreBallot[StoreBallot]
+SpoiledBallot[SpoiledBallot]
+ConfirmSubmission[ConfirmSubmission]
+
+EnterBooth --> CastVote
+CastVote --> ScanBallot
+ScanBallot --> BallotValid
+BallotValid -- Valid --> StoreBallot
+BallotValid -- Invalid --> SpoiledBallot
+SpoiledBallot --> EnterBooth
+StoreBallot --> ConfirmSubmission
+end
+
+IssueBallot -- Proceed to vote --> EnterBooth
+ConfirmSubmission --> BallotDB
+
+subgraph Closing_Procedures
+AnnounceClosure[AnnounceClosure]
+LockDoors[LockDoors]
+CountBallots[[CountBallots]]
+ReconcileVoters[ReconcileVoters]
+PrepareReport[/PrepareReport/]
+SealMaterials[SealMaterials]
+
+AnnounceClosure --> LockDoors
+LockDoors --> CountBallots
+CountBallots --> ReconcileVoters
+ReconcileVoters --> PrepareReport
+PrepareReport --> SealMaterials
+end
+
+AwaitVoter -- End of day --> AnnounceClosure
+CountBallots --> AuditDB
+PrepareReport --> AuditDB
+SealMaterials --> End
+End --> Void

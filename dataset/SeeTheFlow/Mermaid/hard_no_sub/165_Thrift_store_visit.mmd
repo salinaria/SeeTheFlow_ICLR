@@ -1,0 +1,93 @@
+flowchart TD
+    S([Start Thrift Store Visit])
+    A1[Define shopping goals and budget]
+    A2[/Check store hours online/]
+    A3{Store open?}
+    A4[Adjust schedule]
+    A5[Travel to thrift store]
+    A6[/Review store policies at entrance/]
+    A7{Donation drop-off?}
+    A8[Leave donation items]
+    A9[(Inventory Database)]
+    A10[Grab shopping cart or basket]
+    A11[Scan store layout map]
+    A12{Looking for specific item?}
+    A13[Go to relevant section]
+    A14[Browse aisles slowly]
+    A15[/Read price tags carefully/]
+    A16{Item within budget?}
+    A17[Inspect item condition]
+    A18{Damage detected?}
+    A19[Return item to shelf]
+    A20[Place item in cart]
+    A21[[Try-On Routine]]
+    A22{Fits well?}
+    A23[Add to purchase list]
+    A24[Continue browsing]
+    A25{Finished shopping?}
+    A26[Proceed to checkout line]
+    A27[/Wait for cashier availability/]
+    A28[Unload items onto counter]
+    A29[/Cashier scans items/]
+    A30{Any pricing issue?}
+    A31[[Price Verification]]
+    A32[Confirm final total]
+    A33{Payment method selected?}
+    A34[/Process card payment/]
+    A35[/Accept cash payment/]
+    A36{Payment approved?}
+    A37[Receive receipt]
+    A38[Pack items into bags]
+    A39([Leave store with purchases])
+    E1([ ])
+
+    S --> A1
+    A1 --> A2
+    A2 --> A3
+    A3 -- No --> A4
+    A3 -- Yes --> A5
+    A4 --> A5
+    A5 --> A6
+    A6 --> A7
+    A7 -- Yes --> A8
+    A7 -- No --> A10
+    A8 --> A10
+    A10 --> A11
+    A11 --> A12
+    A12 -- Specific item --> A13
+    A12 -- Browsing --> A14
+    A13 --> A15
+    A14 --> A15
+    A15 --> A16
+    A16 -- Over budget --> A19
+    A16 -- Affordable --> A17
+    A17 --> A18
+    A18 -- Damaged --> A19
+    A18 -- Good condition --> A20
+    A19 --> A24
+    A20 --> A21
+    A21 --> A22
+    A22 -- No --> A19
+    A22 -- Yes --> A23
+    A23 --> A24
+    A24 --> A25
+    A25 -- No --> A14
+    A25 -- Yes --> A26
+    A26 --> A27
+    A27 --> A28
+    A28 --> A29
+    A29 --> A30
+    A30 -- Issue found --> A31
+    A30 -- No issue --> A32
+    A31 --> A32
+    A32 --> A33
+    A33 -- Card --> A34
+    A33 -- Cash --> A35
+    A34 --> A36
+    A35 --> A36
+    A36 -- Declined --> A33
+    A36 -- Approved --> A37
+    A37 --> A38
+    A38 --> A39
+    A39 --> E1
+    A6 --> A9

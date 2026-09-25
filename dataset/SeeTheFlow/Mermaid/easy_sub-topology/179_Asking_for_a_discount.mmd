@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+CRM[(CRM)]
+
+Start --> A1
+A1 --> A2
+A2 -- Profile Found --> CRM
+A2 -- Not Found --> A3
+A3 --> Abort
+
+subgraph Preparation Phase
+A1[A1]
+A2{A2}
+A3[A3]
+A4[/A4/]
+A5[A5]
+A6[[A6]]
+end
+
+CRM --> A4
+A4 --> A5
+A5 --> A6
+
+subgraph Negotiation Phase
+B1[B1]
+B2{B2}
+B3[B3]
+B4[/B4/]
+B5{B5}
+B6[B6]
+B7[B7]
+end
+
+A6 --> B1
+B1 --> B2
+B2 -- No --> C1
+B2 -- Yes --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Within Range --> B6
+B5 -- Exceeds Limit --> B7
+
+subgraph Approval and Closure
+C1[C1]
+C2{C2}
+C3[[C3]]
+C4{C4}
+C5[C5]
+C6[C6]
+C7[/C7/]
+end
+
+B6 --> C2
+B7 --> C1
+C1 --> C7
+C2 -- No --> C5
+C2 -- Yes --> C3
+C3 --> C4
+C4 -- Approved --> C5
+C4 -- Rejected --> C6
+C5 --> C7
+C6 --> End
+C7 -- Deal Closed --> End

@@ -1,0 +1,93 @@
+flowchart TD
+
+Start([Business Presentation Request Received])
+End([Presentation Closed Successfully])
+Abort([ ])
+
+CRM[(Client CRM Database)]
+Templates[(Presentation Template Library)]
+
+Start --> Intake
+Start -- Log request --> CRM
+
+Intake[/Collect client requirements and objectives/]
+Intake --> ScopeReview
+
+ScopeReview{Is the scope clearly defined?}
+ScopeReview -- No --> Clarify
+ScopeReview -- Yes --> ApproveScope
+
+Clarify[Schedule clarification meeting with client]
+Clarify --> Intake
+
+ApproveScope[Confirm presentation scope and timeline]
+ApproveScope --> AudienceAnalysis
+
+subgraph Preparation Phase
+AudienceAnalysis[Analyze target audience and stakeholders]
+DefineGoals[Define measurable presentation goals]
+ResearchMarket[/Gather market and competitive insights/]
+OutlineStructure[Create structured presentation outline]
+SelectTemplate[[Select appropriate template]]
+DraftSlides[Develop slide content and key messages]
+ReviewContent{Is the content aligned with goals?}
+RefineContent[Refine messaging and visuals]
+DataIntegration[/Integrate financial and performance data/]
+ComplianceCheck{Does content meet compliance standards?}
+EndPreparation([ ])
+end
+
+AudienceAnalysis --> DefineGoals
+DefineGoals --> ResearchMarket
+ResearchMarket --> OutlineStructure
+OutlineStructure --> SelectTemplate
+SelectTemplate -- Load --> Templates
+SelectTemplate --> DraftSlides
+DraftSlides --> ReviewContent
+ReviewContent -- No --> RefineContent
+RefineContent --> DraftSlides
+ReviewContent -- Yes --> DataIntegration
+DataIntegration --> ComplianceCheck
+ComplianceCheck -- No --> RefineContent
+ComplianceCheck -- Yes --> EndPreparation
+
+EndPreparation --> Rehearsal
+
+subgraph Delivery Phase
+Rehearsal[Conduct internal rehearsal session]
+TimingCheck{Within allocated time?}
+AdjustTiming[Adjust slides to fit timing]
+FinalizeDeck[[Finalize presentation deck]]
+DeliverPresentation[Present to client stakeholders]
+EngagementCheck{Is audience engaged?}
+HandleQuestions[Address questions and objections]
+CaptureFeedback[/Capture live feedback and notes/]
+EndDelivery([ ])
+end
+
+Rehearsal --> TimingCheck
+TimingCheck -- No --> AdjustTiming
+AdjustTiming --> Rehearsal
+TimingCheck -- Yes --> FinalizeDeck
+FinalizeDeck --> DeliverPresentation
+DeliverPresentation --> EngagementCheck
+EngagementCheck -- No --> HandleQuestions
+EngagementCheck -- Yes --> CaptureFeedback
+HandleQuestions --> CaptureFeedback
+CaptureFeedback --> EndDelivery
+
+EndDelivery --> StoreMaterials
+
+StoreMaterials[Archive final materials and notes]
+StoreMaterials -- Save --> CRM
+StoreMaterials --> FollowUp
+
+FollowUp[Send follow-up email and action items]
+FollowUp --> SatisfactionCheck
+
+SatisfactionCheck{Client satisfied with presentation?}
+SatisfactionCheck -- No --> ImprovementPlan
+SatisfactionCheck -- Yes --> End
+
+ImprovementPlan[Develop improvement plan for next session]
+ImprovementPlan --> Abort

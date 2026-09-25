@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Boutique visit begins])
+End([Visit completed])
+ExitEmpty([ ])
+CustomerDB[(Customer Profiles DB)]
+InventoryDB[(Inventory Database)]
+PaymentGateway[(Payment Gateway)]
+FeedbackDB[(Feedback Repository)]
+
+Start --> EnterStore
+EnterStore[Customer enters boutique] --> GreetStaff
+GreetStaff[Staff greets customer] --> NeedHelp{Assistance required?}
+NeedHelp -- Yes --> ProvideConsultation
+NeedHelp -- No --> BrowseIndependently
+
+subgraph Shopping_Experience [Shopping Experience]
+BrowseIndependently[Browse collections]
+ProvideConsultation[[Personal styling session]]
+ProvideConsultation --> ShowItems
+ShowItems[Present curated items]
+BrowseIndependently --> PickItem
+ShowItems --> PickItem
+PickItem[Select product]
+PickItem --> CheckStock
+CheckStock[/Verify item availability/]
+CheckStock --> InventoryDB
+InventoryDB -- Stock status --> CheckStock
+CheckStock --> InStock{Item available?}
+InStock -- No --> OfferAlternative
+OfferAlternative[Suggest alternative product]
+OfferAlternative --> PickItem
+InStock -- Yes --> TryOn
+TryOn[Try fitting room]
+TryOn --> PurchaseDecision{Proceed to purchase?}
+PurchaseDecision -- No --> ContinueBrowsing
+ContinueBrowsing[Continue shopping]
+ContinueBrowsing --> PickItem
+end
+
+subgraph Checkout_Process [Checkout Process]
+PurchaseDecision -- Yes --> AddToCart
+AddToCart[Add item to cart]
+AddToCart --> ReviewCart
+ReviewCart[/Display cart summary/]
+ReviewCart --> ConfirmPurchase{Confirm order?}
+ConfirmPurchase -- No --> ModifyCart
+ModifyCart[Update cart items]
+ModifyCart --> ReviewCart
+ConfirmPurchase -- Yes --> ProcessPayment
+ProcessPayment[[Execute payment transaction]]
+ProcessPayment --> PaymentGateway
+PaymentGateway -- Approved --> PaymentStatus
+PaymentGateway -- Declined --> PaymentError
+PaymentError[Handle payment failure]
+PaymentError --> ProcessPayment
+PaymentStatus{Payment successful?}
+PaymentStatus -- Yes --> GenerateReceipt
+PaymentStatus -- No --> PaymentError
+GenerateReceipt[/Issue receipt/]
+end
+
+subgraph Post_Purchase [Post Purchase Engagement]
+GenerateReceipt --> UpdateInventory
+UpdateInventory[Adjust stock levels]
+UpdateInventory --> InventoryDB
+GenerateReceipt --> CaptureCustomer
+CaptureCustomer[/Collect customer details/]
+CaptureCustomer --> CustomerDB
+CustomerDB --> LoyaltyCheck{Loyalty member?}
+LoyaltyCheck -- No --> OfferSignup
+OfferSignup[Invite to loyalty program]
+OfferSignup --> CustomerDB
+LoyaltyCheck -- Yes --> ThankCustomer
+ThankCustomer[Express appreciation]
+OfferSignup --> ThankCustomer
+ThankCustomer --> RequestFeedback
+RequestFeedback[/Ask for feedback/]
+RequestFeedback --> FeedbackDB
+end
+
+RequestFeedback --> End
+End --> ExitEmpty

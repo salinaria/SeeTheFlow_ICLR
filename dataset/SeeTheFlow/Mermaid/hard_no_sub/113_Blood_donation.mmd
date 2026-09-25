@@ -1,0 +1,103 @@
+flowchart TD
+
+A([Blood Donation Process Begins])
+B([ ])
+C[Donor arrives at donation center]
+D[/Provide identification and basic details/]
+E[Create or retrieve donor record]
+F[(Donor Database)]
+G{Existing donor record found?}
+H[Register new donor profile]
+I[/Collect contact information/]
+J[Verify donor identity]
+K{Identity verified?}
+L[Explain donation procedure and rights]
+M[/Obtain informed consent/]
+N{Consent signed?}
+O[Measure vital signs]
+P[/Record blood pressure, pulse, temperature/]
+Q{Vitals within acceptable range?}
+R[Conduct health history interview]
+S[/Complete medical questionnaire/]
+T{Risk factors identified?}
+U[Perform hemoglobin test]
+V[/Collect small blood sample/]
+W{Hemoglobin adequate?}
+X[Determine eligibility status]
+Y{Eligible to donate?}
+Z[[Prepare donation station]]
+AA[Disinfect venipuncture site]
+AB[Insert sterile needle]
+AC[/Collect blood into bag/]
+AD[(Blood Inventory System)]
+AE[Monitor donor during collection]
+AF{Adverse reaction observed?}
+AG[Stop donation procedure]
+AH[Provide immediate care]
+AI[Complete collection process]
+AJ[Remove needle and apply bandage]
+AK[Ensure donor rests and hydrates]
+AL[/Provide post-donation instructions/]
+AM[Label and seal blood unit]
+AN[/Transport blood to laboratory/]
+AO[[Test blood for infectious diseases]]
+AP{Test results acceptable?}
+AQ[Approve blood for storage]
+AR[(Blood Storage Database)]
+AS[Notify donor of deferral]
+AT([Blood Donation Process Ends])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+E --> G
+G -- Yes --> J
+G -- No --> H
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> AT
+L --> M
+M --> N
+N -- Signed --> O
+N -- Refused --> AT
+O --> P
+P --> Q
+Q -- Normal --> R
+Q -- Abnormal --> AT
+R --> S
+S --> T
+T -- No risk --> U
+T -- Risk identified --> AT
+U --> V
+V --> W
+W -- Adequate --> X
+W -- Low level --> AT
+X --> Y
+Y -- Eligible --> Z
+Y -- Not eligible --> AS
+AS --> AT
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AC --> AE
+AE --> AF
+AF -- Yes --> AG
+AG --> AH
+AH --> AT
+AF -- No --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP -- Acceptable --> AQ
+AP -- Positive result --> AS
+AQ --> AR
+AR --> AT

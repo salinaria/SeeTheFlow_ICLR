@@ -1,0 +1,72 @@
+{
+  "index": 14,
+  "context": "Table tennis game",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Stadiums])\n    B([ ])\n    C[/Player registration details/]\n    D[(Player Database)]\n    E[Verify equipment and attire comply with regulations]\n    F{Equipment compliant?}\n    G[[Umpire inspection routine]]\n    H[Warm up and practice rallies]\n    I{Coin toss result?}\n    J[Assign initial server]\n    K[Initialize scoreboard to zero]\n    L[(Score Database)]\n    M[Serve the ball diagonally across the table]\n    N{Legal serve?}\n    O[Award point to receiver]\n    P[Continue rally with alternating returns]\n    Q{Point decided?}\n    R[Update score and announce result]\n    S{Game won?}\n    T[Switch server every two points]\n    U[Prepare for next game]\n    V([Stadiums])\n\n    A --> B\n    B --> C\n    C -- Store data --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    F -- Yes --> H\n    G --> H\n    H --> I\n    I -- Winner serves --> J\n    I -- Loser serves --> J\n    J --> K\n    K -- Sync --> L\n    L --> M\n    M --> N\n    N -- Fault --> O\n    N -- Valid --> P\n    O --> R\n    P --> Q\n    Q -- Yes --> R\n    Q -- No --> P\n    R -- Update database --> L\n    R --> S\n    S -- No --> T\n    S -- Yes --> U\n    T --> M\n    U --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition([ ])\nMatchDB[(Match Statistics Database)]\n\nStart --> Transition\nTransition --> Arrival[/Players arrive and check equipment/]\nArrival --> Warmup\n\nsubgraph PreMatch Phase\nWarmup[Pre-match warm-up rally]\nCoinToss[Conduct coin toss]\nDecisionServe{Who serves first?}\nAssignServe[Assign first server]\nAssignReceive[Assign first receiver]\nScoreReset[Initialize score to zero]\n\nWarmup --> CoinToss\nCoinToss --> DecisionServe\nDecisionServe -- Player A --> AssignServe\nDecisionServe -- Player B --> AssignReceive\nAssignServe --> ScoreReset\nAssignReceive --> ScoreReset\nend\n\nScoreReset --> ServeStart\n\nsubgraph Rally Execution\nServeStart[Legal serve attempt]\nServeCheck{Was the serve legal?}\nFaultCall[Call service fault]\nRallyPlay[Ball exchanged across net]\nPointEnd{Point decided?}\nAwardPoint[Update player score]\nNetEdge[/Ball contacts net or edge/]\n\nServeStart --> ServeCheck\nServeCheck -- No --> FaultCall\nServeCheck -- Yes --> RallyPlay\nFaultCall --> AwardPoint\nRallyPlay --> NetEdge\nNetEdge --> PointEnd\nPointEnd -- Yes --> AwardPoint\nPointEnd -- No --> RallyPlay\nend\n\nAwardPoint --> MatchDB\nAwardPoint --> GameCheck\n\nsubgraph Game Progression\nGameCheck{Has a player reached 11 with 2 point lead?}\nDeuceCheck{Is the score tied at 10-10?}\nContinuePlay[Switch server every two points]\nDeclareGame[Announce game winner]\nMatchCheck{Match winner determined?}\nDeclareMatch[Announce match winner]\n\nGameCheck -- No --> DeuceCheck\nDeuceCheck -- Yes --> ContinuePlay\nDeuceCheck -- No --> ContinuePlay\nContinuePlay --> ServeStart\nGameCheck -- Yes --> DeclareGame\nDeclareGame --> MatchCheck\nMatchCheck -- No --> ScoreReset\nMatchCheck -- Yes --> DeclareMatch\nend\n\nDeclareMatch --> [[Umpire Review Routine]]\n[[Umpire Review Routine]] --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Players register for the table tennis match]\nD[(Player Database)]\nE[Inspect rackets and balls for compliance]\nF{Rackets compliant?}\nG[Replace or adjust racket]\nH[Select approved match ball]\nI{Determine match format}\nJ{Best of five sets?}\nK[Initialize set and score counters]\nL[Prepare for first serve]\nM[Conduct coin toss]\nN{Player A serves first?}\nO[Execute serve according to rules]\nP{Valid serve?}\nQ[Record fault and award point]\nR[Players engage in rally exchange]\nS{Point won by server?}\nT[Update scoreboard and announce score]\nU[(Score Database)]\nV{Game point reached?}\nW[Conclude current set and switch ends]\nX{Match point reached?}\nY[Declare match winner]\nZ([Stadiums])\nAA([ ])\nAB[[Umpire review procedure]]\nAC{Dispute raised?}\nAD[Replay the point]\nAE[/Generate official match report/]\nAF[(Match Archive Database)]\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI --> J\nJ -- Yes --> K\nJ -- No --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> O\nO --> P\nP -- No --> Q\nP -- Yes --> R\nQ --> T\nR --> S\nS -- Yes --> T\nS -- No --> T\nT --> U\nU --> AC\nAC -- Yes --> AB\nAC -- No --> V\nAB --> AD\nAD --> R\nV -- Yes --> W\nV -- No --> L\nW --> X\nX -- Yes --> Y\nX -- No --> L\nY --> AE\nAE --> AF\nAF --> AA\nAA --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nRegistrationDB[(Player Registry Database)]\nMatchLogDB[(Match History Database)]\nTransitionA([ ])\nEnd([Stadiums])\n\nStart --> RegistrationDB\nRegistrationDB --> TransitionA\n\nsubgraph PreMatchPhase [Pre-Match Preparation]\n    Arrival[Players arrive at the venue]\n    CheckIn[/Verify player identity and eligibility/]\n    AssignTable[Assign match table]\n    EquipmentCheck[Inspect rackets and balls]\n    WarmUp[Players perform warm up rally]\n    CoinToss{Coin toss completed?}\n    SelectSide[Winner selects serve or side]\n    RefereeBrief[Referee explains rules and scoring]\nend\n\nTransitionA --> Arrival\nArrival --> CheckIn\nCheckIn -- Verified --> AssignTable\nCheckIn -- Not eligible --> End\nAssignTable --> EquipmentCheck\nEquipmentCheck -- Approved --> WarmUp\nEquipmentCheck -- Issue found --> AssignTable\nWarmUp --> CoinToss\nCoinToss -- Yes --> SelectSide\nCoinToss -- No --> CoinToss\nSelectSide --> RefereeBrief\nRefereeBrief --> RallyStart\n\nsubgraph GameplayPhase [Active Gameplay]\n    RallyStart([ ])\n    ServeAction[Player performs serve]\n    LegalServe{Is serve legal?}\n    PointAward[Update score for rally winner]\n    FaultCall[Call service fault]\n    LongRally[Players exchange shots rapidly]\n    BallInPlay{Ball lands on table?}\n    NetTouch{Ball touches net?}\n    ContinueRally[Continue rally]\n    GamePoint{Game point reached?}\n    ChangeServe[Alternate serve every two points]\n    TimeoutCheck{Timeout requested?}\n    TimeoutBreak[[Timeout procedure]]\nend\n\nRallyStart --> ServeAction\nServeAction --> LegalServe\nLegalServe -- Legal --> LongRally\nLegalServe -- Fault --> FaultCall\nFaultCall --> PointAward\nLongRally --> BallInPlay\nBallInPlay -- Yes --> NetTouch\nBallInPlay -- No --> PointAward\nNetTouch -- Valid net --> ContinueRally\nNetTouch -- Invalid --> PointAward\nContinueRally --> LongRally\nPointAward --> ChangeServe\nChangeServe --> TimeoutCheck\nTimeoutCheck -- Yes --> TimeoutBreak\nTimeoutCheck -- No --> GamePoint\nTimeoutBreak --> GamePoint\nGamePoint -- No --> ServeAction\nGamePoint -- Yes --> GameEnd\n\nsubgraph PostMatchPhase [Post Match and Reporting]\n    GameEnd([ ])\n    Handshake[Players shake hands]\n    RecordResult[/Enter final score into system/]\n    UpdateRanking[[Update ranking subroutine]]\n    StoreMatch[(Match Archive Database)]\n    AnnounceWinner[Announce match winner to audience]\n    CloseSession[Close officiating session]\nend\n\nGameEnd --> Handshake\nHandshake --> RecordResult\nRecordResult --> UpdateRanking\nUpdateRanking --> StoreMatch\nStoreMatch --> MatchLogDB\nMatchLogDB --> AnnounceWinner\nAnnounceWinner --> CloseSession\nCloseSession --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Stadiums])\nB([ ])\nC[Players arrive at the venue and check equipment]\nD[/Match schedule and player list/]\nE[(Tournament Database)]\nF[Umpire verifies player eligibility]\nG{Players registered?}\nH[Resolve registration issues]\nI[Warm-up session begins]\nJ[Coin toss]\nK{Who serves first?}\nL[Player A serves]\nM[Player B serves]\nN[Ball toss]\nO{Legal serve?}\nP[Award point to opponent]\nQ[Receive serve]\nR{Return successful?}\nS[Continue rally]\nT{Fault detected?}\nU[Assign point to winner of rally]\nV[(Scoreboard)]\nW[/Display updated score/]\nX{Game point reached?}\nY[Declare game winner]\nZ{Match over?}\nAA[Switch ends]\nAB[Short break]\nAC[Next game setup]\nAD[[Enforce official ITTF rules]]\nAE[[Review disputed point]]\nAF{Dispute raised?}\nAG[Video replay review]\nAH{Decision overturned?}\nAI[Update corrected score]\nAJ[Handshake at net]\nAK([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- No --> H\nG -- Yes --> I\nH --> I\nI --> J\nJ --> K\nK -- Player A --> L\nK -- Player B --> M\nL --> N\nM --> N\nN --> O\nO -- No --> P\nO -- Yes --> Q\nP --> V\nQ --> R\nR -- No --> U\nR -- Yes --> S\nS --> T\nT -- Yes --> U\nT -- No --> S\nU --> V\nV --> W\nW --> X\nX -- No --> K\nX -- Yes --> Y\nY --> Z\nZ -- No --> AA\nZ -- Yes --> AJ\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> K\nU --> AF\nAF -- Yes --> AE\nAF -- No --> V\nAE --> AG\nAG --> AH\nAH -- Yes --> AI\nAH -- No --> V\nAI --> V\nAJ --> AK",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nSTART([Stadiums])\nEND([Stadiums])\nTRANS1([ ])\nTRANS2([ ])\n\nSCORE_DB[(Score Database)]\nPLAYER_DB[(Player Registry)]\n\nSTART --> TRANS1\nTRANS2 --> END\n\nsubgraph Pre-Match Preparation\nA1[Players arrive at venue]\nA2[/Register players and verify identity/]\nA3[Inspect rackets and balls]\nA4{Equipment compliant with rules?}\nA5[Replace or adjust equipment]\nA6[Warm up rally]\nA7[/Conduct coin toss/]\nA8{Coin toss winner chooses?}\nA9[Assign initial server]\nA10[Assign initial receiver]\nA11[[Umpire briefing]]\nA12[Confirm match format and number of games]\nA13[/Record match details in system/]\n\nA1 --> A2\nA2 --> PLAYER_DB\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A3\nA4 -- Yes --> A6\nA6 --> A7\nA7 --> A8\nA8 -- Serve --> A9\nA8 -- Receive --> A10\nA9 --> A11\nA10 --> A11\nA11 --> A12\nA12 --> A13\nend\n\nsubgraph Game Play Sequence\nB1[Announce start of first game]\nB2[Server prepares for serve]\nB3{Legal service action?}\nB4[Call fault and award point]\nB5[Receiver returns ball]\nB6{Ball lands within boundaries?}\nB7[Continue rally exchange]\nB8{Rally outcome determined?}\nB9[Award rally point]\nB10[/Update scoreboard display/]\nB11{Score reaches 11 with 2 point lead?}\nB12[Declare game winner]\nB13[Switch server every two points]\nB14{Deuce at 10-10?}\nB15[Alternate serve each point]\nB16[[Video review procedure]]\nB17{Player requests review?}\n\nB1 --> B2\nB2 --> B3\nB3 -- No --> B4\nB3 -- Yes --> B5\nB4 --> B10\nB5 --> B6\nB6 -- No --> B9\nB6 -- Yes --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB8 -- No --> B7\nB9 --> B10\nB10 --> SCORE_DB\nB10 --> B11\nB11 -- No --> B13\nB13 --> B2\nB11 -- Yes --> B12\nB10 --> B14\nB14 -- Yes --> B15\nB15 --> B2\nB14 -- No --> B17\nB17 -- Yes --> B16\nB16 --> B9\nB17 -- No --> B11\nend\n\nsubgraph Match Conclusion\nC1{Required games won?}\nC2[Declare match winner]\nC3[/Update official match record/]\nC4[Players shake hands]\nC5[Post match interview]\nC6[[Generate performance statistics]]\nC7[/Store final statistics/]\n\nB12 --> C1\nC1 -- No --> TRANS2\nC1 -- Yes --> C2\nC2 --> C3\nC3 --> SCORE_DB\nC2 --> C4\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 --> SCORE_DB\nC7 --> TRANS2\nend\n\nA13 --> B1\nTRANS1 --> A1",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 54,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

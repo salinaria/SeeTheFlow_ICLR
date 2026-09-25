@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize the 'is_subset' function with parameters 'arr1', 'm', 'arr2', 'n'."]
+    B --> C["Create an empty set named 'hashset'."]
+    C --> D{"Iterate over 'arr1' from 0 to m-1"}
+    D -->|"Loop"| E[/"Add current element of 'arr1' to 'hashset'."/]
+    E --> F{"Iterate over 'arr2' from 0 to n-1"}
+    F -->|"Loop"| G{"Check if current element of 'arr2' is in 'hashset'"}
+    G -->|"Yes"| F
+    G -->|"No"| H[/"Return 'False', 'arr2' is not a subset of 'arr1'."/]
+    H --> I(["End"])
+    F --> J[/"Return 'True', 'arr2' is a subset of 'arr1'."/]
+    J --> I

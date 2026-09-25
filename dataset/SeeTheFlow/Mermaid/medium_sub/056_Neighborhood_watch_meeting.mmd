@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Neighborhood safety concern raised])
+Trigger[/Receive incident report or community request/]
+CommunityDB[(Resident Contact Database)]
+ArchiveDB[(Meeting Records Archive)]
+End([Meeting process concluded])
+Empty1([ ])
+
+Start --> Trigger
+Trigger -- Log request --> CommunityDB
+CommunityDB --> Empty1
+Empty1 --> PrepStart
+
+subgraph Preparation Phase
+PrepStart[Schedule neighborhood watch meeting]
+SelectVenue[Confirm venue and time]
+NotifyResidents[/Send invitations and agenda to residents/]
+CollectRSVP[/Collect RSVPs and special requests/]
+CheckQuorum{Is quorum confirmed?}
+AdjustPlan[Adjust date or outreach strategy]
+PrepareMaterials[Prepare sign in sheets and briefing slides]
+AssignRoles[[Assign facilitator and note taker]]
+EndPrep([ ])
+PrepStart --> SelectVenue
+SelectVenue --> NotifyResidents
+NotifyResidents -- Invitations sent --> CollectRSVP
+CollectRSVP --> CheckQuorum
+CheckQuorum -- No --> AdjustPlan
+AdjustPlan --> NotifyResidents
+CheckQuorum -- Yes --> PrepareMaterials
+PrepareMaterials --> AssignRoles
+AssignRoles --> EndPrep
+end
+
+EndPrep --> SessionStart
+
+subgraph Meeting Session
+SessionStart[Open meeting and welcome participants]
+SignIn[/Residents sign attendance sheet/]
+PresentAgenda[Review agenda and meeting objectives]
+DiscussIncidents[Discuss recent incidents in the area]
+IncidentLog[(Incident Log Database)]
+IdentifyConcerns{Are new risks identified?}
+RecordRisks[/Document new risks and observations/]
+ProposeActions[Propose patrols or preventive actions]
+VoteActions{Do members approve proposed actions?}
+ReviseActions[Revise proposals based on feedback]
+ConfirmActions[[Confirm action plan and responsibilities]]
+SessionClose([ ])
+SessionStart --> SignIn
+SignIn -- Attendance recorded --> PresentAgenda
+PresentAgenda --> DiscussIncidents
+DiscussIncidents -- Update records --> IncidentLog
+DiscussIncidents --> IdentifyConcerns
+IdentifyConcerns -- Yes --> RecordRisks
+RecordRisks --> ProposeActions
+IdentifyConcerns -- No --> ProposeActions
+ProposeActions --> VoteActions
+VoteActions -- No --> ReviseActions
+ReviseActions --> ProposeActions
+VoteActions -- Yes --> ConfirmActions
+ConfirmActions --> SessionClose
+end
+
+SessionClose --> FollowStart
+
+subgraph Follow Up and Monitoring
+FollowStart[Distribute meeting minutes to residents]
+UpdateDatabase[/Update action items in tracking sheet/]
+TaskDB[(Action Item Tracker)]
+MonitorProgress[Monitor patrols and assigned tasks]
+ProgressCheck{Are tasks completed on time?}
+SendReminders[Send reminders to responsible members]
+EvaluateImpact[[Evaluate impact on neighborhood safety]]
+FollowEnd([ ])
+FollowStart --> UpdateDatabase
+UpdateDatabase -- Save updates --> TaskDB
+TaskDB --> MonitorProgress
+MonitorProgress --> ProgressCheck
+ProgressCheck -- No --> SendReminders
+SendReminders --> MonitorProgress
+ProgressCheck -- Yes --> EvaluateImpact
+EvaluateImpact --> FollowEnd
+end
+
+FollowEnd -- Archive records --> ArchiveDB
+ArchiveDB --> End

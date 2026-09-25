@@ -1,0 +1,107 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Market Day Begins])
+END([Market Closes Successfully])
+ABORT([ ])
+VENDORDB[(Vendor Registry Database)]
+SALESDB[(Sales Records Database)]
+
+START --> WEATHER
+WEATHER{Severe weather forecast?}
+WEATHER -- Yes --> ABORT
+WEATHER -- No --> SETUP_NOTICE
+SETUP_NOTICE[/Send setup reminder to vendors/]
+SETUP_NOTICE --> VENDORDB
+
+%% Vendor Preparation Subgraph
+subgraph Vendor_Preparation_Phase [Vendor Preparation Phase]
+VP1[Arrive at assigned stall]
+VP2[Display products attractively]
+VP3[/Submit permits and certifications/]
+VP4{Permits valid?}
+VP5[Resolve compliance issues]
+VP6[[Food Safety Inspection]]
+VP7{Inspection passed?}
+VP8[Receive approval sticker]
+VP9[Setup complete]
+end
+
+VENDORDB --> VP1
+VP1 --> VP2
+VP2 --> VP3
+VP3 --> VP4
+VP4 -- No --> VP5
+VP5 --> VP3
+VP4 -- Yes --> VP6
+VP6 --> VP7
+VP7 -- Fail --> VP5
+VP7 -- Pass --> VP8
+VP8 --> VP9
+
+%% Market Operations Subgraph
+subgraph Market_Operations [Market Operations]
+MO1[Open gates to customers]
+MO2[/Customer inquiries and browsing/]
+MO3{Product available?}
+MO4[Offer alternatives]
+MO5[Confirm purchase]
+MO6[/Process payment/]
+MO7{Payment successful?}
+MO8[Issue receipt]
+MO9[[Handle digital payment gateway]]
+MO10[Update inventory]
+MO11[Provide customer feedback form]
+end
+
+VP9 --> MO1
+MO1 --> MO2
+MO2 --> MO3
+MO3 -- No --> MO4
+MO4 --> MO2
+MO3 -- Yes --> MO5
+MO5 --> MO6
+MO6 --> MO7
+MO7 -- No --> MO9
+MO9 -- Retry --> MO7
+MO7 -- Yes --> MO8
+MO8 --> MO10
+MO10 --> SALESDB
+MO8 --> MO11
+
+%% Monitoring and Support Subgraph
+subgraph Support_and_Monitoring [Support and Monitoring]
+SM1[Monitor crowd levels]
+SM2{Overcrowded?}
+SM3[Deploy crowd control staff]
+SM4[Manage waste collection]
+SM5[[Emergency response procedure]]
+SM6{Incident reported?}
+SM7[Document incident details]
+SM8[/Notify local authorities/]
+end
+
+MO1 --> SM1
+SM1 --> SM2
+SM2 -- Yes --> SM3
+SM2 -- No --> SM4
+SM6 -- Yes --> SM5
+SM5 --> SM7
+SM7 --> SM8
+SM6 -- No --> SM4
+
+MO2 --> SM6
+
+%% Closing Phase
+CLOSE1[Announce market closing time]
+CLOSE2[/Vendors reconcile cash and stock/]
+CLOSE3[Clean and dismantle stalls]
+CLOSE4{All vendors cleared?}
+
+MO11 --> CLOSE1
+CLOSE1 --> CLOSE2
+CLOSE2 --> SALESDB
+CLOSE2 --> CLOSE3
+CLOSE3 --> CLOSE4
+CLOSE4 -- No --> CLOSE3
+CLOSE4 -- Yes --> END

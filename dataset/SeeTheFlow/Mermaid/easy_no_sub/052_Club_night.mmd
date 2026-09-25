@@ -1,0 +1,49 @@
+flowchart TD
+    A([Club Night Begins])
+    B([ ])
+    C[/Online reservations and guest list data/]
+    D[(Member Database)]
+    E[Verify bookings and walk-in guests]
+    F{Valid reservation?}
+    G[Grant entry wristband]
+    H[Politely decline entry]
+    I{Capacity reached?}
+    J[Activate waiting queue]
+    K[Security screening procedure]
+    L{Security check passed?}
+    M[Escalate to security supervisor]
+    N[[Handle VIP guests]]
+    O[Assign tables and seating]
+    P[/Process payments and tabs/]
+    Q[(Transaction Records)]
+    R[Live DJ performance and lighting control]
+    S{Incident reported?}
+    T[Resolve issue and document details]
+    U([ ])
+    V([Club Night Closes])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- Yes --> G
+    F -- No --> H
+    G --> I
+    H --> U
+    I -- Yes --> J
+    I -- No --> K
+    J --> K
+    K --> L
+    L -- Pass --> N
+    L -- Fail --> M
+    M --> U
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- Yes --> T
+    S -- No --> U
+    T --> U
+    U --> V

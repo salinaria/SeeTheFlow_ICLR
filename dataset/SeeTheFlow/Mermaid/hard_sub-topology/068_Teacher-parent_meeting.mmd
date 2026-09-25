@@ -1,0 +1,116 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+FeedbackDB[(FeedbackDB)]
+Transition1([Transition1])
+
+Start --> CheckSchedule
+
+CheckSchedule{CheckSchedule}
+CheckSchedule -- No --> PlanMeeting
+CheckSchedule -- Yes --> RetrieveDetails
+
+PlanMeeting[PlanMeeting]
+PlanMeeting --> ConfirmSlot
+ConfirmSlot{ConfirmSlot}
+ConfirmSlot -- No --> Reschedule
+ConfirmSlot -- Yes --> CreateCalendarEvent
+Reschedule[Reschedule]
+Reschedule --> ConfirmSlot
+CreateCalendarEvent[CreateCalendarEvent]
+CreateCalendarEvent --> NotifyParticipants
+
+RetrieveDetails[RetrieveDetails]
+RetrieveDetails --> NotifyParticipants
+
+NotifyParticipants[/NotifyParticipants/]
+NotifyParticipants --> PreparePhase
+
+subgraph Preparation Phase
+PrepReviewRecords[PrepReviewRecords]
+PrepCheckAttendance[PrepCheckAttendance]
+PrepGatherWork[PrepGatherWork]
+PrepBehaviorNotes[PrepBehaviorNotes]
+PrepStrengths[PrepStrengths]
+PrepConcerns[PrepConcerns]
+PrepAgenda[PrepAgenda]
+PrepMaterials[/PrepMaterials/]
+PrepReviewRecords --> PrepCheckAttendance
+PrepCheckAttendance --> PrepGatherWork
+PrepGatherWork --> PrepBehaviorNotes
+PrepBehaviorNotes --> PrepStrengths
+PrepStrengths --> PrepConcerns
+PrepConcerns --> PrepAgenda
+PrepAgenda --> PrepMaterials
+end
+
+PreparePhase --> PrepReviewRecords
+PrepMaterials --> Transition1
+
+Transition1 --> ConductMeeting
+
+subgraph Meeting Discussion
+ConductMeeting[ConductMeeting]
+DiscussPerformance[DiscussPerformance]
+DiscussBehavior[DiscussBehavior]
+ShareSamples[/ShareSamples/]
+InviteParentInput[InviteParentInput]
+AddressConcerns{AddressConcerns}
+ClarifyIssues[ClarifyIssues]
+EscalateSupport[[EscalateSupport]]
+AgreeGoals[AgreeGoals]
+DefineActions[DefineActions]
+ScheduleFollowUp{ScheduleFollowUp}
+ConductMeeting --> DiscussPerformance
+DiscussPerformance --> DiscussBehavior
+DiscussBehavior --> ShareSamples
+ShareSamples --> InviteParentInput
+InviteParentInput --> AddressConcerns
+AddressConcerns -- Yes --> ClarifyIssues
+AddressConcerns -- No --> AgreeGoals
+ClarifyIssues --> EscalateSupport
+EscalateSupport --> AgreeGoals
+AgreeGoals --> DefineActions
+DefineActions --> ScheduleFollowUp
+end
+
+ConductMeeting --> DiscussPerformance
+
+ScheduleFollowUp -- Yes --> SetFollowUpDate
+ScheduleFollowUp -- No --> SummarizeMeeting
+
+SetFollowUpDate[SetFollowUpDate]
+SetFollowUpDate --> SummarizeMeeting
+
+SummarizeMeeting[SummarizeMeeting]
+SummarizeMeeting --> CollectSignatures
+
+CollectSignatures[/CollectSignatures/]
+CollectSignatures --> PostMeeting
+
+subgraph Post Meeting Activities
+DocumentMinutes[DocumentMinutes]
+UpdateStudentFile[UpdateStudentFile]
+SendRecapEmail[/SendRecapEmail/]
+MonitorProgress[MonitorProgress]
+EvaluateImpact{EvaluateImpact}
+AdjustPlan[AdjustPlan]
+CloseActions[CloseActions]
+DocumentMinutes --> UpdateStudentFile
+UpdateStudentFile --> SendRecapEmail
+SendRecapEmail --> MonitorProgress
+MonitorProgress --> EvaluateImpact
+EvaluateImpact -- No --> AdjustPlan
+EvaluateImpact -- Yes --> CloseActions
+AdjustPlan --> MonitorProgress
+CloseActions --> Archive
+end
+
+PostMeeting --> DocumentMinutes
+Archive --> FeedbackRequest
+
+FeedbackRequest[/FeedbackRequest/]
+FeedbackRequest --> FeedbackDB
+FeedbackDB --> End

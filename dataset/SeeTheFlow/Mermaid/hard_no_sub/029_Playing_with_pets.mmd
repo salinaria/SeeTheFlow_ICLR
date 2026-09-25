@@ -1,0 +1,94 @@
+flowchart TD
+    A([Start Play Session])
+    B([ ])
+    C[Review today's schedule and commitments]
+    D[Check availability]
+    E{Owner available now?}
+    F[Reschedule playtime]
+    G([End Session])
+    H[Select pet]
+    I[Perform pet health check]
+    J{Healthy?}
+    K[Contact veterinarian]
+    L[Gather toys and equipment]
+    M[(Toy Inventory DB)]
+    N[Choose play location]
+    O{Indoor or outdoor?}
+    P[Prepare indoor area]
+    Q[Inspect outdoor area]
+    R[Check weather conditions]
+    S{Weather suitable?}
+    T[Set up water station]
+    U[Define training goals]
+    V[(Training Plan DB)]
+    W[[Initiate play routine]]
+    X[Monitor energy levels continuously]
+    Y{Energy level OK?}
+    Z[Offer short break]
+    AA[Hydration check]
+    AB[Provide fresh water]
+    AC[[Resume play activity]]
+    AD[Observe pet behavior]
+    AE{Unsafe behavior detected?}
+    AF[Apply corrective guidance]
+    AG[Reward positive behavior]
+    AH[/Capture photos or videos/]
+    AI[Store media files]
+    AJ[(Media Library DB)]
+    AK[Guide cool down routine]
+    AL[Inspect grooming needs]
+    AM[Clean up play area]
+    AN[Update play log]
+    AO[(Play Log DB)]
+    AP[Reflect on session outcomes]
+    AQ([ ])
+    AR([End Play Session])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> G
+    E -- Yes --> H
+    H --> I
+    I --> J
+    J -- No --> K
+    K --> G
+    J -- Yes --> L
+    L --> M
+    M -- Inventory confirmed --> N
+    N --> O
+    O -- Indoor --> P
+    O -- Outdoor --> Q
+    Q --> R
+    R --> S
+    S -- No --> P
+    S -- Yes --> T
+    P --> T
+    T --> U
+    U --> V
+    V -- Goals loaded --> W
+    W --> X
+    X --> Y
+    Y -- No --> Z
+    Z --> AA
+    Y -- Yes --> AD
+    AA --> AB
+    AB --> AC
+    AC -- Continue --> AD
+    AD --> AE
+    AE -- Yes --> AF
+    AF --> AG
+    AE -- No --> AG
+    AG --> AH
+    AH --> AI
+    AI --> AJ
+    AJ -- Stored --> AK
+    AK --> AL
+    AL --> AM
+    AM --> AN
+    AN --> AO
+    AO -- Logged --> AP
+    AP --> AQ
+    AQ --> AR

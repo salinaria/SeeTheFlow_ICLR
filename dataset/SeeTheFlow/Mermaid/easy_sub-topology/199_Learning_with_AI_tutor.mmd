@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+UserDB[(UserDB)]
+ContentDB[(ContentDB)]
+ProgressDB[(ProgressDB)]
+
+Start --> Intake
+
+subgraph Onboarding and Goal Setup
+    Intake[/Intake/]
+    ValidateInput{ValidateInput}
+    CreateProfile[CreateProfile]
+    LoadProfile[[LoadProfile]]
+    GoalSummary[GoalSummary]
+end
+
+Intake --> ValidateInput
+ValidateInput -- No --> Intake
+ValidateInput -- Yes --> CreateProfile
+CreateProfile --> UserDB
+UserDB --> LoadProfile
+LoadProfile --> GoalSummary
+
+subgraph Lesson Delivery Cycle
+    SelectTopic[SelectTopic]
+    FetchContent[[FetchContent]]
+    PresentLesson[/PresentLesson/]
+    AskQuestions[AskQuestions]
+    CaptureResponse[/CaptureResponse/]
+    EvaluateAnswer{EvaluateAnswer}
+    ProvideFeedback[ProvideFeedback]
+end
+
+GoalSummary --> SelectTopic
+SelectTopic --> ContentDB
+ContentDB --> FetchContent
+FetchContent --> PresentLesson
+PresentLesson --> AskQuestions
+AskQuestions --> CaptureResponse
+CaptureResponse --> EvaluateAnswer
+EvaluateAnswer -- Yes --> ProvideFeedback
+EvaluateAnswer -- No --> ProvideFeedback
+
+subgraph Assessment and Adaptation
+    UpdateProgress[UpdateProgress]
+    AdjustDifficulty{AdjustDifficulty}
+    RecommendPractice[RecommendPractice]
+    AdvanceTopic[AdvanceTopic]
+end
+
+ProvideFeedback --> UpdateProgress
+UpdateProgress --> ProgressDB
+UpdateProgress --> AdjustDifficulty
+AdjustDifficulty -- Increase --> AdvanceTopic
+AdjustDifficulty -- Decrease --> RecommendPractice
+AdjustDifficulty -- Maintain --> SelectTopic
+RecommendPractice --> PresentLesson
+AdvanceTopic --> SelectTopic
+
+SelectTopic -- No more topics --> End
+Start -- User cancels --> Abort
+Abort --> End

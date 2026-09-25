@@ -1,0 +1,45 @@
+flowchart TD
+    ST([Start Exam Day])
+    ET1([ ])
+    A1[Arrive at examination center early and locate assigned room]
+    A2[ID Check]
+    D1{Is identification valid?}
+    A3[Resolve identification issue with staff immediately]
+    END1([End Process])
+    A4[Store personal belongings in designated area]
+    IO1[/Receive question paper and answer sheet/]
+    DB1[(Candidate Records)]
+    A5[Read instructions carefully before starting]
+    A6[Time Setup]
+    D2{Understand all instructions?}
+    A7[Ask proctor for clarification]
+    SR1[[Follow official exam protocol]]
+    A8[Answer questions methodically and manage time effectively]
+    D3{Time remaining?}
+    A9[Review and correct answers thoroughly]
+    IO2[/Submit completed answer sheet/]
+    DB2[(Exam Submissions)]
+    END2([Exam Completed])
+
+    ST --> ET1
+    ET1 --> A1
+    A1 -- Upon arrival --> A2
+    A2 --> D1
+    D1 -- Yes --> A4
+    D1 -- No --> A3
+    A3 --> END1
+    A4 --> IO1
+    IO1 --> DB1
+    DB1 -- Record verified --> A5
+    A5 --> A6
+    A6 --> D2
+    D2 -- No --> A7
+    A7 --> SR1
+    SR1 -- Guidance provided --> A8
+    D2 -- Yes --> A8
+    A8 -- Progress check --> D3
+    D3 -- Yes --> A9
+    D3 -- No --> IO2
+    A9 --> IO2
+    IO2 -- Store submission --> DB2
+    DB2 --> END2

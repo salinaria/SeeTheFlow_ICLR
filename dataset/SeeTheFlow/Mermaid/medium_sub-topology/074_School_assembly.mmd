@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+AttendanceDB[(AttendanceDB)]
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+
+Start --> Trigger
+Trigger -- Signal --> Transition1
+Transition1 --> CheckWeather
+
+CheckWeather{CheckWeather}
+CheckWeather -- Yes --> OutdoorPrep
+CheckWeather -- No --> IndoorPrep
+
+subgraph Preparation Phase
+OutdoorPrep[OutdoorPrep]
+IndoorPrep[IndoorPrep]
+AssignRoles[[AssignRoles]]
+CheckEquipment[CheckEquipment]
+EquipmentStatus{EquipmentStatus}
+FixIssues[FixIssues]
+NotifyLeaders[/NotifyLeaders/]
+LineUpStudents[LineUpStudents]
+VerifyUniform{VerifyUniform}
+AddressUniform[AddressUniform]
+MarkAttendance[MarkAttendance]
+UploadAttendance[/UploadAttendance/]
+
+OutdoorPrep --> AssignRoles
+IndoorPrep --> AssignRoles
+AssignRoles --> CheckEquipment
+CheckEquipment --> EquipmentStatus
+EquipmentStatus -- No --> FixIssues
+FixIssues --> CheckEquipment
+EquipmentStatus -- Yes --> NotifyLeaders
+NotifyLeaders --> LineUpStudents
+LineUpStudents --> VerifyUniform
+VerifyUniform -- No --> AddressUniform
+AddressUniform --> MarkAttendance
+VerifyUniform -- Yes --> MarkAttendance
+MarkAttendance --> UploadAttendance
+UploadAttendance --> AttendanceDB
+end
+
+UploadAttendance -- Completed --> Transition2
+Transition2 --> Opening
+
+subgraph Assembly Program
+Opening[Opening]
+NationalAnthem[NationalAnthem]
+Speech[[Speech]]
+Announcements[/Announcements/]
+AchievementAwards[AchievementAwards]
+Performance{Performance}
+StudentPerformance[StudentPerformance]
+DisciplineReminder[DisciplineReminder]
+ClosingRemarks[ClosingRemarks]
+
+Opening --> NationalAnthem
+NationalAnthem --> Speech
+Speech --> Announcements
+Announcements --> AchievementAwards
+AchievementAwards --> Performance
+Performance -- Yes --> StudentPerformance
+Performance -- No --> DisciplineReminder
+StudentPerformance --> DisciplineReminder
+DisciplineReminder --> ClosingRemarks
+end
+
+ClosingRemarks -- Conclude --> Dismissal
+
+subgraph Dismissal Phase
+Dismissal[Dismissal]
+ClassExit{ClassExit}
+GuideStudents[GuideStudents]
+CrowdControl[CrowdControl]
+ReportIssues[/ReportIssues/]
+ReviewMeeting[[ReviewMeeting]]
+
+Dismissal --> ClassExit
+ClassExit -- Yes --> GuideStudents
+ClassExit -- No --> CrowdControl
+CrowdControl --> GuideStudents
+GuideStudents --> ReportIssues
+ReportIssues --> ReviewMeeting
+end
+
+ReviewMeeting --> End

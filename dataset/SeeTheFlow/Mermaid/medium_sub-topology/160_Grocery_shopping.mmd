@@ -1,0 +1,92 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+DB1[(DB1)]
+DB2[(DB2)]
+EXT1([EXT1])
+R1[[R1]]
+R2[[R2]]
+
+A --> C
+EXT1 -->|e| C
+
+subgraph Planning Phase
+C[C]
+D[/D/]
+E[E]
+F{F}
+G[G]
+H[H]
+I[(I)]
+J[J]
+end
+
+C --> D
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> H
+G --> H
+H --> I
+I --> J
+H --> J
+
+subgraph Store Visit Phase
+K[K]
+L{L}
+M[M]
+N[/N/]
+O[O]
+P{P}
+Q[Q]
+R[R]
+S[/S/]
+T[T]
+U[U]
+end
+
+J -->|e| K
+K --> L
+L -- Yes --> M
+L -- No --> B
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+R --> S
+S --> T
+T --> Q
+Q -->|e| O
+O -->|e| U
+
+subgraph Checkout Phase
+V[V]
+W{W}
+X[/X/]
+Y[/Y/]
+Z{Z}
+AA[AA]
+AB[/AB/]
+AC[AC]
+AD[[AD]]
+end
+
+U --> V
+V --> W
+W -- Self --> X
+W -- Cashier --> X
+X --> Y
+Y --> DB2
+DB2 -->|e| AD
+AD --> AA
+AA --> AB
+AB --> R1
+R1 --> Z
+Z -- Yes --> AB
+Z -- No --> AC
+AC --> R2
+R2 --> DB1
+DB1 -->|e| B

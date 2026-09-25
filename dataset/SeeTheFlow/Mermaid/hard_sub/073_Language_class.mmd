@@ -1,0 +1,126 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Language Class Begins])
+End([Class Session Closed])
+Break([ ])
+LMS[(Learning Management System)]
+ContentDB[(Content Repository)]
+AttendanceDB[(Attendance Records)]
+ReportDB[(Progress Reports Database)]
+
+Start --> Break
+Break --> A1
+
+%% Planning and Preparation Subgraph
+subgraph Planning and Preparation
+A1[Review curriculum objectives]
+A2[Define lesson goals]
+A3[Select target language skills]
+A4[/Upload lesson materials/]
+A5[[Prepare multimedia resources]]
+A6[Design classroom activities]
+A7{Are materials complete?}
+A8[Revise missing components]
+A9[Confirm readiness]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -->|Store files| ContentDB
+ContentDB --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A4
+A7 -- Yes --> A9
+end
+
+A9 -->|Notify class| B1
+
+%% Classroom Delivery Subgraph
+subgraph Classroom Delivery
+B1[Welcome students and introduce topic]
+B2[/Record attendance/]
+B3{All students present?}
+B4[Follow up on absentees]
+B5[Present vocabulary and grammar]
+B6[[Play audio conversation]]
+B7[Guide pronunciation practice]
+B8{Do students understand?}
+B9[Clarify difficult points]
+B10[Facilitate group discussion]
+B11[Monitor participation]
+B12[/Collect quick feedback/]
+
+B1 --> B2
+B2 -->|Save record| AttendanceDB
+AttendanceDB --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B9 --> B7
+B8 -- Yes --> B10
+B10 --> B11
+B11 --> B12
+end
+
+B12 -->|Feedback received| C1
+
+%% Practice and Assessment Subgraph
+subgraph Practice and Assessment
+C1[Assign speaking exercise]
+C2[Students perform dialogues]
+C3{Performance satisfactory?}
+C4[Provide corrective feedback]
+C5[Assign written task]
+C6[/Submit assignments/]
+C7[[Grade submissions]]
+C8{Pass criteria met?}
+C9[Offer remediation session]
+C10[Record scores]
+C11[Generate progress report]
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C2
+C3 -- Yes --> C5
+C5 --> C6
+C6 -->|Upload| LMS
+LMS --> C7
+C7 --> C8
+C8 -- No --> C9
+C9 --> C5
+C8 -- Yes --> C10
+C10 -->|Store grades| ReportDB
+ReportDB --> C11
+end
+
+C11 -->|Share summary| D1
+
+%% Closing Phase Subgraph
+subgraph Closing and Reflection
+D1[Summarize key learning points]
+D2[Answer final questions]
+D3[Assign homework]
+D4[/Post resources online/]
+D5{Next session scheduled?}
+D6[Send reminder notification]
+D7[Encourage self study]
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -->|Update LMS| LMS
+LMS --> D5
+D5 -- Yes --> D6
+D5 -- No --> D7
+D6 --> D7
+end
+
+D7 --> End

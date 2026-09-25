@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start Overtime Process])
+Trigger[Operational need identified]
+CheckPolicy[[Review overtime policy]]
+Eligible{Is employee eligible?}
+PayrollUpdate[Process overtime payment]
+OTDatabase[(Overtime Records Database)]
+EndSuccess([Overtime Completed])
+EndRejected([Request Closed])
+EmptyEnd([ ])
+
+Start --> Trigger
+Trigger --> CheckPolicy
+CheckPolicy --> Eligible
+Eligible -- No --> EndRejected
+Eligible -- Yes --> PrepareForm
+
+subgraph Overtime Request Preparation
+    PrepareForm[Initiate overtime request form]
+    FillDetails[/Enter hours, reason, and project code/]
+    AttachDocs[/Upload supporting documents/]
+    SubmitRequest[Submit request to manager]
+end
+
+PrepareForm --> FillDetails
+FillDetails --> AttachDocs
+AttachDocs --> SubmitRequest
+SubmitRequest -- Submitted --> ManagerReview
+
+subgraph Approval Workflow
+    ManagerReview[Manager reviews request]
+    Approved{Manager approval decision}
+    HRReview[[HR compliance validation]]
+    HRApproved{HR approval decision}
+    NotifyRejection[Notify employee of rejection]
+end
+
+ManagerReview --> Approved
+Approved -- Reject --> NotifyRejection
+NotifyRejection --> EndRejected
+Approved -- Approve --> HRReview
+HRReview --> HRApproved
+HRApproved -- Not approved --> NotifyRejection
+HRApproved -- Approved --> ScheduleOT
+
+subgraph Overtime Execution and Recording
+    ScheduleOT[Schedule approved overtime]
+    PerformWork[Employee performs overtime work]
+    LogHours[/Record actual hours worked/]
+    VerifyHours{Do logged hours match approval?}
+end
+
+ScheduleOT --> PerformWork
+PerformWork --> LogHours
+LogHours --> VerifyHours
+VerifyHours -- No --> ManagerReview
+VerifyHours -- Yes --> PayrollUpdate
+
+PayrollUpdate -- Update records --> OTDatabase
+OTDatabase --> EndSuccess
+EndSuccess --> EmptyEnd

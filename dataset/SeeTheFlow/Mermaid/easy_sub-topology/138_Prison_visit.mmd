@@ -1,0 +1,53 @@
+flowchart TD
+
+    A([A])
+    Z([Z])
+    Y([Y])
+    DB[(DB)]
+
+    A --> B[/B/]
+    B -->|e| C[C]
+    C --> DB
+    DB --> D{D}
+
+    subgraph Pre-Visit Authorization
+        D -->|e| E[E]
+        D -->|e| F[F]
+        F --> G([G])
+        E --> H[H]
+        H --> I[/I/]
+    end
+
+    I --> J[J]
+
+    subgraph Security Screening
+        J --> K[K]
+        K --> L{L}
+        L -->|e| M[M]
+        M --> Y
+        L -->|e| N[N]
+        N --> O{O}
+        O -->|e| P[P]
+        O -->|e| Q[Q]
+        P --> Q
+    end
+
+    Q --> R[[R]]
+
+    subgraph Visitation Process
+        R --> S[S]
+        S --> T{T}
+        T -->|e| U[U]
+        U --> Y
+        T -->|e| V[V]
+        V --> W[/W/]
+        W --> X{X}
+        X -->|e| AA[AA]
+        X -->|e| AB[AB]
+        AA --> AC[AC]
+        AB --> AD[AD]
+    end
+
+    AC --> AE[[AE]]
+    AD --> AE
+    AE --> Z

@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start])
+TourismDB[(TourismDB)]
+FeedbackDB[(FeedbackDB)]
+GlobalWeather[/GlobalWeather/]
+End([End])
+
+subgraph Planning Phase
+Research[/Research/]
+Compare[Compare]
+Budget{Budget}
+Adjust[Adjust]
+BookTransport[[BookTransport]]
+ReserveStay[[ReserveStay]]
+Itinerary[Itinerary]
+end
+
+subgraph On Site Exploration
+Arrive([Arrive])
+CheckIn[CheckIn]
+VisitSpot[VisitSpot]
+GuidedTour{GuidedTour}
+SelfExplore[SelfExplore]
+TakePhotos[TakePhotos]
+LocalFood[LocalFood]
+end
+
+subgraph Post Visit Activities
+ReturnHome([ReturnHome])
+ReviewExperience[ReviewExperience]
+SharePhotos[/SharePhotos/]
+ArchiveDocs[ArchiveDocs]
+end
+
+Start -- Begin planning --> Research
+Research --> Compare
+Compare --> Budget
+Budget -- No --> Adjust
+Adjust --> Budget
+Budget -- Yes --> BookTransport
+BookTransport --> ReserveStay
+ReserveStay --> Itinerary
+Itinerary -- Save plan --> TourismDB
+TourismDB -- Confirm bookings --> Arrive
+Arrive --> CheckIn
+CheckIn --> VisitSpot
+VisitSpot --> GuidedTour
+GuidedTour -- Yes --> TakePhotos
+GuidedTour -- No --> SelfExplore
+SelfExplore --> TakePhotos
+TakePhotos --> LocalFood
+LocalFood -- Check conditions --> GlobalWeather
+GlobalWeather -- Update plans --> VisitSpot
+LocalFood -- Trip completed --> ReturnHome
+ReturnHome -- After return --> ReviewExperience
+ReviewExperience --> SharePhotos
+SharePhotos -- Store feedback --> FeedbackDB
+FeedbackDB --> ArchiveDocs
+ArchiveDocs -- Trip closed --> End

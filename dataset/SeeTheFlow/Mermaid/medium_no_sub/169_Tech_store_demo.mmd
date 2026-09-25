@@ -1,0 +1,74 @@
+flowchart TD
+
+A([Customer Enters Store])
+B[Welcome customer and observe interest]
+C{Is customer looking for a specific product?}
+D[/Capture customer requirements/]
+E[Show latest featured devices]
+F{Needs technical explanation?}
+G[Explain key features and benefits clearly]
+H[Demonstrate live product usage]
+I[/Scan product barcode/]
+J{Product available in inventory?}
+K[(Inventory Database)]
+L[Offer alternative model]
+M{Customer accepts alternative?}
+N[Add selected item to cart]
+O[[Check Warranty Options]]
+P{Add extended warranty?}
+Q[Update cart with warranty]
+R[Proceed to checkout counter]
+S[/Collect payment details/]
+T{Payment approved?}
+U[Generate digital receipt]
+V[(Sales Records Database)]
+W[Package product securely]
+X[Thank customer and invite feedback]
+Y([Sale Completed])
+Z([ ])
+AA[[Schedule Home Delivery]]
+AB{Home delivery requested?}
+AC[/Capture delivery address/]
+AD[Arrange courier dispatch]
+AE[(Customer Data Store)]
+AF[Register loyalty points]
+
+A --> B
+B --> C
+C -- Yes --> D
+C -- No --> E
+D --> F
+E --> F
+F -- Yes --> G
+F -- No --> H
+G --> H
+H --> I
+I --> J
+J -- In Stock --> N
+J -- Out of Stock --> L
+L --> M
+M -- Yes --> N
+M -- No --> X
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> R
+R --> S
+S --> T
+T -- Approved --> U
+T -- Declined --> S
+U --> V
+V --> W
+W --> AB
+AB -- Yes --> AC
+AB -- No --> X
+AC --> AE
+AE --> AA
+AA --> AD
+AD --> AF
+AF --> X
+X --> Y
+Y --> Z
+K --> J
+N --> K

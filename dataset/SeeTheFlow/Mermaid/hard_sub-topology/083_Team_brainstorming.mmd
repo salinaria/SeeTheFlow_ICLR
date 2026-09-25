@@ -1,0 +1,127 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+ContextDB[(ContextDB)]
+InsightsDB[(InsightsDB)]
+ArchiveDB[(ArchiveDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> Trigger
+Trigger -- Log context --> ContextDB
+Trigger --> PrepKickoff
+ArchiveDB -- Reference past ideas --> PrepKickoff
+
+subgraph Preparation Phase
+PrepKickoff[PrepKickoff]
+DefineGoal[DefineGoal]
+ScopeCheck{ScopeCheck}
+RefineScope[RefineScope]
+SelectTeam[SelectTeam]
+SendInvites[/SendInvites/]
+SharePrework[/SharePrework/]
+PreReadConfirm{PreReadConfirm}
+Reminder[/Reminder/]
+SetupTools[SetupTools]
+ToolCheck{ToolCheck}
+FixTools[FixTools]
+AgendaDraft[AgendaDraft]
+AgendaReview{AgendaReview}
+ReviseAgenda[ReviseAgenda]
+PrepComplete[[PrepComplete]]
+end
+
+PrepKickoff --> DefineGoal
+DefineGoal --> ScopeCheck
+ScopeCheck -- No --> RefineScope
+RefineScope --> ScopeCheck
+ScopeCheck -- Yes --> SelectTeam
+SelectTeam --> SendInvites
+SendInvites --> SharePrework
+SharePrework --> PreReadConfirm
+PreReadConfirm -- No --> Reminder
+Reminder --> PreReadConfirm
+PreReadConfirm -- Yes --> SetupTools
+SetupTools --> ToolCheck
+ToolCheck -- No --> FixTools
+FixTools --> ToolCheck
+ToolCheck -- Yes --> AgendaDraft
+AgendaDraft --> AgendaReview
+AgendaReview -- No --> ReviseAgenda
+ReviseAgenda --> AgendaReview
+AgendaReview -- Yes --> PrepComplete
+
+PrepComplete --> SessionStart
+
+subgraph Ideation Session
+SessionStart([SessionStart])
+Icebreaker[Icebreaker]
+RestateGoal[RestateGoal]
+PresentContext[/PresentContext/]
+BrainstormRound1[BrainstormRound1]
+CollectIdeas[/CollectIdeas/]
+EnergyCheck{EnergyCheck}
+Energizer[Energizer]
+BrainstormRound2[BrainstormRound2]
+EncourageWild[EncourageWild]
+TimeCheck{TimeCheck}
+ExtendTime[ExtendTime]
+CloseIdeation[[CloseIdeation]]
+end
+
+SessionStart --> Icebreaker
+Icebreaker --> RestateGoal
+RestateGoal --> PresentContext
+PresentContext --> BrainstormRound1
+BrainstormRound1 --> CollectIdeas
+CollectIdeas --> EnergyCheck
+EnergyCheck -- No --> Energizer
+Energizer --> BrainstormRound2
+EnergyCheck -- Yes --> BrainstormRound2
+BrainstormRound2 --> EncourageWild
+EncourageWild --> TimeCheck
+TimeCheck -- Yes --> BrainstormRound2
+TimeCheck -- No --> CloseIdeation
+ExtendTime --> BrainstormRound2
+
+CloseIdeation --> ConsolidateStart
+
+subgraph Consolidation and Follow-up
+ConsolidateStart[ConsolidateStart]
+ThemeGroup[ThemeGroup]
+VoteIdeas[/VoteIdeas/]
+TopIdeas[TopIdeas]
+FeasibleCheck{FeasibleCheck}
+RefineIdeas[RefineIdeas]
+RiskAssess[RiskAssess]
+Prioritize[Prioritize]
+ActionPlan[ActionPlan]
+DocumentResults[/DocumentResults/]
+StoreInsights[(StoreInsights)]
+ShareSummary[/ShareSummary/]
+FeedbackRequest{FeedbackRequest}
+AdjustPlan[AdjustPlan]
+Finalize[[Finalize]]
+end
+
+ConsolidateStart --> ThemeGroup
+ThemeGroup --> VoteIdeas
+VoteIdeas --> TopIdeas
+TopIdeas --> FeasibleCheck
+FeasibleCheck -- No --> RefineIdeas
+RefineIdeas --> FeasibleCheck
+FeasibleCheck -- Yes --> RiskAssess
+RiskAssess --> Prioritize
+Prioritize --> ActionPlan
+ActionPlan --> DocumentResults
+DocumentResults --> StoreInsights
+StoreInsights -- Save --> InsightsDB
+DocumentResults --> ShareSummary
+ShareSummary --> FeedbackRequest
+FeedbackRequest -- No --> AdjustPlan
+AdjustPlan --> Finalize
+FeedbackRequest -- Yes --> Finalize
+Finalize --> ArchiveDB
+Finalize --> End
+End --> EmptyEnd

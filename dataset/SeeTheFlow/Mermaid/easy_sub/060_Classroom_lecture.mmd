@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Lecture Session Begins])
+End([Class Session Ends])
+Transition([ ])
+MaterialsDB[(Lecture Materials Database)]
+LMS[(Learning Management System)]
+
+Start --> Transition
+Transition --> A1
+End --> LMS
+
+subgraph Preparation Phase
+A1[Instructor reviews lesson objectives]
+A2[/Collect slides and teaching materials/]
+A3{Are materials complete?}
+A4[Update or create missing content]
+A5[[Rehearse key explanations]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A5
+A3 -- Yes --> A5
+A5 --> MaterialsDB
+
+subgraph Lecture Delivery
+B1[Open the classroom and greet students]
+B2[/Take attendance/]
+B3[Introduce topic and relevance]
+B4{Do students have prior knowledge?}
+B5[Provide foundational overview]
+B6[Present core concepts clearly]
+B7[[Deliver interactive activity]]
+B8{Are students engaged?}
+B9[Adjust pace or teaching method]
+end
+
+MaterialsDB -- Resources ready --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B8 -- Yes --> C1
+B9 --> C1
+
+subgraph Assessment and Closure
+C1[/Ask questions and collect responses/]
+C2{Is understanding demonstrated?}
+C3[Clarify misconceptions]
+C4[Summarize key takeaways]
+C5[/Assign homework or reading/]
+end
+
+C1 --> C2
+C2 -- No --> C3
+C3 --> C4
+C2 -- Yes --> C4
+C4 --> C5
+C5 -- Upload assignment --> LMS
+C5 --> End

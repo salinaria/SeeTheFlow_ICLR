@@ -1,0 +1,38 @@
+flowchart TD
+    A(["Start"]) --> B["Select Airline"]
+    B --> C["Use Google's ITA Matrix"]
+    C --> D[/"List of airlines with emissions"/]
+    D --> E{"Lower emissions airline?"}
+    E -->|"Yes"| F["Book lowest emissions airline"]
+    E -->|"No"| G["Consider alternatives"]
+    F --> H["Combine Trips"]
+    G --> H
+    H --> I[/"Business & personal plans"/]
+    I --> J{"Can trips be combined?"}
+    J -->|"Yes"| K["Combine trips"]
+    J -->|"No"| L["Separate trips & other emission reductions"]
+    K --> M["Choose Flight Routes"]
+    L --> M
+    M --> N[/"Available flight routes"/]
+    N --> O{"Direct route available?"}
+    O -->|"Yes"| P["Book direct route"]
+    O -->|"No"| Q{"Accept additional emissions?"}
+    Q -->|"Yes"| R["Book with layovers"]
+    Q -->|"No"| S["Reconsider trip"]
+    P --> T["Booking Class Selection"]
+    R --> T
+    S --> T
+    T --> U[/"Available seating classes"/]
+    U --> V{"Economy class available?"}
+    V -->|"Yes"| W["Book economy class"]
+    V -->|"No"| X{"Reconsider trip necessity?"}
+    X -->|"Yes"| Y["Wait for availability"]
+    X -->|"No"| Z["Continue with best option"]
+    W --> AA["Avoid Private & Unnecessary Travel"]
+    Y --> AA
+    Z --> AA
+    AA --> AB{"Trip avoidable or use commercial?"}
+    AB -->|"Yes"| AC["Opt for commercial or cancel"]
+    AB -->|"No"| AD["Proceed with essential trip"]
+    AC --> AE(["End"])
+    AD --> AE

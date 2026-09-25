@@ -1,0 +1,48 @@
+flowchart TD
+    A([Start Overtime Process])
+    B[Employee identifies need to work beyond regular hours]
+    C{Is overtime pre-approved?}
+    D[Submit overtime request to supervisor]
+    E[/Overtime request form/]
+    F[[Review overtime justification]]
+    G{Is request justified?}
+    H[Approve overtime request]
+    I[Reject overtime request]
+    J[/Notify employee of decision/]
+    K([ ])
+    L[Perform assigned overtime tasks]
+    M[/Log actual hours worked/]
+    N[[Validate recorded hours]]
+    O{Are logged hours accurate?}
+    P[Correct timesheet entries]
+    Q[(Timesheet Database)]
+    R[[Calculate overtime compensation]]
+    S[/Payroll update/]
+    T{Is budget threshold exceeded?}
+    U[Escalate to management for review]
+    V([End Process])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    D --> E
+    E --> F
+    F --> G
+    G -- No --> I
+    G -- Yes --> H
+    I --> J
+    H --> J
+    J -- Rejected --> K
+    J -- Approved --> L
+    L --> M
+    M --> N
+    N --> O
+    O -- No --> P
+    P --> N
+    O -- Yes --> Q
+    Q --> R
+    R --> T
+    T -- Yes --> U
+    T -- No --> S
+    U --> S
+    S --> V

@@ -1,0 +1,48 @@
+flowchart TD
+Start([Store Opens])
+CustomerEntry[/Customer enters store/]
+Browse[Browse toy aisles]
+Assist{Need assistance?}
+StaffHelp[[Provide product guidance]]
+SelectItem[Select toys]
+CheckStock{Item in stock?}
+InventoryDB[(Inventory Database)]
+OfferAlt[Suggest alternative toys]
+AddCart[Add item to cart]
+MoreShopping{Continue shopping?}
+Checkout([Proceed to checkout])
+ScanItems[Scan items at POS]
+POSSystem[(POS System)]
+PaymentProcess[/Process payment information/]
+PaymentOK{Payment approved?}
+HandleDecline[Resolve payment issue]
+PrintReceipt[[Generate receipt]]
+UpdateInventory[Update stock records]
+End([Store closes])
+Void([ ])
+
+Start -- Opening hours --> CustomerEntry
+CustomerEntry --> Browse
+Browse --> Assist
+Assist -- Yes --> StaffHelp
+Assist -- No --> SelectItem
+StaffHelp --> SelectItem
+SelectItem --> CheckStock
+CheckStock -- Available --> AddCart
+CheckStock -- Not available --> OfferAlt
+OfferAlt --> InventoryDB
+InventoryDB --> OfferAlt
+OfferAlt -- Customer agrees --> AddCart
+AddCart --> MoreShopping
+MoreShopping -- Yes --> Browse
+MoreShopping -- No --> Checkout
+Checkout -- Items ready --> ScanItems
+ScanItems --> POSSystem
+POSSystem --> PaymentProcess
+PaymentProcess --> PaymentOK
+PaymentOK -- Approved --> PrintReceipt
+PaymentOK -- Declined --> HandleDecline
+HandleDecline --> PaymentProcess
+PrintReceipt --> UpdateInventory
+UpdateInventory -- Records updated --> End
+End --> Void

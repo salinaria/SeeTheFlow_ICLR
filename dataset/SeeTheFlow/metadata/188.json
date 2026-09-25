@@ -1,0 +1,72 @@
+{
+  "index": 188,
+  "context": "Installing an app",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Installation]) \n    B[Open the device app store]\n    C[/Search for the desired application/]\n    D{Is the app available?}\n    E[Select the application from results]\n    F[/Review app details and permissions/]\n    G{Are permissions acceptable?}\n    H[Tap the Install button]\n    I[[Authenticate Account]]\n    J{Is authentication successful?}\n    K[/Download application package/]\n    L[(App Store Server)]\n    M{Is download complete?}\n    N[Install app files on device]\n    O[[Run security scan]]\n    P{Did installation succeed?}\n    Q[Launch the installed app]\n    R([Installation Complete])\n    S[Display error message]\n    T([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> S\n    E --> F\n    F --> G\n    G -- Accept --> H\n    G -- Decline --> T\n    H --> I\n    I --> J\n    J -- Success --> K\n    J -- Failure --> S\n    K --> L\n    L -- Package Sent --> M\n    M -- Yes --> N\n    M -- No --> S\n    N --> O\n    O --> P\n    P -- Success --> Q\n    P -- Error --> S\n    Q --> R\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([User decides to install an app])\nEndSuccess([Installation completed successfully])\nEndFail([Installation terminated])\nAppStoreDB[(App Store Repository)]\nEmptyNode([ ])\n\nStart --> OpenStore\n\n%% Subgraph 1: Access and Selection\nsubgraph \"App Discovery and Selection\"\nOpenStore[Open application store]\nSearchApp[/Enter app name in search bar/]\nViewResults[Browse search results]\nSelectApp[Select desired application]\nCheckReviews[/Review ratings and permissions/]\nDecisionDownload{Proceed with installation?}\nend\n\nOpenStore --> SearchApp\nSearchApp -- Query submitted --> ViewResults\nViewResults --> SelectApp\nSelectApp --> CheckReviews\nCheckReviews --> DecisionDownload\nDecisionDownload -- No --> EndFail\nDecisionDownload -- Yes --> CheckCompatibility\n\n%% Subgraph 2: Validation and Preparation\nsubgraph \"Validation and Device Preparation\"\nCheckCompatibility[Verify device compatibility]\nCompatibilityDecision{Device compatible?}\nCheckStorage[Check available storage]\nStorageDecision{Sufficient storage?}\nRequestPermissions[/Request required permissions/]\nPermissionDecision{Permissions granted?}\nend\n\nCheckCompatibility --> CompatibilityDecision\nCompatibilityDecision -- No --> EndFail\nCompatibilityDecision -- Yes --> CheckStorage\nCheckStorage --> StorageDecision\nStorageDecision -- No --> ClearSpace\nStorageDecision -- Yes --> RequestPermissions\nRequestPermissions --> PermissionDecision\nPermissionDecision -- Denied --> EndFail\nPermissionDecision -- Approved --> InitiateDownload\n\nClearSpace[Free up storage space]\nClearSpace --> CheckStorage\n\n%% Subgraph 3: Download and Installation\nsubgraph \"Download and Installation Process\"\nInitiateDownload[[Start download service]]\nDownloadApp[/Downloading application package/]\nVerifyPackage[Validate package integrity]\nIntegrityDecision{Package valid?}\nInstallApp[[Execute installation script]]\nConfigureApp[Apply initial configuration]\nend\n\nInitiateDownload --> DownloadApp\nDownloadApp -- Data received --> AppStoreDB\nDownloadApp --> VerifyPackage\nVerifyPackage --> IntegrityDecision\nIntegrityDecision -- Corrupted --> EndFail\nIntegrityDecision -- Valid --> InstallApp\nInstallApp --> ConfigureApp\nConfigureApp --> EndSuccess\n\nEndSuccess --> EmptyNode",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B[Power on the device]\n    C{Device connected to the internet?}\n    D[Connect to WiFi or mobile network]\n    E[/Enter network credentials/]\n    F[(Network configuration database)]\n    G[Open app store application]\n    H[[Authenticate user account]] \n    I{User already signed in?}\n    J[/Enter account email and password/]\n    K[(User account database)]\n    L[Search for the desired app]\n    M[/Type app name in search bar/]\n    N{App found in results?}\n    O[Select the app from results]\n    P[/View app details and permissions/]\n    Q{Permissions acceptable?}\n    R[Tap install button]\n    S[[Process payment if required]]\n    T{Payment successful?}\n    U[(Payment gateway)]\n    V[Download application package]\n    W[(App store server repository)]\n    X{Download completed successfully?}\n    Y[Install application files]\n    Z[[Run security scan]]\n    AA{Installation successful?}\n    AB[Launch installed app]\n    AC[/Display welcome screen/]\n    AD([End])\n    AE([ ])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    D --> E\n    E --> F\n    F --> G\n    C -- Yes --> G\n    G --> I\n    I -- No --> J\n    J --> K\n    K -- Authenticated --> L\n    I -- Yes --> L\n    L --> M\n    M --> N\n    N -- No --> AE\n    N -- Yes --> O\n    O --> P\n    P --> Q\n    Q -- No --> AE\n    Q -- Yes --> R\n    R --> S\n    S --> T\n    T -- No --> U\n    U --> S\n    T -- Yes --> V\n    V --> W\n    W --> X\n    X -- No --> V\n    X -- Yes --> Y\n    Y --> Z\n    Z --> AA\n    AA -- No --> AE\n    AA -- Yes --> AB\n    AB --> AC\n    AC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([User decides to install an app])\nEnd([App ready for use])\nAbort([Installation aborted])\nAppStore[(App Store Database)]\nDeviceStorage[(Device Storage)]\nOSServices[[Operating System Services]]\nNetwork[/Internet Connection/]\nEmptyStart([ ])\nEmptyEnd([ ])\n\nStart --> EmptyStart\nEmptyStart --> OpenStore\n\nsubgraph Discovery and Selection\nOpenStore[Open app store application]\nSearchApp[/Enter app name or browse categories/]\nViewDetails[Review app details, ratings, and screenshots]\nCheckCompatibility{Is device compatible?}\nIncompatible[Display compatibility warning]\nSelectInstall[Tap install button]\nend\n\nsubgraph Authentication and Authorization\nRequestAuth[Prompt for authentication]\nEnterCredentials[/Provide password or biometric/]\nValidateCredentials{Are credentials valid?}\nAuthFailure[Show authentication error]\nGrantPermission[Grant required permissions]\nPermissionDecision{Permissions accepted?}\nPermissionDenied[Cancel installation due to denied permissions]\nend\n\nsubgraph Download and Installation\nInitDownload[Initialize download process]\nCheckNetwork{Is network available?}\nNetworkError[Display network error message]\nDownloadPackage[/Download app package/]\nVerifyIntegrity{Is package integrity verified?}\nIntegrityFail[Abort due to corrupted package]\nAllocateStorage[Allocate necessary storage space]\nCheckStorage{Is storage sufficient?}\nStorageError[Notify insufficient storage]\nInstallPackage[[Execute installation routine]]\nRegisterServices[Register app with OS services]\nCreateShortcuts[Create home screen shortcut]\nFinalizeSetup[Finalize configuration settings]\nend\n\nOpenStore --> SearchApp\nSearchApp --> ViewDetails\nViewDetails --> CheckCompatibility\nCheckCompatibility -- No --> Incompatible\nIncompatible --> Abort\nCheckCompatibility -- Yes --> SelectInstall\nSelectInstall --> RequestAuth\nRequestAuth --> EnterCredentials\nEnterCredentials --> ValidateCredentials\nValidateCredentials -- No --> AuthFailure\nAuthFailure --> Abort\nValidateCredentials -- Yes --> GrantPermission\nGrantPermission --> PermissionDecision\nPermissionDecision -- Denied --> PermissionDenied\nPermissionDenied --> Abort\nPermissionDecision -- Approved --> InitDownload\nInitDownload --> CheckNetwork\nCheckNetwork -- No --> NetworkError\nNetworkError --> Abort\nCheckNetwork -- Yes --> DownloadPackage\nDownloadPackage --> VerifyIntegrity\nVerifyIntegrity -- Fail --> IntegrityFail\nIntegrityFail --> Abort\nVerifyIntegrity -- Pass --> AllocateStorage\nAllocateStorage --> CheckStorage\nCheckStorage -- No --> StorageError\nStorageError --> Abort\nCheckStorage -- Yes --> InstallPackage\nInstallPackage --> RegisterServices\nRegisterServices --> OSServices\nOSServices --> CreateShortcuts\nCreateShortcuts --> FinalizeSetup\nFinalizeSetup -- Success --> End\n\nOpenStore --> AppStore\nDownloadPackage --> Network\nAllocateStorage --> DeviceStorage\nAbort --> EmptyEnd\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Installation Process])\nB[User unlocks the device]\nC{Internet available?}\nD[/Connect to Wi-Fi or mobile data/]\nE[Open app marketplace]\nF{User signed in?}\nG[/Enter account credentials/]\nH[[Authenticate User Account]]\nI[(User Account Database)]\nJ[Search for desired application]\nK[/Enter app name in search bar/]\nL{App found?}\nM[Review app details and ratings]\nN{Device compatible?}\nO{Sufficient storage space?}\nP[/Free up storage space/]\nQ[Tap Install button]\nR[[Download Application Package]]\nS[(App Store Server)]\nT{Download successful?}\nU[Retry download]\nV[[Verify Package Integrity]]\nW{Integrity valid?}\nX[Abort installation]\nY[[Run Installer]]\nZ{Permissions required?}\nAA[/Display permission request/]\nAB{User grants permissions?}\nAC[Cancel installation]\nAD[Copy files to system directories]\nAE[(Local Device Storage)]\nAF[Create app shortcuts]\nAG[Register background services]\nAH[[Finalize Installation]]\nAI{Installation successful?}\nAJ[Display error message]\nAK[Launch application]\nAL([Installation Complete])\nAM([ ])\nAN([End Process])\n\nA --> B\nB --> C\nC -- No --> D\nC -- Yes --> E\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> J\nG --> H\nH -- Validate --> I\nI -- Auth Success --> J\nJ --> K\nK --> L\nL -- Not Found --> AM\nL -- Found --> M\nM --> N\nN -- Incompatible --> AM\nN -- Compatible --> O\nO -- No --> P\nO -- Yes --> Q\nP --> Q\nQ --> R\nR -- Request Package --> S\nS -- Send Data --> R\nR --> T\nT -- No --> U\nT -- Yes --> V\nU --> R\nV --> W\nW -- Invalid --> X\nW -- Valid --> Y\nX --> AN\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AD\nAA --> AB\nAB -- Deny --> AC\nAB -- Allow --> AD\nAC --> AN\nAD -- Write Files --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI -- No --> AJ\nAI -- Yes --> AK\nAJ --> AN\nAK --> AL\nAL --> AN\nAM --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n    A0([Start])\n    A99([Installation Completed])\n    A100([Installation Failed])\n    DB1[(App Store Database)]\n    DB2[(Device Storage)]\n    DB3[(Authentication and Network Services)]\n\n    subgraph User_Initiation\n        A1[User opens the app store]\n        A2[/Search for desired app/]\n        A3{App found?}\n        A4[Display app details page]\n        A5[Review ratings and permissions]\n        A6{User confirms installation?}\n        A7[Accept terms and conditions]\n        A8[Tap Install button]\n    end\n\n    subgraph Download_and_Verification\n        B1[Initialize download request]\n        B2[Authenticate user account]\n        B3{Authentication valid?}\n        B4[[Process payment]]\n        B5{Payment required?}\n        B6[Connect to content server]\n        B7{Network available?}\n        B8[/Download app package/]\n        B9[Verify package integrity]\n        B10{Integrity check passed?}\n        B11[Store package temporarily]\n        B12[Update download status]\n    end\n\n    subgraph Installation_and_Setup\n        C1[Start installation engine]\n        C2{Sufficient storage?}\n        C3[Free up storage space]\n        C4[Extract application files]\n        C5[Configure system permissions]\n        C6{Permissions granted?}\n        C7[Register app with OS]\n        C8[Create app shortcuts]\n        C9[Initialize default settings]\n        C10[[Run security scan]]\n        C11{Security scan clean?}\n        C12[Finalize installation]\n        C13[/Notify user of completion/]\n        C14[Launch app option]\n    end\n\n    A0 --> A1\n    A1 --> A2\n    A2 --> A3\n    A3 -- Yes --> A4\n    A3 -- No --> A100\n    A4 --> A5\n    A5 --> A6\n    A6 -- Yes --> A7\n    A6 -- No --> A100\n    A7 --> A8\n    A8 --> B1\n    B1 --> DB1\n    DB1 --> B2\n    B2 --> DB3\n    B2 --> B3\n    B3 -- Valid --> B5\n    B3 -- Invalid --> A100\n    B5 -- Yes --> B4\n    B5 -- No --> B6\n    B4 -- Success --> B6\n    B4 -- Failure --> A100\n    B6 --> B7\n    B7 -- Available --> B8\n    B7 -- Unavailable --> A100\n    B8 --> B12\n    B12 --> B9\n    B9 --> B10\n    B10 -- Passed --> B11\n    B10 -- Failed --> A100\n    B11 --> DB2\n    B11 --> C1\n    C1 --> C2\n    C2 -- Yes --> C4\n    C2 -- No --> C3\n    C3 --> DB2\n    C3 --> C2\n    C4 --> C5\n    C5 --> C6\n    C6 -- Granted --> C7\n    C6 -- Denied --> A100\n    C7 --> C8\n    C8 --> C9\n    C9 --> C10\n    C10 --> C11\n    C11 -- Clean --> C12\n    C11 -- Threat detected --> A100\n    C12 --> C13\n    C13 --> C14\n    C14 -- User launches app --> A99\n    C14 -- User exits --> A99",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 50,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

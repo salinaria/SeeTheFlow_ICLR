@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+PaymentGateway[(PaymentGateway)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> EnterStore
+EnterStore[EnterStore] --> GreetStaff
+GreetStaff[GreetStaff] --> NeedHelp{NeedHelp}
+NeedHelp -- Yes --> ProvideConsultation
+NeedHelp -- No --> BrowseIndependently
+
+subgraph Shopping_Experience [Shopping_Experience]
+BrowseIndependently[BrowseIndependently]
+ProvideConsultation[[ProvideConsultation]]
+ProvideConsultation --> ShowItems
+ShowItems[ShowItems]
+BrowseIndependently --> PickItem
+ShowItems --> PickItem
+PickItem[PickItem]
+PickItem --> CheckStock
+CheckStock[/CheckStock/]
+CheckStock --> InventoryDB
+InventoryDB -- Stock status --> CheckStock
+CheckStock --> InStock{InStock}
+InStock -- No --> OfferAlternative
+OfferAlternative[OfferAlternative]
+OfferAlternative --> PickItem
+InStock -- Yes --> TryOn
+TryOn[TryOn]
+TryOn --> PurchaseDecision{PurchaseDecision}
+PurchaseDecision -- No --> ContinueBrowsing
+ContinueBrowsing[ContinueBrowsing]
+ContinueBrowsing --> PickItem
+end
+
+subgraph Checkout_Process [Checkout_Process]
+PurchaseDecision -- Yes --> AddToCart
+AddToCart[AddToCart]
+AddToCart --> ReviewCart
+ReviewCart[/ReviewCart/]
+ReviewCart --> ConfirmPurchase{ConfirmPurchase}
+ConfirmPurchase -- No --> ModifyCart
+ModifyCart[ModifyCart]
+ModifyCart --> ReviewCart
+ConfirmPurchase -- Yes --> ProcessPayment
+ProcessPayment[[ProcessPayment]]
+ProcessPayment --> PaymentGateway
+PaymentGateway -- Approved --> PaymentStatus
+PaymentGateway -- Declined --> PaymentError
+PaymentError[PaymentError]
+PaymentError --> ProcessPayment
+PaymentStatus{PaymentStatus}
+PaymentStatus -- Yes --> GenerateReceipt
+PaymentStatus -- No --> PaymentError
+GenerateReceipt[/GenerateReceipt/]
+end
+
+subgraph Post_Purchase [Post_Purchase]
+GenerateReceipt --> UpdateInventory
+UpdateInventory[UpdateInventory]
+UpdateInventory --> InventoryDB
+GenerateReceipt --> CaptureCustomer
+CaptureCustomer[/CaptureCustomer/]
+CaptureCustomer --> CustomerDB
+CustomerDB --> LoyaltyCheck{LoyaltyCheck}
+LoyaltyCheck -- No --> OfferSignup
+OfferSignup[OfferSignup]
+OfferSignup --> CustomerDB
+LoyaltyCheck -- Yes --> ThankCustomer
+ThankCustomer[ThankCustomer]
+OfferSignup --> ThankCustomer
+ThankCustomer --> RequestFeedback
+RequestFeedback[/RequestFeedback/]
+RequestFeedback --> FeedbackDB
+end
+
+RequestFeedback --> End
+End --> ExitEmpty

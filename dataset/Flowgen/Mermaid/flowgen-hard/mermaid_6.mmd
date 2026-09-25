@@ -1,0 +1,130 @@
+graph TD
+    N0([start])
+    N1[[Pain Management]]
+    N2[[Imaging Scan]]
+    N3(Mental Health Assessment)
+    N4[Allergy Test]
+    N5[(Rehabilitation Therapy)]
+    N6{Lab Test}
+    N7(Home Care Visit)
+    N8[(Blood Test)]
+    N9[(Follow_up)]
+    N10[(Patient Intake)]
+    N11[Surgery]
+    N12(Insurance Claim)
+    N13([Device Implantation])
+    S0(( ))
+    S1(( ))
+    S2(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Dental Check_up
+        nest0_0[/Genetic Counseling/]
+        nest0_1[Medical History]
+    end
+    subgraph Prescription
+        nest1_0(Anesthesia Administration)
+        nest1_1[/Vaccination/]
+        nest1_2[Treatment Plan]
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 -.-> N8
+    N8 --> |transports| N9
+    N9 -.-> |escalates| N10
+    N10 -.-> N11
+    N11 --> N12
+    N12 --> |monitors| N13
+    nest0_0 -.-> nest0_1
+    N3 --> nest0_0
+    nest0_1 --> N10
+    nest1_0 --> nest1_1
+    nest1_1 --> nest1_2
+    N8 -.-> |verifies| nest1_0
+    nest1_2 -.-> N2
+    N4 --> S0
+    S0 -.-> N11
+    S0 --> N12
+    N4 -.-> S1
+    S1 --> N8
+    S1 -.-> N12
+    S1 --> N9
+    N4 -.-> S2
+    S2 -.-> N7
+    S2 -.-> N11
+    S2 -.-> |dispenses| N10
+    N1 --> M0
+    N0 -.-> M0
+    N2 --> M0
+    M0 -.-> N4
+    N1 --> M1
+    N2 --> M1
+    M1 --> N7
+    style N0 fill:#FCFCE7,stroke:#DCE775
+    style N1 fill:#CADEDE,stroke:#94C0C0
+    style N2 fill:#FCFCE7,stroke:#DCE775
+    style N3 fill:#CADEDE,stroke:#94C0C0
+    style N4 fill:#B2EBF2,stroke:#00BCD4
+    style N5 fill:#CADEDE,stroke:#94C0C0
+    style N6 fill:#CADEDE,stroke:#94C0C0
+    style N7 fill:#FCFCE7,stroke:#DCE775
+    style N8 fill:#B2EBF2,stroke:#00BCD4
+    style N9 fill:#CADEDE,stroke:#94C0C0
+    style N10 fill:#FCFCE7,stroke:#DCE775
+    style N11 fill:#FCFCE7,stroke:#DCE775
+    style N12 fill:#FCFCE7,stroke:#DCE775
+    style N13 fill:#FCFCE7,stroke:#DCE775
+    style S0 fill:#CADEDE,stroke:#94C0C0
+    style S1 fill:#FCFCE7,stroke:#DCE775
+    style S2 fill:#CADEDE,stroke:#94C0C0
+    style M0 fill:#CADEDE,stroke:#94C0C0
+    style M1 fill:#CADEDE,stroke:#94C0C0
+    style nest0_0 fill:#CADEDE,stroke:#94C0C0
+    style nest0_1 fill:#CADEDE,stroke:#94C0C0
+    style nest1_0 fill:#FCFCE7,stroke:#DCE775
+    style nest1_1 fill:#B2EBF2,stroke:#00BCD4
+    style nest1_2 fill:#B2EBF2,stroke:#00BCD4
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#94C0C0,stroke-width:2px,fill:none;

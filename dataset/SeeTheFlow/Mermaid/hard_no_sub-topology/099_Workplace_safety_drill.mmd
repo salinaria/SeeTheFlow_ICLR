@@ -1,0 +1,49 @@
+flowchart TD
+Start([Start]) --> PlanDrill[PlanDrill]
+PlanDrill --> DefineObjectives[DefineObjectives]
+DefineObjectives --> RiskAssessment[RiskAssessment]
+RiskAssessment --> ReviewHazards[ReviewHazards]
+ReviewHazards --> HazardAdequate{HazardAdequate}
+HazardAdequate -- No --> UpdateHazardLog[UpdateHazardLog]
+UpdateHazardLog --> SafetyDB[(SafetyDB)]
+SafetyDB --> DevelopScenario[DevelopScenario]
+HazardAdequate -- Yes --> DevelopScenario
+DevelopScenario --> ApproveScenario{ApproveScenario}
+ApproveScenario -- No --> ReviseScenario[ReviseScenario]
+ReviseScenario --> DevelopScenario
+ApproveScenario -- Yes --> AssignRoles[AssignRoles]
+AssignRoles --> NotifyEmployees[/NotifyEmployees/]
+NotifyEmployees --> ConfirmAttendance{ConfirmAttendance}
+ConfirmAttendance -- No --> ResendInvites[ResendInvites]
+ResendInvites --> ConfirmAttendance
+ConfirmAttendance -- Yes --> PrepareEquipment[PrepareEquipment]
+PrepareEquipment --> InspectAlarms[InspectAlarms]
+InspectAlarms --> AlarmsFunctional{AlarmsFunctional}
+AlarmsFunctional -- No --> RepairAlarms[RepairAlarms]
+RepairAlarms --> InspectAlarms
+AlarmsFunctional -- Yes --> CoordinateWithAuthorities[CoordinateWithAuthorities]
+CoordinateWithAuthorities --> BriefFloorWardens[BriefFloorWardens]
+BriefFloorWardens --> ConductPreDrillMeeting[[ConductPreDrillMeeting]]
+ConductPreDrillMeeting --> TrainingMaterials[/TrainingMaterials/]
+TrainingMaterials --> ExecuteDrill[ExecuteDrill]
+ExecuteDrill --> ActivateAlarm[ActivateAlarm]
+ActivateAlarm --> EmployeesEvacuate[EmployeesEvacuate]
+EmployeesEvacuate --> EvacuationComplete{EvacuationComplete}
+EvacuationComplete -- No --> ObservePerformance[ObservePerformance]
+EvacuationComplete -- Yes --> AccountForPersonnel[AccountForPersonnel]
+AccountForPersonnel --> MissingPersons{MissingPersons}
+MissingPersons -- Yes --> InitiateSearch[InitiateSearch]
+InitiateSearch --> ContactEmergencyServices[ContactEmergencyServices]
+ContactEmergencyServices --> ProvideFirstAid[ProvideFirstAid]
+ProvideFirstAid --> ObservePerformance
+MissingPersons -- No --> ObservePerformance
+ObservePerformance --> CollectFeedback[/CollectFeedback/]
+CollectFeedback --> AnalyzeResults[AnalyzeResults]
+AnalyzeResults --> ImprovementNeeded{ImprovementNeeded}
+ImprovementNeeded -- Yes --> UpdateProcedures[UpdateProcedures]
+UpdateProcedures --> SafetyDB
+ImprovementNeeded -- No --> ArchiveReport[(ArchiveReport)]
+UpdateProcedures --> ArchiveReport
+ArchiveReport --> ScheduleNextDrill[ScheduleNextDrill]
+ScheduleNextDrill --> End([End])
+End --> EmptyEnd([EmptyEnd])

@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize Serial communication at 9600 baud"]
+    B --> C["Attach servo motors to Arduino"]
+    C --> D["Enter Main Loop"]
+    D --> E["Read light sensor values from LDRs"]
+    E --> F["Read values from potentiometers"]
+    F --> G["Calculate average light intensity for sensor pairs"]
+    G --> H{"Is 'dvert' outside tolerance range?"}
+    H -->|Yes| I["Adjust vertical servo angle ('servov')"]
+    H -->|No| J["Maintain current vertical servo angle"]
+    I --> K["Write new vertical angle to servo"]
+    J --> K
+    K --> L{"Is 'dhoriz' outside tolerance range?"}
+    L -->|Yes| M["Adjust horizontal servo angle ('servoh')"]
+    L -->|No| N["Maintain current horizontal servo angle"]
+    M --> O["Write new horizontal angle to servo"]
+    N --> O
+    O --> P["Delay based on 'dtime'"]
+    P --> D
+    P --> Q(["End"])

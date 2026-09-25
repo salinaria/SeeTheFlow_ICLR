@@ -1,0 +1,84 @@
+flowchart TD
+    Start([Start])
+    ClarifyReq[ClarifyReq]
+    GatherReq[/GatherReq/]
+    AnalyzeFeas[AnalyzeFeas]
+    Feasible{Feasible}
+    DefineScope[DefineScope]
+    SelectStack[SelectStack]
+    DesignArch[DesignArch]
+    ArchApproved{ArchApproved}
+    ReviseArch[ReviseArch]
+    SetupEnv[SetupEnv]
+    InstallDeps[InstallDeps]
+    InitRepo[InitRepo]
+    RepoDB[(RepoDB)]
+    CreateBranch[CreateBranch]
+    WriteCode[WriteCode]
+    FollowStandards[FollowStandards]
+    RunLocalBuild[RunLocalBuild]
+    BuildSuccess{BuildSuccess}
+    DebugErrors[DebugErrors]
+    WriteTests[WriteTests]
+    RunTests[RunTests]
+    TestsPass{TestsPass}
+    RefactorCode[RefactorCode]
+    CodeReview[[CodeReview]] 
+    ReviewApproved{ReviewApproved}
+    ApplyFeedback[ApplyFeedback]
+    CommitChanges[CommitChanges]
+    PushRemote[PushRemote]
+    CIProcess[CIProcess]
+    CIDB[(CIDB)]
+    CIPass{CIPass}
+    DeployStaging[DeployStaging]
+    StagingOK{StagingOK}
+    FixStaging[FixStaging]
+    PrepareDocs[/PrepareDocs/]
+    End([End])
+    EmptyEnd([EmptyEnd])
+
+    Start -- Project request --> ClarifyReq
+    ClarifyReq -- Gather details --> GatherReq
+    GatherReq -- Documented --> AnalyzeFeas
+    AnalyzeFeas --> Feasible
+    Feasible -- Yes --> DefineScope
+    Feasible -- No --> ClarifyReq
+    DefineScope -- Scope confirmed --> SelectStack
+    SelectStack -- Stack chosen --> DesignArch
+    DesignArch --> ArchApproved
+    ArchApproved -- Yes --> SetupEnv
+    ArchApproved -- No --> ReviseArch
+    ReviseArch --> DesignArch
+    SetupEnv -- Environment ready --> InstallDeps
+    InstallDeps --> InitRepo
+    InitRepo --> RepoDB
+    RepoDB --> CreateBranch
+    CreateBranch --> WriteCode
+    WriteCode --> FollowStandards
+    FollowStandards --> RunLocalBuild
+    RunLocalBuild --> BuildSuccess
+    BuildSuccess -- Success --> WriteTests
+    BuildSuccess -- Error --> DebugErrors
+    DebugErrors --> WriteCode
+    WriteTests -- Execute --> RunTests
+    RunTests --> TestsPass
+    TestsPass -- Pass --> RefactorCode
+    TestsPass -- Fail --> DebugErrors
+    RefactorCode --> CodeReview
+    CodeReview --> ReviewApproved
+    ReviewApproved -- Approved --> CommitChanges
+    ReviewApproved -- Changes Requested --> ApplyFeedback
+    ApplyFeedback --> WriteCode
+    CommitChanges -- Versioned --> PushRemote
+    PushRemote --> CIProcess
+    CIProcess --> CIDB
+    CIDB --> CIPass
+    CIPass -- Pass --> DeployStaging
+    CIPass -- Fail --> ApplyFeedback
+    DeployStaging --> StagingOK
+    StagingOK -- Stable --> PrepareDocs
+    StagingOK -- Issues --> FixStaging
+    FixStaging --> ApplyFeedback
+    PrepareDocs --> End
+    End --> EmptyEnd

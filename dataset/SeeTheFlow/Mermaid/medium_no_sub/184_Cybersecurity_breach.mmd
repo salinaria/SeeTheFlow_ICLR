@@ -1,0 +1,70 @@
+flowchart TD
+A([Cybersecurity Incident Detected]) 
+B[/User reports suspicious activity/]
+C[Log anomaly detected by monitoring system]
+D{Is the alert credible?}
+E[Initiate incident response process]
+F([ ])
+G[Close false positive alert]
+H[[Activate Incident Response Team]]
+I[Classify severity level]
+J{Is critical infrastructure affected?}
+K[Escalate to executive leadership]
+L[Handle as standard incident]
+M[/Collect system and network logs/]
+N[Preserve forensic evidence]
+O[(Security Event Database)]
+P[Analyze indicators of compromise]
+Q{Is malware confirmed?}
+R[Isolate affected systems]
+S[Block malicious IP addresses]
+T[Perform root cause analysis]
+U[[Engage external cybersecurity partner]]
+V{Was data exfiltrated?}
+W[Notify legal and compliance teams]
+X[/Prepare regulatory notification/]
+Y[Eradicate malware and artifacts]
+Z[Restore systems from clean backups]
+AA[(Backup Repository)]
+AB{Are systems fully restored?}
+AC[Conduct post-incident review meeting]
+AD[Update security controls and policies]
+AE[/Communicate incident summary to stakeholders/]
+AF([Incident Closed])
+
+A --> B
+A --> C
+B --> D
+C --> D
+D -- No --> G
+D -- Yes --> E
+G --> F
+E --> H
+H --> I
+I --> J
+J -- Yes --> K
+J -- No --> L
+K --> M
+L --> M
+M --> O
+M --> N
+N --> P
+P --> Q
+Q -- Yes --> R
+Q -- No --> T
+R --> S
+S --> T
+T --> V
+V -- Yes --> W
+V -- No --> Y
+W --> X
+X --> U
+U --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- No --> Z
+AB -- Yes --> AC
+AC --> AD
+AD --> AE
+AE --> AF

@@ -1,0 +1,93 @@
+flowchart TD
+    A([Start Waiting Journey])
+    B[Enter station entrance]
+    C[/View station information boards/]
+    D{Do you have a valid ticket?}
+    E[Purchase ticket]
+    F[/Select destination and time/]
+    G[Confirm payment]
+    H[(Ticketing Database)]
+    I[[Payment Processing Module]]
+    J[Receive printed or digital ticket]
+    K[Proceed to security check]
+    L{Security screening required?}
+    M[Place belongings on scanner]
+    N[Walk through metal detector]
+    O{Security issue detected?}
+    P[Resolve security concern]
+    Q[Access platform area]
+    R[/Check platform number/]
+    S{Platform assigned?}
+    T[Wait for platform announcement]
+    U[/Listen to audio announcements/]
+    V[Move to assigned platform]
+    W[Find seating area]
+    X{Seats available?}
+    Y[Stand in waiting zone]
+    Z[Sit on available seat]
+    AA[/Monitor train schedule display/]
+    AB{Train delayed?}
+    AC[Review updated departure time]
+    AD[(Train Schedule Database)]
+    AE[[Notification Service]]
+    AF[/Receive delay notification/]
+    AG[Purchase snacks or drinks]
+    AH[Use restroom facilities]
+    AI{Boarding announced?}
+    AJ[Queue near boarding point]
+    AK{Correct train arrived?}
+    AL[Verify train number]
+    AM[Board train carriage]
+    AN[Store luggage securely]
+    AO([End Waiting Process])
+    AP([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    D -- Yes --> K
+    E --> F
+    F --> G
+    G --> I
+    I -- Approved --> H
+    H --> J
+    J --> K
+    K --> L
+    L -- Yes --> M
+    L -- No --> Q
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> Q
+    P --> Q
+    Q --> R
+    R --> S
+    S -- No --> T
+    S -- Yes --> V
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X -- No --> Y
+    X -- Yes --> Z
+    Y --> AA
+    Z --> AA
+    AA --> AB
+    AB -- Yes --> AC
+    AB -- No --> AI
+    AC --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AI
+    AI -- Yes --> AJ
+    AI -- No --> AG
+    AG --> AH
+    AH --> AA
+    AJ --> AK
+    AK -- No --> AL
+    AK -- Yes --> AM
+    AL --> AM
+    AM --> AN
+    AN --> AO
+    AO --> AP

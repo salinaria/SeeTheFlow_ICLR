@@ -1,0 +1,117 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Patient Arrives at Clinic])
+End([Session Completed])
+Exit([ ])
+DB[(Electronic Health Record Database)]
+InsuranceDB[(Insurance Verification System)]
+
+Start --> CheckIn
+
+%% Intake and Registration
+subgraph Intake and Registration
+CheckIn[Front desk verifies patient identity]
+Consent[/Collect signed consent forms/]
+InsuranceCheck{Insurance valid?}
+Copay[/Collect copay payment/]
+UpdateEHR[Update patient demographics]
+CreateVisit[[Create Visit Record]]
+EndIntake([ ])
+end
+
+CheckIn --> Consent
+Consent --> InsuranceCheck
+InsuranceCheck -- Yes --> Copay
+InsuranceCheck -- No --> ResolveInsurance
+ResolveInsurance[Assist patient with insurance issue]
+ResolveInsurance --> InsuranceCheck
+Copay --> UpdateEHR
+UpdateEHR --> CreateVisit
+CreateVisit --> EndIntake
+UpdateEHR --> DB
+InsuranceCheck -- Query --> InsuranceDB
+
+%% Clinical Assessment
+subgraph Clinical Assessment
+Escort[Escort patient to treatment room]
+Subjective[/Gather subjective complaints/]
+History[Review medical history in detail]
+PainScale[/Record pain level score/]
+Objective[Perform physical examination]
+RedFlags{Any red flags identified?}
+ReferOut[Refer patient to physician]
+AssessmentNote[[Document assessment findings]]
+Diagnosis[Establish working diagnosis]
+Goals[Define functional goals with patient]
+EndAssess([ ])
+end
+
+EndIntake --> Escort
+Escort --> Subjective
+Subjective --> History
+History --> PainScale
+PainScale --> Objective
+Objective --> RedFlags
+RedFlags -- Yes --> ReferOut
+RedFlags -- No --> Diagnosis
+ReferOut --> DB
+Diagnosis --> Goals
+Goals --> AssessmentNote
+AssessmentNote --> DB
+AssessmentNote --> EndAssess
+
+%% Treatment Planning and Intervention
+subgraph Treatment and Intervention
+Plan[[Develop treatment plan]]
+ApprovePlan{Patient agrees with plan?}
+ModifyPlan[Adjust plan based on feedback]
+WarmUp[Guide patient through warm up exercises]
+ManualTherapy[Provide manual therapy techniques]
+Modalities[Apply therapeutic modalities]
+TherEx[Supervise therapeutic exercises]
+Tolerance{Patient tolerating treatment?}
+AdjustIntensity[Modify intensity or technique]
+Education[/Educate patient on condition and posture/]
+HEP[/Provide home exercise program instructions/]
+ProgressNote[[Document treatment response]]
+EndTreat([ ])
+end
+
+EndAssess --> Plan
+Plan --> ApprovePlan
+ApprovePlan -- No --> ModifyPlan
+ModifyPlan --> ApprovePlan
+ApprovePlan -- Yes --> WarmUp
+WarmUp --> ManualTherapy
+ManualTherapy --> Modalities
+Modalities --> TherEx
+TherEx --> Tolerance
+Tolerance -- No --> AdjustIntensity
+AdjustIntensity --> TherEx
+Tolerance -- Yes --> Education
+Education --> HEP
+HEP --> ProgressNote
+ProgressNote --> DB
+ProgressNote --> EndTreat
+
+%% Checkout and Follow Up
+subgraph Checkout and Follow Up
+Reassess[/Reassess pain and functional status/]
+Schedule[/Schedule next appointment/]
+Billing[Process billing codes]
+SubmitClaim[[Submit insurance claim]]
+ProvideReceipt[/Provide visit summary and receipt/]
+EndCheckout([ ])
+end
+
+EndTreat --> Reassess
+Reassess --> Schedule
+Schedule --> Billing
+Billing --> SubmitClaim
+SubmitClaim -- Electronic submission --> InsuranceDB
+SubmitClaim --> ProvideReceipt
+ProvideReceipt --> EndCheckout
+
+EndCheckout --> End
+End --> Exit

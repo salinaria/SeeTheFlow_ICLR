@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Lecture Day Begins])
+End([Lecture Concludes])
+Transition([ ])
+ArchiveDB[(Lecture Archive Database)]
+LMS[(Learning Management System)]
+FeedbackDB[(Feedback Repository)])
+
+Start --> Transition
+Transition --> PrepCheck{Instructor prepared?}
+PrepCheck -- No --> LastMinutePrep[Review slides and notes quickly]
+LastMinutePrep --> MaterialLoad[/Load presentation materials/]
+PrepCheck -- Yes --> MaterialLoad
+MaterialLoad --> LMS
+LMS --> RoomArrival[Arrive at classroom early]
+RoomArrival --> TechSetup[Set up projector and audio]
+TechSetup --> TechOK{Technology working?}
+TechOK -- No --> TechFix[Resolve technical issues]
+TechFix --> TechSetup
+TechOK -- Yes --> GreetStudents[Welcome students as they arrive]
+
+subgraph PreLecturePreparation
+SyllabusReview[Review syllabus objectives]
+ContentAlign[Align slides with objectives]
+HandoutPrep[Prepare handouts]
+AttendanceSheet[Print attendance sheet]
+RoomLayout[Arrange seating layout]
+EquipmentCheck[[Run equipment diagnostic]]
+SyllabusReview --> ContentAlign
+ContentAlign --> HandoutPrep
+HandoutPrep --> AttendanceSheet
+AttendanceSheet --> RoomLayout
+RoomLayout --> EquipmentCheck
+end
+
+MaterialLoad --> SyllabusReview
+EquipmentCheck --> GreetStudents
+
+subgraph LectureDelivery
+IntroStatement[Provide engaging introduction]
+LearningGoals[/Display learning outcomes/]
+IceBreaker[Conduct short icebreaker]
+AgendaOverview[Outline session agenda]
+ConceptExplain[Explain key concepts clearly]
+VisualAid[Show diagrams and examples]
+QuestionPrompt[Ask thought provoking questions]
+StudentRespond[/Collect student responses/]
+ClarifyDoubt[Clarify misunderstandings]
+MiniActivity[Facilitate short activity]
+MonitorEngagement[Observe student engagement]
+EngagementCheck{Are students engaged?}
+EnergyBoost[Introduce quick energizer]
+TimeCheck{On schedule?}
+AdjustPace[Adjust pacing of lecture]
+KeySummary[Summarize key points]
+end
+
+GreetStudents --> IntroStatement
+IntroStatement --> LearningGoals
+LearningGoals --> IceBreaker
+IceBreaker --> AgendaOverview
+AgendaOverview --> ConceptExplain
+ConceptExplain --> VisualAid
+VisualAid --> QuestionPrompt
+QuestionPrompt --> StudentRespond
+StudentRespond --> ClarifyDoubt
+ClarifyDoubt --> MiniActivity
+MiniActivity --> MonitorEngagement
+MonitorEngagement --> EngagementCheck
+EngagementCheck -- No --> EnergyBoost
+EnergyBoost --> ConceptExplain
+EngagementCheck -- Yes --> TimeCheck
+TimeCheck -- Behind --> AdjustPace
+AdjustPace --> KeySummary
+TimeCheck -- On track --> KeySummary
+
+subgraph AssessmentAndClosure
+KnowledgeCheck[[Run formative quiz]]
+CollectAnswers[/Gather quiz submissions/]
+EvaluateUnderstanding{Majority understood?}
+ReExplainTopic[Revisit difficult topic]
+AssignHomework[Assign follow up tasks]
+HomeworkUpload[/Upload assignment to LMS/]
+FeedbackRequest[Request student feedback]
+FeedbackForm[/Distribute feedback form/]
+ThankStudents[Thank students for participation]
+end
+
+KeySummary --> KnowledgeCheck
+KnowledgeCheck --> CollectAnswers
+CollectAnswers --> EvaluateUnderstanding
+EvaluateUnderstanding -- No --> ReExplainTopic
+ReExplainTopic --> KeySummary
+EvaluateUnderstanding -- Yes --> AssignHomework
+AssignHomework --> HomeworkUpload
+HomeworkUpload --> LMS
+LMS --> FeedbackRequest
+FeedbackRequest --> FeedbackForm
+FeedbackForm --> FeedbackDB
+FeedbackDB --> ThankStudents
+ThankStudents --> ArchiveLecture[Store lecture materials]
+ArchiveLecture --> ArchiveDB
+ArchiveDB --> End

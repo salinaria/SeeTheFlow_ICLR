@@ -1,0 +1,57 @@
+flowchart TD
+    A([Start commute])
+    B[Leave home and walk to station]
+    C[/Check subway schedule on mobile app/]
+    D{Train arriving soon?}
+    E[Adjust pace toward station]
+    F[Wait briefly outside entrance]
+    G([ ])
+    H[Enter station through main gate]
+    I[/Tap transit card at turnstile/]
+    J{Card valid?}
+    K[Recharge transit card]
+    L[(Payment System)]
+    M[[Validate Fare]]
+    N[Proceed to correct platform]
+    O{Correct direction?}
+    P[Change platform using stairs]
+    Q[Stand behind safety line]
+    R{Train arrives?}
+    S[Board train and find space]
+    T[Ride to destination station]
+    U[/Listen for stop announcement/]
+    V{Destination reached?}
+    W[Exit train and follow signs]
+    X[/Tap card at exit gate/]
+    Y([Arrive at destination])
+    Z([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> H
+    F --> H
+    H --> I
+    I --> M
+    M -- Valid --> J
+    J -- No --> K
+    K --> L
+    L -- Payment confirmed --> I
+    J -- Yes --> N
+    N --> O
+    O -- No --> P
+    O -- Yes --> Q
+    P --> Q
+    Q --> R
+    R -- Yes --> S
+    R -- No --> Q
+    S --> T
+    T --> U
+    U --> V
+    V -- Yes --> W
+    V -- No --> T
+    W --> X
+    X --> Y
+    Y --> Z

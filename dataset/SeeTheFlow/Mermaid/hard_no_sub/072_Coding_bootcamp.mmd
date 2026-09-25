@@ -1,0 +1,98 @@
+flowchart TD
+    Start([Bootcamp Journey Begins])
+    Inquiry[/Prospective student submits inquiry form/]
+    WebsiteVisit[Explore program curriculum and outcomes]
+    InfoSession[[Attend live information session]]
+    Transition1([ ])
+    ApplyDecision{Ready to apply?}
+    ApplicationForm[Complete online application]
+    SubmitDocs[/Upload resume and background documents/]
+    AppDB[(Application Database)]
+    ReviewApp[Admissions team reviews submission]
+    InterviewDecision{Interview required?}
+    ScheduleInterview[Arrange technical interview]
+    ConductInterview[[Run coding and culture interview]]
+    AdmissionDecision{Accepted into program?}
+    OfferSent[/Send admission offer letter/]
+    EnrollmentDecision{Offer accepted?}
+    TuitionPayment[/Process tuition payment/]
+    PaymentGateway[(Payment System)]
+    EnrollmentDB[(Student Records)]
+    PreworkAccess[Grant access to prework materials]
+    LMS[(Learning Management System)]
+    OrientationSession[[Host onboarding and orientation]]
+    Transition2([ ])
+    BootcampStart([Cohort Kickoff])
+    Module1[HTML CSS fundamentals]
+    Module2[JavaScript programming]
+    Module3[Backend development with APIs]
+    ProjectSprint[[Team project sprint]]
+    MentorSupport[Provide ongoing mentor guidance]
+    CodeReview[Conduct structured code reviews]
+    MidAssessment[/Evaluate mid program assessment/]
+    PassDecision{Assessment passed?}
+    RemedialPlan[Assign personalized improvement plan]
+    CareerPrep[[Deliver career readiness workshops]]
+    PortfolioBuild[Develop professional portfolio]
+    MockInterviews[Run technical mock interviews]
+    InternshipDecision{Eligible for internship?}
+    InternshipPlacement[Coordinate internship placement]
+    JobSearch[Launch structured job search]
+    EmployerOutreach[/Connect with hiring partners/]
+    HiringDecision{Job offer secured?}
+    JobOffer[/Receive employment offer/]
+    Graduation([Graduate from bootcamp])
+    AlumniNetwork[(Alumni Community Platform)]
+    End([Career Transition Complete])
+
+    Start --> Inquiry
+    Inquiry -- Submitted --> WebsiteVisit
+    WebsiteVisit --> InfoSession
+    InfoSession --> Transition1
+    Transition1 --> ApplyDecision
+    ApplyDecision -- Yes --> ApplicationForm
+    ApplyDecision -- No --> WebsiteVisit
+    ApplicationForm --> SubmitDocs
+    SubmitDocs -- Stored --> AppDB
+    AppDB --> ReviewApp
+    ReviewApp --> InterviewDecision
+    InterviewDecision -- Yes --> ScheduleInterview
+    InterviewDecision -- No --> AdmissionDecision
+    ScheduleInterview --> ConductInterview
+    ConductInterview --> AdmissionDecision
+    AdmissionDecision -- Accepted --> OfferSent
+    AdmissionDecision -- Rejected --> End
+    OfferSent --> EnrollmentDecision
+    EnrollmentDecision -- Accepted --> TuitionPayment
+    EnrollmentDecision -- Declined --> End
+    TuitionPayment --> PaymentGateway
+    PaymentGateway -- Confirmed --> EnrollmentDB
+    EnrollmentDB --> PreworkAccess
+    PreworkAccess -- Credentials issued --> LMS
+    LMS --> OrientationSession
+    OrientationSession --> Transition2
+    Transition2 --> BootcampStart
+    BootcampStart --> Module1
+    Module1 --> Module2
+    Module2 --> Module3
+    Module3 --> ProjectSprint
+    ProjectSprint --> MentorSupport
+    MentorSupport --> CodeReview
+    CodeReview --> MidAssessment
+    MidAssessment --> PassDecision
+    PassDecision -- Yes --> CareerPrep
+    PassDecision -- No --> RemedialPlan
+    RemedialPlan --> Module2
+    CareerPrep --> PortfolioBuild
+    PortfolioBuild --> MockInterviews
+    MockInterviews --> InternshipDecision
+    InternshipDecision -- Yes --> InternshipPlacement
+    InternshipDecision -- No --> JobSearch
+    InternshipPlacement --> JobSearch
+    JobSearch --> EmployerOutreach
+    EmployerOutreach --> HiringDecision
+    HiringDecision -- Yes --> JobOffer
+    HiringDecision -- No --> JobSearch
+    JobOffer --> Graduation
+    Graduation --> AlumniNetwork
+    AlumniNetwork --> End

@@ -1,0 +1,33 @@
+flowchart TD
+    A(["Monitor for Symptoms"]) --> B[/"Analyze Input Factors"/]
+    B --> C["Increase Risk Factor Score"]
+    C --> D{"Ingest Data on Individual's Factors"}
+    D -->|No| E["Identify Symptoms"]
+    D -->|Yes| F{"Calculate Total Risk Factor Score"}
+    E --> F
+    F -->|No| G["Sedentary Job?"]
+    F -->|Yes| H{"Male in 20s/30s?"}
+    G --> H
+    H -->|No| I["Sedentary Job?"]
+    H -->|Yes| J{"Lot of Body Hair?"}
+    I --> J
+    J -->|No| K["Sedentary Job?"]
+    J -->|Yes| L{"Family History?"}
+    K --> L
+    L -->|No| M["Sedentary Job?"]
+    L -->|Yes| N{"End"}
+    M --> N
+    N -->|No| O["Sedentary Job?"]
+    N -->|Yes| P{"Deep Natal Cleft?"}
+    O --> P
+    P -->|No| Q["Sedentary Job?"]
+    P -->|Yes| R[/"Infected Cyst?"/]
+    Q --> R
+    R --> S["Start"]
+    S --> T{"Symptoms Present?"}
+    T -->|No| U[/"Overweight or Obese?"/]
+    T -->|Yes| S
+    U --> V{"Proceed to Risk Factor Assessment"}
+    V -->|No| W["Recent Local Trauma?"]
+    V -->|Yes| S
+    W --> X(["Advise Seeking Medical Attention"])

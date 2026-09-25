@@ -1,0 +1,126 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Passenger arrives at departure airport])
+End([Passenger seated on aircraft])
+AirlineDB[(Airline Reservation Database)]
+SecurityDB[(Government Security Database)]
+FlightOpen([Boarding process initiated])
+GateClosed([Gate closed])
+Buffer([ ])
+
+Start --> A1
+FlightOpen --> C1
+C12 --> AirlineDB
+B9 --> SecurityDB
+C15 --> GateClosed
+GateClosed --> End
+End --> Buffer
+
+subgraph Pre-Airport Preparation
+A1[Enter terminal building]
+A2[/Display flight information screen/]
+A3{Is check-in completed online?}
+A4[Proceed to self-service kiosk]
+A5[Approach staffed check-in counter]
+A6[[Verify travel documents]] 
+A7[/Issue boarding pass/]
+A8{Any checked baggage?}
+A9[Attach baggage tags]
+A10[Drop baggage at conveyor belt]
+A11[Proceed to security checkpoint]
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A8
+A3 -- No --> A4
+A4 --> A6
+A5 --> A6
+A6 -- Verified --> A7
+A7 --> A8
+A8 -- Yes --> A9
+A8 -- No --> A11
+A9 --> A10
+A10 --> A11
+end
+
+subgraph Security and Immigration
+B1[Join security queue]
+B2[/Present boarding pass and ID/]
+B3{Documents valid?}
+B4[Resolve document issue at service desk]
+B5[Place items in screening bins]
+B6[Walk through body scanner]
+B7{Alarm triggered?}
+B8[Conduct secondary screening]
+B9[[Run security watchlist check]]
+B10{Cleared by security?}
+B11[Collect belongings]
+B12[Enter departure lounge]
+B13{International flight?}
+B14[Proceed to passport control]
+B15[[Immigration verification]]
+B16{Immigration cleared?}
+B17[Resolve immigration hold]
+
+A11 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B9
+B8 --> B9
+B9 --> B10
+B10 -- No --> B4
+B10 -- Yes --> B11
+B11 --> B12
+B12 --> B13
+B13 -- Yes --> B14
+B13 -- No --> C1
+B14 --> B15
+B15 --> B16
+B16 -- No --> B17
+B16 -- Yes --> C1
+end
+
+subgraph Gate and Boarding
+C1[Locate assigned gate]
+C2[/Monitor boarding announcements/]
+C3{Gate changed?}
+C4[Walk to new gate location]
+C5[Wait in seating area]
+C6{Boarding group called?}
+C7[Queue at boarding lane]
+C8[/Scan boarding pass/]
+C9{Scan successful?}
+C10[Resolve boarding pass error]
+C11[[Validate passenger manifest]]
+C12[Update passenger status]
+C13[Walk through jet bridge]
+C14[Find assigned seat]
+C15[Secure carry-on luggage]
+C16[Fasten seatbelt and prepare for departure]
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C5
+C5 --> C6
+C6 -- No --> C5
+C6 -- Yes --> C7
+C7 --> C8
+C8 --> C9
+C9 -- No --> C10
+C9 -- Yes --> C11
+C10 --> C11
+C11 --> C12
+C12 -- Confirmed --> C13
+C13 --> C14
+C14 --> C15
+C15 --> C16
+C16 --> End
+end

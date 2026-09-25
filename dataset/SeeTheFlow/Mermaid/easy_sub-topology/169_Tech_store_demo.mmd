@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+CRM[(CRM)]
+InventoryDB[(InventoryDB)]
+
+Start --> WelcomeDesk
+
+subgraph Customer_Engagement_Phase
+WelcomeDesk[WelcomeDesk]
+CustomerProfile[/CustomerProfile/]
+CheckExisting{CheckExisting}
+RetrieveData[[RetrieveData]]
+CreateProfile[CreateProfile]
+WelcomeDesk --> CustomerProfile
+CustomerProfile --> CheckExisting
+CheckExisting -- Yes --> RetrieveData
+CheckExisting -- No --> CreateProfile
+RetrieveData --> NeedsAnalysis
+CreateProfile --> NeedsAnalysis
+NeedsAnalysis[NeedsAnalysis]
+end
+
+subgraph Product_Demonstration_Phase
+SelectProduct[SelectProduct]
+CheckStock{CheckStock}
+StockCheck[[StockCheck]]
+OfferAlternative[OfferAlternative]
+DemoSetup[DemoSetup]
+LiveDemo[LiveDemo]
+CustomerQuestions[/CustomerQuestions/]
+SelectProduct --> CheckStock
+CheckStock -- Verify --> StockCheck
+StockCheck -- Available --> DemoSetup
+StockCheck -- Unavailable --> OfferAlternative
+OfferAlternative --> SelectProduct
+DemoSetup --> LiveDemo
+LiveDemo --> CustomerQuestions
+end
+
+subgraph Closing_and_Followup
+InterestDecision{InterestDecision}
+CreateQuote[[CreateQuote]]
+ProcessOrder[ProcessOrder]
+ScheduleFollowUp[ScheduleFollowUp]
+Feedback[/Feedback/]
+InterestDecision -- Yes --> CreateQuote
+CreateQuote --> ProcessOrder
+InterestDecision -- No --> ScheduleFollowUp
+ProcessOrder --> Feedback
+ScheduleFollowUp --> Feedback
+end
+
+NeedsAnalysis --> SelectProduct
+CustomerQuestions --> InterestDecision
+ProcessOrder -- Update --> CRM
+CreateProfile -- Save --> CRM
+StockCheck -- Update --> InventoryDB
+Feedback --> End
+End --> Exit

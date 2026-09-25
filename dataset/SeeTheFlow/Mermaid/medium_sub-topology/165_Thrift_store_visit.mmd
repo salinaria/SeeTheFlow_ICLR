@@ -1,0 +1,99 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+InventoryDB[(InventoryDB)]
+LoyaltyDB[(LoyaltyDB)]
+
+Start --> PlanTrip
+PlanTrip[PlanTrip]
+PlanTrip --> TravelStore
+TravelStore[TravelStore]
+TravelStore --> EnterStore
+EnterStore([EnterStore])
+
+EnterStore --> BrowseStart
+
+subgraph Browsing Phase
+BrowseStart[BrowseStart]
+GetCart[/GetCart/]
+BrowseStart --> GetCart
+GetCart --> SectionDecision
+SectionDecision{SectionDecision}
+SectionDecision -- Yes --> GoToSection
+SectionDecision -- No --> ExploreRandom
+GoToSection[GoToSection]
+ExploreRandom[ExploreRandom]
+GoToSection --> InspectItem
+ExploreRandom --> InspectItem
+InspectItem[InspectItem]
+InspectItem --> CheckFit
+CheckFit{CheckFit}
+CheckFit -- Yes --> FittingRoom
+CheckFit -- No --> EvaluatePrice
+FittingRoom[[FittingRoom]]
+FittingRoom --> EvaluatePrice
+EvaluatePrice{EvaluatePrice}
+EvaluatePrice -- Yes --> AddToCart
+EvaluatePrice -- No --> ReturnItem
+AddToCart[AddToCart]
+ReturnItem[ReturnItem]
+AddToCart --> ContinueBrowse
+ReturnItem --> ContinueBrowse
+ContinueBrowse{ContinueBrowse}
+ContinueBrowse -- Yes --> SectionDecision
+ContinueBrowse -- No --> ProceedCheckout
+end
+
+ProceedCheckout --> CheckoutStart
+
+subgraph Checkout Process
+CheckoutStart[CheckoutStart]
+QueueDecision{QueueDecision}
+CheckoutStart --> QueueDecision
+QueueDecision -- Yes --> WaitLine
+QueueDecision -- No --> GreetCashier
+WaitLine[WaitLine]
+WaitLine --> GreetCashier
+GreetCashier[GreetCashier]
+ScanItems[/ScanItems/]
+GreetCashier --> ScanItems
+ScanItems --> UpdateInventory
+UpdateInventory[[UpdateInventory]]
+UpdateInventory --> InventoryDB
+ApplyDiscount{ApplyDiscount}
+ScanItems --> ApplyDiscount
+ApplyDiscount -- Yes --> ApplyLoyalty
+ApplyDiscount -- No --> PaymentStep
+ApplyLoyalty[[ApplyLoyalty]]
+ApplyLoyalty --> LoyaltyDB
+ApplyLoyalty --> PaymentStep
+PaymentStep[/PaymentStep/]
+PaymentStep --> PaymentApproved
+PaymentApproved{PaymentApproved}
+PaymentApproved -- No --> RetryPayment
+PaymentApproved -- Yes --> PrintReceipt
+RetryPayment[RetryPayment]
+RetryPayment --> PaymentStep
+PrintReceipt[/PrintReceipt/]
+PrintReceipt --> BagItems
+BagItems[BagItems]
+BagItems --> CheckoutComplete
+CheckoutComplete([CheckoutComplete])
+end
+
+CheckoutComplete --> ExitStore
+ProceedCheckout -- Ready --> CheckoutStart
+
+subgraph Post Purchase
+ExitStore[ExitStore]
+ExitStore --> ReviewPurchase
+ReviewPurchase[ReviewPurchase]
+ReviewPurchase --> KeepDecision
+KeepDecision{KeepDecision}
+KeepDecision -- Yes --> End
+KeepDecision -- No --> PlanReturn
+PlanReturn[PlanReturn]
+PlanReturn --> End
+end

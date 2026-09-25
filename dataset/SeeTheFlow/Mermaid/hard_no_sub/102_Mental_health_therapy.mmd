@@ -1,0 +1,91 @@
+flowchart TD
+Start([Client seeks mental health support])
+IntakeRequest[/Submit intake request form/]
+ClientRecordDB[(Client Records Database)]
+CheckAvailability[Review therapist availability]
+SlotsAvailable{Slots available?}
+Waitlist[Place client on waitlist]
+ScheduleSession[Schedule initial consultation]
+SendConfirmation[/Send appointment confirmation/]
+InsuranceInfo[/Collect insurance information/]
+VerifyInsurance[[Verify coverage with provider]]
+CoverageValid{Coverage valid?}
+PaymentPlan[Discuss self-pay or payment plan]
+InformedConsent[Provide informed consent documents]
+ConsentSigned{Consent signed?}
+RiskAssessment[Conduct risk assessment for safety]
+CrisisDetected{Immediate risk detected?}
+EmergencyProtocol[[Activate crisis protocol]]
+EmergencyServices[/Contact emergency services/]
+InitialAssessment[Conduct comprehensive biopsychosocial assessment]
+DiagnosisReview[Evaluate symptoms and history]
+TreatmentPlanDraft[Draft individualized treatment plan]
+TreatmentPlanApproval{Client agrees with plan?}
+GoalsDefined[Define measurable therapy goals]
+ModalitySelection[Select therapeutic modality]
+TherapySessions[[Provide ongoing therapy sessions]]
+SessionNotes[/Document session notes/]
+NotesDB[(Clinical Notes Database)]
+ProgressReview[Review progress toward goals]
+ImprovementObserved{Improvement observed?}
+AdjustPlan[Adjust interventions and strategies]
+HomeworkAssignment[Assign therapeutic homework]
+ClientFeedback[/Collect client feedback/]
+AllianceCheck{Therapeutic alliance strong?}
+DropoutRisk{Risk of dropout?}
+RetentionStrategy[Implement engagement strategies]
+TerminationPlanning[Plan for successful termination]
+RelapsePreventionPlan[Develop relapse prevention plan]
+FollowUpSchedule[Schedule follow-up check-in]
+CaseClosure[Close case and archive records]
+End([Therapy process concluded])
+Empty([ ])
+
+Start --> IntakeRequest
+IntakeRequest --> ClientRecordDB
+ClientRecordDB --> CheckAvailability
+CheckAvailability --> SlotsAvailable
+SlotsAvailable -- Yes --> ScheduleSession
+SlotsAvailable -- No --> Waitlist
+Waitlist -- Slot opens --> ScheduleSession
+ScheduleSession --> SendConfirmation
+SendConfirmation --> InsuranceInfo
+InsuranceInfo --> VerifyInsurance
+VerifyInsurance --> CoverageValid
+CoverageValid -- Approved --> InformedConsent
+CoverageValid -- Denied --> PaymentPlan
+PaymentPlan --> InformedConsent
+InformedConsent --> ConsentSigned
+ConsentSigned -- Yes --> RiskAssessment
+ConsentSigned -- No --> Empty
+RiskAssessment --> CrisisDetected
+CrisisDetected -- Yes --> EmergencyProtocol
+CrisisDetected -- No --> InitialAssessment
+EmergencyProtocol --> EmergencyServices
+EmergencyServices --> Empty
+InitialAssessment --> DiagnosisReview
+DiagnosisReview --> TreatmentPlanDraft
+TreatmentPlanDraft --> TreatmentPlanApproval
+TreatmentPlanApproval -- Yes --> GoalsDefined
+TreatmentPlanApproval -- Revise --> TreatmentPlanDraft
+GoalsDefined --> ModalitySelection
+ModalitySelection --> TherapySessions
+TherapySessions --> SessionNotes
+SessionNotes --> NotesDB
+TherapySessions --> HomeworkAssignment
+HomeworkAssignment --> ClientFeedback
+ClientFeedback --> AllianceCheck
+AllianceCheck -- Strong --> ProgressReview
+AllianceCheck -- Weak --> RetentionStrategy
+RetentionStrategy --> ProgressReview
+ProgressReview --> ImprovementObserved
+ImprovementObserved -- Yes --> TerminationPlanning
+ImprovementObserved -- No --> AdjustPlan
+AdjustPlan --> TreatmentPlanDraft
+ProgressReview --> DropoutRisk
+DropoutRisk -- High --> RetentionStrategy
+DropoutRisk -- Low --> TherapySessions
+TerminationPlanning --> RelapsePreventionPlan
+RelapsePreventionPlan --> FollowUpSchedule
+FollowUpSchedule --> CaseClosure
+CaseClosure --> End

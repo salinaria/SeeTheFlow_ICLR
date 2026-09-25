@@ -1,0 +1,115 @@
+flowchart TD
+
+Start([Start])
+AltStart([AltStart])
+End([End])
+InventoryDB[(InventoryDB)]
+InsuranceDB[(InsuranceDB)]
+PaymentGateway[(PaymentGateway)]
+ReceiptArchive[(ReceiptArchive)]
+
+Start --> Arrival
+AltStart --> Arrival
+
+subgraph Entry_and_Triage [Entry_and_Triage]
+Arrival[Arrival]
+QueueCheck{QueueCheck}
+TakeNumber[TakeNumber]
+WaitArea[WaitArea]
+ApproachCounter[ApproachCounter]
+GreetPatient[GreetPatient]
+IdentifyNeed{IdentifyNeed}
+Arrival --> QueueCheck
+QueueCheck -- Yes --> TakeNumber
+QueueCheck -- No --> ApproachCounter
+TakeNumber --> WaitArea
+WaitArea --> ApproachCounter
+ApproachCounter --> GreetPatient
+GreetPatient --> IdentifyNeed
+end
+
+subgraph Prescription_Handling [Prescription_Handling]
+ReceiveRx[/ReceiveRx/]
+CheckLegibility[CheckLegibility]
+ValidRx{ValidRx}
+ClarifyDoctor[ClarifyDoctor]
+RejectRx[RejectRx]
+EnterSystem[EnterSystem]
+CheckInsurance{CheckInsurance}
+CaptureInsurance[/CaptureInsurance/]
+InsuranceVerification[[InsuranceVerification]]
+CoverageApproved{CoverageApproved}
+CashOption[CashOption]
+IdentifyNeed -- Prescription --> ReceiveRx
+ReceiveRx --> CheckLegibility
+CheckLegibility --> ValidRx
+ValidRx -- No --> ClarifyDoctor
+ClarifyDoctor --> RejectRx
+RejectRx --> End
+ValidRx -- Yes --> EnterSystem
+EnterSystem --> CheckInsurance
+CheckInsurance -- Yes --> CaptureInsurance
+CaptureInsurance --> InsuranceVerification
+InsuranceVerification --> InsuranceDB
+InsuranceVerification --> CoverageApproved
+CoverageApproved -- No --> CashOption
+CoverageApproved -- Yes --> PrepareMedication
+CheckInsurance -- No --> CashOption
+CashOption --> PrepareMedication
+end
+
+subgraph OTC_and_Consultation [OTC_and_Consultation]
+DescribeSymptoms[/DescribeSymptoms/]
+AssessCondition[AssessCondition]
+ReferDoctor{ReferDoctor}
+RecommendProduct[RecommendProduct]
+ProvideAdvice[ProvideAdvice]
+IdentifyNeed -- OTC --> DescribeSymptoms
+DescribeSymptoms --> AssessCondition
+AssessCondition --> ReferDoctor
+ReferDoctor -- Yes --> RejectOTC
+ReferDoctor -- No --> RecommendProduct
+RejectOTC[RejectOTC]
+RejectOTC --> End
+RecommendProduct --> ProvideAdvice
+ProvideAdvice --> PrepareMedication
+end
+
+subgraph Fulfillment_and_Payment [Fulfillment_and_Payment]
+PrepareMedication[PrepareMedication]
+StockCheck{StockCheck}
+CheckInventory[[CheckInventory]]
+OutOfStock[OutOfStock]
+OfferAlternative{OfferAlternative}
+SuggestAlternative[SuggestAlternative]
+OrderItem[OrderItem]
+LabelMedication[LabelMedication]
+FinalCheck[FinalCheck]
+CounselPatient[CounselPatient]
+ProcessPayment[/ProcessPayment/]
+PaymentSuccess{PaymentSuccess}
+HandlePaymentError[HandlePaymentError]
+PrintReceipt[PrintReceipt]
+ArchiveReceipt[ArchiveReceipt]
+PrepareMedication --> StockCheck
+StockCheck -- No --> CheckInventory
+CheckInventory --> InventoryDB
+CheckInventory --> OutOfStock
+OutOfStock --> OfferAlternative
+OfferAlternative -- Yes --> SuggestAlternative
+SuggestAlternative --> LabelMedication
+OfferAlternative -- No --> OrderItem
+OrderItem --> End
+StockCheck -- Yes --> LabelMedication
+LabelMedication --> FinalCheck
+FinalCheck --> CounselPatient
+CounselPatient --> ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -- No --> HandlePaymentError
+HandlePaymentError --> ProcessPayment
+PaymentSuccess -- Yes --> PrintReceipt
+PrintReceipt --> ArchiveReceipt
+ArchiveReceipt --> ReceiptArchive
+ArchiveReceipt --> End
+end

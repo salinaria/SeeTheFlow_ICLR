@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Update Triggered])
+End([Update Completed Successfully])
+Abort([Update Aborted])
+LogDB[(Update Logs Database)]
+ConfigDB[(Configuration Repository)]
+ArtifactRepo[(Artifact Repository)]
+NotifyOps[/Send notification to operations/]
+
+Start --> CheckTrigger
+Start --> LogInit
+
+LogInit[Initialize update log entry] --> LogDB
+CheckTrigger{Is update scheduled or manual?}
+CheckTrigger -- Scheduled --> ValidateWindow
+CheckTrigger -- Manual --> ValidateAuth
+
+ValidateAuth[Verify administrator authorization] --> AuthDecision
+AuthDecision{Authorization valid?}
+AuthDecision -- No --> Abort
+AuthDecision -- Yes --> ValidateWindow
+
+ValidateWindow[Confirm maintenance window availability] --> WindowDecision
+WindowDecision{Within approved window?}
+WindowDecision -- No --> Reschedule
+WindowDecision -- Yes --> PreBackup
+
+Reschedule[Reschedule update request] --> NotifyOps
+
+subgraph Pre_Update_Assessment
+PreBackup[Perform full system backup]
+BackupData[/Backup system files and database/]
+VerifyBackup{Backup integrity confirmed?}
+Inventory[Collect system inventory]
+CheckDeps[Check dependency compatibility]
+RiskReview[[Conduct risk assessment]]
+Approval{Change approval granted?}
+end
+
+ValidateWindow --> PreBackup
+PreBackup --> BackupData
+BackupData --> VerifyBackup
+VerifyBackup -- Failed --> Abort
+VerifyBackup -- Success --> Inventory
+Inventory --> CheckDeps
+CheckDeps --> RiskReview
+RiskReview --> Approval
+Approval -- Rejected --> Abort
+Approval -- Approved --> DownloadPkg
+
+subgraph Package_Preparation
+DownloadPkg[Download update package]
+PkgSource[/Retrieve package from repository/]
+ValidateChecksum{Checksum valid?}
+ExtractPkg[Extract update files]
+StageFiles[Stage files to temporary directory]
+end
+
+DownloadPkg --> PkgSource
+PkgSource --> ArtifactRepo
+DownloadPkg --> ValidateChecksum
+ValidateChecksum -- No --> Abort
+ValidateChecksum -- Yes --> ExtractPkg
+ExtractPkg --> StageFiles
+StageFiles --> PreInstallCheck
+
+subgraph Installation_Process
+PreInstallCheck[Run pre-install validation scripts]
+ServiceStop[Stop dependent services]
+InstallCore[[Execute installation script]]
+InstallDecision{Installation successful?}
+Rollback[[Execute rollback procedure]]
+ServiceStart[Restart services]
+PostConfig[Apply post-install configurations]
+end
+
+PreInstallCheck --> ServiceStop
+ServiceStop --> InstallCore
+InstallCore --> InstallDecision
+InstallDecision -- Failure --> Rollback
+Rollback --> Abort
+InstallDecision -- Success --> ServiceStart
+ServiceStart --> PostConfig
+PostConfig --> PostValidation
+
+subgraph Post_Update_Validation
+PostValidation[Run functional validation tests]
+PerfTest[Execute performance benchmarks]
+ValidateResult{Do tests pass?}
+UpdateDocs[Update system documentation]
+CloseChange[Close change record]
+end
+
+PostValidation --> PerfTest
+PerfTest --> ValidateResult
+ValidateResult -- No --> Rollback
+ValidateResult -- Yes --> UpdateDocs
+UpdateDocs --> ConfigDB
+UpdateDocs --> CloseChange
+CloseChange --> NotifyOps
+NotifyOps --> End

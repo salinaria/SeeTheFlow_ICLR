@@ -1,0 +1,65 @@
+flowchart TD
+    A([Customer enters fitting area])
+    B[Browse selected garments]
+    C[/Request fitting room access/]
+    D{Fitting room available?}
+    E[Wait in queue]
+    F[(Queue List)]
+    G[Assign fitting room]
+    H[/Receive room number and tag/]
+    I[Enter fitting room]
+    J[Hang garments properly]
+    K[Try first garment]
+    L{Does the size fit?}
+    M[Check fit and comfort in mirror]
+    N{Style satisfactory?}
+    O[Consider purchasing item]
+    P[Remove garment]
+    Q[Try next garment]
+    R{More items to try?}
+    S[[Request different size or color]]
+    T[/Associate provides new item/]
+    U[(Inventory System)]
+    V[Place unwanted items aside]
+    W[Get dressed in own clothes]
+    X[Leave fitting room]
+    Y[/Return unwanted garments/]
+    Z[(Sales Inventory Database)]
+    AA[Proceed to checkout with selected items]
+    AB([Purchase completed])
+    AC([Exit store])
+    AD([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F --> D
+    D -- Yes --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L -- Yes --> M
+    L -- No --> S
+    S -- Request processed --> T
+    T --> U
+    U -- Stock confirmed --> S
+    M --> N
+    N -- Yes --> O
+    N -- No --> P
+    O --> V
+    P --> Q
+    Q --> R
+    R -- Yes --> K
+    R -- No --> W
+    V --> R
+    W --> X
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AD

@@ -1,0 +1,127 @@
+flowchart TD
+
+%% Global Nodes Outside Subgraphs
+START([Start Vacuuming Process])
+END([Carpet Cleaning Completed])
+TRANSITION1([ ])
+TRANSITION2([ ])
+DB1[(Cleaning Log Database)]
+USER[/User decides carpet needs cleaning/]
+POWER[/Electrical outlet available/]
+
+START --> USER
+USER -- Confirm need --> TRANSITION1
+TRANSITION1 --> POWER
+POWER -- Yes --> PREP1
+POWER -- No power --> END
+
+%% Preparation Phase
+subgraph Preparation Phase
+PREP1[Gather vacuum cleaner]
+PREP2[Inspect power cord condition]
+PREP3{Is cord damaged?}
+PREP4[Replace or repair cord]
+PREP5[Check dust container level]
+PREP6{Container full?}
+PREP7[Empty dust container]
+PREP8[Attach correct floor head]
+PREP9[Adjust height setting]
+PREP10[[Review manufacturer guidelines]]
+PREP11[/Select appropriate suction mode/]
+PREP12[Clear large debris from carpet]
+end
+
+PREP1 --> PREP2
+PREP2 --> PREP3
+PREP3 -- Yes --> PREP4
+PREP3 -- No --> PREP5
+PREP4 --> PREP5
+PREP5 --> PREP6
+PREP6 -- Yes --> PREP7
+PREP6 -- No --> PREP8
+PREP7 --> PREP8
+PREP8 --> PREP9
+PREP9 --> PREP10
+PREP10 --> PREP11
+PREP11 --> PREP12
+PREP12 -- Area prepared --> TRANSITION2
+
+%% Vacuuming Operation Phase
+subgraph Vacuuming Operation
+VAC1[Plug vacuum into outlet]
+VAC2[Power on device]
+VAC3{Device starts properly?}
+VAC4[Inspect for blockage]
+VAC5[Begin vacuuming far corner]
+VAC6[Move in straight overlapping lines]
+VAC7[Maintain steady pace]
+VAC8{High traffic area?}
+VAC9[Apply slow repeated passes]
+VAC10[Edge cleaning along walls]
+VAC11[[Use crevice tool attachment]]
+VAC12[Monitor suction performance]
+VAC13{Suction reduced?}
+VAC14[Pause and check filter]
+VAC15[Clean or replace filter]
+VAC16[Resume cleaning sequence]
+VAC17[/Observe unusual noises/]
+VAC18{Strange sound detected?}
+VAC19[Turn off and inspect brush roll]
+VAC20[Remove tangled hair or debris]
+end
+
+TRANSITION2 --> VAC1
+VAC1 --> VAC2
+VAC2 --> VAC3
+VAC3 -- No --> VAC4
+VAC3 -- Yes --> VAC5
+VAC4 --> VAC5
+VAC5 --> VAC6
+VAC6 --> VAC7
+VAC7 --> VAC8
+VAC8 -- Yes --> VAC9
+VAC8 -- No --> VAC10
+VAC9 --> VAC10
+VAC10 --> VAC11
+VAC11 --> VAC12
+VAC12 --> VAC13
+VAC13 -- Yes --> VAC14
+VAC13 -- No --> VAC17
+VAC14 --> VAC15
+VAC15 --> VAC16
+VAC16 --> VAC17
+VAC17 --> VAC18
+VAC18 -- Yes --> VAC19
+VAC18 -- No --> VAC6
+VAC19 --> VAC20
+VAC20 --> VAC6
+
+%% Post-Cleaning Phase
+subgraph Post-Cleaning and Storage
+POST1[Return to starting point]
+POST2[Turn off vacuum cleaner]
+POST3[Unplug from outlet]
+POST4[Empty dust container thoroughly]
+POST5[Wipe exterior surfaces]
+POST6[Inspect brush roll condition]
+POST7{Brush worn out?}
+POST8[Schedule brush replacement]
+POST9[Wrap cord securely]
+POST10[Store vacuum in dry area]
+POST11[/Record cleaning completion/]
+end
+
+VAC6 -- Area fully covered --> POST1
+POST1 --> POST2
+POST2 --> POST3
+POST3 --> POST4
+POST4 --> POST5
+POST5 --> POST6
+POST6 --> POST7
+POST7 -- Yes --> POST8
+POST7 -- No --> POST9
+POST8 --> POST9
+POST9 --> POST10
+POST10 --> POST11
+POST11 --> DB1
+DB1 -- Log saved --> END

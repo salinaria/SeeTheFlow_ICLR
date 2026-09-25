@@ -1,0 +1,77 @@
+flowchart TD
+A([Stadiums])
+B[/Receive booking inquiry/]
+C[Capture guest details and preferred date]
+D[(Customer database)]
+E{Availability confirmed?}
+F[Offer alternative dates]
+G{Guest accepts alternative?}
+H[Confirm reservation in system]
+I[[Process secure payment]]
+J{Payment successful?}
+K[Send payment failure notification]
+L[/Issue booking confirmation voucher/]
+M[Prepare desert safari checklist]
+N[Assign licensed driver and 4x4 vehicle]
+O[(Fleet database)]
+P{Vehicle inspection passed?}
+Q[Perform vehicle maintenance]
+R[Brief guests on safety guidelines]
+S{Guests acknowledge waiver?}
+T[Arrange pickup from hotel or meeting point]
+U[Travel to desert entry point]
+V[Deflate tires for dune drive]
+W[Conduct dune bashing session]
+X{Any safety incident?}
+Y[[Activate emergency response protocol]]
+Z[Continue adventure activities]
+AA[Serve traditional dinner at camp]
+AB[Host live cultural performances]
+AC[/Collect guest feedback forms/]
+AD[(Feedback repository)]
+AE{Guests request drop off?}
+AF[Return guests to original pickup point]
+AG[Share digital photo gallery link]
+AH([ ])
+AI([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+G -- No --> AH
+G -- Yes --> H
+E -- Yes --> H
+H --> I
+I --> J
+J -- No --> K
+K --> AH
+J -- Yes --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+Q --> P
+P -- Yes --> R
+R --> S
+S -- No --> AH
+S -- Yes --> T
+T --> U
+U --> V
+V --> W
+W --> X
+X -- Yes --> Y
+Y --> Z
+X -- No --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- Yes --> AF
+AE -- No --> AG
+AF --> AG
+AG --> AI

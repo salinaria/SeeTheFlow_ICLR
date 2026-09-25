@@ -1,0 +1,91 @@
+flowchart TD
+
+%% خارج المجموعات
+START([Orientation Triggered])
+END([Onboarding Completed])
+VOID([ ])
+HRDB[(HR Information System)])
+ITDB[(IT Asset Database)]
+SURVEYDB[(Engagement Survey Repository)]
+
+START -->|Offer Accepted| PREP_START
+END --> VOID
+
+%% Phase 1: Pre-Boarding Preparation
+subgraph PreBoarding["Pre-Boarding Preparation"]
+PREP_START[Initiate pre-boarding workflow]
+DOC_REQUEST[/Send document request to new hire/]
+DOC_RECEIVE[/Receive completed documents/]
+DOC_CHECK{Are documents complete?}
+DOC_REMIND[Send reminder for missing items]
+DOC_APPROVE[Validate and approve documents]
+PROFILE_CREATE[Create employee profile]
+HRIS_UPDATE[[Update HRIS record]]
+EQUIP_REQUEST[Request IT equipment]
+ACCOUNT_SETUP[[Provision system accounts]]
+WELCOME_EMAIL[Send welcome email with agenda]
+end
+
+PREP_START --> DOC_REQUEST
+DOC_REQUEST --> DOC_RECEIVE
+DOC_RECEIVE --> DOC_CHECK
+DOC_CHECK -- No --> DOC_REMIND
+DOC_REMIND --> DOC_RECEIVE
+DOC_CHECK -- Yes --> DOC_APPROVE
+DOC_APPROVE --> PROFILE_CREATE
+PROFILE_CREATE --> HRIS_UPDATE
+HRIS_UPDATE -->|Data Stored| HRDB
+DOC_APPROVE --> EQUIP_REQUEST
+EQUIP_REQUEST --> ACCOUNT_SETUP
+ACCOUNT_SETUP -->|Assets Logged| ITDB
+ACCOUNT_SETUP --> WELCOME_EMAIL
+
+%% Phase 2: First Day Activities
+subgraph FirstDay["First Day Orientation"]
+DAY1_START([Employee First Day])
+OFFICE_TOUR[Conduct office tour]
+POLICY_SESSION[Explain company policies and code of conduct]
+SAFETY_BRIEF[Deliver workplace safety briefing]
+TEAM_INTRO[Introduce team members]
+WORKSTATION_SETUP[Set up workstation and tools]
+ACCESS_TEST{System access working?}
+IT_FIX[Resolve access issues]
+AGENDA_REVIEW[Review role expectations and objectives]
+end
+
+WELCOME_EMAIL --> DAY1_START
+DAY1_START --> OFFICE_TOUR
+OFFICE_TOUR --> POLICY_SESSION
+POLICY_SESSION --> SAFETY_BRIEF
+SAFETY_BRIEF --> TEAM_INTRO
+TEAM_INTRO --> WORKSTATION_SETUP
+WORKSTATION_SETUP --> ACCESS_TEST
+ACCESS_TEST -- No --> IT_FIX
+IT_FIX --> ACCESS_TEST
+ACCESS_TEST -- Yes --> AGENDA_REVIEW
+
+%% Phase 3: Training and Integration
+subgraph Integration["Training and Integration"]
+TRAIN_PLAN[Assign mandatory training modules]
+LMS_ASSIGN[[Enroll in LMS courses]]
+TRAIN_COMPLETE{All training completed?}
+TRAIN_REMIND[Send training reminder]
+MENTOR_ASSIGN[Assign mentor]
+CHECKIN_MEET[Schedule 30-day check-in]
+FEEDBACK_FORM[/Collect onboarding feedback/]
+SURVEY_STORE[[Store survey results]]
+PERFORMANCE_GOALS[Document initial performance goals]
+end
+
+AGENDA_REVIEW --> TRAIN_PLAN
+TRAIN_PLAN --> LMS_ASSIGN
+LMS_ASSIGN --> TRAIN_COMPLETE
+TRAIN_COMPLETE -- No --> TRAIN_REMIND
+TRAIN_REMIND --> TRAIN_COMPLETE
+TRAIN_COMPLETE -- Yes --> MENTOR_ASSIGN
+MENTOR_ASSIGN --> CHECKIN_MEET
+CHECKIN_MEET --> PERFORMANCE_GOALS
+PERFORMANCE_GOALS --> FEEDBACK_FORM
+FEEDBACK_FORM --> SURVEY_STORE
+SURVEY_STORE -->|Data Saved| SURVEYDB
+SURVEY_STORE --> END

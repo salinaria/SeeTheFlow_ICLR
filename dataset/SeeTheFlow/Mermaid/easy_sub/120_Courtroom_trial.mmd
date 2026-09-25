@@ -1,0 +1,60 @@
+flowchart TD
+
+    Start([Court session begins])
+    End([Verdict finalized and court adjourned])
+    Archive[(Case Records Database)]
+    PublicRecord[/Publish verdict to public record/]
+    EmptyEnd([ ])
+
+    Start --> ClerkCall
+    ClerkCall -- Case confirmed --> JudgeEntry
+    JudgeEntry --> ChargesRead
+    ChargesRead -- Defendant responds --> PleaDecision
+    PleaDecision -- Guilty --> Sentencing
+    PleaDecision -- Not guilty --> TrialProceed
+    PleaDecision -- Plea bargain --> PleaReview
+    PleaReview -- Approved --> Sentencing
+    PleaReview -- Rejected --> TrialProceed
+
+    subgraph Pre-Trial Procedures
+        ClerkCall[Clerk calls the court to order]
+        JudgeEntry[Judge enters and opens proceedings]
+        ChargesRead[/Read formal charges aloud/]
+        PleaDecision{How does the defendant plead?}
+        PleaReview[[Review plea agreement]]
+    end
+
+    subgraph Trial Proceedings
+        TrialProceed[Begin evidentiary phase]
+        ProsecutionCase[Prosecution presents evidence and witnesses]
+        DefenseCase[Defense presents evidence and witnesses]
+        CrossExam[[Conduct cross-examination]]
+        Objection{Is there a legal objection?}
+        JudgeRuling[Judge rules on objection]
+    end
+
+    subgraph Deliberation and Verdict
+        ClosingArgs[Attorneys deliver closing arguments]
+        JuryCharge[Judge instructs the jury]
+        JuryDeliberation[[Jury deliberates privately]]
+        Verdict{Is the defendant guilty?}
+        Sentencing[Judge determines appropriate sentence]
+    end
+
+    TrialProceed --> ProsecutionCase
+    ProsecutionCase --> CrossExam
+    CrossExam --> DefenseCase
+    DefenseCase --> Objection
+    Objection -- Yes --> JudgeRuling
+    JudgeRuling -- Sustained or Overruled --> DefenseCase
+    Objection -- No --> ClosingArgs
+    DefenseCase --> ClosingArgs
+    ClosingArgs --> JuryCharge
+    JuryCharge --> JuryDeliberation
+    JuryDeliberation --> Verdict
+    Verdict -- Guilty --> Sentencing
+    Verdict -- Not Guilty --> End
+    Sentencing --> PublicRecord
+    PublicRecord --> Archive
+    Archive --> End
+    End --> EmptyEnd

@@ -1,0 +1,133 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Labor Begins])
+B{Is this a scheduled induction or cesarean?}
+C[/Mother arrives at hospital or birth center/]
+D[(Electronic Medical Record)]
+E([Healthy Mother and Baby])
+F([Transfer to Higher Care])
+G([ ])
+
+A --> B
+B -- Scheduled --> H
+B -- Spontaneous labor --> C
+C --> D
+H --> C
+E --> G
+
+%% Admission and Initial Assessment
+subgraph Admission and Initial Assessment
+H[Pre-admission preparation]
+I[Register patient and confirm identity]
+J[/Collect medical history and birth plan/]
+K[Baseline vital signs]
+L[Assess contraction pattern]
+M[Assess fetal heart rate]
+N{Any high risk conditions identified?}
+O[[Notify obstetric provider]]
+P[Establish IV access]
+Q[/Obtain consent forms/]
+R[(Labor and Delivery Log Database)]
+end
+
+C --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> P
+P --> Q
+Q --> R
+R --> D
+
+%% First Stage of Labor
+subgraph First Stage Labor Management
+S[Monitor labor progression]
+T{Cervical dilation adequate?}
+U[Provide pain management]
+V[/Administer epidural if requested/]
+W[Encourage mobility and positioning]
+X[Continuous fetal monitoring]
+Y{Signs of fetal distress?}
+Z[[Initiate intrauterine resuscitation]]
+AA{Labor progressing normally?}
+AB[Augment labor with oxytocin]
+AC[Prepare for possible cesarean]
+end
+
+P --> S
+S --> T
+T -- No --> AB
+T -- Yes --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> AA
+Z --> AA
+AA -- No --> AC
+AA -- Yes --> AD
+
+%% Second Stage and Delivery
+subgraph Second Stage and Birth
+AD[Full cervical dilation]
+AE[Encourage pushing efforts]
+AF{Effective pushing?}
+AG[Provide coaching and support]
+AH[Consider assisted delivery]
+AI[[Vacuum or forceps procedure]]
+AJ{Assisted delivery successful?}
+AK[Prepare operating room]
+AL[Perform cesarean section]
+AM([Baby Delivered])
+end
+
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AM
+AJ -- No --> AK
+AK --> AL
+AL --> AM
+AC -- Escalation --> AK
+
+%% Third Stage and Immediate Postpartum
+subgraph Third Stage and Immediate Postpartum Care
+AN[Deliver placenta]
+AO{Placenta delivered intact?}
+AP[Manage retained placenta]
+AQ[Assess postpartum bleeding]
+AR{Postpartum hemorrhage?}
+AS[[Activate hemorrhage protocol]]
+AT[Administer uterotonics]
+AU[/Initiate skin to skin contact/]
+AV[Newborn assessment]
+AW[(Newborn Record Database)]
+AX[Stabilize mother and infant]
+end
+
+AM --> AN
+AN --> AO
+AO -- No --> AP
+AO -- Yes --> AQ
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AT
+AS --> AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW --> D
+AV --> AX
+AX -- Stable --> E
+AR -- Severe bleeding --> F
+Y -- Persistent distress --> F

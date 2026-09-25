@@ -1,0 +1,70 @@
+flowchart TD
+    Start([Start])
+    ReceiveSummons[ReceiveSummons]
+    SummonsData[/SummonsData/]
+    CheckEligibility[CheckEligibility]
+    Eligible?{Eligible to serve?}
+    RequestDeferral[RequestDeferral]
+    DeferralDecision{DeferralDecision}
+    UpdateDB[(UpdateDB)]
+    ConfirmAttendance[ConfirmAttendance]
+    ReminderNotice[/ReminderNotice/]
+    ArriveCourthouse[ArriveCourthouse]
+    SecurityScreening[SecurityScreening]
+    CheckInDesk[CheckInDesk]
+    JurorDB[(JurorDB)]
+    OrientationSession[[OrientationSession]]
+    ProvideOath[ProvideOath]
+    VoirDire[VoirDire]
+    Selected?{Selected for trial panel?}
+    PanelAssignment[PanelAssignment]
+    Dismissed[Dismissed]
+    CourtroomAssignment[CourtroomAssignment]
+    TrialProceedings[[TrialProceedings]]
+    PresentEvidence[PresentEvidence]
+    Deliberation[Deliberation]
+    VerdictReached?{Verdict reached?}
+    AnnounceVerdict[AnnounceVerdict]
+    PostTrialSurvey[/PostTrialSurvey/]
+    PaymentProcessing[PaymentProcessing]
+    IssuePayment[/IssuePayment/]
+    EndService([EndService])
+    ExcusalApproved[ExcusalApproved]
+    RescheduleDate[RescheduleDate]
+    Idle([Idle])
+
+    Start -- Summons issued --> ReceiveSummons
+    ReceiveSummons --> SummonsData
+    SummonsData -- Recorded --> UpdateDB
+    ReceiveSummons --> CheckEligibility
+    CheckEligibility -- Eligible --> ConfirmAttendance
+    CheckEligibility -- Not eligible --> RequestDeferral
+    RequestDeferral --> DeferralDecision
+    DeferralDecision -- Approved --> ExcusalApproved
+    DeferralDecision -- Denied --> ConfirmAttendance
+    ExcusalApproved --> RescheduleDate
+    RescheduleDate -- New date set --> UpdateDB
+    ConfirmAttendance --> ReminderNotice
+    ReminderNotice -- Sent --> ArriveCourthouse
+    ArriveCourthouse --> SecurityScreening
+    SecurityScreening -- Cleared --> CheckInDesk
+    CheckInDesk --> JurorDB
+    JurorDB -- Verified --> OrientationSession
+    OrientationSession --> ProvideOath
+    ProvideOath --> VoirDire
+    VoirDire -- Questioned --> Selected?
+    Selected? -- Yes --> PanelAssignment
+    Selected? -- No --> Dismissed
+    Dismissed --> PaymentProcessing
+    PanelAssignment --> CourtroomAssignment
+    CourtroomAssignment -- Assigned --> TrialProceedings
+    TrialProceedings --> PresentEvidence
+    PresentEvidence --> Deliberation
+    Deliberation --> VerdictReached?
+    VerdictReached? -- Yes --> AnnounceVerdict
+    VerdictReached? -- No --> Deliberation
+    AnnounceVerdict --> PostTrialSurvey
+    PostTrialSurvey --> PaymentProcessing
+    PaymentProcessing --> IssuePayment
+    IssuePayment -- Completed --> EndService
+    EndService -- Archived --> Idle

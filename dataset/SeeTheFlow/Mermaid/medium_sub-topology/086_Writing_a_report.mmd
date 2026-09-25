@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+TemplateDB[(TemplateDB)]
+FeedbackDB[(FeedbackDB)]
+Trigger([Trigger])
+
+Start --> Trigger
+Trigger -->|e| A1
+End --> Archive
+FeedbackDB -->|e| A6
+
+subgraph Planning Phase
+A1[A1]
+A2[A2]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+A7[[A7]]
+A8[/A8/]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A3
+A4 -- Yes --> A6
+A6 --> A7
+A7 -->|e| A8
+
+subgraph Research Phase
+B1[/B1/]
+B2[(B2)]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[B6]
+B7[[B7]]
+end
+
+A8 --> B1
+B1 --> B2
+B2 -->|e| B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B1
+B4 -- Yes --> B6
+B6 --> B7
+
+subgraph Drafting Phase
+C1[C1]
+C2[C2]
+C3[C3]
+C4[/C4/]
+C5{C5}
+C6[C6]
+C7[[C7]]
+C8[/C8/]
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- No --> C6
+C6 --> C2
+C5 -- Yes --> C7
+TemplateDB -->|e| C8
+C8 --> C7
+
+subgraph Review and Finalization
+D1[D1]
+D2[/D2/]
+D3{D3}
+D4[D4]
+D5[D5]
+D6[D6]
+D7{D7}
+D8[[D8]]
+end
+
+C7 --> D1
+D1 --> D2
+D2 --> FeedbackDB
+D2 --> D3
+D3 -- Yes --> D4
+D4 --> C2
+D3 -- No --> D5
+D5 --> D6
+D6 --> D7
+D7 -- No --> D4
+D7 -- Yes --> D8
+D8 -->|e| End

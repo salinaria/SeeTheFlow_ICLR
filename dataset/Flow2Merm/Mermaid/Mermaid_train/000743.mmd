@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize loop over children of root"]
+    B --> C{"Is there a child in root.children?"}
+    C -->|"Yes"| D["Recursively call walk_up_tree on the child"]
+    D --> E{"Is there an element el yielded?"}
+    E -->|"Yes"| F[/"Yield el"/]
+    F --> E
+    E -->|"No"| G["Yield root"]
+    G --> H
+    C -->|"No"| H(["End"])

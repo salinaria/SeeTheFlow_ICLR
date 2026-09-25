@@ -1,0 +1,46 @@
+flowchart TD
+    A([Customer arrives at rental counter])
+    B[/Collect reservation details and ID/]
+    C[Verify driver's license validity]
+    D{Valid license?}
+    E[Request additional documentation]
+    F([ ])
+    G[(Reservation Database)]
+    H[/Retrieve booking record/]
+    I{Reservation found?}
+    J[Create walk-in rental agreement]
+    K[Confirm rental details with customer]
+    L{Add insurance or extras?}
+    M[Update rental agreement]
+    N[[Process payment transaction]]
+    O{Payment approved?}
+    P[(Payment System)]
+    Q[Assign available vehicle]
+    R[(Vehicle Inventory)]
+    S[Conduct vehicle inspection with customer]
+    T[Provide keys and contract copy]
+    U([Customer exits with vehicle])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> G
+    D -- No --> E
+    E --> F
+    G --> H
+    H --> I
+    I -- Yes --> K
+    I -- No --> J
+    J --> K
+    K --> L
+    L -- Yes --> M
+    L -- No --> N
+    M --> N
+    N --> P
+    P --> O
+    O -- Approved --> Q
+    O -- Declined --> N
+    Q --> R
+    R --> S
+    S -- Inspection completed --> T
+    T --> U

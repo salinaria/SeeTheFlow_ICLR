@@ -1,0 +1,97 @@
+flowchart TD
+A([User initiates video call]) 
+B[Open video call interface]
+C{User authenticated?}
+D[/Enter login credentials/]
+E[[Validate user identity]]
+F[(User Database)]
+G{Credentials valid?}
+H[Display authentication error]
+I([ ])
+J[Load contact list]
+K[(Contacts Database)]
+L[/Select contact or meeting link/]
+M{Is recipient available?}
+N[Send call invitation]
+O[/Notify recipient device/]
+P{Invitation accepted?}
+Q[Display missed call notification]
+R([End call process])
+S[Initialize media engine]
+T[[Configure audio and video devices]]
+U{Permissions granted?}
+V[/Request camera and microphone access/]
+W{Devices detected?}
+X[Show device setup error]
+Y[Establish signaling connection]
+Z[(Signaling Server)]
+AA{Signaling connected?}
+AB[Retry connection]
+AC[Exchange session descriptions]
+AD[Establish peer connection]
+AE{Peer connection successful?}
+AF[Attempt ICE negotiation]
+AG[(STUN/TURN Servers)]
+AH{Media stream active?}
+AI[Render local and remote video]
+AJ[/User mutes or disables video/]
+AK{User ends call?}
+AL[Terminate media streams]
+AM[Close peer connection]
+AN[Log call details]
+AO[(Call Logs Database)]
+AP([Call completed])
+AQ([ ])
+
+A --> B
+B --> C
+C -- No --> D
+D --> E
+E --> F
+F --> G
+G -- Invalid --> H
+H --> I
+I --> D
+G -- Valid --> J
+C -- Yes --> J
+J --> K
+K --> L
+L --> M
+M -- No --> Q
+Q --> R
+M -- Yes --> N
+N --> O
+O --> P
+P -- Rejected --> Q
+P -- Accepted --> S
+S --> T
+T --> U
+U -- No --> V
+V --> U
+U -- Yes --> W
+W -- Not Found --> X
+X --> R
+W -- Found --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> Y
+AA -- Yes --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AF
+AF --> AG
+AG --> AD
+AE -- Yes --> AH
+AH -- No --> AF
+AH -- Yes --> AI
+AI --> AJ
+AJ --> AI
+AI --> AK
+AK -- No --> AJ
+AK -- Yes --> AL
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ

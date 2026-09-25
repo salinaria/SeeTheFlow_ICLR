@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept list S, m, n"/]
+    B --> C["Create a 2D list `table` with `n+1` rows and `m` columns"]
+    C --> D["Populate the first row of `table` with ones"]
+    D --> E{"Iterate i from 1 to n"}
+    E -->|"For Each i"| F{"Iterate j from 0 to m-1"}
+    F -->|"For Each j"| G{"Check if i - S[j] >= 0"}
+    G -->|"Yes"| H["Set x to table[i - S[j]][j]"]
+    G -->|"No"| I["Set x to 0"]
+    H --> J
+    I --> J{"Check if j >= 1"}
+    J -->|"Yes"| K["Set y to table[i][j - 1]"]
+    J -->|"No"| L["Set y to 0"]
+    K --> M
+    L --> M["Set table[i][j] to the sum of x and y"]
+    M --> N{"i less than or equal to n?"}
+    N -->|"Yes"| F
+    N -->|"No"| O[/"Return the value at table[n][m - 1]"/]
+    O --> P(["End"])

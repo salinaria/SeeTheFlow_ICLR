@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+Records[(Records)]
+
+Start --> CheckWeather
+Start -- Event day arrives --> GuestArrival
+
+CheckWeather{CheckWeather}
+CheckWeather -- No --> ActivateIndoorPlan
+CheckWeather -- Yes --> VenueSetup
+
+ActivateIndoorPlan[[ActivateIndoorPlan]]
+ActivateIndoorPlan --> VenueSetup
+
+subgraph Pre-Ceremony Preparation
+    VenueSetup[VenueSetup]
+    TechCheck[[TechCheck]]
+    ConfirmGraduates[/ConfirmGraduates/]
+    PrintPrograms[PrintPrograms]
+    ArrangeSecurity[ArrangeSecurity]
+end
+
+VenueSetup --> TechCheck
+TechCheck -- Systems ready --> ConfirmGraduates
+TechCheck -- Issues found --> TechFix
+TechFix[TechFix]
+TechFix --> TechCheck
+ConfirmGraduates --> Records
+ConfirmGraduates -- Verified --> PrintPrograms
+PrintPrograms --> ArrangeSecurity
+ArrangeSecurity --> Transition
+
+Transition --> GuestArrival
+
+subgraph Guest Management
+    GuestArrival[GuestArrival]
+    RegistrationDesk[/RegistrationDesk/]
+    ProvideGowns[ProvideGowns]
+    SeatingGuidance[SeatingGuidance]
+end
+
+GuestArrival --> RegistrationDesk
+RegistrationDesk -- Confirmed --> ProvideGowns
+RegistrationDesk -- Not found --> HelpDesk
+HelpDesk[HelpDesk]
+HelpDesk --> RegistrationDesk
+ProvideGowns --> SeatingGuidance
+SeatingGuidance --> OpeningProcession
+
+subgraph Main Ceremony
+    OpeningProcession[OpeningProcession]
+    WelcomeSpeech[WelcomeSpeech]
+    AwardDegrees[[AwardDegrees]]
+    NameAnnouncement[/NameAnnouncement/]
+    DegreeConfirmation{DegreeConfirmation}
+    ClosingSpeech[ClosingSpeech]
+end
+
+OpeningProcession --> WelcomeSpeech
+WelcomeSpeech --> AwardDegrees
+AwardDegrees --> NameAnnouncement
+NameAnnouncement --> DegreeConfirmation
+DegreeConfirmation -- Yes --> HandoverDiploma
+DegreeConfirmation -- No --> HoldDiploma
+HandoverDiploma[HandoverDiploma]
+HoldDiploma[HoldDiploma]
+HandoverDiploma --> NextGraduate
+HoldDiploma --> NextGraduate
+NextGraduate{NextGraduate}
+NextGraduate -- Yes --> NameAnnouncement
+NextGraduate -- No --> ClosingSpeech
+ClosingSpeech --> End

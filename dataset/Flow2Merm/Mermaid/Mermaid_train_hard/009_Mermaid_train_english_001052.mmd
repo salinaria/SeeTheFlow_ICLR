@@ -1,0 +1,41 @@
+flowchart TD
+    A(["Start Planning Accommodations in Sicily"]) --> B["Determine Accommodation Preferences"]
+    B -->|Input Type Preference| I1[/"Hotel, B&B, Apartment/Villa"/]
+    B -->|Input Budget| I2[/"Budget Constraints"/]
+    B -->|Input Duration| I3[/"Duration of Stay"/]
+    B -->|Input Location| I4[/"Desired Location(s)"/]
+    I1 --> C{"Preference for a Hotel?"}
+    C -->|"Yes"| D["Search for Hotels"]
+    C -->|"No"| E{"Preference for a Bed & Breakfast?"}
+    D --> D1["Conduct Internet Search for Hotels"]
+    D1 -->|Input Price Range| I5[/"Price Range for Hotels"/]
+    D1 --> D2["List of Potential Hotels"]
+    D2 --> D3["Read Hotel Reviews"]
+    D3 --> D4{"Are Reviews Satisfactory?"}
+    D4 -->|"Yes"| D5["Make Hotel Reservation"]
+    D4 -->|"No"| D1
+    D5 -->|Output Confirmation| O1[/"Hotel Reservation Confirmation"/]
+    E -->|"Yes"| F["Search for Bed & Breakfasts"]
+    E -->|"No"| G{"Preference for an Apartment/Villa?"}
+    F --> F1["Conduct Internet Search for B&Bs"]
+    F1 -->|Input Price Range| I6[/"Price Range for B&Bs"/]
+    F1 --> F2["List of Potential B&Bs"]
+    F2 --> F3["Read B&B Reviews"]
+    F3 --> F4{"Are Reviews Satisfactory?"}
+    F4 -->|"Yes"| F5["Make B&B Reservation"]
+    F4 -->|"No"| F1
+    F5 -->|Output Confirmation| O2[/"B&B Reservation Confirmation"/]
+    G -->|"Yes"| H["Search for Apartments/Villas"]
+    G -->|"No"| X[/"No Preference Selected; End Search"/]
+    H --> H1["Conduct Internet Search for Apartments/Villas"]
+    H1 -->|Input Price Range| I7[/"Price Range for Apartment/Villa Rentals"/]
+    H1 --> H2["List of Potential Apartment/Villa Rentals"]
+    H2 --> H3["Read Apartment/Villa Rental Reviews"]
+    H3 --> H4{"Are Reviews Satisfactory?"}
+    H4 -->|"Yes"| H5["Make Apartment/Villa Reservation"]
+    H4 -->|"No"| H1
+    H5 -->|Output Confirmation| O3[/"Apartment/Villa Reservation Confirmation"/]
+    O1 --> Z(["End Accommodation Arrangements"])
+    O2 --> Z
+    O3 --> Z
+    X --> Z

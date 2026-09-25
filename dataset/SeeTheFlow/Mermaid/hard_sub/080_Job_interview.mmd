@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+EndHired([Offer Accepted and Onboarded])
+EndRejected([Application Closed])
+EndWithdrawn([Candidate Withdraws])
+TalentPool[(Talent Pool Database)]
+HRSystem[(HR Information System)]
+BackgroundService[[Background Check Service]]
+
+Start --> JobBoard
+JobBoard[/Job posting published online/]
+JobBoard --> ApplicationReceived
+ApplicationReceived[/Application submitted by candidate/]
+ApplicationReceived --> HRSystem
+
+subgraph Application_Preparation [Application Preparation Phase]
+
+A1[Review job requirements]
+A2[Screen resume for qualifications]
+A3{Meets minimum criteria?}
+A4[Send rejection email]
+A5[Shortlist candidate]
+A6[/Send interview invitation/]
+A7{Candidate confirms availability?}
+A8[Schedule interview slot]
+A9[[Prepare interview panel]]
+A10[Create interview evaluation form]
+A11([ ])
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No response --> A4
+A7 -- Confirmed --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+
+end
+
+ApplicationReceived --> A1
+
+A4 --> EndRejected
+A4 -- Archive profile --> TalentPool
+
+subgraph Interview_Process [Interview Process Phase]
+
+B1([Candidate arrives])
+B2[Conduct introductions]
+B3[Explain role and expectations clearly]
+B4[Ask behavioral questions]
+B5[Assess technical competencies]
+B6[/Record interviewer notes/]
+B7{Need technical test?}
+B8[[Administer technical assessment]]
+B9[Evaluate test results]
+B10{Performance satisfactory?}
+B11[Discuss culture fit]
+B12[Allow candidate questions]
+B13([ ])
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B11
+B8 --> B9
+B9 --> B10
+B10 -- Fail --> EndRejected
+B10 -- Pass --> B11
+B11 --> B12
+B12 --> B13
+
+end
+
+A11 --> B1
+
+subgraph Post_Interview_Evaluation [Post Interview Evaluation Phase]
+
+C1[Collect panel feedback]
+C2[[Aggregate evaluation scores]]
+C3{Consensus to proceed?}
+C4[Notify rejection respectfully]
+C5[Conduct reference checks]
+C6{References positive?}
+C7[Prepare job offer]
+C8[/Send offer letter/]
+C9{Candidate accepts offer?}
+C10[Initiate onboarding process]
+C11([ ])
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C5
+C5 --> C6
+C6 -- No --> C4
+C6 -- Yes --> C7
+C7 --> C8
+C8 --> C9
+C9 -- Decline --> TalentPool
+C9 -- Accept --> C10
+C10 --> C11
+
+end
+
+B13 --> C1
+
+C4 --> EndRejected
+C8 --> BackgroundService
+BackgroundService -- Cleared --> C9
+BackgroundService -- Issue found --> EndRejected
+C10 --> HRSystem
+C11 --> EndHired
+B1 -- Candidate withdraws --> EndWithdrawn

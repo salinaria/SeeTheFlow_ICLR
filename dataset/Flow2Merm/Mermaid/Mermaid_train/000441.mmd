@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept array 'arr', integer 'n' and 'k'"/]
+    B --> C["Find maximum value 'max1' in array 'arr'"]
+    C --> D["Set result counter 'res' to 0"]
+    D --> E{"For each index 'i' from 0 to 'n-1'"}
+    E --> F{"Is ('max1' - 'arr[i]') % 'k' != 0?"}
+    F -->|"Yes"| G[/"Return '-1'"/]
+    G --> H(["End"])
+    F -->|"No"| I["'res' += ('max1' - 'arr[i]') / 'k'"]
+    I --> J{"Is 'i' at 'n-1'?"}
+    J -->|"No"| E
+    J -->|"Yes"| K[/"Return 'res'"/]
+    K --> H

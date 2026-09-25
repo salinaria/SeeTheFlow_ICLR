@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Emergency Occurs])
+End([Patient Handover Complete])
+Empty([ ])
+EMSDB[(Emergency Services Log)]
+
+Start --> SceneSafe
+
+subgraph Scene_Assessment [Scene Assessment Phase]
+SceneSafe{Is the scene safe?}
+SecureArea[Ensure personal and bystander safety]
+CallHelp[/Call emergency services/]
+InfoProvide[/Provide location and incident details/]
+DangerPersist{Ongoing danger present?}
+Retreat[Move to a safe location]
+end
+
+subgraph Primary_Assessment [Primary Assessment Phase]
+CheckResponse[Assess responsiveness]
+Responsive{Is the person responsive?}
+OpenAirway[Open airway using head tilt chin lift]
+CheckBreathing{Normal breathing detected?}
+RecoveryPos[Place in recovery position]
+NoBreathing[Begin CPR immediately]
+AttachAED[[Apply AED device]]
+end
+
+subgraph Secondary_Care [Secondary Care and Monitoring]
+ControlBleed[Control severe bleeding]
+ApplyPressure[Apply direct pressure to wound]
+TreatShock[Keep patient warm and calm]
+MonitorVitals[Monitor breathing and pulse]
+WaitEMS[Continue care until EMS arrives]
+end
+
+SceneSafe -- No --> SecureArea
+SceneSafe -- Yes --> CheckResponse
+SecureArea --> DangerPersist
+DangerPersist -- Yes --> Retreat
+DangerPersist -- No --> CallHelp
+Retreat --> CallHelp
+CallHelp --> InfoProvide
+InfoProvide --> EMSDB
+InfoProvide --> CheckResponse
+
+CheckResponse --> Responsive
+Responsive -- Yes --> RecoveryPos
+Responsive -- No --> OpenAirway
+OpenAirway --> CheckBreathing
+CheckBreathing -- Yes --> RecoveryPos
+CheckBreathing -- No --> NoBreathing
+NoBreathing --> AttachAED
+AttachAED -- Shock advised --> NoBreathing
+AttachAED -- No shock --> MonitorVitals
+
+RecoveryPos --> ControlBleed
+NoBreathing --> ControlBleed
+ControlBleed --> ApplyPressure
+ApplyPressure --> TreatShock
+TreatShock --> MonitorVitals
+MonitorVitals --> WaitEMS
+WaitEMS --> End
+End --> Empty

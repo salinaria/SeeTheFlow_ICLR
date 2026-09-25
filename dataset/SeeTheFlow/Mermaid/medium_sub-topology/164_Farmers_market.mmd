@@ -1,0 +1,107 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([START])
+END([END])
+ABORT([ABORT])
+VENDORDB[(VENDORDB)]
+SALESDB[(SALESDB)]
+
+START --> WEATHER
+WEATHER{WEATHER}
+WEATHER -- Yes --> ABORT
+WEATHER -- No --> SETUP_NOTICE
+SETUP_NOTICE[/SETUP_NOTICE/]
+SETUP_NOTICE --> VENDORDB
+
+%% Vendor Preparation Subgraph
+subgraph Vendor_Preparation_Phase [Vendor_Preparation_Phase]
+VP1[VP1]
+VP2[VP2]
+VP3[/VP3/]
+VP4{VP4}
+VP5[VP5]
+VP6[[VP6]]
+VP7{VP7}
+VP8[VP8]
+VP9[VP9]
+end
+
+VENDORDB --> VP1
+VP1 --> VP2
+VP2 --> VP3
+VP3 --> VP4
+VP4 -- No --> VP5
+VP5 --> VP3
+VP4 -- Yes --> VP6
+VP6 --> VP7
+VP7 -- Fail --> VP5
+VP7 -- Pass --> VP8
+VP8 --> VP9
+
+%% Market Operations Subgraph
+subgraph Market_Operations [Market_Operations]
+MO1[MO1]
+MO2[/MO2/]
+MO3{MO3}
+MO4[MO4]
+MO5[MO5]
+MO6[/MO6/]
+MO7{MO7}
+MO8[MO8]
+MO9[[MO9]]
+MO10[MO10]
+MO11[MO11]
+end
+
+VP9 --> MO1
+MO1 --> MO2
+MO2 --> MO3
+MO3 -- No --> MO4
+MO4 --> MO2
+MO3 -- Yes --> MO5
+MO5 --> MO6
+MO6 --> MO7
+MO7 -- No --> MO9
+MO9 -- Retry --> MO7
+MO7 -- Yes --> MO8
+MO8 --> MO10
+MO10 --> SALESDB
+MO8 --> MO11
+
+%% Monitoring and Support Subgraph
+subgraph Support_and_Monitoring [Support_and_Monitoring]
+SM1[SM1]
+SM2{SM2}
+SM3[SM3]
+SM4[SM4]
+SM5[[SM5]]
+SM6{SM6}
+SM7[SM7]
+SM8[/SM8/]
+end
+
+MO1 --> SM1
+SM1 --> SM2
+SM2 -- Yes --> SM3
+SM2 -- No --> SM4
+SM6 -- Yes --> SM5
+SM5 --> SM7
+SM7 --> SM8
+SM6 -- No --> SM4
+
+MO2 --> SM6
+
+%% Closing Phase
+CLOSE1[CLOSE1]
+CLOSE2[/CLOSE2/]
+CLOSE3[CLOSE3]
+CLOSE4{CLOSE4}
+
+MO11 --> CLOSE1
+CLOSE1 --> CLOSE2
+CLOSE2 --> SALESDB
+CLOSE2 --> CLOSE3
+CLOSE3 --> CLOSE4
+CLOSE4 -- No --> CLOSE3
+CLOSE4 -- Yes --> END

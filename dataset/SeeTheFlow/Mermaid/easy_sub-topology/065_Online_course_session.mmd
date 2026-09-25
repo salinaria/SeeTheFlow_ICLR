@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+CourseDB[(CourseDB)]
+SessionLogDB[(SessionLogDB)]
+
+Start --> LoginPage
+LoginPage --> AuthCheck
+
+LoginPage[/LoginPage/]
+AuthCheck{AuthCheck}
+
+AuthCheck -- No --> AuthError
+AuthCheck -- Yes --> LoadDashboard
+
+AuthError[AuthError]
+AuthError --> End
+
+subgraph Pre-Session Preparation
+LoadDashboard[LoadDashboard]
+SelectCourse[SelectCourse]
+VerifyEnrollment{VerifyEnrollment}
+EnrollmentError[EnrollmentError]
+LoadMaterials[[LoadMaterials]]
+PrepareInterface[PrepareInterface]
+EndPrep([EndPrep])
+end
+
+LoadDashboard --> SelectCourse
+SelectCourse --> VerifyEnrollment
+VerifyEnrollment -- No --> EnrollmentError
+EnrollmentError --> End
+VerifyEnrollment -- Yes --> LoadMaterials
+LoadMaterials --> PrepareInterface
+PrepareInterface --> EndPrep
+
+EndPrep --> JoinSession
+
+subgraph Live Session Activities
+JoinSession[JoinSession]
+NotifyInstructor[/NotifyInstructor/]
+StartStream[[StartStream]]
+ConnectionCheck{ConnectionCheck}
+Reconnect[Reconnect]
+EngageContent[EngageContent]
+SubmitQuestions[/SubmitQuestions/]
+RecordAttendance[[RecordAttendance]]
+EndLive([EndLive])
+end
+
+JoinSession --> NotifyInstructor
+NotifyInstructor --> StartStream
+StartStream --> ConnectionCheck
+ConnectionCheck -- Unstable --> Reconnect
+Reconnect --> ConnectionCheck
+ConnectionCheck -- Stable --> EngageContent
+EngageContent --> SubmitQuestions
+SubmitQuestions --> RecordAttendance
+RecordAttendance --> EndLive
+
+EndLive --> Transition
+Transition --> SaveSession
+
+subgraph Post-Session Wrap-Up
+SaveSession[SaveSession]
+StoreLogs[[StoreLogs]]
+CollectFeedback[/CollectFeedback/]
+IssueCertificate{IssueCertificate}
+GenerateCertificate[[GenerateCertificate]]
+CloseSession[CloseSession]
+end
+
+SaveSession --> StoreLogs
+StoreLogs --> SessionLogDB
+SaveSession --> CourseDB
+StoreLogs --> CollectFeedback
+CollectFeedback --> IssueCertificate
+IssueCertificate -- Yes --> GenerateCertificate
+IssueCertificate -- No --> CloseSession
+GenerateCertificate --> CloseSession
+CloseSession --> End

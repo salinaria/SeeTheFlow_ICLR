@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start Coffee Break])
+End([End Break])
+Empty([ ])
+BeansDB[(Coffee Beans Inventory)]
+
+Start --> TriggerCheck
+TriggerCheck{Feeling tired or scheduled break?}
+TriggerCheck -- Yes --> ChooseDrink
+TriggerCheck -- No --> End
+
+subgraph Preparation Phase
+    ChooseDrink[/Select preferred coffee type/]
+    CheckSupplies[Verify water and beans availability]
+    SuppliesOK{Supplies sufficient?}
+    RefillWater[Refill water tank]
+    RefillBeans[Add coffee beans]
+    GrindBeans[[Grind coffee beans]]
+end
+
+ChooseDrink --> CheckSupplies
+CheckSupplies --> SuppliesOK
+SuppliesOK -- No water --> RefillWater
+SuppliesOK -- No beans --> RefillBeans
+RefillWater --> CheckSupplies
+RefillBeans --> CheckSupplies
+SuppliesOK -- All good --> GrindBeans
+RefillBeans --> BeansDB
+BeansDB --> GrindBeans
+
+subgraph Brewing Process
+    HeatWater[Heat water to optimal temperature]
+    BrewCoffee[[Brew coffee]]
+    PourCup[/Pour coffee into cup/]
+    QualityCheck{Taste acceptable?}
+    AdjustSettings[Adjust strength or sugar]
+end
+
+GrindBeans --> HeatWater
+HeatWater --> BrewCoffee
+BrewCoffee --> PourCup
+PourCup --> QualityCheck
+QualityCheck -- No --> AdjustSettings
+AdjustSettings --> BrewCoffee
+QualityCheck -- Yes --> EnjoyMoment
+
+subgraph Break Experience
+    EnjoyMoment[Enjoy the coffee aroma and flavor]
+    RelaxMind[Take a short mental pause]
+    Socialize{Colleagues nearby?}
+    ChatColleagues[Engage in light conversation]
+    ReturnWork[Prepare to return to work]
+end
+
+EnjoyMoment --> RelaxMind
+RelaxMind --> Socialize
+Socialize -- Yes --> ChatColleagues
+Socialize -- No --> ReturnWork
+ChatColleagues --> ReturnWork
+ReturnWork --> Empty
+Empty --> End

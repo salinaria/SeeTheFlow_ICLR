@@ -1,0 +1,89 @@
+flowchart TD
+
+%% Global Nodes
+A([Stadium Gates Open])
+B[/Ticket Scanning and Spectator Entry/]
+C[(Match Statistics Database)]
+D[[Video Referee Review System]]
+E([Final Whistle])
+F([ ])
+G([Teams Leave Field])
+
+A --> B
+B -- Entry Confirmed --> H
+B -- Issue Detected --> I
+
+%% Pre-Match Phase
+subgraph Pre-Match Preparation
+H[Team Arrival at Stadium]
+I[Resolve Ticketing Issue]
+J[Player Warm-Up Session]
+K[Medical and Equipment Check]
+L{All Players Fit?}
+M[Adjust Lineup]
+N[Captain Meeting with Referee]
+O[/Coin Toss/]
+P{Home Team Wins Toss?}
+Q[Choose Kick-Off Direction]
+R[Choose to Receive Ball]
+end
+
+H --> J
+J --> K
+K --> L
+L -- No --> M
+M --> N
+L -- Yes --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> F
+R --> F
+
+%% First Half
+subgraph First Half Play
+F --> S[Kick-Off]
+S --> T[Open Play Phase]
+T --> U{Foul Committed?}
+U -- Yes --> V[Referee Stops Play]
+U -- No --> W{Try Scored?}
+V --> X[Award Penalty or Scrum]
+X --> T
+W -- Yes --> Y[Ground Ball in In-Goal Area]
+W -- No --> Z{Ball Out of Bounds?}
+Y --> AA[/Conversion Kick Attempt/]
+AA --> AB[Update Scoreboard]
+AB --> C
+Z -- Yes --> AC[Lineout Formation]
+Z -- No --> AD{Knock-On Detected?}
+AC --> T
+AD -- Yes --> AE[Scrum Setup]
+AD -- No --> T
+AE --> T
+end
+
+%% Second Half
+subgraph Second Half Play
+AB --> AF[Halftime Break]
+AF --> AG[Team Strategy Adjustment]
+AG --> AH[Second Half Kick-Off]
+AH --> AI[Continuous Open Play]
+AI --> AJ{Serious Foul Play?}
+AJ -- Yes --> AK[Issue Yellow or Red Card]
+AJ -- No --> AL{Video Review Needed?}
+AK --> C
+AL -- Yes --> D
+AL -- No --> AM{Drop Goal Attempt?}
+D -- Decision --> AN[Confirm or Overturn Decision]
+AN --> C
+AM -- Yes --> AO[Drop Kick at Goal]
+AM -- No --> AI
+AO --> AP[Add Three Points]
+AP --> C
+AP --> AI
+end
+
+C --> E
+E --> G
+G --> ([Match Concluded])

@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Cultural Exchange Initiated])
+End([Exchange Program Closed])
+Archive[(Cultural Exchange Database)]
+GlobalPolicy[/International Policy Updates/]
+FeedbackLoop([ ])
+
+Start --> Proposal
+GlobalPolicy -- Influences --> Proposal
+
+Proposal[/Program Proposal Submission/]
+Review{Is proposal aligned with cultural goals?}
+Archive <-->|Stores records| Proposal
+
+subgraph Planning Phase
+    PartnerSearch[Identify partner institutions]
+    PartnerAgreement[[Formalize partnership agreement]]
+    BudgetPlan[Budget planning and funding allocation]
+    RiskAssess{Risks acceptable?}
+    SchedulePlan[Create activity schedule]
+end
+
+subgraph Preparation Phase
+    ParticipantSelect[Select participants]
+    OrientationSession[Conduct cultural orientation sessions]
+    VisaProcess[/Visa and travel documentation/]
+    LogisticsArrange[Arrange housing and local transport]
+end
+
+subgraph Exchange Implementation
+    OpeningEvent[Host opening cultural ceremony]
+    CulturalActivities[Run workshops and cultural activities]
+    MonitorProgress[[Monitor engagement and learning outcomes]]
+    IssueCheck{Any critical issues detected?}
+    ConflictResolution[Resolve conflicts and provide mediation]
+end
+
+Proposal --> Review
+Review -- Approved --> PartnerSearch
+Review -- Rejected --> End
+
+PartnerSearch --> PartnerAgreement
+PartnerAgreement --> BudgetPlan
+BudgetPlan --> RiskAssess
+RiskAssess -- Yes --> SchedulePlan
+RiskAssess -- No --> Proposal
+
+SchedulePlan --> ParticipantSelect
+ParticipantSelect --> OrientationSession
+OrientationSession --> VisaProcess
+VisaProcess -- Documents ready --> LogisticsArrange
+LogisticsArrange --> OpeningEvent
+
+OpeningEvent --> CulturalActivities
+CulturalActivities --> MonitorProgress
+MonitorProgress --> IssueCheck
+IssueCheck -- Yes --> ConflictResolution
+IssueCheck -- No --> FeedbackCollection
+
+ConflictResolution --> MonitorProgress
+
+FeedbackCollection[/Collect participant feedback/]
+FeedbackCollection --> Archive
+FeedbackCollection --> ImpactAssess
+
+ImpactAssess[Evaluate cultural impact and outcomes]
+ImpactAssess -- Positive results --> End
+ImpactAssess -- Improvements needed --> Proposal
+
+End --> FeedbackLoop

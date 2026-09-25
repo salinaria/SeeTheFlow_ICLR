@@ -1,0 +1,40 @@
+flowchart TD
+    A([Passenger arrives at security checkpoint])
+    B[/Present boarding pass and ID/]
+    C[Document verification]
+    D{Are documents valid?}
+    E[Resolve documentation issue with airline]
+    F([ ])
+    G[Place carry-on items in trays]
+    H[/X-ray scan of baggage/]
+    I[Walk through body scanner]
+    J{Alarm triggered?}
+    K[Secondary screening required]
+    L[[Conduct manual pat-down procedure]]
+    M[/Explosive trace detection test/]
+    N[(Security incident database)]
+    O{Prohibited item detected?}
+    P[Confiscate item and document case]
+    Q[Clear passenger for departure area]
+    R([Passenger proceeds to gate])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    D -- Yes --> G
+    G --> H
+    G --> I
+    H --> O
+    I --> J
+    J -- Yes --> K
+    K --> L
+    L --> M
+    M --> O
+    J -- No --> Q
+    O -- Yes --> P
+    P --> N
+    N --> Q
+    O -- No --> Q
+    Q --> R

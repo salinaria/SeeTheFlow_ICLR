@@ -1,0 +1,104 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Pause([Pause])
+RecipeDB[(RecipeDB)]
+InventoryDB[(InventoryDB)]
+TimerSystem[[TimerSystem]]
+CleanupService[[CleanupService]]
+
+Start --> -- Initiate --> DecideMeal
+Pause --> -- Resume --> ContinueCooking
+ContinueCooking --> End
+
+DecideMeal{DecideMeal}
+DecideMeal --> -- Select existing --> RetrieveRecipe
+DecideMeal --> -- Create new --> PlanMeal
+
+RetrieveRecipe[/RetrieveRecipe/]
+PlanMeal[PlanMeal]
+RetrieveRecipe --> RecipeDB
+RecipeDB --> -- Data fetched --> ReviewRecipe
+PlanMeal --> ReviewRecipe
+
+ReviewRecipe[ReviewRecipe]
+ReviewRecipe --> CheckIngredients
+
+CheckIngredients{CheckIngredients}
+CheckIngredients --> -- Yes --> GatherIngredients
+CheckIngredients --> -- No --> CreateShoppingList
+
+CreateShoppingList[/CreateShoppingList/]
+CreateShoppingList --> PurchaseItems
+PurchaseItems[PurchaseItems]
+PurchaseItems --> InventoryDB
+InventoryDB --> -- Updated --> GatherIngredients
+
+subgraph Preparation Phase
+GatherIngredients[GatherIngredients]
+WashProduce[WashProduce]
+MeasureIngredients[MeasureIngredients]
+ChopIngredients[ChopIngredients]
+MarinateFood[MarinateFood]
+PreheatAppliance[PreheatAppliance]
+PrepComplete([PrepComplete])
+end
+
+GatherIngredients --> WashProduce
+WashProduce --> MeasureIngredients
+MeasureIngredients --> ChopIngredients
+ChopIngredients --> -- If required --> MarinateFood
+ChopIngredients --> -- Skip --> PreheatAppliance
+MarinateFood --> PreheatAppliance
+PreheatAppliance --> PrepComplete
+
+subgraph Cooking Phase
+HeatOil[HeatOil]
+AddIngredients[AddIngredients]
+StirFood[StirFood]
+AdjustSeasoning[AdjustSeasoning]
+MonitorTimer[MonitorTimer]
+CheckDoneness{CheckDoneness}
+ContinueHeating[ContinueHeating]
+RemoveFromHeat[RemoveFromHeat]
+RestFood[RestFood]
+CookingComplete([CookingComplete])
+end
+
+PrepComplete --> HeatOil
+HeatOil --> AddIngredients
+AddIngredients --> StirFood
+StirFood --> AdjustSeasoning
+AdjustSeasoning --> MonitorTimer
+MonitorTimer --> TimerSystem
+TimerSystem --> -- Alert --> CheckDoneness
+CheckDoneness --> -- No --> ContinueHeating
+ContinueHeating --> StirFood
+CheckDoneness --> -- Yes --> RemoveFromHeat
+RemoveFromHeat --> RestFood
+RestFood --> CookingComplete
+
+subgraph Plating and Serving
+SelectPlates[SelectPlates]
+PlateDish[PlateDish]
+GarnishDish[GarnishDish]
+ServeMeal[ServeMeal]
+CollectFeedback[/CollectFeedback/]
+ServingComplete([ServingComplete])
+end
+
+CookingComplete --> SelectPlates
+SelectPlates --> PlateDish
+PlateDish --> GarnishDish
+GarnishDish --> ServeMeal
+ServeMeal --> CollectFeedback
+CollectFeedback --> -- Positive --> ServingComplete
+CollectFeedback --> -- Improvements noted --> ReviewRecipe
+
+ServingComplete --> Cleanup
+
+Cleanup[Cleanup]
+Cleanup --> CleanupService
+CleanupService --> -- Finished --> End

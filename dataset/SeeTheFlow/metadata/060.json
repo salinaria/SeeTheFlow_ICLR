@@ -1,0 +1,72 @@
+{
+  "index": 60,
+  "context": "Classroom lecture",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Lecture Process])\n    B([ ])\n    C[Define clear learning objectives for the session]\n    D[Review syllabus and lesson plan]\n    E[(Curriculum Repository)]\n    F[Prepare slides and teaching materials]\n    G[/Upload materials to LMS/]\n    H[Arrange classroom setup and equipment]\n    I[Take attendance]\n    J[Deliver lecture and explain key concepts]\n    K[Encourage student questions and discussion]\n    L{Do students demonstrate understanding?}\n    M[Provide additional explanations and examples]\n    N[Facilitate group activity]\n    O[Monitor student engagement]\n    P[Assess participation]\n    Q[/Collect assignments or responses/]\n    R[[Grade submitted work]]\n    S[(Gradebook Database)]\n    T[Provide constructive feedback to students]\n    U[Summarize key takeaways and next steps]\n    V([ ])\n    W([End Lecture])\n\n    A --> B\n    B -- Begin planning --> C\n    C --> D\n    D -- Refer to standards --> E\n    E --> F\n    F --> G\n    G -- Materials available --> H\n    H --> I\n    I -- Class ready --> J\n    J --> K\n    K -- Questions raised --> L\n    L -- Yes --> M\n    L -- No --> N\n    M --> N\n    N -- Activity launched --> O\n    O --> P\n    P -- Participation recorded --> Q\n    Q --> R\n    R -- Scores saved --> S\n    S --> T\n    T -- Guidance delivered --> U\n    U --> V\n    V --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Lecture Session Begins])\nEnd([Class Session Ends])\nTransition([ ])\nMaterialsDB[(Lecture Materials Database)]\nLMS[(Learning Management System)]\n\nStart --> Transition\nTransition --> A1\nEnd --> LMS\n\nsubgraph Preparation Phase\nA1[Instructor reviews lesson objectives]\nA2[/Collect slides and teaching materials/]\nA3{Are materials complete?}\nA4[Update or create missing content]\nA5[[Rehearse key explanations]]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A5\nA3 -- Yes --> A5\nA5 --> MaterialsDB\n\nsubgraph Lecture Delivery\nB1[Open the classroom and greet students]\nB2[/Take attendance/]\nB3[Introduce topic and relevance]\nB4{Do students have prior knowledge?}\nB5[Provide foundational overview]\nB6[Present core concepts clearly]\nB7[[Deliver interactive activity]]\nB8{Are students engaged?}\nB9[Adjust pace or teaching method]\nend\n\nMaterialsDB -- Resources ready --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- No --> B9\nB8 -- Yes --> C1\nB9 --> C1\n\nsubgraph Assessment and Closure\nC1[/Ask questions and collect responses/]\nC2{Is understanding demonstrated?}\nC3[Clarify misconceptions]\nC4[Summarize key takeaways]\nC5[/Assign homework or reading/]\nend\n\nC1 --> C2\nC2 -- No --> C3\nC3 --> C4\nC2 -- Yes --> C4\nC4 --> C5\nC5 -- Upload assignment --> LMS\nC5 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Lecture Begins])\n    B([ ])\n    C[Instructor enters the classroom and greets students]\n    D[Take Attendance]\n    E[/Attendance Sheet/]\n    F{Are all students present?}\n    G[Address absences and note reasons]\n    H[Proceed with session]\n    I[Outline learning objectives for the session]\n    J[/Presentation Slides/]\n    K[Load Slides]\n    L{Are technical systems functioning?}\n    M[Resolve technical issues]\n    N[[IT Support Procedure]]\n    O[Introduce key concepts with real examples]\n    P[Explain Theory]\n    Q[/Whiteboard Notes/]\n    R[Encourage student questions]\n    S{Are there questions?}\n    T[Provide clarification and examples]\n    U[Continue Lecture]\n    V[Initiate short activity or discussion]\n    W[/Student Responses/]\n    X[(Learning Materials Repository)]\n    Y[Summarize key takeaways]\n    Z[Assign homework or further reading]\n    AA[/Assignment Details/]\n    AB[(Gradebook Database)]\n    AC[Collect quick feedback]\n    AD{Is time remaining?}\n    AE[Extend discussion with advanced insights]\n    AF([Lecture Ends])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    F -- Yes --> H\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- No --> M\n    L -- Yes --> O\n    M --> N\n    N -- Resolved --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> U\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -- Materials Accessed --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD -- Yes --> AE\n    AD -- No --> AF\n    AE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Lecture Session Begins])\nEnd([Class Session Concludes])\nTransition1([ ])\nTransition2([ ])\nLMS[(Learning Management System)]\nAttendanceDB[(Attendance Records Database)]\nMaterialsRepo[(Course Materials Repository)]\n\nStart --> Transition1\nTransition1 --> A1\nEnd --> Transition2\n\nsubgraph Preparation Phase\nA1[Instructor reviews lesson objectives]\nA2[/Load presentation slides and materials/]\nA3[Check classroom equipment]\nA4{Is all equipment functioning?}\nA5[Resolve technical issues]\nA6[[Contact IT support team]] \nA7[Arrange seating and environment]\nA8[/Upload materials to LMS/]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A6\nA6 -- Issue resolved --> A7\nA4 -- Yes --> A7\nA7 --> A8\nA8 --> MaterialsRepo\n\nsubgraph Opening Activities\nB1[Welcome students and greet the class]\nB2[/Take attendance/]\nB3[Outline session agenda]\nB4{Are there announcements?}\nB5[Share important updates]\nB6[Clarify learning outcomes]\nend\n\nA8 --> B1\nB1 --> B2\nB2 --> AttendanceDB\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB4 -- No --> B6\nB5 --> B6\n\nsubgraph Lecture Delivery\nC1[Introduce core concepts clearly]\nC2[/Display visual presentation slides/]\nC3[Explain key theories with examples]\nC4{Do students ask questions?}\nC5[Provide detailed clarifications]\nC6[Facilitate guided discussion]\nC7[[Run interactive classroom activity]]\nC8[/Collect quick formative feedback/]\nC9{Is comprehension adequate?}\nC10[Reinforce difficult points]\nC11[Summarize main ideas]\nend\n\nB6 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C6\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 -- No --> C10\nC9 -- Yes --> C11\nC10 --> C11\n\nsubgraph Closing and Follow Up\nD1[Provide assignment instructions]\nD2[/Share additional resources/]\nD3{Any final questions?}\nD4[Address remaining concerns]\nD5[Remind about deadlines]\nD6[[Post summary and recording to LMS]]\nend\n\nC11 --> D1\nD1 --> D2\nD2 --> D3\nD3 -- Yes --> D4\nD3 -- No --> D5\nD4 --> D5\nD5 --> D6\nD6 --> LMS\nD6 -- Completed --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 42,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start]) --> B([ ])\n    B --> C[Review course objectives and agenda]\n    C --> D[Attendance check]\n    D --> E[Load slides]\n    E --> F{Classroom setup adequate?}\n    F -- No --> G[Adjust equipment and seating]\n    F -- Yes --> H[Distribute materials]\n    G --> H\n    H --> I[/Collect prior knowledge survey/]\n    I --> J[(Student responses)]\n    J --> K[Analyze responses]\n    K --> L{Understanding adequate?}\n    L -- No --> M[Provide concise recap of prerequisites]\n    L -- Yes --> N[Continue lecture]\n    M --> N\n    N --> O[Present core concept with clear explanation]\n    O --> P[Real world example]\n    P --> Q[Ask question]\n    Q --> R[/Student answers/]\n    R --> S[(Captured answers)]\n    S --> T{Correct answer?}\n    T -- No --> U[Clarify misconceptions with examples]\n    T -- Yes --> V[Acknowledge correct response]\n    U --> W[Mini activity]\n    V --> W\n    W --> X[/Provide activity instructions/]\n    X --> Y[Group work]\n    Y --> Z[Monitor progress]\n    Z --> AA{Need assistance?}\n    AA -- Yes --> AB[Provide targeted guidance]\n    AA -- No --> AC[Summarize activity outcomes]\n    AB --> AC\n    AC --> AD{Short break required?}\n    AD -- Yes --> AE[Conduct short break]\n    AD -- No --> AF([ ])\n    AE --> AF\n    AF --> AG[Advanced topic]\n    AG --> AH[Live demonstration]\n    AH --> AI{Technical issue detected?}\n    AI -- Yes --> AJ[Troubleshoot equipment]\n    AI -- No --> AK[/Launch assessment quiz/]\n    AJ --> AL[[Technical support procedure]]\n    AL --> AK\n    AK --> AM[(Store quiz results)]\n    AM --> AN[Evaluate performance]\n    AN --> AO{Objectives met?}\n    AO -- No --> AP[Provide reinforcement plan]\n    AO -- Yes --> AQ[Closing remarks]\n    AP --> AQ\n    AQ --> AR[/Collect student feedback/]\n    AR --> AS[(Save feedback)]\n    AS --> AT([ ])\n    AT --> AU([End])",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 53,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Lecture Day Begins])\nEnd([Lecture Concludes])\nTransition([ ])\nArchiveDB[(Lecture Archive Database)]\nLMS[(Learning Management System)]\nFeedbackDB[(Feedback Repository)])\n\nStart --> Transition\nTransition --> PrepCheck{Instructor prepared?}\nPrepCheck -- No --> LastMinutePrep[Review slides and notes quickly]\nLastMinutePrep --> MaterialLoad[/Load presentation materials/]\nPrepCheck -- Yes --> MaterialLoad\nMaterialLoad --> LMS\nLMS --> RoomArrival[Arrive at classroom early]\nRoomArrival --> TechSetup[Set up projector and audio]\nTechSetup --> TechOK{Technology working?}\nTechOK -- No --> TechFix[Resolve technical issues]\nTechFix --> TechSetup\nTechOK -- Yes --> GreetStudents[Welcome students as they arrive]\n\nsubgraph PreLecturePreparation\nSyllabusReview[Review syllabus objectives]\nContentAlign[Align slides with objectives]\nHandoutPrep[Prepare handouts]\nAttendanceSheet[Print attendance sheet]\nRoomLayout[Arrange seating layout]\nEquipmentCheck[[Run equipment diagnostic]]\nSyllabusReview --> ContentAlign\nContentAlign --> HandoutPrep\nHandoutPrep --> AttendanceSheet\nAttendanceSheet --> RoomLayout\nRoomLayout --> EquipmentCheck\nend\n\nMaterialLoad --> SyllabusReview\nEquipmentCheck --> GreetStudents\n\nsubgraph LectureDelivery\nIntroStatement[Provide engaging introduction]\nLearningGoals[/Display learning outcomes/]\nIceBreaker[Conduct short icebreaker]\nAgendaOverview[Outline session agenda]\nConceptExplain[Explain key concepts clearly]\nVisualAid[Show diagrams and examples]\nQuestionPrompt[Ask thought provoking questions]\nStudentRespond[/Collect student responses/]\nClarifyDoubt[Clarify misunderstandings]\nMiniActivity[Facilitate short activity]\nMonitorEngagement[Observe student engagement]\nEngagementCheck{Are students engaged?}\nEnergyBoost[Introduce quick energizer]\nTimeCheck{On schedule?}\nAdjustPace[Adjust pacing of lecture]\nKeySummary[Summarize key points]\nend\n\nGreetStudents --> IntroStatement\nIntroStatement --> LearningGoals\nLearningGoals --> IceBreaker\nIceBreaker --> AgendaOverview\nAgendaOverview --> ConceptExplain\nConceptExplain --> VisualAid\nVisualAid --> QuestionPrompt\nQuestionPrompt --> StudentRespond\nStudentRespond --> ClarifyDoubt\nClarifyDoubt --> MiniActivity\nMiniActivity --> MonitorEngagement\nMonitorEngagement --> EngagementCheck\nEngagementCheck -- No --> EnergyBoost\nEnergyBoost --> ConceptExplain\nEngagementCheck -- Yes --> TimeCheck\nTimeCheck -- Behind --> AdjustPace\nAdjustPace --> KeySummary\nTimeCheck -- On track --> KeySummary\n\nsubgraph AssessmentAndClosure\nKnowledgeCheck[[Run formative quiz]]\nCollectAnswers[/Gather quiz submissions/]\nEvaluateUnderstanding{Majority understood?}\nReExplainTopic[Revisit difficult topic]\nAssignHomework[Assign follow up tasks]\nHomeworkUpload[/Upload assignment to LMS/]\nFeedbackRequest[Request student feedback]\nFeedbackForm[/Distribute feedback form/]\nThankStudents[Thank students for participation]\nend\n\nKeySummary --> KnowledgeCheck\nKnowledgeCheck --> CollectAnswers\nCollectAnswers --> EvaluateUnderstanding\nEvaluateUnderstanding -- No --> ReExplainTopic\nReExplainTopic --> KeySummary\nEvaluateUnderstanding -- Yes --> AssignHomework\nAssignHomework --> HomeworkUpload\nHomeworkUpload --> LMS\nLMS --> FeedbackRequest\nFeedbackRequest --> FeedbackForm\nFeedbackForm --> FeedbackDB\nFeedbackDB --> ThankStudents\nThankStudents --> ArchiveLecture[Store lecture materials]\nArchiveLecture --> ArchiveDB\nArchiveDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 52,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,70 @@
+flowchart TD
+
+%% Independent Nodes
+A([Prenatal Checkup Begins])
+B([Visit Completed])
+C[(Electronic Health Record Database)]
+D[/Patient arrives at clinic/]
+E([ ])
+
+A --> D
+D --> F
+
+subgraph Registration and Intake
+F[Verify patient identity]
+G[/Collect insurance and consent forms/]
+H{Is patient new?}
+I[Create new patient record]
+J[Retrieve existing record]
+K[[Update demographic information]]
+
+F --> G
+G --> H
+H -- Yes --> I
+H -- No --> J
+I --> K
+J --> K
+end
+
+K --> C
+C --> L
+
+subgraph Clinical Assessment
+L[Measure vital signs]
+M[/Record weight and blood pressure/]
+N[Review medical and obstetric history]
+O{Any high risk factors?}
+P[[Initiate high risk protocol]]
+Q[Routine prenatal assessment]
+R[/Document symptoms and concerns/]
+
+L --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+P --> R
+Q --> R
+end
+
+R --> S
+
+subgraph Diagnostics and Counseling
+S{Gestational age appropriate for tests?}
+T[/Order laboratory tests/]
+U[/Perform ultrasound scan/]
+V[[Provide prenatal counseling]]
+W[Discuss nutrition and supplements]
+X[Schedule follow up visit]
+
+S -- Yes --> T
+S -- No --> V
+T --> U
+U --> V
+V --> W
+W --> X
+end
+
+X --> C
+X -- Appointment confirmed --> B
+B --> E

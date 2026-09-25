@@ -1,0 +1,106 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Cancel([Cancel])
+CloudDB[(CloudDB)]
+UserDB[(UserDB)]
+
+Start --> LaunchApp
+End --> Cancel
+
+%% Scheduling Phase
+subgraph Scheduling and Setup
+LaunchApp[LaunchApp]
+LoginCheck{LoginCheck}
+EnterCreds[/EnterCreds/]
+AuthProcess[[AuthProcess]]
+AuthOK{AuthOK}
+Dashboard[Dashboard]
+ScheduleBtn[ScheduleBtn]
+EnterDetails[/EnterDetails/]
+SetOptions[SetOptions]
+SaveMeeting[[SaveMeeting]]
+MeetingCreated{MeetingCreated}
+MeetingInfo[/MeetingInfo/]
+
+LaunchApp --> LoginCheck
+LoginCheck -- No --> EnterCreds
+LoginCheck -- Yes --> Dashboard
+EnterCreds --> AuthProcess
+AuthProcess --> AuthOK
+AuthOK -- Success --> Dashboard
+AuthOK -- Failure --> EnterCreds
+Dashboard --> ScheduleBtn
+ScheduleBtn --> EnterDetails
+EnterDetails --> SetOptions
+SetOptions --> SaveMeeting
+SaveMeeting --> MeetingCreated
+MeetingCreated -- Yes --> MeetingInfo
+MeetingCreated -- No --> ScheduleBtn
+MeetingInfo --> CloudDB
+AuthProcess --> UserDB
+end
+
+%% Pre-Meeting Preparation
+subgraph Pre-Meeting Preparation
+ShareLink[ShareLink]
+ParticipantsReceive[/ParticipantsReceive/]
+ReminderSent[ReminderSent]
+HostPrepare[HostPrepare]
+TestAudio[TestAudio]
+TestVideo[TestVideo]
+ReadyCheck{ReadyCheck}
+
+MeetingInfo --> ShareLink
+ShareLink --> ParticipantsReceive
+ParticipantsReceive --> ReminderSent
+HostPrepare --> TestAudio
+TestAudio --> TestVideo
+TestVideo --> ReadyCheck
+ReminderSent --> ReadyCheck
+ReadyCheck -- Yes --> StartMeeting
+ReadyCheck -- No --> HostPrepare
+end
+
+%% Live Meeting Execution
+subgraph Live Meeting Session
+StartMeeting([StartMeeting])
+JoinMeeting[/JoinMeeting/]
+WaitingRoom{WaitingRoom}
+AdmitUsers[AdmitUsers]
+MeetingRoom[MeetingRoom]
+RecordOption{RecordOption}
+StartRecording[[StartRecording]]
+ScreenShare[ScreenShare]
+ChatFeature[ChatFeature]
+ManageParticipants[ManageParticipants]
+MuteControl[MuteControl]
+SecurityCheck{SecurityCheck}
+RemoveUser[RemoveUser]
+EndDecision{EndDecision}
+StopRecording[[StopRecording]]
+
+StartMeeting --> JoinMeeting
+JoinMeeting --> WaitingRoom
+WaitingRoom -- Yes --> AdmitUsers
+WaitingRoom -- No --> MeetingRoom
+AdmitUsers --> MeetingRoom
+MeetingRoom --> RecordOption
+RecordOption -- Yes --> StartRecording
+RecordOption -- No --> ScreenShare
+StartRecording --> ScreenShare
+ScreenShare --> ChatFeature
+ChatFeature --> ManageParticipants
+ManageParticipants --> MuteControl
+MuteControl --> SecurityCheck
+SecurityCheck -- Yes --> RemoveUser
+SecurityCheck -- No --> EndDecision
+RemoveUser --> MeetingRoom
+MeetingRoom --> EndDecision
+EndDecision -- Yes --> StopRecording
+EndDecision -- No --> MeetingRoom
+StopRecording --> CloudDB
+StopRecording --> End
+end

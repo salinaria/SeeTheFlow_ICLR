@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+InventoryDB[(InventoryDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> NeedIdentify
+NeedIdentify[NeedIdentify]
+
+NeedIdentify --> CheckHome
+CheckHome{CheckHome}
+CheckHome -- Yes --> UpdateList
+CheckHome -- No --> CreateList
+
+UpdateList[UpdateList]
+UpdateList --> CreateList
+
+CreateList[CreateList]
+CreateList --> BudgetReview
+
+subgraph Planning Phase
+BudgetReview{BudgetReview}
+BudgetReview -- No --> SetBudget
+BudgetReview -- Yes --> CompareBudget
+
+SetBudget[SetBudget]
+SetBudget --> CompareBudget
+
+CompareBudget{CompareBudget}
+CompareBudget -- No --> AdjustList
+CompareBudget -- Yes --> ChooseStore
+
+AdjustList[AdjustList]
+AdjustList --> CompareBudget
+end
+
+ChooseStore[ChooseStore]
+ChooseStore --> CheckAvailability
+
+subgraph Store Selection and Availability
+CheckAvailability[/CheckAvailability/]
+CheckAvailability --> InventoryDB
+InventoryDB --> AvailabilityDecision{AvailabilityDecision}
+
+AvailabilityDecision -- No --> AlternativeStore
+AvailabilityDecision -- Yes --> PrepareCart
+
+AlternativeStore[AlternativeStore]
+AlternativeStore --> CheckAvailability
+end
+
+subgraph Purchasing Process
+PrepareCart[PrepareCart]
+PrepareCart --> ReviewCart
+
+ReviewCart{ReviewCart}
+ReviewCart -- Changes needed --> ModifyCart
+ReviewCart -- Confirm --> PaymentMethod
+
+ModifyCart[ModifyCart]
+ModifyCart --> ReviewCart
+
+PaymentMethod[/PaymentMethod/]
+PaymentMethod --> ProcessPayment[[ProcessPayment]]
+
+ProcessPayment -- Approved --> Receipt
+ProcessPayment -- Declined --> PaymentRetry
+
+PaymentRetry[PaymentRetry]
+PaymentRetry --> PaymentMethod
+
+Receipt[/Receipt/]
+Receipt --> BudgetUpdate
+end
+
+BudgetUpdate[BudgetUpdate]
+BudgetUpdate --> BudgetDB
+BudgetDB --> End
+
+AvailabilityDecision -- Cancel purchase --> Abort
+CompareBudget -- Cannot adjust --> Abort
+Abort --> End

@@ -1,0 +1,72 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([User decides to install an app])
+EndSuccess([Installation completed successfully])
+EndFail([Installation terminated])
+AppStoreDB[(App Store Repository)]
+EmptyNode([ ])
+
+Start --> OpenStore
+
+%% Subgraph 1: Access and Selection
+subgraph "App Discovery and Selection"
+OpenStore[Open application store]
+SearchApp[/Enter app name in search bar/]
+ViewResults[Browse search results]
+SelectApp[Select desired application]
+CheckReviews[/Review ratings and permissions/]
+DecisionDownload{Proceed with installation?}
+end
+
+OpenStore --> SearchApp
+SearchApp -- Query submitted --> ViewResults
+ViewResults --> SelectApp
+SelectApp --> CheckReviews
+CheckReviews --> DecisionDownload
+DecisionDownload -- No --> EndFail
+DecisionDownload -- Yes --> CheckCompatibility
+
+%% Subgraph 2: Validation and Preparation
+subgraph "Validation and Device Preparation"
+CheckCompatibility[Verify device compatibility]
+CompatibilityDecision{Device compatible?}
+CheckStorage[Check available storage]
+StorageDecision{Sufficient storage?}
+RequestPermissions[/Request required permissions/]
+PermissionDecision{Permissions granted?}
+end
+
+CheckCompatibility --> CompatibilityDecision
+CompatibilityDecision -- No --> EndFail
+CompatibilityDecision -- Yes --> CheckStorage
+CheckStorage --> StorageDecision
+StorageDecision -- No --> ClearSpace
+StorageDecision -- Yes --> RequestPermissions
+RequestPermissions --> PermissionDecision
+PermissionDecision -- Denied --> EndFail
+PermissionDecision -- Approved --> InitiateDownload
+
+ClearSpace[Free up storage space]
+ClearSpace --> CheckStorage
+
+%% Subgraph 3: Download and Installation
+subgraph "Download and Installation Process"
+InitiateDownload[[Start download service]]
+DownloadApp[/Downloading application package/]
+VerifyPackage[Validate package integrity]
+IntegrityDecision{Package valid?}
+InstallApp[[Execute installation script]]
+ConfigureApp[Apply initial configuration]
+end
+
+InitiateDownload --> DownloadApp
+DownloadApp -- Data received --> AppStoreDB
+DownloadApp --> VerifyPackage
+VerifyPackage --> IntegrityDecision
+IntegrityDecision -- Corrupted --> EndFail
+IntegrityDecision -- Valid --> InstallApp
+InstallApp --> ConfigureApp
+ConfigureApp --> EndSuccess
+
+EndSuccess --> EmptyNode

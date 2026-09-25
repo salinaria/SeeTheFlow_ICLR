@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+BudgetDB[(BudgetDB)]
+DocDB[(DocDB)]
+
+Start --> Transition
+Transition --> Needs[/Needs/]
+Needs --> BudgetCheck{BudgetCheck}
+
+BudgetCheck -- No --> DefineBudget[DefineBudget]
+DefineBudget --> BudgetDB
+BudgetCheck -- Yes --> ScopeDraft[ScopeDraft]
+BudgetDB --> ScopeDraft
+
+ScopeDraft --> DesignPhase
+
+subgraph Planning and Design
+    DesignPhase[DesignPhase]
+    HireDesigner[[HireDesigner]]
+    SiteMeasure[/SiteMeasure/]
+    DesignReview{DesignReview}
+    ReviseDesign[ReviseDesign]
+    PermitDocs[/PermitDocs/]
+    PermitSubmit[PermitSubmit]
+    PermitApproval{PermitApproval}
+
+    DesignPhase --> HireDesigner
+    HireDesigner --> SiteMeasure
+    SiteMeasure --> DesignReview
+    DesignReview -- No --> ReviseDesign
+    ReviseDesign --> DesignPhase
+    DesignReview -- Yes --> PermitDocs
+    PermitDocs --> PermitSubmit
+    PermitSubmit --> PermitApproval
+end
+
+PermitApproval -- Rejected --> ReviseDesign
+PermitApproval -- Approved --> ContractorPhase
+
+subgraph Contractor Selection
+    ContractorPhase[ContractorPhase]
+    BidRequest[/BidRequest/]
+    ReceiveBids[/ReceiveBids/]
+    EvaluateBids[EvaluateBids]
+    SelectContractor{SelectContractor}
+    SignContract[[SignContract]]
+
+    ContractorPhase --> BidRequest
+    BidRequest --> ReceiveBids
+    ReceiveBids --> EvaluateBids
+    EvaluateBids --> SelectContractor
+    SelectContractor -- No --> BidRequest
+    SelectContractor -- Yes --> SignContract
+end
+
+SignContract --> ConstructionPhase
+SignContract --> DocDB
+
+subgraph Construction and Execution
+    ConstructionPhase[ConstructionPhase]
+    SitePrep[SitePrep]
+    StructuralWork[StructuralWork]
+    InstallSystems[InstallSystems]
+    InteriorFinishes[InteriorFinishes]
+    QualityCheck{QualityCheck}
+    Rework[Rework]
+    FinalWalkthrough[/FinalWalkthrough/]
+
+    ConstructionPhase --> SitePrep
+    SitePrep --> StructuralWork
+    StructuralWork --> InstallSystems
+    InstallSystems --> InteriorFinishes
+    InteriorFinishes --> QualityCheck
+    QualityCheck -- No --> Rework
+    Rework --> InteriorFinishes
+    QualityCheck -- Yes --> FinalWalkthrough
+end
+
+FinalWalkthrough --> Approval{Approval}
+Approval -- No --> Rework
+Approval -- Yes --> Handover[Handover]
+
+Handover --> DocDB
+Handover --> End

@@ -1,0 +1,110 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+ArchiveDB[(ArchiveDB)]
+NotificationSystem[[NotificationSystem]]
+PaymentGateway[[PaymentGateway]]
+AuditLog[(AuditLog)]
+ExitEmpty([ExitEmpty])
+
+Start --> A1
+
+subgraph Applicant Interaction
+A1[/A1/]
+A2[A2]
+A3[A3]
+A4[(A4)]
+A5{A5}
+A6[A6]
+A7([A7])
+A8[A8]
+A9[A9]
+A10[A10]
+A11{A11}
+A12[A12]
+A13[A13]
+end
+
+subgraph Administrative Review
+B1[[B1]]
+B2{B2}
+B3[B3]
+B4[/B4/]
+B5{B5}
+B6[B6]
+B7[B7]
+B8[[B8]]
+B9{B9}
+B10[B10]
+B11[B11]
+B12[(B12)]
+end
+
+subgraph Payment and Issuance
+C1[/C1/]
+C2[C2]
+C3{C3}
+C4[C4]
+C5[[C5]]
+C6[C6]
+C7[(C7)]
+C8[/C8/]
+C9[C9]
+C10[(C10)]
+end
+
+%% Flow Connections with Labels
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A3 --> A5
+A5 -- No --> A6
+A6 --> A7
+A5 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 -- No --> A12
+A12 --> A9
+A11 -- Yes --> A13
+A13 --> B1
+
+B1 --> B12
+B1 --> B2
+B2 -- No --> B3
+B3 --> B4
+B4 --> NotificationSystem
+NotificationSystem -- Request sent --> B5
+B5 -- No --> B6
+B6 --> End
+B5 -- Yes --> B7
+B2 -- Yes --> B7
+B7 --> B8
+B8 --> B9
+B9 -- Yes --> B10
+B10 --> NotificationSystem
+B10 --> End
+B9 -- No --> B11
+B11 --> C1
+
+C1 --> C2
+C2 --> C5
+C5 --> PaymentGateway
+PaymentGateway --> C3
+C3 -- No --> C4
+C4 --> NotificationSystem
+C4 --> C2
+C3 -- Yes --> C6
+C6 --> C7
+C6 --> C9
+C9 --> ArchiveDB
+C6 --> C8
+C8 --> NotificationSystem
+C5 --> C10
+C10 --> AuditLog
+C9 --> End
+
+End --> ExitEmpty

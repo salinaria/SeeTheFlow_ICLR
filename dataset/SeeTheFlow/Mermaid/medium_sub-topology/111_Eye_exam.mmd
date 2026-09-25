@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+EyeRecord[(EyeRecord)]
+InsuranceDB[(InsuranceDB)]
+FollowUpTrigger[FollowUpTrigger]
+
+Start --> CheckIn
+
+subgraph Registration and Intake
+CheckIn[CheckIn]
+CollectInfo[/CollectInfo/]
+InsuranceCheck{InsuranceCheck}
+UpdateInsurance[UpdateInsurance]
+ConsentForm[[ConsentForm]]
+CreateVisit[CreateVisit]
+EndReg([EndReg])
+end
+
+CheckIn --> CollectInfo
+CollectInfo --> InsuranceCheck
+InsuranceCheck -- Valid --> ConsentForm
+InsuranceCheck -- Invalid --> UpdateInsurance
+UpdateInsurance --> ConsentForm
+ConsentForm --> CreateVisit
+CreateVisit --> EndReg
+CollectInfo -- Store data --> InsuranceDB
+
+EndReg --> PreTestStart
+
+subgraph Pre-Examination Testing
+PreTestStart([PreTestStart])
+VisualAcuity[VisualAcuity]
+AutoRefraction[AutoRefraction]
+IOP[/IOP/]
+HistoryReview[HistoryReview]
+DilationDecision{DilationDecision}
+DilatePupil[DilatePupil]
+WaitDilate[WaitDilate]
+PreTestEnd([PreTestEnd])
+end
+
+PreTestStart --> VisualAcuity
+VisualAcuity --> AutoRefraction
+AutoRefraction --> IOP
+IOP --> HistoryReview
+HistoryReview --> DilationDecision
+DilationDecision -- Yes --> DilatePupil
+DilatePupil --> WaitDilate
+WaitDilate --> PreTestEnd
+DilationDecision -- No --> PreTestEnd
+
+PreTestEnd --> ExamStart
+
+subgraph Clinical Examination
+ExamStart([ExamStart])
+SlitLamp[SlitLamp]
+RetinalExam[RetinalExam]
+RefractionTest[[RefractionTest]]
+DiagnosisDecision{DiagnosisDecision}
+DocumentFindings[/DocumentFindings/]
+PrescribeGlasses[PrescribeGlasses]
+MedicalTreatment[MedicalTreatment]
+SpecialistReferral[[SpecialistReferral]]
+ExamEnd([ExamEnd])
+end
+
+ExamStart --> SlitLamp
+SlitLamp --> RetinalExam
+RetinalExam --> RefractionTest
+RefractionTest --> DiagnosisDecision
+DiagnosisDecision -- No abnormalities --> PrescribeGlasses
+DiagnosisDecision -- Condition detected --> MedicalTreatment
+MedicalTreatment -- Complex case --> SpecialistReferral
+PrescribeGlasses --> DocumentFindings
+MedicalTreatment --> DocumentFindings
+SpecialistReferral --> DocumentFindings
+DocumentFindings --> ExamEnd
+DocumentFindings -- Save --> EyeRecord
+
+ExamEnd --> Checkout
+
+subgraph Checkout and Follow-Up
+Checkout[Checkout]
+Billing[/Billing/]
+ScheduleFollowUp{ScheduleFollowUp}
+BookAppointment[BookAppointment]
+ProvideInstructions[ProvideInstructions]
+CheckoutEnd([CheckoutEnd])
+end
+
+Checkout --> Billing
+Billing --> ScheduleFollowUp
+ScheduleFollowUp -- Yes --> BookAppointment
+ScheduleFollowUp -- No --> ProvideInstructions
+BookAppointment --> ProvideInstructions
+ProvideInstructions --> CheckoutEnd
+
+CheckoutEnd --> FollowUpTrigger
+FollowUpTrigger --> End
+End --> EmptyEnd

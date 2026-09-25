@@ -1,0 +1,92 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+FeedbackDB[(FeedbackDB)]
+BookingDB[(BookingDB)]
+FleetDB[(FleetDB)]
+PaymentGateway[[PaymentGateway]]
+EmergencyProtocol[[EmergencyProtocol]]
+WeatherAPI[/WeatherAPI/]
+EmptyNode([EmptyNode])
+
+Start --> CheckInquiry
+CheckInquiry[CheckInquiry] --> BookingDB
+BookingDB -->|e| ValidateAvailability
+
+subgraph Booking_and_Reservation_Phase
+ValidateAvailability{ValidateAvailability}
+ValidateAvailability -- No --> OfferAlternative[OfferAlternative]
+OfferAlternative -->|e| CreateReservation
+OfferAlternative -->|e| End
+ValidateAvailability -- Yes --> CreateReservation[CreateReservation]
+CreateReservation --> BookingDB
+CreateReservation --> CollectDetails[/CollectDetails/]
+CollectDetails --> PaymentDecision{PaymentDecision}
+PaymentDecision -- Online --> PaymentGateway
+PaymentDecision -- Cash --> ConfirmCash[ConfirmCash]
+PaymentGateway -->|e| ConfirmBooking
+PaymentGateway -->|e| RetryPayment{RetryPayment}
+RetryPayment -- Yes --> PaymentGateway
+RetryPayment -- No --> CancelBooking[CancelBooking]
+CancelBooking --> End
+ConfirmCash --> ConfirmBooking
+ConfirmBooking[ConfirmBooking]
+ConfirmBooking --> BookingDB
+end
+
+ConfirmBooking --> PreTourPrep
+
+subgraph Pre_Tour_Preparation
+PreTourPrep[PreTourPrep]
+PreTourPrep --> WeatherAPI
+WeatherAPI -->|e| AssignDriver
+WeatherAPI -->|e| RescheduleTour[RescheduleTour]
+RescheduleTour -->|e| ConfirmBooking
+AssignDriver[AssignDriver]
+AssignDriver --> FleetDB
+FleetDB -->|e| InspectVehicle
+InspectVehicle[InspectVehicle]
+InspectVehicle -->|e| PrepareEquipment
+InspectVehicle -->|e| ReplaceVehicle[ReplaceVehicle]
+ReplaceVehicle --> FleetDB
+PrepareEquipment[PrepareEquipment]
+PrepareEquipment --> SendPickupDetails[/SendPickupDetails/]
+SendPickupDetails --> PickupGuests
+end
+
+PickupGuests[PickupGuests] --> GuestArrivalCheck{GuestArrivalCheck}
+GuestArrivalCheck -- No --> WaitPolicy[WaitPolicy]
+WaitPolicy -->|e| End
+GuestArrivalCheck -- Yes --> StartDesertDrive
+
+subgraph Desert_Experience
+StartDesertDrive[StartDesertDrive]
+StartDesertDrive --> SafetyBriefing[SafetyBriefing]
+SafetyBriefing --> ConsentCheck{ConsentCheck}
+ConsentCheck -- No --> CollectConsent[/CollectConsent/]
+CollectConsent --> DuneBashing
+ConsentCheck -- Yes --> DuneBashing[DuneBashing]
+DuneBashing -->|e| EmergencyProtocol
+EmergencyProtocol --> IncidentReport[IncidentReport]
+IncidentReport --> ContinueTour{ContinueTour}
+ContinueTour -- No --> ReturnCamp
+ContinueTour -- Yes --> Sandboarding[Sandboarding]
+DuneBashing -->|e| Sandboarding
+Sandboarding --> CamelRide[CamelRide]
+CamelRide --> CampArrival[CampArrival]
+CampArrival --> ServeDinner[ServeDinner]
+ServeDinner --> Entertainment[Entertainment]
+Entertainment --> CloseActivities[CloseActivities]
+CloseActivities --> ReturnCamp[ReturnCamp]
+end
+
+ReturnCamp --> DropOff[DropOff]
+DropOff --> RequestFeedback[/RequestFeedback/]
+RequestFeedback --> FeedbackDB
+FeedbackDB -->|e| CloseBooking
+
+CloseBooking[CloseBooking] --> BookingDB
+CloseBooking --> End
+End --> EmptyNode

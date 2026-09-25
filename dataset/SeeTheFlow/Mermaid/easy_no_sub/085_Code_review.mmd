@@ -1,0 +1,42 @@
+flowchart TD
+    Start([Code Review Initiated])
+    DevCommit[Commit Changes]
+    Repo[(Source Repository)]
+    PRCreate[Developer opens a pull request with context and references]
+    Notify[/Notification Sent/]
+    AssignReviewers[Team lead assigns appropriate reviewers based on expertise]
+    CheckScope{Scope Clear?}
+    ReviewCode[Reviewers examine logic, structure, and readability]
+    Standards{Meets Standards?}
+    StaticAnalysis[[Run Static Analysis]]
+    CI[(CI Server)]
+    Tests{All Tests Pass?}
+    RequestChanges[Reviewer requests modifications with actionable feedback]
+    ApprovePR[Approve PR]
+    MergeBranch[Merge changes into the main branch]
+    UpdateDocs[/Documentation Updated/]
+    CloseTask[Close Ticket]
+    End([Code Review Completed])
+    Empty([ ])
+
+    Start --> DevCommit
+    DevCommit -- Push --> Repo
+    Repo --> PRCreate
+    PRCreate -- PR Created --> Notify
+    Notify --> AssignReviewers
+    AssignReviewers --> CheckScope
+    CheckScope -- No --> RequestChanges
+    CheckScope -- Yes --> ReviewCode
+    ReviewCode --> Standards
+    Standards -- No --> RequestChanges
+    Standards -- Yes --> StaticAnalysis
+    StaticAnalysis --> CI
+    CI --> Tests
+    Tests -- No --> RequestChanges
+    Tests -- Yes --> ApprovePR
+    RequestChanges -- Revisions Submitted --> DevCommit
+    ApprovePR --> MergeBranch
+    MergeBranch -- Merged --> UpdateDocs
+    UpdateDocs --> CloseTask
+    CloseTask --> End
+    End --> Empty

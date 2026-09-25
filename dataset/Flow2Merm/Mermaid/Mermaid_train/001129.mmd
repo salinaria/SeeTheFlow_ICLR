@@ -1,0 +1,25 @@
+flowchart TD
+    A(["Start"]) --> B["Open My Computer"]
+    B --> C["Access Drive Properties"]
+    C --> D{"Is C: the drive to check?"}
+    D -->|"Yes"| E["Proceed with C: drive"]
+    D -->|"No"| F["Select the appropriate drive"]
+    E --> G["Open Check Disk Dialog"]
+    F --> G
+    G --> H["Configure Check Disk Options"]
+    H --> I{"Are files or programs open?"}
+    I -->|"Yes"| J["Schedule Disk Check"]
+    I -->|"No"| K["Start Disk Check"]
+    J --> L["Click 'Yes' to schedule"]
+    L --> M["Restart computer"]
+    M --> N["Perform disk check on next boot"]
+    K --> O["Click 'Start' to begin check"]
+    O --> P["Windows checks and fixes bad sectors"]
+    P --> Q[/"Chkdsk Report"/]
+    N --> Q
+    Q --> R{"Did Chkdsk fix the errors?"}
+    R -->|"Yes"| S(["End with successful repair"])
+    R -->|"No"| T["Backup Hard Drive"]
+    T --> U["Consider hard drive may be failing"]
+    U --> V["Backup your hard drive to a new one"]
+    V --> W(["End with backup recommendation"])

@@ -1,0 +1,50 @@
+flowchart TD
+A([Thesis Defense Process Begins])
+B[Confirm thesis submission eligibility]
+C{All academic requirements completed?}
+D[/Submit thesis document to graduate office/]
+E[(University Thesis Repository)]
+F[Assign examination committee]
+G[[Schedule defense session]]
+H[/Send invitations and agenda to stakeholders/]
+I([ ])
+J[Prepare presentation and supporting materials]
+K[Deliver oral presentation to committee]
+L{Did committee request clarifications?}
+M[Respond to questions and provide evidence]
+N[Committee deliberates privately]
+O{Defense outcome approved?}
+P[Record decision in academic system]
+Q[(Academic Records Database)]
+R[/Communicate results to candidate/]
+S{Revisions required?}
+T[[Complete required revisions]]
+U[/Resubmit revised thesis document/]
+V([Thesis Defense Process Completed])
+
+A --> B
+B --> C
+C -- Yes --> D
+C -- No --> V
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L -- Yes --> M
+L -- No --> N
+M --> N
+N --> O
+O -- Approved --> P
+O -- Conditional --> S
+O -- Rejected --> V
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> V
+T --> U
+U -- Resubmitted --> E

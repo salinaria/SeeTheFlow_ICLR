@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+AuthDB[(AuthDB)]
+StreamDB[(StreamDB)]
+CDN[(CDN)]
+
+Start --> CheckAccount
+CheckAccount -->|e| LoadProfile
+CheckAccount -->|e| Abort
+Abort --> End
+
+subgraph Pre-Production Setup
+CheckAccount[CheckAccount]
+LoadProfile[LoadProfile]
+SelectGame[/SelectGame/]
+ConfigureStream[ConfigureStream]
+ChooseResolution{ChooseResolution}
+ApplyRecommended[ApplyRecommended]
+ManualConfig[ManualConfig]
+TestAudio[/TestAudio/]
+TestVideo[/TestVideo/]
+Assets[[Assets]] 
+SaveSettings[SaveSettings]
+end
+
+CheckAccount --> SelectGame
+SelectGame --> ConfigureStream
+ConfigureStream --> ChooseResolution
+ChooseResolution -->|e| ApplyRecommended
+ChooseResolution -->|e| ManualConfig
+ApplyRecommended --> TestAudio
+ManualConfig --> TestAudio
+TestAudio -->|e| TestVideo
+TestAudio -->|e| ConfigureStream
+TestVideo -->|e| Assets
+TestVideo -->|e| ConfigureStream
+Assets --> SaveSettings
+SaveSettings --> StreamDB
+
+subgraph Going Live Process
+InitializeEncoder[InitializeEncoder]
+ConnectPlatform[ConnectPlatform]
+ConnectionStatus{ConnectionStatus}
+RetryConnection[RetryConnection]
+StartBroadcast([StartBroadcast])
+NotifyFollowers[NotifyFollowers]
+UpdateStatus[/UpdateStatus/]
+end
+
+StreamDB --> InitializeEncoder
+InitializeEncoder --> ConnectPlatform
+ConnectPlatform --> ConnectionStatus
+ConnectionStatus -->|e| StartBroadcast
+ConnectionStatus -->|e| RetryConnection
+RetryConnection --> ConnectPlatform
+StartBroadcast --> NotifyFollowers
+NotifyFollowers --> UpdateStatus
+UpdateStatus --> CDN
+
+subgraph Live Stream Management
+CaptureGameplay[CaptureGameplay]
+MixAudio[MixAudio]
+EncodeStream[[EncodeStream]]
+MonitorHealth{MonitorHealth}
+AdjustBitrate[AdjustBitrate]
+EngageChat[/EngageChat/]
+ModerateChat[ModerateChat]
+TrackMetrics[/TrackMetrics/]
+SaveHighlights[SaveHighlights]
+end
+
+CDN --> CaptureGameplay
+CaptureGameplay --> MixAudio
+MixAudio --> EncodeStream
+EncodeStream --> MonitorHealth
+MonitorHealth -->|e| EngageChat
+MonitorHealth -->|e| AdjustBitrate
+AdjustBitrate --> EncodeStream
+EngageChat --> ModerateChat
+ModerateChat --> TrackMetrics
+TrackMetrics --> SaveHighlights
+SaveHighlights --> StreamDB
+
+subgraph Post-Stream Wrap Up
+StopBroadcast[StopBroadcast]
+GenerateVOD[[GenerateVOD]]
+ReviewAnalytics[/ReviewAnalytics/]
+ArchiveContent[ArchiveContent]
+PublishClips[PublishClips]
+end
+
+SaveHighlights --> StopBroadcast
+StopBroadcast --> GenerateVOD
+GenerateVOD -->|e| ReviewAnalytics
+GenerateVOD -->|e| StreamDB
+ReviewAnalytics --> ArchiveContent
+ArchiveContent --> PublishClips
+PublishClips --> End

@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Court session begins])
+End([Verdict enforced and case closed])
+Archive[(Case Records Database)]
+PublicExit([ ])
+MediaNotice[/Public announcement of verdict/]
+
+Start --> ClerkCall
+
+subgraph Pre-Trial Procedures
+ClerkCall[Clerk calls the case to order]
+Appearances[/Parties announce appearances/]
+JuryCheck{Is this a jury trial?}
+JudgeIntro[Judge outlines courtroom procedures]
+PleaConfirm{Is plea already entered?}
+EnterPlea[/Defendant enters plea/]
+PreMotions[[Resolve pre-trial motions]]
+AdmitEvidence{Is evidence admissible?}
+ExcludeEvidence[Evidence excluded from record]
+ApproveEvidence[Evidence approved for trial]
+end
+
+ClerkCall --> Appearances
+Appearances --> JuryCheck
+JuryCheck -- Yes --> JurySelect
+JuryCheck -- No --> JudgeIntro
+PleaConfirm -- No plea --> EnterPlea
+PleaConfirm -- Plea exists --> PreMotions
+
+subgraph Jury Management
+JurySelect[[Conduct voir dire]]
+JurorChallenge{Any juror challenged?}
+ReplaceJuror[Replace challenged juror]
+SwearJury[Swear in selected jury]
+end
+
+JurySelect --> JurorChallenge
+JurorChallenge -- Yes --> ReplaceJuror
+JurorChallenge -- No --> SwearJury
+ReplaceJuror --> JurySelect
+SwearJury --> JudgeIntro
+
+JudgeIntro --> PleaConfirm
+EnterPlea --> PreMotions
+PreMotions --> AdmitEvidence
+AdmitEvidence -- No --> ExcludeEvidence
+AdmitEvidence -- Yes --> ApproveEvidence
+ApproveEvidence --> OpeningStatements
+ExcludeEvidence --> OpeningStatements
+
+subgraph Trial Proceedings
+OpeningStatements[Attorneys deliver opening statements]
+ProsecutionCase[[Prosecution presents case-in-chief]]
+CrossExam1[Defense cross-examines witnesses]
+DefenseCase[[Defense presents evidence]]
+CrossExam2[Prosecution cross-examines defense witnesses]
+Rebuttal{Rebuttal evidence needed?}
+ClosingArguments[Attorneys deliver closing arguments]
+JuryInstructions[/Judge instructs jury on the law/]
+end
+
+OpeningStatements --> ProsecutionCase
+ProsecutionCase --> CrossExam1
+CrossExam1 --> DefenseCase
+DefenseCase --> CrossExam2
+CrossExam2 --> Rebuttal
+Rebuttal -- Yes --> ProsecutionCase
+Rebuttal -- No --> ClosingArguments
+ClosingArguments --> JuryInstructions
+
+subgraph Deliberation and Verdict
+JuryDeliberation[[Jury deliberates privately]]
+VerdictReached{Has jury reached verdict?}
+HungJury[Declare mistrial]
+ReadVerdict[/Verdict read in open court/]
+SentencingPhase{Is defendant guilty?}
+SentencingHearing[[Conduct sentencing hearing]]
+AcquittalRelease[Defendant released]
+end
+
+JuryInstructions --> JuryDeliberation
+JuryDeliberation --> VerdictReached
+VerdictReached -- No --> HungJury
+VerdictReached -- Yes --> ReadVerdict
+HungJury --> End
+ReadVerdict --> SentencingPhase
+SentencingPhase -- Guilty --> SentencingHearing
+SentencingPhase -- Not guilty --> AcquittalRelease
+AcquittalRelease --> Archive
+SentencingHearing --> Archive
+
+Archive --> MediaNotice
+MediaNotice --> PublicExit
+PublicExit --> End

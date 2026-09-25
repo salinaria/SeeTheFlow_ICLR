@@ -1,0 +1,104 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Archive([Archive])
+BaggageDB[(BaggageDB)]
+PaymentGateway[(PaymentGateway)]
+AirlinePolicy[(AirlinePolicy)]
+
+Start --> ReportChannel
+
+%% Intake Phase
+subgraph Intake and Registration
+ReportChannel[/ReportChannel/]
+CollectDetails[CollectDetails]
+CaptureBagInfo[CaptureBagInfo]
+ScanDocs[/ScanDocs/]
+ValidateCompleteness{ValidateCompleteness}
+RequestMoreInfo[RequestMoreInfo]
+CreateCase[CreateCase]
+GenerateClaimID[GenerateClaimID]
+SendConfirmation[/SendConfirmation/]
+LogCase[[LogCase]]
+IntakeComplete([IntakeComplete])
+end
+
+ReportChannel --> CollectDetails
+CollectDetails --> CaptureBagInfo
+CaptureBagInfo --> ScanDocs
+ScanDocs --> ValidateCompleteness
+ValidateCompleteness -- No --> RequestMoreInfo
+RequestMoreInfo --> CollectDetails
+ValidateCompleteness -- Yes --> CreateCase
+CreateCase --> GenerateClaimID
+GenerateClaimID --> SendConfirmation
+SendConfirmation --> LogCase
+LogCase --> IntakeComplete
+
+IntakeComplete --> BaggageDB
+
+%% Investigation Phase
+subgraph Tracing and Investigation
+AssignAgent[AssignAgent]
+ReviewFlightData[ReviewFlightData]
+CheckScanHistory[/CheckScanHistory/]
+LocateBag{LocateBag}
+NotifyFound[/NotifyFound/]
+ArrangeDelivery[ArrangeDelivery]
+UpdateStatusFound[UpdateStatusFound]
+EscalateSearch[EscalateSearch]
+ContactAirports[ContactAirports]
+TraceComplete([TraceComplete])
+end
+
+BaggageDB --> AssignAgent
+AssignAgent --> ReviewFlightData
+ReviewFlightData --> CheckScanHistory
+CheckScanHistory --> LocateBag
+LocateBag -- Yes --> NotifyFound
+NotifyFound --> ArrangeDelivery
+ArrangeDelivery --> UpdateStatusFound
+UpdateStatusFound --> TraceComplete
+LocateBag -- No --> EscalateSearch
+EscalateSearch --> ContactAirports
+ContactAirports --> TraceComplete
+
+TraceComplete --> CompensationDecision
+
+%% Compensation Phase
+subgraph Compensation and Settlement
+CompensationDecision{CompensationDecision}
+WaitPeriod[WaitPeriod]
+DeclareLost[DeclareLost]
+CalculateComp[CalculateComp]
+CheckPolicy[[CheckPolicy]]
+RequestReceipts[/RequestReceipts/]
+ApproveComp{ApproveComp}
+InitiatePayment[InitiatePayment]
+ProcessPayment[/ProcessPayment/]
+SendDenial[/SendDenial/]
+UpdateStatusClosed[UpdateStatusClosed]
+SettlementComplete([SettlementComplete])
+end
+
+CompensationDecision -- No --> WaitPeriod
+WaitPeriod --> LocateBag
+CompensationDecision -- Yes --> DeclareLost
+DeclareLost --> CalculateComp
+CalculateComp --> CheckPolicy
+CheckPolicy --> AirlinePolicy
+CheckPolicy --> RequestReceipts
+RequestReceipts --> ApproveComp
+ApproveComp -- Yes --> InitiatePayment
+InitiatePayment --> PaymentGateway
+PaymentGateway --> ProcessPayment
+ProcessPayment --> UpdateStatusClosed
+ApproveComp -- No --> SendDenial
+SendDenial --> UpdateStatusClosed
+UpdateStatusClosed --> SettlementComplete
+
+SettlementComplete --> Archive
+Archive --> End
+TraceComplete -- Delivered --> End

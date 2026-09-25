@@ -1,0 +1,70 @@
+flowchart TD
+    A([Network Setup Initiated])
+    B([ ])
+    C[Define business and technical requirements]
+    D[/Gather user and system inputs/]
+    E{Requirements approved?}
+    F[Revise requirements document]
+    G[Identify network scope]
+    H[Assess site readiness and constraints]
+    I{Site ready?}
+    J[Prepare physical environment]
+    K[Select topology model]
+    L{Cloud or On-Prem?}
+    M[Design cloud architecture]
+    N[Design on-prem infrastructure]
+    O[[Create detailed network design]]
+    P[/Review design with stakeholders/]
+    Q{Design approved?}
+    R[Update architecture diagrams]
+    S[Procure hardware and licenses]
+    T[(Asset Inventory Database)]
+    U[Install network devices]
+    V[Configure IP addressing and VLANs]
+    W[Implement routing protocols]
+    X[Apply firewall and security policies]
+    Y[[Run connectivity and performance tests]]
+    Z{Tests successful?}
+    AA[Resolve configuration issues]
+    AB[/Document configurations and credentials/]
+    AC[(Configuration Repository)]
+    AD[Train support team]
+    AE([Network Operational])
+    AF([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> C
+    E -- Yes --> G
+    G --> H
+    H --> I
+    I -- No --> J
+    J --> H
+    I -- Yes --> K
+    K --> L
+    L -- Cloud --> M
+    L -- On-Prem --> N
+    M --> O
+    N --> O
+    O --> P
+    P --> Q
+    Q -- No --> R
+    R --> O
+    Q -- Yes --> S
+    S --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X --> Y
+    Y --> Z
+    Z -- No --> AA
+    AA --> V
+    Z -- Yes --> AB
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE --> AF

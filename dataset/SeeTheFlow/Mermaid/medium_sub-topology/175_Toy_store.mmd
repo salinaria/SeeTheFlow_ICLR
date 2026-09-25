@@ -1,0 +1,116 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+SalesDB[(SalesDB)]
+SupplierDB[(SupplierDB)]
+
+Start --> BrowseStore
+
+%% In-Store Operations
+subgraph InStoreOperations [InStoreOperations]
+
+BrowseStore[BrowseStore]
+AssistCustomer[[AssistCustomer]]
+ProductInquiry[/ProductInquiry/]
+CheckStock{CheckStock}
+OfferAlternatives[OfferAlternatives]
+AddToCart[AddToCart]
+ProceedToCheckout[ProceedToCheckout]
+ApplyDiscount[/ApplyDiscount/]
+DiscountValid{DiscountValid}
+ProcessPayment[[ProcessPayment]]
+PaymentMethod{PaymentMethod}
+PrintReceipt[PrintReceipt]
+GiftWrapOption{GiftWrapOption}
+WrapGift[WrapGift]
+
+BrowseStore --> ProductInquiry
+ProductInquiry --> AssistCustomer
+AssistCustomer --> CheckStock
+CheckStock -- No --> OfferAlternatives
+OfferAlternatives --> BrowseStore
+CheckStock -- Yes --> AddToCart
+AddToCart --> ProceedToCheckout
+ProceedToCheckout --> ApplyDiscount
+ApplyDiscount --> DiscountValid
+DiscountValid -- Invalid --> ProcessPayment
+DiscountValid -- Valid --> ProcessPayment
+ProcessPayment --> PaymentMethod
+PaymentMethod -- Card --> PrintReceipt
+PaymentMethod -- Cash --> PrintReceipt
+PrintReceipt --> GiftWrapOption
+GiftWrapOption -- Yes --> WrapGift
+GiftWrapOption -- No --> UpdateSales
+WrapGift --> UpdateSales
+
+end
+
+%% Online Sales Channel
+subgraph OnlineStore [OnlineStore]
+
+BrowseOnline[BrowseOnline]
+SearchToy[/SearchToy/]
+ViewDetails[ViewDetails]
+AddToOnlineCart[AddToOnlineCart]
+ReviewCart[ReviewCart]
+ProceedOnlineCheckout[ProceedOnlineCheckout]
+EnterShipping[/EnterShipping/]
+OnlinePayment[[OnlinePayment]]
+PaymentApproved{PaymentApproved}
+SendConfirmation[SendConfirmation]
+
+BrowseOnline --> SearchToy
+SearchToy --> ViewDetails
+ViewDetails --> AddToOnlineCart
+AddToOnlineCart --> ReviewCart
+ReviewCart --> ProceedOnlineCheckout
+ProceedOnlineCheckout --> EnterShipping
+EnterShipping --> OnlinePayment
+OnlinePayment --> PaymentApproved
+PaymentApproved -- No --> ReviewCart
+PaymentApproved -- Yes --> SendConfirmation
+SendConfirmation --> UpdateSales
+
+end
+
+%% Inventory and Procurement
+subgraph InventoryProcurement [InventoryProcurement]
+
+UpdateSales[UpdateSales]
+UpdateInventory[UpdateInventory]
+LowStockCheck{LowStockCheck}
+CreatePurchaseOrder[CreatePurchaseOrder]
+ApproveOrder[[ApproveOrder]]
+SendToSupplier[/SendToSupplier/]
+ReceiveShipment[ReceiveShipment]
+InspectGoods[InspectGoods]
+RestockShelves[RestockShelves]
+UpdateInventorySystem[UpdateInventorySystem]
+
+UpdateSales --> UpdateInventory
+UpdateInventory --> LowStockCheck
+LowStockCheck -- Yes --> CreatePurchaseOrder
+LowStockCheck -- No --> End
+CreatePurchaseOrder --> ApproveOrder
+ApproveOrder -- Approved --> SendToSupplier
+ApproveOrder -- Rejected --> ExitEmpty
+SendToSupplier --> SupplierDB
+SendToSupplier --> ReceiveShipment
+ReceiveShipment --> InspectGoods
+InspectGoods -- Accepted --> RestockShelves
+InspectGoods -- Damaged --> SendToSupplier
+RestockShelves --> UpdateInventorySystem
+UpdateInventorySystem --> InventoryDB
+UpdateInventory --> InventoryDB
+UpdateSales --> SalesDB
+
+end
+
+WrapGift --> End
+SendConfirmation --> End
+CustomerDB --> ApplyDiscount

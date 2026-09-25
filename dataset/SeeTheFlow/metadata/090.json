@@ -1,0 +1,72 @@
+{
+  "index": 90,
+  "context": "Client onboarding",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start]) \nB[/Receive client inquiry/] \nC[Capture basic client details in CRM] \nD{Is inquiry complete and valid?} \nE[Request missing information from client] \nF[/Collect required documents/] \nG{Are documents compliant?} \nH[Notify client of compliance gaps] \nI[[Perform KYC and risk assessment]] \nJ{Risk level acceptable?} \nK[Escalate to compliance officer] \nL[(Client Database)] \nM[Create client profile] \nN[[Generate service agreement]] \nO[/Send agreement for signature/] \nP{Agreement signed?} \nQ[Activate client account] \nR([Onboarding completed]) \nS([ ]) \n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> B\nD -- Yes --> F\nF --> G\nG -- No --> H\nH --> F\nG -- Yes --> I\nI --> J\nJ -- High Risk --> K\nK --> S\nJ -- Acceptable --> M\nM --> L\nL --> N\nN --> O\nO --> P\nP -- No --> O\nP -- Yes --> Q\nQ --> R",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    Start([Client expresses interest])\n    End([Onboarding completed])\n    Exit([ ])\n    CRM[(CRM Database)]\n    DocStore[(Document Repository)]\n\n    Start --> IntakeForm\n\n    IntakeForm[/Client submits onboarding form/]\n    IntakeForm -->|Form received| CreateRecord\n\n    CreateRecord[Create client profile in system]\n    CreateRecord --> CRM\n\n    CRM --> AssignRM\n\n    AssignRM[Assign relationship manager]\n    AssignRM --> KYCStart\n\n    subgraph Initial Assessment\n        KYCStart[[Initiate KYC procedure]]\n        CollectDocs[/Collect identification documents/]\n        VerifyDocs[Verify document authenticity]\n        Completeness{All documents complete?}\n        RequestMore[/Request missing information/]\n\n        KYCStart --> CollectDocs\n        CollectDocs --> VerifyDocs\n        VerifyDocs --> Completeness\n        Completeness -- No --> RequestMore\n        RequestMore --> CollectDocs\n    end\n\n    Completeness -- Yes --> RiskAssessment\n\n    subgraph Risk and Compliance Review\n        RiskAssessment[Perform risk assessment]\n        SanctionsCheck[[Run sanctions screening]]\n        RiskLevel{Risk level acceptable?}\n        ComplianceApproval[Compliance approval]\n        RejectClient[Reject application]\n\n        RiskAssessment --> SanctionsCheck\n        SanctionsCheck --> RiskLevel\n        RiskLevel -- High --> RejectClient\n        RiskLevel -- Low or Medium --> ComplianceApproval\n    end\n\n    RejectClient -->|Notify rejection| Exit\n\n    ComplianceApproval -->|Approved| ContractPrep\n\n    subgraph Agreement and Setup\n        ContractPrep[Prepare service agreement]\n        SendContract[/Send contract to client/]\n        ContractSigned{Contract signed?}\n        Reminder[/Send signature reminder/]\n        AccountSetup[[Provision client account]]\n        StoreDocs[Archive signed documents]\n\n        ContractPrep --> SendContract\n        SendContract --> ContractSigned\n        ContractSigned -- No --> Reminder\n        Reminder --> SendContract\n        ContractSigned -- Yes --> AccountSetup\n        AccountSetup --> StoreDocs\n    end\n\n    StoreDocs --> DocStore\n    AccountSetup --> ActivateServices\n\n    ActivateServices[Activate products and services]\n    ActivateServices -->|Services live| WelcomeCall\n\n    WelcomeCall[Conduct welcome call and orientation]\n    WelcomeCall --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nST([Start Client Onboarding])\nINQ[/Receive client inquiry/]\nLOG[Log inquiry in CRM]\nDB1[(Lead Database)]\nQUAL{Is client qualified?}\nREQ[/Request additional information/]\nWAIT[Await client response]\nNOEND([End onboarding - Not qualified])\nMEET[Schedule discovery meeting]\nCAL[[Coordinate calendars]]\nDISC[Conduct needs assessment]\nSCOPE[Define service scope]\nPROP[[Prepare proposal document]]\nSEND[/Send proposal to client/]\nDEC{Proposal accepted?}\nREV[Revise proposal terms]\nREJ([End onboarding - Proposal declined])\nKYC[[Perform compliance checks]]\nDOCS[/Collect KYC documents/]\nCOMP{Compliance approved?}\nCOMPDB[(Compliance Records)]\nAGREE[Draft service agreement]\nLEGAL[[Legal review process]]\nSIGN[/Obtain signed agreement/]\nSETUP[Create client account]\nSYS[(Client System Database)]\nCONF[/Send welcome package/]\nTRAIN[Schedule onboarding session]\nGO[Activate services]\nEND([Client fully onboarded])\nEMPTY([ ])\n\nST -- Inquiry received --> INQ\nINQ -- Log details --> LOG\nLOG -- Store record --> DB1\nLOG -- Evaluate lead --> QUAL\nQUAL -- No --> REQ\nREQ --> WAIT\nWAIT -- Information received --> QUAL\nREQ -- No response --> NOEND\nQUAL -- Yes --> MEET\nMEET -- Meeting scheduled --> CAL\nCAL -- Confirmed --> DISC\nDISC -- Requirements captured --> SCOPE\nSCOPE -- Scope approved internally --> PROP\nPROP -- Proposal ready --> SEND\nSEND -- Await decision --> DEC\nDEC -- No --> REV\nREV --> SEND\nREV -- Client withdraws --> REJ\nDEC -- Yes --> KYC\nKYC -- Initiate verification --> DOCS\nDOCS -- Documents submitted --> COMP\nCOMP -- No --> REQ\nCOMP -- Yes --> COMPDB\nCOMPDB --> AGREE\nAGREE -- Draft completed --> LEGAL\nLEGAL -- Approved by legal --> SIGN\nSIGN -- Signed --> SETUP\nSIGN -- Not signed --> REJ\nSETUP -- Account created --> SYS\nSYS -- Data synchronized --> CONF\nCONF -- Welcome sent --> TRAIN\nTRAIN -- Session completed --> GO\nGO -- Services live --> END\nEND --> EMPTY",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Client onboarding initiated])\nEnd([Onboarding completed])\nAbort([Onboarding terminated])\nEmptyExit([ ])\n\nCRM[(CRM Database)]\nDocStore[(Document Repository)]\nAuditDB[(Audit Log Database)]\n\nStart --> IntakeForm\nStart -- Trigger --> CRM\n\nsubgraph Initial_Engagement [Initial Engagement]\n    IntakeForm[/Client submits onboarding form/]\n    CaptureLead[Record lead information in system]\n    AssignRep[Assign relationship manager]\n    IntroCall[Schedule introductory call]\n    NeedsAssessment[Conduct needs assessment meeting]\n    Qualified{Is client qualified?}\n    RejectNotice[Send polite rejection notice]\n    ArchiveLead[Archive unqualified lead]\nend\n\nIntakeForm --> CaptureLead\nCaptureLead --> AssignRep\nAssignRep -- Scheduled --> IntroCall\nIntroCall --> NeedsAssessment\nNeedsAssessment --> Qualified\nQualified -- No --> RejectNotice\nRejectNotice --> ArchiveLead\nArchiveLead --> Abort\nQualified -- Yes --> KYCStart\n\nsubgraph Compliance_and_Verification [Compliance and Verification]\n    KYCStart[Initiate KYC process]\n    CollectDocs[/Collect identity and corporate documents/]\n    UploadDocs[Upload documents to repository]\n    VerifyIdentity[[Run identity verification service]] \n    SanctionsCheck[[Screen against sanctions lists]]\n    RiskAssessment[Perform risk assessment scoring]\n    RiskLevel{Is risk acceptable?}\n    EscalateReview[Escalate to compliance officer]\n    ComplianceApproval{Compliance approval granted?}\nend\n\nKYCStart --> CollectDocs\nCollectDocs --> UploadDocs\nUploadDocs --> DocStore\nUploadDocs --> VerifyIdentity\nVerifyIdentity -- Passed --> SanctionsCheck\nVerifyIdentity -- Failed --> EscalateReview\nSanctionsCheck --> RiskAssessment\nRiskAssessment --> RiskLevel\nRiskLevel -- Low or Medium --> ComplianceApproval\nRiskLevel -- High --> EscalateReview\nEscalateReview --> ComplianceApproval\nComplianceApproval -- Rejected --> Abort\nComplianceApproval -- Approved --> AgreementPrep\n\nsubgraph Agreement_and_Setup [Agreement and Account Setup]\n    AgreementPrep[Prepare service agreement]\n    SendContract[/Send contract for signature/]\n    Signed{Contract signed?}\n    Reminder[Send signature reminder]\n    CreateAccount[Create client account in system]\n    ConfigureServices[Configure subscribed services]\n    InternalNotify[Notify internal stakeholders]\n    WelcomePack[/Send welcome package to client/]\nend\n\nAgreementPrep --> SendContract\nSendContract --> Signed\nSigned -- No --> Reminder\nReminder --> SendContract\nSigned -- Yes --> CreateAccount\nCreateAccount --> CRM\nCreateAccount --> ConfigureServices\nConfigureServices --> InternalNotify\nInternalNotify --> WelcomePack\nWelcomePack --> End\n\nCRM --> AuditDB\nComplianceApproval -- Log decision --> AuditDB\nEnd --> EmptyExit\nAbort --> EmptyExit",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Client Onboarding Start])\n    B[Receive initial inquiry from prospective client]\n    C[/Capture client contact details/]\n    D[(CRM Database)]\n    E[Log lead]\n    F{Is inquiry complete?}\n    G[Request missing information from client]\n    H[/Receive completed information/]\n    I[Qualify lead]\n    J{Is client qualified?}\n    K[Send polite decline notice]\n    L([ ])\n    M[Assign account manager]\n    N[[Conduct needs assessment meeting]]\n    O[/Document client requirements/]\n    P[(Requirements Repository)]\n    Q[Define scope]\n    R{Scope approved internally?}\n    S[Revise scope]\n    T[Prepare proposal and pricing]\n    U[/Send proposal to client/]\n    V{Client approves proposal?}\n    W[Negotiate terms]\n    X{Agreement reached?}\n    Y[Close opportunity as lost]\n    Z([ ])\n    AA[Generate contract]\n    AB[[Legal review process]]\n    AC{Contract approved by legal?}\n    AD[Amend contract]\n    AE[/Send contract for signature/]\n    AF{Client signed contract?}\n    AG[Send reminder]\n    AH[(Signed Contracts Archive)]\n    AI[Create client profile]\n    AJ[(Client Master Database)]\n    AK[Provision services]\n    AL[[Internal kickoff meeting]]\n    AM[/Share onboarding plan with client/]\n    AN[Schedule training sessions]\n    AO[Configure systems]\n    AP{Configuration complete?}\n    AQ[Resolve setup issues]\n    AR[Go live]\n    AS([Client Onboarding Complete])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> H\n    H --> I\n    F -- Yes --> I\n    I --> J\n    J -- No --> K\n    K --> L\n    J -- Yes --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> S\n    S --> Q\n    R -- Yes --> T\n    T --> U\n    U --> V\n    V -- No --> W\n    W --> X\n    X -- No --> Y\n    Y --> Z\n    X -- Yes --> AA\n    V -- Yes --> AA\n    AA --> AB\n    AB --> AC\n    AC -- No --> AD\n    AD --> AA\n    AC -- Yes --> AE\n    AE --> AF\n    AF -- No --> AG\n    AG --> AF\n    AF -- Yes --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AP\n    AP -- No --> AQ\n    AQ --> AO\n    AP -- Yes --> AR\n    AR --> AS",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Client onboarding initiated])\nIntakeForm[/Client submits onboarding request/]\nCRM[(CRM Database)]\nArchive[(Document Archive)]\nEnd([Client fully onboarded])\nAbort([Onboarding terminated])\nEmptyEnd([ ])\n\nStart --> IntakeForm\nIntakeForm -->|Data captured| CRM\n\nsubgraph Pre-Qualification Phase\nPQ1[Review submitted information for completeness]\nPQ2{Is the application complete?}\nPQ3[/Request missing information/]\nPQ4[Receive additional documents]\nPQ5[Perform initial eligibility screening]\nPQ6{Eligible client?}\nPQ7[Send polite rejection notice]\nPQ8[[Log rejection reason]] \nend\n\nIntakeForm --> PQ1\nPQ1 --> PQ2\nPQ2 -- No --> PQ3\nPQ3 -->|Client responds| PQ4\nPQ4 --> PQ1\nPQ2 -- Yes --> PQ5\nPQ5 --> PQ6\nPQ6 -- No --> PQ7\nPQ7 --> PQ8\nPQ8 --> Abort\nPQ6 -- Yes --> KYC1\n\nsubgraph Compliance and Risk Assessment\nKYC1[Collect identity verification documents]\nKYC2[[Run KYC verification]]\nKYC3{KYC passed?}\nKYC4[Initiate enhanced due diligence]\nKYC5[[Risk scoring engine]]\nKYC6{Risk acceptable?}\nKYC7[Escalate to compliance officer]\nKYC8{Compliance approval?}\nKYC9[Mark client as rejected due to risk]\nend\n\nKYC1 --> KYC2\nKYC2 --> KYC3\nKYC3 -- No --> KYC4\nKYC4 --> KYC5\nKYC3 -- Yes --> KYC5\nKYC5 --> KYC6\nKYC6 -- High risk --> KYC7\nKYC7 --> KYC8\nKYC8 -- Denied --> KYC9\nKYC9 --> Abort\nKYC8 -- Approved --> Setup1\nKYC6 -- Acceptable --> Setup1\n\nsubgraph Account Setup and Agreement\nSetup1[Create client profile in system]\nSetup2[/Send service agreement to client/]\nSetup3{Agreement signed?}\nSetup4[Send reminder notification]\nSetup5[Receive signed agreement]\nSetup6[[Provision account and credentials]]\nSetup7[Configure billing details]\nSetup8[(Billing System)]\nSetup9[Store signed documents]\nend\n\nSetup1 --> CRM\nSetup1 --> Setup2\nSetup2 --> Setup3\nSetup3 -- No --> Setup4\nSetup4 --> Setup3\nSetup3 -- Yes --> Setup5\nSetup5 --> Setup6\nSetup6 --> Setup7\nSetup7 --> Setup8\nSetup5 --> Setup9\nSetup9 --> Archive\nSetup6 --> Welcome1\n\nsubgraph Activation and Orientation\nWelcome1[Prepare welcome package]\nWelcome2[/Send welcome email with credentials/]\nWelcome3[Schedule kickoff meeting]\nWelcome4{Kickoff completed?}\nWelcome5[Conduct onboarding training session]\nWelcome6[Collect initial feedback]\nend\n\nWelcome1 --> Welcome2\nWelcome2 --> Welcome3\nWelcome3 --> Welcome4\nWelcome4 -- No --> Welcome3\nWelcome4 -- Yes --> Welcome5\nWelcome5 --> Welcome6\nWelcome6 -->|Feedback logged| CRM\nWelcome6 --> End\n\nAbort --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 46,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

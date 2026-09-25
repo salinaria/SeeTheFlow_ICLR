@@ -1,0 +1,73 @@
+flowchart TD
+
+A([Patient Arrives at Emergency Room])
+B[/Patient identification and chief complaint/]
+C[Initial registration]
+D[(Electronic Health Record Database)]
+E[Retrieve patient history]
+F{Is condition life threatening?}
+G[Immediate transfer to resuscitation area]
+H[[Activate trauma or code team]]
+I[Primary survey and stabilization]
+J[Airway management]
+K[Breathing assessment]
+L[Circulation support]
+M[/Vital signs monitoring/]
+N{Stable after primary survey?}
+O[Continue resuscitation efforts]
+P[Secondary survey and detailed assessment]
+Q[/Order laboratory tests/]
+R[/Order imaging studies/]
+S[(Laboratory Information System)]
+T[(Radiology System)]
+U[Review diagnostic results]
+V{Critical findings detected?}
+W[Initiate emergency intervention]
+X[[Prepare operating room]]
+Y[Administer medications]
+Z{Requires hospital admission?}
+AA[Arrange inpatient bed]
+AB[(Bed Management System)]
+AC[Prepare discharge instructions]
+AD[/Provide prescriptions and follow up plan/]
+AE([Patient exits emergency department])
+AF([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- Yes --> G
+F -- No --> P
+G --> H
+H --> I
+I --> J
+I --> K
+I --> L
+J --> M
+K --> M
+L --> M
+M --> N
+N -- No --> O
+N -- Yes --> P
+O --> I
+P --> Q
+P --> R
+Q --> S
+R --> T
+S --> U
+T --> U
+U --> V
+V -- Yes --> W
+V -- No --> Y
+W --> X
+X --> Z
+Y --> Z
+Z -- Admit --> AA
+Z -- Discharge --> AC
+AA --> AB
+AB --> AE
+AC --> AD
+AD --> AE
+AE --> AF

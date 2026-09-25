@@ -1,0 +1,53 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Define competition format and categories]
+D[Event Setup]
+E[/Collect player registrations/]
+F[(Player Database)]
+G[Validate eligibility and rankings]
+H{Eligible?}
+I[Notify rejection with reasons]
+J[Confirm participation and fees]
+K[(Match Schedule DB)]
+L[Generate tournament bracket]
+M[[Assign referees and courts]] 
+N[Publish match schedule to participants]
+O{Player check-in complete?}
+P[Update walkover status]
+Q[Conduct matches according to rules]
+R[/Record match scores/]
+S[(Results Database)]
+T{Match dispute raised?}
+U[[Review dispute and apply decision]]
+V[Advance winners to next round]
+W{Final match completed?}
+X[Announce champions and distribute awards]
+Y([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- Store data --> F
+F --> G
+G --> H
+H -- No --> I
+H -- Yes --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+O -- Yes --> Q
+Q --> R
+R -- Save results --> S
+S --> T
+T -- Yes --> U
+T -- No --> V
+U --> V
+V --> W
+W -- No --> Q
+W -- Yes --> X
+X --> Y

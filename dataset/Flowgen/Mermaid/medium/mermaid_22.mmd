@@ -1,0 +1,70 @@
+graph LR
+    N0([start])
+    N1[(Immigration Petition)]
+    N2[[Closing Argument]]
+    N3[/Verdict Announcement/]
+    N4[(Settlement Negotiation)]
+    N5[Pro Bono Work]
+    N6{Copyright Infringement}
+    N7(Arbitration Session)
+    N8{Bail Hearing}
+    N9[[Cross_Examination]]
+    N10([Legal Aid Assistance])
+    N11[[Witness Testimony]]
+    N12[Legal Research]
+    N13([end])
+    S0(( ))
+    M1(( ))
+    subgraph Divorce Proceedings
+        nest0_0[[Estate Planning]]
+        nest0_1(Trademark Registration)
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 --> N4
+    N4 -.-> N5
+    N5 -.-> N6
+    N6 --> |no| N7
+    N7 --> N8
+    N8 --> N9
+    N9 -.-> |yes| N10
+    N10 --> |yes| N11
+    N11 --> N12
+    N12 --> N13
+    nest0_0 -.-> |no| nest0_1
+    N11 --> nest0_0
+    nest0_1 -.-> |yes| N10
+    N5 -.-> S0
+    S0 -.-> N13
+    S0 -.-> N11
+    S0 --> N8
+    N0 --> M1
+    N1 --> M1
+    M1 --> N3
+    style S0 fill:#DACBE3,stroke:#A188D0
+    style M1 fill:#DFE7EB,stroke:#B0C5CD
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#6EB76D,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#B0C5CD,stroke-width:2px,fill:none;

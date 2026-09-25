@@ -1,0 +1,97 @@
+flowchart TD
+
+Start([Start])
+PolicyDB[(PolicyDB)]
+AssetDB[(AssetDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> HRNotify[HRNotify]
+HRNotify --> PolicyCheck{PolicyCheck}
+PolicyCheck -- No --> Reject[Reject]
+Reject --> EmptyEnd
+PolicyCheck -- Yes --> Approval[Approval]
+Approval --> ManagerReview[ManagerReview]
+ManagerReview --> RoleFit{RoleFit}
+RoleFit -- No --> AltPlan[AltPlan]
+AltPlan --> EmptyEnd
+RoleFit -- Yes --> ITTicket[ITTicket]
+ITTicket --> AssetDB
+
+subgraph HR_and_Compliance [HR_and_Compliance]
+
+ContractUpdate[ContractUpdate]
+TaxReview[TaxReview]
+DataAgreement[DataAgreement]
+BenefitsAdjust[BenefitsAdjust]
+ComplianceCheck{ComplianceCheck}
+HRComplete[[HRComplete]]
+
+ContractUpdate --> TaxReview
+TaxReview --> DataAgreement
+DataAgreement --> BenefitsAdjust
+BenefitsAdjust --> ComplianceCheck
+ComplianceCheck -- Yes --> HRComplete
+ComplianceCheck -- No --> ContractUpdate
+
+end
+
+subgraph IT_Infrastructure_Setup [IT_Infrastructure_Setup]
+
+DeviceAssign[DeviceAssign]
+DeviceConfig[DeviceConfig]
+VPNSetup[VPNSetup]
+AccountCreate[AccountCreate]
+MFAEnable[MFAEnable]
+SecurityTraining[[SecurityTraining]]
+AccessTest{AccessTest}
+ShipEquipment[/ShipEquipment/]
+ReceiveConfirm[/ReceiveConfirm/]
+ITReady[[ITReady]]
+
+DeviceAssign --> DeviceConfig
+DeviceConfig --> VPNSetup
+VPNSetup --> AccountCreate
+AccountCreate --> MFAEnable
+MFAEnable --> SecurityTraining
+SecurityTraining --> AccessTest
+AccessTest -- Yes --> ShipEquipment
+AccessTest -- No --> DeviceConfig
+ShipEquipment --> ReceiveConfirm
+ReceiveConfirm --> ITReady
+
+end
+
+subgraph Workspace_and_Productivity [Workspace_and_Productivity]
+
+WorkspaceGuide[/WorkspaceGuide/]
+ErgoCheck[ErgoCheck]
+InternetCheck{InternetCheck}
+UpgradeNet[UpgradeNet]
+ToolTraining[[ToolTraining]]
+SetGoals[SetGoals]
+SchedulePlan[SchedulePlan]
+WorkspaceReady[[WorkspaceReady]]
+
+WorkspaceGuide --> ErgoCheck
+ErgoCheck --> InternetCheck
+InternetCheck -- No --> UpgradeNet
+UpgradeNet --> ToolTraining
+InternetCheck -- Yes --> ToolTraining
+ToolTraining --> SetGoals
+SetGoals --> SchedulePlan
+SchedulePlan --> WorkspaceReady
+
+end
+
+HRComplete -- Completed --> DeviceAssign
+ITTicket -- Logged --> ContractUpdate
+ITReady -- Confirmed --> WorkspaceGuide
+WorkspaceReady -- Approved --> GoLive[GoLive]
+GoLive --> Monitor[Monitor]
+Monitor --> ReviewCycle{ReviewCycle}
+ReviewCycle -- Yes --> ManagerReview
+ReviewCycle -- No --> ContinueWork[ContinueWork]
+ContinueWork --> End
+ManagerReview -- Approved --> End
+ManagerReview -- Issues found --> AltPlan

@@ -1,0 +1,79 @@
+flowchart TD
+
+A([User launches game client])
+B([ ])
+C[Initialize chat module]
+D[/Load user profile data/]
+E[(User Database)]
+F{Is user authenticated?}
+G[Prompt for login credentials]
+H[/Submit login request/]
+I[[Authentication Service]]
+J{Credentials valid?}
+K[Establish secure session]
+L([ ])
+M[Display game lobby interface]
+N{Join existing chat room?}
+O[/Select chat room/]
+P[Create new chat room]
+Q[(Chat Room Database)]
+R[[Chat Room Service]]
+S[Enter chat interface]
+T[/Type chat message/]
+U{Message contains prohibited content?}
+V[[Content Moderation Service]]
+W{Violation detected?}
+X[Reject message and notify user]
+Y[Encrypt message payload]
+Z[/Transmit message to server/]
+AA[[Real-Time Messaging Engine]]
+AB[(Message Store)]
+AC[Broadcast message to participants]
+AD[/Receive incoming messages/]
+AE[Render message in chat window]
+AF{User reports another player?}
+AG[/Submit report details/]
+AH[[Moderation Review System]]
+AI[Log report and flag account]
+AJ([End chat session])
+
+A --> B
+B --> C
+C --> D -- Request data --> E
+D --> F
+F -- No --> G
+G --> H
+H --> I -- Authenticate -->
+I --> J
+J -- No --> G
+J -- Yes --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> R
+P --> Q -- Store room -->
+Q --> R
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+U -- No --> Y
+V --> W
+W -- Violation --> X
+W -- Clean --> Y
+X --> S
+Y --> Z
+Z --> AA -- Send payload -->
+AA --> AB -- Persist message -->
+AA --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> T
+AG --> AH
+AH --> AI
+AI --> S
+S --> AJ -- User exits -->

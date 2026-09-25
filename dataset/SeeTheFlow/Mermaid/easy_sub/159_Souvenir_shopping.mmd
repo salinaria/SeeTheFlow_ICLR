@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start Souvenir Shopping])
+End([Shopping Complete])
+Abort([ ])
+CustomerDB[(Customer Preferences DB)]
+
+Start --> Need{Define purpose and budget?}
+Need -- Clear --> Research
+Need -- Not clear --> Clarify[Clarify recipient, budget, and occasion]
+Clarify --> Research
+
+subgraph Planning and Research
+Research[Research destination specialties]
+Sources[/Browse travel blogs and reviews/]
+BudgetCheck{Within budget range?}
+Shortlist[Create shortlist of items]
+Research --> Sources
+Sources --> BudgetCheck
+BudgetCheck -- Yes --> Shortlist
+BudgetCheck -- No --> Research
+end
+
+Shortlist --> StoreSelect
+
+subgraph Store Selection
+StoreSelect[Identify reputable stores]
+Compare{Compare price and quality?}
+VisitStore[Visit physical shop or online store]
+StoreDB[(Store Inventory DB)]
+StoreSelect --> Compare
+Compare -- Best option found --> VisitStore
+Compare -- Unsure --> StoreSelect
+VisitStore --> StoreDB
+end
+
+StoreDB --> Evaluate
+
+subgraph Product Evaluation
+Evaluate[Inspect product quality and authenticity]
+Authentic{Authentic and well-made?}
+CheckReviews[/Check ratings or ask locals/]
+Negotiate[[Negotiate price if applicable]]
+Evaluate --> Authentic
+Authentic -- Yes --> Negotiate
+Authentic -- No --> CheckReviews
+CheckReviews --> Evaluate
+end
+
+Negotiate -- Agreed --> Payment
+Negotiate -- Declined --> VisitStore
+
+Payment[/Process payment/]
+PaymentMethod{Preferred payment method available?}
+Receipt[/Issue receipt and warranty/]
+Wrap[Request gift wrapping]
+Feedback[[Record purchase in travel log]]
+
+Payment --> PaymentMethod
+PaymentMethod -- Yes --> Receipt
+PaymentMethod -- No --> Abort
+Receipt --> Wrap
+Wrap --> Feedback
+Feedback --> CustomerDB
+CustomerDB --> End

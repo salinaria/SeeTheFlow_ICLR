@@ -1,0 +1,67 @@
+flowchart TD
+    Start([Start])
+    DefineIntent[DefineIntent]
+    CheckTime{CheckTime}
+    ChooseLocation[ChooseLocation]
+    BrowseOnline[BrowseOnline]
+    TravelStore[TravelStore]
+    EnterStore[EnterStore]
+    NoticeDisplays[NoticeDisplays]
+    EvaluateMood{EvaluateMood}
+    WindowBrowseLoop[WindowBrowseLoop]
+    ViewItem[ViewItem]
+    ReadTag[/ReadTag/]
+    CompareItems[CompareItems]
+    LikeItem{LikeItem}
+    CapturePhoto[CapturePhoto]
+    SaveWishlist[/SaveWishlist/]
+    CheckPrice[CheckPrice]
+    BudgetDecision{BudgetDecision}
+    AskStaff[AskStaff]
+    ReceiveInfo[/ReceiveInfo/]
+    StoreDatabase[(StoreDatabase)]
+    PromotionData[/PromotionData/]
+    TrySample[[TrySample]]
+    SocialShare[SocialShare]
+    ContinueBrowsing{ContinueBrowsing}
+    ExitStore[ExitStore]
+    ReflectExperience[ReflectExperience]
+    MarketingDB[(MarketingDB)]
+    End([End])
+    Empty([Empty])
+
+    Start --> DefineIntent
+    DefineIntent --> CheckTime
+    CheckTime -- Yes --> ChooseLocation
+    CheckTime -- No --> End
+    ChooseLocation -- Online --> BrowseOnline
+    ChooseLocation -- Physical Store --> TravelStore
+    TravelStore --> EnterStore
+    BrowseOnline --> NoticeDisplays
+    EnterStore --> NoticeDisplays
+    NoticeDisplays --> EvaluateMood
+    EvaluateMood -- Engaged --> WindowBrowseLoop
+    EvaluateMood -- Not Interested --> ExitStore
+    WindowBrowseLoop --> ViewItem
+    ViewItem --> ReadTag
+    ReadTag --> CompareItems
+    CompareItems --> LikeItem
+    LikeItem -- Yes --> CheckPrice
+    LikeItem -- No --> ContinueBrowsing
+    CheckPrice --> BudgetDecision
+    BudgetDecision -- Affordable --> TrySample
+    BudgetDecision -- Too Expensive --> CapturePhoto
+    TrySample --> AskStaff
+    AskStaff --> ReceiveInfo
+    ReceiveInfo --> StoreDatabase
+    StoreDatabase --> PromotionData
+    PromotionData --> BudgetDecision
+    CapturePhoto --> SaveWishlist
+    SaveWishlist --> SocialShare
+    SocialShare --> ContinueBrowsing
+    ContinueBrowsing -- Yes --> WindowBrowseLoop
+    ContinueBrowsing -- No --> ExitStore
+    ExitStore --> ReflectExperience
+    ReflectExperience --> MarketingDB
+    MarketingDB --> End
+    End --> Empty

@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Start Thrift Store Visit])
+End([Visit Complete])
+EmptyEnd([ ])
+
+WeatherCheck{Is weather suitable for travel?}
+TransportChoice{Select transportation mode}
+PersonalBudget[/Available spending budget/]
+PurchaseDB[(Purchase History Database)]
+LoyaltyDB[(Loyalty Program Database)]
+ReceiptArchive[(Digital Receipt Archive)]
+
+Start --> WeatherCheck
+WeatherCheck -- Yes --> TransportChoice
+WeatherCheck -- No --> EmptyEnd
+TransportChoice -- Drive --> ArriveStore
+TransportChoice -- Public Transit --> ArriveStore
+TransportChoice -- Walk --> ArriveStore
+PersonalBudget --> BudgetReview
+BudgetReview --> TransportChoice
+
+subgraph Preparation Phase
+ArriveStore[Arrive at thrift store]
+CheckHours{Store open?}
+WaitOutside[Wait until opening time]
+EnterStore[Enter the store]
+GrabCart[Pick up cart or basket]
+SanitizeHands[Use hand sanitizer]
+ReviewPromotions[/Check posted discounts/]
+MembershipCheck{Loyalty member?}
+SignUp[[Register for loyalty program]]
+BudgetReview[Review planned budget]
+EndPrep([Preparation Complete])
+end
+
+ArriveStore --> CheckHours
+CheckHours -- Yes --> EnterStore
+CheckHours -- No --> WaitOutside
+WaitOutside --> CheckHours
+EnterStore --> GrabCart
+GrabCart --> SanitizeHands
+SanitizeHands --> ReviewPromotions
+ReviewPromotions --> MembershipCheck
+MembershipCheck -- Yes --> EndPrep
+MembershipCheck -- No --> SignUp
+SignUp --> LoyaltyDB
+LoyaltyDB --> EndPrep
+
+subgraph Browsing and Selection
+BrowseSections[Browse store sections]
+SelectCategory{Choose category to explore}
+InspectItem[Inspect item condition]
+CheckPrice[/Read price tag/]
+PriceAcceptable{Within budget?}
+AddToCart[Place item in cart]
+ReturnItem[Return item to rack]
+TryOn{Try item on?}
+FittingRoom[[Use fitting room]]
+EvaluateFit{Good fit and style?}
+ContinueBrowsing{Continue shopping?}
+CartReview[Review cart contents]
+RemoveItem[Remove unwanted item]
+end
+
+EndPrep --> BrowseSections
+BrowseSections --> SelectCategory
+SelectCategory -- Clothing --> InspectItem
+SelectCategory -- Home Goods --> InspectItem
+SelectCategory -- Books --> InspectItem
+InspectItem --> CheckPrice
+CheckPrice --> PriceAcceptable
+PriceAcceptable -- Yes --> TryOn
+PriceAcceptable -- No --> ReturnItem
+ReturnItem --> ContinueBrowsing
+TryOn -- Yes --> FittingRoom
+TryOn -- No --> AddToCart
+FittingRoom --> EvaluateFit
+EvaluateFit -- Good --> AddToCart
+EvaluateFit -- Poor --> ReturnItem
+AddToCart --> ContinueBrowsing
+ContinueBrowsing -- Yes --> BrowseSections
+ContinueBrowsing -- No --> CartReview
+CartReview --> RemoveItem
+RemoveItem --> PriceAcceptable
+
+subgraph Checkout Process
+ProceedToRegister[Go to checkout counter]
+Queue{Line present?}
+WaitInLine[Wait in queue]
+CashierScan[[Scan items at register]]
+ApplyDiscount{Eligible discount?}
+ProcessPayment[[Process payment]]
+PaymentMethod{Select payment method}
+PrintReceipt[/Print or email receipt/]
+BagItems[Bag purchased items]
+ExitStore[Leave the store]
+end
+
+CartReview --> ProceedToRegister
+ProceedToRegister --> Queue
+Queue -- Yes --> WaitInLine
+Queue -- No --> CashierScan
+WaitInLine --> CashierScan
+CashierScan --> ApplyDiscount
+ApplyDiscount -- Yes --> LoyaltyDB
+ApplyDiscount -- No --> PaymentMethod
+LoyaltyDB --> PaymentMethod
+PaymentMethod -- Card --> ProcessPayment
+PaymentMethod -- Cash --> ProcessPayment
+ProcessPayment -- Approved --> PrintReceipt
+ProcessPayment -- Declined --> PaymentMethod
+PrintReceipt --> ReceiptArchive
+ReceiptArchive --> BagItems
+BagItems --> ExitStore
+ExitStore --> PurchaseDB
+PurchaseDB --> End

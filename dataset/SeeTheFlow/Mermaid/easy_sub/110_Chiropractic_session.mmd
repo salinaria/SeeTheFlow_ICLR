@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Patient Arrives])
+End([Session Closed])
+Empty([ ])
+
+EHR[(EHR Database)]
+BillingDB[(Billing System)]
+FollowUp[/Automated Reminder Service/]
+
+Start --> CheckIn
+Start -->|Returning patient| RetrieveRecord
+
+subgraph Intake_and_Assessment [Intake and Assessment]
+CheckIn[/Collect patient information and consent forms/]
+VerifyInsurance[Verify coverage]
+RetrieveRecord[[Load patient history]]
+History[Document current complaints and history]
+Vitals[Record vitals and posture scan]
+RedFlags{Any red flags detected?}
+ReferOut[Refer to specialist or ER]
+Consent[Explain findings and obtain consent]
+end
+
+CheckIn --> VerifyInsurance
+VerifyInsurance -->|Valid| History
+VerifyInsurance -->|Invalid| BillingIssue
+BillingIssue[Resolve insurance issue]
+BillingIssue --> History
+RetrieveRecord --> History
+History --> Vitals
+Vitals --> RedFlags
+RedFlags -->|Yes| ReferOut
+RedFlags -->|No| Consent
+
+subgraph Examination_and_Treatment [Examination and Treatment]
+Exam[Perform orthopedic and neurological tests]
+Diagnosis[Clinical impression]
+Imaging{Imaging required?}
+OrderImaging[/Order X-ray or MRI/]
+ReviewImaging[[Review imaging results]]
+Plan[Define treatment plan]
+Adjust[Spinal adjustment]
+Adjunct[Soft tissue therapy and modalities]
+Response{Patient responding well?}
+ModifyPlan[Modify technique or intensity]
+end
+
+Consent --> Exam
+Exam --> Diagnosis
+Diagnosis --> Imaging
+Imaging -->|Yes| OrderImaging
+OrderImaging --> ReviewImaging
+ReviewImaging --> Plan
+Imaging -->|No| Plan
+Plan --> Adjust
+Adjust --> Adjunct
+Adjunct --> Response
+Response -->|No| ModifyPlan
+ModifyPlan --> Adjust
+Response -->|Yes| Education
+
+subgraph Closure_and_Followup [Closure and Follow-up]
+Education[Provide exercises and posture advice]
+Schedule[/Schedule next appointment/]
+ProcessPayment[/Process payment/]
+Document[[Update clinical notes]]
+end
+
+Education --> Schedule
+Schedule --> ProcessPayment
+ProcessPayment -->|Approved| Document
+ProcessPayment -->|Declined| BillingDB
+Document --> EHR
+Document --> FollowUp
+Document --> End
+ReferOut --> End
+End --> Empty

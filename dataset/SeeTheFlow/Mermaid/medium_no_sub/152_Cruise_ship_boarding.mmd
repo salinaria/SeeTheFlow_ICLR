@@ -1,0 +1,71 @@
+flowchart TD
+A([Passenger arrives at cruise terminal])
+B([ ])
+C[/Present travel documents/]
+D[Check-in counter]
+E{Documents valid?}
+F[Resolve documentation issues]
+G([End boarding process])
+H[/Scan passport and booking reference/]
+I[(Reservation Database)]
+J{Booking located?}
+K[Manual booking verification]
+L[[Update passenger record]]
+M[Issue boarding pass and key card]
+N[/Provide health declaration form/]
+O{Health clearance approved?}
+P[Secondary health screening]
+Q{Cleared after screening?}
+R[Security checkpoint]
+S[/Place luggage on conveyor belt/]
+T[[X-ray baggage screening]]
+U{Prohibited items detected?}
+V[Confiscate restricted items]
+W[Passenger immigration control]
+X{Exit clearance granted?}
+Y[Immigration review desk]
+Z[Boarding lounge]
+AA[/Scan boarding pass at gate/]
+AB{Boarding authorization valid?}
+AC[Gate agent assistance]
+AD[Walk through gangway to ship]
+AE([Passenger onboard])
+AF[(Security Log Database)]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+E -- Yes --> H
+H --> I
+I --> J
+J -- No booking found --> K
+K --> L
+J -- Booking confirmed --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+P --> Q
+Q -- Not cleared --> G
+Q -- Cleared --> R
+O -- Yes --> R
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+V --> AF
+AF --> W
+U -- No --> W
+W --> X
+X -- No --> Y
+Y --> W
+X -- Yes --> Z
+Z --> AA
+AA --> AB
+AB -- Invalid --> AC
+AC --> AA
+AB -- Valid --> AD
+AD --> AE

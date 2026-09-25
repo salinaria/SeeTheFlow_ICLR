@@ -1,0 +1,104 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Passenger reports missing baggage])
+End([Claim closed])
+Archive([ ])
+BaggageDB[(Central Baggage Database)]
+PaymentGateway[(Payment Processing System)]
+AirlinePolicy[(Airline Policy Repository)]
+
+Start --> ReportChannel
+
+%% Intake Phase
+subgraph Intake and Registration
+ReportChannel[/Receive claim via counter, phone, or web/]
+CollectDetails[Collect passenger and flight details]
+CaptureBagInfo[Record baggage description and tag number]
+ScanDocs[/Upload ID, boarding pass, baggage tag/]
+ValidateCompleteness{Is information complete?}
+RequestMoreInfo[Request missing information from passenger]
+CreateCase[Create claim file in system]
+GenerateClaimID[Generate claim reference number]
+SendConfirmation[/Send confirmation email or SMS/]
+LogCase[[Log case in tracking module]]
+IntakeComplete([ ])
+end
+
+ReportChannel --> CollectDetails
+CollectDetails --> CaptureBagInfo
+CaptureBagInfo --> ScanDocs
+ScanDocs --> ValidateCompleteness
+ValidateCompleteness -- No --> RequestMoreInfo
+RequestMoreInfo --> CollectDetails
+ValidateCompleteness -- Yes --> CreateCase
+CreateCase --> GenerateClaimID
+GenerateClaimID --> SendConfirmation
+SendConfirmation --> LogCase
+LogCase --> IntakeComplete
+
+IntakeComplete --> BaggageDB
+
+%% Investigation Phase
+subgraph Tracing and Investigation
+AssignAgent[Assign claims agent]
+ReviewFlightData[Review flight and transfer data]
+CheckScanHistory[/Retrieve baggage scan history/]
+LocateBag{Was baggage located?}
+NotifyFound[/Notify passenger baggage found/]
+ArrangeDelivery[Arrange courier delivery]
+UpdateStatusFound[Update status to located]
+EscalateSearch[Escalate to global tracing network]
+ContactAirports[Contact origin and destination airports]
+TraceComplete([ ])
+end
+
+BaggageDB --> AssignAgent
+AssignAgent --> ReviewFlightData
+ReviewFlightData --> CheckScanHistory
+CheckScanHistory --> LocateBag
+LocateBag -- Yes --> NotifyFound
+NotifyFound --> ArrangeDelivery
+ArrangeDelivery --> UpdateStatusFound
+UpdateStatusFound --> TraceComplete
+LocateBag -- No --> EscalateSearch
+EscalateSearch --> ContactAirports
+ContactAirports --> TraceComplete
+
+TraceComplete --> CompensationDecision
+
+%% Compensation Phase
+subgraph Compensation and Settlement
+CompensationDecision{Is baggage declared lost?}
+WaitPeriod[Monitor mandatory waiting period]
+DeclareLost[Declare baggage officially lost]
+CalculateComp[Calculate compensation amount]
+CheckPolicy[[Verify limits against airline policy]]
+RequestReceipts[/Request purchase receipts if needed/]
+ApproveComp{Is compensation approved?}
+InitiatePayment[Initiate payment request]
+ProcessPayment[/Transfer funds to passenger/]
+SendDenial[/Send denial explanation/]
+UpdateStatusClosed[Mark claim as settled]
+SettlementComplete([ ])
+end
+
+CompensationDecision -- No --> WaitPeriod
+WaitPeriod --> LocateBag
+CompensationDecision -- Yes --> DeclareLost
+DeclareLost --> CalculateComp
+CalculateComp --> CheckPolicy
+CheckPolicy --> AirlinePolicy
+CheckPolicy --> RequestReceipts
+RequestReceipts --> ApproveComp
+ApproveComp -- Yes --> InitiatePayment
+InitiatePayment --> PaymentGateway
+PaymentGateway --> ProcessPayment
+ProcessPayment --> UpdateStatusClosed
+ApproveComp -- No --> SendDenial
+SendDenial --> UpdateStatusClosed
+UpdateStatusClosed --> SettlementComplete
+
+SettlementComplete --> Archive
+Archive --> End
+TraceComplete -- Delivered --> End

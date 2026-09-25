@@ -1,0 +1,84 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Archive[(Archive)]
+Dismissed([Dismissed])
+Enforced([Enforced])
+
+%% Intake Phase
+subgraph Filing_and_Intake
+    A1[A1]
+    A2[/A2/]
+    A3[A3]
+    A4{A4}
+    A5[A5]
+    A6[(A6)]
+end
+
+%% Pre-Hearing Phase
+subgraph Pre_Hearing_Process
+    B1[B1]
+    B2{B2}
+    B3[B3]
+    B4[B4]
+    B5[B5]
+    B6{B6}
+    B7[[B7]]
+end
+
+%% Hearing and Judgment
+subgraph Hearing_and_Decision
+    C1[C1]
+    C2[/C2/]
+    C3{C3}
+    C4[C4]
+    C5[C5]
+    C6{C6}
+    C7[C7]
+    C8[C8]
+end
+
+%% Enforcement Phase
+subgraph Post_Judgment
+    D1{D1}
+    D2[[D2]]
+    D3[/D3/]
+    D4[D4]
+end
+
+%% Flow Connections
+Start --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> Dismissed
+A4 -- Yes --> A5
+A5 --> A6
+A6 --> B1
+B1 --> B2
+B2 -- No --> B4
+B2 -- Yes --> B3
+B3 --> B5
+B5 --> B6
+B6 -- Yes --> B7
+B6 -- No --> C1
+B7 --> C1
+C1 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C2
+C4 --> C7
+C2 --> C5
+C5 --> C6
+C6 -- No --> C8
+C6 -- Yes --> C7
+C7 --> D1
+C8 --> End
+D1 -- Yes --> D4
+D1 -- No --> D2
+D2 --> D3
+D3 --> D4
+D4 --> Enforced
+Enforced --> Archive
+Archive --> End

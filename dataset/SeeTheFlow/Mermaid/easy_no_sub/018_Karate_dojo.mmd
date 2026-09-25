@@ -1,0 +1,51 @@
+flowchart TD
+START([Dojo operations begin])
+INQUIRY[/Prospective student inquiry form/]
+DB[(Membership Database)]
+REVIEW[Review application details]
+ELIGIBLE{Meets age and health requirements?}
+REJECT[Notify applicant with guidance]
+ORIENT[[Conduct orientation session]]
+ENROLL[Register student in system]
+PAYMENT[/Collect membership fee/]
+CONFIRM[Issue confirmation email]
+SCHEDULE[Create class schedule]
+ASSIGN[Assign instructor]
+CLASS[Conduct karate class]
+ATTEND[/Record attendance/]
+PROGRESS[Evaluate belt progression]
+PASS{Passed belt test?}
+CERTIFY[Issue new belt certificate]
+FEEDBACK[/Collect student feedback/]
+IMPROVE[[Update training curriculum]]
+EMPTY([ ])
+RENEW{Membership renewal due?}
+REMIND[Send renewal reminder]
+END([Dojo operations cycle complete])
+
+START -- New inquiry --> INQUIRY
+INQUIRY -- Store data --> DB
+DB -- Retrieve application --> REVIEW
+REVIEW --> ELIGIBLE
+ELIGIBLE -- Yes --> ORIENT
+ELIGIBLE -- No --> REJECT
+REJECT --> END
+ORIENT -- Orientation completed --> ENROLL
+ENROLL -- Fee required --> PAYMENT
+PAYMENT -- Payment confirmed --> CONFIRM
+CONFIRM -- Enrollment active --> SCHEDULE
+SCHEDULE --> ASSIGN
+ASSIGN --> CLASS
+CLASS --> ATTEND
+ATTEND -- Update records --> DB
+CLASS --> PROGRESS
+PROGRESS --> PASS
+PASS -- Yes --> CERTIFY
+PASS -- No --> CLASS
+CERTIFY --> FEEDBACK
+FEEDBACK --> IMPROVE
+IMPROVE --> EMPTY
+EMPTY --> RENEW
+RENEW -- Yes --> REMIND
+RENEW -- No --> CLASS
+REMIND --> END

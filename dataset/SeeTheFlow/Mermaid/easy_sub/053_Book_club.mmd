@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Book Club Cycle Begins])
+End([Season Concludes])
+Transition([ ])
+Archive[(Book Archive Database)]
+
+Start --> Transition
+Transition --> PlanKickoff
+
+subgraph Planning Phase
+    PlanKickoff[Organize planning meeting for upcoming month]
+    CollectSuggestions[/Gather book suggestions from members/]
+    StoreSuggestions[(Suggestion Records)]
+    ReviewCriteria{Does the book meet club criteria?}
+    Shortlist[Create shortlist]
+    ScheduleVote[[Prepare voting session]]
+
+    PlanKickoff --> CollectSuggestions
+    CollectSuggestions --> StoreSuggestions
+    StoreSuggestions --> ReviewCriteria
+    ReviewCriteria -- Yes --> Shortlist
+    ReviewCriteria -- No --> CollectSuggestions
+    Shortlist --> ScheduleVote
+end
+
+ScheduleVote --> OpenVoting
+
+subgraph Selection Phase
+    OpenVoting[/Open online voting form/]
+    MonitorVotes[Track participation rate]
+    QuorumCheck{Is quorum reached?}
+    CloseVoting[Close voting process]
+    AnnounceWinner[Announce selected book to members]
+
+    OpenVoting --> MonitorVotes
+    MonitorVotes --> QuorumCheck
+    QuorumCheck -- No --> OpenVoting
+    QuorumCheck -- Yes --> CloseVoting
+    CloseVoting --> AnnounceWinner
+end
+
+AnnounceWinner --> UpdateArchive
+
+subgraph Discussion Phase
+    UpdateArchive[Record selected title]
+    DistributeReadingPlan[/Share reading schedule and guidelines/]
+    PrepareSession[[Facilitate discussion session]]
+    ConductMeeting[Host monthly discussion meeting]
+    FeedbackForm[/Collect member feedback/]
+    SatisfactionCheck{Are members satisfied?}
+
+    UpdateArchive --> DistributeReadingPlan
+    DistributeReadingPlan --> PrepareSession
+    PrepareSession --> ConductMeeting
+    ConductMeeting --> FeedbackForm
+    FeedbackForm --> SatisfactionCheck
+end
+
+SatisfactionCheck -- Yes --> Archive
+SatisfactionCheck -- No --> PlanKickoff
+Archive --> End

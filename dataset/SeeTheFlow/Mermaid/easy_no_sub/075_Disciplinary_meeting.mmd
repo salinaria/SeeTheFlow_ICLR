@@ -1,0 +1,46 @@
+flowchart TD
+Start([Disciplinary process initiated]) 
+ReportReceived[Receive misconduct report from manager or peer]
+LogCase[(Case management database)]
+PreliminaryReview[HR conducts preliminary fact review]
+SufficientEvidence{Is there sufficient evidence?}
+CloseCase[Close case with no further action]
+NotifyComplainant[/Notify complainant of closure/]
+ScheduleMeeting[Schedule disciplinary meeting]
+SendNotice[/Send formal meeting notice to employee/]
+PrepareDocs[[Prepare evidence and documentation pack]]
+Transition([ ])
+ConductMeeting[Hold disciplinary meeting with panel]
+EmployeeResponse[/Employee provides response and evidence/]
+PolicyBreach{Policy breach confirmed?}
+DecideOutcome[Determine appropriate disciplinary action]
+RecordOutcome[(Update disciplinary records)]
+CommunicateOutcome[/Communicate outcome in writing/]
+AppealOption{Employee appeals decision?}
+ProcessAppeal[[Conduct appeal review procedure]]
+FinalizeCase[Finalize and archive case documentation]
+End([Process completed])
+
+Start --> ReportReceived
+ReportReceived --> LogCase
+LogCase --> PreliminaryReview
+PreliminaryReview --> SufficientEvidence
+SufficientEvidence -- No --> CloseCase
+CloseCase --> NotifyComplainant
+NotifyComplainant --> End
+SufficientEvidence -- Yes --> ScheduleMeeting
+ScheduleMeeting --> SendNotice
+SendNotice --> PrepareDocs
+PrepareDocs --> Transition
+Transition --> ConductMeeting
+ConductMeeting --> EmployeeResponse
+EmployeeResponse --> PolicyBreach
+PolicyBreach -- No --> CloseCase
+PolicyBreach -- Yes --> DecideOutcome
+DecideOutcome --> RecordOutcome
+RecordOutcome --> CommunicateOutcome
+CommunicateOutcome --> AppealOption
+AppealOption -- No --> FinalizeCase
+AppealOption -- Yes --> ProcessAppeal
+ProcessAppeal --> FinalizeCase
+FinalizeCase --> End

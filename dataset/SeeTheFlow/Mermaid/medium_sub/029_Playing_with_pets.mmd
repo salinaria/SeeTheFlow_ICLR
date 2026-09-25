@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start Playing with Pet])
+End([End Session])
+Pause([ ])
+ProfileDB[(Pet Profile Database)]
+HealthLog[(Health & Activity Log)]
+
+Start --> CheckWeather{Is the environment suitable?}
+CheckWeather -- No --> AdjustPlan[Adjust plan or move indoors]
+AdjustPlan --> Pause
+Pause --> CheckWeather
+CheckWeather -- Yes --> ReviewProfile[/Review pet profile and preferences/]
+ReviewProfile --> ProfileDB
+ProfileDB --> PrepareArea
+
+subgraph Preparation Phase
+PrepareArea[Prepare safe play area]
+RemoveHazards[Remove dangerous objects]
+SelectToys[Choose appropriate toys]
+SafetyCheck[[Run safety checklist]]
+GatherSupplies[/Gather water and treats/]
+ConfirmEnergy{Is pet energy level adequate?}
+LowEnergy[Select calm interaction]
+HighEnergy[Select active game]
+PrepareArea --> RemoveHazards
+RemoveHazards --> SelectToys
+SelectToys --> SafetyCheck
+SafetyCheck --> GatherSupplies
+GatherSupplies --> ConfirmEnergy
+ConfirmEnergy -- Low --> LowEnergy
+ConfirmEnergy -- High --> HighEnergy
+end
+
+LowEnergy --> StartInteraction
+HighEnergy --> StartInteraction
+
+subgraph Active Play Phase
+StartInteraction[Initiate interaction warmly]
+ObserveBehavior[Observe pet body language]
+ChooseGame{Type of game?}
+FetchGame[Play fetch]
+TugGame[Play tug]
+ChaseGame[Encourage chase activity]
+TrainingDrill[[Short training drill]]
+HydrationBreak[/Offer water break/]
+MonitorStress{Signs of stress?}
+CalmPet[Use calming techniques]
+RewardPet[/Provide positive reinforcement/]
+StartInteraction --> ObserveBehavior
+ObserveBehavior --> ChooseGame
+ChooseGame -- Fetch --> FetchGame
+ChooseGame -- Tug --> TugGame
+ChooseGame -- Chase --> ChaseGame
+FetchGame --> MonitorStress
+TugGame --> MonitorStress
+ChaseGame --> MonitorStress
+MonitorStress -- Yes --> CalmPet
+CalmPet --> HydrationBreak
+MonitorStress -- No --> RewardPet
+RewardPet --> TrainingDrill
+TrainingDrill --> HydrationBreak
+HydrationBreak --> ContinuePlay{Continue playing?}
+ContinuePlay -- Yes --> ObserveBehavior
+ContinuePlay -- No --> EndPlay
+end
+
+subgraph Closing Phase
+EndPlay[Gradually slow down activity]
+CoolDown[Guide pet through cool-down]
+FinalCheck{Any injuries or issues?}
+LogActivity[/Record session details/]
+StoreToys[Clean and store toys]
+ProvideAffection[Offer affection and praise]
+EndPlay --> CoolDown
+CoolDown --> FinalCheck
+FinalCheck -- Issue found --> LogActivity
+FinalCheck -- No issues --> StoreToys
+LogActivity --> HealthLog
+StoreToys --> ProvideAffection
+ProvideAffection --> HealthLog
+end
+
+HealthLog --> End

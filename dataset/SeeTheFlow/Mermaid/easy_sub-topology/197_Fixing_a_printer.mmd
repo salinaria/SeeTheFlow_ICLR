@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+ServiceDB[(ServiceDB)]
+
+Start --> Intake
+
+subgraph Initial_Assessment [Initial_Assessment]
+Intake[/Intake/]
+LogIssue[LogIssue]
+CheckPower{CheckPower}
+InspectDisplay[InspectDisplay]
+EndSub1([EndSub1])
+end
+
+subgraph Basic_Troubleshooting [Basic_Troubleshooting]
+CheckCables[CheckCables]
+RestartPrinter[RestartPrinter]
+PaperCheck{PaperCheck}
+ClearJam[ClearJam]
+InkCheck{InkCheck}
+ReplaceInk[ReplaceInk]
+RunTestPage[[RunTestPage]]
+EndSub2([EndSub2])
+end
+
+subgraph Advanced_Diagnostics [Advanced_Diagnostics]
+DriverCheck{DriverCheck}
+InstallDriver[InstallDriver]
+NetworkCheck{NetworkCheck}
+FixNetwork[FixNetwork]
+HardwareFault{HardwareFault}
+RepairHardware[[RepairHardware]]
+Escalate[Escalate]
+EndSub3([EndSub3])
+end
+
+Intake --> LogIssue
+LogIssue --> CheckPower
+CheckPower -- No --> CheckCables
+CheckPower -- Yes --> InspectDisplay
+InspectDisplay --> RestartPrinter
+RestartPrinter --> PaperCheck
+PaperCheck -- Yes --> ClearJam
+PaperCheck -- No --> InkCheck
+ClearJam --> InkCheck
+InkCheck -- Yes --> ReplaceInk
+InkCheck -- No --> RunTestPage
+ReplaceInk --> RunTestPage
+RunTestPage -- Test failed --> DriverCheck
+RunTestPage -- Test successful --> ServiceDB
+DriverCheck -- No --> InstallDriver
+DriverCheck -- Yes --> NetworkCheck
+InstallDriver --> NetworkCheck
+NetworkCheck -- No --> FixNetwork
+NetworkCheck -- Yes --> HardwareFault
+FixNetwork --> HardwareFault
+HardwareFault -- Yes --> RepairHardware
+HardwareFault -- No --> ServiceDB
+RepairHardware --> Escalate
+Escalate --> Abort
+ServiceDB --> End
+EndSub1 --> RestartPrinter
+EndSub2 --> DriverCheck
+EndSub3 --> ServiceDB

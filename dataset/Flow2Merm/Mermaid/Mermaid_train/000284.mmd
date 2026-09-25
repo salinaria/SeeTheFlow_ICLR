@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Start"]) --> B["Process the command 'getMe' by calling self._command method and store the response in variable 'response_str'."]
+    B --> C{"Check if 'response_str' is not truthy"}
+    C -->|"Yes"| D[/"Return False"/]
+    D --> E(["End"])
+    C -->|"No"| F["Parse the 'response_str' using json.loads and store the result in variable 'response'."]
+    F --> G[/"Return the 'response' object."/]
+    G --> E

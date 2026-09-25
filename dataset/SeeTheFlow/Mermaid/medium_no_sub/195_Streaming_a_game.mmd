@@ -1,0 +1,70 @@
+flowchart TD
+A([Start Streaming Session])
+B[Launch streaming software]
+C[/Capture gameplay video/]
+D[/Capture microphone audio/]
+E[Initialize scene layout]
+F[[Configure Encoder Settings]]
+G{Is game detected?}
+H[Select game window]
+I[Adjust resolution and bitrate]
+J{Is network stable?}
+K[/Run bandwidth test/]
+L[Optimize bitrate automatically]
+M[(Game Assets DB)]
+N[(User Profile DB)]
+O[Authenticate platform account]
+P{Authentication successful?}
+Q[Display login error]
+R[Connect to streaming server]
+S{Server connection stable?}
+T[Switch to backup server]
+U[Start live broadcast]
+V[/Send video stream to platform/]
+W[/Send audio stream to platform/]
+X[(Stream Analytics DB)]
+Y[Monitor viewer count and chat]
+Z{Any dropped frames?}
+AA[Adjust encoder settings dynamically]
+AB[Notify viewers of technical issue]
+AC[End live broadcast]
+AD[Generate stream summary report]
+AE([Stream Session Completed])
+AF([ ])
+
+A --> B
+B --> E
+E --> F
+F --> G
+G -- Yes --> H
+G -- No --> AF
+H --> C
+H --> D
+C --> I
+D --> I
+I --> K
+K --> J
+J -- Stable --> O
+J -- Unstable --> L
+L --> O
+O --> N
+N --> P
+P -- Success --> R
+P -- Failure --> Q
+Q --> AF
+R --> S
+S -- Stable --> U
+S -- Unstable --> T
+T --> R
+U --> V
+U --> W
+V --> X
+W --> X
+X --> Y
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AC
+AA --> AB
+AB --> Y
+AC --> AD
+AD --> AE

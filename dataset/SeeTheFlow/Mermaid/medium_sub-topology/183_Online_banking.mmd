@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+CoreDB[(CoreDB)]
+UserDB[(UserDB)]
+AuditDB[(AuditDB)]
+
+Start --> LP
+
+subgraph Authentication Phase
+LP[/LP/]
+EnterCreds[EnterCreds]
+ValidateInput[ValidateInput]
+CheckUser[[CheckUser]]
+AuthDecision{AuthDecision}
+SendOTP[/SendOTP/]
+VerifyOTP[VerifyOTP]
+OTPDecision{OTPDecision}
+AuthSuccess[AuthSuccess]
+AuthFail[AuthFail]
+LockAccount[LockAccount]
+end
+
+LP --> EnterCreds
+EnterCreds --> ValidateInput
+ValidateInput --> CheckUser
+CheckUser -->|e| UserDB
+UserDB -->|e| CheckUser
+CheckUser --> AuthDecision
+AuthDecision -- Yes --> SendOTP
+AuthDecision -- No --> AuthFail
+AuthFail -->|e| LockAccount
+SendOTP --> VerifyOTP
+VerifyOTP --> OTPDecision
+OTPDecision -- Valid --> AuthSuccess
+OTPDecision -- Invalid --> AuthFail
+
+subgraph Account Management
+Dashboard[Dashboard]
+ViewAccounts[ViewAccounts]
+DisplayBalances[/DisplayBalances/]
+SelectAccount{SelectAccount}
+AccountDetails[AccountDetails]
+DownloadStatement[[DownloadStatement]]
+LogoutRequest[LogoutRequest]
+end
+
+AuthSuccess --> Dashboard
+Dashboard --> ViewAccounts
+ViewAccounts -->|e| CoreDB
+CoreDB -->|e| ViewAccounts
+ViewAccounts --> DisplayBalances
+DisplayBalances --> SelectAccount
+SelectAccount -- Yes --> AccountDetails
+SelectAccount -- No --> Dashboard
+AccountDetails --> DownloadStatement
+DownloadStatement -->|e| AuditDB
+Dashboard --> LogoutRequest
+
+subgraph Transaction Processing
+InitiateTransfer[InitiateTransfer]
+EnterTransferDetails[/EnterTransferDetails/]
+ValidateTransfer[ValidateTransfer]
+SufficientFunds{SufficientFunds}
+ProcessTransfer[[ProcessTransfer]]
+UpdateBalances[UpdateBalances]
+TransferStatus[/TransferStatus/]
+TransferFail[TransferFail]
+end
+
+Dashboard --> InitiateTransfer
+InitiateTransfer --> EnterTransferDetails
+EnterTransferDetails --> ValidateTransfer
+ValidateTransfer --> SufficientFunds
+SufficientFunds -- Yes --> ProcessTransfer
+SufficientFunds -- No --> TransferFail
+ProcessTransfer -->|e| CoreDB
+ProcessTransfer --> UpdateBalances
+UpdateBalances --> TransferStatus
+TransferStatus -->|e| AuditDB
+TransferFail -->|e| AuditDB
+
+LogoutRequest -->|e| End
+LockAccount --> End
+End --> Empty

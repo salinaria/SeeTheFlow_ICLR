@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Reunion Initiative Begins])
+End([Event Officially Closed])
+Pause([ ])
+AlumniDB[(Alumni Database)]
+BudgetDB[(Budget Records)]
+SurveyData[(Survey Responses)]
+
+Start --> IdeaApproval{Is there leadership interest?}
+IdeaApproval -- Yes --> FormCommittee[Form organizing committee]
+IdeaApproval -- No --> End
+
+FormCommittee --> DefineVision[Define reunion vision and goals]
+DefineVision --> AlumniDB
+AlumniDB --> IdentifyAlumni[/Collect alumni contact list/]
+IdentifyAlumni --> SurveyLaunch[Launch interest survey]
+SurveyLaunch --> SurveyData
+SurveyData --> InterestLevel{Sufficient interest?}
+InterestLevel -- No --> End
+InterestLevel -- Yes --> BudgetDraft[Prepare initial budget]
+BudgetDraft --> BudgetDB
+BudgetDB --> VenueSearch[Research venue options]
+
+subgraph Planning Phase
+VenueSearch --> VenueOptions[/Request venue proposals/]
+VenueOptions --> VenueSelect{Venue available?}
+VenueSelect -- No --> VenueSearch
+VenueSelect -- Yes --> ConfirmVenue[Confirm venue booking]
+ConfirmVenue --> SetDate[Finalize event date]
+SetDate --> VendorList[Create vendor shortlist]
+VendorList --> VendorCoord[[Vendor coordination routine]]
+VendorCoord --> Catering[Arrange catering services]
+VendorCoord --> AVSetup[Plan audio visual setup]
+VendorCoord --> Decor[Design decorations and theme]
+Catering --> ContractSign{Contracts signed?}
+AVSetup --> ContractSign
+Decor --> ContractSign
+ContractSign -- No --> VendorList
+ContractSign -- Yes --> PaymentProcess[Process vendor deposits]
+PaymentProcess --> BudgetDB
+end
+
+ConfirmVenue --> Pause
+Pause --> MarketingPrep[Prepare communication materials]
+
+subgraph Marketing and Registration
+MarketingPrep --> InviteDesign[Design digital invitations]
+InviteDesign --> SendInvites[/Send invitations to alumni/]
+SendInvites --> RSVPCollect[/Collect RSVPs online/]
+RSVPCollect --> RSVPReview{RSVP deadline reached?}
+RSVPReview -- No --> ReminderSend[Send reminder emails]
+ReminderSend --> RSVPCollect
+RSVPReview -- Yes --> Headcount[Finalize attendee headcount]
+Headcount --> TicketSales[Manage ticket payments]
+TicketSales --> BudgetDB
+TicketSales --> PaymentIssue{Any payment issues?}
+PaymentIssue -- Yes --> ResolvePayment[Resolve payment discrepancies]
+ResolvePayment --> TicketSales
+PaymentIssue -- No --> ConfirmAttendees[Confirm registered attendees]
+end
+
+ConfirmAttendees --> ProgramDesign[Draft event program agenda]
+
+subgraph Event Preparation
+ProgramDesign --> SpeakerInvite[Invite guest speakers]
+SpeakerInvite --> SpeakerConfirm{Speakers confirmed?}
+SpeakerConfirm -- No --> SpeakerInvite
+SpeakerConfirm -- Yes --> ActivityPlan[Plan networking activities]
+ActivityPlan --> VolunteerAssign[Assign event volunteers]
+VolunteerAssign --> LogisticsCheck[Conduct logistics walkthrough]
+LogisticsCheck --> RiskPlan[Prepare contingency plan]
+RiskPlan --> FinalBriefing[[Final team briefing]]
+FinalBriefing --> GoLive{Ready for event day?}
+GoLive -- No --> LogisticsCheck
+GoLive -- Yes --> EventDay[Execute reunion event]
+EventDay --> RegistrationDesk[/On-site registration check-in/]
+RegistrationDesk --> ProgramRun[Run scheduled program]
+ProgramRun --> FeedbackCollect[/Collect attendee feedback/]
+end
+
+EventDay --> BudgetReview[Review actual expenses]
+BudgetReview --> BudgetDB
+FeedbackCollect --> SurveyData
+SurveyData --> SuccessEval{Did event meet objectives?}
+SuccessEval -- Yes --> ThankYou[Send thank-you messages]
+SuccessEval -- No --> ImprovementPlan[Document improvement plan]
+ThankYou --> ArchiveData[Archive event records]
+ImprovementPlan --> ArchiveData
+ArchiveData --> End

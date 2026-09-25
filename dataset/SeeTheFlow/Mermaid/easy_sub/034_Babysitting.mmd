@@ -1,0 +1,77 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Babysitting Request Received])
+B[/Parent shares date, time, and child details/]
+C{Is babysitter available?}
+D[(Family Information Database)]
+E([Service Completed])
+F([ ])
+G([Process Closed])
+
+A --> B
+B --> C
+C -- No --> G
+C -- Yes --> D
+D --> F
+
+%% Preparation Phase
+subgraph Preparation Phase
+P1[Review child profile and special instructions]
+P2[/Confirm schedule and expectations with parent/]
+P3{Are there allergies or medical needs?}
+P4[Prepare emergency contacts list]
+P5[[Pack activity kit and essentials]]
+P6[Travel to family home]
+end
+
+F --> P1
+P1 --> P2
+P2 --> P3
+P3 -- Yes --> P4
+P3 -- No --> P5
+P4 --> P5
+P5 --> P6
+
+%% Active Babysitting Phase
+subgraph Childcare and Supervision
+C1[Warm greeting and build rapport with child]
+C2[/Review house rules and routines/]
+C3[Engage in age-appropriate activities]
+C4{Is it mealtime?}
+C5[Prepare and serve meal or snack]
+C6{Any behavioral issues?}
+C7[[Apply positive discipline strategy]]
+C8[Follow bedtime routine]
+C9[/Send status update to parent/]
+end
+
+P6 -- Arrival --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> C8
+C8 --> C9
+
+%% Closing Phase
+subgraph Wrap-Up and Handover
+W1[Document activities and notable events]
+W2[/Discuss summary with parent upon return/]
+W3{Any incidents to report?}
+W4[[Complete incident report form]]
+W5[Receive payment and confirm next booking]
+end
+
+C9 --> W1
+W1 --> W2
+W2 --> W3
+W3 -- Yes --> W4
+W3 -- No --> W5
+W4 --> W5
+W5 -- Payment confirmed --> E
+E --> G

@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> EntranceScan
+EntranceScan[/EntranceScan/]
+EntranceScan -- Data logged --> CustomerDB
+EntranceScan --> WelcomeDesk
+
+WelcomeDesk[WelcomeDesk]
+WelcomeDesk --> NeedsCheck
+
+NeedsCheck{NeedsCheck}
+NeedsCheck -- Yes --> DemoRegistration
+NeedsCheck -- No --> CasualBrowse
+NeedsCheck -- Unsure --> OfferAssistance
+
+CasualBrowse[CasualBrowse]
+CasualBrowse --> FloorSupport
+
+OfferAssistance[OfferAssistance]
+OfferAssistance --> DemoRegistration
+
+FloorSupport[[FloorSupport]]
+FloorSupport --> NeedsCheck
+
+subgraph Demo Preparation Phase
+DemoRegistration[/DemoRegistration/]
+DemoRegistration --> CRMUpdate
+CRMUpdate[CRMUpdate]
+CRMUpdate -- Sync --> CustomerDB
+CRMUpdate --> ProductMatch
+
+ProductMatch[ProductMatch]
+ProductMatch --> InventoryCheck
+
+InventoryCheck{InventoryCheck}
+InventoryCheck -- Yes --> ReserveUnit
+InventoryCheck -- No --> BackorderOption
+
+ReserveUnit[ReserveUnit]
+ReserveUnit -- Update stock --> InventoryDB
+ReserveUnit --> PrepStation
+
+BackorderOption[BackorderOption]
+BackorderOption --> ScheduleLater
+
+ScheduleLater[/ScheduleLater/]
+ScheduleLater --> ConfirmationNotice
+end
+
+subgraph Live Demo Execution
+PrepStation[PrepStation]
+PrepStation --> DeviceSetup
+
+DeviceSetup[[DeviceSetup]]
+DeviceSetup --> ConnectivityTest
+
+ConnectivityTest{ConnectivityTest}
+ConnectivityTest -- Pass --> StartDemo
+ConnectivityTest -- Fail --> Troubleshoot
+
+Troubleshoot[Troubleshoot]
+Troubleshoot -- Retry --> ConnectivityTest
+
+StartDemo[StartDemo]
+StartDemo --> FeatureShowcase
+
+FeatureShowcase[FeatureShowcase]
+FeatureShowcase --> CustomerInteraction
+
+CustomerInteraction[/CustomerInteraction/]
+CustomerInteraction --> QuestionPrompt
+
+QuestionPrompt{QuestionPrompt}
+QuestionPrompt -- Yes --> ProvideAnswers
+QuestionPrompt -- No --> ValueSummary
+
+ProvideAnswers[ProvideAnswers]
+ProvideAnswers --> ValueSummary
+
+ValueSummary[ValueSummary]
+ValueSummary --> PurchaseInterest
+end
+
+subgraph Post-Demo Engagement
+PurchaseInterest{PurchaseInterest}
+PurchaseInterest -- Yes --> CheckoutProcess
+PurchaseInterest -- No --> FollowUpOffer
+
+CheckoutProcess[[CheckoutProcess]]
+CheckoutProcess --> PaymentGateway
+
+PaymentGateway[/PaymentGateway/]
+PaymentGateway -- Record sale --> InventoryDB
+PaymentGateway --> ReceiptIssue
+
+ReceiptIssue[ReceiptIssue]
+ReceiptIssue --> ThankCustomer
+
+FollowUpOffer[FollowUpOffer]
+FollowUpOffer --> CaptureFeedback
+
+CaptureFeedback[/CaptureFeedback/]
+CaptureFeedback -- Store --> FeedbackDB
+CaptureFeedback --> ThankCustomer
+
+ThankCustomer[ThankCustomer]
+ThankCustomer --> End
+end
+
+ConfirmationNotice[ConfirmationNotice]
+ConfirmationNotice --> End
+
+End --> EmptyEnd

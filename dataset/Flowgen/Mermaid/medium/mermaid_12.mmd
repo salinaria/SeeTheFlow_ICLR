@@ -1,0 +1,84 @@
+graph BT
+    N0([Faculty Recruitment])
+    N1(Attendance Tracking)
+    N2{Orientation}
+    N3[Thesis Submission]
+    N4(Course Material Preparation)
+    N5[(Document Verification)]
+    N6{Grade Entry}
+    N7(Club Registration)
+    N8(Career Services)
+    N9([Curriculum Development])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Disciplinary Action
+        nest0_0[(Course Selection)]
+        nest0_1(Assignment Submission)
+        nest0_2[[Result Declaration]]
+        nest0_3([Parent_Teacher Conference])
+    end
+    N0 --> |integrates| N1
+    N1 --> N2
+    N2 --> |tracks| N3
+    N3 --> N4
+    N4 --> |teaches| N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 -.-> N8
+    N8 --> N9
+    nest0_0 -.-> nest0_1
+    nest0_1 --> |reports| nest0_2
+    nest0_2 --> nest0_3
+    N3 --> nest0_0
+    nest0_3 --> N2
+    N1 --> S0
+    S0 --> N8
+    S0 --> N3
+    N0 -.-> M0
+    N1 --> |awards| M0
+    M0 --> N3
+    N2 -.-> M1
+    N1 --> M1
+    M1 -.-> N6
+    style N0 fill:#FFECB3,stroke:#FFC107
+    style N1 fill:#FFECB3,stroke:#FFC107
+    style N2 fill:#D1C4E9,stroke:#673AB7
+    style N3 fill:#D1C4E9,stroke:#673AB7
+    style N4 fill:#F6F6F6,stroke:#CFCFCF
+    style N5 fill:#D1C4E9,stroke:#673AB7
+    style N6 fill:#D1C4E9,stroke:#673AB7
+    style N7 fill:#FFECB3,stroke:#FFC107
+    style N8 fill:#FFECB3,stroke:#FFC107
+    style N9 fill:#FFECB3,stroke:#FFC107
+    style S0 fill:#F6F6F6,stroke:#CFCFCF
+    style M0 fill:#FFECB3,stroke:#FFC107
+    style M1 fill:#FFECB3,stroke:#FFC107
+    style nest0_0 fill:#F6F6F6,stroke:#CFCFCF
+    style nest0_1 fill:#D1C4E9,stroke:#673AB7
+    style nest0_2 fill:#F6F6F6,stroke:#CFCFCF
+    style nest0_3 fill:#D1C4E9,stroke:#673AB7
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#673AB7,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;

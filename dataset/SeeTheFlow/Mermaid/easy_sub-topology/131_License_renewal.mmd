@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+LicenseDB[(LicenseDB)]
+
+Start --> CheckEligibility
+
+CheckEligibility{CheckEligibility}
+CheckEligibility -- No --> NotifyIneligible
+CheckEligibility -- Yes --> CreateApplication
+
+NotifyIneligible[/NotifyIneligible/]
+NotifyIneligible --> End
+
+subgraph Application_Submission [Application_Submission]
+CreateApplication[CreateApplication]
+UploadDocs[/UploadDocs/]
+ValidateDocs{ValidateDocs}
+SaveDraft[[SaveDraft]]
+SubmitApp[SubmitApp]
+IncompleteNotice[/IncompleteNotice/]
+end
+
+CreateApplication --> UploadDocs
+UploadDocs --> ValidateDocs
+ValidateDocs -- No --> IncompleteNotice
+IncompleteNotice --> SaveDraft
+SaveDraft --> UploadDocs
+ValidateDocs -- Yes --> SubmitApp
+SubmitApp --> RecordApplication
+
+RecordApplication[RecordApplication]
+RecordApplication --> LicenseDB
+
+subgraph Review_and_Verification [Review_and_Verification]
+AssignOfficer[AssignOfficer]
+ReviewDetails[ReviewDetails]
+BackgroundCheck[[BackgroundCheck]]
+ComplianceOK{ComplianceOK}
+RequestClarification[/RequestClarification/]
+end
+
+RecordApplication --> AssignOfficer
+AssignOfficer --> ReviewDetails
+ReviewDetails --> BackgroundCheck
+BackgroundCheck --> ComplianceOK
+ComplianceOK -- No --> RequestClarification
+RequestClarification --> ReviewDetails
+ComplianceOK -- Yes --> FeeAssessment
+
+subgraph Payment_and_Issuance [Payment_and_Issuance]
+FeeAssessment[FeeAssessment]
+SendInvoice[/SendInvoice/]
+PaymentReceived{PaymentReceived}
+GenerateLicense[[GenerateLicense]]
+UpdateStatus[UpdateStatus]
+SendConfirmation[/SendConfirmation/]
+end
+
+FeeAssessment --> SendInvoice
+SendInvoice --> PaymentReceived
+PaymentReceived -- No --> Void
+PaymentReceived -- Yes --> GenerateLicense
+GenerateLicense --> UpdateStatus
+UpdateStatus --> LicenseDB
+UpdateStatus --> SendConfirmation
+SendConfirmation --> End

@@ -1,0 +1,57 @@
+flowchart TD
+
+Start([Start Filing Process])
+End([Filing Completed])
+Abort([Process Terminated])
+ArchiveDB[(Document Archive Database)]
+AuditDB[(Audit Log Database)]
+
+Start --> IntakeForm
+
+subgraph Document Intake
+IntakeForm[/Receive documents from source/]
+CheckCompleteness{Are all required documents included?}
+RequestMissing[/Request missing documents/]
+LogReceipt[[Log document receipt]]
+IntakeForm --> CheckCompleteness
+CheckCompleteness -- No --> RequestMissing
+RequestMissing --> Abort
+CheckCompleteness -- Yes --> LogReceipt
+end
+
+LogReceipt --> Classification
+
+subgraph Classification and Validation
+Classification[Classify document type]
+VerifyFormat{Valid format and naming?}
+ConvertFormat[[Convert to approved format]]
+ValidateContent[Review document content for accuracy]
+ApproveDoc{Content approved?}
+Classification --> VerifyFormat
+VerifyFormat -- No --> ConvertFormat
+ConvertFormat --> ValidateContent
+VerifyFormat -- Yes --> ValidateContent
+ValidateContent --> ApproveDoc
+ApproveDoc -- Rejected --> Abort
+end
+
+ApproveDoc -- Approved --> Indexing
+
+subgraph Indexing and Storage
+Indexing[Assign metadata and index tags]
+SelectLocation{Physical or digital storage?}
+StoreDigital[/Upload to digital repository/]
+StorePhysical[Place in physical archive cabinet]
+BackupFile[[Run backup procedure]]
+Indexing --> SelectLocation
+SelectLocation -- Digital --> StoreDigital
+SelectLocation -- Physical --> StorePhysical
+StoreDigital --> BackupFile
+StorePhysical --> BackupFile
+end
+
+BackupFile --> ArchiveDB
+BackupFile --> AuditDB
+ArchiveDB --> Confirmation[/Send confirmation to requester/]
+AuditDB --> Confirmation
+Confirmation --> End

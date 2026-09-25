@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+WeatherDB[(WeatherDB)]
+End([End])
+Pause([Pause])
+
+Start --> Trigger
+Trigger -- Log event --> WeatherDB
+Trigger --> CheckRain
+
+CheckRain{CheckRain}
+
+subgraph Assessment Phase
+    CheckSoil[/CheckSoil/]
+    InspectPlants[InspectPlants]
+    MoistureOK{MoistureOK}
+    IdentifyType[IdentifyType]
+    CheckRain
+end
+
+CheckRain -- Yes --> SkipWatering
+CheckRain -- No --> CheckSoil
+CheckSoil --> MoistureOK
+MoistureOK -- Yes --> SkipWatering
+MoistureOK -- No --> IdentifyType
+
+SkipWatering[SkipWatering]
+SkipWatering --> End
+
+subgraph Preparation Phase
+    SelectTool[SelectTool]
+    FillCan[FillCan]
+    AdjustFlow[AdjustFlow]
+    PrepareFertilizer[[PrepareFertilizer]]
+end
+
+IdentifyType --> SelectTool
+SelectTool --> FillCan
+FillCan --> AdjustFlow
+AdjustFlow -- If required --> PrepareFertilizer
+AdjustFlow -- If plain water --> BeginWatering
+
+subgraph Watering Execution
+    BeginWatering[BeginWatering]
+    AvoidLeaves[AvoidLeaves]
+    MonitorAbsorption[/MonitorAbsorption/]
+    Pooling{Pooling}
+    ReduceFlow[ReduceFlow]
+end
+
+PrepareFertilizer --> BeginWatering
+BeginWatering --> AvoidLeaves
+AvoidLeaves --> MonitorAbsorption
+MonitorAbsorption --> Pooling
+Pooling -- Yes --> ReduceFlow
+Pooling -- No --> ContinueProcess
+ReduceFlow --> ContinueProcess
+
+ContinueProcess[ContinueProcess]
+ContinueProcess --> Pause
+Pause --> StoreEquipment
+
+StoreEquipment[StoreEquipment]
+StoreEquipment -- Finished --> End

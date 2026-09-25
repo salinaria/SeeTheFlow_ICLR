@@ -1,0 +1,64 @@
+flowchart TD
+
+%% Independent Nodes
+A([Patient Arrives]) 
+B[/Collect medical history and consent/]
+C[(Dental Records Database)]
+Z([Patient Leaves Clinic])
+Y([ ])
+
+A --> B
+B -- Store data --> C
+
+subgraph Pre_Cleaning_Assessment [Pre-Cleaning Assessment]
+    D[Review medical history and previous notes]
+    E[Take vital signs]
+    F[Perform oral examination]
+    G{Any contraindications?}
+    H[Proceed with routine cleaning]
+    I[Consult dentist for special precautions]
+end
+
+B --> D
+D --> E
+E --> F
+F --> G
+G -- No issues --> H
+G -- Yes --> I
+I --> H
+
+subgraph Cleaning_Procedure [Cleaning Procedure]
+    J[Prepare instruments and PPE]
+    K[[Ultrasonic Scaling]]
+    L[Hand Scaling]
+    M[/Rinse and suction debris/]
+    N{Excessive bleeding?}
+    O[Apply hemostatic measures]
+    P[Polishing teeth surfaces]
+end
+
+H --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> P
+
+subgraph Post_Cleaning_and_Education [Post-Cleaning and Education]
+    Q[Fluoride Treatment]
+    R[[Oral Hygiene Instruction]]
+    S[/Provide aftercare guidelines/]
+    T{Follow-up required?}
+    U[Schedule next appointment]
+end
+
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> Y
+U --> Y
+Y --> Z

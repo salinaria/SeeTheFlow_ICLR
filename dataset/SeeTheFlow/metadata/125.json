@@ -1,0 +1,72 @@
+{
+  "index": 125,
+  "context": "Immigration interview",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Immigration Interview Process Begins])\n    B[Applicant arrives at immigration office and checks in]\n    C[/Present identification and appointment notice/]\n    D{Are required documents complete?}\n    E[Collect biometrics and photograph]\n    F[Case file verification]\n    G[(Immigration Case Database)]\n    H[[Background check procedure]]\n    I{Any security or legal concerns found?}\n    J[Conduct detailed interview with applicant]\n    K[/Record responses in system/]\n    L{Is additional evidence required?}\n    M[Request supporting documents from applicant]\n    N[Schedule follow-up review]\n    O[Officer evaluates eligibility criteria]\n    P{Does applicant meet legal requirements?}\n    Q[Approve immigration application]\n    R[Issue written decision notice]\n    S([ ])\n    T([Process Concludes])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> M\n    D -- Yes --> E\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    I -- Yes --> M\n    I -- No --> J\n    J --> K\n    K --> L\n    L -- Yes --> M\n    L -- No --> O\n    M --> N\n    N --> O\n    O --> P\n    P -- Approved --> Q\n    P -- Denied --> R\n    Q --> R\n    R --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Immigration Interview Scheduled])\nEndApproved([Visa Approved])\nEndDenied([Application Denied])\nExitEmpty([ ])\nImmDB[(Immigration Case Database)]\nSecurityDB[(Security Watchlist Database)]\n\nStart --> Checkin\n\nsubgraph Pre-Interview Preparation\n    Checkin[Applicant checks in at reception]\n    VerifyID[/Verify identity documents/]\n    Biometrics[Collect biometrics]\n    UploadDocs[[Upload documents to case file]]\n    Completeness{All required documents provided?}\nend\n\nCheckin --> VerifyID\nVerifyID --> Biometrics\nBiometrics --> UploadDocs\nUploadDocs --> Completeness\nCompleteness -- No --> ExitEmpty\nCompleteness -- Yes --> ImmDB\n\nsubgraph Security and Background Review\n    BackgroundCheck[[Run background check]]\n    SecurityScreen[/Screen against watchlists/]\n    SecurityClearance{Security concerns detected?}\nend\n\nImmDB --> BackgroundCheck\nBackgroundCheck --> SecurityScreen\nSecurityScreen --> SecurityDB\nSecurityDB --> SecurityClearance\nSecurityClearance -- Yes --> EndDenied\nSecurityClearance -- No --> InterviewStart\n\nsubgraph Interview Assessment\n    InterviewStart[Conduct face to face interview]\n    AssessCredibility{Is testimony credible?}\n    EvaluateEligibility[Evaluate eligibility criteria]\n    AdditionalDocs[/Request additional evidence/]\n    FinalReview[[Supervisor final review]]\nend\n\nInterviewStart --> AssessCredibility\nAssessCredibility -- No --> AdditionalDocs\nAssessCredibility -- Yes --> EvaluateEligibility\nAdditionalDocs --> FinalReview\nEvaluateEligibility --> FinalReview\nFinalReview --> Decision\n\nDecision{Approve application?}\nFinalReview --> Decision\nDecision -- Yes --> EndApproved\nDecision -- No --> EndDenied",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Interview Process])\nB[/Applicant arrives at immigration office/]\nC[Verify appointment details]\nD{Appointment valid?}\nE[Reschedule interview]\nF([ ])\nG[Conduct security screening]\nH{Security cleared?}\nI[Escalate to security supervisor]\nJ[(Security Log Database)]\nK[Register applicant check-in]\nL[(Case Management System)]\nM[Collect identification documents]\nN{Documents complete?}\nO[Request missing documents]\nP[[Document Verification Procedure]]\nQ{Authenticity confirmed?}\nR[Flag suspected fraud]\nS[(Fraud Investigation Database)]\nT[Begin formal interview]\nU[/Capture biometric data/]\nV[(Biometric Records)]\nW[Ask eligibility questions]\nX{Eligibility criteria met?}\nY[Record inconsistencies]\nZ[[Background Check Routine]]\nAA{Background clear?}\nAB[Prepare approval recommendation]\nAC[Prepare refusal recommendation]\nAD[/Generate interview summary report/]\nAE[(Digital Archive)]\nAF{Supervisor review required?}\nAG[[Supervisor Review]]\nAH{Final decision approved?}\nAI[Issue visa approval notice]\nAJ[Issue refusal notice]\nAK([End Interview Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nF --> B\nD -- Yes --> G\nG --> H\nH -- No --> I\nI --> J\nH -- Yes --> K\nK --> L\nL --> M\nM --> N\nN -- No --> O\nO --> F\nN -- Yes --> P\nP --> Q\nQ -- No --> R\nR --> S\nQ -- Yes --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX -- No --> Y\nY --> Z\nX -- Yes --> Z\nZ --> AA\nAA -- No --> AC\nAA -- Yes --> AB\nAB --> AD\nAC --> AD\nAD --> AE\nAE --> AF\nAF -- Yes --> AG\nAG --> AH\nAF -- No --> AH\nAH -- Yes --> AI\nAH -- No --> AJ\nAI --> AK\nAJ --> AK",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% خارج المجموعات\nStart([Applicant arrives at immigration office])\nApplicationDB[(Application Records Database)]\nSecurityDB[(National Security Database)]\nArchiveDB[(Archived Case Files)]\nExitApproved([Visa or residency approved])\nExitDenied([Application refused])\nEmptyEnd([ ])\n\nStart --> CheckIn\n\n%% المرحلة 1: التحضير قبل المقابلة\nsubgraph Pre-Interview Preparation\n    CheckIn[Reception verifies appointment]\n    TicketIssue[/Issue queue number/]\n    WaitArea[Applicant waits in designated area]\n    CallApplicant[/Call applicant to counter/]\n    IdentityCheck[Officer verifies identity documents]\n    CaptureBiometrics[[Capture biometrics]]\n    BiometricsData[/Fingerprint and photo data/]\n    CompletenessCheck{Are required documents complete?}\n    RequestMissing[Request missing documents]\n    RescheduleInterview[Reschedule interview]\n    CreateCaseFile[Open digital case file]\nend\n\nCheckIn --> TicketIssue\nTicketIssue --> WaitArea\nWaitArea --> CallApplicant\nCallApplicant --> IdentityCheck\nIdentityCheck --> CaptureBiometrics\nCaptureBiometrics --> BiometricsData\nBiometricsData --> CompletenessCheck\nCompletenessCheck -- No --> RequestMissing\nRequestMissing --> RescheduleInterview\nRescheduleInterview --> EmptyEnd\nCompletenessCheck -- Yes --> CreateCaseFile\nCreateCaseFile --> ApplicationDB\n\n%% المرحلة 2: جلسة المقابلة\nsubgraph Interview Session\n    AssignOfficer[Assign interviewing officer]\n    ReviewApplication[[Review submitted application]]\n    OpenQuestions[Ask background questions]\n    TravelHistory[/Collect travel history details/]\n    PurposeAssessment{Is purpose of stay credible?}\n    FinancialReview[Evaluate financial evidence]\n    FundsProof[/Proof of funds documents/]\n    SecurityQuestions[Conduct security-related questioning]\n    RecordResponses[/Record responses in system/]\n    CredibilityCheck{Are answers consistent?}\n    EscalateSupervisor[[Refer case to supervisor]]\nend\n\nApplicationDB --> AssignOfficer\nAssignOfficer --> ReviewApplication\nReviewApplication --> OpenQuestions\nOpenQuestions --> TravelHistory\nTravelHistory --> PurposeAssessment\nPurposeAssessment -- No --> CredibilityCheck\nPurposeAssessment -- Yes --> FinancialReview\nFinancialReview --> FundsProof\nFundsProof --> SecurityQuestions\nSecurityQuestions --> RecordResponses\nRecordResponses --> CredibilityCheck\nCredibilityCheck -- Inconsistent --> EscalateSupervisor\nCredibilityCheck -- Consistent --> PostReviewStart\n\n%% المرحلة 3: المراجعة بعد المقابلة\nsubgraph Post-Interview Review\n    PostReviewStart[Begin post-interview evaluation]\n    SecurityCheck[[Run security screening]]\n    BackgroundResult[/Background check result/]\n    RiskAssessment{Any security concerns detected?}\n    ApproveCase[Approve application]\n    RefuseCase[Refuse application]\n    UpdateSystem[/Update case management system/]\n    NotifyApplicant[/Send decision notification/]\nend\n\nEscalateSupervisor --> PostReviewStart\nPostReviewStart --> SecurityCheck\nSecurityCheck --> SecurityDB\nSecurityDB --> BackgroundResult\nBackgroundResult --> RiskAssessment\nRiskAssessment -- Yes --> RefuseCase\nRiskAssessment -- No --> ApproveCase\nApproveCase --> UpdateSystem\nRefuseCase --> UpdateSystem\nUpdateSystem --> ArchiveDB\nArchiveDB --> NotifyApplicant\nNotifyApplicant -- Approved --> ExitApproved\nNotifyApplicant -- Refused --> ExitDenied\nExitApproved --> EmptyEnd\nExitDenied --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Interview Process Starts])\nB([ ])\nC[Applicant arrives at immigration office]\nD[/Present passport and interview notice/]\nE[Check-in at reception desk]\nF{Is appointment confirmed?}\nG[Direct applicant to waiting area]\nH[Reschedule interview]\nI[(Appointment Database)]\nJ[Retrieve appointment record]\nK{Record found?}\nL[Notify applicant of missing record]\nM[Security screening procedure]\nN{Security clearance passed?}\nO[Escort applicant to interview room]\nP[Terminate visit and issue instructions]\nQ[[Biometric Verification]]\nR[/Capture fingerprints and photo/]\nS{Biometrics match records?}\nT[Flag identity discrepancy]\nU[(Case Management System)]\nV[Open applicant case file]\nW[Review submitted application forms]\nX{Documents complete?}\nY[Request missing documents]\nZ[/Collect additional evidence/]\nAA[Assess eligibility criteria]\nAB{Meets eligibility requirements?}\nAC[Conduct detailed background questions]\nAD[/Record responses in system/]\nAE{Inconsistencies detected?}\nAF[Initiate fraud investigation referral]\nAG[[Supervisor Review]]\nAH{Supervisor approval granted?}\nAI[Prepare approval recommendation]\nAJ[Prepare refusal recommendation]\nAK[(Decision Archive)]\nAL[/Generate decision letter/]\nAM[Explain next steps to applicant]\nAN{Applicant has questions?}\nAO[Provide clarification]\nAP[Close interview session]\nAQ([Interview Process Ends])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- Yes --> I\nF -- No --> H\nI --> J\nJ --> K\nK -- Yes --> G\nK -- No --> L\nL -- Escalate --> H\nG --> M\nM --> N\nN -- Passed --> O\nN -- Failed --> P\nO --> Q\nQ --> R\nR --> S\nS -- Match --> U\nS -- No Match --> T\nT -- Review Required --> AG\nU --> V\nV --> W\nW --> X\nX -- Complete --> AA\nX -- Incomplete --> Y\nY --> Z\nZ -- Submitted --> AA\nAA --> AB\nAB -- Eligible --> AC\nAB -- Not Eligible --> AJ\nAC --> AD\nAD --> AE\nAE -- Yes --> AF\nAE -- No --> AG\nAF --> AG\nAG --> AH\nAH -- Approved --> AI\nAH -- Rejected --> AJ\nAI --> AK\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN -- Yes --> AO\nAN -- No --> AP\nAO --> AP\nAP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Immigration Interview Process Begins])\nEndApproved([Visa Approved])\nEndDenied([Application Denied])\nEndWithdrawn([ ])\nCaseClosed([Case Closed])\nGlobalSecurityDB[(Global Security Database)]\nImmigrationDB[(Immigration Records Database)]\nRiskEngine[[Automated Risk Assessment]]\nAppealProcess[[Appeal Review Procedure]]\n\nStart --> A1\n\nsubgraph Pre-Interview Preparation\nA1[/Applicant submits visa application/]\nA2[Create case file]\nA3[(Store applicant data)]\nA4[Schedule interview appointment]\nA5[/Send appointment notice/]\nA6{Application complete?}\nA7[Request missing documents]\nA8[/Receive additional documents/]\nA9[Confirm interview readiness]\n\nA1 --> A2\nA2 --> A3\nA3 --> A6\nA6 -- No --> A7\nA7 --> A8\nA8 --> A6\nA6 -- Yes --> A4\nA4 --> A5\nA5 --> A9\nend\n\nA9 --> B1\n\nsubgraph Security and Background Checks\nB1[Initiate background screening]\nB2[/Collect biometric data/]\nB3[Run name check]\nB4[Query global security systems]\nB5{Security hit detected?}\nB6[Flag case for review]\nB7[Clear security status]\nB8[(Log results in database)]\nB9{High risk score?}\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> GlobalSecurityDB\nGlobalSecurityDB --> B5\nB5 -- Yes --> B6\nB5 -- No --> B7\nB6 --> RiskEngine\nB7 --> RiskEngine\nRiskEngine --> B9\nB9 -- Yes --> B6\nB9 -- No --> B8\nB8 --> ImmigrationDB\nend\n\nImmigrationDB --> C1\n\nsubgraph Interview Day Activities\nC1([Applicant arrives at consulate])\nC2[Verify identity documents]\nC3[/Capture fingerprints and photo/]\nC4{Identity verified?}\nC5[Escort applicant to interview window]\nC6[Conduct formal interview]\nC7[/Record responses in system/]\nC8{Information consistent?}\nC9[Request clarification]\nC10[Assess credibility]\nC11{Eligibility criteria met?}\nC12[Prepare approval recommendation]\nC13[Prepare refusal worksheet]\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- No --> C13\nC4 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 -- No --> C9\nC9 --> C6\nC8 -- Yes --> C10\nC10 --> C11\nC11 -- Yes --> C12\nC11 -- No --> C13\nend\n\nC12 --> D1\nC13 --> D2\n\nsubgraph Final Decision and Notification\nD1[Supervisor reviews approval]\nD2[Supervisor reviews refusal]\nD3{Supervisor concurs?}\nD4[/Print visa and approval notice/]\nD5[/Generate refusal letter/]\nD6[Update case status]\nD7[/Notify applicant of decision/]\n\nD1 --> D3\nD2 --> D3\nD3 -- Approved --> D4\nD3 -- Denied --> D5\nD4 --> D6\nD5 --> D6\nD6 --> D7\nend\n\nD7 -- Approval --> EndApproved\nD7 -- Refusal --> EndDenied\nEndDenied --> AppealProcess\nAppealProcess -- Submitted --> CaseClosed\nEndApproved --> CaseClosed\nCaseClosed --> EndWithdrawn",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 54,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

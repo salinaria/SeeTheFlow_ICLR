@@ -1,0 +1,51 @@
+flowchart TD
+A([Stadium Gates Open])
+B[/Fans Enter Stadium/]
+C[Teams Arrive and Warm Up]
+D[(Player Statistics Database)]
+E[[Pre-Game Strategy Review]]
+F{Weather Conditions Acceptable?}
+G[Delay Game for Safety]
+H([ ])
+I[Umpires Inspect Field]
+J{Field Ready for Play?}
+K[National Anthem Performance]
+L[First Pitch Thrown]
+M{Inning Completed?}
+N[Switch Offensive and Defensive Sides]
+O{Three Outs Recorded?}
+P[Update Scoreboard]
+Q[(Official Score Database)]
+R{Ninth Inning Finished?}
+S{Tie Score?}
+T[Play Extra Innings]
+U[Declare Winning Team]
+V([Stadium Closes])
+
+A -- Arrivals --> B
+B --> C
+C -- Preparation --> E
+E --> D
+D -- Data Reviewed --> F
+F -- No --> G
+F -- Yes --> I
+G --> H
+H -- Conditions Improve --> I
+I --> J
+J -- No --> G
+J -- Yes --> K
+K -- Ceremony Complete --> L
+L --> O
+O -- Yes --> P
+O -- No --> L
+P --> Q
+Q -- Score Synced --> M
+M -- No --> L
+M -- Yes --> N
+N --> R
+R -- No --> L
+R -- Yes --> S
+S -- Yes --> T
+S -- No --> U
+T --> L
+U -- Game Over --> V

@@ -1,0 +1,134 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Prescription refill requested])
+B[(Patient Database)]
+C[(Prescription Records)]
+D[(Inventory Database)]
+E[(Insurance Database)]
+F([Refill completed successfully])
+G([Refill request closed])
+H([ ])
+I([Process terminated])
+
+A -->|Request received| J
+F --> H
+H --> G
+G --> I
+
+%% Intake and Validation
+subgraph Intake and Validation
+J[/Receive refill request via phone, app, or in person/]
+K[Capture patient identifiers]
+L{Is patient profile found?}
+M[Create temporary intake record]
+N[/Collect missing demographic details/]
+O[[Verify patient identity]]
+P{Identity verified?}
+Q[Reject request due to failed verification]
+R[Log verification failure]
+S[Proceed to prescription lookup]
+
+J --> K
+K --> L
+L -- Yes --> O
+L -- No --> N
+N --> B
+B --> O
+O --> P
+P -- Yes --> S
+P -- No --> Q
+Q --> R
+R --> G
+S --> C
+end
+
+%% Prescription Review
+subgraph Prescription Review and Authorization
+T[Retrieve active prescription]
+U{Is prescription active?}
+V[Check remaining refills]
+W{Refills remaining?}
+X[Contact prescriber for authorization]
+Y[[Send authorization request]]
+Z{Authorization approved?}
+AA[Update prescription record]
+AB[Notify patient of denial]
+AC[Document prescriber response]
+AD[Continue to insurance review]
+
+C --> T
+T --> U
+U -- No --> AB
+AB --> G
+U -- Yes --> V
+V --> W
+W -- No --> X
+X --> Y
+Y --> Z
+Z -- Approved --> AA
+Z -- Denied --> AB
+AA --> AC
+AC --> AD
+W -- Yes --> AD
+end
+
+%% Insurance and Payment
+subgraph Insurance and Payment Processing
+AE[/Submit claim to insurance provider/]
+AF{Insurance valid?}
+AG[Calculate patient copay]
+AH{Claim approved?}
+AI[Resolve claim rejection]
+AJ[[Contact insurance helpdesk]]
+AK[Inform patient of coverage issue]
+AL[Proceed as cash payment]
+AM[Record payment method]
+AN[Payment confirmed]
+
+AD --> AE
+AE --> E
+E --> AF
+AF -- No --> AK
+AK --> AL
+AL --> AM
+AF -- Yes --> AH
+AH -- Approved --> AG
+AH -- Rejected --> AI
+AI --> AJ
+AJ --> AH
+AG --> AM
+AM --> AN
+end
+
+%% Fulfillment
+subgraph Dispensing and Pickup
+AO[Generate refill order]
+AP[(Inventory Database)]
+AQ{Medication in stock?}
+AR[Reserve medication quantity]
+AS[Initiate partial fill process]
+AT[Notify patient of delay]
+AU[[Prepare medication label]]
+AV[Pharmacist performs final verification]
+AW{Verification complete?}
+AX[Release medication to patient]
+AY[/Collect patient signature/]
+AZ[Update dispensing records]
+
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ -- Yes --> AR
+AQ -- No --> AS
+AS --> AT
+AT --> G
+AR --> AU
+AU --> AV
+AV --> AW
+AW -- Yes --> AX
+AW -- No --> AV
+AX --> AY
+AY --> AZ
+AZ --> F
+end

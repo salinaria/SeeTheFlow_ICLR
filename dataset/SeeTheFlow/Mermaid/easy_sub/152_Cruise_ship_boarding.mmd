@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Passenger arrives at cruise terminal])
+END([Boarding completed])
+VOID([ ])
+DB[(Passenger Manifest Database)]
+
+START --> T1
+
+%% Subgraph 1: Pre-Check and Documentation
+subgraph Terminal Check-In
+T1[Verify travel documents and booking confirmation]
+T2[/Scan passport and cruise ticket/]
+T3{Documents valid?}
+T4[Resolve documentation issues]
+T5[[Update passenger record]]
+T6[Issue boarding pass and cabin key card]
+end
+
+T1 --> T2
+T2 --> T3
+T3 -- No --> T4
+T3 -- Yes --> T5
+T4 --> VOID
+T5 -- Record updated --> DB
+DB --> T6
+
+%% Subgraph 2: Security and Health Screening
+subgraph Security and Health Control
+S1[Proceed to security checkpoint]
+S2[/Place luggage on conveyor scanner/]
+S3{Prohibited items detected?}
+S4[Confiscate restricted items]
+S5[Passenger walkthrough metal detector]
+S6{Health declaration complete?}
+S7[/Submit health questionnaire/]
+S8[[Medical team review]]
+end
+
+T6 --> S1
+S1 --> S2
+S2 --> S3
+S3 -- Yes --> S4
+S3 -- No --> S5
+S5 --> S6
+S6 -- No --> S7
+S6 -- Yes --> S8
+S7 --> S8
+
+%% Subgraph 3: Boarding and Embarkation
+subgraph Embarkation Process
+B1[Wait in assigned boarding group area]
+B2{Boarding group called?}
+B3[Walk through boarding gate]
+B4[/Scan boarding pass at gangway/]
+B5{Scan successful?}
+B6[Redirect passenger to service desk]
+B7[[Activate onboard account]]
+B8[Welcome aboard and provide directions]
+end
+
+S8 --> B1
+B1 --> B2
+B2 -- No --> B1
+B2 -- Yes --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Error --> B6
+B5 -- Success --> B7
+B6 --> B7
+B7 --> B8
+B8 --> END

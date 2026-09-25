@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Conflict Identified])
+LogDB[(Conflict Log Database)]
+ArchiveDB[(Resolution Archive)]
+EndSuccess([Conflict Resolved])
+EndUnresolved([Escalated Closure])
+Void([ ])
+
+Start --> LogCase
+LogCase[Record conflict details in system] --> LogDB
+LogDB --> NotifyParties
+NotifyParties[Notify involved parties]
+
+subgraph Assessment Phase
+A1[Gather initial statements]
+A2[/Collect evidence and documents/]
+A3[Assess impact and urgency]
+A4{Is conflict high risk?}
+A5[Assign mediator]
+A6[Escalate to senior management]
+A7[[Risk Assessment Procedure]]
+end
+
+NotifyParties --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A7
+A7 --> A4
+A4 -- Yes --> A6
+A4 -- No --> A5
+A6 --> MediationPrep
+A5 --> MediationPrep
+
+subgraph Mediation Phase
+M1[Prepare mediation session]
+M2[Set ground rules collaboratively]
+M3[Facilitate open discussion]
+M4{Agreement reached?}
+M5[Draft resolution agreement]
+M6[/Document agreed actions/]
+M7[[Formal Mediation Session]]
+end
+
+MediationPrep[Schedule mediation meeting] --> M1
+M1 --> M2
+M2 --> M7
+M7 --> M3
+M3 --> M4
+M4 -- Yes --> M5
+M4 -- No --> EscalationReview
+M5 --> M6
+M6 --> ArchiveDB
+
+subgraph Escalation and Review
+E1[Conduct escalation review]
+E2{Further negotiation possible?}
+E3[Initiate arbitration process]
+E4[Implement management decision]
+E5[/Communicate final decision/]
+end
+
+EscalationReview[Review unresolved issues] --> E1
+E1 --> E2
+E2 -- Yes --> M1
+E2 -- No --> E3
+E3 --> E4
+E4 --> E5
+E5 --> ArchiveDB
+
+ArchiveDB --> VerifyClosure
+VerifyClosure{All actions completed?}
+VerifyClosure -- Yes --> EndSuccess
+VerifyClosure -- No --> FollowUp
+FollowUp[Monitor corrective actions] --> VerifyClosure
+EndSuccess --> Void
+E4 -- Policy breach --> EndUnresolved
+EndUnresolved --> Void

@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept three input values: n, x, y."/]
+    B --> C["Set 'ans' to -sys.maxsize"]
+    C --> D{"For 'k' from 0 to 'n' inclusive"}
+    D --> E{"k modulo x equals y?"}
+    E -->|Yes| F["Set 'ans' to max(ans, k)"]
+    F --> D
+    E -->|No| D
+    D --> G{"ans >= 0 and ans <= n?"}
+    G -->|Yes| H[/"Return 'ans' as the final value."/]
+    G -->|No| I["Set 'ans' to -1"]
+    I --> H
+    H --> J(["End"])

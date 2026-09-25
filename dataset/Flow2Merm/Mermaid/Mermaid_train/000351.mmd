@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B[/"Vehicle manual, Floor jack, Lug wrench, Screwdriver, New brake seals/gaskets, Drain pan, Brake fluid"/]
+    B --> C["Locate Drum Brake"]
+    C --> D["Raise Vehicle"]
+    D --> E["Locate Brake Seals"]
+    E --> F{"Inspect Brake Seals"}
+    F --> |"Worn/Destroyed"| G[/"Confirmation: Replace Seals"/]
+    F --> |"Not Worn"| Z(["End"])
+    G --> H["Remove Wheel"]
+    H --> I["Remove Brake Drum"]
+    I --> J["Remove Brake Cylinder"]
+    J --> K["Remove Old Gaskets"]
+    K --> L["Install New Seals"]
+    L --> M["Reinstall Brake Cylinder"]
+    M --> N["Reinstall Brake Drum"]
+    N --> O["Reattach Wheel"]
+    O --> P{"Check Multiple Drum Brakes"}
+    P --> |"Yes"| H
+    P --> |"No"| Q["Bleed Brakes"]
+    Q --> Z

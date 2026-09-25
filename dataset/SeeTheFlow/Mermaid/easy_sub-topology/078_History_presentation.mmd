@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+ArchiveDB[(ArchiveDB)]
+MediaRepo[(MediaRepo)]
+
+Start --> -- User initiates session --> TopicInput
+TopicInput[/TopicInput/]
+TopicInput --> ScopeDecision
+
+ScopeDecision{ScopeDecision}
+ScopeDecision -- No --> RefineTopic
+ScopeDecision -- Yes --> ResearchPhase
+
+RefineTopic[RefineTopic]
+RefineTopic --> -- Updated topic --> TopicInput
+
+subgraph Research and Validation
+    ResearchPhase[ResearchPhase]
+    SourceCollection[/SourceCollection/]
+    CredibilityCheck{CredibilityCheck}
+    CrossReference[CrossReference]
+    StoreData[[StoreData]]
+end
+
+ResearchPhase --> SourceCollection
+SourceCollection --> CredibilityCheck
+CredibilityCheck -- No --> ResearchPhase
+CredibilityCheck -- Yes --> CrossReference
+CrossReference --> StoreData
+StoreData --> -- Save records --> ArchiveDB
+
+subgraph Structuring the Narrative
+    OutlineDesign[OutlineDesign]
+    KeyEvents[KeyEvents]
+    ContextAnalysis[ContextAnalysis]
+    NarrativeFlow[[NarrativeFlow]]
+    VisualSelection[/VisualSelection/]
+end
+
+ArchiveDB --> -- Retrieve validated data --> OutlineDesign
+OutlineDesign --> KeyEvents
+KeyEvents --> ContextAnalysis
+ContextAnalysis --> NarrativeFlow
+NarrativeFlow --> VisualSelection
+VisualSelection --> -- Load media assets --> MediaRepo
+
+subgraph Presentation Delivery
+    SlideCreation[SlideCreation]
+    Rehearsal[[Rehearsal]]
+    AudienceEngagement{AudienceEngagement}
+    InteractiveDiscussion[InteractiveDiscussion]
+    AdjustPace[AdjustPace]
+end
+
+MediaRepo --> -- Provide visuals --> SlideCreation
+VisualSelection --> SlideCreation
+SlideCreation --> Rehearsal
+Rehearsal --> -- Ready to present --> AudienceEngagement
+AudienceEngagement -- Yes --> InteractiveDiscussion
+AudienceEngagement -- No --> AdjustPace
+AdjustPace --> AudienceEngagement
+InteractiveDiscussion --> -- Session complete --> End
+
+End --> Empty

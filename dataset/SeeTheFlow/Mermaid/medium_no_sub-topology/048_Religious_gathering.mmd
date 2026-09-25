@@ -1,0 +1,80 @@
+flowchart TD
+    Start([Start])
+    Empty1([Empty1])
+    DefinePurpose[DefinePurpose]
+    CoreTeam[CoreTeam]
+    BudgetDB[(BudgetDB)]
+    VenueOptions[/VenueOptions/]
+    VenueDecision{VenueDecision}
+    BookVenue[BookVenue]
+    DateSelection[DateSelection]
+    ScheduleConflict{ScheduleConflict}
+    AdjustDate[AdjustDate]
+    ConfirmDate[ConfirmDate]
+    SpeakersList[(SpeakersList)]
+    InviteSpeakers[InviteSpeakers]
+    SpeakerConfirmDecision{SpeakerConfirmDecision}
+    BackupSpeakers[[BackupSpeakers]]
+    ProgramAgenda[ProgramAgenda]
+    RegistrationSetup[[RegistrationSetup]]
+    RegistrationDB[(RegistrationDB)]
+    PromoteEvent[PromoteEvent]
+    OpenRegistration[/OpenRegistration/]
+    AttendeeData[/AttendeeData/]
+    LogisticsPlan[LogisticsPlan]
+    CateringOrder[CateringOrder]
+    EquipmentSetup[EquipmentSetup]
+    VolunteerRecruit[VolunteerRecruit]
+    SecurityPlan[SecurityPlan]
+    RiskAssessment{RiskAssessment}
+    EmergencyPlan[[EmergencyPlan]]
+    DayOfEvent([DayOfEvent])
+    CheckInProcess[CheckInProcess]
+    ConductCeremony[ConductCeremony]
+    CollectFeedback[/CollectFeedback/]
+    FeedbackDB[(FeedbackDB)]
+    FinancialReconcile[FinancialReconcile]
+    EndEmpty([EndEmpty])
+    End([End])
+
+    Start --> Empty1
+    Empty1 --> DefinePurpose
+    DefinePurpose -->|e| CoreTeam
+    CoreTeam -->|e| BudgetDB
+    BudgetDB --> VenueOptions
+    VenueOptions --> VenueDecision
+    VenueDecision -- Yes --> BookVenue
+    VenueDecision -- No --> VenueOptions
+    BookVenue --> DateSelection
+    DateSelection --> ScheduleConflict
+    ScheduleConflict -- Yes --> AdjustDate
+    AdjustDate --> DateSelection
+    ScheduleConflict -- No --> ConfirmDate
+    ConfirmDate -->|e| SpeakersList
+    SpeakersList --> InviteSpeakers
+    InviteSpeakers --> SpeakerConfirmDecision
+    SpeakerConfirmDecision -- Yes --> ProgramAgenda
+    SpeakerConfirmDecision -- No --> BackupSpeakers
+    BackupSpeakers --> InviteSpeakers
+    ProgramAgenda --> RegistrationSetup
+    RegistrationSetup --> RegistrationDB
+    RegistrationDB --> PromoteEvent
+    PromoteEvent -->|e| OpenRegistration
+    OpenRegistration --> AttendeeData
+    AttendeeData -->|e| RegistrationDB
+    RegistrationDB --> LogisticsPlan
+    LogisticsPlan --> CateringOrder
+    LogisticsPlan --> EquipmentSetup
+    LogisticsPlan --> VolunteerRecruit
+    VolunteerRecruit --> SecurityPlan
+    SecurityPlan --> RiskAssessment
+    RiskAssessment -- Yes --> EmergencyPlan
+    RiskAssessment -- No --> DayOfEvent
+    EmergencyPlan -->|e| DayOfEvent
+    DayOfEvent --> CheckInProcess
+    CheckInProcess --> ConductCeremony
+    ConductCeremony --> CollectFeedback
+    CollectFeedback --> FeedbackDB
+    FeedbackDB -->|e| FinancialReconcile
+    FinancialReconcile --> EndEmpty
+    EndEmpty --> End

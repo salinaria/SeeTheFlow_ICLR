@@ -1,0 +1,56 @@
+flowchart TD
+
+A([Marathon Goal Set])
+B([ ])
+C[Research race options and requirements]
+D[/Submit registration form/]
+E[(Registration Database)]
+F{Medical clearance approved?}
+G[[Complete medical evaluation]]
+H[Design structured training plan]
+I[[Weekly training cycle]]
+J{Injury detected?}
+K[Adjust training intensity]
+L[/Track pace and distance data/]
+M[(Training Log Database)]
+N[Maintain balanced nutrition and hydration]
+O{Race day arrived?}
+P[Travel to race location]
+Q([ ])
+R[Warm up and mental preparation]
+S[Run marathon at planned pace]
+T{Energy levels critical?}
+U[Apply fueling strategy]
+V([Finish Line Crossed])
+W[/Record official race results/]
+X[(Results Archive)]
+Y[Celebrate achievement and recover]
+
+A --> B
+B --> C
+C --> D
+D -- Data saved --> E
+E --> F
+F -- No --> G
+G --> F
+F -- Yes --> H
+H --> I
+I --> J
+J -- Yes --> K
+K --> I
+J -- No --> L
+L -- Sync data --> M
+M --> N
+N --> O
+O -- No --> I
+O -- Yes --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- Yes --> U
+U --> S
+T -- No --> V
+V --> W
+W -- Archive results --> X
+X --> Y

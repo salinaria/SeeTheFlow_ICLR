@@ -1,0 +1,114 @@
+flowchart TD
+
+Start([Wedding Reception Begins])
+End([Reception Concludes])
+
+GuestList[(Guest Database)]
+BudgetDB[(Budget Records)]
+GiftDB[(Gift Registry Database)]
+
+InvitationSent[/Invitations Sent to Guests/]
+RSVPCollected[/Collect RSVPs/]
+SeatingChart[/Draft Seating Chart/]
+
+Transition1([ ])
+Transition2([ ])
+
+Start --> InvitationSent
+InvitationSent -- Responses received --> RSVPCollected
+RSVPCollected --> GuestList
+GuestList --> SeatingChart
+SeatingChart --> Transition1
+
+subgraph Pre-Reception Coordination
+    VenueConfirm[Confirm venue booking and layout]
+    VendorArrivals[Coordinate vendor arrivals]
+    DecorSetup[Decorate reception hall]
+    CateringPrep[Prepare catering stations]
+    AVSetup[Set up audio and lighting]
+    PhotoSetup[Prepare photography area]
+    GiftTable[Arrange gift table]
+    BarSetup[Stock and organize bar]
+    StaffBrief[Conduct staff briefing]
+    FinalInspection{Is setup complete?}
+end
+
+Transition1 --> VenueConfirm
+VenueConfirm --> VendorArrivals
+VendorArrivals --> DecorSetup
+DecorSetup --> CateringPrep
+CateringPrep --> AVSetup
+AVSetup --> PhotoSetup
+PhotoSetup --> GiftTable
+GiftTable --> BarSetup
+BarSetup --> StaffBrief
+StaffBrief --> FinalInspection
+FinalInspection -- No --> DecorSetup
+FinalInspection -- Yes --> Transition2
+
+subgraph Guest Arrival & Welcome
+    GuestArrival[Guests arrive at venue]
+    WelcomeDrinks[Serve welcome drinks]
+    GuestBook[/Guests sign guest book/]
+    UshersGuide[Ushers guide guests to seats]
+    SeatingIssue{Seating conflict?}
+    ResolveSeating[[Resolve seating issue]]
+    PreDinnerMusic[Play background music]
+end
+
+Transition2 --> GuestArrival
+GuestArrival --> WelcomeDrinks
+WelcomeDrinks --> GuestBook
+GuestBook --> UshersGuide
+UshersGuide --> SeatingIssue
+SeatingIssue -- Yes --> ResolveSeating
+ResolveSeating --> UshersGuide
+SeatingIssue -- No --> PreDinnerMusic
+
+subgraph Main Program
+    CoupleEntrance[Grand entrance of couple]
+    FirstDance[First dance performance]
+    WelcomeSpeech[Host gives welcome speech]
+    DinnerService[Serve dinner courses]
+    Toasts[Friends and family give toasts]
+    CakeCutting[Cut the wedding cake]
+    OpenDance[Open dance floor]
+    BouquetToss[Conduct bouquet toss]
+    SpecialPerformance{Any special performance?}
+    Performance[[Execute special act]]
+end
+
+PreDinnerMusic --> CoupleEntrance
+CoupleEntrance --> FirstDance
+FirstDance --> WelcomeSpeech
+WelcomeSpeech --> DinnerService
+DinnerService --> Toasts
+Toasts --> CakeCutting
+CakeCutting --> SpecialPerformance
+SpecialPerformance -- Yes --> Performance
+Performance --> OpenDance
+SpecialPerformance -- No --> OpenDance
+OpenDance --> BouquetToss
+
+subgraph Operations & Monitoring
+    BudgetCheck[Review event expenses]
+    UpdateBudget[/Log expenses/]
+    IncidentCheck{Any incident reported?}
+    ResolveIncident[[Handle incident resolution]]
+    VendorPayment[Process vendor payments]
+    RecordGifts[/Record received gifts/]
+end
+
+BouquetToss --> BudgetCheck
+BudgetCheck --> UpdateBudget
+UpdateBudget --> BudgetDB
+BudgetCheck --> IncidentCheck
+IncidentCheck -- Yes --> ResolveIncident
+ResolveIncident --> OpenDance
+IncidentCheck -- No --> VendorPayment
+VendorPayment --> BudgetDB
+BouquetToss --> RecordGifts
+RecordGifts --> GiftDB
+
+OpenDance --> VendorPayment
+VendorPayment --> End

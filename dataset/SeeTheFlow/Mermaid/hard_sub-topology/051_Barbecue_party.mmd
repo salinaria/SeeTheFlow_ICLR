@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Start])
+EmptyStart([EmptyStart])
+End([End])
+BudgetDB[(BudgetDB)]
+GuestDB[(GuestDB)]
+WeatherAPI[(WeatherAPI)]
+
+Start --> EmptyStart
+EmptyStart --> CheckBudget
+CheckBudget -->|e| BudgetDB
+BudgetDB --> ApproveBudget
+ApproveBudget -->|e| PlanTheme
+ApproveBudget -->|e| ReviseBudget
+ReviseBudget --> BudgetDB
+PlanTheme --> GuestListDraft
+
+subgraph Planning Phase
+CheckBudget[CheckBudget]
+ApproveBudget{ApproveBudget}
+ReviseBudget[ReviseBudget]
+PlanTheme[PlanTheme]
+GuestListDraft[GuestListDraft]
+SelectDate[SelectDate]
+CheckWeather[[CheckWeather]]
+BookVenue[BookVenue]
+SendInvites[/SendInvites/]
+TrackRSVP[/TrackRSVP/]
+ConfirmHeadcount[ConfirmHeadcount]
+end
+
+GuestListDraft --> GuestDB
+GuestDB --> SelectDate
+SelectDate --> CheckWeather
+CheckWeather --> WeatherAPI
+WeatherAPI -->|e| WeatherDecision
+WeatherDecision{WeatherDecision}
+WeatherDecision -->|e| BookVenue
+WeatherDecision -->|e| SelectDate
+BookVenue --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP -->|e| ConfirmHeadcount
+
+subgraph Preparation Phase
+PlanMenu[PlanMenu]
+CheckDietary{CheckDietary}
+AdjustMenu[AdjustMenu]
+CreateShoppingList[CreateShoppingList]
+PurchaseSupplies[PurchaseSupplies]
+RentEquipment[RentEquipment]
+SetupMusic[[SetupMusic]]
+PrepareDecorations[PrepareDecorations]
+FoodPrep[FoodPrep]
+SafetyCheck[SafetyCheck]
+end
+
+ConfirmHeadcount --> PlanMenu
+PlanMenu --> CheckDietary
+CheckDietary -->|e| AdjustMenu
+CheckDietary -->|e| CreateShoppingList
+AdjustMenu --> CreateShoppingList
+CreateShoppingList --> PurchaseSupplies
+PurchaseSupplies -->|e| RentEquipment
+RentEquipment --> SetupMusic
+SetupMusic --> PrepareDecorations
+PrepareDecorations --> FoodPrep
+FoodPrep --> SafetyCheck
+
+subgraph Event Execution
+SetupArea[SetupArea]
+StartGrill[StartGrill]
+WelcomeGuests[WelcomeGuests]
+ServeFood[ServeFood]
+ManageDrinks[ManageDrinks]
+Entertainment[Entertainment]
+MonitorSafety{MonitorSafety}
+ResolveIssue[ResolveIssue]
+DessertService[DessertService]
+ThankGuests[ThankGuests]
+end
+
+SafetyCheck -->|e| SetupArea
+SetupArea --> StartGrill
+StartGrill --> WelcomeGuests
+WelcomeGuests --> ServeFood
+ServeFood --> ManageDrinks
+ManageDrinks --> Entertainment
+Entertainment --> MonitorSafety
+MonitorSafety -->|e| ResolveIssue
+MonitorSafety -->|e| DessertService
+ResolveIssue --> DessertService
+DessertService --> ThankGuests
+
+subgraph Post Event
+CleanUp[CleanUp]
+FeedbackRequest[/FeedbackRequest/]
+RecordExpenses[RecordExpenses]
+UpdateBudget[UpdateBudget]
+StoreEquipment[StoreEquipment]
+end
+
+ThankGuests --> CleanUp
+CleanUp --> FeedbackRequest
+FeedbackRequest --> RecordExpenses
+RecordExpenses --> UpdateBudget
+UpdateBudget -->|e| BudgetDB
+CleanUp --> StoreEquipment
+StoreEquipment --> End

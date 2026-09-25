@@ -1,0 +1,45 @@
+flowchart TD
+Start([Start])
+Arrest[Arrest]
+ChargeFiled[/ChargeFiled/]
+DB[(DB)]
+ScheduleHearing[ScheduleHearing]
+RiskAssessment[[RiskAssessment]]
+RiskReport[/RiskReport/]
+ProsecutorArg[/ProsecutorArg/]
+DefenseArg[/DefenseArg/]
+JudgeReview[JudgeReview]
+FlightRisk{FlightRisk}
+DangerRisk{DangerRisk}
+BailDecision{BailDecision}
+SetAmount[SetAmount]
+Conditions[Conditions]
+ReleaseOrder[ReleaseOrder]
+DetainOrder[DetainOrder]
+NotifyParties[/NotifyParties/]
+RecordDB[(RecordDB)]
+End([End])
+
+Start --> Arrest
+Arrest --> ChargeFiled
+ChargeFiled -- Submitted --> DB
+DB --> ScheduleHearing
+ScheduleHearing -- On hearing date --> RiskAssessment
+RiskAssessment --> RiskReport
+RiskReport -- Delivered --> JudgeReview
+JudgeReview --> ProsecutorArg
+JudgeReview --> DefenseArg
+ProsecutorArg --> FlightRisk
+DefenseArg --> FlightRisk
+FlightRisk -- High --> DangerRisk
+FlightRisk -- Low --> DangerRisk
+DangerRisk -- Significant threat --> BailDecision
+DangerRisk -- Minimal threat --> BailDecision
+BailDecision -- Grant bail --> SetAmount
+BailDecision -- Deny bail --> DetainOrder
+SetAmount -- Amount determined --> Conditions
+Conditions --> ReleaseOrder
+ReleaseOrder -- Order issued --> NotifyParties
+DetainOrder -- Remand ordered --> NotifyParties
+NotifyParties --> RecordDB
+RecordDB --> End

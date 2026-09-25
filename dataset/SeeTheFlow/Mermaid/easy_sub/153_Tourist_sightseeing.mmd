@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start Trip Planning])
+TourismDB[(Tourism Information Database)]
+FeedbackDB[(Experience Records)]
+GlobalWeather[/Weather Updates/]
+End([End of Sightseeing])
+
+subgraph Planning Phase
+Research[/Research destinations online/]
+Compare[Compare attractions and reviews]
+Budget{Is budget sufficient?}
+Adjust[Adjust itinerary or budget]
+BookTransport[[Book transportation tickets]]
+ReserveStay[[Reserve accommodation]]
+Itinerary[Create detailed itinerary]
+end
+
+subgraph On Site Exploration
+Arrive([Arrive at destination])
+CheckIn[Hotel check-in process]
+VisitSpot[Visit selected attraction]
+GuidedTour{Join guided tour?}
+SelfExplore[Explore independently]
+TakePhotos[Capture photos and memories]
+LocalFood[Try local cuisine]
+end
+
+subgraph Post Visit Activities
+ReturnHome([Return home])
+ReviewExperience[Write travel review]
+SharePhotos[/Upload photos to social media/]
+ArchiveDocs[Store tickets and receipts]
+end
+
+Start -- Begin planning --> Research
+Research --> Compare
+Compare --> Budget
+Budget -- No --> Adjust
+Adjust --> Budget
+Budget -- Yes --> BookTransport
+BookTransport --> ReserveStay
+ReserveStay --> Itinerary
+Itinerary -- Save plan --> TourismDB
+TourismDB -- Confirm bookings --> Arrive
+Arrive --> CheckIn
+CheckIn --> VisitSpot
+VisitSpot --> GuidedTour
+GuidedTour -- Yes --> TakePhotos
+GuidedTour -- No --> SelfExplore
+SelfExplore --> TakePhotos
+TakePhotos --> LocalFood
+LocalFood -- Check conditions --> GlobalWeather
+GlobalWeather -- Update plans --> VisitSpot
+LocalFood -- Trip completed --> ReturnHome
+ReturnHome -- After return --> ReviewExperience
+ReviewExperience --> SharePhotos
+SharePhotos -- Store feedback --> FeedbackDB
+FeedbackDB --> ArchiveDocs
+ArchiveDocs -- Trip closed --> End

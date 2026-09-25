@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+DesignDB[(DesignDB)]
+
+Start -->|e| ImportFile
+ImportFile --> ValidateModel
+ValidateModel -->|e| SliceModel
+ValidateModel -->|e| Abort
+
+subgraph Design Preparation
+ImportFile[/ImportFile/]
+ValidateModel[ValidateModel]
+RepairModel[[RepairModel]]
+SliceModel[SliceModel]
+ExportGcode[/ExportGcode/]
+end
+
+SliceModel -->|e| RepairModel
+RepairModel --> ValidateModel
+SliceModel -->|e| ExportGcode
+ExportGcode --> DesignDB
+
+subgraph Printer Setup
+PowerOn[PowerOn]
+LoadFilament[LoadFilament]
+LevelBed[[LevelBed]]
+Preheat[Preheat]
+CheckSettings{CheckSettings}
+end
+
+DesignDB -->|e| PowerOn
+PowerOn --> LoadFilament
+LoadFilament --> LevelBed
+LevelBed --> Preheat
+Preheat --> CheckSettings
+CheckSettings -->|e| AdjustSettings
+CheckSettings -->|e| StartPrint
+
+AdjustSettings[AdjustSettings]
+AdjustSettings --> Preheat
+
+subgraph Printing and Monitoring
+StartPrint[StartPrint]
+Extrude[Extrude]
+Monitor[/Monitor/]
+IssueDetected{IssueDetected}
+PausePrint[PausePrint]
+ResumePrint[ResumePrint]
+end
+
+StartPrint --> Extrude
+Extrude --> Monitor
+Monitor --> IssueDetected
+IssueDetected -->|e| PausePrint
+IssueDetected -->|e| ContinuePrint
+PausePrint -->|e| ResumePrint
+ResumePrint --> Extrude
+
+ContinuePrint[ContinuePrint]
+ContinuePrint -->|e| CompletePrint
+Extrude -->|e| CompletePrint
+
+CompletePrint[CompletePrint]
+CompletePrint -->|e| RemoveObject
+RemoveObject[RemoveObject]
+RemoveObject --> End

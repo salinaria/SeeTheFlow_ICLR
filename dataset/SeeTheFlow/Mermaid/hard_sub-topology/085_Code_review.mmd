@@ -1,0 +1,119 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+Notify[Notify]
+Repo[(Repo)]
+End([End])
+Abort([Abort])
+Metrics[(Metrics)]
+
+Start --> Trigger
+Trigger --> Repo
+Trigger --> Notify
+Notify -- Notification sent --> ReviewerCheck
+Repo --> BranchCheck
+End --> Metrics
+
+subgraph Preparation Phase
+BranchCheck{BranchCheck}
+FixBranch[FixBranch]
+TemplateCheck{TemplateCheck}
+CompleteTemplate[CompleteTemplate]
+CITrigger[CITrigger]
+CIStatus{CIStatus}
+FixBuild[FixBuild]
+ReadyReview[[ReadyReview]]
+ReviewerCheck{ReviewerCheck}
+AssignReviewers[AssignReviewers]
+ContextReview[ContextReview]
+ScopeCheck{ScopeCheck}
+ReduceScope[ReduceScope]
+end
+
+subgraph Detailed Review Phase
+CodeRead[CodeRead]
+StandardsCheck{StandardsCheck}
+RequestStyleChanges[RequestStyleChanges]
+LogicReview[LogicReview]
+BugRisk{BugRisk}
+RaiseIssues[RaiseIssues]
+SecurityReview[SecurityReview]
+SecurityRisk{SecurityRisk}
+EscalateSecurity[EscalateSecurity]
+PerformanceReview[PerformanceReview]
+PerfIssue{PerfIssue}
+SuggestOptimization[SuggestOptimization]
+TestCoverageReview[TestCoverageReview]
+TestsAdequate{TestsAdequate}
+RequestTests[RequestTests]
+Discussion[[Discussion]]
+end
+
+subgraph Resolution and Approval Phase
+AuthorUpdates[AuthorUpdates]
+RecheckChanges[RecheckChanges]
+AllResolved{AllResolved}
+FurtherChanges[FurtherChanges]
+ApprovalDecision{ApprovalDecision}
+ApprovePR[ApprovePR]
+RejectPR[RejectPR]
+MergePR[MergePR]
+ClosePR[ClosePR]
+PostMergeChecks[PostMergeChecks]
+end
+
+BranchCheck -- No --> FixBranch
+BranchCheck -- Yes --> TemplateCheck
+FixBranch --> TemplateCheck
+TemplateCheck -- No --> CompleteTemplate
+TemplateCheck -- Yes --> CITrigger
+CompleteTemplate --> CITrigger
+CITrigger --> CIStatus
+CIStatus -- Fail --> FixBuild
+CIStatus -- Pass --> ReviewerCheck
+FixBuild --> CITrigger
+ReviewerCheck -- No --> AssignReviewers
+ReviewerCheck -- Yes --> ContextReview
+AssignReviewers --> ContextReview
+ContextReview --> ScopeCheck
+ScopeCheck -- Too large --> ReduceScope
+ScopeCheck -- Acceptable --> ReadyReview
+ReduceScope --> ReadyReview
+ReadyReview --> CodeRead
+
+CodeRead --> StandardsCheck
+StandardsCheck -- No --> RequestStyleChanges
+StandardsCheck -- Yes --> LogicReview
+RequestStyleChanges --> AuthorUpdates
+LogicReview --> BugRisk
+BugRisk -- Yes --> RaiseIssues
+BugRisk -- No --> SecurityReview
+RaiseIssues --> AuthorUpdates
+SecurityReview --> SecurityRisk
+SecurityRisk -- Yes --> EscalateSecurity
+SecurityRisk -- No --> PerformanceReview
+EscalateSecurity --> Discussion
+Discussion --> AuthorUpdates
+PerformanceReview --> PerfIssue
+PerfIssue -- Yes --> SuggestOptimization
+PerfIssue -- No --> TestCoverageReview
+SuggestOptimization --> AuthorUpdates
+TestCoverageReview --> TestsAdequate
+TestsAdequate -- No --> RequestTests
+TestsAdequate -- Yes --> ApprovalDecision
+RequestTests --> AuthorUpdates
+
+AuthorUpdates --> RecheckChanges
+RecheckChanges --> AllResolved
+AllResolved -- No --> FurtherChanges
+AllResolved -- Yes --> ApprovalDecision
+FurtherChanges --> AuthorUpdates
+
+ApprovalDecision -- Approve --> ApprovePR
+ApprovalDecision -- Reject --> RejectPR
+ApprovePR --> MergePR
+RejectPR --> ClosePR
+MergePR --> PostMergeChecks
+PostMergeChecks --> End
+ClosePR --> End

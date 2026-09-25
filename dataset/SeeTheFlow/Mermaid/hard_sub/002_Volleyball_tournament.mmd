@@ -1,0 +1,122 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Stadiums])
+B([ ])
+C([Tournament Closed])
+DB1[(Registration Database)]
+DB2[(Match Results Database)]
+DB3[(Finance Records)]
+SYS[[Central Management System]]
+
+A -->|Season Announced| B
+B --> SYS
+C -->|Archive Data| DB2
+
+subgraph Planning Phase
+P1[Define tournament objectives and scope]
+P2[Select host cities]
+P3[Confirm stadium availability]
+P4{Are venues approved?}
+P5[Adjust venue contracts]
+P6[Create tournament schedule]
+P7[/Publish event announcement/]
+P8[[Coordinate with city authorities]]
+P9[Recruit organizing committee]
+P10{Budget approved?}
+P11[Revise financial plan]
+P12[/Open team registration portal/]
+end
+
+A --> P1
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 -- No --> P5
+P5 --> P3
+P4 -- Yes --> P6
+P6 --> P7
+P7 --> P8
+P8 --> P9
+P9 --> P10
+P10 -- No --> P11
+P11 --> P10
+P10 -- Yes --> P12
+P12 -->|Store applications| DB1
+
+subgraph Team Registration
+R1[/Receive team applications/]
+R2[Verify player eligibility]
+R3{Documents complete?}
+R4[Request missing documents]
+R5[Approve team entry]
+R6[/Collect registration fees/]
+R7{Payment confirmed?}
+R8[Send payment reminder]
+R9[Generate team ID]
+R10[[Update registration database]]
+end
+
+DB1 --> R1
+R1 --> R2
+R2 --> R3
+R3 -- No --> R4
+R4 --> R2
+R3 -- Yes --> R5
+R5 --> R6
+R6 --> R7
+R7 -- No --> R8
+R8 --> R6
+R7 -- Yes --> R9
+R9 --> R10
+R10 -->|Write record| DB1
+
+subgraph Match Operations
+M1[Create match fixtures]
+M2[/Notify teams of schedule/]
+M3[Prepare referees and officials]
+M4[Inspect equipment and court]
+M5{Court ready?}
+M6[Resolve technical issues]
+M7([ ])
+M8[Start match]
+M9[Record live scores]
+M10{Match completed?}
+M11[Handle interruption]
+M12[/Submit final score report/]
+M13[[Update results database]]
+M14[Update rankings table]
+M15{Knockout stage?}
+M16[Advance winning teams]
+M17[Eliminate losing teams]
+M18[Organize award ceremony]
+end
+
+DB1 -->|Approved teams| M1
+M1 --> M2
+M2 --> M3
+M3 --> M4
+M4 --> M5
+M5 -- No --> M6
+M6 --> M4
+M5 -- Yes --> M7
+M7 --> M8
+M8 --> M9
+M9 --> M10
+M10 -- No --> M11
+M11 --> M9
+M10 -- Yes --> M12
+M12 --> M13
+M13 -->|Store results| DB2
+DB2 --> M14
+M14 --> M15
+M15 -- Yes --> M16
+M15 -- No --> M18
+M16 --> M1
+M17 --> M18
+M18 -->|Finalize event| C
+
+R6 -->|Transfer funds| DB3
+P11 -->|Update budget| DB3
+SYS -->|System oversight| P1
+SYS -->|System oversight| M1

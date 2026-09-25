@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+Archive[(Attendance Records Database)]
+
+Start --> Arrival
+Start -- Event Day Begins --> Transition
+Transition --> Arrival
+
+subgraph Preparation Phase
+    Arrival[Students and staff arrive on campus]
+    SetupStage[Prepare stage and sound system]
+    CheckEquipment{Is equipment functioning properly?}
+    FixIssues[Resolve technical issues]
+    ConfirmReady[Assembly setup confirmed]
+end
+
+subgraph Assembly Activities
+    LineUp[Students line up by class]
+    TakeAttendance[/Record attendance sheets/]
+    AttendanceDB[(Attendance Log)]
+    OpeningPrayer[Opening prayer or reflection]
+    NationalAnthem[National anthem performance]
+    PrincipalSpeech[[Principal delivers announcements]]
+    GuestSegment{Is there a guest speaker?}
+    GuestSpeech[Guest speaker presentation]
+    StudentPerformance[Student performances]
+end
+
+subgraph Closing Phase
+    ClosingRemarks[Closing remarks and reminders]
+    DismissalPlan{Is dismissal staggered?}
+    StaggeredExit[Release classes in sequence]
+    GeneralExit[Dismiss all students at once]
+    ReturnToClass[Students return to classrooms]
+end
+
+Arrival --> SetupStage
+SetupStage --> CheckEquipment
+CheckEquipment -- No --> FixIssues
+FixIssues --> SetupStage
+CheckEquipment -- Yes --> ConfirmReady
+ConfirmReady --> LineUp
+
+LineUp --> TakeAttendance
+TakeAttendance --> AttendanceDB
+AttendanceDB -- Store --> Archive
+TakeAttendance --> OpeningPrayer
+OpeningPrayer --> NationalAnthem
+NationalAnthem --> PrincipalSpeech
+PrincipalSpeech --> GuestSegment
+
+GuestSegment -- Yes --> GuestSpeech
+GuestSegment -- No --> StudentPerformance
+GuestSpeech --> StudentPerformance
+StudentPerformance --> ClosingRemarks
+
+ClosingRemarks --> DismissalPlan
+DismissalPlan -- Yes --> StaggeredExit
+DismissalPlan -- No --> GeneralExit
+StaggeredExit --> ReturnToClass
+GeneralExit --> ReturnToClass
+ReturnToClass --> End

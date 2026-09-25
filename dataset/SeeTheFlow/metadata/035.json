@@ -1,0 +1,72 @@
+{
+  "index": 35,
+  "context": "Moving furniture",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Move Planning])\n    B[/Collect inventory and moving requirements/]\n    C[Create itemized inventory list]\n    D[(Inventory Database)]\n    E{Are special handling items present?}\n    F[Identify fragile or oversized items]\n    G[Proceed with standard items]\n    H[[Obtain moving quotes]]\n    I[/Receive estimates from movers/]\n    J{Select professional movers?}\n    K[Schedule moving date]\n    L[Arrange truck rental]\n    M[Gather packing materials]\n    N[[Pack belongings securely]]\n    O{Is everything packed and labeled?}\n    P[Disassemble large furniture]\n    Q[Load items onto truck]\n    R[/Transport items to new location/]\n    S{Any damage during transit?}\n    T[File damage report]\n    U[Unload and place furniture]\n    V([ ])\n    W([Move Completed])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> G\n    F --> H\n    G --> H\n    H --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> L\n    K --> M\n    L --> M\n    M --> N\n    N --> O\n    O -- No --> N\n    O -- Yes --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> U\n    T --> U\n    U --> V\n    V --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Moving Request Received])\nEnd([Move Completed Successfully])\nTransition([ ])\n\nClientDB[(Client Records Database)]\nInventoryDB[(Inventory Log Database)]\n\nStart --> InquiryForm\nInquiryForm[/Client submits moving details/]\nInquiryForm -->|Data saved| ClientDB\nClientDB --> ReviewRequest\n\nsubgraph Planning Phase\n    ReviewRequest[Review move requirements and timeline]\n    SiteSurvey[[Conduct on-site or virtual survey]]\n    VolumeCalc[Calculate estimated volume]\n    SpecialItems{Any fragile or specialty items?}\n    QuotePrep[Prepare cost estimate]\n    SendQuote[/Send quotation to client/]\nend\n\nReviewRequest --> SiteSurvey\nSiteSurvey --> VolumeCalc\nVolumeCalc --> SpecialItems\nSpecialItems -- Yes --> NoteSpecial[Document special handling needs]\nSpecialItems -- No --> QuotePrep\nNoteSpecial --> QuotePrep\nQuotePrep --> SendQuote\n\nSendQuote -->|Client approves| ScheduleMove\nSendQuote -->|Client declines| End\n\nsubgraph Preparation Phase\n    ScheduleMove[Confirm moving date]\n    AssignCrew[Assign crew and vehicle]\n    PackItems[[Pack and label belongings]]\n    UpdateInventory[/Update inventory list/]\n    LoadTruck[Load furniture into truck]\nend\n\nScheduleMove --> AssignCrew\nAssignCrew --> PackItems\nPackItems --> UpdateInventory\nUpdateInventory -->|Stored| InventoryDB\nInventoryDB --> LoadTruck\n\nsubgraph Execution Phase\n    Transport[Transport items to destination]\n    AccessCheck{Any access issues at destination?}\n    ResolveIssue[Resolve access or parking problems]\n    UnloadTruck[Unload items carefully]\n    PlaceFurniture[[Place furniture as directed]]\n    ClientReview[/Client inspects delivered items/]\nend\n\nLoadTruck --> Transition\nTransition --> Transport\nTransport --> AccessCheck\nAccessCheck -- Yes --> ResolveIssue\nResolveIssue --> UnloadTruck\nAccessCheck -- No --> UnloadTruck\nUnloadTruck --> PlaceFurniture\nPlaceFurniture --> ClientReview\nClientReview -->|Approved| End\nClientReview -->|Damage reported| ClaimProcess[Initiate claims process]\nClaimProcess --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 28,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Moving Project])\n    B([ ])\n    C[Define scope of furniture relocation and timeline]\n    D[/Collect inventory list from client/]\n    E[(Inventory Database)]\n    F[Assess item dimensions and weight]\n    G{Are specialty items involved?}\n    H[Plan specialty handling procedures]\n    I[Standard handling plan]\n    J[[Conduct On-site Survey]]\n    K[/Capture photos and access notes/]\n    L[(Project Records)]\n    M{Is elevator access available?}\n    N[Reserve elevator time slots]\n    O[Plan stair carry strategy]\n    P[Estimate required manpower]\n    Q{Is additional crew required?}\n    R[Hire temporary movers]\n    S[Confirm crew schedule]\n    T[[Prepare Packing Materials]]\n    U[/Issue packing checklist/]\n    V[Disassemble large furniture]\n    W{Any damaged items found?}\n    X[/Record damage report/]\n    Y[(Damage Log)]\n    Z[Protect floors and walls]\n    AA[Load items onto truck]\n    AB{Load secure and balanced?}\n    AC[Adjust load distribution]\n    AD[Transport to destination]\n    AE{Traffic or delay?}\n    AF[Notify client of delay]\n    AG([ ])\n    AH[Unload furniture safely]\n    AI[Reassemble furniture at destination]\n    AJ{Client satisfied with placement?}\n    AK[Adjust layout as requested]\n    AL[/Obtain client sign-off/]\n    AM[(Project Archive)]\n    AN([End Moving Project])\n\n    A --> B\n    B --> C\n    C --> D -- Submit data --> E\n    E --> F\n    F --> G\n    G -- Yes --> H\n    G -- No --> I\n    H --> J\n    I --> J\n    J --> K -- Upload notes --> L\n    L --> M\n    M -- Yes --> N\n    M -- No --> O\n    N --> P\n    O --> P\n    P --> Q\n    Q -- Yes --> R\n    Q -- No --> S\n    R --> S\n    S --> T\n    T --> U -- Distribute checklist --> V\n    V --> W\n    W -- Yes --> X\n    W -- No --> Z\n    X --> Y -- Log entry --> Z\n    Z --> AA\n    AA --> AB\n    AB -- No --> AC\n    AB -- Yes --> AD\n    AC --> AD\n    AD --> AE\n    AE -- Yes --> AF\n    AE -- No --> AG\n    AF --> AG -- اطلاع --> AH\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ -- No --> AK\n    AJ -- Yes --> AL\n    AK --> AL\n    AL --> AM -- Archive records --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Moving Process])\nTrigger[/Customer submits moving request/]\nInventoryDB[(Inventory Database)]\nEnd([Move Completed])\nExit([ ])\n\nStart --> Trigger\nTrigger -- Store request --> InventoryDB\nInventoryDB --> PlanMove\n\nsubgraph Planning Phase\n    PlanMove[Review moving requirements and timeline]\n    SurveyHome[Conduct home survey]\n    EstimateVolume[Calculate furniture volume]\n    SpecialItems{Any fragile or oversized items?}\n    CreatePlan[Develop moving plan]\n    CostEstimate[/Prepare cost estimate/]\n    ClientApproval{Client approves estimate?}\n    ScheduleDate[Schedule moving date]\n    AssignCrew[[Assign moving crew]]\nend\n\nPlanMove --> SurveyHome\nSurveyHome --> EstimateVolume\nEstimateVolume --> SpecialItems\nSpecialItems -- Yes --> CreatePlan\nSpecialItems -- No --> CreatePlan\nCreatePlan --> CostEstimate\nCostEstimate --> ClientApproval\nClientApproval -- Approved --> ScheduleDate\nClientApproval -- Rejected --> End\nScheduleDate --> AssignCrew\nAssignCrew --> PackingPrep\n\nsubgraph Packing and Preparation\n    PackingPrep[Prepare packing materials]\n    LabelBoxes[Label boxes by room]\n    Disassemble[[Disassemble large furniture]]\n    ProtectItems[Wrap and protect furniture]\n    InventoryCheck[/Update inventory list/]\n    AccessCheck{Building access confirmed?}\n    ConfirmElevator[Reserve elevator if required]\n    ParkingPermit[Arrange parking permits]\nend\n\nPackingPrep --> LabelBoxes\nLabelBoxes --> Disassemble\nDisassemble --> ProtectItems\nProtectItems --> InventoryCheck\nInventoryCheck --> InventoryDB\nInventoryCheck --> AccessCheck\nAccessCheck -- Yes --> ConfirmElevator\nAccessCheck -- No --> ParkingPermit\nConfirmElevator --> LoadTruck\nParkingPermit --> LoadTruck\n\nsubgraph Transportation and Delivery\n    LoadTruck[Load items into truck]\n    SecureLoad[Secure items for transit]\n    Transport[Transport to new location]\n    TrafficCheck{Traffic delay?}\n    NotifyClient[/Notify client of delay/]\n    ArriveSite[Arrive at destination]\n    UnloadTruck[Unload furniture]\n    Reassemble[[Reassemble furniture]]\n    PlaceItems[Place items in designated rooms]\n    FinalWalkthrough[Conduct final walkthrough]\n    DamageCheck{Any damage reported?}\n    IssueReport[/Log damage report/]\nend\n\nLoadTruck --> SecureLoad\nSecureLoad --> Transport\nTransport --> TrafficCheck\nTrafficCheck -- Yes --> NotifyClient\nTrafficCheck -- No --> ArriveSite\nNotifyClient --> ArriveSite\nArriveSite --> UnloadTruck\nUnloadTruck --> Reassemble\nReassemble --> PlaceItems\nPlaceItems --> FinalWalkthrough\nFinalWalkthrough --> DamageCheck\nDamageCheck -- Yes --> IssueReport\nDamageCheck -- No --> End\nIssueReport --> End\n\nEnd --> Exit",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Moving Project])\nB[Define scope of the move]\nC[/Collect moving requirements/]\nD[Inventory List]\nE[(Inventory Database)]\nF[Assess furniture volume and weight]\nG{Is professional mover required?}\nH[Research moving companies]\nI[/Request quotes/]\nJ[(Quotes Database)]\nK[Compare pricing and services]\nL{Select moving company?}\nM[Sign service agreement]\nN[[Book Moving Company]]\nO[Plan self-move logistics]\nP[Acquire packing materials]\nQ[(Supplies Inventory)]\nR[Prepare packing area]\nS[Disassemble large furniture]\nT{Is item fragile?}\nU[Wrap with protective materials]\nV[Standard packing]\nW[Label boxes clearly]\nX[(Label Registry)]\nY[Prepare moving equipment]\nZ[[Reserve moving truck]]\nAA{Is elevator required?}\nAB[/Request elevator booking/]\nAC[Confirm access schedule]\nAD[Notify building management]\nAE[Load furniture onto truck]\nAF{All items loaded?}\nAG[Secure items for transport]\nAH[Transport to new location]\nAI{Traffic or delay?}\nAJ[Communicate updated arrival time]\nAK[Unload furniture]\nAL{Any damage observed?}\nAM[/Document damages/]\nAN[(Damage Report Archive)]\nAO[Place furniture in designated rooms]\nAP[Reassemble furniture]\nAQ[Remove packing debris]\nAR[Final walkthrough inspection]\nAS{Client satisfied?}\nAT[Resolve outstanding issues]\nAU([Move Completed])\nAV([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- Yes --> H\nG -- No --> O\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- Approved --> M\nL -- Not approved --> H\nM --> N\nN --> P\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- Yes --> U\nT -- No --> V\nU --> W\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- Yes --> AB\nAA -- No --> AC\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF -- No --> AE\nAF -- Yes --> AG\nAG --> AH\nAH --> AI\nAI -- Delay --> AJ\nAI -- On time --> AK\nAJ --> AK\nAK --> AL\nAL -- Yes --> AM\nAL -- No --> AO\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS -- No --> AT\nAS -- Yes --> AV\nAT --> AR\nAV --> AU",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 55,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Move Requested])\nTrigger[/Customer submits moving request/]\nDB[(Client Records Database)]\nTransition1([ ])\nEnd([Move Completed Successfully])\n\nStart --> Trigger\nTrigger --> DB\nDB --> Transition1\n\nsubgraph Planning and Assessment\nA1[Collect move details]\nA2[/Record inventory list/]\nA3{Is on-site survey required?}\nA4[Schedule on-site survey]\nA5[Conduct virtual assessment]\nA6[/Capture photos and measurements/]\nA7[Estimate volume and weight]\nA8{Are special items included?}\nA9[Flag fragile or high-value items]\nA10[[Generate cost estimate]]\nA11[/Send quotation to customer/]\nA12{Customer approves quote?}\nA13[Revise quotation]\nA14([ ])\nend\n\nTransition1 --> A1\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A4\nA3 -- No --> A5\nA4 --> A6\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 -- Yes --> A9\nA8 -- No --> A10\nA9 --> A10\nA10 --> A11\nA11 --> A12\nA12 -- No --> A13\nA13 --> A11\nA12 -- Yes --> A14\n\nsubgraph Preparation and Packing\nB1[Confirm moving date]\nB2[/Issue service agreement/]\nB3{Deposit received?}\nB4[(Payment Records)]\nB5[Assign moving crew]\nB6[Reserve truck and equipment]\nB7[Prepare packing materials]\nB8[[Dispatch packing team]]\nB9[Pack non-essential items in advance]\nB10{All items packed?}\nB11[Label boxes by room]\nB12([ ])\nend\n\nA14 --> B1\nB1 --> B2\nB2 --> B3\nB3 -- Yes --> B4\nB3 -- No --> B2\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 --> B9\nB9 --> B10\nB10 -- No --> B9\nB10 -- Yes --> B11\nB11 --> B12\n\nsubgraph Moving Day Operations\nC1([Crew Arrival])\nC2[Conduct pre-move walkthrough]\nC3{Any access restrictions?}\nC4[Arrange permits or elevator booking]\nC5[Protect floors and walls]\nC6[Load boxes into truck]\nC7[Secure furniture with straps]\nC8{Truck fully loaded?}\nC9[Transport to destination]\nC10{Traffic or delay encountered?}\nC11[Notify customer of delay]\nC12[Arrive at destination]\nC13[Unload items carefully]\nC14{Any visible damage?}\nC15[/Document damages/]\nC16[[Assemble furniture]]\nC17[Place items in designated rooms]\nC18([ ])\nend\n\nB12 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- No --> C5\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 -- No --> C6\nC8 -- Yes --> C9\nC9 --> C10\nC10 -- Yes --> C11\nC10 -- No --> C12\nC11 --> C12\nC12 --> C13\nC13 --> C14\nC14 -- Yes --> C15\nC14 -- No --> C16\nC15 --> C16\nC16 --> C17\nC17 --> C18\n\nC18 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 49,
+        "edges": 57,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

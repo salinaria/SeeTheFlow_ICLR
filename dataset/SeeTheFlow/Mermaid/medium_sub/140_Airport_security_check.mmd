@@ -1,0 +1,94 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Passenger arrives at airport])
+END([Cleared for departure])
+EXIT([ ])
+SECDB[(Security Watchlist Database)]
+BAGDB[(Baggage Tracking System)]
+ALERTDB[(Incident Log Database)]
+
+START --> CHECKIN
+
+%% Check-in and Document Validation
+subgraph Check-in and Document Validation
+CHECKIN[Passenger proceeds to airline check-in counter]
+DOCS[/Provide passport and ticket/]
+VERIFYID[[Identity verification subroutine]]
+SCANPASS[/Scan boarding pass/]
+VALIDDOC{Are travel documents valid?}
+ISSUEBP[Issue boarding pass]
+DENYBOARD[Access denied due to invalid documents]
+ENDCHK([End of check-in phase])
+end
+
+CHECKIN --> DOCS
+DOCS --> VERIFYID
+VERIFYID --> SCANPASS
+SCANPASS --> VALIDDOC
+VALIDDOC -- Yes --> ISSUEBP
+VALIDDOC -- No --> DENYBOARD
+ISSUEBP --> ENDCHK
+DENYBOARD --> ALERTDB
+DENYBOARD --> EXIT
+
+%% Baggage Processing
+subgraph Baggage Screening and Handling
+BAGDROP[Passenger drops checked baggage]
+TAGBAG[Attach baggage tag]
+SCANBAG[/X-ray checked baggage/]
+BAGCLEAR{Is baggage clear of prohibited items?}
+LOADBAG[Transfer baggage to sorting area]
+MANUALBAG[[Manual baggage inspection]]
+CONFISCATE[Remove prohibited items]
+BAGLOG[/Update baggage status/]
+end
+
+ENDCHK --> BAGDROP
+BAGDROP --> TAGBAG
+TAGBAG --> SCANBAG
+SCANBAG --> BAGCLEAR
+BAGCLEAR -- Clear --> LOADBAG
+BAGCLEAR -- Suspicious --> MANUALBAG
+MANUALBAG --> CONFISCATE
+CONFISCATE --> BAGLOG
+LOADBAG --> BAGLOG
+BAGLOG --> BAGDB
+
+%% Passenger Security Screening
+subgraph Passenger Security Screening
+QUEUE[Passenger enters security queue]
+IDCHECK[Security officer checks boarding pass]
+BODYSCAN[/Walk through metal detector/]
+XRAYCABIN[/Cabin baggage X-ray scan/]
+ALARM{Did alarm trigger?}
+PATDOWN[[Secondary body inspection]]
+CABINSEARCH[[Manual cabin bag search]]
+THREAT{Is threat confirmed?}
+CLEARPASS[Passenger cleared after screening]
+DETAIN[Detain passenger for investigation]
+LOGEVENT[/Record security incident/]
+end
+
+BAGLOG --> QUEUE
+QUEUE --> IDCHECK
+IDCHECK --> BODYSCAN
+BODYSCAN --> XRAYCABIN
+XRAYCABIN --> ALARM
+ALARM -- No --> CLEARPASS
+ALARM -- Yes --> PATDOWN
+PATDOWN --> CABINSEARCH
+CABINSEARCH --> THREAT
+THREAT -- No threat --> CLEARPASS
+THREAT -- Threat detected --> DETAIN
+DETAIN --> LOGEVENT
+LOGEVENT --> ALERTDB
+CLEARPASS --> FINALAUTH
+
+%% Final Authorization
+FINALAUTH{Is passenger on watchlist?}
+CLEARPASS --> SECDB
+SECDB --> FINALAUTH
+FINALAUTH -- No --> END
+FINALAUTH -- Yes --> DETAIN
+DETAIN --> EXIT

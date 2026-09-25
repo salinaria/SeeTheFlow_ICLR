@@ -1,0 +1,121 @@
+flowchart TD
+A([Session Start]) 
+B([ ]) 
+C[/Student opens course platform/] 
+D[Load login page] 
+E{Valid credentials provided?} 
+F[/Display login error message/] 
+G[Authenticate user] 
+H[(User Database)] 
+I{Account active?} 
+J[Show account suspension notice] 
+K[Initialize user session] 
+L[[Load User Profile]] 
+M[(Course Database)] 
+N[Retrieve enrolled courses] 
+O{Session scheduled now?} 
+P[Display upcoming schedule] 
+Q[Open virtual classroom] 
+R([ ]) 
+S[Initialize video conferencing tool] 
+T{Camera and microphone accessible?} 
+U[Prompt for device permissions] 
+V[Confirm device settings] 
+W[Display live session interface] 
+X[[Sync Course Materials]] 
+Y[(Content Repository)] 
+Z[Load presentation slides] 
+AA[Enable chat panel] 
+AB[Enable participant list] 
+AC{Instructor joined?} 
+AD[Notify students instructor absent] 
+AE[Start session recording] 
+AF[(Recording Storage)] 
+AG[Instructor delivers lecture content] 
+AH[Students submit questions via chat] 
+AI{Question requires clarification?} 
+AJ[Instructor provides detailed explanation] 
+AK[Continue lecture flow] 
+AL{Interactive quiz planned?} 
+AM[[Launch Live Quiz]] 
+AN[(Quiz Database)] 
+AO[/Collect quiz responses/] 
+AP[Evaluate quiz results] 
+AQ[Display aggregated feedback] 
+AR{Session time completed?} 
+AS[Summarize key takeaways] 
+AT[/Send attendance data/] 
+AU[(Attendance Records)] 
+AV[Stop recording] 
+AW[Upload recording to storage] 
+AX[/Send session feedback form/] 
+AY{Feedback submitted?} 
+AZ[Store feedback entries] 
+BA[(Feedback Database)] 
+BB[Close virtual classroom] 
+BC([Session End]) 
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> C
+E -- Yes --> G
+G --> H
+H --> I
+I -- No --> J
+J --> BC
+I -- Yes --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+P --> BC
+O -- Yes --> Q
+Q --> R
+R --> S
+S --> T
+T -- No --> U
+U --> V
+V --> W
+T -- Yes --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AD --> AB
+AC -- Yes --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI -- Yes --> AJ
+AJ --> AK
+AI -- No --> AK
+AK --> AL
+AL -- Yes --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AG
+AL -- No --> AG
+AG --> AR
+AR -- No --> AH
+AR -- Yes --> AS
+AS --> AT
+AT --> AU
+AU --> AV
+AV --> AW
+AW --> AX
+AX --> AY
+AY -- Yes --> AZ
+AZ --> BA
+AY -- No --> BB
+BA --> BB
+BB --> BC

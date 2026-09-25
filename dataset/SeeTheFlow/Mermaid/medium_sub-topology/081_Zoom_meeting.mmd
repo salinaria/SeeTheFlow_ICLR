@@ -1,0 +1,93 @@
+flowchart TD
+
+%% Global Terminals and External Systems
+A([A])
+B([B])
+C[(C)]
+D[(D)]
+E([E])
+
+A --> F
+
+%% Authentication Phase
+subgraph Authentication and Access
+F[F]
+G[/G/]
+H{H}
+I[I]
+J[J]
+K[[K]]
+L[/L/]
+end
+
+F --> G
+G --> H
+H -- No --> I
+I --> G
+H -- Yes --> K
+K --> L
+L -- Verified --> J
+J --> C
+
+%% Meeting Setup Phase
+subgraph Meeting Scheduling and Configuration
+M{M}
+N[N]
+O[/O/]
+P[P]
+Q[(Q)]
+R[R]
+S[[S]]
+T[T]
+U[/U/]
+V{V}
+W[W]
+end
+
+J --> M
+M -- Host --> N
+N --> O
+O --> P
+P --> Q
+P --> R
+R --> S
+S --> E
+M -- Participant --> T
+T --> U
+U --> V
+V -- No --> W
+W --> U
+V -- Yes --> X
+
+%% Live Meeting Phase
+subgraph Live Meeting Session
+X[X]
+Y{Y}
+Z[Z]
+AA[AA]
+AB{AB}
+AC[AC]
+AD[AD]
+AE[/AE/]
+AF{AF}
+AG[[AG]]
+AH[AH]
+AI{AI}
+end
+
+X --> Y
+Y -- No --> Z
+Z --> X
+Y -- Yes --> AA
+AA --> AB
+AB -- Approved --> AC
+AB -- Denied --> E
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AH
+AG --> D
+AH --> AI
+AI -- Yes --> B
+AI -- No --> AH

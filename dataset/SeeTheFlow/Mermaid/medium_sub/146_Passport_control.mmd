@@ -1,0 +1,100 @@
+flowchart TD
+
+%% مستقل nodes outside subgraphs
+START([Passenger arrives at passport control])
+ENDAPPROVED([Cleared to enter country])
+ENDDENIED([Entry denied])
+E0([ ])
+CENTRALDB[(National Immigration Database)]
+WATCHLIST[(International Watchlist Database)]
+AIRLINE[(Airline Departure Control System)]
+SUPERVISOR[[Supervisor review procedure]]
+
+%% -------------------- Primary Inspection --------------------
+subgraph PRIMARY["Primary Inspection"]
+P1[Join inspection queue]
+P2[Approach control booth]
+P3[/Present passport and travel documents/]
+P4[Scan passport MRZ]
+P5[Capture live facial image]
+P6{Is document machine readable?}
+P7[Manual data entry]
+P8{Facial match confirmed?}
+P9[Officer reviews travel purpose]
+P10{Initial risk indicators found?}
+end
+
+%% -------------------- Identity & Security Checks --------------------
+subgraph SECURITY["Identity and Security Verification"]
+S1[[Run biometric verification]]
+S2[/Submit traveler data to systems/]
+S3[Automated risk scoring]
+S4{Database match found?}
+S5{Watchlist alert?}
+S6[Flag for secondary inspection]
+S7[Record entry attempt]
+S8{Visa required?}
+S9{Valid visa present?}
+S10[Update entry log]
+end
+
+%% -------------------- Secondary Inspection --------------------
+subgraph SECONDARY["Secondary Inspection"]
+T1[Escort traveler to secondary area]
+T2[Conduct detailed interview]
+T3[/Collect supporting documents/]
+T4[Verify travel history]
+T5{Inconsistencies detected?}
+T6[Security questioning]
+T7{Supervisor approval required?}
+T8[Finalize secondary decision]
+end
+
+%% -------------------- Flow Connections --------------------
+START --> P1
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 --> P5
+P5 --> P6
+P6 -- No --> P7
+P6 -- Yes --> P8
+P7 --> P8
+P8 -- No --> S6
+P8 -- Yes --> P9
+P9 --> P10
+P10 -- Yes --> S6
+P10 -- No --> S2
+
+S2 --> CENTRALDB
+S2 --> WATCHLIST
+S2 --> AIRLINE
+CENTRALDB --> S3
+WATCHLIST --> S5
+AIRLINE --> S3
+S3 --> S4
+S4 -- Match --> S6
+S4 -- Clear --> S8
+S5 -- Alert --> S6
+S5 -- No Alert --> S8
+S8 -- Yes --> S9
+S8 -- No --> S10
+S9 -- No --> S6
+S9 -- Yes --> S10
+S10 --> S7
+S7 --> ENDAPPROVED
+
+S6 --> T1
+T1 --> T2
+T2 --> T3
+T3 --> T4
+T4 --> T5
+T5 -- Yes --> T6
+T5 -- No --> T7
+T6 --> T7
+T7 -- Yes --> SUPERVISOR
+T7 -- No --> T8
+SUPERVISOR --> T8
+T8 -- Approve --> ENDAPPROVED
+T8 -- Refuse --> ENDDENIED
+ENDDENIED --> E0

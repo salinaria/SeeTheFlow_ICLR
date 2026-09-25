@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+AlumniDB[(AlumniDB)]
+BudgetDB[(BudgetDB)]
+SurveyData[(SurveyData)]
+
+Start --> IdeaApproval{IdeaApproval}
+IdeaApproval -- Yes --> FormCommittee[FormCommittee]
+IdeaApproval -- No --> End
+
+FormCommittee --> DefineVision[DefineVision]
+DefineVision --> AlumniDB
+AlumniDB --> IdentifyAlumni[/IdentifyAlumni/]
+IdentifyAlumni --> SurveyLaunch[SurveyLaunch]
+SurveyLaunch --> SurveyData
+SurveyData --> InterestLevel{InterestLevel}
+InterestLevel -- No --> End
+InterestLevel -- Yes --> BudgetDraft[BudgetDraft]
+BudgetDraft --> BudgetDB
+BudgetDB --> VenueSearch[VenueSearch]
+
+subgraph Planning Phase
+VenueSearch --> VenueOptions[/VenueOptions/]
+VenueOptions --> VenueSelect{VenueSelect}
+VenueSelect -- No --> VenueSearch
+VenueSelect -- Yes --> ConfirmVenue[ConfirmVenue]
+ConfirmVenue --> SetDate[SetDate]
+SetDate --> VendorList[VendorList]
+VendorList --> VendorCoord[[VendorCoord]]
+VendorCoord --> Catering[Catering]
+VendorCoord --> AVSetup[AVSetup]
+VendorCoord --> Decor[Decor]
+Catering --> ContractSign{ContractSign}
+AVSetup --> ContractSign
+Decor --> ContractSign
+ContractSign -- No --> VendorList
+ContractSign -- Yes --> PaymentProcess[PaymentProcess]
+PaymentProcess --> BudgetDB
+end
+
+ConfirmVenue --> Pause
+Pause --> MarketingPrep[MarketingPrep]
+
+subgraph Marketing and Registration
+MarketingPrep --> InviteDesign[InviteDesign]
+InviteDesign --> SendInvites[/SendInvites/]
+SendInvites --> RSVPCollect[/RSVPCollect/]
+RSVPCollect --> RSVPReview{RSVPReview}
+RSVPReview -- No --> ReminderSend[ReminderSend]
+ReminderSend --> RSVPCollect
+RSVPReview -- Yes --> Headcount[Headcount]
+Headcount --> TicketSales[TicketSales]
+TicketSales --> BudgetDB
+TicketSales --> PaymentIssue{PaymentIssue}
+PaymentIssue -- Yes --> ResolvePayment[ResolvePayment]
+ResolvePayment --> TicketSales
+PaymentIssue -- No --> ConfirmAttendees[ConfirmAttendees]
+end
+
+ConfirmAttendees --> ProgramDesign[ProgramDesign]
+
+subgraph Event Preparation
+ProgramDesign --> SpeakerInvite[SpeakerInvite]
+SpeakerInvite --> SpeakerConfirm{SpeakerConfirm}
+SpeakerConfirm -- No --> SpeakerInvite
+SpeakerConfirm -- Yes --> ActivityPlan[ActivityPlan]
+ActivityPlan --> VolunteerAssign[VolunteerAssign]
+VolunteerAssign --> LogisticsCheck[LogisticsCheck]
+LogisticsCheck --> RiskPlan[RiskPlan]
+RiskPlan --> FinalBriefing[[FinalBriefing]]
+FinalBriefing --> GoLive{GoLive}
+GoLive -- No --> LogisticsCheck
+GoLive -- Yes --> EventDay[EventDay]
+EventDay --> RegistrationDesk[/RegistrationDesk/]
+RegistrationDesk --> ProgramRun[ProgramRun]
+ProgramRun --> FeedbackCollect[/FeedbackCollect/]
+end
+
+EventDay --> BudgetReview[BudgetReview]
+BudgetReview --> BudgetDB
+FeedbackCollect --> SurveyData
+SurveyData --> SuccessEval{SuccessEval}
+SuccessEval -- Yes --> ThankYou[ThankYou]
+SuccessEval -- No --> ImprovementPlan[ImprovementPlan]
+ThankYou --> ArchiveData[ArchiveData]
+ImprovementPlan --> ArchiveData
+ArchiveData --> End

@@ -1,0 +1,79 @@
+flowchart TD
+    A([Start Grocery Shopping])
+    B[Review pantry and refrigerator contents]
+    C{Items missing?}
+    D[Create shopping list]
+    E[/Add items to digital or paper list/]
+    F[(Household Inventory DB)]
+    G[Check weekly budget limits]
+    H{Within budget?}
+    I[Adjust quantities or remove nonessential items]
+    J[[Meal Planning Routine]]
+    K[Select preferred store]
+    L[/Check store hours and promotions/]
+    M{Store open?}
+    N[Choose alternative store]
+    O[Travel to store]
+    P([ ])
+    Q[Pick up shopping cart or basket]
+    R[Locate items by category]
+    S{Item available?}
+    T[Select product and verify quality]
+    U[/Scan price tag/]
+    V{Price acceptable?}
+    W[Return item to shelf]
+    X[Add item to cart]
+    Y[Proceed to checkout]
+    Z{Long queue?}
+    AA[Wait in line]
+    AB[Use self-checkout]
+    AC[/Scan items and review totals/]
+    AD{Payment approved?}
+    AE[/Process payment/]
+    AF[(Transaction Records)]
+    AG[Collect receipt and bag items]
+    AH[Travel back home]
+    AI[Store groceries properly]
+    AJ([End])
+
+    A --> B
+    B --> C
+    C -- Yes --> D
+    C -- No --> G
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H -- No --> I
+    H -- Yes --> J
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M -- No --> N
+    M -- Yes --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- No --> R
+    S -- Yes --> T
+    T --> U
+    U --> V
+    V -- No --> W
+    V -- Yes --> X
+    W --> R
+    X --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    Z -- No --> AB
+    AA --> AC
+    AB --> AC
+    AC --> AD
+    AD -- No --> AE
+    AD -- Yes --> AF
+    AE --> AF
+    AF --> AG
+    AG --> AH
+    AH --> AI
+    AI --> AJ

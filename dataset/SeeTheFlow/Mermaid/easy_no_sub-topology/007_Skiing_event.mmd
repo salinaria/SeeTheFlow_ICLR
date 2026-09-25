@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Start])
+    Transition1([Transition1])
+    Registration[/Registration/]
+    VerifyID[VerifyID]
+    Eligible{Eligible}
+    MedicalCheck[/MedicalCheck/]
+    MedicalDB[(MedicalDB)]
+    ApproveAthlete[ApproveAthlete]
+    RejectAthlete[RejectAthlete]
+    ScheduleHeats[[ScheduleHeats]]
+    WeatherCheck{WeatherCheck}
+    PrepareCourse[PrepareCourse]
+    GroomingLog[(GroomingLog)]
+    EquipmentCheck[EquipmentCheck]
+    EquipmentOK{EquipmentOK}
+    FixEquipment[FixEquipment]
+    StartRace[StartRace]
+    TimeCapture[/TimeCapture/]
+    ResultsDB[(ResultsDB)]
+    PublishResults[PublishResults]
+    MedalCeremony[[MedalCeremony]]
+    CloseEvent[CloseEvent]
+    End([End])
+
+    Start --> Transition1
+    Transition1 --> Registration
+    Registration -- Submitted --> VerifyID
+    VerifyID --> Eligible
+    Eligible -- Yes --> MedicalCheck
+    Eligible -- No --> RejectAthlete
+    MedicalCheck --> MedicalDB
+    MedicalDB -- Records verified --> ApproveAthlete
+    ApproveAthlete --> ScheduleHeats
+    RejectAthlete --> CloseEvent
+    ScheduleHeats --> WeatherCheck
+    WeatherCheck -- Yes --> PrepareCourse
+    WeatherCheck -- No --> ScheduleHeats
+    PrepareCourse --> GroomingLog
+    GroomingLog --> EquipmentCheck
+    EquipmentCheck --> EquipmentOK
+    EquipmentOK -- No --> FixEquipment
+    FixEquipment --> EquipmentCheck
+    EquipmentOK -- Yes --> StartRace
+    StartRace --> TimeCapture
+    TimeCapture --> ResultsDB
+    ResultsDB -- Times stored --> PublishResults
+    PublishResults --> MedalCeremony
+    MedalCeremony --> CloseEvent
+    CloseEvent --> End

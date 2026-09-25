@@ -1,0 +1,51 @@
+flowchart TD
+
+Start([Guest arrives at hotel])
+End([Check-in completed successfully])
+Exit([ ])
+DB[(Reservation Database)]
+PaymentDB[(Payment Gateway)]
+
+Start --> A1
+
+subgraph Pre-Arrival and Verification
+A1[Guest approaches front desk] --> A2[/Request guest name and ID/]
+A2 --> A3[Search reservation in system]
+A3 --> DB
+DB --> A4{Reservation found?}
+A4 -- No --> A5[Create walk-in booking]
+A4 -- Yes --> A6[Retrieve booking details]
+A5 --> A6
+A6 --> A7{Valid ID provided?}
+A7 -- No --> A8[Request valid identification]
+A7 -- Yes --> B1
+A8 --> Exit
+end
+
+subgraph Booking and Payment Processing
+B1[Confirm length of stay and room type] --> B2{Any changes required?}
+B2 -- Yes --> B3[Update reservation details]
+B2 -- No --> B4[Proceed with existing booking]
+B3 --> DB
+DB --> B4
+B4 --> B5[/Request payment method/]
+B5 --> B6{Pre-authorization approved?}
+B6 -- No --> B7[Ask for alternative payment]
+B6 -- Approved --> B8[Block security deposit]
+B7 --> B5
+B8 --> PaymentDB
+PaymentDB --> C1
+end
+
+subgraph Room Allocation and Guest Services
+C1[Assign available room] --> C2[[Encode room key card]]
+C2 --> C3[/Provide Wi-Fi and breakfast details/]
+C3 --> C4{Additional services requested?}
+C4 -- Yes --> C5[Add services to guest profile]
+C4 -- No --> C6[Prepare registration form]
+C5 --> C6
+C6 --> C7[/Obtain guest signature/]
+C7 --> C8[Activate room status in system]
+C8 --> DB
+DB --> End
+end

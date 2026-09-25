@@ -1,0 +1,76 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Referee inspects the fencing strip and safety area]
+D[/Equipment checklist/]
+E{All gear compliant?}
+F[Resolve equipment issues before match]
+G[[Armor and weapon verification routine]]
+H[(Athlete Registry)]
+I[Confirm fencers are registered and eligible]
+J{Both athletes present?}
+K[Announce competitors to audience]
+L[Salute protocol]
+M[En garde position assumed]
+N{Ready to fence?}
+O[Start bout timer]
+P[(Score Database)]
+Q[Engage in active fencing exchange]
+R{Valid touch detected?}
+S[Score Update]
+T[/Display current score/]
+U{Reached target score?}
+V[Declare bout winner with formal announcement]
+W[Initiate next period after break]
+X{Time expired?}
+Y[Priority minute procedure]
+Z{Tie resolved?}
+AA[Medical check if injury occurs]
+AB{Injury serious?}
+AC[End match due to medical withdrawal]
+AD[[Video review procedure]]
+AE{Challenge requested?}
+AF[Referee final decision recorded]
+AG([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+G --> D
+E -- Yes --> H
+H --> I
+I --> J
+J -- No --> B
+J -- Yes --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> M
+O --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> X
+S --> T
+T --> U
+U -- No --> Q
+U -- Yes --> V
+V --> AG
+X -- Yes --> Y
+X -- No --> Q
+Y --> Z
+Z -- Yes --> V
+Z -- No --> Q
+Q -- Injury --> AA
+AA --> AB
+AB -- Yes --> AC
+AC --> AG
+AB -- No --> Q
+R -- Disputed --> AE
+AE -- Yes --> AD
+AD --> AF
+AF --> S
+AE -- No --> S

@@ -1,0 +1,140 @@
+graph RL
+    N0([Risk Assessment])
+    N1[/Wealth Management/]
+    N2([Investment Planning])
+    N3[Underwriting]
+    N4[Income Verification]
+    N5[/Mortgage Application/]
+    N6(Market Analysis)
+    N7([Venture Capital Funding])
+    N8[Debt Collection]
+    N9[Loan Processing]
+    N10[Dispute Resolution]
+    N11(Credit Scoring)
+    N12[[AML Screening]]
+    N13[/Fraud Check/]
+    N14{Fund Disbursement}
+    N15([Financial Advisory])
+    N16([Collateral Evaluation])
+    S0(( ))
+    S2(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Compliance Review
+        nest0_0[/end/]
+        nest0_1[Transaction Logging]
+        nest0_2[(KYC Validation)]
+        nest0_3[/Forex Trading/]
+    end
+    subgraph Financial Reporting
+        nest1_0(Approval Decision)
+        nest1_1(Treasury Management)
+        nest1_2[IPO Launch]
+        nest1_3{Budgeting Analysis}
+    end
+    N0 -.-> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> |underwrites| N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 -.-> N8
+    N8 -.-> N9
+    N9 -.-> N10
+    N10 -.-> N11
+    N11 -.-> N12
+    N12 -.-> |adjudicates| N13
+    N13 -.-> N14
+    N14 -.-> N15
+    N15 --> N16
+    nest0_0 --> nest0_1
+    nest0_1 --> nest0_2
+    nest0_2 -.-> nest0_3
+    N10 -.-> nest0_0
+    nest0_3 -.-> N5
+    nest1_0 -.-> nest1_1
+    nest1_1 -.-> nest1_2
+    nest1_2 --> nest1_3
+    N9 -.-> nest1_0
+    nest1_3 -.-> N14
+    N5 --> S0
+    S0 -.-> N10
+    S0 -.-> N14
+    N5 -.-> S2
+    S2 -.-> N11
+    S2 --> N14
+    N1 --> M0
+    N2 -.-> M0
+    M0 --> N15
+    N6 --> M1
+    N4 --> |funds| M1
+    M1 --> N8
+    style N0 fill:#D3F7F9,stroke:#80DDEA
+    style N1 fill:#E0F7FA,stroke:#00BCD4
+    style N2 fill:#E0F7FA,stroke:#00BCD4
+    style N3 fill:#FFDCD6,stroke:#FFB2A5
+    style N4 fill:#E0F7FA,stroke:#00BCD4
+    style N5 fill:#FFDCD6,stroke:#FFB2A5
+    style N6 fill:#FFDCD6,stroke:#FFB2A5
+    style N7 fill:#D3F7F9,stroke:#80DDEA
+    style N8 fill:#FFDCD6,stroke:#FFB2A5
+    style N9 fill:#E0F7FA,stroke:#00BCD4
+    style N10 fill:#D3F7F9,stroke:#80DDEA
+    style N11 fill:#E0F7FA,stroke:#00BCD4
+    style N12 fill:#D3F7F9,stroke:#80DDEA
+    style N13 fill:#FFDCD6,stroke:#FFB2A5
+    style N14 fill:#E0F7FA,stroke:#00BCD4
+    style N15 fill:#FFDCD6,stroke:#FFB2A5
+    style N16 fill:#D3F7F9,stroke:#80DDEA
+    style S0 fill:#E0F7FA,stroke:#00BCD4
+    style S2 fill:#E0F7FA,stroke:#00BCD4
+    style M0 fill:#FFDCD6,stroke:#FFB2A5
+    style M1 fill:#FFDCD6,stroke:#FFB2A5
+    style nest0_0 fill:#D3F7F9,stroke:#80DDEA
+    style nest0_1 fill:#E0F7FA,stroke:#00BCD4
+    style nest0_2 fill:#D3F7F9,stroke:#80DDEA
+    style nest0_3 fill:#FFDCD6,stroke:#FFB2A5
+    style nest1_0 fill:#D3F7F9,stroke:#80DDEA
+    style nest1_1 fill:#FFDCD6,stroke:#FFB2A5
+    style nest1_2 fill:#D3F7F9,stroke:#80DDEA
+    style nest1_3 fill:#FFDCD6,stroke:#FFB2A5
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#00BCD4,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#80DDEA,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#FFB2A5,stroke-width:2px,fill:none;

@@ -1,0 +1,105 @@
+flowchart TD
+
+Start([Start])
+IntakeForm[/IntakeForm/]
+CRM[(CRM)]
+Archive[(Archive)]
+End([End])
+Abort([Abort])
+EmptyEnd([EmptyEnd])
+
+Start --> IntakeForm
+IntakeForm -->|e| CRM
+
+subgraph Pre-Qualification Phase
+PQ1[PQ1]
+PQ2{PQ2}
+PQ3[/PQ3/]
+PQ4[PQ4]
+PQ5[PQ5]
+PQ6{PQ6}
+PQ7[PQ7]
+PQ8[[PQ8]] 
+end
+
+IntakeForm --> PQ1
+PQ1 --> PQ2
+PQ2 -- No --> PQ3
+PQ3 -->|e| PQ4
+PQ4 --> PQ1
+PQ2 -- Yes --> PQ5
+PQ5 --> PQ6
+PQ6 -- No --> PQ7
+PQ7 --> PQ8
+PQ8 --> Abort
+PQ6 -- Yes --> KYC1
+
+subgraph Compliance and Risk Assessment
+KYC1[KYC1]
+KYC2[[KYC2]]
+KYC3{KYC3}
+KYC4[KYC4]
+KYC5[[KYC5]]
+KYC6{KYC6}
+KYC7[KYC7]
+KYC8{KYC8}
+KYC9[KYC9]
+end
+
+KYC1 --> KYC2
+KYC2 --> KYC3
+KYC3 -- No --> KYC4
+KYC4 --> KYC5
+KYC3 -- Yes --> KYC5
+KYC5 --> KYC6
+KYC6 -- High risk --> KYC7
+KYC7 --> KYC8
+KYC8 -- Denied --> KYC9
+KYC9 --> Abort
+KYC8 -- Approved --> Setup1
+KYC6 -- Acceptable --> Setup1
+
+subgraph Account Setup and Agreement
+Setup1[Setup1]
+Setup2[/Setup2/]
+Setup3{Setup3}
+Setup4[Setup4]
+Setup5[Setup5]
+Setup6[[Setup6]]
+Setup7[Setup7]
+Setup8[(Setup8)]
+Setup9[Setup9]
+end
+
+Setup1 --> CRM
+Setup1 --> Setup2
+Setup2 --> Setup3
+Setup3 -- No --> Setup4
+Setup4 --> Setup3
+Setup3 -- Yes --> Setup5
+Setup5 --> Setup6
+Setup6 --> Setup7
+Setup7 --> Setup8
+Setup5 --> Setup9
+Setup9 --> Archive
+Setup6 --> Welcome1
+
+subgraph Activation and Orientation
+Welcome1[Welcome1]
+Welcome2[/Welcome2/]
+Welcome3[Welcome3]
+Welcome4{Welcome4}
+Welcome5[Welcome5]
+Welcome6[Welcome6]
+end
+
+Welcome1 --> Welcome2
+Welcome2 --> Welcome3
+Welcome3 --> Welcome4
+Welcome4 -- No --> Welcome3
+Welcome4 -- Yes --> Welcome5
+Welcome5 --> Welcome6
+Welcome6 -->|e| CRM
+Welcome6 --> End
+
+Abort --> EmptyEnd

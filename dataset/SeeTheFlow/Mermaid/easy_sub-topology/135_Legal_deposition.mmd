@@ -1,0 +1,73 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+CaseDB[(CaseDB)]
+Archive[(Archive)]
+End([End])
+Empty([Empty])
+
+Start --> Trigger
+Trigger -- Logged notice --> CaseDB
+CaseDB --> PrepDecision
+
+PrepDecision{PrepDecision}
+
+subgraph Pre_Deposition_Preparation [Pre_Deposition_Preparation]
+    A1[A1]
+    A2[[A2]]
+    A3[/A3/]
+    A4[A4]
+    A5{A5}
+    A6[/A6/]
+    A7[(A7)]
+end
+
+PrepDecision -- Yes --> A1
+PrepDecision -- No --> A3
+A1 --> A2
+A2 --> A4
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A6
+A5 -- No --> B1
+A6 --> A7
+A7 --> B1
+
+subgraph Deposition_Session [Deposition_Session]
+    B1([B1])
+    B2[B2]
+    B3[/B3/]
+    B4[B4]
+    B5{B5}
+    B6[B6]
+    B7[B7]
+    B8[[B8]]
+end
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B6
+B5 -- No --> B7
+B6 --> B7
+B7 --> B8
+B8 --> C1
+
+subgraph Post_Deposition_Processing [Post_Deposition_Processing]
+    C1[/C1/]
+    C2{C2}
+    C3[C3]
+    C4[/C4/]
+    C5[[C5]]
+end
+
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C4
+C3 --> C4
+C4 --> C5
+C5 -- Archive evidence --> Archive
+Archive --> End
+End --> Empty

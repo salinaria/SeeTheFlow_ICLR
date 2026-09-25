@@ -1,0 +1,63 @@
+flowchart TD
+S([First Aid Incident Begins])
+SceneSafe[Ensure the scene is safe for rescuers and victim]
+D1{Is the environment safe?}
+PPE[Put on personal protective equipment]
+Approach[Approach the victim carefully]
+CheckResponse[Check responsiveness by tapping and shouting]
+D2{Is the victim responsive?}
+CallEMS[/Call emergency services and request AED/]
+Airway[Open airway using head tilt chin lift]
+D3{Is airway clear?}
+RecoveryPos[Place victim in recovery position]
+CheckBreathing[Assess breathing for up to 10 seconds]
+D4{Is the victim breathing normally?}
+CPR[[Perform high quality CPR]]
+AED[Retrieve and power on AED]
+D5{Shock advised?}
+Shock[Deliver defibrillation shock]
+ContinueCPR[Resume CPR immediately for 2 minutes]
+BleedingCheck[Check for severe bleeding]
+D6{Is there life threatening bleeding?}
+ControlBleed[Apply direct pressure or tourniquet]
+Monitor[Continuously monitor vital signs]
+IO[/Gather victim information and symptoms/]
+Sub[[Perform secondary survey]]
+Record[(Incident Log)]
+Handover[Provide structured handover to EMS]
+E0([ ])
+End([First Aid Process Complete])
+
+S --> SceneSafe
+SceneSafe --> D1
+D1 -- No --> PPE
+PPE --> SceneSafe
+D1 -- Yes --> Approach
+Approach --> CheckResponse
+CheckResponse --> D2
+D2 -- Yes --> BleedingCheck
+D2 -- No --> CallEMS
+CallEMS --> Airway
+Airway --> D3
+D3 -- Obstructed --> Airway
+D3 -- Clear --> CheckBreathing
+CheckBreathing --> D4
+D4 -- Yes --> RecoveryPos
+D4 -- No --> CPR
+CPR --> AED
+AED --> D5
+D5 -- Yes --> Shock
+D5 -- No --> ContinueCPR
+Shock --> ContinueCPR
+ContinueCPR -- After 2 minutes --> D5
+BleedingCheck --> D6
+D6 -- Yes --> ControlBleed
+D6 -- No --> Monitor
+ControlBleed --> Monitor
+RecoveryPos --> Monitor
+Monitor --> IO
+IO --> Sub
+Sub --> Record
+Record --> Handover
+Handover --> E0
+E0 --> End

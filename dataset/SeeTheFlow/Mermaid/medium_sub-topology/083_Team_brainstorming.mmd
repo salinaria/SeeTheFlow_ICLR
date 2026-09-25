@@ -1,0 +1,91 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Archive[(Archive)]
+FeedbackDB[(FeedbackDB)]
+Exit([Exit])
+
+Start --> A1
+A24 --> End
+End --> Archive
+End --> FeedbackDB
+FeedbackDB --> Exit
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4[A4]
+A5[[A5]]
+A6[A6]
+A7{A7}
+A8[A8]
+A9[A9]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A1
+A7 -- Yes --> A9
+A9 --> B1
+
+subgraph Idea Generation Phase
+B1([B1])
+B2[B2]
+B3[/B3/]
+B4[B4]
+B5[B5]
+B6{B6}
+B7[B7]
+B8[[B8]]
+B9[B9]
+B10[(B10)]
+end
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- No --> B7
+B7 --> B4
+B6 -- Yes --> B8
+B8 --> B9
+B9 --> B10
+B10 --> C1
+
+subgraph Evaluation and Prioritization
+C1[C1]
+C2{C2}
+C3[C3]
+C4[C4]
+C5[/C5/]
+C6{C6}
+C7[C7]
+C8[[C8]]
+C9[C9]
+C10([C10])
+end
+
+C1 --> C2
+C2 -- Yes --> C3
+C3 --> C1
+C2 -- No --> C4
+C4 --> C5
+C5 --> C6
+C6 -- No --> B1
+C6 -- Yes --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- Approved --> A24
+
+A24[A24]
+A24 --> Archive

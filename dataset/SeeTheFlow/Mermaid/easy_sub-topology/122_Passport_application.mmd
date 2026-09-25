@@ -1,0 +1,50 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Start])
+End([End])
+RejectEnd([RejectEnd])
+Notify[/Notify/]
+PassportDB[(PassportDB)]
+EmptyNode([EmptyNode])
+
+Start --> A1
+
+subgraph Application_Submission [Application_Submission]
+A1[A1] --> A2[/A2/]
+A2 --> A3[/A3/]
+A3 --> A4[A4]
+A4 --> A5{A5}
+A5 -- No --> A6[A6]
+A6 --> A4
+A5 -- Yes --> A7[A7]
+end
+
+A7 --> B1
+
+subgraph Verification_and_Review [Verification_and_Review]
+B1[[B1]] --> B2{B2}
+B2 -- No --> B3[B3]
+B3 --> Notify
+B2 -- Yes --> B4[[B4]]
+B4 --> B5{B5}
+B5 -- No --> B6[B6]
+B6 --> RejectEnd
+B5 -- Yes --> B7[B7]
+end
+
+B7 --> C1
+
+subgraph Production_and_Dispatch [Production_and_Dispatch]
+C1[[C1]] --> PassportDB
+PassportDB --> C2[C2]
+C2 --> C3{C3}
+C3 -- No --> C4[C4]
+C4 --> C2
+C3 -- Yes --> C5[/C5/]
+end
+
+C5 --> Notify
+Notify -- Delivered --> End
+Notify -- Undelivered --> EmptyNode
+EmptyNode --> C5

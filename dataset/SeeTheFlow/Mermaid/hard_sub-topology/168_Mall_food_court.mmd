@@ -1,0 +1,127 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+
+TrafficDB[(TrafficDB)]
+SalesDB[(SalesDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> EntranceDecision
+EntranceDecision{EntranceDecision}
+EntranceDecision -- Hungry --> ExploreOptions
+EntranceDecision -- Browsing --> WindowShop
+
+WindowShop[WindowShop]
+WindowShop --> ExploreOptions
+
+subgraph Customer_Journey [Customer_Journey]
+
+ExploreOptions[ExploreOptions]
+MenuBoards[/MenuBoards/]
+QueueCheck{QueueCheck}
+JoinQueue[JoinQueue]
+BrowseMenu[BrowseMenu]
+PlaceOrder[PlaceOrder]
+OrderCustomization{OrderCustomization}
+AddNotes[/AddNotes/]
+PaymentProcess[[PaymentProcess]]
+PaymentMethod{PaymentMethod}
+CashPayment[CashPayment]
+CardPayment[CardPayment]
+DigitalPayment[DigitalPayment]
+PaymentSuccess{PaymentSuccess}
+RetryPayment[RetryPayment]
+ReceiveReceipt[/ReceiveReceipt/]
+OrderSent[OrderSent]
+WaitArea[WaitArea]
+
+ExploreOptions --> MenuBoards
+MenuBoards --> QueueCheck
+QueueCheck -- Yes --> JoinQueue
+QueueCheck -- No --> BrowseMenu
+JoinQueue --> BrowseMenu
+BrowseMenu --> PlaceOrder
+PlaceOrder --> OrderCustomization
+OrderCustomization -- Yes --> AddNotes
+OrderCustomization -- No --> PaymentProcess
+AddNotes --> PaymentProcess
+PaymentProcess --> PaymentMethod
+PaymentMethod -- Cash --> CashPayment
+PaymentMethod -- Card --> CardPayment
+PaymentMethod -- Digital --> DigitalPayment
+CashPayment --> PaymentSuccess
+CardPayment --> PaymentSuccess
+DigitalPayment --> PaymentSuccess
+PaymentSuccess -- No --> RetryPayment
+RetryPayment --> PaymentMethod
+PaymentSuccess -- Yes --> ReceiveReceipt
+ReceiveReceipt --> OrderSent
+OrderSent --> WaitArea
+
+end
+
+subgraph Kitchen_Operations [Kitchen_Operations]
+
+KitchenDisplay[/KitchenDisplay/]
+InventoryCheck{InventoryCheck}
+RestockRequest[RestockRequest]
+PrepareFood[PrepareFood]
+QualityCheck{QualityCheck}
+ReprepareItem[ReprepareItem]
+PackOrder[PackOrder]
+MarkReady[MarkReady]
+CallCustomer[/CallCustomer/]
+
+WaitArea --> KitchenDisplay
+KitchenDisplay --> InventoryCheck
+InventoryCheck -- No --> RestockRequest
+RestockRequest --> PrepareFood
+InventoryCheck -- Yes --> PrepareFood
+PrepareFood --> QualityCheck
+QualityCheck -- No --> ReprepareItem
+ReprepareItem --> PrepareFood
+QualityCheck -- Yes --> PackOrder
+PackOrder --> MarkReady
+MarkReady --> CallCustomer
+
+end
+
+subgraph Dining_and_Post_Service [Dining_and_Post_Service]
+
+PickupOrder[PickupOrder]
+SeatingDecision{SeatingDecision}
+FindTable[FindTable]
+NoTable{NoTable}
+WaitForTable[WaitForTable]
+TakeAway[TakeAway]
+EatMeal[EatMeal]
+IssueCheck{IssueCheck}
+CustomerSupport[[CustomerSupport]]
+ProvideFeedback[/ProvideFeedback/]
+CleanTable[CleanTable]
+
+CallCustomer --> PickupOrder
+PickupOrder --> SeatingDecision
+SeatingDecision -- Dine in --> FindTable
+SeatingDecision -- Take away --> TakeAway
+FindTable --> NoTable
+NoTable -- No --> WaitForTable
+WaitForTable --> FindTable
+NoTable -- Yes --> EatMeal
+EatMeal --> IssueCheck
+IssueCheck -- Yes --> CustomerSupport
+IssueCheck -- No --> ProvideFeedback
+CustomerSupport --> ProvideFeedback
+ProvideFeedback --> CleanTable
+CleanTable --> End
+TakeAway --> End
+
+end
+
+OrderSent --> SalesDB
+Start --> TrafficDB
+ProvideFeedback --> FeedbackDB
+MarkReady --> SalesDB
+End --> Idle

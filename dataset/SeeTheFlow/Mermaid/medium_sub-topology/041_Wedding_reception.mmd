@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+GuestDB[(GuestDB)]
+
+Start --> ArrivalCheck
+ArrivalCheck -->|e| WelcomeDesk
+ArrivalCheck -->|e| UpdateRSVP
+UpdateRSVP --> GuestDB
+GuestDB --> SeatingPlan
+
+subgraph Guest_Arrival_and_Welcome
+ArrivalCheck{ArrivalCheck}
+WelcomeDesk[WelcomeDesk]
+UpdateRSVP[UpdateRSVP]
+SeatingPlan[SeatingPlan]
+EscortGuests[EscortGuests]
+GiftCollection[/GiftCollection/]
+CoatCheck[/CoatCheck/]
+LateArrival{LateArrival}
+HandleLate[HandleLate]
+end
+
+WelcomeDesk -->|e| GiftCollection
+WelcomeDesk -->|e| ArrivalCheck
+GiftCollection --> CoatCheck
+CoatCheck --> SeatingPlan
+SeatingPlan --> EscortGuests
+EscortGuests --> Transition
+EscortGuests -->|e| LateArrival
+LateArrival -->|e| HandleLate
+LateArrival -->|e| Transition
+HandleLate --> Transition
+
+subgraph Dining_and_Service
+GrandEntrance[GrandEntrance]
+CoupleEntrance[CoupleEntrance]
+FirstDance[[FirstDance]]
+Blessing[Blessing]
+DinnerService[DinnerService]
+DietCheck{DietCheck}
+ServeSpecial[ServeSpecial]
+BarOpen[BarOpen]
+MonitorService[MonitorService]
+KitchenSync[[KitchenSync]]
+end
+
+Transition --> GrandEntrance
+GrandEntrance --> CoupleEntrance
+CoupleEntrance --> FirstDance
+FirstDance --> Blessing
+Blessing --> DinnerService
+DinnerService -->|e| DietCheck
+DietCheck -->|e| ServeSpecial
+DietCheck -->|e| BarOpen
+ServeSpecial --> BarOpen
+BarOpen --> MonitorService
+MonitorService -->|e| KitchenSync
+MonitorService -->|e| Toasts
+KitchenSync --> DinnerService
+
+subgraph Entertainment_and_Activities
+Toasts[Toasts]
+CakeCutting[CakeCutting]
+BouquetToss[BouquetToss]
+OpenDance[OpenDance]
+Games[[Games]]
+PhotoSession[/PhotoSession/]
+MusicControl[MusicControl]
+EnergyCheck{EnergyCheck}
+EngageCrowd[EngageCrowd]
+end
+
+Toasts --> CakeCutting
+CakeCutting --> PhotoSession
+PhotoSession --> BouquetToss
+BouquetToss --> OpenDance
+OpenDance --> MusicControl
+MusicControl --> EnergyCheck
+EnergyCheck -->|e| EngageCrowd
+EnergyCheck -->|e| OpenDance
+EngageCrowd --> Games
+Games --> OpenDance
+
+OpenDance -->|e| FarewellPrep
+MonitorService --> Toasts
+
+FarewellPrep[FarewellPrep]
+FinalThanks[FinalThanks]
+VendorSettlement[/VendorSettlement/]
+FeedbackLog[/FeedbackLog/]
+
+FarewellPrep --> FinalThanks
+FinalThanks --> VendorSettlement
+VendorSettlement -->|e| FeedbackLog
+FeedbackLog --> End

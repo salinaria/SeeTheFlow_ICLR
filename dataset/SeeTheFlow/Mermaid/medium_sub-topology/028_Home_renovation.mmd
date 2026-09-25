@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Archive[(Archive)]
+
+Start --> Needs
+Needs[/Needs/]
+Needs --> BudgetCheck{BudgetCheck}
+
+BudgetCheck -- No --> BudgetWorkshop[BudgetWorkshop]
+BudgetWorkshop --> BudgetCheck
+BudgetCheck -- Yes --> Transition1
+Transition1 --> Archive
+
+subgraph Planning Phase
+    SiteSurvey[SiteSurvey]
+    Feasibility{Feasibility}
+    StructuralEng[[StructuralEng]]
+    ConceptDesign[ConceptDesign]
+    ClientReview[/ClientReview/]
+    DesignApproved{DesignApproved}
+    ReviseDesign[ReviseDesign]
+    CostEstimate[/CostEstimate/]
+    BudgetAlign{BudgetAlign}
+    ValueEngineering[ValueEngineering]
+    FinalDesign[[FinalDesign]]
+end
+
+Transition1 --> SiteSurvey
+SiteSurvey --> Feasibility
+Feasibility -- Yes --> StructuralEng
+Feasibility -- No --> ConceptDesign
+StructuralEng --> ConceptDesign
+ConceptDesign --> ClientReview
+ClientReview --> DesignApproved
+DesignApproved -- No --> ReviseDesign
+ReviseDesign --> ConceptDesign
+DesignApproved -- Yes --> CostEstimate
+CostEstimate --> BudgetAlign
+BudgetAlign -- No --> ValueEngineering
+ValueEngineering --> CostEstimate
+BudgetAlign -- Yes --> FinalDesign
+
+subgraph Permits and Procurement
+    PermitDocs[PermitDocs]
+    SubmitPermit[/SubmitPermit/]
+    PermitApproved{PermitApproved}
+    RevisePermit[RevisePermit]
+    ProcurementPlan[ProcurementPlan]
+    SelectContractor[[SelectContractor]]
+    SignContract[SignContract]
+    OrderMaterials[/OrderMaterials/]
+end
+
+FinalDesign --> PermitDocs
+PermitDocs --> SubmitPermit
+SubmitPermit --> PermitApproved
+PermitApproved -- No --> RevisePermit
+RevisePermit --> SubmitPermit
+PermitApproved -- Yes --> ProcurementPlan
+ProcurementPlan --> SelectContractor
+SelectContractor --> SignContract
+SignContract --> OrderMaterials
+
+subgraph Construction Phase
+    SitePrep[SitePrep]
+    Demolition[Demolition]
+    RoughIn[RoughIn]
+    Inspection1{Inspection1}
+    CorrectIssues[CorrectIssues]
+    Finishes[Finishes]
+    QualityCheck[/QualityCheck/]
+    SnagList{SnagList}
+    Rework[Rework]
+    FinalInspection[[FinalInspection]]
+end
+
+OrderMaterials --> SitePrep
+SitePrep --> Demolition
+Demolition --> RoughIn
+RoughIn --> Inspection1
+Inspection1 -- No --> CorrectIssues
+CorrectIssues --> RoughIn
+Inspection1 -- Yes --> Finishes
+Finishes --> QualityCheck
+QualityCheck --> SnagList
+SnagList -- Yes --> Rework
+Rework --> QualityCheck
+SnagList -- No --> FinalInspection
+
+FinalInspection --> Handover
+Handover[Handover]
+Handover --> Archive
+Archive -- Stored --> End

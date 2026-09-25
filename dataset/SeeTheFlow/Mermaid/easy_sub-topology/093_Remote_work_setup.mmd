@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+PolicyDB[(PolicyDB)]
+AssetDB[(AssetDB)]
+
+Start --> PolicyCheck
+
+subgraph Approval_and_Policy_Review
+    PolicyCheck[PolicyCheck]
+    ManagerApproval{ManagerApproval}
+    HRApproval{HRApproval}
+    UpdateRecord[/UpdateRecord/]
+end
+
+PolicyCheck --> ManagerApproval
+ManagerApproval -- Yes --> HRApproval
+ManagerApproval -- No --> RejectRequest[RejectRequest]
+HRApproval -- Yes --> UpdateRecord
+HRApproval -- No --> RejectRequest
+RejectRequest --> End
+UpdateRecord -- Recorded --> AssetCheck
+
+subgraph Equipment_and_Access_Provisioning
+    AssetCheck[AssetCheck]
+    EquipmentAvailable{EquipmentAvailable}
+    ProvisionLaptop[[ProvisionLaptop]]
+    OrderEquipment[OrderEquipment]
+    ConfigureAccess[[ConfigureAccess]]
+    AccessRequest[/AccessRequest/]
+end
+
+AssetCheck --> EquipmentAvailable
+EquipmentAvailable -- Yes --> ProvisionLaptop
+EquipmentAvailable -- No --> OrderEquipment
+OrderEquipment -- Delivered --> ProvisionLaptop
+ProvisionLaptop --> AccessRequest
+AccessRequest --> ConfigureAccess
+ConfigureAccess -- Access ready --> SecuritySetup
+
+subgraph Security_and_Workspace_Setup
+    SecuritySetup[SecuritySetup]
+    MFASetup[MFASetup]
+    HomeWorkspace[/HomeWorkspace/]
+    SecurityTraining[[SecurityTraining]]
+    ComplianceCheck{ComplianceCheck}
+end
+
+SecuritySetup --> MFASetup
+MFASetup --> SecurityTraining
+SecurityTraining --> ComplianceCheck
+ComplianceCheck -- Yes --> HomeWorkspace
+ComplianceCheck -- No --> SecuritySetup
+HomeWorkspace --> FinalValidation
+
+FinalValidation{FinalValidation}
+FinalValidation -- Yes --> End
+FinalValidation -- No --> ITSupport[ITSupport]
+ITSupport --> AssetDB
+AssetDB --> FinalValidation
+
+PolicyCheck --> PolicyDB
+ProvisionLaptop --> AssetDB
+End --> Empty

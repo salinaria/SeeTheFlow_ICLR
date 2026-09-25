@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Sales Opportunity Identified])
+End([Deal Closed])
+ExitEmpty([ ])
+CRM[(CRM Database)]
+SalesPlaybook[[Sales Playbook Subroutine]]
+
+Start --> CRM
+Start --> ResearchLead
+
+subgraph Preparation Phase
+ResearchLead[Research the prospect company and stakeholders]
+DefineICP[Define ideal customer profile]
+QualifyLead{Is the lead qualified?}
+Disqualify[Politely disqualify and archive]
+SetObjective[Clarify meeting objective and success criteria]
+BuildAgenda[Create structured meeting agenda]
+PrepareDeck[Design tailored presentation deck]
+RehearsePitch[Rehearse key messages and timing]
+EndPrep([Preparation Complete])
+end
+
+subgraph Discovery Phase
+OpenMeeting[Open the conversation and build rapport]
+ConfirmAgenda{Does the client agree with agenda?}
+AdjustAgenda[Adjust agenda based on input]
+AskQuestions[Ask discovery questions]
+CaptureNeeds[/Capture client needs and pain points/]
+IdentifyBudget[/Identify budget and authority/]
+ValidateFit{Is there a strong fit?}
+DiscoveryWrap[Summarize understanding and confirm priorities]
+EndDiscovery([Discovery Complete])
+end
+
+subgraph Presentation Phase
+TransitionPitch[Transition into tailored pitch]
+PresentSolution[Present solution aligned to needs]
+ShowValue[/Demonstrate quantified business value/]
+HandleObjections{Are there objections?}
+AddressConcerns[Address concerns with evidence]
+ProvideProof[/Share case studies and testimonials/]
+CheckEngagement{Is the client engaged?}
+AdjustApproach[Adjust messaging style or depth]
+CallToAction[Propose clear next steps]
+RequestCommitment{Is the client ready to commit?}
+NegotiateTerms[Negotiate pricing and terms]
+SendProposal[/Send formal proposal document/]
+FollowUp[[Follow-up Sequence Subroutine]]
+EndPresentation([Presentation Complete])
+end
+
+ResearchLead --> DefineICP
+DefineICP --> QualifyLead
+QualifyLead -- No --> Disqualify
+QualifyLead -- Yes --> SetObjective
+SetObjective --> BuildAgenda
+BuildAgenda --> PrepareDeck
+PrepareDeck --> RehearsePitch
+RehearsePitch --> EndPrep
+Disqualify --> ExitEmpty
+
+EndPrep --> OpenMeeting
+OpenMeeting --> ConfirmAgenda
+ConfirmAgenda -- No --> AdjustAgenda
+ConfirmAgenda -- Yes --> AskQuestions
+AdjustAgenda --> AskQuestions
+AskQuestions --> CaptureNeeds
+CaptureNeeds --> IdentifyBudget
+IdentifyBudget --> ValidateFit
+ValidateFit -- No --> Disqualify
+ValidateFit -- Yes --> DiscoveryWrap
+DiscoveryWrap --> EndDiscovery
+
+EndDiscovery --> TransitionPitch
+TransitionPitch --> PresentSolution
+PresentSolution --> ShowValue
+ShowValue --> HandleObjections
+HandleObjections -- Yes --> AddressConcerns
+AddressConcerns --> ProvideProof
+ProvideProof --> CheckEngagement
+HandleObjections -- No --> CheckEngagement
+CheckEngagement -- Low --> AdjustApproach
+CheckEngagement -- High --> CallToAction
+AdjustApproach --> CallToAction
+CallToAction --> RequestCommitment
+RequestCommitment -- Yes --> NegotiateTerms
+RequestCommitment -- No --> FollowUp
+NegotiateTerms --> SendProposal
+SendProposal --> CRM
+FollowUp --> CRM
+CRM --> End
+NegotiateTerms --> EndPresentation
+EndPresentation --> End

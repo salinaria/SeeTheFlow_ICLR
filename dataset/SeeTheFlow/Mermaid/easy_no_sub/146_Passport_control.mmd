@@ -1,0 +1,48 @@
+flowchart TD
+    A([Passenger arrives at passport control])
+    B[Approach inspection booth]
+    C[/Provide passport and travel documents/]
+    D[Scan passport]
+    E[/Capture traveler data into system/]
+    F[(Passport Database)]
+    G[Read chip data]
+    H{Is passport valid and authentic?}
+    I[[Run fraud detection subroutine]]
+    J[(Visa Database)]
+    K{Is visa or entry permit valid?}
+    L[Collect biometrics]
+    M[(Biometric Database)]
+    N{Biometric match confirmed?}
+    O[Refer to secondary inspection]
+    P[[Conduct detailed interview and checks]]
+    Q[Record entry decision]
+    R[(Entry Log Database)]
+    S([Grant entry and stamp passport])
+    T([Deny entry and retain passport])
+    U([ ])
+    
+    A --> B
+    B --> C
+    C -- Documents received --> D
+    D --> G
+    G --> E
+    E --> F
+    F -- Data retrieved --> H
+    D --> I
+    I -- Fraud check result --> H
+    H -- Valid --> J
+    H -- Invalid --> O
+    J --> K
+    K -- Approved --> L
+    K -- Rejected --> O
+    L --> M
+    M -- Match score returned --> N
+    N -- Yes --> Q
+    N -- No --> O
+    O --> P
+    P -- Escalation outcome --> Q
+    Q --> R
+    R --> S
+    O -- Entry denied --> T
+    S --> U
+    T --> U

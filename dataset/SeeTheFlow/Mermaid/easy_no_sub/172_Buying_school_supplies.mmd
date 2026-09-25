@@ -1,0 +1,51 @@
+flowchart TD
+    A([Start])
+    B[Check existing supplies at home]
+    C[/Draft supply list/]
+    D[Review budget limits]
+    E{Is budget sufficient?}
+    F[Adjust quantities or brands]
+    G[Choose preferred store]
+    H[/Compare prices and promotions/]
+    I[Select best value option]
+    J[(Inventory database)]
+    K[Verify item availability]
+    L{Items in stock?}
+    M[Add items to cart]
+    N{Continue shopping?}
+    O[Proceed to checkout]
+    P[[Process payment]]
+    Q{Payment approved?}
+    R[/Receive receipt and confirmation/]
+    S[Arrange delivery or pickup]
+    T{Delivery required?}
+    U[Collect items from store]
+    V([End])
+    W([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    F --> C
+    E -- Yes --> G
+    G --> H
+    H --> I
+    I --> K
+    K --> J
+    K --> L
+    L -- No --> G
+    L -- Yes --> M
+    M --> N
+    N -- Yes --> G
+    N -- No --> O
+    O --> P
+    P --> Q
+    Q -- No --> O
+    Q -- Yes --> R
+    R --> S
+    S --> T
+    T -- Yes --> V
+    T -- No --> U
+    U --> W

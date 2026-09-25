@@ -1,0 +1,72 @@
+{
+  "index": 36,
+  "context": "Reading in bed",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Reading Routine])\n    B[Prepare bedtime environment]\n    C[/Select a book or e-reader/]\n    D{Is lighting adequate?}\n    E[Adjust bedside lamp]\n    F[Position pillows and blankets comfortably]\n    G[[Open book to last page read]]\n    H[/Retrieve bookmark data/]\n    I[(Personal Library Log)]\n    J{Feeling physically comfortable?}\n    K[Modify posture or support]\n    L[Begin focused reading session]\n    M{Comprehension maintained?}\n    N[Re-read unclear paragraph]\n    O[Continue reading steadily]\n    P{Feeling sleepy?}\n    Q[Set bookmark and close book]\n    R[(Reading Progress Database)]\n    S[/Log reading progress/]\n    T([End Routine])\n    U([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    D -- Yes --> F\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    J -- Yes --> L\n    K --> L\n    L --> M\n    M -- No --> N\n    M -- Yes --> O\n    N --> O\n    O --> P\n    P -- No --> O\n    P -- Yes --> Q\n    Q --> S\n    S --> R\n    R --> U\n    U --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Begin Reading Routine])\nEnd([Sleep or Finish])\nPause([ ])\nLibraryDB[(Personal Library)]\nSleepTrigger([Feeling Sleepy or Session Complete])\n\nStart --> PrepDecision\n\nPrepDecision{Is the bedroom environment comfortable?}\n\nPrepDecision -- No --> AdjustEnv\nPrepDecision -- Yes --> SelectBook\n\nAdjustEnv[Adjust lighting, pillows, and room temperature]\nAdjustEnv --> Pause\nPause --> SelectBook\n\nSelectBook[/Choose a book or digital device/]\nSelectBook --> LibraryDB\nLibraryDB -- Retrieve title --> PositionBed\n\nsubgraph Preparation Phase\nPositionBed[Get into a comfortable reading position]\nCheckLighting{Is lighting adequate?}\nTuneLighting[Optimize bedside lamp brightness]\nPositionBed --> CheckLighting\nCheckLighting -- No --> TuneLighting\nCheckLighting -- Yes --> ReadyToRead\nTuneLighting --> ReadyToRead\nReadyToRead[[Confirm readiness to begin reading]]\nend\n\nReadyToRead --> OpenBook\n\nsubgraph Reading Session\nOpenBook[Open the book to the desired page]\nReadContent[Engage with the written content attentively]\nComprehensionCheck{Understand the material?}\nRereadSection[Re-read unclear paragraph]\nAnnotate[/Highlight or take brief notes/]\nOpenBook --> ReadContent\nReadContent --> ComprehensionCheck\nComprehensionCheck -- No --> RereadSection\nComprehensionCheck -- Yes --> Annotate\nRereadSection --> ReadContent\nAnnotate --> ContinueDecision\nContinueDecision{Continue reading?}\nContinueDecision -- Yes --> ReadContent\nend\n\nContinueDecision -- No --> SleepTrigger\n\nsubgraph Closure\nBookmarkPage[Place bookmark or save digital progress]\nTurnOffLight[Switch off bedside lamp]\nStoreBook[Place book on nightstand]\nBookmarkPage --> TurnOffLight\nTurnOffLight --> StoreBook\nend\n\nSleepTrigger -- Triggered --> BookmarkPage\nStoreBook --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Reading in Bed])\n    B[Prepare bedtime reading intention]\n    C{Is it an appropriate time for bed?}\n    D[Adjust evening schedule]\n    E[Select a suitable book]\n    F{Print or digital format?}\n    G[Retrieve physical book]\n    H[Open reading app]\n    I[/Check device battery level/]\n    J{Battery sufficient?}\n    K[Charge device]\n    L[Arrange pillows and back support]\n    M[Adjust room lighting]\n    N{Lighting comfortable?}\n    O[Dim or brighten lamp]\n    P[Set phone to silent mode]\n    Q[/Set alarm for next day/]\n    R[Get into bed comfortably]\n    S[[Relaxation breathing routine]]\n    T{Feeling relaxed?}\n    U[Read current chapter]\n    V[(Bookmark database)]\n    W[/Update reading progress/]\n    X{Feeling sleepy?}\n    Y[Close book or app]\n    Z[Turn off bedside lamp]\n    AA([ ])\n    AB([End Reading Session])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    D --> E\n    C -- Yes --> E\n    E --> F\n    F -- Print --> G\n    F -- Digital --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> H\n    J -- Yes --> L\n    G --> L\n    L --> M\n    M --> N\n    N -- No --> O\n    O --> M\n    N -- Yes --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T -- No --> S\n    T -- Yes --> U\n    U --> W\n    W --> V\n    V --> X\n    X -- No --> U\n    X -- Yes --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 33,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Begin Reading in Bed])\nEnd([End Session])\nPause([ ])\nLibraryDB[(Personal Library)]\nSleepLogDB[(Sleep Log Database)]\n\nStart --> PrepDecision\nStart --> LibraryDB\n\nPrepDecision{Is the bed ready for comfort?}\n\nPrepDecision -- No --> AdjustPillows\nPrepDecision -- Yes --> SelectBook\n\nAdjustPillows[Adjust pillows and blankets for support]\nAdjustLighting[Set bedside lamp to warm brightness]\nSilencePhone[Enable silent mode]\nPlaceBookmark[Prepare bookmark nearby]\nHydrate[/Bring a glass of water/]\n\nAdjustPillows --> AdjustLighting\nAdjustLighting --> SilencePhone\nSilencePhone --> Hydrate\nHydrate --> SelectBook\n\nsubgraph Book_Selection_Phase [Book Selection Phase]\n\nSelectBook[Choose reading material]\nBrowseShelf[/Scan physical or digital shelf/]\nCheckProgress{Continue previous book?}\nOpenNewBook[Open a new title]\nResumeBook[Resume current chapter]\nLoadEReader[[Launch e-reader app]]\nSyncProgress[[Sync last page read]]\n\nSelectBook --> BrowseShelf\nBrowseShelf --> CheckProgress\nCheckProgress -- Yes --> ResumeBook\nCheckProgress -- No --> OpenNewBook\nOpenNewBook --> LoadEReader\nResumeBook --> SyncProgress\nLoadEReader --> SyncProgress\nSyncProgress --> Pause\n\nend\n\nPause --> ReadingLoop\n\nsubgraph Reading_Phase [Immersive Reading Phase]\n\nReadingLoop[Read several pages attentively]\nTrackTime[/Monitor time casually/]\nComfortCheck{Still physically comfortable?}\nAdjustPosition[Shift sleeping position gently]\nHighlightQuote[Mark meaningful passage]\nReflectContent[Reflect on key ideas]\nDrowsyCheck{Feeling sleepy?}\n\nReadingLoop --> TrackTime\nTrackTime --> ComfortCheck\nComfortCheck -- No --> AdjustPosition\nComfortCheck -- Yes --> HighlightQuote\nAdjustPosition --> HighlightQuote\nHighlightQuote --> ReflectContent\nReflectContent --> DrowsyCheck\nDrowsyCheck -- No --> ReadingLoop\n\nend\n\nDrowsyCheck -- Yes --> CloseBook\n\nsubgraph Closure_Phase [Session Closure Phase]\n\nCloseBook[Close the book softly]\nInsertBookmark[Place bookmark accurately]\nTurnOffLamp[Switch off bedside lamp]\nLogProgress[/Record pages read/]\nStoreBook[Return book to nightstand]\n\nCloseBook --> InsertBookmark\nInsertBookmark --> TurnOffLamp\nTurnOffLamp --> LogProgress\nLogProgress --> SleepLogDB\nStoreBook --> End\n\nend\n\nCloseBook --> StoreBook\nSleepLogDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Reading Routine]) --> B[Prepare for bedtime reading]\nB --> C{Is it an appropriate time to read?}\nC -- No --> D[Adjust schedule or set reminder]\nD --> E([ ])\nE --> B\nC -- Yes --> F[Select a comfortable spot in bed]\nF --> G[Adjust pillows and back support]\nG --> H{Is the lighting adequate?}\nH -- No --> I[Turn on bedside lamp]\nI --> J[/Check light intensity/]\nJ --> K{Too bright or too dim?}\nK -- Yes --> L[Adjust brightness settings]\nL --> M([ ])\nM --> N[Confirm comfortable lighting]\nK -- No --> N\nH -- Yes --> N\nN --> O{Do you have a book selected?}\nO -- No --> P[/Browse bookshelf or device library/]\nP --> Q[[Select Reading Material]]\nQ --> R[(Personal Library)]\nR --> S[Retrieve chosen book]\nS --> T([ ])\nT --> U[Set bookmark to current page]\nO -- Yes --> U\nU --> V[Position yourself comfortably]\nV --> W{Are you physically comfortable?}\nW -- No --> X[Reposition body and pillows]\nX --> Y([ ])\nY --> V\nW -- Yes --> Z[Open the book]\nZ --> AA[/Scan last read section/]\nAA --> AB{Need to review previous page?}\nAB -- Yes --> AC[Re-read previous section]\nAC --> AD([ ])\nAD --> AE[Resume current page]\nAB -- No --> AE\nAE --> AF[Begin focused reading]\nAF --> AG{Is concentration maintained?}\nAG -- No --> AH[Minimize distractions]\nAH --> AI[/Silence phone notifications/]\nAI --> AJ[[Activate Do Not Disturb]]\nAJ --> AK[(Device Settings)]\nAK --> AL[Confirm quiet environment]\nAL --> AF\nAG -- Yes --> AM[Continue reading steadily]\nAM --> AN{Feeling sleepy?}\nAN -- No --> AO[Turn to next page]\nAO --> AP{Reached planned stopping point?}\nAP -- No --> AM\nAP -- Yes --> AQ[Mark page with bookmark]\nAQ --> AR[Close the book gently]\nAR --> AS[Turn off bedside lamp]\nAS --> AT([End Reading Session])\nAN -- Yes --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Reading in Bed])\nMotivation{Feeling like reading tonight?}\nSleepDB[(Sleep Quality Log)]\nClockDB[(Time of Night)]\nTransition([ ])\nEnd([End Routine])\n\nStart --> Motivation\nMotivation -- No --> End\nMotivation -- Yes --> ClockDB\nClockDB -- Late night --> Transition\nClockDB -- Early evening --> Transition\nTransition --> PrepLight\n\nsubgraph Preparation Phase\nPrepLight[Adjust bedroom lighting for comfort]\nSelectBook[/Choose book or eBook/]\nCheckDevice{Using electronic device?}\nChargeDevice[Ensure device battery is sufficient]\nFetchBookmark[Locate current bookmark]\nArrangePillows[Arrange pillows for back support]\nSetTemperature[Adjust room temperature]\nFillWater[/Bring a glass of water/]\nSilencePhone[Enable silent mode]\nNoiseCheck{Is environment quiet?}\nActivateNoise[Turn on white noise machine]\nBedEntry[Get into bed carefully]\nComfortCheck{Comfortable position achieved?}\nReposition[Shift posture gently]\nPrepDone([ ])\nend\n\nTransition --> PrepLight\nPrepLight --> SelectBook\nSelectBook --> CheckDevice\nCheckDevice -- Yes --> ChargeDevice\nCheckDevice -- No --> FetchBookmark\nChargeDevice -- Charged --> FetchBookmark\nChargeDevice -- Low battery --> SilencePhone\nFetchBookmark --> ArrangePillows\nArrangePillows --> SetTemperature\nSetTemperature --> FillWater\nFillWater --> SilencePhone\nSilencePhone --> NoiseCheck\nNoiseCheck -- No --> ActivateNoise\nNoiseCheck -- Yes --> BedEntry\nActivateNoise --> BedEntry\nBedEntry --> ComfortCheck\nComfortCheck -- No --> Reposition\nReposition --> ComfortCheck\nComfortCheck -- Yes --> PrepDone\n\nsubgraph Reading Session\nOpenBook[Open the book to the marked page]\nReadingLoop[[Read and process content]]\nTrackProgress[/Track pages read/]\nImmersionCheck{Fully focused on text?}\nRefocus[Take a breath and refocus on story]\nHighlightIdea[Mark meaningful passages]\nEmotionalReact[Experience emotional response]\nSleepinessCheck{Feeling sleepy?}\nYawnAction[Pause to stretch or yawn]\nContinueReading[Continue reading steadily]\nTimeCheck{Past intended bedtime?}\nDecisionStop{Stop reading now?}\nSessionLog[[Log reading session details]]\nSessionEnd([ ])\nend\n\nPrepDone --> OpenBook\nOpenBook --> ReadingLoop\nReadingLoop --> TrackProgress\nTrackProgress --> ImmersionCheck\nImmersionCheck -- No --> Refocus\nRefocus --> ReadingLoop\nImmersionCheck -- Yes --> EmotionalReact\nEmotionalReact --> HighlightIdea\nHighlightIdea --> SleepinessCheck\nSleepinessCheck -- No --> ContinueReading\nContinueReading --> TimeCheck\nTimeCheck -- No --> ReadingLoop\nTimeCheck -- Yes --> DecisionStop\nSleepinessCheck -- Yes --> YawnAction\nYawnAction --> DecisionStop\nDecisionStop -- No --> ReadingLoop\nDecisionStop -- Yes --> SessionLog\nSessionLog --> SessionEnd\n\nsubgraph Wrap-Up Phase\nInsertBookmark[Place bookmark neatly]\nCloseBook[Close book or power off device]\nSetAlarm[/Set morning alarm/]\nTurnOffLight[Switch off bedside lamp]\nFinalComfort{Comfortable sleeping posture?}\nAdjustBlanket[Adjust blanket and pillow]\nDeepBreath[Take slow calming breaths]\nDriftSleep[[Allow mind to drift]]\nWrapDone([ ])\nend\n\nSessionEnd --> InsertBookmark\nInsertBookmark --> CloseBook\nCloseBook --> SetAlarm\nSetAlarm --> TurnOffLight\nTurnOffLight --> FinalComfort\nFinalComfort -- No --> AdjustBlanket\nAdjustBlanket --> FinalComfort\nFinalComfort -- Yes --> DeepBreath\nDeepBreath --> DriftSleep\nDriftSleep --> WrapDone\nWrapDone --> SleepDB\nSleepDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 55,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,105 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C([C])
+D([D])
+E[[E]]
+
+A -->|e| F
+C --> D
+
+%% Planning Phase
+subgraph Planning Phase
+F[F]
+G[/G/]
+H[H]
+I{I}
+J[J]
+K[/K/]
+L{L}
+M[M]
+N[[N]]
+O[(O)]
+end
+
+F --> G
+G --> H
+H --> I
+I -- Yes --> J
+I -- No --> G
+J --> K
+K --> L
+L -- Yes --> N
+L -- No --> M
+M --> K
+N --> O
+O -->|e| P
+
+%% Preparation Phase
+subgraph Preparation Phase
+P[P]
+Q{Q}
+R[R]
+S[/S/]
+T[T]
+U[[U]]
+V[V]
+end
+
+P --> Q
+Q -- Valid --> S
+Q -- Invalid --> R
+R --> P
+S --> T
+T --> U
+U --> V
+V -->|e| W
+
+%% Sightseeing Experience
+subgraph Sightseeing Experience
+W([W])
+X[/X/]
+Y{Y}
+Z[Z]
+AA[AA]
+AB[/AB/]
+AC{AC}
+AD[AD]
+AE[AE]
+AF[AF]
+AG[AG]
+AH{AH}
+end
+
+W --> X
+X --> Y
+Y -- Yes --> AB
+Y -- No --> AE
+AB --> Z
+Z --> AA
+AA --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> E
+AE --> AF
+AF --> AG
+AG --> AH
+AH -- Yes --> X
+AH -- No --> AI
+
+%% Post-Trip Phase
+subgraph Post-Trip Activities
+AI[AI]
+AJ[/AJ/]
+AK[AK]
+AL[(AL)]
+AM[[AM]]
+end
+
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM -->|e| C

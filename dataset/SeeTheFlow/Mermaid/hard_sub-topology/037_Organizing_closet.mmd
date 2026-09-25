@@ -1,0 +1,126 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+InventoryDB[(InventoryDB)]
+DonationDB[(DonationDB)]
+ScheduleDB[(ScheduleDB)]
+
+Start --> Transition
+Transition --> AssessSpace
+
+AssessSpace[AssessSpace]
+AssessSpace -->|e| InventoryDB
+InventoryDB --> DefineGoals
+
+DefineGoals[DefineGoals]
+DefineGoals --> IsTimeAvailable{IsTimeAvailable}
+
+IsTimeAvailable -->|e| ScheduleSession
+IsTimeAvailable -->|e| EmptyCloset
+
+ScheduleSession[ScheduleSession]
+ScheduleSession --> ScheduleDB
+ScheduleDB --> EmptyCloset
+
+subgraph Preparation Phase
+EmptyCloset[EmptyCloset]
+EmptyCloset --> CreateZones
+
+CreateZones[CreateZones]
+CreateZones --> GatherSupplies
+
+GatherSupplies[GatherSupplies]
+GatherSupplies --> CheckDamage{CheckDamage}
+
+CheckDamage -->|e| RepairCloset
+CheckDamage -->|e| StartSorting
+
+RepairCloset[RepairCloset]
+RepairCloset --> StartSorting
+
+StartSorting[[StartSorting]]
+StartSorting --> CategorizeItems
+
+CategorizeItems[CategorizeItems]
+CategorizeItems --> IdentifySeasonal
+
+IdentifySeasonal[IdentifySeasonal]
+IdentifySeasonal --> IdentifyFrequency
+
+IdentifyFrequency[IdentifyFrequency]
+IdentifyFrequency --> DecisionKeep{DecisionKeep}
+
+DecisionKeep -->|e| KeepPile
+DecisionKeep -->|e| DecisionDonate
+
+KeepPile[KeepPile]
+KeepPile --> ContinueSorting
+
+DecisionDonate{DecisionDonate}
+DecisionDonate -->|e| DonationPile
+DecisionDonate -->|e| TrashPile
+
+DonationPile[/DonationPile/]
+DonationPile --> DonationDB
+TrashPile[/TrashPile/]
+TrashPile --> ContinueSorting
+
+ContinueSorting{ContinueSorting}
+ContinueSorting -->|e| CategorizeItems
+ContinueSorting -->|e| EndSorting
+
+EndSorting([EndSorting])
+end
+
+EndSorting --> StoragePlan
+
+subgraph Organization Phase
+StoragePlan[StoragePlan]
+StoragePlan --> AllocateZones
+
+AllocateZones[AllocateZones]
+AllocateZones --> InstallOrganizers
+
+InstallOrganizers[InstallOrganizers]
+InstallOrganizers --> PlaceFrequent
+
+PlaceFrequent[PlaceFrequent]
+PlaceFrequent --> PlaceSeasonal
+
+PlaceSeasonal[PlaceSeasonal]
+PlaceSeasonal --> LabelSections
+
+LabelSections[/LabelSections/]
+LabelSections --> UpdateInventory
+
+UpdateInventory[UpdateInventory]
+UpdateInventory --> InventoryDB
+
+InventoryDB --> QualityCheck
+
+QualityCheck{QualityCheck}
+QualityCheck -->|e| AdjustLayout
+QualityCheck -->|e| CleanUp
+
+AdjustLayout[AdjustLayout]
+AdjustLayout --> PlaceFrequent
+
+CleanUp[CleanUp]
+CleanUp --> MaintenancePlan
+end
+
+MaintenancePlan[[MaintenancePlan]]
+MaintenancePlan --> ScheduleReview
+
+ScheduleReview[ScheduleReview]
+ScheduleReview --> ScheduleDB
+ScheduleDB --> FinalReview
+
+FinalReview{FinalReview}
+FinalReview -->|e| AdjustLayout
+FinalReview -->|e| End
+
+End -->([ ])

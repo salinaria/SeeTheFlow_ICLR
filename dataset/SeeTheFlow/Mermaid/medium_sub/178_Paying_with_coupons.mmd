@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Customer initiates checkout])
+End([Payment completed successfully])
+Abort([ ])
+CouponDB[(Coupon Database)]
+OrderDB[(Order Database)]
+PaymentGateway[(Payment Gateway)]
+NotificationService[[Notification Service]]
+
+Start --> BrowseCart
+BrowseCart[Review items in cart]
+BrowseCart --> EnterCoupon
+
+subgraph Coupon_Entry_and_Validation [Coupon Entry and Validation]
+EnterCoupon[/Enter coupon code/]
+AutoApply[/System detects available coupons/]
+SelectMethod{Is a coupon provided?}
+ValidateFormat[Validate coupon format]
+CheckExistence[Check coupon existence]
+FetchCouponData[/Retrieve coupon details/]
+CheckExpiry{Is coupon expired?}
+CheckUsageLimit{Usage limit reached?}
+CheckEligibility{Meets order conditions?}
+MarkInvalid[Display invalid coupon message]
+MarkExpired[Notify coupon expired]
+MarkIneligible[Coupon not applicable]
+ReserveCoupon[[Reserve coupon usage attempt]]
+end
+
+EnterCoupon --> SelectMethod
+AutoApply --> SelectMethod
+SelectMethod -- Yes --> ValidateFormat
+SelectMethod -- No --> ProceedWithoutCoupon
+ValidateFormat -- Valid --> CheckExistence
+ValidateFormat -- Invalid --> MarkInvalid
+CheckExistence -->|Found| FetchCouponData
+CheckExistence -->|Not Found| MarkInvalid
+FetchCouponData --> CheckExpiry
+CheckExpiry -- No --> CheckUsageLimit
+CheckExpiry -- Yes --> MarkExpired
+CheckUsageLimit -- No --> CheckEligibility
+CheckUsageLimit -- Yes --> MarkInvalid
+CheckEligibility -- Yes --> ReserveCoupon
+CheckEligibility -- No --> MarkIneligible
+
+subgraph Discount_Application [Discount Calculation and Application]
+ProceedWithoutCoupon[Continue without coupon]
+ApplyDiscount[Apply discount to order total]
+RecalculateTotal[Recalculate payable amount]
+UpdateOrder[/Update order summary/]
+DisplaySavings[Show savings to customer]
+ConfirmProceed{Customer confirms payment?}
+end
+
+ReserveCoupon --> ApplyDiscount
+ApplyDiscount --> RecalculateTotal
+RecalculateTotal --> UpdateOrder
+UpdateOrder --> DisplaySavings
+DisplaySavings --> ConfirmProceed
+ProceedWithoutCoupon --> ConfirmProceed
+ConfirmProceed -- No --> Abort
+ConfirmProceed -- Yes --> InitiatePayment
+
+subgraph Payment_Processing [Payment Processing]
+InitiatePayment[Initiate payment transaction]
+SendToGateway[/Send payment details/]
+AuthorizePayment{Payment authorized?}
+HandleFailure[Display payment failure]
+RetryOption{Retry payment?}
+CapturePayment[Capture authorized funds]
+UpdateOrderStatus[Update order as paid]
+ReleaseCoupon[[Confirm coupon consumption]]
+end
+
+InitiatePayment --> SendToGateway
+SendToGateway --> PaymentGateway
+PaymentGateway --> AuthorizePayment
+AuthorizePayment -- No --> HandleFailure
+HandleFailure --> RetryOption
+RetryOption -- Yes --> InitiatePayment
+RetryOption -- No --> Abort
+AuthorizePayment -- Yes --> CapturePayment
+CapturePayment --> UpdateOrderStatus
+UpdateOrderStatus -->|Success| ReleaseCoupon
+ReleaseCoupon --> CouponDB
+UpdateOrderStatus --> OrderDB
+ReleaseCoupon --> NotificationService
+NotificationService --> End

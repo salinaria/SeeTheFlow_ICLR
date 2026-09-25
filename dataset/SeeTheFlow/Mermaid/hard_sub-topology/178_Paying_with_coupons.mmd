@@ -1,0 +1,99 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+EmptyEnd([EmptyEnd])
+
+CouponDB[(CouponDB)]
+OrderDB[(OrderDB)]
+PaymentGateway[(PaymentGateway)]
+AuditLog[(AuditLog)]
+
+Start --> CartReview
+
+subgraph Coupon_Selection_and_Entry
+    CartReview[CartReview]
+    PromptCoupon[/PromptCoupon/]
+    EnterCode[/EnterCode/]
+    ValidateFormat[ValidateFormat]
+    FormatDecision{FormatDecision}
+    ShowFormatError[ShowFormatError]
+    RetryEntry{RetryEntry}
+    NormalizeCode[[NormalizeCode]]
+end
+
+CartReview --> PromptCoupon
+PromptCoupon --> EnterCode
+EnterCode --> ValidateFormat
+ValidateFormat --> FormatDecision
+FormatDecision -- No --> ShowFormatError
+ShowFormatError --> RetryEntry
+RetryEntry -- Yes --> EnterCode
+RetryEntry -- No --> Abort
+FormatDecision -- Yes --> NormalizeCode
+
+subgraph Coupon_Validation
+    CheckExistence[CheckExistence]
+    ExistsDecision{ExistsDecision}
+    FetchCoupon[[FetchCoupon]]
+    CheckExpiration[CheckExpiration]
+    ExpiredDecision{ExpiredDecision}
+    CheckUsageLimit[CheckUsageLimit]
+    UsageLimitDecision{UsageLimitDecision}
+    CheckUserEligibility[CheckUserEligibility]
+    EligibilityDecision{EligibilityDecision}
+    CheckMinAmount[CheckMinAmount]
+    MinAmountDecision{MinAmountDecision}
+end
+
+NormalizeCode --> CheckExistence
+CheckExistence --> ExistsDecision
+ExistsDecision -- No --> Abort
+ExistsDecision -- Yes --> FetchCoupon
+FetchCoupon --> CouponDB
+FetchCoupon --> CheckExpiration
+CheckExpiration --> ExpiredDecision
+ExpiredDecision -- Yes --> Abort
+ExpiredDecision -- No --> CheckUsageLimit
+CheckUsageLimit --> UsageLimitDecision
+UsageLimitDecision -- Yes --> Abort
+UsageLimitDecision -- No --> CheckUserEligibility
+CheckUserEligibility --> EligibilityDecision
+EligibilityDecision -- No --> Abort
+EligibilityDecision -- Yes --> CheckMinAmount
+CheckMinAmount --> MinAmountDecision
+MinAmountDecision -- No --> Abort
+
+subgraph Discount_Application_and_Payment
+    CalculateDiscount[CalculateDiscount]
+    ApplyDiscount[[ApplyDiscount]]
+    UpdateTotals[UpdateTotals]
+    ShowUpdatedTotal[/ShowUpdatedTotal/]
+    ConfirmPayment{ConfirmPayment}
+    ProcessPayment[ProcessPayment]
+    PaymentResult{PaymentResult}
+    RecordOrder[[RecordOrder]]
+    IncrementUsage[IncrementUsage]
+    SendReceipt[/SendReceipt/]
+end
+
+MinAmountDecision -- Yes --> CalculateDiscount
+CalculateDiscount --> ApplyDiscount
+ApplyDiscount --> UpdateTotals
+UpdateTotals --> ShowUpdatedTotal
+ShowUpdatedTotal --> ConfirmPayment
+ConfirmPayment -- No --> Abort
+ConfirmPayment -- Yes --> ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentResult
+PaymentResult -- Failure --> Abort
+PaymentResult -- Success --> RecordOrder
+RecordOrder --> OrderDB
+RecordOrder --> IncrementUsage
+IncrementUsage --> CouponDB
+IncrementUsage --> SendReceipt
+SendReceipt --> End
+
+RecordOrder --> AuditLog
+Abort --> EmptyEnd

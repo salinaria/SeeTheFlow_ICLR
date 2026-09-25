@@ -1,0 +1,24 @@
+flowchart TD
+    A(["Start"]) --> B["Identify Decision to be Evaluated"]
+    B --> C[/"List Pros with Point Totals"/]
+    C --> D[/"List Cons with Point Totals"/]
+    D --> E["Add Pros Point Totals"]
+    E --> F[/"Calculate Pros Percentage"/]
+    F --> G["Add Cons Point Totals"]
+    G --> H[/"Calculate Cons Percentage"/]
+    H --> I{"Compare Pros vs Cons"}
+    I -->|Pros Higher| J["Pros Form Strong Argument"]
+    I -->|Cons Higher| K["Cons Form Strong Argument"]
+    J --> L{"Is Decision Clear?"}
+    K --> L
+    L -->|Yes| M["Proceed with Stronger Percentage"]
+    L -->|No| N["Evaluate Ease of Decision"]
+    N --> O{"Is Status Quo Easier?"}
+    O -->|Yes| P["Consider Not Proceeding"]
+    O -->|No| Q{"Flip a Coin?"}
+    Q -->|Yes| R["Use Coin Flip to Decide"]
+    Q -->|No| S["Further Analysis Required"]
+    M --> T(["End"])
+    P --> T
+    R --> T
+    S --> T

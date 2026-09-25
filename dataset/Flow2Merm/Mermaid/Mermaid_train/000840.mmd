@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept `test_list` as a list of tuples representing ranges."/]
+    B --> C[/"Accept `strt_val` as the starting value of the global range."/]
+    C --> D[/"Accept `stop_val` as the ending value of the global range."/]
+    D --> E["Initialize an empty list `res` to store the result of missing ranges."]
+    E --> F{"Iterate over each range tuple `sub` in `test_list`."}
+    F --> G{"Check if the start of the current range `sub[0]` is greater than `strt_val`."}
+    G -->|Yes| H["Append the missing range `(strt_val, sub[0])` to `res`."]
+    H --> I["Update `strt_val` to be the end of the current range `sub[1]`."]
+    I --> F
+    G -->|No| J["Continue to the next iteration."]
+    J --> F
+    F -->|"No More Ranges"| K{"Check if `strt_val` is less than `stop_val` after iterating over all ranges."}
+    K -->|Yes| L["Append the missing range `(strt_val, stop_val)` to `res`."]
+    K -->|No| M[/"Return the list `res` containing all the missing ranges."/]
+    L --> M
+    M --> N(["End"])

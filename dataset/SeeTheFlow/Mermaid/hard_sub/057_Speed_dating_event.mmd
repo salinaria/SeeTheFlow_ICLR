@@ -1,0 +1,113 @@
+flowchart TD
+
+Start([Event Concept Initiated])
+End([Event Closed])
+
+DB[(Participant Database)]
+MatchDB[(Match Results Database)]
+
+Trigger[/Event Date Announced/]
+FeedbackForm[/Collect Feedback Forms/]
+
+Start --> Trigger
+Trigger --> DB
+
+subgraph PreEvent_Planning [Pre-Event Planning]
+A1[Define target audience and age range]
+A2[Select venue and confirm capacity]
+A3[Set ticket price and packages]
+A4[Launch registration page]
+A5[/Receive participant applications/]
+A6{Is application complete?}
+A7[Request missing information]
+A8[Approve registration]
+A9[Send confirmation email with event details]
+A10[[Process Payment]]
+A11{Payment successful?}
+A12[Send payment failure notification]
+A13[Add participant to confirmed list]
+A14[(Confirmed Participants List)]
+A15[Prepare name badges and ID numbers]
+end
+
+Trigger --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A5
+A6 -- Yes --> A10
+A10 --> A11
+A11 -- No --> A12
+A12 --> A10
+A11 -- Yes --> A8
+A8 --> A9
+A9 --> A13
+A13 --> A14
+A14 --> A15
+A13 --> DB
+
+subgraph Event_Setup_and_CheckIn [Event Setup and Check-In]
+B1[Arrange tables and seating numbers]
+B2[Prepare rotation schedule]
+B3[Brief hosts and facilitators]
+B4([ ])
+B5[/Participant arrival and check-in/]
+B6{Is participant on confirmed list?}
+B7[Resolve registration issue at desk]
+B8[Issue badge and scorecard]
+B9[Direct participant to starting table]
+end
+
+A15 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- No --> B7
+B7 --> B6
+B6 -- Yes --> B8
+B8 --> B9
+
+subgraph Speed_Dating_Sessions [Speed Dating Sessions]
+C1([ ])
+C2[Host explains rules and timing]
+C3[Start first round timer]
+C4{Time expired?}
+C5[Participants converse]
+C6[Mark interest on scorecard]
+C7[Rotate to next table]
+C8{More rounds remaining?}
+C9[Announce final round completion]
+C10[/Collect completed scorecards/]
+C11[[Compile Mutual Matches]]
+C12{Are there mutual matches?}
+C13[Prepare match notification emails]
+C14[Send polite no-match message]
+end
+
+B9 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C5
+C5 --> C4
+C4 -- No --> C5
+C4 -- Yes --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Yes --> C3
+C8 -- No --> C9
+C9 --> C10
+C10 --> C11
+C11 --> C12
+C12 -- Yes --> C13
+C12 -- No --> C14
+
+C13 --> MatchDB
+C14 --> MatchDB
+
+MatchDB --> FeedbackForm
+FeedbackForm --> End

@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+StreamingServiceDB[(StreamingServiceDB)]
+BroadcastSignalDB[(BroadcastSignalDB)]
+
+Start --> Transition1
+Transition1 --> EnterRoom[EnterRoom]
+
+subgraph Preparation Phase
+    SitDown[SitDown]
+    CheckRemote{CheckRemote}
+    FindRemote[FindRemote]
+    PickRemote[PickRemote]
+    ManualPower[/ManualPower/]
+end
+
+EnterRoom --> SitDown
+SitDown --> CheckRemote
+CheckRemote -- No --> FindRemote
+FindRemote --> PickRemote
+CheckRemote -- Yes --> PickRemote
+PickRemote --> ManualPower
+
+subgraph Power and Setup
+    PowerOnTV[PowerOnTV]
+    TVBoot[[TVBoot]]
+    TVOn{TVOn}
+    Troubleshoot[[Troubleshoot]]
+end
+
+ManualPower --> PowerOnTV
+PowerOnTV --> TVBoot
+TVBoot --> TVOn
+TVOn -- No --> Troubleshoot
+Troubleshoot -- Retry --> PowerOnTV
+TVOn -- Yes --> SourceSelect[/SourceSelect/]
+
+subgraph Content Selection
+    SourceSelect
+    ChooseSource{ChooseSource}
+    OpenStreamingApp[OpenStreamingApp]
+    SelectChannel[SelectChannel]
+    BrowseContent[BrowseContent]
+    ContentDecision{ContentDecision}
+    PlayContent[[PlayContent]]
+end
+
+SourceSelect --> ChooseSource
+ChooseSource -- Streaming --> OpenStreamingApp
+ChooseSource -- Live TV --> SelectChannel
+OpenStreamingApp --> StreamingServiceDB
+SelectChannel --> BroadcastSignalDB
+OpenStreamingApp --> BrowseContent
+SelectChannel --> BrowseContent
+BrowseContent --> ContentDecision
+ContentDecision -- No --> BrowseContent
+ContentDecision -- Yes --> PlayContent
+
+PlayContent --> AdjustVolume[/AdjustVolume/]
+AdjustVolume --> Enjoy[Enjoy]
+Enjoy --> SessionEnd{SessionEnd}
+SessionEnd -- Yes --> Enjoy
+SessionEnd -- No --> TurnOff[TurnOff]
+TurnOff --> End

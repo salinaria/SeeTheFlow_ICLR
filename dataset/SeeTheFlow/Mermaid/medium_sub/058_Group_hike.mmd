@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Group Hike Initiated])
+End([Hike Completed])
+Transition([ ])
+Archive[(Hike Records Database)]
+
+Start --> Interest[/Collect participant interest forms/]
+Interest -- Submissions received --> Archive
+Archive --> PlanStart
+
+subgraph Planning Phase
+PlanStart[Define hike objectives and scope]
+SelectTrail[Research and select trail]
+CheckPermits{Permits required?}
+ApplyPermit[/Submit permit application/]
+PermitStatus{Permit approved?}
+SetDate[Schedule hike date]
+BudgetPlan[Estimate budget and costs]
+RiskAssessment[[Conduct risk assessment]]
+CreateItinerary[Draft detailed itinerary]
+EndPlan([ ])
+end
+
+PlanStart --> SelectTrail
+SelectTrail --> CheckPermits
+CheckPermits -- Yes --> ApplyPermit
+CheckPermits -- No --> SetDate
+ApplyPermit --> PermitStatus
+PermitStatus -- Approved --> SetDate
+PermitStatus -- Rejected --> SelectTrail
+SetDate --> BudgetPlan
+BudgetPlan --> RiskAssessment
+RiskAssessment --> CreateItinerary
+CreateItinerary --> EndPlan
+
+EndPlan --> Announce[/Publish hike announcement/]
+
+subgraph Participant Preparation
+Register[/Collect registrations/]
+HealthCheck{Medical issues disclosed?}
+ReviewMedical[[Review medical information]]
+ConfirmSpot[Confirm participant list]
+CollectFees[/Process payments/]
+SendChecklist[Send gear checklist]
+GearCheck{All required gear available?}
+AdviseGear[Provide gear guidance]
+ReadyList[(Confirmed Participants DB)]
+PrepDone([ ])
+end
+
+Announce --> Register
+Register --> HealthCheck
+HealthCheck -- Yes --> ReviewMedical
+HealthCheck -- No --> ConfirmSpot
+ReviewMedical --> ConfirmSpot
+ConfirmSpot --> CollectFees
+CollectFees -- Payment received --> SendChecklist
+SendChecklist --> GearCheck
+GearCheck -- No --> AdviseGear
+GearCheck -- Yes --> ReadyList
+AdviseGear --> ReadyList
+ReadyList --> PrepDone
+
+PrepDone --> Briefing
+
+subgraph Hike Execution
+Briefing[Conduct safety briefing]
+WeatherCheck{Weather conditions safe?}
+Delay[Reschedule or delay hike]
+StartHike([Begin Trail])
+MonitorGroup[Monitor pace and wellbeing]
+Incident{Incident occurs?}
+FirstAid[[Provide first aid]]
+EmergencyCall[/Contact emergency services/]
+ReachSummit([Reach Destination])
+ReturnTrail[Return to trailhead]
+CloseHike([ ])
+end
+
+Briefing --> WeatherCheck
+WeatherCheck -- Unsafe --> Delay
+WeatherCheck -- Safe --> StartHike
+Delay --> WeatherCheck
+StartHike --> MonitorGroup
+MonitorGroup --> Incident
+Incident -- Yes --> FirstAid
+Incident -- Severe --> EmergencyCall
+Incident -- No --> ReachSummit
+FirstAid --> MonitorGroup
+EmergencyCall --> CloseHike
+ReachSummit --> ReturnTrail
+ReturnTrail --> CloseHike
+
+CloseHike --> Transition
+Transition --> Feedback[/Collect participant feedback/]
+Feedback -- Store responses --> Archive
+Archive -- Archive updated --> End

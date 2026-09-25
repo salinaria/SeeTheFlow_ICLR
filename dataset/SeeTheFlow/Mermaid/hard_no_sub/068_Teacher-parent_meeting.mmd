@@ -1,0 +1,88 @@
+flowchart TD
+    A([Teacher-parent meeting initiated])
+    B([ ])
+    C[/Receive meeting request or identify concern/]
+    D[(Meeting Requests DB)]
+    E[Review student's academic and behavior records]
+    F[(Student Information System)]
+    G{Is the issue urgent?}
+    H[Arrange immediate meeting slot]
+    I[Propose available meeting times]
+    J{Do parents confirm availability?}
+    K[Adjust schedule and propose alternatives]
+    L[Confirm meeting date and time]
+    M[/Send calendar invitation and agenda/]
+    N[[Prepare meeting checklist]]
+    O[Collect relevant assignments and assessments]
+    P[Consult subject teachers or counselors if needed]
+    Q{Is specialist input required?}
+    R[Invite counselor or support staff]
+    S[Draft preliminary action plan]
+    T([ ])
+    U[Welcome parents and set positive tone]
+    V[Clarify meeting objectives]
+    W[/Present performance data and observations/]
+    X[Discuss parent concerns and expectations]
+    Y{Is there agreement on key issues?}
+    Z[Explore differing perspectives respectfully]
+    AA[Agree on shared student goals]
+    AB[Identify academic or behavioral interventions]
+    AC[Define responsibilities for teacher, parent, student]
+    AD[Set timeline and success metrics]
+    AE[/Record meeting minutes and decisions/]
+    AF[Update student record in system]
+    AG[(Action Plans Database)]
+    AH[Schedule follow-up meeting or check-in]
+    AI[Summarize commitments and next steps]
+    AJ([Meeting concluded])
+    AK[[Monitor student progress]]
+    AL{Is progress satisfactory?}
+    AM[Revise interventions and supports]
+    AN[/Send progress update to parents/]
+    AO([Process closed])
+
+    A --> B
+    B -- Start --> C
+    C -- Log --> D
+    D --> E
+    E -- Retrieve data --> F
+    F --> G
+    G -- Yes --> H
+    G -- No --> I
+    H -- Slot confirmed --> L
+    I --> J
+    J -- Yes --> L
+    J -- No --> K
+    K -- New options --> I
+    L --> M
+    M -- Invitation sent --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- Yes --> R
+    Q -- No --> S
+    R -- Input received --> S
+    S --> T
+    T --> U
+    U --> V
+    V --> W
+    W --> X
+    X --> Y
+    Y -- Yes --> AA
+    Y -- No --> Z
+    Z -- Alignment reached --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE -- Documented --> AF
+    AF -- Save plan --> AG
+    AG --> AH
+    AH --> AI
+    AI --> AJ
+    AJ -- After meeting --> AK
+    AK --> AL
+    AL -- Yes --> AN
+    AL -- No --> AM
+    AM -- Revised --> AN
+    AN --> AO

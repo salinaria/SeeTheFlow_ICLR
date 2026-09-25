@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Code Change Submitted])
+End([Review Process Completed])
+Abort([ ])
+Repo[(Source Code Repository)]
+MetricsDB[(Quality Metrics Database)]
+
+Start --> Repo
+Repo --> PRCreated[Pull request created]
+
+PRCreated --> BranchCheck{Target branch valid?}
+BranchCheck -- No --> RejectPR[Reject pull request]
+RejectPR --> End
+BranchCheck -- Yes --> NotifyReviewers[/Notify assigned reviewers/]
+
+subgraph Preparation Phase
+    DefineScope[Define review scope and context]
+    CheckGuidelines{Coding standards documented?}
+    ShareGuidelines[/Share coding guidelines/]
+    LoadDiff[Load code diff]
+    IdentifyFiles[Identify impacted files]
+    AssessRisk[Assess change risk level]
+    RiskHigh{High risk change?}
+end
+
+NotifyReviewers --> DefineScope
+DefineScope --> CheckGuidelines
+CheckGuidelines -- No --> ShareGuidelines
+ShareGuidelines --> LoadDiff
+CheckGuidelines -- Yes --> LoadDiff
+LoadDiff --> IdentifyFiles
+IdentifyFiles --> AssessRisk
+AssessRisk --> RiskHigh
+RiskHigh -- Yes --> RequireSenior[[Request senior reviewer]]
+RiskHigh -- No --> ContinueReview[Proceed with standard review]
+
+RequireSenior --> ContinueReview
+
+subgraph Review Execution
+    ContinueReview --> AnalyzeLogic[Analyze business logic correctness]
+    AnalyzeLogic --> RunBuild[/Trigger automated build/]
+    RunBuild --> BuildStatus{Build successful?}
+    BuildStatus -- No --> LogFailure[Log build errors]
+    LogFailure --> RequestFixes[Request code fixes]
+    BuildStatus -- Yes --> RunTests[/Execute automated tests/]
+    RunTests --> TestStatus{All tests passing?}
+    TestStatus -- No --> DocumentBugs[Document detected defects]
+    DocumentBugs --> RequestFixes
+    TestStatus -- Yes --> ReviewQuality[Review readability and maintainability]
+    ReviewQuality --> SecurityCheck[Perform security review]
+    SecurityCheck --> PerformanceCheck[Evaluate performance impact]
+    PerformanceCheck --> ComplianceCheck{Meets compliance requirements?}
+    ComplianceCheck -- No --> RequestFixes
+    ComplianceCheck -- Yes --> ApproveDecision{Approve changes?}
+end
+
+RequestFixes --> DeveloperUpdate[Developer updates code]
+DeveloperUpdate --> Repo
+Repo --> PRCreated
+
+ApproveDecision -- No --> RequestFixes
+ApproveDecision -- Yes --> MergePR[Merge pull request]
+
+subgraph Post Merge Activities
+    MergePR --> UpdateDocs[Update technical documentation]
+    UpdateDocs --> DeployTrigger[/Trigger deployment pipeline/]
+    DeployTrigger --> RecordMetrics[Record review metrics]
+    RecordMetrics --> MetricsDB
+    MetricsDB --> Retrospective[[Conduct review retrospective]]
+end
+
+Retrospective --> End
+MergePR -- Critical issue found --> Abort
+Abort --> End

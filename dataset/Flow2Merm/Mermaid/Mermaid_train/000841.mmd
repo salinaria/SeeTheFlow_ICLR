@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive a string 'str' to be processed."/]
+    B --> C["Create an empty dictionary 'h'."]
+    C --> D{"Iterate over each character 'ch' in 'str'."}
+    D --> E{"Check if 'ch' is in 'h'."}
+    E -->|"Yes"| F[/"Return the repeated character 'ch'."/]
+    F --> G(["End"])
+    E -->|"No"| H["Add 'ch' to dictionary 'h'."]
+    H --> D
+    D -.->|"No characters left"| I[/"Return the null character '\\0'."/]
+    I --> G

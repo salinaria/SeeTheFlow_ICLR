@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([School Day Begins])
+Trigger[/Assembly Bell Rings/]
+AttendanceDB[(Attendance Records)]
+End([Students Return to Class])
+Transition1([ ])
+Transition2([ ])
+
+Start --> Trigger
+Trigger -- Signal --> Transition1
+Transition1 --> CheckWeather
+
+CheckWeather{Is weather suitable for outdoor assembly?}
+CheckWeather -- Yes --> OutdoorPrep
+CheckWeather -- No --> IndoorPrep
+
+subgraph Preparation Phase
+OutdoorPrep[Prepare outdoor stage and sound system]
+IndoorPrep[Arrange indoor hall seating]
+AssignRoles[[Assign staff supervision duties]]
+CheckEquipment[Inspect microphones and speakers]
+EquipmentStatus{Equipment functional?}
+FixIssues[Resolve technical issues]
+NotifyLeaders[/Inform student leaders/]
+LineUpStudents[Students line up by class]
+VerifyUniform{Uniform compliance acceptable?}
+AddressUniform[Provide corrective guidance]
+MarkAttendance[Record attendance]
+UploadAttendance[/Update digital attendance system/]
+
+OutdoorPrep --> AssignRoles
+IndoorPrep --> AssignRoles
+AssignRoles --> CheckEquipment
+CheckEquipment --> EquipmentStatus
+EquipmentStatus -- No --> FixIssues
+FixIssues --> CheckEquipment
+EquipmentStatus -- Yes --> NotifyLeaders
+NotifyLeaders --> LineUpStudents
+LineUpStudents --> VerifyUniform
+VerifyUniform -- No --> AddressUniform
+AddressUniform --> MarkAttendance
+VerifyUniform -- Yes --> MarkAttendance
+MarkAttendance --> UploadAttendance
+UploadAttendance --> AttendanceDB
+end
+
+UploadAttendance -- Completed --> Transition2
+Transition2 --> Opening
+
+subgraph Assembly Program
+Opening[Principal opens the assembly with greetings]
+NationalAnthem[Play national anthem]
+Speech[[Guest speaker presentation]]
+Announcements[/Share school announcements/]
+AchievementAwards[Recognize student achievements]
+Performance{Is there a student performance?}
+StudentPerformance[Student performance on stage]
+DisciplineReminder[Reinforce behavior expectations]
+ClosingRemarks[Principal delivers closing remarks]
+
+Opening --> NationalAnthem
+NationalAnthem --> Speech
+Speech --> Announcements
+Announcements --> AchievementAwards
+AchievementAwards --> Performance
+Performance -- Yes --> StudentPerformance
+Performance -- No --> DisciplineReminder
+StudentPerformance --> DisciplineReminder
+DisciplineReminder --> ClosingRemarks
+end
+
+ClosingRemarks -- Conclude --> Dismissal
+
+subgraph Dismissal Phase
+Dismissal[Organize orderly class dismissal]
+ClassExit{Are classes exiting calmly?}
+GuideStudents[Teachers guide students to classrooms]
+CrowdControl[Implement crowd control measures]
+ReportIssues[/Log any incidents/]
+ReviewMeeting[[Staff debrief meeting]]
+
+Dismissal --> ClassExit
+ClassExit -- Yes --> GuideStudents
+ClassExit -- No --> CrowdControl
+CrowdControl --> GuideStudents
+GuideStudents --> ReportIssues
+ReportIssues --> ReviewMeeting
+end
+
+ReviewMeeting --> End

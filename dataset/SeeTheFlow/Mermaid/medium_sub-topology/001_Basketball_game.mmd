@@ -1,0 +1,93 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+StatsDB[(StatsDB)]
+RefSystem[[RefSystem]]
+TicketSystem[[TicketSystem]]
+
+Start --> GateOpen
+GateOpen --> TicketCheck
+TicketCheck -- Valid --> EntryAllowed
+TicketCheck -- Invalid --> DenyEntry
+DenyEntry --> End
+EntryAllowed --> Transition
+Transition --> WarmupStart
+StatsDB --> PostGameReport
+PostGameReport --> End
+
+subgraph Pre_Game_Preparation
+GateOpen[GateOpen]
+TicketCheck[/TicketCheck/]
+EntryAllowed[EntryAllowed]
+DenyEntry[DenyEntry]
+WarmupStart[WarmupStart]
+RosterConfirm[RosterConfirm]
+EquipmentCheck[EquipmentCheck]
+RefBriefing[RefBriefing]
+NationalAnthem[NationalAnthem]
+TipOffReady{TipOffReady}
+end
+
+WarmupStart --> RosterConfirm
+RosterConfirm --> EquipmentCheck
+EquipmentCheck --> RefBriefing
+RefBriefing --> NationalAnthem
+NationalAnthem --> TipOffReady
+TipOffReady -- Yes --> TipOff
+TipOffReady -- No --> WarmupStart
+
+subgraph Game_Play
+TipOff[TipOff]
+Possession{Possession}
+OffensePlay[OffensePlay]
+DefenseSetup[DefenseSetup]
+ShotAttempt[ShotAttempt]
+ScoreUpdate[/ScoreUpdate/]
+MissedShot[MissedShot]
+FoulCheck{FoulCheck}
+FreeThrows[FreeThrows]
+TimeoutCall[TimeoutCall]
+QuarterEnd{QuarterEnd}
+OvertimeCheck{OvertimeCheck}
+end
+
+TipOff --> Possession
+Possession -- Home --> OffensePlay
+Possession -- Away --> OffensePlay
+OffensePlay --> DefenseSetup
+DefenseSetup --> ShotAttempt
+ShotAttempt -- Scored --> ScoreUpdate
+ShotAttempt -- Missed --> MissedShot
+MissedShot --> Possession
+ScoreUpdate --> FoulCheck
+FoulCheck -- Yes --> FreeThrows
+FoulCheck -- No --> QuarterEnd
+FreeThrows --> ScoreUpdate
+QuarterEnd -- No --> Possession
+QuarterEnd -- Yes --> OvertimeCheck
+OvertimeCheck -- Yes --> TipOff
+OvertimeCheck -- No --> FinalBuzzer
+
+subgraph Post_Game_Process
+FinalBuzzer[FinalBuzzer]
+Handshake[Handshake]
+StatCollection[/StatCollection/]
+DataStorage[DataStorage]
+PostGameReport[PostGameReport]
+PressConference[PressConference]
+end
+
+FinalBuzzer --> Handshake
+Handshake --> StatCollection
+StatCollection --> DataStorage
+DataStorage -- Save --> StatsDB
+StatsDB -- Retrieve --> PostGameReport
+PostGameReport --> PressConference
+PressConference --> End
+
+FoulCheck -- Disputed --> RefSystem
+RefSystem -- Decision --> ScoreUpdate
+TicketCheck -- System Check --> TicketSystem
+TicketSystem -- Response --> EntryAllowed

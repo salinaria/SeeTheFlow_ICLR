@@ -1,0 +1,153 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+ArchiveDB[(ArchiveDB)]
+PaymentDB[(PaymentDB)]
+EnforcementDB[(EnforcementDB)]
+
+Start --> IntakeForm
+End --> ArchiveDB
+
+subgraph Pre-Filing Preparation
+IntakeForm[/IntakeForm/]
+ReviewDocs[ReviewDocs]
+CompleteCheck{CompleteCheck}
+ReturnCorrection[ReturnCorrection]
+AcceptFiling[AcceptFiling]
+CaseID[CaseID]
+RecordCase[(RecordCase)]
+FeePayment[/FeePayment/]
+FeeDecision{FeeDecision}
+FeeWaiver[[FeeWaiver]]
+WaiverDecision{WaiverDecision}
+RejectCase[RejectCase]
+NotifyPlaintiff[/NotifyPlaintiff/]
+
+IntakeForm --> ReviewDocs
+ReviewDocs --> CompleteCheck
+CompleteCheck -- No --> ReturnCorrection
+ReturnCorrection --> NotifyPlaintiff
+CompleteCheck -- Yes --> AcceptFiling
+AcceptFiling --> CaseID
+CaseID --> RecordCase
+RecordCase --> FeePayment
+FeePayment --> FeeDecision
+FeeDecision -- No --> FeeWaiver
+FeeWaiver --> WaiverDecision
+WaiverDecision -- Denied --> RejectCase
+RejectCase --> NotifyPlaintiff
+WaiverDecision -- Approved --> NotifyPlaintiff
+FeeDecision -- Yes --> NotifyPlaintiff
+end
+
+NotifyPlaintiff --> ServiceProcess
+
+subgraph Service of Process
+ServiceProcess[ServiceProcess]
+SelectMethod{SelectMethod}
+PersonalService[PersonalService]
+MailService[MailService]
+ServiceAttempt[/ServiceAttempt/]
+ServiceSuccess{ServiceSuccess}
+RetryService[RetryService]
+AffidavitService[/AffidavitService/]
+
+ServiceProcess --> SelectMethod
+SelectMethod -- Personal --> PersonalService
+SelectMethod -- Mail --> MailService
+PersonalService --> ServiceAttempt
+MailService --> ServiceAttempt
+ServiceAttempt --> ServiceSuccess
+ServiceSuccess -- No --> RetryService
+RetryService --> ServiceAttempt
+ServiceSuccess -- Yes --> AffidavitService
+end
+
+AffidavitService --> PreHearing
+
+subgraph Pre-Hearing Management
+PreHearing[PreHearing]
+NotifyDefendant[/NotifyDefendant/]
+ResponseReceived{ResponseReceived}
+Counterclaim[[Counterclaim]]
+MediationOption{MediationOption}
+ConductMediation[[ConductMediation]]
+SettlementReached{SettlementReached}
+RecordSettlement[/RecordSettlement/]
+PrepareTrial[PrepareTrial]
+ExchangeEvidence[/ExchangeEvidence/]
+
+PreHearing --> NotifyDefendant
+NotifyDefendant --> ResponseReceived
+ResponseReceived -- Yes --> Counterclaim
+ResponseReceived -- No --> PrepareTrial
+Counterclaim --> MediationOption
+MediationOption -- Yes --> ConductMediation
+ConductMediation --> SettlementReached
+SettlementReached -- Yes --> RecordSettlement
+SettlementReached -- No --> PrepareTrial
+MediationOption -- No --> PrepareTrial
+PrepareTrial --> ExchangeEvidence
+end
+
+RecordSettlement --> End
+ExchangeEvidence --> HearingPhase
+
+subgraph Court Hearing
+HearingPhase[HearingPhase]
+PlaintiffPresent{PlaintiffPresent}
+DefendantPresent{DefendantPresent}
+DismissCase[DismissCase]
+DefaultJudgment[DefaultJudgment]
+HearArguments[HearArguments]
+Deliberate[Deliberate]
+IssueJudgment[/IssueJudgment/]
+UpdateRecord[UpdateRecord]
+
+HearingPhase --> PlaintiffPresent
+PlaintiffPresent -- No --> DismissCase
+DismissCase --> End
+PlaintiffPresent -- Yes --> DefendantPresent
+DefendantPresent -- No --> DefaultJudgment
+DefaultJudgment --> IssueJudgment
+DefendantPresent -- Yes --> HearArguments
+HearArguments --> Deliberate
+Deliberate --> IssueJudgment
+IssueJudgment --> UpdateRecord
+end
+
+UpdateRecord --> ArchiveDB
+IssueJudgment --> PostJudgment
+
+subgraph Post-Judgment Actions
+PostJudgment[PostJudgment]
+AppealFiled{AppealFiled}
+ProcessAppeal[[ProcessAppeal]]
+PaymentDue[/PaymentDue/]
+PaymentReceived{PaymentReceived}
+CloseSatisfied[CloseSatisfied]
+InitiateEnforcement[InitiateEnforcement]
+Garnishment[[Garnishment]]
+Lien[[Lien]]
+EnforcementComplete{EnforcementComplete}
+
+PostJudgment --> AppealFiled
+AppealFiled -- Yes --> ProcessAppeal
+ProcessAppeal --> End
+AppealFiled -- No --> PaymentDue
+PaymentDue --> PaymentReceived
+PaymentReceived -- Yes --> CloseSatisfied
+CloseSatisfied --> PaymentDB
+PaymentReceived -- No --> InitiateEnforcement
+InitiateEnforcement --> Garnishment
+InitiateEnforcement --> Lien
+Garnishment --> EnforcementComplete
+Lien --> EnforcementComplete
+EnforcementComplete -- Yes --> CloseSatisfied
+EnforcementComplete -- No --> Void
+end
+
+CloseSatisfied --> EnforcementDB
+EnforcementDB --> End

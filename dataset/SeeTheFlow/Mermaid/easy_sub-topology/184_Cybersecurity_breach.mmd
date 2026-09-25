@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+ExternalAlert[/ExternalAlert/]
+SecurityLogDB[(SecurityLogDB)]
+End([End])
+Empty([Empty])
+
+Start -->|e| TriageQueue
+ExternalAlert -->|e| TriageQueue
+
+subgraph Identification and Triage
+TriageQueue[TriageQueue]
+ValidateAlert{ValidateAlert}
+CollectArtifacts[/CollectArtifacts/]
+FalsePositive[FalsePositive]
+EscalateIR[EscalateIR]
+DocumentCase[[DocumentCase]]
+end
+
+TriageQueue --> ValidateAlert
+ValidateAlert -- No --> FalsePositive
+FalsePositive -->|e| End
+ValidateAlert -- Yes --> CollectArtifacts
+CollectArtifacts --> EscalateIR
+EscalateIR --> DocumentCase
+
+subgraph Containment and Analysis
+IsolateAssets[IsolateAssets]
+ContainmentCheck{ContainmentCheck}
+DeepAnalysis[[DeepAnalysis]]
+IdentifyVector[IdentifyVector]
+CheckLateral{CheckLateral}
+BlockAccess[BlockAccess]
+end
+
+DocumentCase -->|e| IsolateAssets
+IsolateAssets --> ContainmentCheck
+ContainmentCheck -- No --> BlockAccess
+BlockAccess --> IsolateAssets
+ContainmentCheck -- Yes --> DeepAnalysis
+DeepAnalysis --> IdentifyVector
+IdentifyVector --> CheckLateral
+CheckLateral -- Yes -->|e| IsolateAssets
+CheckLateral -- No --> EradicationPlan
+
+subgraph Eradication and Recovery
+EradicationPlan[EradicationPlan]
+RemoveMalware[RemoveMalware]
+PatchSystems[PatchSystems]
+RestoreServices[/RestoreServices/]
+RecoveryCheck{RecoveryCheck}
+LessonsLearned[[LessonsLearned]]
+end
+
+EradicationPlan --> RemoveMalware
+RemoveMalware --> PatchSystems
+PatchSystems --> RestoreServices
+RestoreServices --> RecoveryCheck
+RecoveryCheck -- No -->|e| DeepAnalysis
+RecoveryCheck -- Yes --> LessonsLearned
+LessonsLearned -->|e| SecurityLogDB
+SecurityLogDB --> End
+End --> Empty

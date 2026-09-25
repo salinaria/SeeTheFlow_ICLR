@@ -1,0 +1,116 @@
+flowchart TD
+
+Start([Legal Consultation Requested])
+TriggerIntake[/Client submits inquiry form/]
+ClientDB[(Client Database)]
+CaseDB[(Case Repository)]
+KnowledgeDB[(Legal Knowledge Base)]
+PaymentGateway[(Payment System)]
+Archive([ ])
+End([Consultation Closed])
+
+Start --> TriggerIntake
+TriggerIntake -- New request --> ClientDB
+TriggerIntake --> CaseDB
+CaseDB --> Archive
+
+subgraph Intake Phase
+A1[Capture client personal details]
+A2[/Collect supporting documents/]
+A3{Conflict of interest check}
+A4[Verify identity and credentials]
+A5[[Run compliance screening]]
+A6{Is information complete?}
+A7[Request missing information]
+A8[Create preliminary case file]
+end
+
+TriggerIntake --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No conflict --> A4
+A3 -- Conflict found --> End
+A4 --> A5
+A5 --> A6
+A6 -- Incomplete --> A7
+A7 --> A2
+A6 -- Complete --> A8
+A8 --> CaseDB
+
+subgraph Legal Assessment
+B1[Review submitted documents thoroughly]
+B2[Identify key legal issues]
+B3{Area of law confirmed?}
+B4[Assign specialized attorney]
+B5[[Conduct detailed legal research]]
+B6[/Retrieve statutes and precedents/]
+B7{Sufficient legal basis?}
+B8[Outline possible strategies]
+B9[Estimate risks and benefits]
+B10[Prepare consultation brief]
+end
+
+CaseDB --> B1
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B5
+B5 --> B6
+B6 --> KnowledgeDB
+KnowledgeDB --> B7
+B7 -- Adequate --> B8
+B7 -- Weak basis --> B9
+B4 --> B8
+B8 --> B9
+B9 --> B10
+
+subgraph Consultation Session
+C1[Schedule consultation meeting]
+C2[/Send appointment confirmation/]
+C3{Client confirms attendance?}
+C4[Reschedule session]
+C5[Conduct consultation discussion]
+C6[Explain legal position clearly]
+C7{Client requests representation?}
+C8[Discuss fee structure]
+C9[[Generate engagement agreement]]
+C10[/Collect initial payment/]
+end
+
+B10 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C1
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C8 --> C9
+C9 --> C10
+C10 --> PaymentGateway
+PaymentGateway -- Payment success --> ClientDB
+C7 -- No --> Archive
+
+subgraph Post Consultation
+D1[Document advice provided]
+D2[Update case records]
+D3{Engagement signed?}
+D4[Open formal representation case]
+D5[Provide follow-up resources]
+D6[[Schedule next action steps]]
+D7[/Send summary email to client/]
+D8[Monitor compliance deadlines]
+end
+
+C10 --> D1
+Archive --> D1
+D1 --> D2
+D2 --> D3
+D3 -- Yes --> D4
+D3 -- No --> D5
+D4 --> D6
+D6 --> D8
+D5 --> D7
+D7 --> End
+D8 --> End

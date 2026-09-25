@@ -1,0 +1,114 @@
+flowchart TD
+
+A([Stadiums])
+B([ ])
+C[Open stadium gates and facilities]
+D[/Ticket verification/]
+E{Valid ticket?}
+F[Allow spectator entry]
+G[Redirect to ticket resolution desk]
+H[/Scan digital ticket/]
+I[(Ticketing Database)]
+J[Update attendance records]
+K[[Security Screening Procedure]]
+L{Security issue detected?}
+M[Escalate to security team]
+N[Grant access to seating areas]
+O[/Broadcast match announcement/]
+P[Teams arrive at stadium]
+Q[[Pre Match Warm Up Routine]]
+R{Weather conditions acceptable?}
+S[Delay kickoff until conditions improve]
+T[Proceed to referee inspection]
+U[[Referee Equipment Check]]
+V{Equipment compliant?}
+W[Request correction from team staff]
+X[Approve match start]
+Y([ ])
+Z[Kickoff]
+AA[First half play in progress]
+AB{Foul committed?}
+AC[Issue free kick or penalty]
+AD{Goal scored?}
+AE[Update scoreboard]
+AF[/Display score update/]
+AG[(Match Statistics Database)]
+AH[Record goal details]
+AI{Injury occurred?}
+AJ[Provide medical assistance]
+AK{Half time reached?}
+AL[End first half]
+AM[Conduct halftime team talks]
+AN[Second half play resumes]
+AO{Full time reached?}
+AP[End match]
+AQ{Draw result?}
+AR[Proceed to extra time]
+AS{Winner determined?}
+AT[Conduct penalty shootout]
+AU[Confirm final winner]
+AV[/Announce final result/]
+AW[(Competition Records)]
+AX[Update league standings]
+AY[[Post Match Press Conference]]
+AZ([Stadiums Closed])
+
+A --> B
+B --> C
+C --> D -- Scan --> H
+H --> I -- Query --> I
+I --> E
+E -- Yes --> F
+E -- No --> G
+F --> K
+K --> L
+L -- Yes --> M
+L -- No --> N
+N --> J
+J --> O
+O --> P
+P --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> T
+S --> T
+T --> U
+U --> V
+V -- No --> W
+V -- Yes --> X
+W --> U
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AD
+AC --> AD
+AD -- Yes --> AE
+AD -- No --> AI
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI -- Yes --> AJ
+AI -- No --> AK
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AA
+AL --> AM
+AM --> AN
+AN --> AO
+AO -- No --> AB
+AO -- Yes --> AP
+AP --> AQ
+AQ -- Yes --> AR
+AQ -- No --> AU
+AR --> AS
+AS -- No --> AT
+AS -- Yes --> AU
+AT --> AU
+AU --> AV
+AV --> AW
+AW --> AX
+AX --> AY
+AY --> AZ

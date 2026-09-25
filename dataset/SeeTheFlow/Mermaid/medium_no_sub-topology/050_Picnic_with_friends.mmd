@@ -1,0 +1,76 @@
+flowchart TD
+    Start([Start])
+    Empty1([Empty1])
+    CreateGroupChat[CreateGroupChat]
+    GuestList[GuestList]
+    ConfirmAvailability{ConfirmAvailability}
+    AdjustDate[AdjustDate]
+    SelectDate[SelectDate]
+    WeatherCheck{WeatherCheck}
+    BackupPlan[BackupPlan]
+    ChooseLocation[ChooseLocation]
+    PermitNeeded{PermitNeeded}
+    ApplyPermit[ApplyPermit]
+    ReserveSpot[ReserveSpot]
+    PlanMenu[PlanMenu]
+    CollectPreferences[/CollectPreferences/]
+    DietaryRestrictions[DietaryRestrictions]
+    GroceryList[GroceryList]
+    EstimateCost[EstimateCost]
+    BudgetDB[(BudgetDB)]
+    CostOK{CostOK}
+    CollectContributions[/CollectContributions/]
+    PurchaseSupplies[PurchaseSupplies]
+    EquipmentChecklist[[EquipmentChecklist]]
+    PackItems[PackItems]
+    TransportationPlan[TransportationPlan]
+    CarAvailable{CarAvailable}
+    ArrangeRideshare[ArrangeRideshare]
+    DayOfReminder[/DayOfReminder/]
+    SetUpArea[SetUpArea]
+    EnjoyActivities[EnjoyActivities]
+    CleanUp[CleanUp]
+    RecordMemories[[RecordMemories]]
+    FeedbackDB[(FeedbackDB)]
+    Empty2([Empty2])
+    End([End])
+
+    Start -- Initiate --> Empty1
+    Empty1 --> CreateGroupChat
+    CreateGroupChat --> GuestList
+    GuestList -- List finalized --> ConfirmAvailability
+    ConfirmAvailability -- Yes --> SelectDate
+    ConfirmAvailability -- No --> AdjustDate
+    AdjustDate --> SelectDate
+    SelectDate -- Date confirmed --> WeatherCheck
+    WeatherCheck -- Good forecast --> ChooseLocation
+    WeatherCheck -- Bad forecast --> BackupPlan
+    BackupPlan --> ChooseLocation
+    ChooseLocation -- Location selected --> PermitNeeded
+    PermitNeeded -- Yes --> ApplyPermit
+    ApplyPermit --> ReserveSpot
+    PermitNeeded -- No --> ReserveSpot
+    ReserveSpot -- Spot secured --> PlanMenu
+    PlanMenu --> CollectPreferences
+    CollectPreferences --> DietaryRestrictions
+    DietaryRestrictions --> GroceryList
+    GroceryList --> EstimateCost
+    EstimateCost -- Cost calculated --> BudgetDB
+    BudgetDB -- Budget reviewed --> CostOK
+    CostOK -- Within budget --> PurchaseSupplies
+    CostOK -- Over budget --> CollectContributions
+    CollectContributions --> PurchaseSupplies
+    PurchaseSupplies --> EquipmentChecklist
+    EquipmentChecklist --> PackItems
+    PackItems --> TransportationPlan
+    TransportationPlan -- Transport planned --> CarAvailable
+    CarAvailable -- Yes --> DayOfReminder
+    CarAvailable --> ArrangeRideshare
+    ArrangeRideshare --> DayOfReminder
+    DayOfReminder -- Reminder sent --> SetUpArea
+    SetUpArea --> EnjoyActivities
+    EnjoyActivities -- Event in progress --> CleanUp
+    CleanUp --> RecordMemories
+    RecordMemories --> FeedbackDB
+    FeedbackDB --> Empty2
+    Empty2 -- Closure --> End

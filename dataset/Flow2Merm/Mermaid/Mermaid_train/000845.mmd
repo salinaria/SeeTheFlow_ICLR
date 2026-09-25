@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Start"]) --> B["Evaluate if 'self._initialized' is True."]
+    B --> C{"Is 'self._initialized' equal to True?"}
+    C -->|"Yes"| D["Call the 'stop' method on 'self'."]
+    D --> E["Assign False to 'self.logged_in'."]
+    C -->|"No"| E
+    E --> F[/"Call 'close' on 'self.serial_h' and return the result."/]
+    F --> G(["End"])

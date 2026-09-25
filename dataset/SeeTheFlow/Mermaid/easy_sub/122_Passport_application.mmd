@@ -1,0 +1,50 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Start Passport Application])
+End([Passport Issued])
+RejectEnd([Application Closed])
+Notify[/Send status notification to applicant/]
+PassportDB[(National Passport Database)]
+EmptyNode([ ])
+
+Start --> A1
+
+subgraph Application_Submission [Application Submission Phase]
+A1[Access official passport portal] --> A2[/Enter personal information/]
+A2 --> A3[/Upload required documents/]
+A3 --> A4[Pay application fee]
+A4 --> A5{Payment successful?}
+A5 -- No --> A6[Retry payment process]
+A6 --> A4
+A5 -- Yes --> A7[Submit application package]
+end
+
+A7 --> B1
+
+subgraph Verification_and_Review [Verification and Background Review]
+B1[[Validate identity documents]] --> B2{Documents authentic?}
+B2 -- No --> B3[Request additional documents]
+B3 --> Notify
+B2 -- Yes --> B4[[Run background check]]
+B4 --> B5{Background clear?}
+B5 -- No --> B6[Mark application as rejected]
+B6 --> RejectEnd
+B5 -- Yes --> B7[Approve application]
+end
+
+B7 --> C1
+
+subgraph Production_and_Dispatch [Passport Production and Dispatch]
+C1[[Generate passport record]] --> PassportDB
+PassportDB --> C2[Print passport booklet]
+C2 --> C3{Quality check passed?}
+C3 -- No --> C4[Reprint passport]
+C4 --> C2
+C3 -- Yes --> C5[/Dispatch passport to applicant/]
+end
+
+C5 --> Notify
+Notify -- Delivered --> End
+Notify -- Undelivered --> EmptyNode
+EmptyNode --> C5

@@ -1,0 +1,73 @@
+flowchart TD
+
+Start([Start Report Process])
+End([Report Published])
+Abort([ ])
+Archive[(Knowledge Repository)]
+
+Start --> Idea
+
+Idea[/Identify report purpose and audience/]
+Idea -->|Brief confirmed| ResearchDB
+
+ResearchDB[(Research Sources Database)]
+
+subgraph Planning Phase
+    A1[Define scope and objectives clearly]
+    A2[Create outline]
+    A3{Scope approved?}
+    A4[Revise scope]
+    A5[/Collect requirements from stakeholders/]
+end
+
+Idea --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A1
+A3 -- Yes --> A5
+A5 -->|Requirements gathered| ResearchDB
+
+subgraph Research and Analysis
+    B1[Gather data]
+    B2[/Interview subject matter experts/]
+    B3[Analyze findings]
+    B4{Sufficient evidence?}
+    B5[Request additional data]
+end
+
+ResearchDB -->|Use sources| B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B1
+B4 -- Yes --> Draft
+
+subgraph Drafting and Review
+    C1[Write first draft]
+    C2[[Internal Review Process]] 
+    C3{Feedback approved?}
+    C4[Revise draft]
+    C5[/Format document according to guidelines/]
+end
+
+Draft[Draft Report]
+B4 -- Approved --> Draft
+Draft --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C1
+C3 -- Yes --> C5
+
+C5 --> QA
+QA{Quality check passed?}
+QA -- No --> C4
+QA -- Yes --> Publish
+
+Publish[Finalize and distribute report]
+Publish -->|Store final version| Archive
+Publish --> End
+QA -- Critical failure --> Abort
+Abort --> End

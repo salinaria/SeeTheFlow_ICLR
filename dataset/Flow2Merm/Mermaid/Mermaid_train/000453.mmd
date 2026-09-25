@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize the EC2 resource by calling the `get_ec2_resource` function"]
+    B --> C{"Iterate over all VPCs available in the EC2 resource"}
+    C --> D{"Check if the current VPC is the default one"}
+    D -->|"Yes"| E[/"Return the default VPC"/]
+    E --> F(["End"])
+    D -->|"No"| C
+    C --> G(["End"])

@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Customer Enters Store])
+Exit([Purchase Completed])
+Abandon([ ])
+CustomerDB[(Customer Database)]
+InventoryDB[(Inventory Database)]
+SalesDB[(Sales Records)]
+
+Start --> Browse
+
+subgraph Customer_Journey [Customer Journey]
+Browse[Browse toy aisles and displays]
+Assist[/Request assistance from staff/]
+NeedHelp{Need help finding a toy?}
+Recommend[[Recommend suitable toys]]
+ViewDemo[Observe product demonstration]
+CheckPrice[/Scan price or read tag/]
+Interested{Interested in product?}
+AddCart[Place toy in shopping cart]
+ContinueShop{Continue shopping?}
+ProceedCheckout[Walk to checkout counter]
+MemberAsk{Loyalty member?}
+CaptureInfo[/Capture customer details/]
+ApplyDiscount[Apply membership discount]
+PaymentMethod{Select payment method}
+ProcessCard[[Process card transaction]]
+AcceptCash[Accept cash payment]
+PaymentSuccess{Payment successful?}
+PrintReceipt[/Print sales receipt/]
+GiftWrap{Request gift wrapping?}
+WrapItem[[Wrap item in gift paper]]
+ThankCustomer[Thank customer and invite back]
+end
+
+subgraph Inventory_Procurement [Inventory and Procurement]
+MonitorStock[Monitor stock levels daily]
+LowStock{Stock below threshold?}
+CreatePO[[Create purchase order]]
+SendSupplier[/Send order to supplier/]
+ReceiveGoods[Receive delivered toys]
+InspectGoods[Inspect items for quality]
+UpdateInventory[Update inventory records]
+LabelItems[Label and price new items]
+RestockShelves[Restock shelves]
+HandleReturns{Customer return?}
+InspectReturn[Inspect returned item]
+RefundProcess[[Process refund transaction]]
+end
+
+subgraph Store_Operations [Store Operations and Management]
+OpenStore[Open store and prepare registers]
+AssignStaff[Assign staff to departments]
+TrainStaff[[Conduct product training]]
+LaunchPromo[Launch promotional campaign]
+Advertise[/Publish ads and social posts/]
+TrackSales[Track daily sales performance]
+AnalyzeTrends[[Analyze sales trends]]
+ReorderDecision{Reorder required?}
+CloseStore[Close store and reconcile cash]
+end
+
+Browse --> NeedHelp
+NeedHelp -- Yes --> Assist
+NeedHelp -- No --> CheckPrice
+Assist --> Recommend
+Recommend --> ViewDemo
+ViewDemo --> Interested
+CheckPrice --> Interested
+Interested -- Yes --> AddCart
+Interested -- No --> ContinueShop
+AddCart --> ContinueShop
+ContinueShop -- Yes --> Browse
+ContinueShop -- No --> ProceedCheckout
+ProceedCheckout --> MemberAsk
+MemberAsk -- Yes --> CaptureInfo
+MemberAsk -- No --> PaymentMethod
+CaptureInfo --> ApplyDiscount
+ApplyDiscount --> PaymentMethod
+PaymentMethod -- Card --> ProcessCard
+PaymentMethod -- Cash --> AcceptCash
+ProcessCard --> PaymentSuccess
+AcceptCash --> PaymentSuccess
+PaymentSuccess -- Yes --> PrintReceipt
+PaymentSuccess -- No --> PaymentMethod
+PrintReceipt --> GiftWrap
+GiftWrap -- Yes --> WrapItem
+GiftWrap -- No --> ThankCustomer
+WrapItem --> ThankCustomer
+ThankCustomer --> Exit
+Interested -- No purchase --> Abandon
+
+OpenStore --> AssignStaff
+AssignStaff --> TrainStaff
+TrainStaff --> LaunchPromo
+LaunchPromo --> Advertise
+Advertise --> Browse
+TrackSales --> AnalyzeTrends
+AnalyzeTrends --> ReorderDecision
+ReorderDecision -- Yes --> CreatePO
+ReorderDecision -- No --> CloseStore
+
+MonitorStock --> LowStock
+LowStock -- Yes --> CreatePO
+LowStock -- No --> MonitorStock
+CreatePO --> SendSupplier
+SendSupplier --> ReceiveGoods
+ReceiveGoods --> InspectGoods
+InspectGoods -- Approved --> UpdateInventory
+InspectGoods -- Rejected --> SendSupplier
+UpdateInventory --> InventoryDB
+UpdateInventory --> LabelItems
+LabelItems --> RestockShelves
+RestockShelves --> Browse
+
+HandleReturns -- Yes --> InspectReturn
+InspectReturn -- Approved --> RefundProcess
+InspectReturn -- Rejected --> ThankCustomer
+RefundProcess --> SalesDB
+RefundProcess --> UpdateInventory
+
+CaptureInfo --> CustomerDB
+PrintReceipt --> SalesDB
+TrackSales --> SalesDB
+MonitorStock --> InventoryDB

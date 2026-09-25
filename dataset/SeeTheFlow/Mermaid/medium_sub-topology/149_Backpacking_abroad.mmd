@@ -1,0 +1,105 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+Inspiration[/Inspiration/]
+TravelDB[(TravelDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> Inspiration
+Inspiration -->|e| TravelDB
+TravelDB --> PlanTrip
+BudgetDB --> ReviewSpending
+ReturnHome --> End
+End --> EmptyEnd
+
+subgraph Planning and Preparation
+    PlanTrip[PlanTrip]
+    ChooseRegion{ChooseRegion}
+    CheckVisa[CheckVisa]
+    BookFlights[BookFlights]
+    ReserveStay[ReserveStay]
+    BuyInsurance[BuyInsurance]
+    CreateItinerary[[CreateItinerary]]
+    EstimateBudget[EstimateBudget]
+    SaveMoney[SaveMoney]
+    PackGear[PackGear]
+    NotifyBank[NotifyBank]
+    BackupDocs[[BackupDocs]]
+end
+
+subgraph Departure and Arrival
+    GoAirport[GoAirport]
+    BoardFlight[BoardFlight]
+    ArriveDestination([ArriveDestination])
+    Immigration{Immigration}
+    LocalTransport[LocalTransport]
+    CheckInStay[CheckInStay]
+end
+
+subgraph Exploration and Daily Travel
+    ExploreCity[ExploreCity]
+    MeetTravelers[MeetTravelers]
+    TrackExpenses[/TrackExpenses/]
+    BudgetCheck{BudgetCheck}
+    AdjustPlans[AdjustPlans]
+    DayTrips[[DayTrips]]
+    HealthIssue{HealthIssue}
+    SeekHelp[SeekHelp]
+    CaptureMemories[CaptureMemories]
+    ReviewSpending[ReviewSpending]
+end
+
+subgraph Return and Reflection
+    PlanReturn[PlanReturn]
+    PackReturn[PackReturn]
+    TravelAirport[TravelAirport]
+    FlyHome[FlyHome]
+    ReturnHome([ReturnHome])
+    ReflectTrip[[ReflectTrip]]
+end
+
+PlanTrip --> ChooseRegion
+ChooseRegion -->|e| CheckVisa
+CheckVisa -->|e| BackupDocs
+CheckVisa -->|e| BookFlights
+BackupDocs --> BookFlights
+BookFlights --> ReserveStay
+ReserveStay --> BuyInsurance
+BuyInsurance --> CreateItinerary
+CreateItinerary --> EstimateBudget
+EstimateBudget --> SaveMoney
+SaveMoney -->|e| PackGear
+PackGear --> NotifyBank
+NotifyBank --> GoAirport
+
+GoAirport --> BoardFlight
+BoardFlight --> ArriveDestination
+ArriveDestination --> Immigration
+Immigration -->|e| LocalTransport
+Immigration -->|e| SeekHelp
+LocalTransport --> CheckInStay
+CheckInStay --> ExploreCity
+
+ExploreCity --> MeetTravelers
+MeetTravelers --> TrackExpenses
+TrackExpenses --> BudgetCheck
+BudgetCheck -->|e| AdjustPlans
+BudgetCheck -->|e| DayTrips
+AdjustPlans --> DayTrips
+DayTrips --> HealthIssue
+HealthIssue -->|e| SeekHelp
+HealthIssue -->|e| CaptureMemories
+SeekHelp --> CaptureMemories
+CaptureMemories --> ReviewSpending
+ReviewSpending -->|e| ExploreCity
+ReviewSpending -->|e| PlanReturn
+
+PlanReturn --> PackReturn
+PackReturn --> TravelAirport
+TravelAirport --> FlyHome
+FlyHome --> ReturnHome
+ReturnHome --> ReflectTrip
+ReflectTrip --> End

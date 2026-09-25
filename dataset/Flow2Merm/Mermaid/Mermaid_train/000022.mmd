@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Obtain the object `obj` to be converted to a list"/]
+    B --> C["Set `ret` to an empty dictionary `{}`."]
+    C --> D[/"Define `__attrs` as a list of attribute names to extract from `obj`"/]
+    D --> E{"For each `attr` in `__attrs`"}
+    E -->|"Yes"| F{"Check if `obj` has attribute `attr`"}
+    F -->|"Yes"| G["Use `getattr(obj, attr)` to get the value"]
+    G --> H["Assign the value to `ret[attr]`"]
+    H --> I["Continue to the next attribute"]
+    I --> E
+    F -->|"No"| I
+    E -->|"No"| J[/"Return the dictionary `ret` containing the attributes and their values"/]
+    J --> K(["End"])

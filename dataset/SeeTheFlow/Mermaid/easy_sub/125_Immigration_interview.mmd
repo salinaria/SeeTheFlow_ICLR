@@ -1,0 +1,58 @@
+flowchart TD
+
+Start([Immigration Interview Scheduled])
+EndApproved([Visa Approved])
+EndDenied([Application Denied])
+ExitEmpty([ ])
+ImmDB[(Immigration Case Database)]
+SecurityDB[(Security Watchlist Database)]
+
+Start --> Checkin
+
+subgraph Pre-Interview Preparation
+    Checkin[Applicant checks in at reception]
+    VerifyID[/Verify identity documents/]
+    Biometrics[Collect biometrics]
+    UploadDocs[[Upload documents to case file]]
+    Completeness{All required documents provided?}
+end
+
+Checkin --> VerifyID
+VerifyID --> Biometrics
+Biometrics --> UploadDocs
+UploadDocs --> Completeness
+Completeness -- No --> ExitEmpty
+Completeness -- Yes --> ImmDB
+
+subgraph Security and Background Review
+    BackgroundCheck[[Run background check]]
+    SecurityScreen[/Screen against watchlists/]
+    SecurityClearance{Security concerns detected?}
+end
+
+ImmDB --> BackgroundCheck
+BackgroundCheck --> SecurityScreen
+SecurityScreen --> SecurityDB
+SecurityDB --> SecurityClearance
+SecurityClearance -- Yes --> EndDenied
+SecurityClearance -- No --> InterviewStart
+
+subgraph Interview Assessment
+    InterviewStart[Conduct face to face interview]
+    AssessCredibility{Is testimony credible?}
+    EvaluateEligibility[Evaluate eligibility criteria]
+    AdditionalDocs[/Request additional evidence/]
+    FinalReview[[Supervisor final review]]
+end
+
+InterviewStart --> AssessCredibility
+AssessCredibility -- No --> AdditionalDocs
+AssessCredibility -- Yes --> EvaluateEligibility
+AdditionalDocs --> FinalReview
+EvaluateEligibility --> FinalReview
+FinalReview --> Decision
+
+Decision{Approve application?}
+FinalReview --> Decision
+Decision -- Yes --> EndApproved
+Decision -- No --> EndDenied

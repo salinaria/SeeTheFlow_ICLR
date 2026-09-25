@@ -1,0 +1,68 @@
+flowchart TD
+    A([Donor Arrives at Blood Donation Center])
+    B[Reception verifies donor appointment and identity]
+    C[/Provide registration form to donor/]
+    D[Donor completes personal and medical history form]
+    E[(Donor Records Database)]
+    F[Enter donor data into system]
+    G{Is donor eligible by age and weight?}
+    H[Inform donor about ineligibility]
+    I([ ])
+    J[Measure vital signs]
+    K[/Collect small blood sample for hemoglobin test/]
+    L[[Laboratory Hemoglobin Screening]]
+    M{Hemoglobin within acceptable range?}
+    N[Explain temporary deferral to donor]
+    O{Any risk factors identified in questionnaire?}
+    P[Medical staff reviews questionnaire responses]
+    Q{Medically cleared to donate?}
+    R[Escort donor to donation chair]
+    S[Disinfect venipuncture site]
+    T[Insert sterile needle and begin collection]
+    U[(Blood Inventory System)]
+    V[/Collect required blood volume/]
+    W{Target volume reached?}
+    X[Remove needle and apply bandage]
+    Y[Monitor donor during recovery period]
+    Z[/Provide refreshments and hydration guidance/]
+    AA{Adverse reaction observed?}
+    AB[[Initiate medical response protocol]]
+    AC[Label and seal blood bag]
+    AD[[Transport blood unit to testing laboratory]]
+    AE([Donation Process Completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> F
+    F --> E
+    E --> G
+    G -- No --> H
+    H --> I
+    G -- Yes --> J
+    J --> K
+    K --> L
+    L --> M
+    M -- No --> N
+    N --> I
+    M -- Yes --> P
+    P --> O
+    O -- Yes --> Q
+    O -- No --> Q
+    Q -- Not Cleared --> N
+    Q -- Cleared --> R
+    R --> S
+    S --> T
+    T --> V
+    V --> W
+    W -- No --> V
+    W -- Yes --> X
+    X --> AC
+    AC --> U
+    U --> AD
+    AD --> Y
+    Y --> AA
+    AA -- Yes --> AB
+    AB --> Y
+    AA -- No --> Z
+    Z --> AE

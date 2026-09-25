@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input 'n'"/]
+    B --> C["Create an empty list 'ludics'"]
+    C --> D["Populate 'ludics' with numbers 1 to 'n'"]
+    D --> E["Set 'index' to 1"]
+    F{"'index' != length of 'ludics'?"} -->|Yes| G["Assign 'ludics[index]' to 'first_ludic'"]
+    F -->|No| M[/"Output list 'ludics'"/]
+    E --> F
+    G --> H["Calculate 'remove_index'"]
+    I{"'remove_index' < length of 'ludics'?"} -->|Yes| J["Remove number at 'remove_index' from 'ludics'"]
+    I -->|No| K["Increment 'index' by 1"]
+    H --> I
+    J -->|"Increment 'remove_index' by 'first_ludic - 1'"| I
+    K --> F
+    M --> N(["End"])

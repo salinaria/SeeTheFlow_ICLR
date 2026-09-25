@@ -1,0 +1,80 @@
+flowchart TD
+
+A([Customer arrives at mall food court])
+B[Browse available food vendors]
+C[/View digital menus and promotions/]
+D{Decide on preferred cuisine?}
+E[Select vendor]
+F[Leave food court]
+G([ ])
+H[Join queue]
+I{Queue length acceptable?}
+J[Wait in line]
+K[Consider alternative vendor]
+L[Approach cashier]
+M[/Place order details/]
+N{Customization required?}
+O[Specify custom options]
+P[Confirm order summary]
+Q{Payment method?}
+R[/Process cash payment/]
+S[/Process card or digital payment/]
+T{Payment successful?}
+U[Resolve payment issue]
+V[(Payment Transactions Database)]
+W[[Prepare food order]]
+X[Kitchen receives ticket]
+Y[Assemble meal items]
+Z{Order ready?}
+AA[Notify customer via display or buzzer]
+AB[Pick up order at counter]
+AC{Dine in or takeaway?}
+AD[Find seating area]
+AE[Package order for takeaway]
+AF[Consume meal]
+AG[Dispose waste properly]
+AH[[Clean seating and tables]]
+AI[(Sales Records Database)]
+AJ([Customer exits food court])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+F --> G
+E --> H
+H --> I
+I -- Yes --> J
+I -- No --> K
+K --> B
+J --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+O --> P
+P --> Q
+Q -- Cash --> R
+Q -- Card or Digital --> S
+R --> T
+S --> T
+T -- Success --> V
+T -- Failure --> U
+U --> Q
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z -- No --> Y
+Z -- Yes --> AA
+AA --> AB
+AB --> AC
+AC -- Dine In --> AD
+AC -- Takeaway --> AE
+AD --> AF
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI
+AI --> AJ

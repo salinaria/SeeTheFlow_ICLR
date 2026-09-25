@@ -1,0 +1,133 @@
+flowchart TD
+
+Start([Start Workday])
+End([End Workday])
+Transition1([ ])
+Transition2([ ])
+CompanyDB[(Company Systems Database)]
+CalendarDB[(Shared Calendar Database)]
+
+Start --> Transition1
+Transition1 --> A1
+R5 --> Transition2
+Transition2 --> End
+
+Start -- Morning trigger --> A1
+End -- Day closed --> CompanyDB
+
+subgraph Planning and Setup
+A1[Review daily agenda and priorities]
+A2[/Check calendar events/]
+A3{Urgent meetings scheduled?}
+A4[Adjust task list]
+A5[Define top three outcomes]
+A6[[Sync task manager tool]]
+A7[Workspace setup]
+A8{Internet stable?}
+A9[Restart router]
+A10[Open communication tools]
+A11[/Read overnight emails/]
+A12{Critical issues found?}
+A13[Create action items]
+A14[Organize digital workspace]
+end
+
+subgraph Focused Work Execution
+B1[Start deep work session]
+B2[[Launch project workspace]]
+B3[/Access project files/]
+B4{All resources available?}
+B5[Request missing assets]
+B6[Develop deliverables]
+B7[Document progress notes]
+B8{Need clarification?}
+B9[Send clarification request]
+B10[Continue implementation]
+B11[[Run quality checklist]]
+B12{Quality standards met?}
+B13[Revise output]
+B14[/Upload draft to shared drive/]
+end
+
+subgraph Communication and Collaboration
+C1[Join scheduled meetings]
+C2[/Share screen or documents/]
+C3{Action items assigned?}
+C4[Record meeting notes]
+C5[[Update project board]]
+C6[Respond to team messages]
+C7{Client communication required?}
+C8[/Draft client update email/]
+C9[Send status report]
+C10[Log time entries]
+C11[Prepare summary of accomplishments]
+end
+
+subgraph Wrap Up and Review
+R1[Review completed tasks]
+R2{Pending high priority items?}
+R3[Reschedule unfinished work]
+R4[/Backup important files/]
+R5[Shut down applications]
+end
+
+A1 --> A2
+A2 -->|Events found| A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A8 -- Yes --> A10
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 -- Yes --> A13
+A12 -- No --> A14
+A13 --> A14
+A14 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 -->|Assets received| B6
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 -->|Reply received| B10
+B10 --> B11
+B11 --> B12
+B12 -- No --> B13
+B12 -- Yes --> B14
+B13 --> B14
+B14 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C6
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C10
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 --> R1
+
+R1 --> R2
+R2 -- Yes --> R3
+R2 -- No --> R4
+R3 --> R4
+R4 --> R5
+
+A2 --> CalendarDB
+B3 --> CompanyDB
+B14 --> CompanyDB
+R4 --> CompanyDB

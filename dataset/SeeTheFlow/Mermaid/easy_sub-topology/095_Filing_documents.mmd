@@ -1,0 +1,57 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+ArchiveDB[(ArchiveDB)]
+AuditDB[(AuditDB)]
+
+Start --> IntakeForm
+
+subgraph Document Intake
+IntakeForm[/IntakeForm/]
+CheckCompleteness{CheckCompleteness}
+RequestMissing[/RequestMissing/]
+LogReceipt[[LogReceipt]]
+IntakeForm --> CheckCompleteness
+CheckCompleteness -- No --> RequestMissing
+RequestMissing --> Abort
+CheckCompleteness -- Yes --> LogReceipt
+end
+
+LogReceipt --> Classification
+
+subgraph Classification and Validation
+Classification[Classification]
+VerifyFormat{VerifyFormat}
+ConvertFormat[[ConvertFormat]]
+ValidateContent[ValidateContent]
+ApproveDoc{ApproveDoc}
+Classification --> VerifyFormat
+VerifyFormat -- No --> ConvertFormat
+ConvertFormat --> ValidateContent
+VerifyFormat -- Yes --> ValidateContent
+ValidateContent --> ApproveDoc
+ApproveDoc -- Rejected --> Abort
+end
+
+ApproveDoc -- Approved --> Indexing
+
+subgraph Indexing and Storage
+Indexing[Indexing]
+SelectLocation{SelectLocation}
+StoreDigital[/StoreDigital/]
+StorePhysical[StorePhysical]
+BackupFile[[BackupFile]]
+Indexing --> SelectLocation
+SelectLocation -- Digital --> StoreDigital
+SelectLocation -- Physical --> StorePhysical
+StoreDigital --> BackupFile
+StorePhysical --> BackupFile
+end
+
+BackupFile --> ArchiveDB
+BackupFile --> AuditDB
+ArchiveDB --> Confirmation[/Confirmation/]
+AuditDB --> Confirmation
+Confirmation --> End

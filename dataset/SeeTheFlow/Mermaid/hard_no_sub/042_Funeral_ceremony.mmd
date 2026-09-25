@@ -1,0 +1,89 @@
+flowchart TD
+A([Funeral Process Begins])
+B([ ])
+C[/Receive notification of death/]
+D[Record death details]
+E[(Death Records Database)]
+F{Was death legally confirmed?}
+G[Request official confirmation]
+H[[Verify medical certificate]]
+I{Family has funeral plan?}
+J[Review existing arrangements]
+K[Meet with family to discuss wishes]
+L[/Collect personal information/]
+M[(Family Preferences Database)]
+N{Religious or cultural rites required?}
+O[Consult religious leader]
+P[Document ceremony requirements]
+Q[[Coordinate with funeral home]]
+R[Prepare body respectfully]
+S{Burial or cremation?}
+T[Arrange burial plot]
+U[(Cemetery Records)]
+V[Schedule cremation]
+W[(Crematorium Schedule)]
+X[/Publish obituary notice/]
+Y[Design funeral program]
+Z[Arrange transportation logistics]
+AA{Will there be a viewing?}
+AB[Prepare viewing area]
+AC[Embalming procedure]
+AD[Set ceremony venue]
+AE[Organize floral arrangements]
+AF[Confirm speakers and eulogies]
+AG[Conduct funeral ceremony]
+AH[[Manage procession to final site]]
+AI[Perform graveside service]
+AJ[Witness cremation process]
+AK{Reception planned?}
+AL[Arrange reception venue]
+AM[Coordinate catering services]
+AN[Collect payments and donations]
+AO[(Financial Records)]
+AP[Send thank you notes]
+AQ[Provide grief support resources]
+AR{Follow-up services needed?}
+AS[Schedule memorial service]
+AT[Close case documentation]
+AU([Funeral Process Completed])
+
+A --> B
+B --> C
+C --> D
+D --> E -- Store record --> F
+F -- No --> G
+F -- Yes --> I
+G --> H --> F
+I -- Yes --> J
+I -- No --> K
+J --> L
+K --> L
+L --> M -- Save preferences --> N
+N -- Yes --> O
+N -- No --> Q
+O --> P --> Q
+Q --> R -- Preparation complete --> S
+S -- Burial --> T
+S -- Cremation --> V
+T --> U --> X
+V --> W --> X
+X --> Y -- Notice published --> Z
+Z --> AA
+AA -- Yes --> AB
+AA -- No --> AD
+AB --> AC --> AD
+AD --> AE --> AF --> AG
+AG --> AH -- Procession begins --> S
+AH --> AI -- If burial --> AK
+S -- Cremation path --> AJ
+AJ --> AK
+AI --> AK
+AK -- Yes --> AL
+AK -- No --> AN
+AL --> AM --> AN
+AN --> AO -- Record transaction --> AP
+AP --> AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AT
+AS --> AT
+AT --> AU

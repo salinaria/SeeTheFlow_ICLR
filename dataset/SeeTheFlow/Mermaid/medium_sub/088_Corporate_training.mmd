@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Training Need Identified])
+End([Program Closed])
+Archive[(Training Records Database)]
+LMS[(Learning Management System)]
+HRSystem[(HR System)]
+FeedbackDB[(Feedback Repository)]
+
+Start --> HRSystem
+HRSystem --> NeedsTrigger{Performance gap detected?}
+NeedsTrigger -- Yes --> InitiateAnalysis
+NeedsTrigger -- No --> End
+
+subgraph Analysis Phase
+    InitiateAnalysis[Conduct training needs analysis]
+    StakeholderMeetings[Interview business stakeholders]
+    SkillAssessment[/Collect skill assessment data/]
+    AnalyzeData[Analyze competency gaps]
+    DefineObjectives[Define measurable learning objectives]
+    ApprovalGate{Management approval granted?}
+end
+
+InitiateAnalysis --> StakeholderMeetings
+StakeholderMeetings --> SkillAssessment
+SkillAssessment --> AnalyzeData
+AnalyzeData --> DefineObjectives
+DefineObjectives --> ApprovalGate
+ApprovalGate -- Approved --> DesignStart
+ApprovalGate -- Rejected --> InitiateAnalysis
+
+subgraph Design and Development
+    DesignStart[Design curriculum framework]
+    SelectFormat{Select delivery format?}
+    CreateMaterials[Develop training materials]
+    BuildELearning[[Build eLearning modules]]
+    PrepareILT[[Prepare instructor led training]]
+    UploadLMS[/Upload content to LMS/]
+    PilotSession[Run pilot session]
+    ReviseContent[Refine materials based on pilot]
+end
+
+DesignStart --> SelectFormat
+SelectFormat -- Online --> BuildELearning
+SelectFormat -- Classroom --> PrepareILT
+BuildELearning --> CreateMaterials
+PrepareILT --> CreateMaterials
+CreateMaterials --> UploadLMS
+UploadLMS --> LMS
+CreateMaterials --> PilotSession
+PilotSession --> ReviseContent
+ReviseContent --> UploadLMS
+
+subgraph Delivery and Evaluation
+    LaunchProgram[Launch corporate training program]
+    EnrollLearners[/Enroll employees/]
+    DeliverTraining[Facilitate training sessions]
+    TrackAttendance[/Track attendance and completion/]
+    Assessment{Assessment passed?}
+    IssueCertificates[Issue completion certificates]
+    CollectFeedback[/Collect participant feedback/]
+    EvaluateImpact[Evaluate business impact]
+    ReportResults[Prepare impact report]
+end
+
+LMS --> LaunchProgram
+LaunchProgram --> EnrollLearners
+EnrollLearners --> DeliverTraining
+DeliverTraining --> TrackAttendance
+TrackAttendance --> Assessment
+Assessment -- Yes --> IssueCertificates
+Assessment -- No --> DeliverTraining
+IssueCertificates --> CollectFeedback
+CollectFeedback --> FeedbackDB
+CollectFeedback --> EvaluateImpact
+EvaluateImpact --> ReportResults
+ReportResults --> Archive
+Archive --> End

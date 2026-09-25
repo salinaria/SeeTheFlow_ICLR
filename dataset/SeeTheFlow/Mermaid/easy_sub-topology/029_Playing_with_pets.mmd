@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+PetProfile[(PetProfile)]
+End([End])
+Transition([Transition])
+
+Start --> CheckTime
+CheckTime{CheckTime}
+CheckTime -- No --> End
+CheckTime -- Yes --> SelectToy
+
+SelectToy[/SelectToy/]
+SelectToy --> PetProfile
+PetProfile --> PrepareArea
+
+subgraph Preparation Phase
+    PrepareArea[PrepareArea]
+    RemoveHazards[RemoveHazards]
+    EnergyCheck{EnergyCheck}
+    QuickCare[[QuickCare]]
+end
+
+PrepareArea --> RemoveHazards
+RemoveHazards --> EnergyCheck
+EnergyCheck -- Low energy --> QuickCare
+QuickCare --> Transition
+EnergyCheck -- Ready --> Transition
+
+Transition --> subgraphEngage
+
+subgraphEngage[subgraphEngage]
+    InvitePlay[InvitePlay]
+    ObserveResponse{ObserveResponse}
+    AdjustApproach[AdjustApproach]
+    StartGame[[StartGame]]
+    MonitorBehavior[MonitorBehavior]
+end
+
+Transition --> InvitePlay
+InvitePlay --> ObserveResponse
+ObserveResponse -- No --> AdjustApproach
+AdjustApproach --> InvitePlay
+ObserveResponse -- Yes --> StartGame
+StartGame --> MonitorBehavior
+
+MonitorBehavior --> OverstimulatedCheck
+OverstimulatedCheck{OverstimulatedCheck}
+
+OverstimulatedCheck -- Yes --> CalmDown
+OverstimulatedCheck -- No --> ContinueGame
+
+subgraph Play Management
+    ContinueGame[ContinueGame]
+    RewardPet[/RewardPet/]
+    CalmDown[CalmDown]
+    HydrationBreak[[HydrationBreak]]
+end
+
+ContinueGame --> RewardPet
+RewardPet --> MonitorBehavior
+CalmDown --> HydrationBreak
+HydrationBreak --> EndDecision
+
+EndDecision{EndDecision}
+EndDecision -- Resume --> ContinueGame
+EndDecision -- Finish --> CoolDown
+
+CoolDown[CoolDown]
+CoolDown --> StoreToys
+StoreToys[StoreToys]
+StoreToys --> UpdateLog
+UpdateLog[/UpdateLog/]
+UpdateLog --> PetProfile
+PetProfile --> End

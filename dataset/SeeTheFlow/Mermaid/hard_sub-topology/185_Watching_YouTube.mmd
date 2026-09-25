@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([Abort])
+CDN[(CDN)]
+UserDB[(UserDB)]
+VideoDB[(VideoDB)]
+AdDB[(AdDB)]
+
+Start --> A1
+A20 --> End
+A18 -- Exit platform --> End
+A5 -- System error --> Abort
+
+%% Authentication and Initialization
+subgraph Authentication and Setup
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[[A6]]
+A7[A7]
+A8[A8]
+A9[(A9)]
+end
+
+A1 --> A3
+A3 -- Yes --> A6
+A3 -- No --> A2
+A2 --> A4
+A4 -- Success --> A6
+A4 -- Failure --> A5
+A6 --> A7
+A7 --> A9
+A3 -- Skip login --> A8
+A8 --> A7
+A4 --> UserDB
+
+%% Browsing and Discovery
+subgraph Browsing and Discovery
+B1[B1]
+B2{B2}
+B3[/B3/]
+B4[B4]
+B5[[B5]]
+B6[(B6)]
+B7[B7]
+B8{B8}
+B9[B9]
+B10[B10]
+B11[B11]
+end
+
+A7 --> B1
+B1 --> B2
+B2 -- Yes --> B3
+B2 -- No --> B10
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B5 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 --> B7
+B10 --> B11
+
+%% Video Playback and Interaction
+subgraph Video Playback and Interaction
+C1[[C1]]
+C2[(C2)]
+C3[C3]
+C4[/C4/]
+C5{C5}
+C6[[C6]]
+C7[C7]
+C8{C8}
+C9[C9]
+C10[C10]
+C11[C11]
+C12[C12]
+C13[C13]
+C14[[C14]]
+C15[C15]
+C16[C16]
+C17{C17}
+C18[C18]
+C19{C19}
+C20[C20]
+end
+
+B11 --> C1
+C1 --> CDN
+C1 --> C2
+C1 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> C7
+C6 --> AdDB
+C6 --> C7
+C7 --> C8
+C8 -- Pause/Resume --> C9
+C8 -- Adjust settings --> C10
+C8 -- Captions --> C11
+C8 -- Reaction --> C12
+C8 -- Comment --> C13
+C13 --> C14
+C8 -- Share --> C15
+C8 -- Save --> C16
+C7 --> C17
+C17 -- Yes --> C19
+C17 -- No --> C8
+C19 -- Enabled --> C18
+C19 -- Disabled --> C20
+C18 --> C1
+C20 --> A7
+
+C12 --> UserDB
+C14 --> UserDB
+C16 --> UserDB

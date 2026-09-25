@@ -1,0 +1,72 @@
+{
+  "index": 80,
+  "context": "Job interview",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Application])\nB[/Submit application form/]\nC[(Applicant Tracking System)]\nD[HR reviews resume]\nE{Meets basic qualifications?}\nF[/Send rejection email/]\nG([End])\nH[Schedule interview]\nI[[Conduct interview panel]]\nJ[/Collect interview feedback/]\nK[(Candidate Database)]\nL{Candidate suitable?}\nM[Perform background check]\nN{Background clear?}\nO[Prepare offer package]\nP[/Send offer letter/]\nQ{Offer accepted?}\nR[Notify hiring manager]\nS([Onboard new hire])\nT([ ])\n\nA -- Application received --> B\nB --> C\nC --> D\nD -- Screening complete --> E\nE -- No --> F\nF --> G\nE -- Yes --> H\nH -- Interview date confirmed --> I\nI --> J\nJ --> K\nK --> L\nL -- No --> F\nL -- Yes --> M\nM --> N\nN -- No --> F\nN -- Yes --> O\nO --> P\nP --> Q\nQ -- No --> R\nR --> T\nQ -- Yes --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Interview Process Begins])\nApplicationDB[(Applicant Tracking System)]\nTalentPool[(Talent Pool Database)]\nEndSuccess([Candidate Hired])\nEndReject([Process Closed])\nEmptyNode([ ])\n\nStart --> ApplicationDB\nApplicationDB -- Application selected --> HRScreen\nApplicationDB -- Not shortlisted --> EndReject\n\nsubgraph Preparation Phase\nHRScreen[Conduct initial HR screening call]\nEligibility{Meets basic qualifications?}\nScheduleInterview[/Send interview invitation email/]\nPanelAssign[[Assign interview panel]]\nCalendarSync[Coordinate schedules with stakeholders]\nHRScreen --> Eligibility\nEligibility -- Yes --> ScheduleInterview\nEligibility -- No --> EndReject\nScheduleInterview --> PanelAssign\nPanelAssign --> CalendarSync\nend\n\nCalendarSync --> InterviewStart\n\nsubgraph Interview Phase\nInterviewStart([Interview session starts])\nIntroStep[Welcome candidate and set agenda]\nBehavioralQuestions[Assess behavioral competencies]\nTechnicalAssessment[[Run technical evaluation]]\nCandidateQuestions[/Capture candidate questions/]\nEvaluationForm[/Complete evaluation form/]\nInterviewStart --> IntroStep\nIntroStep --> BehavioralQuestions\nBehavioralQuestions --> TechnicalAssessment\nTechnicalAssessment --> CandidateQuestions\nCandidateQuestions --> EvaluationForm\nend\n\nEvaluationForm --> HiringDecision\n\nsubgraph Decision Phase\nHiringDecision{Is candidate suitable?}\nReferenceCheck[[Conduct reference check]]\nOfferApproval{Compensation approved?}\nPrepareOffer[/Draft offer letter/]\nSendOffer[/Send formal offer to candidate/]\nHiringDecision -- Yes --> ReferenceCheck\nHiringDecision -- No --> TalentPool\nReferenceCheck -- Positive --> OfferApproval\nReferenceCheck -- Negative --> EndReject\nOfferApproval -- Approved --> PrepareOffer\nOfferApproval -- Rejected --> EndReject\nPrepareOffer --> SendOffer\nend\n\nSendOffer --> OfferResponse{Offer accepted?}\nOfferResponse -- Yes --> EndSuccess\nOfferResponse -- No --> TalentPool\nTalentPool --> EmptyNode\nEmptyNode --> EndReject",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Interview Process])\n    B[Identify hiring need and role requirements]\n    C[/Receive job application/]\n    D[(Applicant Tracking System)]\n    E[Screen resume against job criteria]\n    F{Meets minimum qualifications?}\n    G[Send rejection email]\n    H([ ])\n    I[Schedule initial interview]\n    J[/Send interview invitation/]\n    K{Candidate confirms availability?}\n    L[Reschedule interview]\n    M[[Conduct HR screening interview]]\n    N{Pass HR screening?}\n    O[Arrange technical interview]\n    P[[Conduct technical assessment]]\n    Q[/Collect interviewer feedback/]\n    R[(Feedback Database)]\n    S{Technical requirements met?}\n    T[Organize final interview with manager]\n    U[[Conduct final interview]]\n    V{Manager approves candidate?}\n    W[Perform reference check]\n    X{References satisfactory?}\n    Y[Prepare job offer]\n    Z[/Send offer letter/]\n    AA{Candidate accepts offer?}\n    AB[Initiate onboarding process]\n    AC([End Process])\n    AD[Archive candidate profile]\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> H\n    F -- Yes --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    L --> J\n    K -- Yes --> M\n    M --> N\n    N -- Fail --> G\n    N -- Pass --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- No --> G\n    S -- Yes --> T\n    T --> U\n    U --> V\n    V -- No --> G\n    V -- Yes --> W\n    W --> X\n    X -- No --> G\n    X -- Yes --> Y\n    Y --> Z\n    Z --> AA\n    AA -- No --> AD\n    AD --> AC\n    AA -- Yes --> AB\n    AB --> AC",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Job Opening Identified])\nEnd([Position Filled])\nEmptyEnd([ ])\n\nTrigger[/Hiring request submitted by department/]\nHRDB[(Applicant Tracking System Database)]\n\nStart --> Trigger\nTrigger --> HRDB\nHRDB --> ReviewNeed{Is hiring approved?}\nReviewNeed -- No --> EmptyEnd\nReviewNeed -- Yes --> DefineRole\n\nsubgraph Preparation Phase\n    DefineRole[Define job requirements and expectations]\n    CreateJD[Draft job description]\n    ApproveJD{Is job description approved?}\n    PostJob[/Publish job posting on platforms/]\n    ReceiveApps[/Collect applications from candidates/]\n    ScreenResumes[Screen resumes against criteria]\n    Qualified{Meets minimum qualifications?}\n    Shortlist[Create shortlist of candidates]\nend\n\nDefineRole --> CreateJD\nCreateJD --> ApproveJD\nApproveJD -- Revise --> CreateJD\nApproveJD -- Approved --> PostJob\nPostJob --> ReceiveApps\nReceiveApps --> ScreenResumes\nScreenResumes --> Qualified\nQualified -- No --> RejectNotice\nQualified -- Yes --> Shortlist\n\nRejectNotice[Send rejection email]\nRejectNotice --> HRDB\n\nsubgraph Interview Phase\n    ScheduleInterview[Arrange interview schedule]\n    ConfirmAvailability{Candidate confirms availability?}\n    ConductInterview[[Panel Interview Session]]\n    AssessSkills[Evaluate technical and soft skills]\n    CulturalFit{Is there cultural alignment?}\n    SecondRound{Is second interview required?}\n    ConductSecond[[Technical or Managerial Interview]]\n    FinalEvaluation[Consolidate interviewer feedback]\nend\n\nShortlist --> ScheduleInterview\nScheduleInterview --> ConfirmAvailability\nConfirmAvailability -- No --> Reschedule[Propose new time slot]\nReschedule --> ConfirmAvailability\nConfirmAvailability -- Yes --> ConductInterview\nConductInterview --> AssessSkills\nAssessSkills --> CulturalFit\nCulturalFit -- No --> RejectAfterInterview[Notify candidate of rejection]\nCulturalFit -- Yes --> SecondRound\nSecondRound -- Yes --> ConductSecond\nSecondRound -- No --> FinalEvaluation\nConductSecond --> FinalEvaluation\n\nsubgraph Decision and Offer Phase\n    HiringDecision{Select this candidate?}\n    ReferenceCheck[/Conduct reference checks/]\n    ReferencesOK{Are references satisfactory?}\n    PrepareOffer[Prepare compensation package]\n    SendOffer[/Send formal offer letter/]\n    OfferAccepted{Offer accepted?}\n    NegotiateTerms[Discuss and adjust offer terms]\n    Onboard[[Initiate onboarding process]]\nend\n\nFinalEvaluation --> HiringDecision\nHiringDecision -- No --> RejectAfterInterview\nHiringDecision -- Yes --> ReferenceCheck\nReferenceCheck --> ReferencesOK\nReferencesOK -- No --> HiringDecision\nReferencesOK -- Yes --> PrepareOffer\nPrepareOffer --> SendOffer\nSendOffer --> OfferAccepted\nOfferAccepted -- No --> NegotiateTerms\nNegotiateTerms --> OfferAccepted\nOfferAccepted -- Yes --> Onboard\nOnboard --> HRDB\nOnboard --> End\nRejectAfterInterview --> HRDB",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Interview Process])\n    B[Identify hiring need and role objectives]\n    C[/Receive job requisition form/]\n    D{Is budget approved?}\n    E[Request budget approval from finance]\n    F([ ])\n    G[Create job description document]\n    H[/Publish job posting on channels/]\n    I[(Applicant Tracking System)]\n    J[Collect applications from candidates]\n    K{Meets minimum qualifications?}\n    L[Send rejection email]\n    M([ ])\n    N[Screen resumes shortlist]\n    O[/Schedule phone screening/]\n    P[Conduct phone interview]\n    Q{Phone interview successful?}\n    R[Update ATS status]\n    S[Invite to onsite interview]\n    T[[Prepare interview panel]]\n    U[Design structured interview questions]\n    V[/Send interview confirmation email/]\n    W[Candidate attends interview session]\n    X{Candidate arrived on time?}\n    Y[Reschedule interview]\n    Z[Conduct behavioral interview]\n    AA[Conduct technical assessment]\n    AB[/Collect interviewer feedback forms/]\n    AC[(Feedback Database)]\n    AD{Is candidate suitable?}\n    AE[Discuss concerns in hiring meeting]\n    AF{Consensus reached?}\n    AG[Select final candidate]\n    AH[/Prepare offer letter/]\n    AI{Offer accepted?}\n    AJ[Initiate background check]\n    AK[(HR Records System)]\n    AL{Background check clear?}\n    AM[Notify candidate of rejection]\n    AN[Finalize employment contract]\n    AO([End Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F --> D\n    D -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    L --> M\n    M --> J\n    K -- Yes --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> R\n    R --> M\n    Q -- Yes --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -- No --> Y\n    Y --> V\n    X -- Yes --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD -- No --> AE\n    AE --> AF\n    AF -- No --> M\n    AF -- Yes --> AG\n    AD -- Yes --> AG\n    AG --> AH\n    AH --> AI\n    AI -- No --> AM\n    AM --> AO\n    AI -- Yes --> AJ\n    AJ --> AK\n    AK --> AL\n    AL -- No --> AM\n    AL -- Yes --> AN\n    AN --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 48,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start])\nEndHired([Offer Accepted and Onboarded])\nEndRejected([Application Closed])\nEndWithdrawn([Candidate Withdraws])\nTalentPool[(Talent Pool Database)]\nHRSystem[(HR Information System)]\nBackgroundService[[Background Check Service]]\n\nStart --> JobBoard\nJobBoard[/Job posting published online/]\nJobBoard --> ApplicationReceived\nApplicationReceived[/Application submitted by candidate/]\nApplicationReceived --> HRSystem\n\nsubgraph Application_Preparation [Application Preparation Phase]\n\nA1[Review job requirements]\nA2[Screen resume for qualifications]\nA3{Meets minimum criteria?}\nA4[Send rejection email]\nA5[Shortlist candidate]\nA6[/Send interview invitation/]\nA7{Candidate confirms availability?}\nA8[Schedule interview slot]\nA9[[Prepare interview panel]]\nA10[Create interview evaluation form]\nA11([ ])\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA3 -- Yes --> A5\nA5 --> A6\nA6 --> A7\nA7 -- No response --> A4\nA7 -- Confirmed --> A8\nA8 --> A9\nA9 --> A10\nA10 --> A11\n\nend\n\nApplicationReceived --> A1\n\nA4 --> EndRejected\nA4 -- Archive profile --> TalentPool\n\nsubgraph Interview_Process [Interview Process Phase]\n\nB1([Candidate arrives])\nB2[Conduct introductions]\nB3[Explain role and expectations clearly]\nB4[Ask behavioral questions]\nB5[Assess technical competencies]\nB6[/Record interviewer notes/]\nB7{Need technical test?}\nB8[[Administer technical assessment]]\nB9[Evaluate test results]\nB10{Performance satisfactory?}\nB11[Discuss culture fit]\nB12[Allow candidate questions]\nB13([ ])\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 -- Yes --> B8\nB7 -- No --> B11\nB8 --> B9\nB9 --> B10\nB10 -- Fail --> EndRejected\nB10 -- Pass --> B11\nB11 --> B12\nB12 --> B13\n\nend\n\nA11 --> B1\n\nsubgraph Post_Interview_Evaluation [Post Interview Evaluation Phase]\n\nC1[Collect panel feedback]\nC2[[Aggregate evaluation scores]]\nC3{Consensus to proceed?}\nC4[Notify rejection respectfully]\nC5[Conduct reference checks]\nC6{References positive?}\nC7[Prepare job offer]\nC8[/Send offer letter/]\nC9{Candidate accepts offer?}\nC10[Initiate onboarding process]\nC11([ ])\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC3 -- Yes --> C5\nC5 --> C6\nC6 -- No --> C4\nC6 -- Yes --> C7\nC7 --> C8\nC8 --> C9\nC9 -- Decline --> TalentPool\nC9 -- Accept --> C10\nC10 --> C11\n\nend\n\nB13 --> C1\n\nC4 --> EndRejected\nC8 --> BackgroundService\nBackgroundService -- Cleared --> C9\nBackgroundService -- Issue found --> EndRejected\nC10 --> HRSystem\nC11 --> EndHired\nB1 -- Candidate withdraws --> EndWithdrawn",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 52,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,51 @@
+flowchart TD
+    A([Start Move Planning])
+    B[/Collect inventory and moving requirements/]
+    C[Create itemized inventory list]
+    D[(Inventory Database)]
+    E{Are special handling items present?}
+    F[Identify fragile or oversized items]
+    G[Proceed with standard items]
+    H[[Obtain moving quotes]]
+    I[/Receive estimates from movers/]
+    J{Select professional movers?}
+    K[Schedule moving date]
+    L[Arrange truck rental]
+    M[Gather packing materials]
+    N[[Pack belongings securely]]
+    O{Is everything packed and labeled?}
+    P[Disassemble large furniture]
+    Q[Load items onto truck]
+    R[/Transport items to new location/]
+    S{Any damage during transit?}
+    T[File damage report]
+    U[Unload and place furniture]
+    V([ ])
+    W([Move Completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> G
+    F --> H
+    G --> H
+    H --> I
+    I --> J
+    J -- Yes --> K
+    J -- No --> L
+    K --> M
+    L --> M
+    M --> N
+    N --> O
+    O -- No --> N
+    O -- Yes --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- Yes --> T
+    S -- No --> U
+    T --> U
+    U --> V
+    V --> W

@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start Cleaning Routine])
+End([Cleaning Complete])
+Transition([ ])
+SuppliesDB[(Cleaning Supplies Inventory)]
+
+Start --> Plan
+Start -- Check availability --> SuppliesDB
+SuppliesDB -- In stock --> Gather
+SuppliesDB -- Low stock --> Restock
+Restock[/Purchase or restock supplies/] --> Gather
+
+Plan[Assess the entire house condition]
+Plan -->|Create checklist| Checklist[/Room cleaning checklist/]
+Checklist --> Gather[Collect tools and materials]
+
+Gather --> Transition
+Transition --> DeclutterStart
+
+subgraph Preparation Phase
+DeclutterStart[Remove visible clutter from all rooms]
+SortItems{Are there items to discard?}
+Trash[/Dispose of trash properly/]
+Organize[Return misplaced items to storage]
+DeclutterStart --> SortItems
+SortItems -- Yes --> Trash
+SortItems -- No --> Organize
+Trash --> Organize
+Organize --> PrepComplete[[Preparation complete]]
+end
+
+PrepComplete --> RoomClean
+
+subgraph Room Cleaning Phase
+RoomClean[Clean each room systematically]
+Dust[Wipe and dust all surfaces]
+Vacuum[Vacuum carpets and rugs]
+Mop[Mop hard floors thoroughly]
+Sanitize[/Disinfect high touch areas/]
+Inspect{Is the room clean?}
+Reclean[Repeat cleaning where necessary]
+
+RoomClean --> Dust
+Dust --> Vacuum
+Vacuum --> Mop
+Mop --> Sanitize
+Sanitize --> Inspect
+Inspect -- No --> Reclean
+Reclean --> Dust
+Inspect -- Yes --> RoomDone[[Room finalized]]
+end
+
+RoomDone --> WasteCheck
+
+subgraph Finishing Phase
+WasteCheck{Is waste bin full?}
+EmptyBin[Empty household trash bins]
+AirOut[Open windows for ventilation]
+FinalReview[Conduct final walkthrough inspection]
+
+WasteCheck -- Yes --> EmptyBin
+WasteCheck -- No --> AirOut
+EmptyBin --> AirOut
+AirOut --> FinalReview
+FinalReview -->|All tasks done| FinishTransition([ ])
+end
+
+FinishTransition --> End

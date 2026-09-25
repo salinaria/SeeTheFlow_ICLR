@@ -1,0 +1,71 @@
+graph BT
+    N0([start])
+    N1{Marketing Campaign}
+    N2(Post_Production Audio Mixing)
+    N3(Casting Call)
+    N4[/Talent Management/]
+    N5{Awards Ceremony Production}
+    N6{Music Composition}
+    N7([end])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Footage Review
+        nest0_0{Press Junket}
+        nest0_1[(Animation Production)]
+        nest0_2(Premiere Event)
+    end
+    N0 -.-> N1
+    N1 -.-> |no| N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
+    N6 -.-> N7
+    nest0_0 -.-> |no| nest0_1
+    nest0_1 -.-> nest0_2
+    N5 -.-> |yes| nest0_0
+    nest0_2 -.-> |yes| N3
+    N2 --> S0
+    S0 -.-> |yes| N5
+    S0 -.-> N4
+    S0 -.-> N7
+    N1 -.-> S1
+    S1 -.-> N3
+    S1 -.-> N5
+    N1 -.-> M0
+    N0 --> M0
+    M0 --> N3
+    N1 -.-> M1
+    N0 -.-> |yes| M1
+    M1 --> N3
+    style S0 fill:#FCFCE7,stroke:#DCE775
+    style S1 fill:#ECF0FD,stroke:#B8C0F5
+    style M0 fill:#FCFCE7,stroke:#DCE775
+    style M1 fill:#ECF0FD,stroke:#B8C0F5
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#B8C0F5,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#B8C0F5,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#B8C0F5,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#B8C0F5,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#B8C0F5,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#8C9EFF,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#8C9EFF,stroke-width:2px,fill:none;

@@ -1,0 +1,85 @@
+flowchart TD
+S([S])
+ProfileCheck[ProfileCheck]
+NewUser{NewUser}
+CollectProfile[/CollectProfile/]
+SaveProfile[SaveProfile]
+UserDB[(UserDB)]
+LoadProfile[LoadProfile]
+GoalInput[/GoalInput/]
+AnalyzeGoal[[AnalyzeGoal]]
+GoalClear{GoalClear}
+ClarifyPrompt[ClarifyPrompt]
+DiagnosticTest[DiagnosticTest]
+AnalyzeResults[[AnalyzeResults]]
+LevelDecision{LevelDecision}
+BeginnerPath[BeginnerPath]
+IntermediatePath[IntermediatePath]
+AdvancedPath[AdvancedPath]
+GeneratePlan[[GeneratePlan]]
+PlanDB[(PlanDB)]
+PresentPlan[/PresentPlan/]
+AcceptPlan{AcceptPlan}
+RefinePlan[RefinePlan]
+ScheduleSession[ScheduleSession]
+LearningLoop([LearningLoop])
+DeliverLesson[DeliverLesson]
+ContentRepo[(ContentRepo)]
+PracticeTask[PracticeTask]
+CaptureResponse[/CaptureResponse/]
+EvaluateResponse[[EvaluateResponse]]
+FeedbackGood{FeedbackGood}
+ProvideFeedback[ProvideFeedback]
+AdaptiveHint[AdaptiveHint]
+UpdateProgress[UpdateProgress]
+ProgressDB[(ProgressDB)]
+MasteryCheck{MasteryCheck}
+NextModule{NextModule}
+RecommendReview[RecommendReview]
+E([E])
+
+S --> ProfileCheck
+ProfileCheck --> NewUser
+NewUser -- Yes --> CollectProfile
+CollectProfile --> SaveProfile
+SaveProfile --> UserDB
+UserDB --> LoadProfile
+NewUser -- No --> LoadProfile
+LoadProfile --> GoalInput
+GoalInput --> AnalyzeGoal
+AnalyzeGoal --> GoalClear
+GoalClear -- No --> ClarifyPrompt
+ClarifyPrompt --> GoalInput
+GoalClear -- Yes --> DiagnosticTest
+DiagnosticTest --> AnalyzeResults
+AnalyzeResults --> LevelDecision
+LevelDecision -- Beginner --> BeginnerPath
+LevelDecision -- Intermediate --> IntermediatePath
+LevelDecision -- Advanced --> AdvancedPath
+BeginnerPath --> GeneratePlan
+IntermediatePath --> GeneratePlan
+AdvancedPath --> GeneratePlan
+GeneratePlan --> PlanDB
+PlanDB --> PresentPlan
+PresentPlan --> AcceptPlan
+AcceptPlan -- No --> RefinePlan
+RefinePlan --> GeneratePlan
+AcceptPlan -- Yes --> ScheduleSession
+ScheduleSession --> LearningLoop
+LearningLoop --> DeliverLesson
+DeliverLesson --> ContentRepo
+DeliverLesson --> PracticeTask
+PracticeTask --> CaptureResponse
+CaptureResponse --> EvaluateResponse
+EvaluateResponse --> FeedbackGood
+FeedbackGood -- Yes --> ProvideFeedback
+FeedbackGood -- No --> AdaptiveHint
+AdaptiveHint --> ProvideFeedback
+ProvideFeedback --> UpdateProgress
+UpdateProgress --> ProgressDB
+ProgressDB --> MasteryCheck
+MasteryCheck -- No --> RecommendReview
+RecommendReview --> LearningLoop
+MasteryCheck -- Yes --> NextModule
+NextModule -- Yes --> DeliverLesson
+NextModule -- No --> E

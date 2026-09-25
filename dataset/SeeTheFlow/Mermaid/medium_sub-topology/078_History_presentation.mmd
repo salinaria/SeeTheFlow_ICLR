@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+HistoryDB[(HistoryDB)]
+ArchiveDB[(ArchiveDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> IntakeForm
+Start -- Invalid request --> Abort
+
+subgraph Preparation Phase
+    IntakeForm[/IntakeForm/]
+    DefineAudience[DefineAudience]
+    ScopeDecision{ScopeDecision}
+    RefineScope[RefineScope]
+    ApproveScope[[ApproveScope]]
+    ResearchPlan[ResearchPlan]
+    ResourceCheck{ResourceCheck}
+    RequestResources[/RequestResources/]
+    ConfirmResources[ConfirmResources]
+end
+
+IntakeForm --> DefineAudience
+DefineAudience --> ScopeDecision
+ScopeDecision -- No --> RefineScope
+RefineScope --> ScopeDecision
+ScopeDecision -- Yes --> ApproveScope
+ApproveScope --> ResearchPlan
+ResearchPlan --> ResourceCheck
+ResourceCheck -- No --> RequestResources
+RequestResources --> ConfirmResources
+ConfirmResources --> ResourceCheck
+ResourceCheck -- Yes --> DataCollection
+
+subgraph Research and Content Development
+    DataCollection[DataCollection]
+    SourceReview{SourceReview}
+    ValidateSources[[ValidateSources]]
+    DiscardSources[DiscardSources]
+    DraftNarrative[DraftNarrative]
+    CreateTimeline[CreateTimeline]
+    InsertMedia[/InsertMedia/]
+    CiteReferences[CiteReferences]
+end
+
+ResearchPlan --> DataCollection
+DataCollection --> HistoryDB
+HistoryDB --> SourceReview
+SourceReview -- No --> DiscardSources
+DiscardSources --> DataCollection
+SourceReview -- Yes --> ValidateSources
+ValidateSources --> DraftNarrative
+DraftNarrative --> CreateTimeline
+CreateTimeline --> InsertMedia
+InsertMedia --> ArchiveDB
+ArchiveDB --> CiteReferences
+
+subgraph Design and Delivery
+    SlideDesign[SlideDesign]
+    VisualCheck{VisualCheck}
+    ReviseDesign[ReviseDesign]
+    Rehearse[[Rehearse]]
+    TimeCheck{TimeCheck}
+    AdjustContent[AdjustContent]
+    Deliver[Deliver]
+    CollectFeedback[/CollectFeedback/]
+    EvaluateFeedback[EvaluateFeedback]
+end
+
+CiteReferences --> SlideDesign
+SlideDesign --> VisualCheck
+VisualCheck -- No --> ReviseDesign
+ReviseDesign --> VisualCheck
+VisualCheck -- Yes --> Rehearse
+Rehearse --> TimeCheck
+TimeCheck -- No --> AdjustContent
+AdjustContent --> Rehearse
+TimeCheck -- Yes --> Deliver
+Deliver --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB --> EvaluateFeedback
+EvaluateFeedback -- Improvements identified --> SlideDesign
+EvaluateFeedback -- Approved --> End
+Deliver -- Session cancelled --> Abort

@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+PolicyDB[(PolicyDB)]
+InventoryDB[(InventoryDB)]
+PaymentGateway[(PaymentGateway)]
+FraudSystem[(FraudSystem)]
+
+Start --> Greet
+Start --> TicketIssue
+
+Greet[Greet]
+TicketIssue[/TicketIssue/]
+
+subgraph Intake_and_Verification [Intake_and_Verification]
+    ReceiptCheck{ReceiptCheck}
+    LookupOrder[LookupOrder]
+    OrderFound{OrderFound}
+    CheckWindow{CheckWindow}
+    VerifyIdentity[/VerifyIdentity/]
+    IdentityValid{IdentityValid}
+end
+
+subgraph Product_Assessment [Product_Assessment]
+    InspectItem[InspectItem]
+    ConditionOK{ConditionOK}
+    CheckTags{CheckTags}
+    EligibleReason{EligibleReason}
+    CapturePhotos[[CapturePhotos]]
+end
+
+subgraph Refund_Processing [Refund_Processing]
+    SelectResolution{SelectResolution}
+    CalculateAmount[CalculateAmount]
+    RestockingFee{RestockingFee}
+    UpdateInventory[[UpdateInventory]]
+    ProcessRefund[[ProcessRefund]]
+    RefundMethod{RefundMethod}
+    IssueStoreCredit[IssueStoreCredit]
+    PrintReceipt[/PrintReceipt/]
+end
+
+Greet --> ReceiptCheck
+TicketIssue --> ReceiptCheck
+
+ReceiptCheck -- Yes --> LookupOrder
+ReceiptCheck -- No --> VerifyIdentity
+
+LookupOrder --> OrderFound
+OrderFound -- Yes --> CheckWindow
+OrderFound -- No --> Abort
+
+VerifyIdentity --> IdentityValid
+IdentityValid -- Valid --> LookupOrder
+IdentityValid -- Invalid --> Abort
+
+CheckWindow -- Within policy --> InspectItem
+CheckWindow -- Expired --> Abort
+CheckWindow --> PolicyDB
+
+InspectItem --> ConditionOK
+ConditionOK -- Acceptable --> CheckTags
+ConditionOK -- Damaged --> EligibleReason
+
+CheckTags -- Complete --> EligibleReason
+CheckTags -- Missing --> RestockingFee
+
+EligibleReason -- Approved --> CapturePhotos
+EligibleReason -- Rejected --> Abort
+
+CapturePhotos --> SelectResolution
+CapturePhotos --> FraudSystem
+
+SelectResolution -- Refund --> CalculateAmount
+SelectResolution -- Exchange --> UpdateInventory
+
+CalculateAmount --> RestockingFee
+RestockingFee -- Apply fee --> ProcessRefund
+RestockingFee -- No fee --> ProcessRefund
+
+ProcessRefund --> RefundMethod
+RefundMethod -- Yes --> PaymentGateway
+RefundMethod -- No --> IssueStoreCredit
+
+PaymentGateway -- Success --> UpdateInventory
+PaymentGateway -- Failure --> Abort
+
+IssueStoreCredit --> UpdateInventory
+UpdateInventory --> InventoryDB
+UpdateInventory --> PrintReceipt
+
+PrintReceipt --> End
+Abort --> End

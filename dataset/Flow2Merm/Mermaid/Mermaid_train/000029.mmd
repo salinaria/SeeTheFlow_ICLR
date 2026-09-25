@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B["Create an empty dictionary called 'd'"]
+    B --> C["Iterate over each key-value pair in the object's '__dict__' attribute"]
+    C --> D{"Check if the value 'v' is not callable"}
+    D -->|Yes| E["Assign the value 'v' to the corresponding key 'k' in the dictionary 'd'"]
+    E --> F{"Are there more key-value pairs?"}
+    F -->|Yes| C
+    F -->|No| G[/"Return the dictionary 'd'"/]
+    D -->|No| F
+    G --> H(["End"])

@@ -1,0 +1,95 @@
+flowchart TD
+
+A([Interview Process Starts])
+B([ ])
+C[Applicant arrives at immigration office]
+D[/Present passport and interview notice/]
+E[Check-in at reception desk]
+F{Is appointment confirmed?}
+G[Direct applicant to waiting area]
+H[Reschedule interview]
+I[(Appointment Database)]
+J[Retrieve appointment record]
+K{Record found?}
+L[Notify applicant of missing record]
+M[Security screening procedure]
+N{Security clearance passed?}
+O[Escort applicant to interview room]
+P[Terminate visit and issue instructions]
+Q[[Biometric Verification]]
+R[/Capture fingerprints and photo/]
+S{Biometrics match records?}
+T[Flag identity discrepancy]
+U[(Case Management System)]
+V[Open applicant case file]
+W[Review submitted application forms]
+X{Documents complete?}
+Y[Request missing documents]
+Z[/Collect additional evidence/]
+AA[Assess eligibility criteria]
+AB{Meets eligibility requirements?}
+AC[Conduct detailed background questions]
+AD[/Record responses in system/]
+AE{Inconsistencies detected?}
+AF[Initiate fraud investigation referral]
+AG[[Supervisor Review]]
+AH{Supervisor approval granted?}
+AI[Prepare approval recommendation]
+AJ[Prepare refusal recommendation]
+AK[(Decision Archive)]
+AL[/Generate decision letter/]
+AM[Explain next steps to applicant]
+AN{Applicant has questions?}
+AO[Provide clarification]
+AP[Close interview session]
+AQ([Interview Process Ends])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- Yes --> I
+F -- No --> H
+I --> J
+J --> K
+K -- Yes --> G
+K -- No --> L
+L -- Escalate --> H
+G --> M
+M --> N
+N -- Passed --> O
+N -- Failed --> P
+O --> Q
+Q --> R
+R --> S
+S -- Match --> U
+S -- No Match --> T
+T -- Review Required --> AG
+U --> V
+V --> W
+W --> X
+X -- Complete --> AA
+X -- Incomplete --> Y
+Y --> Z
+Z -- Submitted --> AA
+AA --> AB
+AB -- Eligible --> AC
+AB -- Not Eligible --> AJ
+AC --> AD
+AD --> AE
+AE -- Yes --> AF
+AE -- No --> AG
+AF --> AG
+AG --> AH
+AH -- Approved --> AI
+AH -- Rejected --> AJ
+AI --> AK
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- No --> AP
+AO --> AP
+AP --> AQ

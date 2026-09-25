@@ -1,0 +1,179 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+
+UserProfileDB[(UserProfileDB)]
+GameLibraryDB[(GameLibraryDB)]
+CloudSavesDB[(CloudSavesDB)]
+
+Start --> A1
+A35 --> End
+End --> ExitEmpty
+
+subgraph Preparation Phase
+A1[A1]
+A2[A2]
+A3{A3}
+A4[A4]
+A5[A5]
+A6{A6}
+A7[A7]
+A8[A8]
+A9[A9]
+A10{A10}
+A11[A11]
+A12[A12]
+A13[[A13]]
+A14[/A14/]
+A15{A15}
+end
+
+subgraph System Configuration
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[(B5)]
+B6[B6]
+B7[B7]
+B8[B8]
+B9[B9]
+B10{B10}
+B11[B11]
+B12[[B12]]
+B13[/B13/]
+end
+
+subgraph Game Selection and Launch
+C1[C1]
+C2[C2]
+C3[(C3)]
+C4{C4}
+C5[/C5/]
+C6[C6]
+C7[[C7]]
+C8[C8]
+C9[/C9/]
+C10{C10}
+C11[(C11)]
+C12[C12]
+C13[C13]
+end
+
+subgraph Gameplay Experience
+D1[D1]
+D2[D2]
+D3{D3}
+D4[D4]
+D5[D5]
+D6[D6]
+D7[D7]
+D8[D8]
+D9{D9}
+D10[D10]
+D11[D11]
+D12[D12]
+D13[D13]
+D14{D14}
+D15[D15]
+D16[/D16/]
+D17{D17}
+D18[D18]
+D19[(D19)]
+D20[[D20]]
+end
+
+subgraph Session Closure
+E1[E1]
+E2[E2]
+E3[E3]
+E4[E4]
+E5[/E5/]
+end
+
+%% Connections with labels
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A6 -- Yes --> A8
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- Yes --> A11
+A10 -- No --> A12
+A11 --> A12
+A12 --> A13
+A13 --> A14
+A14 --> A15
+A15 -- No --> A4
+A15 -- Yes --> B1
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B2
+B3 -- Yes --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 --> B10
+B10 -- No --> B11
+B10 -- Yes --> B12
+B11 --> C1
+B12 --> B13
+B13 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C4 -- Yes --> C8
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- Yes --> C11
+C10 -- No --> C13
+C11 --> C12
+C12 --> D1
+C13 --> D1
+
+D1 --> D2
+D2 --> D3
+D3 -- Yes --> D5
+D3 -- No --> D4
+D4 --> D5
+D5 --> D6
+D6 --> D7
+D7 --> D8
+D8 --> D9
+D9 -- Yes --> D10
+D9 -- No --> D12
+D10 --> D11
+D11 --> D12
+D12 --> D13
+D13 --> D14
+D14 -- Yes --> D15
+D14 -- No --> D12
+D15 --> D16
+D16 --> D17
+D17 -- No --> D12
+D17 -- Yes --> D18
+D18 --> D19
+D19 --> D20
+D20 --> E1
+
+E1 --> E2
+E2 --> E3
+E3 --> E4
+E4 --> E5
+E5 --> A35[A35]

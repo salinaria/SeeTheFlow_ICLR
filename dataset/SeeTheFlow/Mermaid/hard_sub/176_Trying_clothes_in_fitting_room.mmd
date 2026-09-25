@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([Customer decides to try clothes])
+StoreDB[(Inventory Database)]
+End([Customer leaves fitting area])
+Void([ ])
+
+Start --> EnterStore
+EnterStore[Enter store and browse sections] --> SelectItems
+SelectItems[Pick garments from racks] --> CheckSizeTag
+CheckSizeTag{Correct size available?}
+CheckSizeTag -- No --> AskAssociate
+CheckSizeTag -- Yes --> ProceedToFitting
+
+AskAssociate[Request size assistance from staff] --> StaffCheckSystem
+StaffCheckSystem[[Check stock in system]] --> StoreDB
+StoreDB -- Stock info --> StaffProvideItem
+StaffProvideItem[Associate brings requested size] --> ProceedToFitting
+
+ProceedToFitting[Walk to fitting room area] --> WaitQueue
+WaitQueue{Fitting room available?}
+WaitQueue -- No --> StandInLine
+WaitQueue -- Yes --> AssignRoom
+
+StandInLine[Wait in queue] --> AssignRoom
+AssignRoom[Staff assigns fitting room] --> ReceiveTag
+ReceiveTag[/Receive item count tag/] --> EnterRoom
+
+subgraph Preparation_Phase [Preparation Inside Fitting Room]
+EnterRoom[Enter fitting room] --> CloseCurtain
+CloseCurtain[Close door or curtain for privacy] --> HangItems
+HangItems[Hang selected garments on hooks] --> Undress
+Undress[Remove current clothing as needed] --> TryFirstItem
+TryFirstItem[Put on first garment] --> MirrorCheck
+MirrorCheck[Look in mirror and assess fit] --> ComfortDecision
+ComfortDecision{Is the fit comfortable?}
+ComfortDecision -- No --> RemoveItem
+ComfortDecision -- Yes --> StyleDecision
+RemoveItem[Take off garment] --> TryNextItem
+TryNextItem[Try next garment] --> MirrorCheck
+StyleDecision{Does the style meet expectations?}
+StyleDecision -- No --> RemoveItem
+StyleDecision -- Yes --> CheckPriceTag
+CheckPriceTag[/Review price and tag details/] --> PurchaseDecision
+PurchaseDecision{Ready to purchase item?}
+end
+
+PurchaseDecision -- Yes --> KeepItem
+PurchaseDecision -- No --> ConsiderExchange
+
+KeepItem[Keep garment aside for purchase] --> TryAdditional
+ConsiderExchange{Try different size or color?}
+
+ConsiderExchange -- Yes --> RequestNewSize
+ConsiderExchange -- No --> ReturnToRack
+
+RequestNewSize[Open door slightly and request assistance] --> StaffRetrieve
+StaffRetrieve[[Retrieve alternate size or color]] --> StoreDB
+StoreDB -- Availability confirmed --> ReceiveNewItem
+ReceiveNewItem[Receive new garment] --> TryNextItem
+
+ReturnToRack[Place unwanted items back on hanger] --> TryAdditional
+
+TryAdditional{Any more items to try?}
+TryAdditional -- Yes --> TryNextItem
+TryAdditional -- No --> GetDressed
+
+subgraph Completion_Phase [Completion and Exit]
+GetDressed[Put original clothes back on] --> GatherItems
+GatherItems[Collect selected and rejected items] --> ExitRoom
+ExitRoom[Leave fitting room] --> ReturnTag
+ReturnTag[/Return item count tag/] --> FinalDecision
+FinalDecision{Proceed to checkout?}
+FinalDecision -- Yes --> GoToCheckout
+FinalDecision -- No --> LeaveItems
+GoToCheckout[Walk to cashier with chosen items] --> PaymentProcess
+PaymentProcess[[Process payment transaction]] --> End
+LeaveItems[Hand unwanted items to staff] --> End
+end
+
+End --> Void

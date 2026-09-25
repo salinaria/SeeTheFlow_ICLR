@@ -1,0 +1,42 @@
+flowchart TD
+    Start([Start])
+    DevCommit[DevCommit]
+    Repo[(Repo)]
+    PRCreate[PRCreate]
+    Notify[/Notify/]
+    AssignReviewers[AssignReviewers]
+    CheckScope{CheckScope}
+    ReviewCode[ReviewCode]
+    Standards{Standards}
+    StaticAnalysis[[StaticAnalysis]]
+    CI[(CI)]
+    Tests{Tests}
+    RequestChanges[RequestChanges]
+    ApprovePR[ApprovePR]
+    MergeBranch[MergeBranch]
+    UpdateDocs[/UpdateDocs/]
+    CloseTask[CloseTask]
+    End([End])
+    Empty([Empty])
+
+    Start --> DevCommit
+    DevCommit -- Push --> Repo
+    Repo --> PRCreate
+    PRCreate -- PR Created --> Notify
+    Notify --> AssignReviewers
+    AssignReviewers --> CheckScope
+    CheckScope -- No --> RequestChanges
+    CheckScope -- Yes --> ReviewCode
+    ReviewCode --> Standards
+    Standards -- No --> RequestChanges
+    Standards -- Yes --> StaticAnalysis
+    StaticAnalysis --> CI
+    CI --> Tests
+    Tests -- No --> RequestChanges
+    Tests -- Yes --> ApprovePR
+    RequestChanges -- Revisions Submitted --> DevCommit
+    ApprovePR --> MergeBranch
+    MergeBranch -- Merged --> UpdateDocs
+    UpdateDocs --> CloseTask
+    CloseTask --> End
+    End --> Empty

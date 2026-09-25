@@ -1,0 +1,68 @@
+flowchart TD
+
+A([Stadiums])
+B([ ])
+C[Open facility for the day]
+D[/Collect booking requests/]
+E[Customer Check-In]
+F{Is reservation valid?}
+G[Verify waiver compliance]
+H[/Capture payment details/]
+I{Payment approved?}
+J[Issue wristband]
+K[Provide rental skates]
+L{Own skates?}
+M[Inspect personal equipment]
+N{Equipment safe?}
+O[Sharpen Skates]
+P[[Ice Resurfacing Routine]]
+Q[Monitor ice conditions]
+R{Ice quality acceptable?}
+S[Adjust refrigeration settings]
+T[(Booking Database)]
+U[(Maintenance Logs)]
+V[Schedule staff shift]
+W[Safety briefing conducted]
+X{Incident reported?}
+Y[Administer first aid]
+Z[/Generate incident report/]
+AA[[Emergency Protocol]]
+AB[Clean facility areas]
+AC[Close daily operations]
+AD([ ])
+
+A --> B
+B --> C
+C --> V
+V --> W
+W --> D
+D -- Store data --> T
+D --> E
+E --> F
+F -- Yes --> G
+F -- No --> D
+G --> H
+H --> I
+I -- Approved --> J
+I -- Declined --> H
+J --> L
+L -- Yes --> M
+L -- No --> K
+M --> N
+N -- Safe --> O
+N -- Unsafe --> K
+K --> O
+O --> P
+P -- Log entry --> U
+P --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> X
+S --> Q
+X -- Yes --> AA
+X -- No --> AB
+AA --> Y
+Y --> Z
+Z -- Record --> U
+AB --> AC
+AC --> AD

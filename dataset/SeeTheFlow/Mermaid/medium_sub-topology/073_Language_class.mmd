@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+LMS[(LMS)]
+ContentDB[(ContentDB)]
+AttendanceDB[(AttendanceDB)]
+
+Start --> Transition
+Transition --> CheckSchedule
+CheckSchedule{CheckSchedule}
+CheckSchedule -- Yes --> PrepareRoom
+CheckSchedule -- No --> End
+
+PrepareRoom[PrepareRoom]
+PrepareRoom --> LoadMaterials
+LoadMaterials[/LoadMaterials/]
+LoadMaterials --> LMS
+LMS --> ContentDB
+ContentDB --> ReviewPlan
+ReviewPlan[ReviewPlan]
+
+subgraph Pre-Class Preparation
+TeacherArrival[TeacherArrival]
+SetupTech[SetupTech]
+PrintHandouts[PrintHandouts]
+AttendanceSheet[AttendanceSheet]
+TeacherArrival --> SetupTech
+SetupTech --> PrintHandouts
+PrintHandouts --> AttendanceSheet
+AttendanceSheet --> ReviewPlan
+end
+
+ReviewPlan --> WelcomeStudents
+WelcomeStudents[WelcomeStudents]
+WelcomeStudents --> TakeAttendance
+TakeAttendance[/TakeAttendance/]
+TakeAttendance --> AttendanceDB
+TakeAttendance --> IceBreaker
+
+subgraph Instruction Phase
+IceBreaker[IceBreaker]
+PresentTopic[PresentTopic]
+ExplainRules[ExplainRules]
+CheckUnderstanding{CheckUnderstanding}
+ProvideExamples[ProvideExamples]
+GuidedPractice[[GuidedPractice]]
+MonitorStudents[MonitorStudents]
+FeedbackLoop[FeedbackLoop]
+IceBreaker --> PresentTopic
+PresentTopic --> ExplainRules
+ExplainRules --> CheckUnderstanding
+CheckUnderstanding -- No --> ProvideExamples
+ProvideExamples --> ExplainRules
+CheckUnderstanding -- Yes --> GuidedPractice
+GuidedPractice --> MonitorStudents
+MonitorStudents --> FeedbackLoop
+FeedbackLoop --> GuidedPractice
+end
+
+GuidedPractice --> IndependentTask
+IndependentTask[IndependentTask]
+IndependentTask --> CollectResponses
+CollectResponses[/CollectResponses/]
+CollectResponses --> EvaluateWork
+EvaluateWork[[EvaluateWork]]
+EvaluateWork --> PerformanceCheck
+PerformanceCheck{PerformanceCheck}
+PerformanceCheck -- Yes --> Enrichment
+PerformanceCheck -- No --> RemedialSupport
+
+subgraph Support Activities
+Enrichment[Enrichment]
+RemedialSupport[RemedialSupport]
+PeerDiscussion[PeerDiscussion]
+ShortQuiz[ShortQuiz]
+Enrichment --> PeerDiscussion
+RemedialSupport --> PeerDiscussion
+PeerDiscussion --> ShortQuiz
+end
+
+ShortQuiz --> RecordResults
+RecordResults[/RecordResults/]
+RecordResults --> LMS
+LMS --> AttendanceDB
+
+RecordResults --> SummarizeLesson
+SummarizeLesson[SummarizeLesson]
+SummarizeLesson --> AssignHomework
+AssignHomework[/AssignHomework/]
+AssignHomework --> ContentDB
+AssignHomework --> CloseSession
+CloseSession[CloseSession]
+CloseSession --> End

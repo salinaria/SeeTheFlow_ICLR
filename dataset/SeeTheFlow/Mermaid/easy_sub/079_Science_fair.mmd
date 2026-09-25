@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Science Fair Announced])
+End([Event Closed])
+Archive[(Project Archive Database)]
+Feedback[/Collect feedback from participants/]
+
+Start --> PlanningKickoff
+
+subgraph Planning Phase
+    PlanningKickoff[Organizing committee kickoff meeting]
+    DefineTheme[Define theme and objectives]
+    BudgetPlan[Prepare budget plan]
+    SecureSponsors{Are sponsors secured?}
+    ConfirmVenue[Confirm venue and date]
+    RiskPlan[[Risk management plan]]
+end
+
+PlanningKickoff --> DefineTheme
+DefineTheme --> BudgetPlan
+BudgetPlan --> SecureSponsors
+SecureSponsors -- Yes --> ConfirmVenue
+SecureSponsors -- No --> BudgetPlan
+ConfirmVenue --> RiskPlan
+
+subgraph Registration Phase
+    OpenRegistration[/Open participant registration/]
+    SubmissionPortal[(Project Submission Database)]
+    ReceiveApplications[Receive project applications]
+    CheckEligibility{Eligibility criteria met?}
+    ApproveEntry[Approve entry]
+    RejectEntry[Send rejection notice]
+end
+
+RiskPlan --> OpenRegistration
+OpenRegistration --> ReceiveApplications
+ReceiveApplications --> SubmissionPortal
+ReceiveApplications --> CheckEligibility
+CheckEligibility -- Yes --> ApproveEntry
+CheckEligibility -- No --> RejectEntry
+ApproveEntry --> SubmissionPortal
+
+subgraph Preparation Phase
+    AssignJudges[Assign judges to categories]
+    SetupBooths[Prepare booths and equipment]
+    ParticipantBriefing[[Participant orientation session]]
+    FinalChecklist{All logistics ready?}
+end
+
+SubmissionPortal --> AssignJudges
+AssignJudges --> SetupBooths
+SetupBooths --> ParticipantBriefing
+ParticipantBriefing --> FinalChecklist
+FinalChecklist -- No --> SetupBooths
+FinalChecklist -- Yes --> EventDay
+
+EventDay[Science Fair Event Day]
+JudgingProcess[Judges evaluate projects]
+ScoreSheet[/Submit scoring sheets/]
+SelectWinners{Winners determined?}
+AwardCeremony[Host award ceremony]
+
+EventDay --> JudgingProcess
+JudgingProcess --> ScoreSheet
+ScoreSheet --> SelectWinners
+SelectWinners -- Yes --> AwardCeremony
+SelectWinners -- No --> JudgingProcess
+AwardCeremony --> Feedback
+Feedback --> Archive
+Archive --> End

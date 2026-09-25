@@ -1,0 +1,84 @@
+flowchart TD
+
+START([Start Learning Journey])
+END([Learning Session Completed])
+PAUSE([ ])
+PROFILEDB[(User Profile Database)]
+CONTENTDB[(Content Repository)]
+ANALYTICSDB[(Learning Analytics Store)]
+
+START -->|Launch session| AUTH
+START --> PROFILEDB
+PROFILEDB -->|Load profile| AUTH
+
+AUTH[User authentication and session setup]
+AUTH -->|Authenticated| GOAL
+AUTH -->|Failed| END
+
+GOAL[/Define learning goal and preferences/]
+GOAL -->|Preferences saved| LEVELCHK
+
+LEVELCHK{Existing proficiency data available?}
+LEVELCHK -->|Yes| LOADLEVEL
+LEVELCHK -->|No| DIAG
+
+LOADLEVEL[Retrieve stored proficiency level]
+LOADLEVEL --> PLAN
+
+DIAG[[Run adaptive diagnostic assessment]]
+DIAG -->|Assessment complete| SCORE
+SCORE[Evaluate diagnostic responses]
+SCORE --> PLAN
+
+subgraph Planning and Personalization
+PLAN[Generate personalized learning path]
+PLAN -->|Path created| CONTENTSEL
+CONTENTSEL[Select relevant modules]
+CONTENTSEL --> CONTENTDB
+CONTENTDB -->|Content fetched| SCHEDULE
+SCHEDULE[Create study schedule]
+SCHEDULE -->|Schedule confirmed| SESSIONSTART
+SESSIONSTART([Begin AI tutoring session])
+end
+
+SESSIONSTART --> PRESENT
+
+subgraph Interactive Learning Loop
+PRESENT[/Present concept explanation and examples/]
+PRESENT --> CHECKUNDER
+CHECKUNDER{Learner understands concept?}
+CHECKUNDER -->|Yes| PRACTICE
+CHECKUNDER -->|No| REPHRASE
+REPHRASE[Provide simplified explanation]
+REPHRASE --> PRESENT
+PRACTICE[[Launch interactive practice activity]]
+PRACTICE --> FEEDBACK
+FEEDBACK[/Deliver instant feedback and hints/]
+FEEDBACK -->|Needs review| REVIEW
+FEEDBACK -->|Mastered| PROGRESS
+REVIEW[Recommend targeted micro lesson]
+REVIEW --> PRESENT
+PROGRESS[Update mastery status]
+end
+
+PROGRESS --> ANALYTICS
+ANALYTICS[/Capture performance metrics/]
+ANALYTICS --> ANALYTICSDB
+ANALYTICSDB -->|Data stored| ADAPT
+
+subgraph Continuous Adaptation
+ADAPT[Adjust difficulty dynamically]
+ADAPT --> MOTIVATE
+MOTIVATE[Send motivational message]
+MOTIVATE --> NEXTSTEP
+NEXTSTEP{Continue with next topic?}
+NEXTSTEP -->|Yes| PRESENT
+NEXTSTEP -->|No| SUMMARY
+SUMMARY[[Generate progress summary report]]
+SUMMARY --> SHARE
+SHARE[/Display insights and recommendations/]
+end
+
+SHARE -->|User chooses to pause| PAUSE
+SHARE -->|User ends session| END
+PAUSE -->|Resume later| START

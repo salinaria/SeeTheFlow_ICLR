@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+Website[/Website/]
+Hotline[/Hotline/]
+WalkIn[/WalkIn/]
+CaseDB[(CaseDB)]
+DocRepo[(DocRepo)]
+ReportDB[(ReportDB)]
+
+Start --> Website
+Start --> Hotline
+Start --> WalkIn
+
+Website -- Submit form --> IntakeReview
+Hotline -- Call logged --> IntakeReview
+WalkIn -- Front desk note --> IntakeReview
+
+IntakeReview[IntakeReview]
+ConflictCheck{ConflictCheck}
+EligibilityCheck{EligibilityCheck}
+UrgentCheck{UrgentCheck}
+RejectNotice[/RejectNotice/]
+Waitlist[/Waitlist/]
+CreateRecord[CreateRecord]
+
+IntakeReview --> ConflictCheck
+ConflictCheck -- Yes --> RejectNotice
+ConflictCheck -- No --> EligibilityCheck
+EligibilityCheck -- No --> RejectNotice
+EligibilityCheck -- Yes --> UrgentCheck
+UrgentCheck -- Yes --> CreateRecord
+UrgentCheck -- No --> Waitlist
+CreateRecord --> CaseDB
+RejectNotice --> End
+Waitlist --> Void
+
+subgraph Intake_and_Eligibility
+ClientInterview[ClientInterview]
+CollectDocs[/CollectDocs/]
+VerifyIncome[VerifyIncome]
+RiskAssessment[RiskAssessment]
+IntakeApproval{IntakeApproval}
+End subgraph
+
+CreateRecord --> ClientInterview
+ClientInterview --> CollectDocs
+CollectDocs --> DocRepo
+CollectDocs --> VerifyIncome
+VerifyIncome --> RiskAssessment
+RiskAssessment --> IntakeApproval
+IntakeApproval -- No --> RejectNotice
+IntakeApproval -- Yes --> AssignAttorney
+
+subgraph Case_Preparation_and_Representation
+AssignAttorney[AssignAttorney]
+AssignParalegal[AssignParalegal]
+StrategyMeeting[[StrategyMeeting]]
+DraftPleadings[DraftPleadings]
+FileCourt[/FileCourt/]
+Negotiate[[Negotiate]]
+HearingPrep[HearingPrep]
+CourtHearing[CourtHearing]
+SettlementDecision{SettlementDecision}
+JudgmentReceived[/JudgmentReceived/]
+End subgraph
+
+AssignAttorney --> AssignParalegal
+AssignParalegal --> StrategyMeeting
+StrategyMeeting --> DraftPleadings
+DraftPleadings --> FileCourt
+FileCourt -- Accepted --> HearingPrep
+FileCourt -- Rejected --> DraftPleadings
+HearingPrep --> CourtHearing
+CourtHearing --> SettlementDecision
+SettlementDecision -- Yes --> Negotiate
+SettlementDecision -- No --> JudgmentReceived
+Negotiate -- Agreement signed --> JudgmentReceived
+JudgmentReceived --> CaseOutcome
+
+CaseOutcome{CaseOutcome}
+CloseFile[CloseFile]
+ClientFeedback[/ClientFeedback/]
+UpdateDatabase[UpdateDatabase]
+GenerateReport[[GenerateReport]]
+ArchiveDocs[ArchiveDocs]
+
+CaseOutcome -- Yes --> CloseFile
+CaseOutcome -- No --> CloseFile
+CloseFile --> ClientFeedback
+ClientFeedback --> UpdateDatabase
+UpdateDatabase --> CaseDB
+UpdateDatabase --> ReportDB
+CloseFile --> ArchiveDocs
+ArchiveDocs --> DocRepo
+GenerateReport --> ReportDB
+UpdateDatabase --> GenerateReport
+ArchiveDocs --> End

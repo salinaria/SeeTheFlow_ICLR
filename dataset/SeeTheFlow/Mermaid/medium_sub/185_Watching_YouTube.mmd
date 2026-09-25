@@ -1,0 +1,111 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Launch YouTube])
+End([Exit Application])
+Idle([ ])
+UserDB[(User Account Database)]
+ContentDB[(Video Content Database)]
+AdDB[(Advertising Database)]
+AnalyticsDB[(Analytics Data Store)]
+
+Start --> OpenApp
+OpenApp[Initialize application environment]
+
+OpenApp --> NetworkCheck
+NetworkCheck{Internet connection available?}
+
+NetworkCheck -- No --> ErrorScreen
+ErrorScreen[Display connectivity error message]
+ErrorScreen --> End
+
+NetworkCheck -- Yes --> AuthCheck
+
+%% Access Phase
+subgraph Access Phase
+AuthCheck{User authenticated?}
+Login[/Enter email and password/]
+ValidateLogin[[Validate credentials]]
+LoadProfile[Load user profile and preferences]
+GuestMode[Continue as guest]
+HomeFeed[Render personalized home feed]
+end
+
+AuthCheck -- No --> Login
+Login --> ValidateLogin
+ValidateLogin -- Success --> LoadProfile
+ValidateLogin -- Failure --> Login
+AuthCheck -- Yes --> LoadProfile
+LoadProfile --> UserDB
+UserDB --> HomeFeed
+AuthCheck -- Skip --> GuestMode
+GuestMode --> HomeFeed
+
+HomeFeed --> ContentDB
+
+%% Discovery Phase
+subgraph Discovery Phase
+SearchAction[/Type keywords in search bar/]
+SearchResults[Display matching videos]
+SelectVideo{Select a video?}
+OpenVideo[Open video watch page]
+Recommendations[Show recommended videos]
+FilterOptions[Apply filters and sorting]
+end
+
+HomeFeed --> SearchAction
+SearchAction --> SearchResults
+SearchResults --> FilterOptions
+FilterOptions --> SelectVideo
+HomeFeed --> Recommendations
+Recommendations --> SelectVideo
+SelectVideo -- Yes --> OpenVideo
+SelectVideo -- No --> End
+
+%% Playback Phase
+subgraph Playback Phase
+LoadPlayer[[Initialize video player]]
+RequestStream[/Request video stream/]
+AdCheck{Ad required?}
+PlayAd[Play advertisement]
+StartStream[Start video playback]
+Buffering[Buffer video data]
+PlaybackControls[Use play pause seek controls]
+WatchTime[Track watch duration]
+end
+
+OpenVideo --> LoadPlayer
+LoadPlayer --> RequestStream
+RequestStream --> ContentDB
+RequestStream --> AdCheck
+AdCheck -- Yes --> PlayAd
+PlayAd --> AdDB
+PlayAd --> StartStream
+AdCheck -- No --> StartStream
+StartStream --> Buffering
+Buffering --> PlaybackControls
+PlaybackControls --> WatchTime
+WatchTime --> AnalyticsDB
+
+%% Interaction Phase
+subgraph Interaction Phase
+LikeVideo[Like the video]
+CommentVideo[/Write a public comment/]
+SubscribeChannel[Subscribe to channel]
+ShareVideo[/Share link externally/]
+SaveToPlaylist[Save to playlist]
+end
+
+PlaybackControls --> LikeVideo
+PlaybackControls --> CommentVideo
+PlaybackControls --> SubscribeChannel
+PlaybackControls --> ShareVideo
+PlaybackControls --> SaveToPlaylist
+
+LikeVideo --> AnalyticsDB
+CommentVideo --> AnalyticsDB
+SubscribeChannel --> UserDB
+SaveToPlaylist --> UserDB
+
+PlaybackControls -- Close player --> End
+End --> Idle

@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Customer enters jewelry store])
+End([Purchase completed and customer exits])
+ExitNoBuy([Customer leaves without purchase])
+EmptyNode([ ])
+
+InventoryDB[(Inventory Database)]
+CustomerProfileDB[(Customer Profile Database)]
+
+Start --> BrowseEntry
+
+subgraph InStore_Exploration [In-Store Exploration]
+    BrowseEntry[Browse showcases]
+    WindowDisplay[/View featured collections/]
+    AskAssistance{Need assistance?}
+    SalesAssociate[Engage sales associate]
+    SelfBrowse[Continue self browsing]
+    TryOnRequest[Request to try item]
+    RetrieveItem[[Retrieve item from storage]]
+    TryOn[Try on jewelry piece]
+end
+
+subgraph Product_Evaluation [Product Evaluation]
+    ExplainDetails[Associate explains materials and craftsmanship]
+    ShowCertificate[/Present certification and pricing/]
+    CheckStock{Item available in size or variant?}
+    OfferAlternative[Suggest alternative design]
+    CustomOrder[[Initiate custom order process]]
+end
+
+subgraph Purchase_Process [Purchase Process]
+    DecisionBuy{Proceed with purchase?}
+    AddToCart[Confirm selected item]
+    CaptureDetails[/Collect customer information/]
+    UpdateProfile[[Update customer profile]]
+    ProcessPayment[[Process payment]]
+    PaymentApproved{Payment approved?}
+    GiftWrap[Arrange gift wrapping]
+    PrintReceipt[/Print receipt and warranty/]
+end
+
+BrowseEntry --> WindowDisplay
+WindowDisplay --> AskAssistance
+AskAssistance -- Yes --> SalesAssociate
+AskAssistance -- No --> SelfBrowse
+SalesAssociate --> TryOnRequest
+SelfBrowse --> TryOnRequest
+TryOnRequest --> RetrieveItem
+RetrieveItem --> InventoryDB
+RetrieveItem --> TryOn
+TryOn --> ExplainDetails
+ExplainDetails --> ShowCertificate
+ShowCertificate --> CheckStock
+CheckStock -- No --> OfferAlternative
+OfferAlternative --> DecisionBuy
+CheckStock -- Yes --> DecisionBuy
+DecisionBuy -- No --> ExitNoBuy
+DecisionBuy -- Yes --> AddToCart
+AddToCart --> CaptureDetails
+CaptureDetails --> UpdateProfile
+UpdateProfile --> CustomerProfileDB
+AddToCart --> ProcessPayment
+ProcessPayment --> PaymentApproved
+PaymentApproved -- No --> EmptyNode
+PaymentApproved -- Yes --> GiftWrap
+GiftWrap --> PrintReceipt
+PrintReceipt --> End

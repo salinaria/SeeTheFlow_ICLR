@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+VisaDB[(VisaDB)]
+PaymentGateway[(PaymentGateway)]
+NotificationService[[NotificationService]]
+
+Start --> ApplicantIntent
+
+ApplicantIntent[/ApplicantIntent/]
+ApplicantIntent --> AccountCheck{AccountCheck}
+
+AccountCheck -- No --> CreateAccount[CreateAccount]
+AccountCheck -- Yes --> Login[Login]
+
+CreateAccount --> Login
+Login --> FillForm[FillForm]
+
+subgraph Document_Preparation [Document_Preparation]
+UploadDocs[/UploadDocs/]
+DocChecklist[DocChecklist]
+BiometricSchedule[BiometricSchedule]
+UploadDocs --> DocChecklist
+DocChecklist -- Complete --> BiometricSchedule
+DocChecklist -- Missing files --> UploadDocs
+end
+
+FillForm --> UploadDocs
+
+subgraph Fee_and_Submission [Fee_and_Submission]
+FeeCalculation[FeeCalculation]
+PaymentProcess[/PaymentProcess/]
+PaymentConfirm{PaymentConfirm}
+SubmitApp[SubmitApp]
+FeeCalculation --> PaymentProcess
+PaymentProcess --> PaymentConfirm
+PaymentConfirm -- Yes --> SubmitApp
+PaymentConfirm -- No --> PaymentProcess
+end
+
+BiometricSchedule --> FeeCalculation
+
+SubmitApp --> SaveRecord
+SaveRecord[SaveRecord]
+SaveRecord --> VisaDB
+
+subgraph Review_and_Decision [Review_and_Decision]
+InitialReview[InitialReview]
+EligibilityCheck{EligibilityCheck}
+BackgroundCheck[[BackgroundCheck]]
+FinalDecision{FinalDecision}
+InitialReview --> EligibilityCheck
+EligibilityCheck -- Yes --> BackgroundCheck
+EligibilityCheck -- No --> FinalDecision
+BackgroundCheck --> FinalDecision
+end
+
+VisaDB --> InitialReview
+
+FinalDecision -- Approved --> IssueVisa[IssueVisa]
+FinalDecision -- Rejected --> RejectNotice[RejectNotice]
+
+IssueVisa --> NotificationService
+RejectNotice --> NotificationService
+
+NotificationService --> End
+NotificationService --> Exit

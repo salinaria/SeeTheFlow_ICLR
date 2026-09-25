@@ -1,0 +1,30 @@
+flowchart TD
+    A(["Start Writing a Check"]) --> B["Fill in the date on the check"]
+    B -->|Current date| C[/"Date written next to 'Date'"/]
+    
+    C --> D["Write the recipient's name"]
+    D -->|Recipient's name| E[/"Name written next to 'Pay to the Order of'"/]
+    
+    E --> F{"Is the check for a company?"}
+    F -->|"Yes"| G["Use full correct company name"]
+    G --> H
+    F -->|"No"| H{"Is there a recipient title?"}
+    H -->|"Yes"| I["Include the title with their name"]
+    I --> J
+    H -->|"No"| J["Write the payment amount in numbers"]
+    
+    J -->|Amount in dollars and cents| K[/"Numeric amount written in the box"/]
+    K --> L["Write the payment amount in words"]
+    L -->|Amount in words| M{"Is the amount a whole number?"}
+    M -->|"Yes"| N[/"Write 'Twenty dollars even' or just 'Twenty' with a line"/]
+    M -->|"No"| O[/"Write amount with cents as 'Twenty dollars and 0/100 cents'"/]
+    
+    N --> P
+    O --> P["Sign the check"]
+    P -->|Personal signature| Q[/"Signed check"/]
+    
+    Q --> R{"Is memo section required or helpful?"}
+    R -->|"Yes"| S["Fill in the memo section"]
+    S -->|Memo details| T[/"Information written in the memo section"/]
+    T --> U(["End - Check Complete"])
+    R -->|"No"| U

@@ -1,0 +1,29 @@
+flowchart TD
+    A(["Start"]) --> B["Input: n (integer)"]
+    B --> C["Initialize divisor to 1"]
+    C --> D{"n / divisor >= 10?"}
+    D -->|"Yes"| E["Multiply divisor by 10"]
+    E --> D
+    D -->|"No"| F["While n is not 0"]
+    F --> G["Find leading digit"]
+    G --> H["Find trailing digit"]
+    H --> I{"Leading != Trailing?"}
+    I -->|"Yes"| J[/"Output: False"/]
+    J --> K(["End"])
+    I -->|"No"| L["Remove leading and trailing digits"]
+    L --> M["Adjust divisor"]
+    M --> F
+    F -->|"n = 0"| N[/"Output: True"/]
+    N --> K
+
+    O(["Start"]) --> P["Input: A (array), n (length)"]
+    P --> Q["Sort array A"]
+    Q --> R["For i from n-1 to 0"]
+    R --> S{"is_palindrome(A[i])?"}
+    S -->|"Yes"| T[/"Output: A[i]"/]
+    T --> U(["End"])
+    S -->|"No"| V{"i > 0?"}
+    V -->|"Yes"| W["i = i - 1"]
+    W --> R
+    V -->|"No"| X[/"Output: -1"/]
+    X --> U

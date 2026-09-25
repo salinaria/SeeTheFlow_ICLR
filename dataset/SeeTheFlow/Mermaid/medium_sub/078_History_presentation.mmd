@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([History Presentation Request Received])
+End([Presentation Closed])
+Abort([ ])
+HistoryDB[(Historical Database)]
+ArchiveDB[(Media Archive Repository)]
+FeedbackDB[(Feedback Records)]
+
+Start --> IntakeForm
+Start -- Invalid request --> Abort
+
+subgraph Preparation Phase
+    IntakeForm[/Collect presentation requirements/]
+    DefineAudience[Define target audience and objectives]
+    ScopeDecision{Is scope clearly defined?}
+    RefineScope[Clarify historical period and themes]
+    ApproveScope[[Scope Approval Routine]]
+    ResearchPlan[Create structured research plan]
+    ResourceCheck{Are resources available?}
+    RequestResources[/Submit resource request/]
+    ConfirmResources[Confirm access to materials]
+end
+
+IntakeForm --> DefineAudience
+DefineAudience --> ScopeDecision
+ScopeDecision -- No --> RefineScope
+RefineScope --> ScopeDecision
+ScopeDecision -- Yes --> ApproveScope
+ApproveScope --> ResearchPlan
+ResearchPlan --> ResourceCheck
+ResourceCheck -- No --> RequestResources
+RequestResources --> ConfirmResources
+ConfirmResources --> ResourceCheck
+ResourceCheck -- Yes --> DataCollection
+
+subgraph Research and Content Development
+    DataCollection[Gather primary and secondary sources]
+    SourceReview{Are sources credible?}
+    ValidateSources[[Source Validation Subroutine]]
+    DiscardSources[Remove unreliable references]
+    DraftNarrative[Develop historical narrative]
+    CreateTimeline[Build chronological timeline]
+    InsertMedia[/Integrate images and documents/]
+    CiteReferences[Document citations properly]
+end
+
+ResearchPlan --> DataCollection
+DataCollection --> HistoryDB
+HistoryDB --> SourceReview
+SourceReview -- No --> DiscardSources
+DiscardSources --> DataCollection
+SourceReview -- Yes --> ValidateSources
+ValidateSources --> DraftNarrative
+DraftNarrative --> CreateTimeline
+CreateTimeline --> InsertMedia
+InsertMedia --> ArchiveDB
+ArchiveDB --> CiteReferences
+
+subgraph Design and Delivery
+    SlideDesign[Design engaging presentation slides]
+    VisualCheck{Are visuals clear and accurate?}
+    ReviseDesign[Improve layout and readability]
+    Rehearse[[Presentation Rehearsal Routine]]
+    TimeCheck{Within allocated time?}
+    AdjustContent[Trim or expand content]
+    Deliver[Present to audience]
+    CollectFeedback[/Gather audience feedback/]
+    EvaluateFeedback[Analyze feedback insights]
+end
+
+CiteReferences --> SlideDesign
+SlideDesign --> VisualCheck
+VisualCheck -- No --> ReviseDesign
+ReviseDesign --> VisualCheck
+VisualCheck -- Yes --> Rehearse
+Rehearse --> TimeCheck
+TimeCheck -- No --> AdjustContent
+AdjustContent --> Rehearse
+TimeCheck -- Yes --> Deliver
+Deliver --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB --> EvaluateFeedback
+EvaluateFeedback -- Improvements identified --> SlideDesign
+EvaluateFeedback -- Approved --> End
+Deliver -- Session cancelled --> Abort

@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Arrive at library]) 
+End([Leave library])
+Transition([ ])
+
+LibraryDB[(Library Catalog Database)]
+
+Start --> EntranceCheck{Library open?}
+EntranceCheck -- No --> End
+EntranceCheck -- Yes --> StoreBelongings[/Store personal items in locker/]
+StoreBelongings --> Transition
+
+subgraph Preparation Phase
+    ChooseSeat[Select suitable study area]
+    SetupDesk[Organize desk and materials]
+    DefineGoals[/Write clear study objectives/]
+    PlanSession[[Create study plan]]
+    ReadyCheck{All materials available?}
+end
+
+Transition --> ChooseSeat
+ChooseSeat --> SetupDesk
+SetupDesk --> DefineGoals
+DefineGoals --> PlanSession
+PlanSession --> ReadyCheck
+ReadyCheck -- No --> AccessCatalog[/Search for required resources/]
+ReadyCheck -- Yes --> StudyStart([ ])
+
+AccessCatalog --> LibraryDB
+LibraryDB -- Results found --> RetrieveBooks[Collect books from shelves]
+LibraryDB -- No results --> AskLibrarian[[Consult librarian]]
+AskLibrarian --> RetrieveBooks
+RetrieveBooks --> StudyStart
+
+subgraph Focused Study Cycle
+    ActiveReading[Read and highlight key concepts]
+    NoteTaking[/Write structured notes/]
+    PracticeTasks[Complete exercises]
+    UnderstandingCheck{Concept understood?}
+    ShortBreak[Take short mental break]
+end
+
+StudyStart --> ActiveReading
+ActiveReading --> NoteTaking
+NoteTaking --> PracticeTasks
+PracticeTasks --> UnderstandingCheck
+UnderstandingCheck -- No --> ReviewMaterial[[Review difficult sections]]
+ReviewMaterial --> ActiveReading
+UnderstandingCheck -- Yes --> ShortBreak
+ShortBreak --> SessionComplete{Study goals achieved?}
+
+SessionComplete -- No --> ActiveReading
+SessionComplete -- Yes --> FinalizeNotes[/Summarize key insights/]
+
+subgraph Closure Phase
+    OrganizeMaterials[Pack books and supplies]
+    ReturnBooks[/Return borrowed materials/]
+    ClearDesk[Leave study area clean]
+end
+
+FinalizeNotes --> OrganizeMaterials
+OrganizeMaterials --> ReturnBooks
+ReturnBooks --> ClearDesk
+ClearDesk --> End

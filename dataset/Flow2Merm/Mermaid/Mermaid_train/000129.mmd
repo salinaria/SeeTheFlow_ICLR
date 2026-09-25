@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input 'a' as an array and 'size' as the number of elements"/]
+    B --> C["Initialize 'max_so_far' to 0"]
+    C --> D["Initialize 'max_ending_here' to 0"]
+    D --> E{"For 'i' from 0 to 'size'"}
+    E --> F["Update 'max_ending_here' by adding 'a[i]'"]
+    F --> G{"Check if 'max_ending_here' < 0"}
+    G -->|Yes| H["Reset 'max_ending_here' to 0"]
+    H --> E
+    G -->|No| I{"Check if 'max_so_far' < 'max_ending_here'"}
+    I -->|Yes| J["Update 'max_so_far' with 'max_ending_here'"]
+    J --> E
+    I -->|No| E
+    E --> K[/"Return 'max_so_far' as the result"/]
+    K --> L(["End"])

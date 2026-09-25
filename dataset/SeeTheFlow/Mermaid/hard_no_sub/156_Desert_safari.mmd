@@ -1,0 +1,111 @@
+flowchart TD
+A([Desert Safari Inquiry Received])
+B[/Capture guest preferences and dates/]
+C[CRM Entry]
+D[(Customer Database)]
+E{Availability confirmed for selected date?}
+F[Offer alternative schedule options]
+G[/Send detailed safari packages/]
+H{Guest selects package?}
+I[Follow up with clarification call]
+J([ ])
+K[Create provisional booking]
+L[(Inventory System)]
+M{Seats and vehicles available?}
+N[Adjust capacity allocation]
+O[[Reserve Vehicles and Guides]]
+P[Prepare booking confirmation document]
+Q[/Send confirmation and invoice/]
+R{Payment received on time?}
+S[(Payment Gateway)]
+T[Issue payment reminder notice]
+U{Payment successful?}
+V[Cancel provisional booking]
+W[Confirm booking status]
+X[[Pre-Tour Coordination]]
+Y[Assign driver and tour guide]
+Z[Vehicle Inspection]
+AA{Vehicle passes safety check?}
+AB[Replace or repair vehicle]
+AC[/Send pickup time and safety briefing/]
+AD[Pickup Guests from location]
+AE{All guests present?}
+AF[Contact missing guest]
+AG[Depart to desert]
+AH[Arrival at desert camp]
+AI[[Conduct Dune Bashing Session]]
+AJ{Guests request stop?}
+AK[Adjust driving intensity]
+AL[Sandboarding Activity]
+AM[Camel Ride Experience]
+AN[Sunset Photo Stop]
+AO[Dinner and cultural show]
+AP{Medical or safety incident?}
+AQ[Activate emergency protocol]
+AR[[First Aid and Support]]
+AS[Return drive to city]
+AT[/Collect guest feedback/]
+AU[(Feedback Database)]
+AV{Feedback positive?}
+AW[Request online review]
+AX[Open service recovery case]
+AY([Desert Safari Process Closed])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+E -- Yes --> G
+G --> H
+H -- No --> I
+I --> J
+H -- Yes --> K
+K --> L
+L --> M
+M -- No --> N
+N --> O
+M -- Yes --> O
+O --> P
+P --> Q
+Q --> R
+R -- No --> T
+T --> U
+U -- Failure --> V
+U -- Success --> W
+R -- Yes --> S
+S --> U
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> Z
+AA -- Yes --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AF
+AF --> AD
+AE -- Yes --> AG
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AK --> AL
+AJ -- No --> AL
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP -- Yes --> AQ
+AQ --> AR
+AR --> AS
+AP -- No --> AS
+AS --> AT
+AT --> AU
+AU --> AV
+AV -- Yes --> AW
+AV -- No --> AX
+AW --> AY
+AX --> AY

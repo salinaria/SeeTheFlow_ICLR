@@ -1,0 +1,74 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+InspirationDB[(InspirationDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> InspirationDB
+Start --> BudgetDB
+InspirationDB --> PlanTheme
+BudgetDB --> CheckBudget
+
+PlanTheme[PlanTheme]
+CheckBudget{CheckBudget}
+
+CheckBudget -- No --> AdjustPlan[AdjustPlan]
+AdjustPlan --> CheckBudget
+CheckBudget -- Yes --> CreateList
+
+CreateList[CreateList]
+CreateList --> Transition
+
+subgraph Planning and Preparation
+InventoryCheck[InventoryCheck]
+PurchaseList[/PurchaseList/]
+ShopDecor[/ShopDecor/]
+DIYDecision{DIYDecision}
+CraftItems[[CraftItems]]
+ScheduleSetup[ScheduleSetup]
+end
+
+Transition --> InventoryCheck
+InventoryCheck --> PurchaseList
+PurchaseList --> ShopDecor
+ShopDecor --> DIYDecision
+DIYDecision -- Yes --> CraftItems
+DIYDecision -- No --> ScheduleSetup
+CraftItems --> ScheduleSetup
+ScheduleSetup --> SetupStart
+
+subgraph Decorating Indoors
+SetupStart[SetupStart]
+PlaceTree[PlaceTree]
+HangLights[HangLights]
+ArrangeDecor[ArrangeDecor]
+SafetyCheck{SafetyCheck}
+FixIssues[FixIssues]
+end
+
+SetupStart --> PlaceTree
+PlaceTree --> HangLights
+HangLights --> SafetyCheck
+SafetyCheck -- No --> FixIssues
+FixIssues --> HangLights
+SafetyCheck -- Yes --> ArrangeDecor
+ArrangeDecor --> OutdoorPrep
+
+subgraph Outdoor and Final Touches
+OutdoorPrep[OutdoorPrep]
+InstallOutdoorLights[InstallOutdoorLights]
+WeatherCheck{WeatherCheck}
+SecureDecor[SecureDecor]
+FinalReview[[FinalReview]]
+end
+
+OutdoorPrep --> InstallOutdoorLights
+InstallOutdoorLights --> WeatherCheck
+WeatherCheck -- No --> SecureDecor
+WeatherCheck -- Yes --> FinalReview
+SecureDecor --> FinalReview
+FinalReview -- Approved --> End
+FinalReview -- Adjustments needed --> ArrangeDecor

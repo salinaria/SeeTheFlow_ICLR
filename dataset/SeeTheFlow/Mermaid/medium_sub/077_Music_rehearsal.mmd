@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Rehearsal Initiated])
+End([Rehearsal Closed])
+Transition([ ])
+Archive[(Repertoire Database)]
+NotesDB[(Session Notes Archive)]
+
+Start --> Transition
+Transition --> CheckSchedule
+Archive -->|Load setlist| ReviewSetlist
+NotesDB -->|Retrieve past notes| ReviewSetlist
+
+subgraph Preparation Phase
+    CheckSchedule{Is rehearsal scheduled?}
+    ConfirmAttendance[Confirm musician availability]
+    ReviewSetlist[Review planned repertoire]
+    DistributeCharts[/Send charts and audio demos/]
+    SetupSpace[Prepare rehearsal room]
+    ArrangeEquipment[Set up instruments and amplifiers]
+    SoundCheck[[Run Soundcheck Routine]]
+    Warmup[[Vocal and Instrument Warmup]]
+end
+
+CheckSchedule -->|Yes| ConfirmAttendance
+CheckSchedule -->|No| End
+ConfirmAttendance --> ReviewSetlist
+ReviewSetlist --> DistributeCharts
+DistributeCharts --> SetupSpace
+SetupSpace --> ArrangeEquipment
+ArrangeEquipment --> SoundCheck
+SoundCheck -->|Levels balanced| Warmup
+SoundCheck -->|Issues found| ArrangeEquipment
+Warmup --> SessionReady{Band ready to begin?}
+
+subgraph Practice Phase
+    SessionReady
+    PlayThrough[Perform full song run]
+    TimingCheck{Timing tight?}
+    SectionPractice[Isolate challenging sections]
+    TechniqueAdjust[Refine dynamics and articulation]
+    CreativeInput[/Collect artistic suggestions/]
+    UpdateArrangement[Modify arrangement details]
+    RecordRun[/Record rehearsal take/]
+    PlaybackReview[Listen to recording critically]
+end
+
+SessionReady -->|Ready| PlayThrough
+SessionReady -->|Not ready| Warmup
+PlayThrough --> TimingCheck
+TimingCheck -->|No| SectionPractice
+TimingCheck -->|Yes| RecordRun
+SectionPractice --> TechniqueAdjust
+TechniqueAdjust --> PlayThrough
+RecordRun --> PlaybackReview
+PlaybackReview --> CreativeInput
+CreativeInput --> UpdateArrangement
+UpdateArrangement -->|Changes applied| PlayThrough
+
+subgraph Evaluation Phase
+    PerformanceAssessment{Performance satisfactory?}
+    DocumentNotes[Write detailed session notes]
+    AssignPractice[Assign individual practice goals]
+    ScheduleNext[Confirm next rehearsal date]
+    BackupFiles[/Save recordings and charts/]
+end
+
+PlaybackReview --> PerformanceAssessment
+PerformanceAssessment -->|No| SectionPractice
+PerformanceAssessment -->|Yes| DocumentNotes
+DocumentNotes --> AssignPractice
+AssignPractice --> ScheduleNext
+ScheduleNext --> BackupFiles
+BackupFiles -->|Store data| NotesDB
+BackupFiles --> Archive
+BackupFiles --> End

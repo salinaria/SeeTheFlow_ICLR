@@ -1,0 +1,63 @@
+flowchart TD
+A([Daily Standup Begins])
+B([ ])
+C[Team members join the meeting room or call]
+D[/Attendance sheet/]
+E{Is quorum met?}
+F[Wait for remaining members]
+G[Start time confirmed]
+H[[Facilitator opens session]]
+I[Review meeting agenda]
+J[/Sprint board/]
+K[(Task Database)]
+L[Discuss progress since last standup]
+M[Progress Update]
+N{Any blockers reported?}
+O[Capture blocker details]
+P[/Blocker Log/]
+Q[[Assign follow-up actions]]
+R[Discuss today's priorities]
+S[Priority Alignment]
+T{Scope change required?}
+U[Escalate scope change]
+V[[Update sprint backlog]]
+W[(Sprint Backlog)]
+X[Summarize commitments]
+Y[/Meeting notes/]
+Z{Time exceeded?}
+AA[Schedule follow-up discussion]
+AB[Confirm next standup time]
+AC([Standup Concludes])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> C
+E -- Yes --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> R
+O --> P
+P --> Q
+Q -- Assigned --> R
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> X
+U --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AB
+AA --> AB
+AB --> AC

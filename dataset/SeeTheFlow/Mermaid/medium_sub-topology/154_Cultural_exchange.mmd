@@ -1,0 +1,85 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+FundingPool[(FundingPool)]
+GlobalPolicy[/GlobalPolicy/]
+FeedbackHub[[FeedbackHub]]
+OpenGate([OpenGate])
+
+Start --> GlobalPolicy
+Start --> FundingPool
+GlobalPolicy --> Archive
+Archive --> FeedbackHub
+FeedbackHub --> End
+OpenGate --> Start
+
+subgraph Preparation Phase
+A1[A1]
+A2[A2]
+A3[/A3/]
+A4{A4}
+A5[A5]
+A6[[A6]]
+A7[A7]
+A8[/A8/]
+end
+
+subgraph Engagement Phase
+B1[B1]
+B2[B2]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[B6]
+B7[/B7/]
+B8[[B8]]
+end
+
+subgraph Reflection and Integration
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[C6]
+C7[C7]
+end
+
+Start --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A2
+A4 -- Yes --> A6
+A6 --> A7
+A7 --> FundingPool
+FundingPool -- Approved --> A8
+FundingPool -- Rejected --> A7
+A8 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B5 --> B3
+B4 -- No --> B6
+B6 --> B7
+B7 --> Archive
+B6 --> B8
+B8 -- Resolved --> B6
+B8 -- Escalated --> C1
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C5 --> A6
+C4 --> C6
+C6 --> C7
+C7 --> FeedbackHub
+FeedbackHub -- Iterate --> A1
+C7 --> End

@@ -1,0 +1,30 @@
+flowchart TD
+    A(["Start"]) --> B[/"Wear Safety Equipment"/]
+    B --> C{"Inspect Tires for Cracks?"}
+    C -->|Yes| D(["End - Replace Tire"])
+    C -->|No| E{"Tread Depth ≥ 4/32nd?"}
+    E -->|Yes| F["Remove Center Caps and Old Weights"]
+    E -->|No| D
+    F --> G["Mount Wheel onto Machine"]
+    G --> H{"Wheel Snug Tight?"}
+    H -->|No| I["Adjust Wheel to Fit Snug"]
+    H -->|Yes| J[/"Input Rim Size Information"/]
+    I --> J
+    J --> K[/"Input Vehicle Type for Road Force Testing"/]
+    K --> L{"Machine Has Vehicle Type Feature?"}
+    L -->|Yes| M["Select Vehicle Type Setting"]
+    L -->|No| N{"Hood Closed Without Setting?"}
+    M --> N
+    N -->|Yes| O["Machine Prompts Reminder"]
+    N -->|No| P["Start Machine"]
+    O --> P
+    P --> Q[/"Machine Tests Road Force and Balance"/]
+    Q --> R[/"Machine Indicates Required Weight and Placement"/]
+    R --> S[/"Install Wheel Weights as Indicated"/]
+    S --> T["Rebalance Wheel"]
+    T --> U[/"Machine Confirms Balance Status"/]
+    U --> V{"Machine Displays 'ok' After Rebalancing?"}
+    V -->|No| S
+    V -->|Yes| W[/"Remove Wheel from Machine"/]
+    W --> X[/"Wheel Balanced and Ready for Installation"/]
+    X --> Y(["End"])

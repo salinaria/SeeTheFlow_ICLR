@@ -1,0 +1,111 @@
+flowchart TD
+A([Start Hearing Test Appointment])
+B[/Patient arrives and checks in/]
+C[Verify patient identity]
+D{Is patient information complete?}
+E[Update missing demographics]
+F[(Patient Records Database)]
+G[[Retrieve medical history]]
+H[Review history for risk factors]
+I{Any contraindications present?}
+J[Consult supervising clinician]
+K[Proceed with standard protocol]
+L[Explain procedure to patient]
+M[/Obtain informed consent/]
+N{Consent signed?}
+O([ ])
+P[Prepare audiometric equipment]
+Q[Calibrate audiometer]
+R{Calibration within limits?}
+S[Adjust calibration settings]
+T[[Run self diagnostic routine]]
+U[Seat patient in sound booth]
+V[Provide response instructions]
+W{Patient understands instructions?}
+X[Clarify and demonstrate response method]
+Y[Fit headphones properly]
+Z[Perform pure tone air conduction test]
+AA[/Record threshold responses/]
+AB[(Audiogram Data Store)]
+AC{Bone conduction required?}
+AD[Place bone oscillator]
+AE[Conduct bone conduction test]
+AF[/Log bone conduction results/]
+AG{Masking needed?}
+AH[Apply masking noise]
+AI[Speech audiometry test]
+AJ[/Capture speech recognition scores/]
+AK{Inconsistent responses detected?}
+AL[Reinstruct patient and repeat tones]
+AM[Compile audiogram results]
+AN[[Analyze hearing thresholds]]
+AO{Hearing loss identified?}
+AP[Classify type and degree of loss]
+AQ[Document normal findings]
+AR[/Generate clinical report/]
+AS[(Report Archive)]
+AT[Discuss results with patient]
+AU{Referral required?}
+AV[Provide referral to specialist]
+AW[Offer hearing conservation advice]
+AX([End Hearing Test Process])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> G
+E --> F
+F --> G
+G --> H
+H --> I
+I -- Yes --> J
+I -- No --> K
+J --> K
+K --> L
+L --> M
+M --> N
+N -- No --> O
+N -- Yes --> P
+O --> AX
+P --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> U
+S --> T
+T --> R
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> AI
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- Yes --> AH
+AG -- No --> AI
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AM
+AL --> Z
+AM --> AN
+AN --> AO
+AO -- Yes --> AP
+AO -- No --> AQ
+AP --> AR
+AQ --> AR
+AR --> AS
+AS --> AT
+AT --> AU
+AU -- Yes --> AV
+AU -- No --> AW
+AV --> AX
+AW --> AX

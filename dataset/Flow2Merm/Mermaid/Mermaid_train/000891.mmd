@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"INPUT: n (length of the array)"/]
+    B --> C[/"INPUT: arr (array of integers)"/]
+    C --> D["PROCESS: Set mn to the first element of arr"]
+    D --> E["PROCESS: Set freq to 1"]
+    E --> F{"FOR i from 1 to n-1"}
+    F -->|Loop| G{"Is arr[i] < mn?"}
+    G -->|Yes| H["PROCESS: Set mn to arr[i]"]
+    H --> I["PROCESS: Set freq to 1"]
+    I --> J["PROCESS: Continue"]
+    J --> F
+    G -->|No| K{"Is arr[i] == mn?"}
+    K -->|Yes| L["PROCESS: Increment freq by 1"]
+    L --> J
+    K -->|No| J
+    F -->|End Loop| M[/"OUTPUT: freq"/]
+    M --> N(["End"])

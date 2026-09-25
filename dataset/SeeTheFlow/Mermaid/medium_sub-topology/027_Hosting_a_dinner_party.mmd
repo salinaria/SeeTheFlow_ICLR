@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+GuestDB[(GuestDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> Transition1
+Transition1 --> Vision[Vision]
+Vision --> GuestDB
+GuestDB -->|e| GuestList[GuestList]
+
+subgraph Planning Phase
+    GuestList --> CheckBudget{CheckBudget}
+    CheckBudget -- No --> AdjustBudget[AdjustBudget]
+    AdjustBudget --> BudgetDB
+    BudgetDB --> CheckBudget
+    CheckBudget -- Yes --> SelectDate[SelectDate]
+    SelectDate --> VenueDecision{VenueDecision}
+    VenueDecision -- Yes --> PrepareHome[PrepareHome]
+    VenueDecision -- No --> BookVenue[BookVenue]
+    BookVenue --> ConfirmVenue[/ConfirmVenue/]
+    PrepareHome --> LayoutPlan[LayoutPlan]
+    ConfirmVenue --> LayoutPlan
+end
+
+LayoutPlan --> MenuPlanning
+
+subgraph Menu and Supplies
+    MenuPlanning[MenuPlanning] --> DietaryCheck{DietaryCheck}
+    DietaryCheck -- Yes --> CustomizeMenu[CustomizeMenu]
+    DietaryCheck -- No --> FinalizeMenu[FinalizeMenu]
+    CustomizeMenu --> FinalizeMenu
+    FinalizeMenu --> ShoppingList[/ShoppingList/]
+    ShoppingList --> PurchaseGroceries[PurchaseGroceries]
+    PurchaseGroceries --> InventoryUpdate[(InventoryUpdate)]
+    InventoryUpdate --> PrepSchedule[PrepSchedule]
+end
+
+PrepSchedule --> Invitations
+
+subgraph Invitations and Communication
+    Invitations[Invitations] --> SendInvites[/SendInvites/]
+    SendInvites --> RSVPTrack[[RSVPTrack]]
+    RSVPTrack --> RSVPDecision{RSVPDecision}
+    RSVPDecision -- No --> Reminder[Reminder]
+    Reminder --> RSVPTrack
+    RSVPDecision -- Yes --> ConfirmHeadcount[ConfirmHeadcount]
+end
+
+ConfirmHeadcount --> CookingPrep
+
+subgraph Event Execution
+    CookingPrep[CookingPrep] --> SetupAmbience[SetupAmbience]
+    SetupAmbience --> TableSetup[TableSetup]
+    TableSetup --> GuestArrival([GuestArrival])
+    GuestArrival --> WelcomeDrinks[/WelcomeDrinks/]
+    WelcomeDrinks --> ServeCourses[ServeCourses]
+    ServeCourses --> MonitorFlow{MonitorFlow}
+    MonitorFlow -- No --> AdjustPace[AdjustPace]
+    AdjustPace --> ServeCourses
+    MonitorFlow -- Yes --> DessertService[DessertService]
+    DessertService --> Socializing[Socializing]
+end
+
+Socializing --> Closing
+Closing[Closing] --> End

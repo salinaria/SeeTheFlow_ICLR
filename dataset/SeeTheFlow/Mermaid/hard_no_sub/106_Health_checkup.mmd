@@ -1,0 +1,97 @@
+flowchart TD
+A([Start Health Checkup]) 
+B[/Patient arrives at clinic/]
+C[Reception verifies appointment]
+D{Appointment scheduled?}
+E[/Collect walk-in request/]
+F[Register patient profile]
+G[(Patient Database)]
+H[/Update personal information/]
+I[Confirm insurance details]
+J{Insurance valid?}
+K[/Request self-payment confirmation/]
+L[Collect co-payment]
+M([ ])
+N[Assign medical record number]
+O[[Retrieve medical history]]
+P[Review previous conditions]
+Q[Measure vital signs]
+R[/Record blood pressure, pulse, temperature/]
+S[(Clinical Records)]
+T{Abnormal vitals detected?}
+U[Notify physician immediately]
+V[Proceed to routine examination]
+W[[Conduct physical examination]]
+X[Assess lifestyle risk factors]
+Y[/Order laboratory tests/]
+Z[(Lab System)]
+AA[Collect blood and urine samples]
+AB[[Analyze laboratory samples]]
+AC{Lab results normal?}
+AD[Schedule specialist referral]
+AE[Provide preventive counseling]
+AF[Administer required vaccinations]
+AG[/Perform imaging if required/]
+AH{Imaging required?}
+AI[[Conduct imaging procedure]]
+AJ[(Imaging Archive)]
+AK[Compile comprehensive report]
+AL[/Explain findings to patient/]
+AM{Further treatment needed?}
+AN[Develop treatment plan]
+AO[Prescribe medications]
+AP[(Pharmacy Records)]
+AQ[Schedule follow-up visit]
+AR[/Provide discharge summary/]
+AS([End Health Checkup])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> F
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> N
+K --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> V
+U --> W
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AC -- Yes --> AE
+AD --> AG
+AE --> AF
+AF --> AH
+AG --> AH
+AH -- Yes --> AI
+AH -- No --> AK
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM -- Yes --> AN
+AM -- No --> AQ
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS

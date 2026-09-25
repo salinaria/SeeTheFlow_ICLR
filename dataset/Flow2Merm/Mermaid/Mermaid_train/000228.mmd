@@ -1,0 +1,24 @@
+flowchart TD
+    A(["Start"]) --> B{"Was Windows 7 purchased from the Microsoft Store?"}
+    B -->|Yes| C["Locate the Windows 7 ISO file"]
+    B -->|No| Z(["End"])
+    C --> D{"Is ISO file location known?"}
+    D -->|Yes| I["Proceed to Part Two"]
+    D -->|No| E["Search for Windows 7 download tool"]
+    E --> F["Type application name in search field"]
+    F --> I
+    
+    I --> J{"Does USB drive have at least 4GB and is blank?"}
+    J -->|Yes| K["Open Windows 7 download tool"]
+    J -->|No| Z
+    K --> L{"Is there existing data on USB drive?"}
+    L -->|Yes| M["Erase all data on USB drive"]
+    L -->|No| N["Make USB drive bootable with Windows 7"]
+    M --> N
+    N --> O["Insert USB drive into computer and reboot"]
+    O --> P["Windows 7 installation or repair options appear"]
+    P --> Q{"Install or repair Windows 7?"}
+    Q -->|Install| R["Follow installation process"]
+    Q -->|Repair| S["Follow repair process"]
+    R --> Z
+    S --> Z

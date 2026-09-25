@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start Gardening Project])
+End([Garden Maintenance Complete])
+Transition([ ])
+
+WeatherDB[(Local Climate Data)]
+GardenLog[(Garden Log Database)]
+
+Start --> WeatherDB
+WeatherDB -- Review data --> PlanCheck
+Start --> Transition
+
+subgraph Planning Phase
+    PlanCheck{Is backyard suitable for gardening?}
+    SoilTest[/Collect soil sample and test nutrients/]
+    SunlightCheck[Assess sunlight exposure]
+    DrainageCheck[Check drainage conditions]
+    AmendSoil[[Soil Amendment Procedure]]
+    GardenDesign[Create garden layout plan]
+    ToolList[/List required tools and materials/]
+    PurchaseSupplies[Buy seeds, tools, compost]
+end
+
+Transition --> PlanCheck
+PlanCheck -- No --> End
+PlanCheck -- Yes --> SoilTest
+SoilTest --> SunlightCheck
+SunlightCheck --> DrainageCheck
+DrainageCheck -- Poor drainage --> AmendSoil
+DrainageCheck -- Good drainage --> GardenDesign
+AmendSoil --> GardenDesign
+GardenDesign --> ToolList
+ToolList --> PurchaseSupplies
+
+subgraph Preparation Phase
+    ClearArea[Remove weeds and debris]
+    MarkBeds[Mark garden beds]
+    TillSoil[[Till Soil Subroutine]]
+    AddCompost[Incorporate compost evenly]
+    InstallIrrigation[Install irrigation system]
+    BedInspection{Are beds properly prepared?}
+end
+
+PurchaseSupplies --> ClearArea
+ClearArea --> MarkBeds
+MarkBeds --> TillSoil
+TillSoil --> AddCompost
+AddCompost --> InstallIrrigation
+InstallIrrigation --> BedInspection
+BedInspection -- No --> TillSoil
+BedInspection -- Yes --> PlantingStart
+
+subgraph Planting and Care Phase
+    PlantingStart([Begin Planting])
+    SowSeeds[/Sow seeds or transplant seedlings/]
+    WaterPlants[Water thoroughly after planting]
+    MulchBeds[Apply mulch layer]
+    GrowthCheck{Are plants growing well?}
+    Fertilize[[Fertilization Routine]]
+    PestControl[[Pest Management Routine]]
+    Harvest[Harvest mature crops]
+    RecordYield[/Record yield and observations/]
+end
+
+BedInspection -- Approved --> PlantingStart
+PlantingStart --> SowSeeds
+SowSeeds --> WaterPlants
+WaterPlants --> MulchBeds
+MulchBeds --> GrowthCheck
+GrowthCheck -- No --> Fertilize
+Fertilize --> PestControl
+PestControl --> GrowthCheck
+GrowthCheck -- Yes --> Harvest
+Harvest --> RecordYield
+RecordYield --> GardenLog
+GardenLog -- Store data --> End

@@ -1,0 +1,82 @@
+graph RL
+    N0([start])
+    N1([Subscription Service])
+    N2[(Customer Inquiry)]
+    N3[/Wishlist Management/]
+    N4(Delivery Tracking)
+    N5(Invoice Generation)
+    N6[/Loyalty Points/]
+    N7[Customer Review]
+    N8[(User Account Management)]
+    N9(Fraud Detection)
+    N10([end])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    subgraph Payment Gateway Reconciliation
+        nest0_0[(Stock Replenishment)]
+        nest0_1[Add to Cart]
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 --> N4
+    N4 -.-> N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 --> N8
+    N8 --> N9
+    N9 -.-> N10
+    nest0_0 -.-> nest0_1
+    N9 -.-> |delivers| nest0_0
+    nest0_1 -.-> N3
+    N3 -.-> S0
+    S0 -.-> N7
+    S0 -.-> N9
+    S0 --> |recommends| N5
+    N3 --> S1
+    S1 -.-> N10
+    S1 -.-> |pays| N7
+    N1 --> M0
+    N0 -.-> |secures| M0
+    M0 -.-> N3
+    style N0 fill:#E0F2F1,stroke:#4DB6AC
+    style N1 fill:#E0F2F1,stroke:#4DB6AC
+    style N2 fill:#EFE6FF,stroke:#C2B2F0
+    style N3 fill:#C2E8E6,stroke:#61CAC3
+    style N4 fill:#EFE6FF,stroke:#C2B2F0
+    style N5 fill:#E0F2F1,stroke:#4DB6AC
+    style N6 fill:#EFE6FF,stroke:#C2B2F0
+    style N7 fill:#E0F2F1,stroke:#4DB6AC
+    style N8 fill:#E0F2F1,stroke:#4DB6AC
+    style N9 fill:#E0F2F1,stroke:#4DB6AC
+    style N10 fill:#C2E8E6,stroke:#61CAC3
+    style S0 fill:#EFE6FF,stroke:#C2B2F0
+    style S1 fill:#E0F2F1,stroke:#4DB6AC
+    style M0 fill:#E0F2F1,stroke:#4DB6AC
+    style nest0_0 fill:#EFE6FF,stroke:#C2B2F0
+    style nest0_1 fill:#C2E8E6,stroke:#61CAC3
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#C2B2F0,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#4DB6AC,stroke-width:2px,fill:none;

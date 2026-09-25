@@ -1,0 +1,106 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Patient requires surgery])
+END([Discharge completed])
+ABORT([ ])
+EHR[(Electronic Health Record Database)]
+INSURANCE[(Insurance Authorization System)]
+
+START --> ER
+ER -->|Register patient| EHR
+INSURANCE -->|Approval received| SCHED
+INSURANCE -->|Denied| ABORT
+
+%% Preoperative Phase
+subgraph Preoperative Phase
+ER[/Patient registration and demographic capture/]
+TRIAGE[Initial clinical assessment]
+CONSULT[[Specialist surgical consultation]]
+DIAG[/Diagnostic tests and imaging/]
+REVIEW[Review test results]
+DECIDE_SURG{Is surgery required?}
+CONSENT[Obtain informed consent]
+AUTH[Insurance authorization request]
+SCHED[Schedule surgery date]
+PREP[Preoperative instructions provided]
+CLEAR{Preoperative clearance obtained?}
+ANES_ASSESS[[Anesthesia evaluation]]
+LABS[/Preoperative laboratory tests/]
+END_PRE([Pre-op complete])
+end
+
+ER --> TRIAGE
+TRIAGE --> CONSULT
+CONSULT --> DIAG
+DIAG --> REVIEW
+REVIEW --> DECIDE_SURG
+DECIDE_SURG -- No --> ABORT
+DECIDE_SURG -- Yes --> CONSENT
+CONSENT --> AUTH
+AUTH -->|Submit request| INSURANCE
+SCHED --> PREP
+PREP --> CLEAR
+CLEAR -- No --> ANES_ASSESS
+CLEAR -- Yes --> LABS
+ANES_ASSESS --> LABS
+LABS --> END_PRE
+END_PRE --> OR_PREP
+
+%% Intraoperative Phase
+subgraph Intraoperative Phase
+OR_PREP[Prepare operating room]
+VERIFY{Identity and site verified?}
+TIMEOUT[[Surgical safety timeout]]
+ANESTH[Administer anesthesia]
+MONITOR[/Continuous vital monitoring/]
+INCISION[Perform surgical incision]
+PROCEDURE[Conduct surgical procedure]
+COMP{Complication detected?}
+MANAGE[Manage intraoperative complication]
+CLOSE[Close incision]
+TRANSFER[Transfer to recovery room]
+end
+
+OR_PREP --> VERIFY
+VERIFY -- No --> ABORT
+VERIFY -- Yes --> TIMEOUT
+TIMEOUT --> ANESTH
+ANESTH --> MONITOR
+MONITOR --> INCISION
+INCISION --> PROCEDURE
+PROCEDURE --> COMP
+COMP -- Yes --> MANAGE
+COMP -- No --> CLOSE
+MANAGE --> CLOSE
+CLOSE --> TRANSFER
+
+%% Postoperative Phase
+subgraph Postoperative Phase
+RECOVERY[Post anesthesia care]
+OBSERVE[/Monitor recovery status/]
+STABLE{Patient stable?}
+INTERVENE[Provide medical intervention]
+WARD[Transfer to inpatient ward]
+MEDS[Administer medications]
+EDUCATE[Educate patient on recovery plan]
+FOLLOWUP[Schedule follow up visit]
+DOCUMENT[[Document surgical report]]
+BILLING[/Process billing information/]
+COMPLETE([Surgery episode closed])
+end
+
+TRANSFER --> RECOVERY
+RECOVERY --> OBSERVE
+OBSERVE --> STABLE
+STABLE -- No --> INTERVENE
+STABLE -- Yes --> WARD
+INTERVENE --> OBSERVE
+WARD --> MEDS
+MEDS --> EDUCATE
+EDUCATE --> FOLLOWUP
+FOLLOWUP --> DOCUMENT
+DOCUMENT -->|Update records| EHR
+DOCUMENT --> BILLING
+BILLING --> COMPLETE
+COMPLETE --> END

@@ -1,0 +1,87 @@
+flowchart TD
+
+Start([Client onboarding initiated])
+End([Onboarding completed])
+Abort([Onboarding terminated])
+EmptyExit([ ])
+
+CRM[(CRM Database)]
+DocStore[(Document Repository)]
+AuditDB[(Audit Log Database)]
+
+Start --> IntakeForm
+Start -- Trigger --> CRM
+
+subgraph Initial_Engagement [Initial Engagement]
+    IntakeForm[/Client submits onboarding form/]
+    CaptureLead[Record lead information in system]
+    AssignRep[Assign relationship manager]
+    IntroCall[Schedule introductory call]
+    NeedsAssessment[Conduct needs assessment meeting]
+    Qualified{Is client qualified?}
+    RejectNotice[Send polite rejection notice]
+    ArchiveLead[Archive unqualified lead]
+end
+
+IntakeForm --> CaptureLead
+CaptureLead --> AssignRep
+AssignRep -- Scheduled --> IntroCall
+IntroCall --> NeedsAssessment
+NeedsAssessment --> Qualified
+Qualified -- No --> RejectNotice
+RejectNotice --> ArchiveLead
+ArchiveLead --> Abort
+Qualified -- Yes --> KYCStart
+
+subgraph Compliance_and_Verification [Compliance and Verification]
+    KYCStart[Initiate KYC process]
+    CollectDocs[/Collect identity and corporate documents/]
+    UploadDocs[Upload documents to repository]
+    VerifyIdentity[[Run identity verification service]] 
+    SanctionsCheck[[Screen against sanctions lists]]
+    RiskAssessment[Perform risk assessment scoring]
+    RiskLevel{Is risk acceptable?}
+    EscalateReview[Escalate to compliance officer]
+    ComplianceApproval{Compliance approval granted?}
+end
+
+KYCStart --> CollectDocs
+CollectDocs --> UploadDocs
+UploadDocs --> DocStore
+UploadDocs --> VerifyIdentity
+VerifyIdentity -- Passed --> SanctionsCheck
+VerifyIdentity -- Failed --> EscalateReview
+SanctionsCheck --> RiskAssessment
+RiskAssessment --> RiskLevel
+RiskLevel -- Low or Medium --> ComplianceApproval
+RiskLevel -- High --> EscalateReview
+EscalateReview --> ComplianceApproval
+ComplianceApproval -- Rejected --> Abort
+ComplianceApproval -- Approved --> AgreementPrep
+
+subgraph Agreement_and_Setup [Agreement and Account Setup]
+    AgreementPrep[Prepare service agreement]
+    SendContract[/Send contract for signature/]
+    Signed{Contract signed?}
+    Reminder[Send signature reminder]
+    CreateAccount[Create client account in system]
+    ConfigureServices[Configure subscribed services]
+    InternalNotify[Notify internal stakeholders]
+    WelcomePack[/Send welcome package to client/]
+end
+
+AgreementPrep --> SendContract
+SendContract --> Signed
+Signed -- No --> Reminder
+Reminder --> SendContract
+Signed -- Yes --> CreateAccount
+CreateAccount --> CRM
+CreateAccount --> ConfigureServices
+ConfigureServices --> InternalNotify
+InternalNotify --> WelcomePack
+WelcomePack --> End
+
+CRM --> AuditDB
+ComplianceApproval -- Log decision --> AuditDB
+End --> EmptyExit
+Abort --> EmptyExit

@@ -1,0 +1,70 @@
+flowchart TD
+
+A([Event Planning Begins])
+B[Define event goals and target audience]
+C[/Collect participant registrations/]
+D[(Participant Database)]
+E[Verify registration details]
+F{Is registration complete?}
+G[Request missing information]
+H[Confirm attendance via email]
+I([ ])
+J[Design matching criteria]
+K[[Configure matching algorithm]] 
+L[Generate participant pairings]
+M[(Matching Records)]
+N[Prepare venue layout and seating plan]
+O[Set up check-in desk]
+P[/Check in participants on arrival/]
+Q{Is participant on list?}
+R[Resolve registration issues]
+S[Provide name tag and schedule]
+T([ ])
+U[Host opening briefing and explain rules]
+V[Start timed dating rounds]
+W{Is round time over?}
+X[Signal rotation]
+Y[Move participants to next table]
+Z[(Match Feedback Database)]
+AA[/Collect mutual interest selections/]
+AB[[Process mutual matches]]
+AC{Are there mutual matches?}
+AD[Notify matched participants]
+AE[Send follow-up thank you email]
+AF([Event Concludes])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+G --> C
+F -- Yes --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- No --> R
+R --> O
+Q -- Yes --> S
+S --> T
+T --> U
+U --> V
+V --> W
+W -- Yes --> X
+X --> Y
+Y -- Next Round --> V
+W -- No --> AA
+AA --> Z
+Z --> AB
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> AE
+AE --> AF

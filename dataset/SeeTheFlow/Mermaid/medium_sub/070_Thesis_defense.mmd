@@ -1,0 +1,87 @@
+flowchart TD
+
+Start([Thesis Defense Process Begins])
+PolicyDB[(University Regulations Database)]
+ArchiveDB[(Thesis Archive Repository)]
+End([Degree Awarded and Process Closed])
+
+Start --> Proposal
+PolicyDB --> Eligibility
+
+subgraph Preparation Phase
+Proposal[Submit final thesis manuscript]
+Eligibility{Eligibility confirmed?}
+ReviseEnrollment[Resolve enrollment or credit issues]
+SupervisorApproval[Supervisor approves readiness]
+ScheduleRequest[/Submit defense scheduling form/]
+CommitteeNomination[Nominate examination committee]
+CommitteeApproval{Committee approved by graduate school?}
+Logistics[Arrange room, date, and equipment]
+CandidateNotify[/Send formal defense invitation/]
+DryRun[[Conduct rehearsal presentation]]
+ReadyCheck{Candidate ready for defense?}
+PrepComplete([ ])
+end
+
+Proposal --> Eligibility
+Eligibility -- No --> ReviseEnrollment
+ReviseEnrollment --> Eligibility
+Eligibility -- Yes --> SupervisorApproval
+SupervisorApproval --> ScheduleRequest
+ScheduleRequest --> CommitteeNomination
+CommitteeNomination --> CommitteeApproval
+CommitteeApproval -- No --> CommitteeNomination
+CommitteeApproval -- Yes --> Logistics
+Logistics --> CandidateNotify
+CandidateNotify --> DryRun
+DryRun --> ReadyCheck
+ReadyCheck -- No --> DryRun
+ReadyCheck -- Yes --> PrepComplete
+
+PrepComplete --> DefenseStart
+
+subgraph Defense Session
+DefenseStart([Defense session opens])
+OpeningRemarks[Chair introduces committee and candidate]
+CandidatePresentation[Deliver thesis presentation]
+QASession[Committee questions and discussion]
+AudienceQuestions{Are there audience questions?}
+AudienceDiscussion[Facilitate audience discussion]
+ClosedDeliberation[[Committee private deliberation]]
+EvaluationForm[/Complete evaluation reports/]
+DecisionPoint{Is thesis accepted?}
+SessionClose([ ])
+end
+
+DefenseStart --> OpeningRemarks
+OpeningRemarks --> CandidatePresentation
+CandidatePresentation --> QASession
+QASession --> AudienceQuestions
+AudienceQuestions -- Yes --> AudienceDiscussion
+AudienceQuestions -- No --> ClosedDeliberation
+AudienceDiscussion --> ClosedDeliberation
+ClosedDeliberation --> EvaluationForm
+EvaluationForm --> DecisionPoint
+
+subgraph Post-Defense Actions
+MinorRevisions[Address minor revisions]
+MajorRevisions[Complete major revisions]
+RevisionReview{Revisions approved?}
+FinalSubmission[/Submit final corrected thesis/]
+ArchiveUpload[Upload thesis to repository]
+DegreeRecommendation[Recommend degree conferral]
+ProcessClosure([ ])
+end
+
+DecisionPoint -- Pass with minor revisions --> MinorRevisions
+DecisionPoint -- Pass with major revisions --> MajorRevisions
+DecisionPoint -- Fail --> ReviseEnrollment
+MinorRevisions --> FinalSubmission
+MajorRevisions --> RevisionReview
+RevisionReview -- Approved --> FinalSubmission
+RevisionReview -- Not approved --> MajorRevisions
+FinalSubmission --> ArchiveUpload
+ArchiveUpload --> ArchiveDB
+ArchiveUpload --> DegreeRecommendation
+DegreeRecommendation --> ProcessClosure
+ProcessClosure --> End

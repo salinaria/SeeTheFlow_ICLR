@@ -1,0 +1,46 @@
+flowchart TD
+    Start([Start])
+    Browse[Browse]
+    NeedDecision{NeedDecision}
+    Filter[Filter]
+    Compare[[Compare]]
+    CheckReviews[/CheckReviews/]
+    BudgetDecision{BudgetDecision}
+    AdjustBudget[AdjustBudget]
+    SelectModel[SelectModel]
+    InventoryDB[(InventoryDB)]
+    AddToCart[AddToCart]
+    Warranty[/Warranty/]
+    CartReview[CartReview]
+    ProceedDecision{ProceedDecision}
+    PaymentProcess[[PaymentProcess]]
+    PaymentGateway[(PaymentGateway)]
+    OrderConfirm[/OrderConfirm/]
+    ScheduleDelivery[ScheduleDelivery]
+    End([End])
+    Exit([Exit])
+    EmptyEnd([EmptyEnd])
+
+    Start -- Begin search --> Browse
+    Browse --> NeedDecision
+    NeedDecision -- Yes --> Filter
+    NeedDecision -- No --> Exit
+    Filter -- Refine options --> Compare
+    Compare --> CheckReviews
+    CheckReviews --> BudgetDecision
+    BudgetDecision -- Within budget --> SelectModel
+    BudgetDecision -- Over budget --> AdjustBudget
+    AdjustBudget --> Filter
+    SelectModel --> InventoryDB
+    InventoryDB -- In stock --> AddToCart
+    InventoryDB -- Out of stock --> Browse
+    AddToCart --> Warranty
+    Warranty --> CartReview
+    CartReview --> ProceedDecision
+    ProceedDecision -- Proceed --> PaymentProcess
+    ProceedDecision -- Cancel --> EmptyEnd
+    PaymentProcess --> PaymentGateway
+    PaymentGateway -- Approved --> OrderConfirm
+    PaymentGateway -- Declined --> PaymentProcess
+    OrderConfirm --> ScheduleDelivery
+    ScheduleDelivery --> End

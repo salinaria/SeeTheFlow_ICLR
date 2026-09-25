@@ -1,0 +1,56 @@
+flowchart TD
+    Start([Farmers Market Day Begins])
+    End([Market Closes Successfully])
+    Empty([ ])
+
+    VendorArrival[Farmers arrive and check in at the entrance]
+    AssignStall[Assign Stall]
+    StallMapDB[(Stall Allocation Database)]
+    InspectGoods[Inspect fresh produce and handmade goods]
+    QualityOK{Quality meets standards?}
+    RejectGoods[Reject non-compliant items]
+    SetupBooth[Set up displays and pricing signage]
+    OpenMarket[Open Market]
+    CustomerArrive[Customers enter the market]
+    BrowseProducts[Browse Stalls]
+    NeedAssistance{Need assistance?}
+    ProvideInfo[Provide product details and recommendations]
+    SelectItems[Select Items]
+    ProcessPayment[Process Payment]
+    PaymentGateway[(Payment System)]
+    PaymentSuccess{Payment approved?}
+    IssueReceipt[/Generate receipt and confirm purchase/]
+    UpdateInventory[Update Inventory]
+    InventoryDB[(Inventory Records)]
+    CloseMarket[Close Market]
+    Cleanup[Clean up stalls and common areas]
+    DailyReport[[Generate Daily Sales Report]]
+    FeedbackIO[/Collect customer feedback forms/]
+
+    Start --> VendorArrival
+    VendorArrival -- Check-in complete --> AssignStall
+    AssignStall --> StallMapDB
+    StallMapDB -- Stall confirmed --> InspectGoods
+    InspectGoods --> QualityOK
+    QualityOK -- No --> RejectGoods
+    QualityOK -- Yes --> SetupBooth
+    RejectGoods --> Empty
+    SetupBooth --> OpenMarket
+    OpenMarket -- Market open --> CustomerArrive
+    CustomerArrive --> BrowseProducts
+    BrowseProducts --> NeedAssistance
+    NeedAssistance -- Yes --> ProvideInfo
+    NeedAssistance -- No --> SelectItems
+    ProvideInfo --> SelectItems
+    SelectItems --> ProcessPayment
+    ProcessPayment --> PaymentGateway
+    PaymentGateway --> PaymentSuccess
+    PaymentSuccess -- Approved --> IssueReceipt
+    PaymentSuccess -- Declined --> ProcessPayment
+    IssueReceipt --> UpdateInventory
+    UpdateInventory --> InventoryDB
+    InventoryDB --> FeedbackIO
+    FeedbackIO --> CloseMarket
+    CloseMarket -- End of day --> Cleanup
+    Cleanup --> DailyReport
+    DailyReport --> End

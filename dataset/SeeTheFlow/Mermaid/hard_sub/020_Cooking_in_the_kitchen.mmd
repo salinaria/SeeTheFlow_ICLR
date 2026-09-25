@@ -1,0 +1,104 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start Cooking])
+End([Meal Completed])
+Pause([ ])
+RecipeDB[(Recipe Database)]
+InventoryDB[(Inventory Stock)]
+TimerSystem[[Timer Service]]
+CleanupService[[Cleaning Routine]]
+
+Start --> -- Initiate --> DecideMeal
+Pause --> -- Resume --> ContinueCooking
+ContinueCooking --> End
+
+DecideMeal{Choose a recipe?}
+DecideMeal --> -- Select existing --> RetrieveRecipe
+DecideMeal --> -- Create new --> PlanMeal
+
+RetrieveRecipe[/Load recipe details/]
+PlanMeal[Outline desired dish and flavors]
+RetrieveRecipe --> RecipeDB
+RecipeDB --> -- Data fetched --> ReviewRecipe
+PlanMeal --> ReviewRecipe
+
+ReviewRecipe[Carefully read the full recipe instructions]
+ReviewRecipe --> CheckIngredients
+
+CheckIngredients{All ingredients available?}
+CheckIngredients --> -- Yes --> GatherIngredients
+CheckIngredients --> -- No --> CreateShoppingList
+
+CreateShoppingList[/Prepare shopping list/]
+CreateShoppingList --> PurchaseItems
+PurchaseItems[Buy missing ingredients]
+PurchaseItems --> InventoryDB
+InventoryDB --> -- Updated --> GatherIngredients
+
+subgraph Preparation Phase
+GatherIngredients[Collect all required ingredients]
+WashProduce[Wash vegetables and fruits thoroughly]
+MeasureIngredients[Measure precise quantities]
+ChopIngredients[Chop, slice, and dice components]
+MarinateFood[Marinate proteins if required]
+PreheatAppliance[Preheat oven or pan]
+PrepComplete([ ])
+end
+
+GatherIngredients --> WashProduce
+WashProduce --> MeasureIngredients
+MeasureIngredients --> ChopIngredients
+ChopIngredients --> -- If required --> MarinateFood
+ChopIngredients --> -- Skip --> PreheatAppliance
+MarinateFood --> PreheatAppliance
+PreheatAppliance --> PrepComplete
+
+subgraph Cooking Phase
+HeatOil[Heat oil in pan]
+AddIngredients[Add ingredients in sequence]
+StirFood[Stir and monitor texture]
+AdjustSeasoning[Adjust seasoning to taste]
+MonitorTimer[Track cooking time]
+CheckDoneness{Is food cooked properly?}
+ContinueHeating[Continue heating process]
+RemoveFromHeat[Remove food from heat]
+RestFood[Allow dish to rest briefly]
+CookingComplete([ ])
+end
+
+PrepComplete --> HeatOil
+HeatOil --> AddIngredients
+AddIngredients --> StirFood
+StirFood --> AdjustSeasoning
+AdjustSeasoning --> MonitorTimer
+MonitorTimer --> TimerSystem
+TimerSystem --> -- Alert --> CheckDoneness
+CheckDoneness --> -- No --> ContinueHeating
+ContinueHeating --> StirFood
+CheckDoneness --> -- Yes --> RemoveFromHeat
+RemoveFromHeat --> RestFood
+RestFood --> CookingComplete
+
+subgraph Plating and Serving
+SelectPlates[Select appropriate serving plates]
+PlateDish[Plate the dish attractively]
+GarnishDish[Add final garnishes]
+ServeMeal[Serve meal to guests]
+CollectFeedback[/Gather feedback/]
+ServingComplete([ ])
+end
+
+CookingComplete --> SelectPlates
+SelectPlates --> PlateDish
+PlateDish --> GarnishDish
+GarnishDish --> ServeMeal
+ServeMeal --> CollectFeedback
+CollectFeedback --> -- Positive --> ServingComplete
+CollectFeedback --> -- Improvements noted --> ReviewRecipe
+
+ServingComplete --> Cleanup
+
+Cleanup[Clean kitchen surfaces and tools]
+Cleanup --> CleanupService
+CleanupService --> -- Finished --> End

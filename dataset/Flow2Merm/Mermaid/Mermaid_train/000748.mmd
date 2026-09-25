@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive `num_list`"/]
+    B --> C["Set `zero_list` as an empty list"]
+    C --> D["Set `non_zero_list` as an empty list"]
+    D --> E{"For each `i` in `num_list`"}
+    E -->|Yes| F{"Is `i` equal to 0?"}
+    F -->|Yes| G["Append `i` to `zero_list`"]
+    G --> H{"More elements in `num_list`?"}
+    H -->|Yes| E
+    H -->|No| I["Extend `non_zero_list` with `zero_list`"]
+    F -->|No| J["Append `i` to `non_zero_list`"]
+    J --> H
+    I --> K[/"Return combined `non_zero_list`"/]
+    K --> L(["End"])

@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Visit Intention Triggered])
+End([Visit Completed])
+Void([ ])
+VisitorDB[(Visitor Records Database)]
+InmateDB[(Inmate Information Database)]
+ScheduleDB[(Visitation Schedule Database)]
+
+Start --> A1
+
+subgraph Pre-Visit Application and Approval
+A1[Access prison visitation portal]
+A2[/Submit visitor application form/]
+A3[Provide identification details]
+A4[/Upload required documents/]
+A5[Application completeness check]
+A6{Is the application complete?}
+A7[Notify applicant to correct errors]
+A8[Perform background screening]
+A9[[Run criminal record verification]] 
+A10{Is visitor eligible?}
+A11[Approve visitation request]
+A12[Reject application]
+A13[/Send approval notification/]
+A14[/Send rejection notice/]
+A15[Schedule visit date and time]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A2
+A6 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+A10 -- No --> A12
+A12 --> A14
+A10 -- Yes --> A11
+A11 --> A13
+A13 --> A15
+A15 --> ScheduleDB
+A8 --> VisitorDB
+A15 --> InmateDB
+
+subgraph Arrival and Security Screening
+B1[Arrive at prison facility]
+B2[/Present identification at reception/]
+B3[Verify visitor identity]
+B4{Identity confirmed?}
+B5[Access denied and log incident]
+B6[Issue visitor badge]
+B7[Store personal belongings in locker]
+B8[Pass through metal detector]
+B9{Security alarm triggered?}
+B10[Conduct manual search]
+B11{Prohibited items found?}
+B12[Confiscate items and terminate visit]
+B13[Clear visitor for entry]
+end
+
+A15 --> B1 -- On scheduled date -->
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 -- Yes --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> B13
+B9 -- No --> B13
+
+subgraph Visitation Session and Exit
+C1[Escort visitor to visitation area]
+C2[Confirm inmate availability]
+C3{Inmate available?}
+C4[Reschedule visit]
+C5[Begin supervised visitation session]
+C6[[Monitor interaction in real time]]
+C7{Violation of rules observed?}
+C8[Issue warning to visitor and inmate]
+C9{Serious misconduct?}
+C10[Terminate visit immediately]
+C11[Log visitation details]
+C12[/Collect visitor badge/]
+C13[Return personal belongings]
+C14[Visitor exits facility]
+end
+
+B13 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> End
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C11
+C7 -- Yes --> C8
+C8 --> C9
+C9 -- Yes --> C10
+C10 --> C11
+C9 -- No --> C6
+C11 --> C12
+C12 --> C13
+C13 --> C14
+C14 --> Void
+Void --> End
+C11 --> VisitorDB
+C11 --> ScheduleDB

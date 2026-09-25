@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive([Archive])
+AssetsDB[(AssetsDB)]
+BackupDB[(BackupDB)]
+
+Start --> IntakeForm[/IntakeForm/]
+IntakeForm --> ScopeReview[ScopeReview]
+ScopeReview --> ApprovalGate{ApprovalGate}
+
+ApprovalGate -- No --> ReviseScope[ReviseScope]
+ReviseScope --> ScopeReview
+ApprovalGate -- Yes --> CreateProject[CreateProject]
+
+CreateProject --> AssetsDB
+CreateProject --> BackupInit[BackupInit]
+BackupInit --> BackupDB
+
+subgraph Pre_Production [Pre_Production]
+    ScriptReview[ScriptReview]
+    ShotList[ShotList]
+    AssetIngest[/AssetIngest/]
+    OrganizeMedia[OrganizeMedia]
+    SyncMedia[[SyncMedia]]
+    QualityCheck{QualityCheck}
+    RequestMissing[/RequestMissing/]
+end
+
+CreateProject --> ScriptReview
+ScriptReview --> ShotList
+ShotList --> AssetIngest
+AssetIngest --> OrganizeMedia
+OrganizeMedia --> SyncMedia
+SyncMedia --> QualityCheck
+QualityCheck -- No --> RequestMissing
+RequestMissing --> AssetIngest
+QualityCheck -- Yes --> RoughCutStart[RoughCutStart]
+
+subgraph Editing_Process [Editing_Process]
+    RoughCutStart --> AssembleTimeline[AssembleTimeline]
+    AssembleTimeline --> TrimClips[TrimClips]
+    TrimClips --> AddTransitions[AddTransitions]
+    AddTransitions --> InsertGraphics[/InsertGraphics/]
+    InsertGraphics --> AudioEdit[AudioEdit]
+    AudioEdit --> MusicSelect[/MusicSelect/]
+    MusicSelect --> ColorCorrection[[ColorCorrection]]
+    ColorCorrection --> InternalReview{InternalReview}
+    InternalReview -- No --> TrimClips
+    InternalReview -- Yes --> FineCut[FineCut]
+end
+
+subgraph Post_Production [Post_Production]
+    FineCut --> ColorGrading[[ColorGrading]]
+    ColorGrading --> SoundDesign[SoundDesign]
+    SoundDesign --> ExportDraft[/ExportDraft/]
+    ExportDraft --> ClientReview{ClientReview}
+    ClientReview -- Revisions --> ApplyChanges[ApplyChanges]
+    ApplyChanges --> ExportDraft
+    ClientReview -- Approved --> FinalExport[/FinalExport/]
+    FinalExport --> QualityControl{QualityControl}
+    QualityControl -- No --> FixIssues[FixIssues]
+    FixIssues --> FinalExport
+    QualityControl -- Yes --> DeliverVideo[/DeliverVideo/]
+end
+
+DeliverVideo --> BackupFinal[BackupFinal]
+BackupFinal --> BackupDB
+DeliverVideo --> End
+End --> Archive

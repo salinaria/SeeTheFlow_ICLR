@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Bail Hearing Triggered])
+End([Bail Decision Finalized])
+EmptyEnd([ ])
+
+ArrestReport[/Arrest report submitted/]
+ChargesFiled[/Charges formally filed/]
+CriminalDB[(Criminal Records Database)]
+CourtCalendar[(Court Scheduling System)]
+
+Start --> ArrestReport
+ArrestReport --> ChargesFiled
+ChargesFiled --> CourtCalendar
+ChargesFiled --> CriminalDB
+CourtCalendar --> HearingScheduled
+CriminalDB --> PriorHistoryCheck
+
+HearingScheduled[Hearing scheduled]
+PriorHistoryCheck[Retrieve prior convictions]
+
+subgraph Pre-Hearing Review
+    CaseFileReview[Review complete case file]
+    VerifyIdentity[Verify defendant identity]
+    RiskAssessmentInit[Initiate risk assessment]
+    ValidateCharges{Are charges valid?}
+    EvidenceSummary[/Summarize prosecution evidence/]
+    DefenseInputRequest[Request preliminary defense input]
+    VictimImpactCheck[/Check victim impact statements/]
+    CommunityTiesReview[Assess community ties]
+    EmploymentStatus[/Verify employment status/]
+    ImmigrationStatus[/Check immigration status/]
+end
+
+HearingScheduled --> CaseFileReview
+CaseFileReview --> VerifyIdentity
+VerifyIdentity --> RiskAssessmentInit
+RiskAssessmentInit --> ValidateCharges
+ValidateCharges -- Yes --> EvidenceSummary
+ValidateCharges -- No --> ReleaseNoBail
+EvidenceSummary --> DefenseInputRequest
+DefenseInputRequest --> VictimImpactCheck
+VictimImpactCheck --> CommunityTiesReview
+CommunityTiesReview --> EmploymentStatus
+EmploymentStatus --> ImmigrationStatus
+ImmigrationStatus --> PriorHistoryCheck
+
+subgraph Bail Hearing Proceedings
+    OpenHearing([Court hearing opened])
+    ProsecutionArgument[Prosecution presents arguments]
+    DefenseArgument[Defense presents arguments]
+    FlightRiskEval{Flight risk?}
+    DangerAssessment{Danger to community?}
+    FinancialAssessment[/Assess financial capacity/]
+    BailGuidelines[[Apply statutory bail guidelines]]
+    ConsiderAlternatives[Consider non-monetary conditions]
+    PublicSafetyReview[Evaluate public safety factors]
+    JudicialQuestions[Judge asks clarifying questions]
+end
+
+PriorHistoryCheck --> OpenHearing
+OpenHearing --> ProsecutionArgument
+ProsecutionArgument --> DefenseArgument
+DefenseArgument --> JudicialQuestions
+JudicialQuestions --> FlightRiskEval
+FlightRiskEval -- High --> DangerAssessment
+FlightRiskEval -- Low --> FinancialAssessment
+DangerAssessment -- Significant --> PublicSafetyReview
+DangerAssessment -- Minimal --> FinancialAssessment
+PublicSafetyReview --> BailGuidelines
+FinancialAssessment --> BailGuidelines
+BailGuidelines --> ConsiderAlternatives
+
+subgraph Decision and Conditions
+    ReleaseNoBail[Release on recognizance]
+    SetMonetaryBail[Set monetary bail amount]
+    DenyBail[Deny bail]
+    SetConditions[Impose release conditions]
+    ElectronicMonitoring[[Order electronic monitoring]]
+    TravelRestrictions[Impose travel restrictions]
+    ReportingRequirements[Require periodic reporting]
+    WrittenOrder[/Issue written bail order/]
+    NotifyParties[Notify all parties]
+end
+
+ConsiderAlternatives --> ReleaseNoBail
+ConsiderAlternatives --> SetMonetaryBail
+PublicSafetyReview -- Extreme risk --> DenyBail
+SetMonetaryBail --> SetConditions
+ReleaseNoBail --> SetConditions
+SetConditions --> ElectronicMonitoring
+SetConditions --> TravelRestrictions
+SetConditions --> ReportingRequirements
+ElectronicMonitoring --> WrittenOrder
+TravelRestrictions --> WrittenOrder
+ReportingRequirements --> WrittenOrder
+DenyBail --> WrittenOrder
+WrittenOrder --> NotifyParties
+NotifyParties --> End
+ReleaseNoBail --> End
+DenyBail --> End
+End --> EmptyEnd

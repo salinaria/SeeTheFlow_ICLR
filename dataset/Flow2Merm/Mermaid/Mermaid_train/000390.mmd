@@ -1,0 +1,31 @@
+flowchart TD
+    A(["Start"]) --> B["Turn on hazard lights"]
+    B --> C["Set car to neutral/park"]
+    C --> D["Apply parking brake"]
+    D --> E["Turn off air conditioning"]
+    E --> F["Keep engine running"]
+    F --> G{"Check for Steam or Coolant Boiling Over"}
+    G -->|Yes| H["Stop engine. Wait."]
+    H --> I(["End"])
+    G -->|No| J["Re-check for Coolant or Steam"]
+    J -->|Yes| K["Stop engine. Wait."]
+    K --> I
+    J -->|No| L["Inspect Cooling Fan"]
+    L --> M{"Is cooling fan operating?"}
+    M -->|No| N["Stop engine"]
+    N --> I
+    M -->|Yes| O["Inspect Main Belt"]
+    O --> P{"Is the belt loose or broken?"}
+    P -->|Yes| Q["Stop engine. Call mechanic"]
+    Q --> I
+    P -->|No| R["Check for Leaks Under Vehicle"]
+    R --> S{"Is coolant leaking?"}
+    S -->|Yes| T["Stop engine. Call mechanic"]
+    T --> I
+    S -->|No| U["Check Coolant Reservoir"]
+    U --> V{"Is the reservoir dry or low?"}
+    V -->|Yes| W["Add fresh water. Fill to half full"]
+    W --> X["Continue Adding Water"]
+    X --> Y["Normalized Temperature Gauge"]
+    Y --> Z(["End: Take Vehicle to Mechanic"])
+    V -->|No| X

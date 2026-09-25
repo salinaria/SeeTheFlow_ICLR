@@ -1,0 +1,32 @@
+flowchart TD
+    A(["Is Administrator Password Required?"]) --> B["Search for 'google'"]
+    B --> C["Access Password Manager in Firefox"]
+    C --> D["Is the browser Safari?"]
+    D --> E{"Access Password Manager in Safari"}
+    E -->|No| F["Use Safari steps"]
+    F --> G["Start"]
+    E -->|Yes| H{"Close Password Manager"}
+    H -->|No| I["End - Process completed"]
+    I --> J["Potential Notification of Login to Target"]
+    H -->|Yes| K{"Locate 'accounts.google.com' entry"}
+    K -->|No| L["Find Google Account in Password Manager"]
+    L --> M["Access Password Manager in Internet Explorer"]
+    K -->|Yes| N{"Use Internet Explorer steps"}
+    N -->|No| O["Attempt to login to Gmail account"]
+    O --> P["Is Two-Factor Authentication Enabled?"]
+    N -->|Yes| Q(["Ensure physical access to target's computer"])
+    P --> R["Reveal Password"]
+    R --> S["Is the browser Internet Explorer?"]
+    S --> T["Record Gmail Password and Address"]
+    T --> U["Use Firefox steps"]
+    U --> V{"Acknowledge access not possible without code"}
+    V -->|No| W["End - Browser not supported"]
+    V -->|Yes| X["Enter Administrator Password"]
+    W --> X
+    X --> Y["Open default browser"]
+    Y --> Z{"Access Password Manager in Chrome"}
+    Z -->|No| AA["Wait for target to leave room"]
+    Z -->|Yes| AB["Use Chrome steps"]
+    AB --> AC{"Is the browser Chrome?"}
+    AC --> AD(["Is the browser Firefox?"])
+    AA --> AD

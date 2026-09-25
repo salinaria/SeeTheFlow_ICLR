@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Start])
+End([Repair Completed])
+Abort([Repair Aborted])
+E1([ ])
+ManualDB[(Plumbing Manual Database)]
+PartsInventory[(Parts Inventory)]
+
+Start --> E1
+E1 --> IntakeNote[/Record customer complaint/]
+IntakeNote --> ManualDB
+ManualDB --> ReviewGuide[Review troubleshooting guide]
+ReviewGuide --> DiagnoseStart{Water leaking or draining issue?}
+
+subgraph Preparation Phase
+    A1[Inspect sink area visually]
+    A2[Clear cabinet space]
+    A3[/Gather required tools/]
+    A4[Adjustable wrench ready]
+    A5[Plumber tape and sealant]
+    A6[[Safety Check Routine]]
+    A7{Is water supply on?}
+    A8[Turn off water valves]
+    A9[Disconnect power if disposal exists]
+    A10[Place bucket under trap]
+end
+
+subgraph Diagnosis Phase
+    B1[Run faucet briefly]
+    B2{Leak observed?}
+    B3[Check drain flow]
+    B4{Drain clogged?}
+    B5[Inspect P trap]
+    B6{Trap damaged?}
+    B7[Inspect supply lines]
+    B8{Connection loose?}
+    B9[/Document findings/]
+end
+
+subgraph Repair and Validation Phase
+    C1[[Tighten Connections]]
+    C2[[Replace Washer]]
+    C3[[Clean P Trap]]
+    C4[[Replace P Trap]]
+    C5[[Apply Plumber Tape]]
+    C6[Reassemble components]
+    C7[Turn water supply on]
+    C8[Test for leaks]
+    C9{Leak persists?}
+    C10[Test drainage speed]
+    C11{Drain operating normally?}
+    C12[Clean work area]
+    C13[/Update service record/]
+end
+
+DiagnoseStart -- Yes --> A1
+DiagnoseStart -- No --> Abort
+
+A1 --> A2
+A2 --> A3
+A3 --> A6
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A9
+A8 --> A9
+A9 --> A10
+A10 --> B1
+
+B1 --> B2
+B2 -- Yes --> B7
+B2 -- No --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B9
+B5 --> B6
+B6 -- Yes --> PartsInventory
+B6 -- No --> B9
+PartsInventory --> C4
+
+B7 --> B8
+B8 -- Yes --> C1
+B8 -- No --> B9
+
+B9 --> C5
+
+C1 --> C6
+C2 --> C6
+C3 --> C6
+C4 --> C6
+C5 --> C6
+
+B4 -- Clogged --> C3
+B6 -- Damaged --> C4
+B8 -- Loose --> C1
+
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- Yes --> B9
+C9 -- No --> C10
+C10 --> C11
+C11 -- No --> B9
+C11 -- Yes --> C12
+C12 --> C13
+C13 --> End

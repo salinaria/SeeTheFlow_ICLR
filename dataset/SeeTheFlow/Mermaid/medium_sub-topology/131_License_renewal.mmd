@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+LicenseDB[(LicenseDB)]
+PaymentDB[(PaymentDB)]
+AuditLog[(AuditLog)]
+
+Start --> CheckEligibility
+
+subgraph Application Preparation
+    CheckEligibility[CheckEligibility]
+    EligibilityValid{EligibilityValid}
+    NotifyIneligible[/NotifyIneligible/]
+    CreateApplication[CreateApplication]
+    CollectDocuments[/CollectDocuments/]
+    DocumentChecklist[DocumentChecklist]
+    DocsComplete{DocsComplete}
+    SaveDraft[SaveDraft]
+end
+
+CheckEligibility --> EligibilityValid
+EligibilityValid -- No --> NotifyIneligible
+NotifyIneligible --> Abort
+EligibilityValid -- Yes --> CreateApplication
+CreateApplication --> CollectDocuments
+CollectDocuments --> DocumentChecklist
+DocumentChecklist --> DocsComplete
+DocsComplete -- No --> SaveDraft
+SaveDraft --> CollectDocuments
+DocsComplete -- Yes --> SubmitApplication
+
+subgraph Review and Verification
+    SubmitApplication[SubmitApplication]
+    LogSubmission[[LogSubmission]]
+    AssignOfficer[AssignOfficer]
+    BackgroundCheck[[BackgroundCheck]]
+    ComplianceClear{ComplianceClear}
+    RequestClarification[/RequestClarification/]
+    ReceiveClarification[/ReceiveClarification/]
+    FinalReview[FinalReview]
+    ApprovalDecision{ApprovalDecision}
+end
+
+SubmitApplication --> LogSubmission
+LogSubmission --> AssignOfficer
+AssignOfficer --> BackgroundCheck
+BackgroundCheck --> ComplianceClear
+ComplianceClear -- No --> RequestClarification
+RequestClarification --> ReceiveClarification
+ReceiveClarification --> FinalReview
+ComplianceClear -- Yes --> FinalReview
+FinalReview --> ApprovalDecision
+
+subgraph Payment and Issuance
+    GenerateInvoice[GenerateInvoice]
+    SendInvoice[/SendInvoice/]
+    ReceivePayment[/ReceivePayment/]
+    PaymentConfirmed{PaymentConfirmed}
+    IssueLicense[[IssueLicense]]
+    UpdateRegistry[UpdateRegistry]
+    SendConfirmation[/SendConfirmation/]
+end
+
+ApprovalDecision -- No --> NotifyIneligible
+ApprovalDecision -- Yes --> GenerateInvoice
+GenerateInvoice --> SendInvoice
+SendInvoice --> ReceivePayment
+ReceivePayment --> PaymentConfirmed
+PaymentConfirmed -- No --> SendInvoice
+PaymentConfirmed -- Yes --> IssueLicense
+IssueLicense --> UpdateRegistry
+UpdateRegistry --> LicenseDB
+ReceivePayment --> PaymentDB
+IssueLicense --> SendConfirmation
+SendConfirmation --> End
+
+LogSubmission --> AuditLog
+FinalReview --> AuditLog
+UpdateRegistry --> AuditLog

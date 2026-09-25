@@ -1,0 +1,44 @@
+flowchart TD
+    A([Barbecue Event Initiated])
+    B([ ])
+    C[Define party vision and guest experience]
+    D[/Estimate guest count/]
+    E{Is the guest list finalized?}
+    F[Send invitations]
+    G[/Collect RSVPs/]
+    H[(Guest Database)]
+    I{Is the weather forecast favorable?}
+    J[Confirm outdoor venue setup]
+    K[Activate backup indoor plan]
+    L[[Arrange equipment and seating rental]] 
+    M[Procure ingredients and beverages]
+    N[(Inventory Storage)]
+    O[Prepare marinades and side dishes]
+    P{Are food safety standards met?}
+    Q[Start grilling and cooking process]
+    R[/Serve food and drinks/]
+    S[Monitor guest satisfaction and ambiance]
+    T([Event Successfully Concluded])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Submit count --> E
+    E -- No --> F
+    F --> G
+    G -- Update records --> H
+    H --> E
+    E -- Yes --> I
+    I -- Favorable --> J
+    I -- Unfavorable --> K
+    J --> L
+    K --> L
+    L -- Equipment ready --> M
+    M --> N
+    N --> O
+    O --> P
+    P -- Approved --> Q
+    P -- Issues found --> O
+    Q --> R
+    R -- Guests served --> S
+    S --> T

@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+TranscriptDB[(TranscriptDB)]
+NoticeTrigger([NoticeTrigger])
+ComplianceGate{ComplianceGate}
+
+Start --> NoticeTrigger
+NoticeTrigger --> ComplianceGate
+ComplianceGate -- Yes --> CourtOrder[/CourtOrder/]
+ComplianceGate -- No --> VoluntaryPath[/VoluntaryPath/]
+CourtOrder --> Archive
+VoluntaryPath --> Archive
+
+subgraph Pre_Deposition_Preparation [Pre_Deposition_Preparation]
+A1[A1]
+A2[A2]
+A3[/A3/]
+A4[A4]
+A5{A5}
+A6[A6]
+A7[/A7/]
+A8[A8]
+A9[A9]
+A10{A10}
+A11[A11]
+A12[[A12]]
+A13[/A13/]
+A14{A14}
+A15[A15]
+end
+
+Archive --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A3
+A5 -- Yes --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- Yes --> A11
+A10 -- No --> A12
+A11 --> A12
+A12 --> A13
+A13 --> A14
+A14 -- No --> A6
+A14 -- Yes --> A15
+A15 --> TranscriptDB
+
+subgraph Deposition_Proceeding [Deposition_Proceeding]
+B1([B1])
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[B6]
+B7{B7}
+B8[B8]
+B9[/B9/]
+B10[B10]
+B11{B11}
+B12([B12])
+B13[B13]
+B14[[B14]]
+B15[B15]
+end
+
+TranscriptDB --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B9
+B9 --> B4
+B4 -- Yes --> B5
+B5 --> B7
+B7 -- Yes --> B6
+B7 -- No --> B8
+B4 -- No --> B8
+B8 --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B12 --> B13
+B11 -- No --> B14
+B13 --> B9
+B14 --> B15
+
+subgraph Post_Deposition_Process [Post_Deposition_Process]
+C1[/C1/]
+C2{C2}
+C3[C3]
+C4[/C4/]
+C5{C5}
+C6[C6]
+C7[C7]
+C8[C8]
+C9[[C9]]
+C10{C10}
+C11[C11]
+C12[C12]
+end
+
+B15 --> C1
+C1 --> C2
+C2 -- No --> C1
+C2 -- Yes --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C6 --> C7
+C5 -- No --> C7
+C7 --> C8
+C8 --> C10
+C10 -- No --> C9
+C9 --> C11
+C10 -- Yes --> C11
+C11 --> C12
+C12 --> Archive
+Archive --> End

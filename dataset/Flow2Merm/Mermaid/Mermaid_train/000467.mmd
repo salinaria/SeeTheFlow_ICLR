@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive the object 'obj'"/]
+    B --> C{"Does the object 'obj' have an attribute 'ID_KEY'?"}
+    C -->|"Yes"| D["Retrieve the value of the attribute 'ID_KEY' from 'obj'"]
+    D --> E[/"Return the retrieved ID value"/]
+    E --> F(["End"])
+    C -->|"No"| G["Get the next value from the iterator 'NEXT_ID'"]
+    G --> H["Assign the new ID value to the object 'obj' using the attribute 'ID_KEY'"]
+    H --> I[/"Return the new ID value"/]
+    I --> J(["End"])

@@ -1,0 +1,115 @@
+flowchart TD
+
+Start([Patient decides to visit pharmacy])
+AltStart([ ])
+End([Visit completed])
+InventoryDB[(Inventory Database)]
+InsuranceDB[(Insurance Provider Database)]
+PaymentGateway[(Payment System)]
+ReceiptArchive[(Receipt Archive)]
+
+Start --> Arrival
+AltStart --> Arrival
+
+subgraph Entry_and_Triage [Arrival and Initial Assessment]
+Arrival[Patient arrives at pharmacy]
+QueueCheck{Is there a waiting line?}
+TakeNumber[Take queue number]
+WaitArea[Wait in designated area]
+ApproachCounter[Approach service counter]
+GreetPatient[Pharmacist greets the patient]
+IdentifyNeed{Prescription or OTC request?}
+Arrival --> QueueCheck
+QueueCheck -- Yes --> TakeNumber
+QueueCheck -- No --> ApproachCounter
+TakeNumber --> WaitArea
+WaitArea --> ApproachCounter
+ApproachCounter --> GreetPatient
+GreetPatient --> IdentifyNeed
+end
+
+subgraph Prescription_Handling [Prescription Review and Validation]
+ReceiveRx[/Receive prescription document/]
+CheckLegibility[Verify prescription details]
+ValidRx{Is prescription valid?}
+ClarifyDoctor[Contact prescriber for clarification]
+RejectRx[Explain issue to patient]
+EnterSystem[Enter prescription into system]
+CheckInsurance{Insurance provided?}
+CaptureInsurance[/Scan insurance card/]
+InsuranceVerification[[Verify coverage electronically]]
+CoverageApproved{Coverage approved?}
+CashOption[Offer cash payment option]
+IdentifyNeed -- Prescription --> ReceiveRx
+ReceiveRx --> CheckLegibility
+CheckLegibility --> ValidRx
+ValidRx -- No --> ClarifyDoctor
+ClarifyDoctor --> RejectRx
+RejectRx --> End
+ValidRx -- Yes --> EnterSystem
+EnterSystem --> CheckInsurance
+CheckInsurance -- Yes --> CaptureInsurance
+CaptureInsurance --> InsuranceVerification
+InsuranceVerification --> InsuranceDB
+InsuranceVerification --> CoverageApproved
+CoverageApproved -- No --> CashOption
+CoverageApproved -- Yes --> PrepareMedication
+CheckInsurance -- No --> CashOption
+CashOption --> PrepareMedication
+end
+
+subgraph OTC_and_Consultation [OTC Request and Clinical Consultation]
+DescribeSymptoms[/Patient describes symptoms/]
+AssessCondition[Assess reported condition]
+ReferDoctor{Serious symptoms detected?}
+RecommendProduct[Recommend suitable OTC product]
+ProvideAdvice[Explain dosage and precautions]
+IdentifyNeed -- OTC --> DescribeSymptoms
+DescribeSymptoms --> AssessCondition
+AssessCondition --> ReferDoctor
+ReferDoctor -- Yes --> RejectOTC
+ReferDoctor -- No --> RecommendProduct
+RejectOTC[Advise patient to see doctor]
+RejectOTC --> End
+RecommendProduct --> ProvideAdvice
+ProvideAdvice --> PrepareMedication
+end
+
+subgraph Fulfillment_and_Payment [Dispensing and Checkout]
+PrepareMedication[Retrieve or prepare medication]
+StockCheck{Item in stock?}
+CheckInventory[[Query inventory system]]
+OutOfStock[Inform patient of shortage]
+OfferAlternative{Alternative available?}
+SuggestAlternative[Suggest equivalent product]
+OrderItem[Offer to order item]
+LabelMedication[Generate label and instructions]
+FinalCheck[Perform final verification]
+CounselPatient[Provide medication counseling]
+ProcessPayment[/Process payment/]
+PaymentSuccess{Payment successful?}
+HandlePaymentError[Resolve payment issue]
+PrintReceipt[Print receipt]
+ArchiveReceipt[Store transaction record]
+PrepareMedication --> StockCheck
+StockCheck -- No --> CheckInventory
+CheckInventory --> InventoryDB
+CheckInventory --> OutOfStock
+OutOfStock --> OfferAlternative
+OfferAlternative -- Yes --> SuggestAlternative
+SuggestAlternative --> LabelMedication
+OfferAlternative -- No --> OrderItem
+OrderItem --> End
+StockCheck -- Yes --> LabelMedication
+LabelMedication --> FinalCheck
+FinalCheck --> CounselPatient
+CounselPatient --> ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -- No --> HandlePaymentError
+HandlePaymentError --> ProcessPayment
+PaymentSuccess -- Yes --> PrintReceipt
+PrintReceipt --> ArchiveReceipt
+ArchiveReceipt --> ReceiptArchive
+ArchiveReceipt --> End
+end

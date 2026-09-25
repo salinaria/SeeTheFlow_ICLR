@@ -1,0 +1,92 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Desert Safari Inquiry Received])
+End([Safari Experience Closed])
+FeedbackDB[(Customer Feedback Database)]
+BookingDB[(Booking Database)]
+FleetDB[(Vehicle Fleet Database)]
+PaymentGateway[[Process Secure Payment]]
+EmergencyProtocol[[Emergency Response Procedure]]
+WeatherAPI[/Weather Conditions Feed/]
+EmptyNode([ ])
+
+Start --> CheckInquiry
+CheckInquiry[Capture customer inquiry details] --> BookingDB
+BookingDB -->|Store request| ValidateAvailability
+
+subgraph Booking_and_Reservation_Phase
+ValidateAvailability{Availability confirmed?}
+ValidateAvailability -- No --> OfferAlternative[Provide alternative dates or packages]
+OfferAlternative -->|Customer accepts| CreateReservation
+OfferAlternative -->|Customer declines| End
+ValidateAvailability -- Yes --> CreateReservation[Create provisional booking]
+CreateReservation --> BookingDB
+CreateReservation --> CollectDetails[/Collect guest information/]
+CollectDetails --> PaymentDecision{Payment method selected?}
+PaymentDecision -- Online --> PaymentGateway
+PaymentDecision -- Cash --> ConfirmCash[Mark as cash on arrival]
+PaymentGateway -->|Success| ConfirmBooking
+PaymentGateway -->|Failure| RetryPayment{Retry payment?}
+RetryPayment -- Yes --> PaymentGateway
+RetryPayment -- No --> CancelBooking[Cancel reservation]
+CancelBooking --> End
+ConfirmCash --> ConfirmBooking
+ConfirmBooking[Send booking confirmation to guest]
+ConfirmBooking --> BookingDB
+end
+
+ConfirmBooking --> PreTourPrep
+
+subgraph Pre_Tour_Preparation
+PreTourPrep[Prepare operational checklist]
+PreTourPrep --> WeatherAPI
+WeatherAPI -->|Clear weather| AssignDriver
+WeatherAPI -->|Severe conditions| RescheduleTour[Reschedule safari]
+RescheduleTour -->|Notify guest| ConfirmBooking
+AssignDriver[Assign licensed desert driver]
+AssignDriver --> FleetDB
+FleetDB -->|Vehicle allocated| InspectVehicle
+InspectVehicle[Conduct vehicle safety inspection]
+InspectVehicle -->|Passed| PrepareEquipment
+InspectVehicle -->|Failed| ReplaceVehicle[Assign replacement vehicle]
+ReplaceVehicle --> FleetDB
+PrepareEquipment[Load safety gear and refreshments]
+PrepareEquipment --> SendPickupDetails[/Send pickup time and location/]
+SendPickupDetails --> PickupGuests
+end
+
+PickupGuests[Pickup guests from location] --> GuestArrivalCheck{Guests ready?}
+GuestArrivalCheck -- No --> WaitPolicy[Apply waiting policy]
+WaitPolicy -->|Timeout| End
+GuestArrivalCheck -- Yes --> StartDesertDrive
+
+subgraph Desert_Experience
+StartDesertDrive[Begin drive to desert site]
+StartDesertDrive --> SafetyBriefing[Deliver safety briefing]
+SafetyBriefing --> ConsentCheck{Consent forms signed?}
+ConsentCheck -- No --> CollectConsent[/Obtain signed waivers/]
+CollectConsent --> DuneBashing
+ConsentCheck -- Yes --> DuneBashing[Dune bashing session]
+DuneBashing -->|Incident detected| EmergencyProtocol
+EmergencyProtocol --> IncidentReport[Document incident report]
+IncidentReport --> ContinueTour{Continue tour?}
+ContinueTour -- No --> ReturnCamp
+ContinueTour -- Yes --> Sandboarding[Offer sandboarding activity]
+DuneBashing -->|Smooth ride| Sandboarding
+Sandboarding --> CamelRide[Provide camel ride experience]
+CamelRide --> CampArrival[Arrive at desert camp]
+CampArrival --> ServeDinner[Serve traditional dinner]
+ServeDinner --> Entertainment[Live cultural performances]
+Entertainment --> CloseActivities[Conclude camp activities]
+CloseActivities --> ReturnCamp[Drive guests back to city]
+end
+
+ReturnCamp --> DropOff[Drop guests at original location]
+DropOff --> RequestFeedback[/Request customer feedback/]
+RequestFeedback --> FeedbackDB
+FeedbackDB -->|Store rating| CloseBooking
+
+CloseBooking[Update booking status as completed] --> BookingDB
+CloseBooking --> End
+End --> EmptyNode

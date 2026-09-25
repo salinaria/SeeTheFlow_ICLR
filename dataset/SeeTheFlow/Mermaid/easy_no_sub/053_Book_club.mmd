@@ -1,0 +1,53 @@
+flowchart TD
+    A([Book Club Process Begins])
+    B[Define the purpose and theme of the book club]
+    C{Is the objective clearly defined?}
+    D[Refine goals and expected outcomes]
+    E[Select book genres]
+    F[/Collect member book preferences/]
+    G[(Member Database)]
+    H[Analyze collected preferences]
+    I{Is there consensus on a book?}
+    J[Facilitate voting session]
+    K[Confirm selected book]
+    L[[Schedule Meetings]]
+    M[/Send invitations and calendar invites/]
+    N{Have all members confirmed attendance?}
+    O[Adjust meeting schedule]
+    P[Prepare discussion questions and materials]
+    Q[Host the book discussion session]
+    R[/Gather feedback from participants/]
+    S[(Feedback Repository)]
+    T[[Evaluate Session Outcomes]]
+    U{Continue with next book?}
+    V([Cycle Completed])
+    W([ ])
+    X([Book Club Ends])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    D --> B
+    C -- Yes --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I -- No consensus --> J
+    J --> K
+    I -- Consensus reached --> K
+    K --> L
+    L --> M
+    M --> N
+    N -- No --> O
+    O --> L
+    N -- Yes --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T --> U
+    U -- Yes --> W
+    W --> E
+    U -- No --> V
+    V --> X

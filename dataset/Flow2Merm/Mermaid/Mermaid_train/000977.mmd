@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept the array 'a' and its 'size' as parameters."/]
+    B --> C["Set 'max_so_far' to a very small number"]
+    C --> D["Initialize 'max_ending_here' to 0"]
+    D --> E["Set 'start' to 0"]
+    E --> F["Set 'end' to 0"]
+    F --> G["Set 's' to 0"]
+    G --> H{"Iterate over the array from index 0 to 'size'"}
+    H --> I{"Check if 'max_so_far' < 'max_ending_here'"}
+    I -->|Yes| J["Update 'max_so_far' to 'max_ending_here'"]
+    J --> K["Update 'start' to 's'"]
+    K --> L["Update 'end' to current index 'i'"]
+    L --> M{"Check if 'max_ending_here' < 0"}
+    M -->|Yes| N["Reset 'max_ending_here' to 0"]
+    N --> O["Update 's' to 'i + 1'"]
+    O --> H
+    M -->|No| H
+    I -->|No| M
+    H --> P{"End of array"}
+    P -->|Yes| Q[/"Compute the length of the maximum sum subarray"/]
+    Q --> R(["End"])

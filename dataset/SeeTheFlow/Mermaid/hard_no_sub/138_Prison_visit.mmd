@@ -1,0 +1,91 @@
+flowchart TD
+A1([Visitor decides to schedule a prison visit])
+A2[Review prison visitation policy online]
+A3[/Submit visit request form/]
+A4[(Visitor Records Database)]
+A5{Is the visitor registered?}
+A6[Complete visitor registration form]
+A7[/Upload identification documents/]
+A8[[Run background check procedure]]
+A9{Background check approved?}
+A10[Notify applicant of rejection]
+A11([ ])
+A12[Receive visit approval confirmation]
+A13[/Select preferred date and time/]
+A14[(Scheduling System)]
+A15{Time slot available?}
+A16[Offer alternative time slots]
+A17[Confirm scheduled appointment]
+A18[Prepare required identification]
+A19[Travel to correctional facility]
+A20[Arrive at prison entrance]
+A21[/Present ID at reception/]
+A22[(Security Log Database)]
+A23{Identity verified?}
+A24[Access denied due to mismatch]
+A25[Issue visitor badge]
+A26[[Conduct security screening]]
+A27{Prohibited items detected?}
+A28[Confiscate prohibited items]
+A29{Visitor complies with rules?}
+A30[Terminate visit process]
+A31[Escort visitor to visitation area]
+A32[Check in at visitation desk]
+A33[/Log visit start time/]
+A34[(Visit Activity Log)]
+A35[Conduct supervised visit]
+A36{Visit time completed?}
+A37[Notify parties that time is ending]
+A38[Escort visitor out of visitation area]
+A39[/Log visit end time/]
+A40[Return visitor badge]
+A41[Visitor exits facility]
+A42([Visit process completed])
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- No --> A10
+A10 --> A11
+A9 -- Yes --> A12
+A5 -- Yes --> A12
+A12 --> A13
+A13 --> A14
+A14 --> A15
+A15 -- No --> A16
+A16 --> A13
+A15 -- Yes --> A17
+A17 --> A18
+A18 --> A19
+A19 --> A20
+A20 --> A21
+A21 --> A22
+A22 --> A23
+A23 -- No --> A24
+A24 --> A11
+A23 -- Yes --> A25
+A25 --> A26
+A26 --> A27
+A27 -- Yes --> A28
+A28 --> A29
+A29 -- No --> A30
+A30 --> A11
+A29 -- Yes --> A31
+A27 -- No --> A31
+A31 --> A32
+A32 --> A33
+A33 --> A34
+A34 --> A35
+A35 --> A36
+A36 -- No --> A35
+A36 -- Yes --> A37
+A37 --> A38
+A38 --> A39
+A39 --> A40
+A40 --> A41
+A41 --> A42

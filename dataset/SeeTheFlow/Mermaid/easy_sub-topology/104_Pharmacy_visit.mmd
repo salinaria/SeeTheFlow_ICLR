@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+InsuranceDB[(InsuranceDB)]
+
+Start --> Entrance
+
+subgraph Arrival and Registration
+Entrance[Entrance]
+Queue[Queue]
+Request[/Request/]
+HasPrescription{HasPrescription}
+ProfileCheck[ProfileCheck]
+NewProfile[NewProfile]
+UpdateDB[[UpdateDB]]
+end
+
+subgraph Prescription Processing
+ValidateRx[ValidateRx]
+LegalCheck{LegalCheck}
+StockCheck[StockCheck]
+InStock{InStock}
+ReserveStock[[ReserveStock]]
+OrderMed[OrderMed]
+end
+
+subgraph Payment and Dispensing
+InsuranceCheck{InsuranceCheck}
+VerifyInsurance[/VerifyInsurance/]
+ClaimApproved{ClaimApproved}
+ProcessPayment[ProcessPayment]
+Cashier[/Cashier/]
+PrepareMed[[PrepareMed]]
+Counsel[Counsel]
+end
+
+Entrance --> Queue
+Queue --> Request
+Request --> HasPrescription
+HasPrescription -- Yes --> ValidateRx
+HasPrescription -- No --> ProfileCheck
+ProfileCheck --> CustomerDB
+ProfileCheck -->|e| UpdateDB
+ProfileCheck -->|e| NewProfile
+NewProfile --> UpdateDB
+UpdateDB --> ValidateRx
+
+ValidateRx --> LegalCheck
+LegalCheck -- Valid --> StockCheck
+LegalCheck -- Invalid --> Void
+StockCheck --> InventoryDB
+StockCheck --> InStock
+InStock -- Yes --> ReserveStock
+InStock -- No --> OrderMed
+OrderMed -->|e| End
+ReserveStock --> InsuranceCheck
+
+InsuranceCheck -- Yes --> VerifyInsurance
+InsuranceCheck -- No --> ProcessPayment
+VerifyInsurance --> InsuranceDB
+VerifyInsurance --> ClaimApproved
+ClaimApproved -- Approved --> ProcessPayment
+ClaimApproved -- Rejected --> Cashier
+ProcessPayment --> Cashier
+Cashier --> PrepareMed
+PrepareMed --> Counsel
+Counsel --> End

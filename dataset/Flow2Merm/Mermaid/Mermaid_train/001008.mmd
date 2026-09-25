@@ -1,0 +1,37 @@
+flowchart TD
+    A(["Start"]) --> B[/"Cat presents with bloody diarrhea"/]
+    B --> C{"Food allergy suspected?"}
+    C -->|Yes| D["Proceed to dietary change process"]
+    C -->|No| E{"Parasite or bacterial infection suspected?"}
+    E -->|Yes| F["Proceed to medication prescription process"]
+    E -->|No| G{"Blockage from foreign body or cancer suspected?"}
+    G -->|Yes| H["Proceed to surgery process"]
+    G -->|No| I(["End - Other diagnostics or treatments needed"])
+    D --> J[/"Identify allergenic ingredient"/]
+    D --> K[/"Select new diet excluding allergen"/]
+    K --> L{"Additional dietary adjustments needed?"}
+    L -->|Yes| M[/"Adjust new diet accordingly"/]
+    L -->|No| N[/"Proceed with new diet as is"/]
+    M --> O[/"Phase out old food, introduce new food"/]
+    N --> O
+    O --> P[/"New diet regimen for the cat"/]
+    P --> Q(["End - Monitor cat for resolution"])
+    F --> R[/"Prescribe appropriate antibiotics"/]
+    R --> S{"Serious infection requiring IV antibiotics?"}
+    S -->|Yes| T[/"Administer antibiotics intravenously"/]
+    S -->|No| U[/"Administer antibiotics orally"/]
+    F --> V[/"Prescribe dewormers if parasites present"/]
+    U --> W{"Inflammation present?"}
+    W -->|Yes| X[/"Prescribe anti-inflammatories"/]
+    W -->|No| Y{"Inflammatory bowel disease diagnosed?"}
+    X --> Y
+    Y -->|Yes| Z[/"Prescribe immunosuppressive drugs"/]
+    Y -->|No| AA{"Irritable bowel syndrome diagnosed?"}
+    Z --> AA
+    AA -->|Yes| AB[/"Prescribe anti-anxiety medication"/]
+    AA -->|No| AC[/"Medication regimen for the cat"/]
+    AB --> AC
+    AC --> Q
+    H --> AD[/"Perform surgery to remove foreign body or tumor"/]
+    AD --> AE[/"Surgical treatment of underlying cause"/]
+    AE --> Q

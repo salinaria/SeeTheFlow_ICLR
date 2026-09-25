@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+End([Purchase Completed])
+Abort([Purchase Aborted])
+EmptyEnd([ ])
+
+BudgetDB[(Budget Database)]
+InventoryDB[(Store Inventory Database)]
+OrderDB[(Order Records)]
+
+Start --> CheckNeed
+CheckNeed[Assess upcoming school requirements] --> CreateList
+CreateList[Create supply list]
+CreateList --> ReviewBudget
+ReviewBudget -->|Check funds| BudgetCheck
+BudgetCheck{Is budget sufficient?}
+BudgetCheck -- No --> AdjustBudget
+BudgetCheck -- Yes --> ChooseStore
+
+AdjustBudget[Revise budget or remove optional items] --> ReviewBudget
+
+subgraph Planning Phase
+ChooseStore[Select preferred store or website]
+ResearchOptions[/Compare prices and availability/]
+ApplyCoupons[Search for discounts and coupons]
+EstimateTotal[Calculate estimated total cost]
+DecisionShop{Shop online or in-store?}
+ChooseStore --> ResearchOptions
+ResearchOptions --> ApplyCoupons
+ApplyCoupons --> EstimateTotal
+EstimateTotal --> DecisionShop
+end
+
+DecisionShop -- Online --> BrowseOnline
+DecisionShop -- In-store --> VisitStore
+
+subgraph Online Shopping
+BrowseOnline[Browse online catalog]
+SearchItems[[Search items]]
+CheckStockOnline{Item in stock?}
+AddToCart[Add item to cart]
+RemoveItem[Remove unavailable item]
+CartReview[Review shopping cart]
+ProceedCheckout[Proceed to checkout]
+BrowseOnline --> SearchItems
+SearchItems --> CheckStockOnline
+CheckStockOnline -- Yes --> AddToCart
+CheckStockOnline -- No --> RemoveItem
+RemoveItem --> BrowseOnline
+AddToCart --> CartReview
+CartReview --> ProceedCheckout
+end
+
+subgraph In-Store Shopping
+VisitStore[Travel to store location]
+GetCart[Pick up basket or cart]
+LocateSection[[Locate product sections]]
+CheckShelf{Item available on shelf?}
+AskStaff[/Request assistance from staff/]
+AddPhysicalItem[Place item in cart]
+VisitStore --> GetCart
+GetCart --> LocateSection
+LocateSection --> CheckShelf
+CheckShelf -- Yes --> AddPhysicalItem
+CheckShelf -- No --> AskStaff
+AskStaff --> CheckShelf
+AddPhysicalItem --> ProceedCheckout
+end
+
+ProceedCheckout --> VerifyCart
+VerifyCart[Verify quantities and prices]
+VerifyCart -->|Save order draft| OrderDB
+VerifyCart --> SelectPayment
+SelectPayment[/Enter payment details/]
+SelectPayment --> PaymentProcess
+PaymentProcess[[Process payment]]
+PaymentProcess -->|Authorize| PaymentApproved
+PaymentProcess -->|Declined| PaymentFailed
+
+PaymentApproved{Payment successful?}
+PaymentApproved -- Yes --> UpdateInventory
+PaymentApproved -- No --> PaymentFailed
+
+PaymentFailed[Handle payment failure] -->|Retry| SelectPayment
+PaymentFailed -->|Cancel| Abort
+
+UpdateInventory[Update stock records] --> InventoryDB
+UpdateInventory --> GenerateReceipt
+GenerateReceipt[/Generate digital or printed receipt/]
+GenerateReceipt --> OrderDB
+GenerateReceipt --> End
+
+Abort --> EmptyEnd
+End --> EmptyEnd

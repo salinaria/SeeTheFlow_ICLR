@@ -1,0 +1,49 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Arrest Occurs])
+B[(Criminal Records Database)]
+C[(Risk Assessment Database)]
+Z([Bail Decision Finalized])
+
+A --> D
+
+subgraph Initial_Processing ["Initial Case Processing"]
+D[Book defendant into custody] --> E[/Collect defendant identification information/]
+E --> F[Enter charges into system]
+F --> G[(Case Management Database)]
+G --> H{Is offense bailable?}
+end
+
+H -- No --> I[Order preventive detention]
+I --> Z
+
+H -- Yes --> J
+
+subgraph Risk_and_Background_Assessment ["Risk and Background Assessment"]
+J[Schedule bail hearing] --> K[/Notify prosecution and defense/]
+K --> L[Retrieve criminal history]
+L --> B
+B --> M[Analyze prior convictions and failures to appear]
+M --> N[/Conduct risk assessment interview/]
+N --> C
+C --> O[Generate risk score]
+O --> P{Public safety risk acceptable?}
+end
+
+P -- No --> Q[Recommend high bail or denial]
+Q --> R[[Judicial Bail Review]]
+P -- Yes --> S[Recommend conditional release]
+S --> R
+
+subgraph Judicial_Determination ["Judicial Determination"]
+R --> T[Judge reviews charges and risk report]
+T --> U{Set bail conditions?}
+U -- Monetary bail --> V[Determine bail amount]
+U -- Non-monetary conditions --> W[Impose supervision requirements]
+U -- Deny bail --> I
+V --> X[/Record bail amount in system/]
+W --> X
+end
+
+X --> Z

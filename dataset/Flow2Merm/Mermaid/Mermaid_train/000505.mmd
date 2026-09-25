@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B["Identify Target Model"]
+    B --> C["Prepare for Screen Recording"]
+    C --> D{"Orbiting duration <= 2.5 minutes?"}
+    D -->|"Yes"| E["Capture Screen Recording"]
+    D -->|"No"| C
+    E --> F["Filter and Export Frames Using Photoshop"]
+    F --> G["Create 3D Model Using Autodesk Remake"]
+    G --> H["Clean the 3D Model"]
+    H --> I{"Export as OBJ?"}
+    I -->|"Yes"| J[/"Final 3D Model as OBJ"/]
+    I -->|"No"| K["Convert to Solid"]
+    K --> L[/"Final 3D Model as STL"/]
+    J --> M(["End"])
+    L --> M

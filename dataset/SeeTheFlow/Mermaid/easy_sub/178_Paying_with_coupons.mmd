@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Start Checkout])
+CartReview[Review cart items and totals]
+ApplyPrompt{Apply coupon?}
+EnterCoupon[/Enter coupon code/]
+ValidateFormat[Validate coupon format]
+CouponDB[(Coupon Database)]
+ValidCode{Code valid?}
+CheckExpiry[Check expiration date]
+CheckEligibility[Verify product and user eligibility]
+Eligible{Eligible for discount?}
+CalculateDiscount[[Compute discount amount]]
+UpdateTotal[Update order total]
+ShowSavings[/Display savings to customer/]
+ConfirmPayment{Proceed to payment?}
+SelectMethod[/Select payment method/]
+PaymentGateway[(Payment Gateway)]
+ProcessPayment[[Authorize transaction]]
+PaymentSuccess{Payment successful?}
+GenerateReceipt[Generate receipt and order confirmation]
+NotifyCustomer[Send confirmation email]
+End([Order Completed])
+Abort([ ])
+ErrorMessage[Display error message]
+LogFailure[Log failed attempt]
+
+subgraph Coupon Entry and Validation
+EnterCoupon
+ValidateFormat
+ValidCode
+CheckExpiry
+CheckEligibility
+Eligible
+ErrorMessage
+end
+
+subgraph Discount Processing
+CalculateDiscount
+UpdateTotal
+ShowSavings
+end
+
+subgraph Payment Execution
+SelectMethod
+ProcessPayment
+PaymentSuccess
+GenerateReceipt
+NotifyCustomer
+end
+
+Start --> CartReview
+CartReview --> ApplyPrompt
+ApplyPrompt -- Yes --> EnterCoupon
+ApplyPrompt -- No --> ConfirmPayment
+EnterCoupon --> ValidateFormat
+ValidateFormat -- Valid --> CouponDB
+ValidateFormat -- Invalid --> ErrorMessage
+CouponDB --> ValidCode
+ValidCode -- Yes --> CheckExpiry
+ValidCode -- No --> ErrorMessage
+CheckExpiry -- Active --> CheckEligibility
+CheckExpiry -- Expired --> ErrorMessage
+CheckEligibility --> Eligible
+Eligible -- Yes --> CalculateDiscount
+Eligible -- No --> ErrorMessage
+CalculateDiscount --> UpdateTotal
+UpdateTotal --> ShowSavings
+ShowSavings --> ConfirmPayment
+ConfirmPayment -- Yes --> SelectMethod
+ConfirmPayment -- No --> Abort
+SelectMethod --> PaymentGateway
+PaymentGateway --> ProcessPayment
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -- Success --> GenerateReceipt
+PaymentSuccess -- Failure --> LogFailure
+LogFailure --> ErrorMessage
+GenerateReceipt --> NotifyCustomer
+NotifyCustomer --> End
+ErrorMessage --> ConfirmPayment

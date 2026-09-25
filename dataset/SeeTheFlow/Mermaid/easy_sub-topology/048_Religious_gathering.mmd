@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+Archive[(Archive)]
+End([End])
+Transition([Transition])
+Feedback[/Feedback/]
+
+Start --> Trigger
+Trigger -- Submitted --> PlanKickoff
+Archive -- Historical data --> PlanKickoff
+Transition --> End
+
+subgraph Planning Phase
+    PlanKickoff[PlanKickoff]
+    DefinePurpose[DefinePurpose]
+    SelectDate[SelectDate]
+    BudgetReview{BudgetReview}
+    Funding[[Funding]]
+    ApproveEvent[ApproveEvent]
+end
+
+Trigger --> PlanKickoff
+PlanKickoff --> DefinePurpose
+DefinePurpose --> SelectDate
+SelectDate --> BudgetReview
+BudgetReview -- No --> Funding
+Funding -- Funds secured --> BudgetReview
+BudgetReview -- Yes --> ApproveEvent
+
+subgraph Preparation Phase
+    ArrangeLogistics[ArrangeLogistics]
+    InviteSpeakers[/InviteSpeakers/]
+    RegisterAttendees[/RegisterAttendees/]
+    RiskAssessment{RiskAssessment}
+    SecuritySetup[[SecuritySetup]]
+    FinalBriefing[FinalBriefing]
+end
+
+ApproveEvent --> ArrangeLogistics
+ArrangeLogistics --> InviteSpeakers
+InviteSpeakers --> RegisterAttendees
+RegisterAttendees --> RiskAssessment
+RiskAssessment -- No --> SecuritySetup
+SecuritySetup -- Mitigated --> RiskAssessment
+RiskAssessment -- Yes --> FinalBriefing
+
+subgraph Event Execution
+    OpenDoors[OpenDoors]
+    OpeningPrayer[OpeningPrayer]
+    DeliverSermon[DeliverSermon]
+    CommunityRitual[CommunityRitual]
+    CloseEvent{CloseEvent}
+    EmergencyResponse[[EmergencyResponse]]
+end
+
+FinalBriefing --> OpenDoors
+OpenDoors --> OpeningPrayer
+OpeningPrayer --> DeliverSermon
+DeliverSermon --> CommunityRitual
+CommunityRitual --> CloseEvent
+CloseEvent -- No --> EmergencyResponse
+EmergencyResponse --> CloseEvent
+CloseEvent -- Yes --> Feedback
+
+Feedback --> Archive
+Archive --> Transition

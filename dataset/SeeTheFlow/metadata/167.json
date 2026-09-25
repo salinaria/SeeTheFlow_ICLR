@@ -1,0 +1,72 @@
+{
+  "index": 167,
+  "context": "Buying a car",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Car Purchase Journey])\nB[Define budget and ownership goals]\nC[/Collect financial information/]\nD[Check credit score]\nE{Is financing required?}\nF[[Apply for auto loan preapproval]] \nG[(Lender Database)]\nH{Loan approved?}\nI[Adjust budget or improve credit]\nJ[Research vehicle options]\nK[/Compare models and prices/]\nL{New or used vehicle?}\nM[Visit dealerships or sellers]\nN[[Schedule test drive]]\nO{Satisfied with vehicle condition?}\nP[/Review vehicle history report/]\nQ[(Vehicle History Database)]\nR{Price within budget?}\nS[Negotiate purchase price]\nT[Review and sign purchase agreement]\nU[/Arrange insurance coverage/]\nV[[Process payment]]\nW([Complete registration and title transfer])\nX([End Purchase Process])\nY([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- Yes --> F\nE -- No --> J\nF --> G\nG --> H\nH -- Approved --> J\nH -- Denied --> I\nI --> F\nJ --> K\nK --> L\nL -- New --> M\nL -- Used --> P\nP --> Q\nQ --> M\nM --> N\nN --> O\nO -- No --> J\nO -- Yes --> R\nR -- No --> S\nR -- Yes --> T\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 29,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Car Buying Journey])\nEnd([Purchase Completed])\nAbort([ ])\nMarketDB[(Market Listings Database)]\n\nStart --> Needs\n\nNeeds[Define your budget and transportation needs]\nNeeds --> Research\n\nResearch[/Research vehicle options online and offline/]\nResearch --> MarketDB\nMarketDB --> Shortlist\n\nShortlist[Create shortlist]\nShortlist --> DealerVisit\n\nsubgraph Vehicle_Selection_Phase [Vehicle Selection Phase]\n\nDealerVisit[Visit dealerships or contact private sellers]\nDealerVisit --> TestDrive\n\nTestDrive[[Conduct test drive routine]]\nTestDrive --> ConditionCheck\n\nConditionCheck{Is the vehicle condition acceptable?}\n\nConditionCheck -- No --> RejectCar\nRejectCar[Reject vehicle and continue search]\nRejectCar --> Research\n\nConditionCheck -- Yes --> PriceEval\n\nPriceEval[Evaluate asking price]\nPriceEval --> MarketCompare\n\nMarketCompare[/Compare price with market data/]\nMarketCompare --> DecisionOffer\n\nDecisionOffer{Proceed with negotiation?}\n\nDecisionOffer -- No --> Research\nDecisionOffer -- Yes --> Negotiate\n\nNegotiate[[Negotiate price and terms]]\nNegotiate --> Agreement\n\nAgreement{Agreement reached?}\n\nAgreement -- No --> Research\nAgreement -- Yes --> FinancePrep\n\nend\n\nsubgraph Financing_and_Payment [Financing and Payment]\n\nFinancePrep[Select payment method]\nFinancePrep --> LoanCheck\n\nLoanCheck{Need financing?}\n\nLoanCheck -- Yes --> LoanApply\nLoanApply[/Submit loan application/]\nLoanApply --> LoanApproval\n\nLoanApproval{Loan approved?}\nLoanApproval -- No --> Abort\nLoanApproval -- Yes --> PaymentProcess\n\nLoanCheck -- No --> PaymentProcess\n\nPaymentProcess[[Process payment]]\nPaymentProcess --> Receipt\n\nReceipt[/Receive payment confirmation and receipt/]\n\nend\n\nsubgraph Ownership_Transfer [Ownership and Registration]\n\nOwnershipDocs[Prepare ownership documents]\nReceipt --> OwnershipDocs\n\nOwnershipDocs --> Registration\n\nRegistration[[Register vehicle with authorities]]\nRegistration --> Insurance\n\nInsurance[/Obtain insurance policy/]\nInsurance --> Delivery\n\nDelivery[Take possession of the vehicle]\n\nend\n\nDelivery -- Completed --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Car Buying Journey])\n    B[Define your transportation needs and budget]\n    C[/Research vehicle options online/]\n    D[(Market Listings Database)]\n    E[Create shortlist]\n    F{New or Used?}\n    G[Visit dealership showrooms]\n    H[Browse private seller listings]\n    I[/Request vehicle history report/]\n    J[(Vehicle History Database)]\n    K{History clean?}\n    L[Schedule test drive]\n    M[Evaluate performance and comfort]\n    N{Satisfied with vehicle?}\n    O[Negotiate price]\n    P{Price acceptable?}\n    Q[[Apply for Auto Loan]]\n    R[/Submit financing documents/]\n    S[(Credit Approval System)]\n    T{Loan approved?}\n    U[Arrange payment method]\n    V[Review contract terms carefully]\n    W{Agree to terms?}\n    X[Sign purchase agreement]\n    Y[/Register vehicle with authorities/]\n    Z[(Registration System)]\n    AA[Purchase insurance policy]\n    AB[[Activate Insurance Coverage]]\n    AC([Complete Ownership Transfer])\n    AD([ ])\n    AE[Reassess alternative vehicles]\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- New --> G\n    F -- Used --> H\n    G --> L\n    H --> I\n    I --> J\n    J --> K\n    K -- Yes --> L\n    K -- No --> AE\n    AE --> C\n    L --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> AE\n    O --> P\n    P -- Yes --> Q\n    P -- No --> AE\n    Q --> R\n    R --> S\n    S --> T\n    T -- Approved --> U\n    T -- Rejected --> AE\n    U --> V\n    V --> W\n    W -- Agree --> X\n    W -- Disagree --> AE\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% خارج المجموعات\nStart([Begin Car Buying Journey])\nEnd([Purchase Completed])\nAbort([ ])\nMarketDB[(Vehicle Listings Database)]\nCreditDB[(Credit Bureau Database)]\n\nStart --> BudgetCheck\nEnd --> ArchiveDocs\nAbort --> End\n\n%% المرحلة 1\nsubgraph Planning and Budgeting\n    BudgetCheck[Assess your financial readiness and goals]\n    SetBudget[Define maximum budget]\n    LoanPreCheck{Need financing?}\n    CheckCredit[/Request credit report/]\n    CreditScore[Review credit score details]\n    ImproveCredit[Improve credit if necessary]\n    PreApproval[[Apply for loan pre-approval]]\n    PreApproved{Pre-approval granted?}\nend\n\nBudgetCheck --> SetBudget\nSetBudget --> LoanPreCheck\nLoanPreCheck -- Yes --> CheckCredit\nLoanPreCheck -- No --> ResearchStart\nCheckCredit --> CreditDB\nCreditDB --> CreditScore\nCreditScore --> ImproveCredit\nImproveCredit --> PreApproval\nPreApproval --> PreApproved\nPreApproved -- Approved --> ResearchStart\nPreApproved -- Rejected --> Abort\n\n%% المرحلة 2\nsubgraph Research and Selection\n    ResearchStart[Research vehicles that meet your needs]\n    DefineCriteria[Set technical criteria]\n    BrowseListings[/Browse online listings/]\n    CompareModels[Compare models and features]\n    Shortlist[Create shortlist]\n    DealerContact[/Contact dealers or sellers/]\n    ScheduleVisit[Schedule dealership visit]\nend\n\nResearchStart --> DefineCriteria\nDefineCriteria --> BrowseListings\nBrowseListings --> MarketDB\nMarketDB --> CompareModels\nCompareModels --> Shortlist\nShortlist --> DealerContact\nDealerContact --> ScheduleVisit\n\n%% المرحلة 3\nsubgraph Evaluation and Negotiation\n    VisitDealer[Visit dealership]\n    InspectCar[Inspect the vehicle thoroughly]\n    TestDrive[[Conduct test drive]]\n    ConditionOK{Satisfied with condition?}\n    NegotiatePrice[Negotiate price and terms]\n    PriceAgreed{Agreement reached?}\n    WalkAway[Walk away from the deal]\nend\n\nScheduleVisit --> VisitDealer\nVisitDealer --> InspectCar\nInspectCar --> TestDrive\nTestDrive --> ConditionOK\nConditionOK -- No --> WalkAway\nConditionOK -- Yes --> NegotiatePrice\nNegotiatePrice --> PriceAgreed\nPriceAgreed -- No --> WalkAway\nWalkAway --> ResearchStart\nPriceAgreed -- Yes --> FinalizeDeal\n\n%% المرحلة 4\nsubgraph Finalization and Delivery\n    FinalizeDeal[Finalize purchase agreement]\n    SignContract[/Sign contract documents/]\n    ArrangePayment[/Arrange payment method/]\n    InsuranceCheck{Insurance arranged?}\n    GetInsurance[[Obtain insurance policy]]\n    RegisterCar[/Register vehicle with authorities/]\n    Delivery[Take vehicle delivery]\n    ArchiveDocs[Store all purchase documents]\nend\n\nFinalizeDeal --> SignContract\nSignContract --> ArrangePayment\nArrangePayment --> InsuranceCheck\nInsuranceCheck -- No --> GetInsurance\nGetInsurance --> RegisterCar\nInsuranceCheck -- Yes --> RegisterCar\nRegisterCar --> Delivery\nDelivery --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 39,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Car Buying Journey])\nB[Define your transportation needs and lifestyle]\nC[Set Budget]\nD[/Input income, savings, and expenses/]\nE[Calculate total affordability]\nF{Is financing required?}\nG[Research loan options]\nH[[Pre-Approval Process]] \nI[/Submit loan application/]\nJ{Loan approved?}\nK[Adjust budget or consider cheaper models]\nL[(Credit Bureau Database)]\nM[Check credit score]\nN[Research Vehicles]\nO[Compare models, safety, and reliability ratings]\nP[(Vehicle Listings Database)]\nQ[/Collect price quotes from dealers/]\nR{New or used car?}\nS[Inspect used vehicle history]\nT[(Vehicle History Database)]\nU[Schedule test drive]\nV[Evaluate comfort and performance]\nW{Satisfied with vehicle?}\nX[Negotiate Price]\nY{Dealer accepts offer?}\nZ[Review contract details carefully]\nAA[[Legal Review]]\nAB[/Sign purchase agreement/]\nAC[Arrange payment method]\nAD{Financing or cash?}\nAE[Finalize loan paperwork]\nAF[Transfer funds]\nAG[Purchase insurance policy]\nAH[(Insurance Provider Database)]\nAI[/Register vehicle with authorities/]\nAJ[Pay taxes and registration fees]\nAK([Receive Keys])\nAL([End Process])\nAM([ ])\nAN[Consider optional warranty plans]\nAO{Add extended warranty?}\nAP[Complete delivery inspection checklist]\nAQ[/Obtain temporary plates/]\nAR[Schedule vehicle pickup appointment]\nAS[Confirm dealer documentation completeness]\nAT{All documents valid?}\nAU[Resolve documentation issues]\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- Yes --> G\nF -- No --> N\nG --> H\nH --> I\nI --> J\nJ -- Approved --> M\nJ -- Rejected --> K\nK --> C\nM --> L\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR -- Used --> S\nR -- New --> U\nS --> T\nS --> U\nU --> V\nV --> W\nW -- No --> N\nW -- Yes --> X\nX --> Y\nY -- No --> X\nY -- Yes --> Z\nZ --> AA\nAA --> AS\nAS --> AT\nAT -- No --> AU\nAU --> AS\nAT -- Yes --> AB\nAB --> AD\nAD -- Financing --> AE\nAD -- Cash --> AF\nAE --> AC\nAF --> AC\nAC --> AG\nAG --> AH\nAG --> AI\nAI --> AJ\nAJ --> AQ\nAQ --> AR\nAR --> AP\nAP --> AN\nAN --> AO\nAO -- Yes --> AC\nAO -- No --> AK\nAK --> AL\nAM --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Start Car Buying Journey])\nEnd([Purchase Completed])\nExit([ ])\nMarketDB[(Market Listings Database)]\nCreditDB[(Credit Bureau Database)]\nDMVDB[(Vehicle Registration Database)]\n\nStart --> A1\nEnd --> Exit\n\nsubgraph Planning and Budgeting\nA1[Clarify transportation needs and preferences]\nA2[Define budget range]\nA3[/Estimate total cost of ownership/]\nA4[Research financing options]\nA5{Is financing required?}\nA6[Check credit score]\nA7[/Review credit report details/]\nA8[[Improve Credit Profile]] \nA9[Set maximum purchase price]\nA10{Budget realistic?}\nend\n\nsubgraph Research and Selection\nB1[Search available vehicles]\nB2[/Filter by price, model, mileage/]\nB3[Compare vehicle features]\nB4[Review reliability ratings]\nB5[Check market value]\nB6{Vehicle matches criteria?}\nB7[Shortlist vehicle]\nB8[[Contact Seller]]\nB9[/Request vehicle history report/]\nB10{History clean?}\nB11[Schedule test drive]\nB12[Evaluate performance and comfort]\nB13{Satisfied with condition?}\nend\n\nsubgraph Negotiation and Closing\nC1[Negotiate purchase price]\nC2{Price acceptable?}\nC3[Apply for loan]\nC4[/Submit financing documents/]\nC5{Loan approved?}\nC6[Review sales contract carefully]\nC7{Contract terms correct?}\nC8[Arrange insurance coverage]\nC9[/Transfer payment/]\nC10[Sign ownership documents]\nC11[[Register Vehicle]]\nC12[Take delivery of car]\nend\n\n%% Planning Flow\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -- Yes --> A6\nA5 -- No --> A9\nA6 --> A7\nA7 --> CreditDB\nCreditDB --> A8\nA8 -- Improved --> A9\nA9 --> A10\nA10 -- Yes --> B1\nA10 -- No --> A2\n\n%% Research Flow\nB1 --> MarketDB\nMarketDB --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 -- Yes --> B7\nB6 -- No --> B1\nB7 --> B8\nB8 --> B9\nB9 --> B10\nB10 -- Yes --> B11\nB10 -- No --> B1\nB11 --> B12\nB12 --> B13\nB13 -- Yes --> C1\nB13 -- No --> B1\n\n%% Negotiation Flow\nC1 --> C2\nC2 -- Yes --> C3\nC2 -- No --> B1\nC3 --> C4\nC4 --> C5\nC5 -- Yes --> C6\nC5 -- No --> A4\nC6 --> C7\nC7 -- Yes --> C8\nC7 -- No --> C6\nC8 --> C9\nC9 --> C10\nC10 --> C11\nC11 --> DMVDB\nDMVDB --> C12\nC12 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 48,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

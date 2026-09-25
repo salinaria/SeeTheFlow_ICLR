@@ -1,0 +1,88 @@
+graph BT
+    N0([start])
+    N1[Farm Maintenance]
+    N2[Fertilizer Application]
+    N3(Storage)
+    N4[[Barn Cleaning]]
+    N5(Livestock Feeding)
+    N6[/Food Processing/]
+    N7[Harvesting]
+    N8(Crop Rotation Planning)
+    N9[Drone Scouting]
+    N10[/Market Transportation/]
+    N11[/Crop Monitoring/]
+    N12([end])
+    S0(( ))
+    M0(( ))
+    subgraph Subsidy Application
+        nest0_0{Yield Prediction}
+        nest0_1[[Disease Detection]]
+        nest0_2{Farm Machinery Operation}
+        nest0_3[Soil Nutrient Management]
+    end
+    N0 -.-> |maps| N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 -.-> N5
+    N5 -.-> |conserves| N6
+    N6 -.-> N7
+    N7 --> |transports| N8
+    N8 --> N9
+    N9 -.-> N10
+    N10 -.-> N11
+    N11 -.-> |repairs| N12
+    nest0_0 --> nest0_1
+    nest0_1 --> nest0_2
+    nest0_2 -.-> nest0_3
+    N6 --> nest0_0
+    nest0_3 --> |sensors| N8
+    N5 --> S0
+    S0 -.-> N10
+    S0 --> N12
+    N2 -.-> M0
+    N0 -.-> M0
+    M0 --> N4
+    style N0 fill:#FFDCD6,stroke:#FFB2A5
+    style N1 fill:#D6D9F0,stroke:#9FA9E1
+    style N2 fill:#D6D9F0,stroke:#9FA9E1
+    style N3 fill:#D6D9F0,stroke:#9FA9E1
+    style N4 fill:#FFDCD6,stroke:#FFB2A5
+    style N5 fill:#FFDCD6,stroke:#FFB2A5
+    style N6 fill:#FFDCD6,stroke:#FFB2A5
+    style N7 fill:#FFDCD6,stroke:#FFB2A5
+    style N8 fill:#FFDCD6,stroke:#FFB2A5
+    style N9 fill:#F2E6F5,stroke:#CB9BE1
+    style N10 fill:#FFDCD6,stroke:#FFB2A5
+    style N11 fill:#D6D9F0,stroke:#9FA9E1
+    style N12 fill:#D6D9F0,stroke:#9FA9E1
+    style S0 fill:#F2E6F5,stroke:#CB9BE1
+    style M0 fill:#FFDCD6,stroke:#FFB2A5
+    style nest0_0 fill:#FFDCD6,stroke:#FFB2A5
+    style nest0_1 fill:#FFDCD6,stroke:#FFB2A5
+    style nest0_2 fill:#FFDCD6,stroke:#FFB2A5
+    style nest0_3 fill:#D6D9F0,stroke:#9FA9E1
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFB2A5,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#FFB2A5,stroke-width:2px,fill:none;

@@ -1,0 +1,93 @@
+flowchart TD
+
+Start([Guest arrives at hotel])
+OnlineTrigger([Online pre-check-in completed])
+End([Check-in completed successfully])
+Abort([ ])
+GuestDB[(Guest Database)]
+ReservationDB[(Reservation System)]
+PaymentDB[(Payment Gateway)]
+KeySystem[(Key Card System)]
+
+Start --> A1
+OnlineTrigger --> A3
+A12 --> End
+C7 --> Abort
+
+subgraph Arrival and Reception
+A1[Guest approaches front desk]
+A2[/Request guest name and identification/]
+A3[Retrieve reservation details]
+A4{Reservation found?}
+A5[Create walk-in reservation]
+A6{Room available?}
+A7[Offer alternative options]
+A8[Confirm booking details with guest]
+A9[/Scan ID and capture required data/]
+A10[[Validate identification authenticity]]
+A11{ID valid?}
+A12[Proceed to registration]
+end
+
+subgraph Payment and Authorization
+B1[Present payment options]
+B2[/Collect credit card or payment method/]
+B3[[Pre-authorize payment]]
+B4{Authorization approved?}
+B5[Request alternative payment]
+B6[(Payment record stored)]
+B7[Issue payment receipt]
+end
+
+subgraph Room Assignment and Key Issuance
+C1[Assign available room]
+C2{Room clean and inspected?}
+C3[Notify housekeeping for priority cleaning]
+C4[Wait for room readiness confirmation]
+C5[[Encode key card]]
+C6[/Provide key card and welcome packet/]
+C7[Escalate issue to manager]
+C8[Explain hotel amenities and policies]
+C9[Update room status to occupied]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- Yes --> A8
+A4 -- No --> A5
+A5 --> A6
+A6 -- Yes --> A8
+A6 -- No --> A7
+A7 --> Abort
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 -- Yes --> A12
+A11 -- No --> C7
+
+A3 --> ReservationDB
+A9 --> GuestDB
+
+A12 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> PaymentDB
+B3 --> B4
+B4 -- Approved --> B6
+B4 -- Declined --> B5
+B5 --> B2
+B6 --> B7
+B7 --> C1
+
+C1 --> C2
+C2 -- Yes --> C5
+C2 -- No --> C3
+C3 --> C4
+C4 --> C5
+C5 --> KeySystem
+C5 --> C6
+C6 --> C8
+C8 --> C9
+C9 --> End
+C2 -- Escalation --> C7

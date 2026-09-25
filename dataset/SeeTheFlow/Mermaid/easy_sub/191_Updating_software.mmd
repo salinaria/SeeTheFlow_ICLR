@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Update Requested])
+Notify[/User receives update notification/]
+DB[(Update Repository)]
+End([Update Completed])
+Abort([ ])
+Archive[(System Backup Storage)]
+
+Start --> Notify
+Notify -- User confirms --> CheckVersion
+Notify -- User postpones --> Abort
+
+subgraph Preparation Phase
+    CheckVersion[Verify current software version]
+    Eligible{Is update applicable?}
+    CheckResources[Check disk space and system requirements]
+    Backup[[Execute backup procedure]]
+    BackupStatus{Backup successful?}
+end
+
+CheckVersion --> Eligible
+Eligible -- No --> Abort
+Eligible -- Yes --> CheckResources
+CheckResources --> Backup
+Backup --> BackupStatus
+BackupStatus -- Failure --> Abort
+BackupStatus -- Success --> Archive
+
+subgraph Download and Installation
+    FetchPackage[/Download update package/]
+    ValidatePackage[Validate checksum and signature]
+    Valid{Package valid?}
+    InstallUpdate[[Run installation script]]
+    InstallStatus{Installation successful?}
+end
+
+Archive --> FetchPackage
+FetchPackage --> ValidatePackage
+ValidatePackage --> Valid
+Valid -- No --> Abort
+Valid -- Yes --> InstallUpdate
+InstallUpdate --> InstallStatus
+InstallStatus -- Error --> Rollback
+InstallStatus -- Success --> RestartService
+
+subgraph Post-Update Activities
+    RestartService[Restart application services]
+    RunTests[[Execute post-update tests]]
+    TestResult{Do tests pass?}
+    LogUpdate[/Record update details in log/]
+end
+
+RestartService --> RunTests
+RunTests --> TestResult
+TestResult -- No --> Rollback
+TestResult -- Yes --> LogUpdate
+LogUpdate --> End
+
+Rollback[[Initiate rollback procedure]]
+Rollback --> Archive
+Rollback -- Restored --> Abort
+
+DB --> FetchPackage

@@ -1,0 +1,72 @@
+{
+  "index": 160,
+  "context": "Grocery shopping",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start grocery shopping])\n    End([Shopping completed])\n    Empty([ ])\n    CreateList[Create a detailed shopping list before leaving]\n    CheckPantry[Review pantry inventory]\n    BudgetCheck{Is budget sufficient?}\n    SetBudget[Adjust budget limits]\n    ChooseStore{Select preferred store?}\n    CompareStores[[Compare store prices and promotions]]\n    TravelStore[Travel to selected store]\n    GetCart[Pick up cart or basket]\n    LocateItems[[Locate items by aisle plan]]\n    ItemAvailable{Is item in stock?}\n    AddCart[Place item into cart]\n    SubstituteItem[Choose suitable substitute]\n    UpdateInventory[(Inventory Database)]\n    ScanItems[/Scan items at checkout/]\n    PaymentProcess[/Process payment information/]\n    PaymentApproved{Payment approved?}\n    BagGroceries[Bag purchased groceries carefully]\n\n    Start -- Begin --> CreateList\n    CreateList --> CheckPantry\n    CheckPantry --> BudgetCheck\n    BudgetCheck -- No --> SetBudget\n    SetBudget --> BudgetCheck\n    BudgetCheck -- Yes --> ChooseStore\n    ChooseStore -- Compare options --> CompareStores\n    CompareStores -- Best option selected --> TravelStore\n    TravelStore --> GetCart\n    GetCart --> LocateItems\n    LocateItems --> ItemAvailable\n    ItemAvailable -- Yes --> AddCart\n    ItemAvailable -- No --> SubstituteItem\n    SubstituteItem --> AddCart\n    AddCart --> ScanItems\n    ScanItems --> PaymentProcess\n    PaymentProcess -- Submit payment --> PaymentApproved\n    PaymentApproved -- Approved --> BagGroceries\n    PaymentApproved -- Declined --> PaymentProcess\n    BagGroceries --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 20,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Grocery Shopping])\nEnd([Shopping Completed])\nAbort([ ])\nStoreDB[(Store Inventory Database)]\nPaymentGateway[(Payment Processing System)]\n\nStart --> PlanTrigger[Decide to restock household items]\n\nsubgraph Planning Phase\n    CheckPantry[Review pantry and fridge contents]\n    CreateList[Create shopping list]\n    BudgetCheck{Is budget defined?}\n    SetBudget[Set spending limit]\n    SaveList[/Save list to mobile app/]\nend\n\nPlanTrigger --> CheckPantry\nCheckPantry --> CreateList\nCreateList --> BudgetCheck\nBudgetCheck -- No --> SetBudget\nSetBudget --> SaveList\nBudgetCheck -- Yes --> SaveList\n\nsubgraph Store Visit\n    ChooseStore[Select preferred store]\n    TravelStore[Travel to store]\n    EnterStore[Enter store]\n    GetCart[Pick up cart or basket]\nend\n\nSaveList --> ChooseStore\nChooseStore --> TravelStore\nTravelStore --> EnterStore\nEnterStore --> GetCart\n\nsubgraph Shopping Execution\n    BrowseAisles[Locate items by category]\n    ItemAvailable{Item in stock?}\n    AddToCart[Place item in cart]\n    SubstituteItem[Select alternative product]\n    UpdateInventory[[Update inventory records]]\nend\n\nGetCart --> BrowseAisles\nBrowseAisles --> ItemAvailable\nItemAvailable -- Yes --> AddToCart\nItemAvailable -- No --> SubstituteItem\nSubstituteItem --> AddToCart\nAddToCart --> UpdateInventory\nUpdateInventory --> StoreDB\n\nBrowseAisles -->|All items collected| ProceedCheckout[Proceed to checkout]\n\nProceedCheckout --> CheckoutProcess[Scan items at register]\nCheckoutProcess --> ReviewTotal[/Display total amount/]\nReviewTotal --> PaymentDecision{Payment method valid?}\n\nPaymentDecision -- Yes --> ProcessPayment[Authorize payment]\nPaymentDecision -- No --> Abort\nProcessPayment --> PaymentGateway\nPaymentGateway -->|Approved| Receipt[/Print or email receipt/]\nPaymentGateway -->|Declined| Abort\n\nReceipt --> End\nAbort --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Grocery Shopping])\n    B[Review pantry and refrigerator contents]\n    C{Items missing?}\n    D[Create shopping list]\n    E[/Add items to digital or paper list/]\n    F[(Household Inventory DB)]\n    G[Check weekly budget limits]\n    H{Within budget?}\n    I[Adjust quantities or remove nonessential items]\n    J[[Meal Planning Routine]]\n    K[Select preferred store]\n    L[/Check store hours and promotions/]\n    M{Store open?}\n    N[Choose alternative store]\n    O[Travel to store]\n    P([ ])\n    Q[Pick up shopping cart or basket]\n    R[Locate items by category]\n    S{Item available?}\n    T[Select product and verify quality]\n    U[/Scan price tag/]\n    V{Price acceptable?}\n    W[Return item to shelf]\n    X[Add item to cart]\n    Y[Proceed to checkout]\n    Z{Long queue?}\n    AA[Wait in line]\n    AB[Use self-checkout]\n    AC[/Scan items and review totals/]\n    AD{Payment approved?}\n    AE[/Process payment/]\n    AF[(Transaction Records)]\n    AG[Collect receipt and bag items]\n    AH[Travel back home]\n    AI[Store groceries properly]\n    AJ([End])\n\n    A --> B\n    B --> C\n    C -- Yes --> D\n    C -- No --> G\n    D --> E\n    E --> F\n    F --> G\n    G --> H\n    H -- No --> I\n    H -- Yes --> J\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M -- No --> N\n    M -- Yes --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- No --> R\n    S -- Yes --> T\n    T --> U\n    U --> V\n    V -- No --> W\n    V -- Yes --> X\n    W --> R\n    X --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    Z -- No --> AB\n    AA --> AC\n    AB --> AC\n    AC --> AD\n    AD -- No --> AE\n    AD -- Yes --> AF\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Start Grocery Shopping])\nB([End Shopping Process])\nDB1[(Store Inventory Database)]\nDB2[(Loyalty Program Database)]\nEXT1([ ])\nR1[[Handle Payment Processing]]\nR2[[Update Inventory Records]]\n\nA --> C\nEXT1 -->|Trigger| C\n\nsubgraph Planning Phase\nC[Identify household needs and meal plans]\nD[/Check pantry and fridge contents/]\nE[Create shopping list]\nF{Is budget defined?}\nG[Set spending limit]\nH[Review available coupons and offers]\nI[(Digital Coupon Database)]\nJ[Finalize shopping list]\nend\n\nC --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI --> J\nH --> J\n\nsubgraph Store Visit Phase\nK[Travel to selected grocery store]\nL{Is store open?}\nM[Enter store]\nN[/Pick up cart or basket/]\nO[Browse store aisles]\nP{Item available?}\nQ[Place item in cart]\nR[Mark item as unavailable]\nS[/Consult store staff for assistance/]\nT[Select substitute product]\nU[Review cart contents]\nend\n\nJ -->|List ready| K\nK --> L\nL -- Yes --> M\nL -- No --> B\nM --> N\nN --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nR --> S\nS --> T\nT --> Q\nQ -->|More items| O\nO -->|List completed| U\n\nsubgraph Checkout Phase\nV[Proceed to checkout counter]\nW{Self checkout or cashier?}\nX[/Scan items/]\nY[/Provide loyalty number/]\nZ{Any payment issues?}\nAA[Confirm total amount]\nAB[/Select payment method/]\nAC[Print or email receipt]\nAD[[Apply discounts and coupons]]\nend\n\nU --> V\nV --> W\nW -- Self --> X\nW -- Cashier --> X\nX --> Y\nY --> DB2\nDB2 -->|Validate| AD\nAD --> AA\nAA --> AB\nAB --> R1\nR1 --> Z\nZ -- Yes --> AB\nZ -- No --> AC\nAC --> R2\nR2 --> DB1\nDB1 -->|Update stock| B",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Grocery Shopping])\n    B[Identify household needs and preferences]\n    C[/Review pantry and refrigerator contents/]\n    D[(Inventory Database)]\n    E{Are essential items missing?}\n    F[Create shopping list]\n    G[Update digital list app]\n    H[[Sync List Across Devices]] \n    I{Check current budget limits?}\n    J[/Retrieve monthly budget data/]\n    K[(Budget Records)]\n    L{Is budget sufficient?}\n    M[Adjust quantities or remove non-essentials]\n    N([ ])\n    O[Choose preferred store]\n    P{Compare prices online?}\n    Q[/Browse store websites and apps/]\n    R[(Price Database)]\n    S[Select best value store]\n    T[Plan travel route]\n    U{Need reusable bags?}\n    V[Gather reusable bags]\n    W[Travel to store]\n    X([Arrive at Store])\n    Y[Sanitize cart handle]\n    Z{Follow shopping list order?}\n    AA[Navigate to first aisle]\n    AB[Locate product on shelf]\n    AC{Is item in stock?}\n    AD[Place item in cart]\n    AE[Check for discounts]\n    AF{Discount available?}\n    AG[Apply coupon or promotion]\n    AH[Search for substitute item]\n    AI{Accept substitute?}\n    AJ[Add substitute to cart]\n    AK[Mark item as unavailable]\n    AL{All items collected?}\n    AM[Proceed to checkout]\n    AN{Self-checkout or cashier?}\n    AO[[Scan Items at Kiosk]]\n    AP[Unload cart onto conveyor belt]\n    AQ[/Scan and total items/]\n    AR[(Transaction Log)]\n    AS{Payment method valid?}\n    AT[Process payment]\n    AU{Payment approved?}\n    AV[Retry or choose another method]\n    AW[Receive receipt]\n    AX[/Store receipt digitally/]\n    AY[Bag groceries securely]\n    AZ[Return cart]\n    BA[Travel home]\n    BB[Unload groceries]\n    BC[Store items appropriately]\n    BD[Update home inventory]\n    BE([End Shopping Process])\n\n    A --> B\n    B --> C\n    C -- Retrieve data --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> N\n    F --> G\n    G -- Sync --> H\n    H --> I\n    N --> O\n    I -- Check budget --> J\n    J --> K\n    K --> L\n    L -- No --> M\n    L -- Yes --> O\n    M --> O\n    O --> P\n    P -- Yes --> Q\n    P -- No --> S\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- Yes --> V\n    U -- No --> W\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    Z -- No --> AA\n    AA --> AB\n    AB --> AC\n    AC -- Yes --> AD\n    AC -- No --> AH\n    AD --> AE\n    AE --> AF\n    AF -- Yes --> AG\n    AF -- No --> AL\n    AG --> AL\n    AH --> AI\n    AI -- Yes --> AJ\n    AI -- No --> AK\n    AJ --> AL\n    AK --> AL\n    AL -- No --> AA\n    AL -- Yes --> AM\n    AM --> AN\n    AN -- Self --> AO\n    AN -- Cashier --> AP\n    AO --> AQ\n    AP --> AQ\n    AQ -- Record sale --> AR\n    AR --> AS\n    AS -- Yes --> AT\n    AS -- No --> AV\n    AT --> AU\n    AU -- Approved --> AW\n    AU -- Declined --> AV\n    AV --> AT\n    AW --> AX\n    AX --> AY\n    AY --> AZ\n    AZ --> BA\n    BA --> BB\n    BB --> BC\n    BC --> BD\n    BD --> BE",
+      "validation": {
+        "ok": true,
+        "nodes": 57,
+        "edges": 68,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Start Grocery Shopping])\nEND([Shopping Completed])\nABORT([ ])\nINVDB[(Inventory Database)]\nCOUPONDB[(Coupon Database)]\nPAYMENTGW[(Payment Gateway)]\nRECEIPTDB[(Receipt Archive)]\n\nSTART --> NEED{Is food supply low?}\nNEED -- Yes --> PLAN\nNEED -- No --> END\n\n%% Planning Phase\nsubgraph Planning Phase\nPLAN[Assess pantry and fridge]\nLIST[/Create shopping list/]\nCHECKRECIPES{Planning specific meals?}\nADDRECIPES[Add recipe ingredients]\nBUDGET[/Set budget limit/]\nCHECKBUDGET{Budget defined?}\nSAVEDLIST[(Saved Shopping Lists DB)]\nLOADLIST[Load previous list]\nFINALIZELIST[Finalize list]\nENDSUB1([ ])\nend\n\nPLAN --> LIST\nLIST --> CHECKRECIPES\nCHECKRECIPES -- Yes --> ADDRECIPES\nCHECKRECIPES -- No --> BUDGET\nADDRECIPES --> BUDGET\nBUDGET --> CHECKBUDGET\nCHECKBUDGET -- No --> BUDGET\nCHECKBUDGET -- Yes --> LOADLIST\nLOADLIST --> SAVEDLIST\nSAVEDLIST --> FINALIZELIST\nFINALIZELIST --> ENDSUB1\nENDSUB1 --> STORESELECT\n\n%% Store Selection Phase\nsubgraph Store Selection\nSTORESELECT[Choose grocery store]\nCHECKSTORE{Store open?}\nALTSTORE[Select alternative store]\nPREPAREBAGS[Bring reusable bags]\nTRAVEL[Travel to store]\nARRIVE([Arrive at store])\nGETCART[Take cart or basket]\nENDSUB2([ ])\nend\n\nSTORESELECT --> CHECKSTORE\nCHECKSTORE -- No --> ALTSTORE\nALTSTORE --> STORESELECT\nCHECKSTORE -- Yes --> PREPAREBAGS\nPREPAREBAGS --> TRAVEL\nTRAVEL --> ARRIVE\nARRIVE --> GETCART\nGETCART --> ENDSUB2\nENDSUB2 --> SHOPSTART\n\n%% In-Store Shopping Phase\nsubgraph In-Store Shopping\nSHOPSTART[Begin shopping process]\nNAVIGATE[Follow store layout]\nFINDITEM{Item available?}\nCHECKINV[[Check stock system]]\nADDToCART[Place item in cart]\nSUBSTITUTE{Accept substitute?}\nSKIPITEM[Skip item]\nPRICECHECK[/Scan price/]\nCOMPARE{Within budget?}\nREMOVEITEM[Remove item from cart]\nCOUPONCHECK[[Validate coupons]]\nAPPLYCOUPON[Apply discount]\nENDSUB3([ ])\nend\n\nSHOPSTART --> NAVIGATE\nNAVIGATE --> FINDITEM\nFINDITEM -- No --> CHECKINV\nCHECKINV --> INVDB\nINVDB --> SUBSTITUTE\nSUBSTITUTE -- Yes --> ADDToCART\nSUBSTITUTE -- No --> SKIPITEM\nFINDITEM -- Yes --> PRICECHECK\nPRICECHECK --> COMPARE\nCOMPARE -- No --> REMOVEITEM\nCOMPARE -- Yes --> COUPONCHECK\nCOUPONCHECK --> COUPONDB\nCOUPONDB --> APPLYCOUPON\nAPPLYCOUPON --> ADDToCART\nADDToCART --> NAVIGATE\nREMOVEITEM --> NAVIGATE\nSKIPITEM --> NAVIGATE\nNAVIGATE --> ENDSUB3\n\nENDSUB3 --> CHECKOUT\n\n%% Checkout Phase\nsubgraph Checkout and Payment\nCHECKOUT[Proceed to checkout]\nQUEUE{Long queue?}\nSELFCHECK[Use self-checkout]\nCASHIER[Wait for cashier]\nSCANITEMS[/Scan all items/]\nPAYMENT[[Process payment]]\nPAYMENTOK{Payment approved?}\nRETRY[Retry payment]\nPRINTREC[Print receipt]\nSTOREDB[Store receipt digitally]\nEXITSTORE([Exit store])\nend\n\nCHECKOUT --> QUEUE\nQUEUE -- Yes --> SELFCHECK\nQUEUE -- No --> CASHIER\nSELFCHECK --> SCANITEMS\nCASHIER --> SCANITEMS\nSCANITEMS --> PAYMENT\nPAYMENT --> PAYMENTGW\nPAYMENTGW --> PAYMENTOK\nPAYMENTOK -- No --> RETRY\nRETRY --> PAYMENT\nPAYMENTOK -- Yes --> PRINTREC\nPRINTREC --> STOREDB\nSTOREDB --> RECEIPTDB\nRECEIPTDB --> EXITSTORE\nEXITSTORE --> END\n\nRETRY -- Failed --> ABORT\nABORT --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 60,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

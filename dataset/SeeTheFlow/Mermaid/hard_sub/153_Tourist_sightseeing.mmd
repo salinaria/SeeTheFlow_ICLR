@@ -1,0 +1,123 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start Sightseeing Journey])
+END([End of Trip])
+WeatherDB[(Weather Database)]
+BookingDB[(Reservation Database)]
+MapsAPI[[Navigation Service]]
+Emergency([ ])
+FeedbackDB[(Feedback Repository)]
+
+START --> A1
+A20 --> END
+
+%% Planning Phase
+subgraph Planning Phase
+A1[Define travel goals and interests]
+A2[/Research destination information/]
+A3[Create shortlist]
+A4{Budget sufficient?}
+A5[Adjust budget or expectations]
+A6[Confirm destination]
+A7[/Check travel documents/]
+A8{Documents valid?}
+A9[Renew passport or visa]
+A10[[Book transportation]]
+A11[[Reserve accommodation]]
+A12[(Store itinerary details)]
+A13[Purchase travel insurance]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A3
+A4 -- Yes --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A9 --> A7
+A8 -- Yes --> A10
+A10 -- Confirmed --> BookingDB
+A10 --> A11
+A11 -- Confirmation --> BookingDB
+A11 --> A12
+A12 --> A13
+A13 --> B1
+
+%% Preparation Phase
+subgraph Travel Preparation
+B1[Pack luggage according to climate]
+B2[/Check weather forecast/]
+B3{Weather suitable?}
+B4[Adjust packing items]
+B5[Arrange local transportation]
+B6[[Download offline maps]]
+B7[Notify bank of travel]
+B8[Exchange currency]
+B9[Charge devices]
+B10[Prepare emergency contacts]
+end
+
+B1 --> B2
+B2 --> WeatherDB
+B2 --> B3
+B3 -- No --> B4
+B4 --> B1
+B3 -- Yes --> B5
+B5 --> B6
+B6 --> MapsAPI
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 --> B10
+B10 --> C1
+
+%% Sightseeing Execution
+subgraph On-site Sightseeing
+C1([Arrive at destination])
+C2[Check in to accommodation]
+C3[/Review daily itinerary/]
+C4[Visit landmark]
+C5{Attraction open?}
+C6[Select alternative attraction]
+C7[Take photos and notes]
+C8[Experience local cuisine]
+C9[Interact with locals]
+C10[/Purchase souvenirs/]
+C11{Emergency situation?}
+C12[Contact local authorities]
+C13[[Navigate to next site]]
+C14[Update travel log]
+C15[Return to accommodation]
+C16([Daily closure])
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- No --> C6
+C6 --> C13
+C5 -- Yes --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 -- Yes --> C12
+C12 --> Emergency
+C11 -- No --> C13
+C13 --> MapsAPI
+C13 --> C14
+C14 --> C15
+C15 --> C16
+C16 --> C3
+
+C16 -- Trip completed --> A20
+
+%% Post Trip
+A20[Share experiences and feedback]
+A20 --> FeedbackDB
+A20 --> END

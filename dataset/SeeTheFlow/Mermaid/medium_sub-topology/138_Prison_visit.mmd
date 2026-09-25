@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+VisitorDB[(VisitorDB)]
+InmateDB[(InmateDB)]
+ScheduleDB[(ScheduleDB)]
+
+Start --> A1
+
+subgraph Pre-Visit Application and Approval
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4[/A4/]
+A5[A5]
+A6{A6}
+A7[A7]
+A8[A8]
+A9[[A9]] 
+A10{A10}
+A11[A11]
+A12[A12]
+A13[/A13/]
+A14[/A14/]
+A15[A15]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A2
+A6 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+A10 -- No --> A12
+A12 --> A14
+A10 -- Yes --> A11
+A11 --> A13
+A13 --> A15
+A15 --> ScheduleDB
+A8 --> VisitorDB
+A15 --> InmateDB
+
+subgraph Arrival and Security Screening
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[B6]
+B7[B7]
+B8[B8]
+B9{B9}
+B10[B10]
+B11{B11}
+B12[B12]
+B13[B13]
+end
+
+A15 --> B1 -- On scheduled date -->
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 -- Yes --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> B13
+B9 -- No --> B13
+
+subgraph Visitation Session and Exit
+C1[C1]
+C2[C2]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[[C6]]
+C7{C7}
+C8[C8]
+C9{C9}
+C10[C10]
+C11[C11]
+C12[/C12/]
+C13[C13]
+C14[C14]
+end
+
+B13 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> End
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C11
+C7 -- Yes --> C8
+C8 --> C9
+C9 -- Yes --> C10
+C10 --> C11
+C9 -- No --> C6
+C11 --> C12
+C12 --> C13
+C13 --> C14
+C14 --> Void
+Void --> End
+C11 --> VisitorDB
+C11 --> ScheduleDB

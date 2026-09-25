@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+WeatherCheck{WeatherCheck}
+MarketDB[(MarketDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> WeatherCheck
+WeatherCheck -- Yes --> CancelMarket[CancelMarket]
+WeatherCheck -- No --> OpenPrep[OpenPrep]
+CancelMarket --> MarketDB
+OpenPrep --> MarketDB
+
+subgraph PreMarketPreparation [PreMarketPreparation]
+PermitsCheck[PermitsCheck]
+AssignStalls[AssignStalls]
+LayoutPlan[/LayoutPlan/]
+SafetyBrief[SafetyBrief]
+EquipmentSetup[EquipmentSetup]
+PowerSetup[PowerSetup]
+WaterAccess[WaterAccess]
+WasteStations[WasteStations]
+SignageSetup[SignageSetup]
+MusicSetup[MusicSetup]
+TokenBank[[TokenBank]]
+Inspection{Inspection}
+HealthInspect[HealthInspect]
+ApprovalNote[/ApprovalNote/]
+end
+
+OpenPrep --> PermitsCheck
+PermitsCheck --> AssignStalls
+AssignStalls --> LayoutPlan
+LayoutPlan --> SafetyBrief
+SafetyBrief --> EquipmentSetup
+EquipmentSetup --> PowerSetup
+PowerSetup --> WaterAccess
+WaterAccess --> WasteStations
+WasteStations --> SignageSetup
+SignageSetup --> MusicSetup
+MusicSetup --> TokenBank
+TokenBank --> Inspection
+Inspection -- Yes --> HealthInspect
+Inspection -- No --> ApprovalNote
+HealthInspect --> ApprovalNote
+ApprovalNote --> MarketDB
+
+subgraph VendorOperations [VendorOperations]
+VendorArrival[VendorArrival]
+CheckInDesk[/CheckInDesk/]
+StallSetup[StallSetup]
+TempCheck{TempCheck}
+AdjustStorage[AdjustStorage]
+ReadyStatus[ReadyStatus]
+SalesStart[SalesStart]
+ProcessCash[ProcessCash]
+ProcessDigital[ProcessDigital]
+ReceiptIssue[/ReceiptIssue/]
+LowStock{LowStock}
+RestockAction[RestockAction]
+SalesLog[/SalesLog/]
+end
+
+ApprovalNote --> VendorArrival
+VendorArrival --> CheckInDesk
+CheckInDesk --> StallSetup
+StallSetup --> TempCheck
+TempCheck -- No --> AdjustStorage
+TempCheck -- Yes --> ReadyStatus
+AdjustStorage --> ReadyStatus
+ReadyStatus --> SalesStart
+SalesStart --> ProcessCash
+SalesStart --> ProcessDigital
+ProcessCash --> ReceiptIssue
+ProcessDigital --> ReceiptIssue
+ReceiptIssue --> LowStock
+LowStock -- Yes --> RestockAction
+LowStock -- No --> SalesLog
+RestockAction --> SalesLog
+SalesLog --> MarketDB
+
+subgraph CustomerExperience [CustomerExperience]
+CustomerEntry([CustomerEntry])
+InfoBooth[/InfoBooth/]
+BrowseStalls[BrowseStalls]
+Sampling[Sampling]
+PurchaseDecision{PurchaseDecision}
+TokenPurchase[TokenPurchase]
+FeedbackForm[/FeedbackForm/]
+KidsZone[KidsZone]
+CookingDemo[[CookingDemo]]
+MusicPerformance[MusicPerformance]
+SeatingArea[SeatingArea]
+ExitGate([ExitGate])
+end
+
+MarketDB --> CustomerEntry
+CustomerEntry --> InfoBooth
+InfoBooth --> BrowseStalls
+BrowseStalls --> Sampling
+Sampling --> PurchaseDecision
+PurchaseDecision -- Yes --> TokenPurchase
+PurchaseDecision -- No --> MusicPerformance
+TokenPurchase --> ProcessCash
+TokenPurchase --> ProcessDigital
+MusicPerformance --> SeatingArea
+SeatingArea --> FeedbackForm
+FeedbackForm --> MarketDB
+BrowseStalls --> KidsZone
+KidsZone --> CookingDemo
+CookingDemo --> PurchaseDecision
+SeatingArea --> ExitGate
+ExitGate --> EmptyEnd
+
+SalesLog --> CloseMarket[CloseMarket]
+CloseMarket --> Cleanup[Cleanup]
+Cleanup --> WasteRemoval[WasteRemoval]
+WasteRemoval --> FinalReport[/FinalReport/]
+FinalReport --> MarketDB
+FinalReport --> End
+End --> EmptyEnd

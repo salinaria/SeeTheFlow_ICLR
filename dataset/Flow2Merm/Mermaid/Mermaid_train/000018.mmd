@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize the check for consistency"]
+    B --> C["Begin iterating over pairs of dates from `laggeddates(self)`"]
+    C --> D{"For each pair (dt1, dt0)"}
+    D -->|"Yes"| E["Return False (dates not consistent)"]
+    E --> F(["End"])
+    D -->|"No"| C
+    C --> G["Return True (all dates are consistent)"]
+    G --> H(["End"])

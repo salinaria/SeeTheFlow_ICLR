@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Family dinner idea begins])
+CalendarCheck[/Check family calendar/]
+DateDecision{Is everyone available?}
+AltDate[Propose alternative date]
+ConfirmDate[Confirm dinner date]
+GuestList[(Family Contacts Database)]
+MenuArchive[(Recipe Archive)]
+BudgetSheet[(Household Budget File)]
+End([Dinner concludes successfully])
+Transition([ ])
+
+Start --> CalendarCheck
+CalendarCheck --> DateDecision
+DateDecision -- No --> AltDate
+AltDate --> CalendarCheck
+DateDecision -- Yes --> ConfirmDate
+ConfirmDate --> GuestList
+ConfirmDate --> Transition
+
+subgraph Planning Phase
+    InviteFamily[Send invitations to family members]
+    CollectRSVP[/Track RSVPs/]
+    AttendanceCheck{All responses received?}
+    ReminderCall[Call or message pending guests]
+    FinalHeadcount[Confirm final headcount]
+    BudgetReview[Review available budget]
+    BudgetDecision{Within budget?}
+    AdjustMenu[Adjust menu to fit budget]
+    SelectMenu[Select dinner menu]
+    CheckRecipes[/Review saved recipes/]
+end
+
+Transition --> InviteFamily
+InviteFamily --> CollectRSVP
+CollectRSVP --> AttendanceCheck
+AttendanceCheck -- No --> ReminderCall
+ReminderCall --> CollectRSVP
+AttendanceCheck -- Yes --> FinalHeadcount
+FinalHeadcount --> BudgetReview
+BudgetReview --> BudgetDecision
+BudgetDecision -- No --> AdjustMenu
+AdjustMenu --> BudgetReview
+BudgetDecision -- Yes --> SelectMenu
+SelectMenu --> CheckRecipes
+CheckRecipes --> MenuArchive
+
+subgraph Preparation Phase
+    CreateShoppingList[Create detailed shopping list]
+    InventoryCheck[/Check pantry inventory/]
+    MissingItems{Any missing ingredients?}
+    GroceryTrip[[Purchase groceries]]
+    StoreGroceries[Store ingredients properly]
+    PrepIngredients[Wash and chop ingredients]
+    CookingProcess[[Cook dishes according to recipes]]
+    SetTable[Set the dining table]
+end
+
+MenuArchive --> CreateShoppingList
+CreateShoppingList --> InventoryCheck
+InventoryCheck --> MissingItems
+MissingItems -- Yes --> GroceryTrip
+GroceryTrip --> StoreGroceries
+MissingItems -- No --> PrepIngredients
+StoreGroceries --> PrepIngredients
+PrepIngredients --> CookingProcess
+CookingProcess --> SetTable
+
+subgraph Dinner Event
+    GuestArrival([Guests arrive])
+    WelcomeGuests[Welcome everyone warmly]
+    ServeDrinks[Offer drinks and appetizers]
+    DinnerReady{Is food ready to serve?}
+    ServeDinner[Serve main courses]
+    FamilyConversation[Enjoy meaningful conversation]
+    DessertServe[Serve dessert]
+    CleanupProcess[[Clean kitchen and dining area]]
+    LeftoversStore[Store leftovers safely]
+end
+
+SetTable --> GuestArrival
+GuestArrival --> WelcomeGuests
+WelcomeGuests --> ServeDrinks
+ServeDrinks --> DinnerReady
+CookingProcess --> DinnerReady
+DinnerReady -- Yes --> ServeDinner
+DinnerReady -- Not yet --> CookingProcess
+ServeDinner --> FamilyConversation
+FamilyConversation --> DessertServe
+DessertServe --> CleanupProcess
+CleanupProcess --> LeftoversStore
+LeftoversStore --> BudgetSheet
+BudgetSheet --> End

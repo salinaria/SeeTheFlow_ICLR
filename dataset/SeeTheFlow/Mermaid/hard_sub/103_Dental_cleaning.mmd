@@ -1,0 +1,123 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Patient Arrives])
+End([Patient Leaves Clinic])
+Exit([ ])
+PatientDB[(Patient Records Database)]
+BillingDB[(Billing System)]
+UpdateRecords[[Update Patient Chart]]
+ProcessPayment[[Process Payment]]
+EmergencyProtocol[[Emergency Response Protocol]]
+
+Start --> CheckIn
+
+%% Reception Phase
+subgraph Reception and Intake
+CheckIn[Confirm patient identity]
+InsuranceVerify[/Verify insurance coverage/]
+ConsentForm[/Collect signed consent form/]
+MedicalHistory[/Update medical history/]
+AllergiesCheck{Any medical alerts?}
+Vitals[Record vital signs]
+ChartRetrieve[[Retrieve patient chart]]
+WaitingArea[Seat patient in waiting area]
+end
+
+CheckIn --> InsuranceVerify
+InsuranceVerify -- Valid --> ConsentForm
+InsuranceVerify -- Invalid --> BillingNotice[/Inform patient of self-pay/]
+BillingNotice --> ConsentForm
+ConsentForm --> MedicalHistory
+MedicalHistory --> AllergiesCheck
+AllergiesCheck -- Yes --> AlertDentist[Notify clinical team]
+AllergiesCheck -- No --> Vitals
+AlertDentist --> Vitals
+Vitals --> ChartRetrieve
+ChartRetrieve -->|Fetch data| PatientDB
+ChartRetrieve --> WaitingArea
+WaitingArea --> CallPatient
+
+%% Clinical Preparation
+subgraph Clinical Preparation
+CallPatient[Escort patient to operatory]
+SeatPatient[Position patient in dental chair]
+PPE[Wear personal protective equipment]
+PreRinse[/Provide antimicrobial mouth rinse/]
+ExplainProcedure[Explain cleaning process to patient]
+ComfortCheck{Patient comfortable?}
+AdjustChair[Adjust chair and lighting]
+end
+
+CallPatient --> SeatPatient
+SeatPatient --> PPE
+PPE --> PreRinse
+PreRinse --> ExplainProcedure
+ExplainProcedure --> ComfortCheck
+ComfortCheck -- No --> AdjustChair
+AdjustChair --> ComfortCheck
+ComfortCheck -- Yes --> Assessment
+
+%% Assessment and Cleaning
+subgraph Assessment and Cleaning
+Assessment[Perform oral examination]
+XrayCheck{X-rays required?}
+TakeXray[[Capture dental radiographs]]
+ReviewXray[Review radiographs]
+PlaqueAssess[Assess plaque and tartar levels]
+UltrasonicScaling[Remove calculus with ultrasonic scaler]
+HandScaling[Fine scale with hand instruments]
+Polishing[Polish teeth surfaces]
+Flossing[Professional flossing]
+Irrigation[/Irrigate and suction oral cavity/]
+FluorideCheck{Fluoride treatment indicated?}
+ApplyFluoride[Apply topical fluoride]
+Rinse[Final rinse]
+QualityReview[Conduct final quality check]
+end
+
+Assessment --> XrayCheck
+XrayCheck -- Yes --> TakeXray
+TakeXray --> ReviewXray
+ReviewXray --> PlaqueAssess
+XrayCheck -- No --> PlaqueAssess
+PlaqueAssess --> UltrasonicScaling
+UltrasonicScaling --> HandScaling
+HandScaling --> Polishing
+Polishing --> Flossing
+Flossing --> Irrigation
+Irrigation --> FluorideCheck
+FluorideCheck -- Yes --> ApplyFluoride
+FluorideCheck -- No --> Rinse
+ApplyFluoride --> Rinse
+Rinse --> QualityReview
+
+QualityReview -->|Issues found| Assessment
+QualityReview -->|All good| PostCare
+
+%% Post Treatment and Checkout
+subgraph Post Treatment and Checkout
+PostCare[Provide oral hygiene instructions]
+ProductRecommend[/Recommend dental care products/]
+ScheduleNext[/Schedule next appointment/]
+Billing[Generate billing summary]
+PaymentMethod{Select payment method}
+Receipt[/Issue receipt/]
+end
+
+PostCare --> ProductRecommend
+ProductRecommend --> ScheduleNext
+ScheduleNext --> Billing
+Billing -->|Send data| BillingDB
+Billing --> PaymentMethod
+PaymentMethod -- Card --> ProcessPayment
+PaymentMethod -- Cash --> Receipt
+ProcessPayment -->|Approved| Receipt
+ProcessPayment -->|Declined| Billing
+Receipt --> UpdateRecords
+UpdateRecords -->|Save updates| PatientDB
+UpdateRecords --> End
+
+%% Exception Handling
+Assessment -->|Medical emergency| EmergencyProtocol
+EmergencyProtocol --> Exit

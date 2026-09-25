@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Patient arrives for surgery])
+End([Discharge completed])
+Abort([ ])
+HospitalDB[(Hospital Information System)]
+InsuranceDB[(Insurance Database)]
+
+Start --> Registration
+
+Registration[/Patient registration and identity verification/]
+Registration --> ConsentCheck
+
+ConsentCheck{Consent form signed?}
+ConsentCheck -- No --> ObtainConsent
+ConsentCheck -- Yes --> PreOpAssessment
+
+ObtainConsent[Explain procedure and obtain signature]
+ObtainConsent --> PreOpAssessment
+
+subgraph Preoperative Phase
+PreOpAssessment[Conduct preoperative assessment]
+MedicalHistory[/Collect medical history and allergies/]
+LabTests[Order laboratory tests]
+Imaging[/Review imaging results/]
+AnesthesiaEval[[Anesthesia evaluation]]
+FitnessDecision{Fit for surgery?}
+
+PreOpAssessment --> MedicalHistory
+MedicalHistory --> LabTests
+LabTests --> Imaging
+Imaging --> AnesthesiaEval
+AnesthesiaEval --> FitnessDecision
+end
+
+FitnessDecision -- No --> Postpone[Reschedule surgery and optimize condition]
+FitnessDecision -- Yes --> ScheduleOR
+
+Postpone --> End
+
+ScheduleOR[Book operating room slot]
+ScheduleOR --> InsuranceCheck
+
+InsuranceCheck{Insurance approved?}
+InsuranceCheck -- No --> BillingIssue[Resolve insurance issues]
+InsuranceCheck -- Yes --> AdmitPatient
+
+BillingIssue --> InsuranceDB
+InsuranceCheck -->|Verification request| InsuranceDB
+InsuranceDB -->|Approval status| AdmitPatient
+
+AdmitPatient[Admit patient to surgical ward]
+AdmitPatient --> HospitalDB
+
+subgraph Intraoperative Phase
+PreOpPrep[Prepare patient in preoperative area]
+TransferOR[Transfer to operating room]
+TimeOut[[Surgical safety checklist]]
+PerformSurgery[Perform surgical procedure]
+Specimen[/Send specimen to pathology/]
+CloseProcedure[Close incision and dress wound]
+
+PreOpPrep --> TransferOR
+TransferOR --> TimeOut
+TimeOut -- Confirmed --> PerformSurgery
+PerformSurgery --> Specimen
+PerformSurgery --> CloseProcedure
+end
+
+AdmitPatient --> PreOpPrep
+
+subgraph Postoperative Phase
+RecoveryRoom[Monitor in recovery room]
+StableDecision{Patient stable?}
+ManageComplication[Manage complication]
+WardTransfer[Transfer to ward]
+DischargePlan[[Discharge planning]]
+ProvideInstructions[/Provide medications and instructions/]
+
+RecoveryRoom --> StableDecision
+StableDecision -- No --> ManageComplication
+StableDecision -- Yes --> WardTransfer
+ManageComplication --> RecoveryRoom
+WardTransfer --> DischargePlan
+DischargePlan --> ProvideInstructions
+end
+
+CloseProcedure --> RecoveryRoom
+
+ProvideInstructions --> HospitalDB
+ProvideInstructions --> End

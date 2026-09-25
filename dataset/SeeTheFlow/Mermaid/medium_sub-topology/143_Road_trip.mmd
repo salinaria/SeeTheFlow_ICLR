@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+TravelDB[(TravelDB)]
+ExpenseDB[(ExpenseDB)]
+
+Start --> Idea
+Idea[Idea] --> DecisionTime
+
+DecisionTime{DecisionTime}
+DecisionTime -- No --> Abort
+DecisionTime -- Yes --> BudgetPlan
+
+subgraph Planning Phase
+    BudgetPlan[BudgetPlan]
+    SavePlan[/SavePlan/]
+    BookTransport[[BookTransport]]
+    BookStay[[BookStay]]
+    CreateItinerary[CreateItinerary]
+    CheckDocs[CheckDocs]
+    PrepList[PrepList]
+    WeatherCheck[/WeatherCheck/]
+    RouteResearch[RouteResearch]
+end
+
+BudgetPlan --> SavePlan
+SavePlan --> TravelDB
+TravelDB --> RouteResearch
+RouteResearch --> CreateItinerary
+CreateItinerary --> BookTransport
+BookTransport -- Confirmed --> BookStay
+BookStay -- Reserved --> CheckDocs
+CheckDocs --> PrepList
+PrepList --> WeatherCheck
+WeatherCheck -- Favorable --> FinalPrep
+WeatherCheck -- Severe conditions --> AdjustPlan
+AdjustPlan[AdjustPlan] --> CreateItinerary
+
+subgraph Pre-Departure
+    FinalPrep[FinalPrep]
+    VehicleCheck[[VehicleCheck]]
+    FuelUp[FuelUp]
+    LoadCar[LoadCar]
+end
+
+FinalPrep --> VehicleCheck
+VehicleCheck -- Issues found --> Repair
+VehicleCheck -- All good --> FuelUp
+Repair[Repair] --> FuelUp
+FuelUp --> LoadCar
+LoadCar --> Departure
+
+Departure[Departure] --> OnRoad
+
+subgraph On the Road
+    OnRoad[OnRoad]
+    Navigation[/Navigation/]
+    TrafficCheck{TrafficCheck}
+    ScenicStop[ScenicStop]
+    MealStop[MealStop]
+    FuelStop[FuelStop]
+    RestBreak[RestBreak]
+end
+
+OnRoad --> Navigation
+Navigation --> TrafficCheck
+TrafficCheck -- Yes --> AlternateRoute
+TrafficCheck -- No --> ContinueDrive
+AlternateRoute[AlternateRoute] --> ContinueDrive
+ContinueDrive[ContinueDrive] --> ScenicStop
+ScenicStop --> MealStop
+MealStop --> FuelStop
+FuelStop --> RestBreak
+RestBreak --> Arrival
+
+Arrival[Arrival] --> CheckIn
+CheckIn[[CheckIn]] --> Explore
+Explore[Explore] --> ExpenseLog
+ExpenseLog[/ExpenseLog/] --> ExpenseDB
+ExpenseDB --> ReturnPlan
+
+ReturnPlan{ReturnPlan}
+ReturnPlan -- No, extend stay --> Explore
+ReturnPlan -- Yes --> ReturnDrive
+
+ReturnDrive[ReturnDrive] --> End

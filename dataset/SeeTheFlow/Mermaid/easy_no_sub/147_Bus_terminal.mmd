@@ -1,0 +1,50 @@
+flowchart TD
+
+A([Passenger arrives at bus terminal])
+B[Enter terminal building]
+C[/Check departure schedule display/]
+D{Ticket already purchased?}
+E[Proceed to ticket counter]
+F[/Select destination and departure time/]
+G[[Process ticket payment]]
+H[(Ticketing Database)]
+I[Receive printed or digital ticket]
+J[Go to security checkpoint]
+K{Security clearance approved?}
+L[Secondary inspection procedure]
+M[Access waiting area]
+N[/Monitor boarding announcements/]
+O{Bus boarding announced?}
+P[Proceed to assigned gate]
+Q[/Scan ticket at gate/]
+R{Ticket valid?}
+S[Board bus]
+T([Bus departs terminal])
+U([ ])
+V[(Incident Log Database)]
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> J
+E --> F
+F --> G
+G -- Payment confirmed --> H
+H --> I
+I --> J
+J --> K
+K -- No --> L
+K -- Yes --> M
+L -- Issue recorded --> V
+V --> J
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> N
+P --> Q
+Q --> R
+R -- Valid --> S
+R -- Invalid --> E
+S --> T
+T --> U

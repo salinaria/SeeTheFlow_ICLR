@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Art Class Begins])
+End([Class Concludes])
+Pause([ ])
+Archive[(Art Portfolio Database)]
+
+Start --> CheckMaterials
+Start -- Attendance confirmed --> GreetStudents
+
+CheckMaterials{Materials available?}
+CheckMaterials -- No --> RequestSupplies
+CheckMaterials -- Yes --> PrepareStudio
+
+RequestSupplies[/Request missing supplies/]
+RequestSupplies --> Pause
+Pause --> PrepareStudio
+
+PrepareStudio[Arrange tables, easels, and tools]
+GreetStudents[Welcome students and outline expectations]
+GreetStudents --> IntroduceTheme
+PrepareStudio --> IntroduceTheme
+
+IntroduceTheme[Present today's artistic theme]
+IntroduceTheme --> ShowExamples
+ShowExamples[/Display reference artworks/]
+ShowExamples --> ExplainTechniques
+
+ExplainTechniques[Demonstrate key techniques]
+ExplainTechniques --> SafetyBrief
+SafetyBrief[Review safety and cleanup rules]
+SafetyBrief --> Questions
+
+Questions{Any student questions?}
+Questions -- Yes --> ClarifyConcepts
+Questions -- No --> DistributeMaterials
+
+ClarifyConcepts[Provide detailed clarifications]
+ClarifyConcepts --> DistributeMaterials
+
+DistributeMaterials[/Hand out art supplies/]
+DistributeMaterials --> CreativePhase
+
+subgraph Creative Development Phase
+Brainstorm[Students sketch initial ideas]
+Drafting[Create first draft artwork]
+InstructorFeedback[[Provide one-on-one guidance]]
+PeerReview[Students exchange feedback]
+ReviseWork[Refine composition and technique]
+TechniqueSupport[[Demonstrate advanced methods]]
+MaterialRefill[/Provide extra materials/]
+ProgressCheck{Is progress satisfactory?}
+end
+
+CreativePhase([ ])
+CreativePhase --> Brainstorm
+Brainstorm --> Drafting
+Drafting --> ProgressCheck
+ProgressCheck -- No --> InstructorFeedback
+ProgressCheck -- Yes --> PeerReview
+InstructorFeedback --> TechniqueSupport
+TechniqueSupport --> ReviseWork
+PeerReview --> ReviseWork
+ReviseWork --> MaterialRefill
+MaterialRefill --> Drafting
+
+subgraph Assessment and Reflection
+FinalizeArtwork[Complete final touches]
+SelfAssessment[/Students reflect on their work/]
+GroupCritique[Facilitate group discussion]
+EvaluateCriteria[[Assess using rubric criteria]]
+RecordGrades[/Enter evaluation results/]
+end
+
+ReviseWork --> FinalizeArtwork
+FinalizeArtwork --> SelfAssessment
+SelfAssessment --> GroupCritique
+GroupCritique --> EvaluateCriteria
+EvaluateCriteria --> RecordGrades
+RecordGrades --> Archive
+Archive --> Cleanup
+
+Cleanup[Organize and clean workspace]
+Cleanup --> ClosingDiscussion
+ClosingDiscussion[Summarize key learning points]
+ClosingDiscussion --> End

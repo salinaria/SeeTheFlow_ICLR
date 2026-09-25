@@ -1,0 +1,119 @@
+flowchart TD
+
+%% خارج المجموعات
+A([A])
+B([B])
+C([C])
+DB1[(DB1)]
+DB2[(DB2)]
+DB3[(DB3)]
+SR1[[SR1]]
+SR2[[SR2]]
+IO1[/IO1/]
+IO2[/IO2/]
+
+A -->|e| B
+B --> PF1
+PF12 -->|e| DB1
+PF12 -->|e| PF2
+LB15 -->|e| PC1
+PC10 -->|e| DB2
+PC5 -->|e| DB3
+PC9 --> C
+
+subgraph Pre-Fight Operations
+PF1[PF1]
+PF2[PF2]
+PF3[PF3]
+PF4[/PF4/]
+PF5{PF5}
+PF6[PF6]
+PF7[PF7]
+PF8[PF8]
+PF9{PF9}
+PF10[PF10]
+PF11[PF11]
+PF12[[PF12]]
+
+PF1 -->|e| PF2
+PF2 --> PF3
+PF3 --> PF4
+PF4 --> PF5
+PF5 -->|e| PF6
+PF5 -->|e| PF3
+PF6 --> PF7
+PF7 --> PF8
+PF8 --> PF9
+PF9 -->|e| PF10
+PF9 -->|e| PF8
+PF10 --> PF11
+PF11 --> IO1
+IO1 -->|e| PF12
+end
+
+subgraph Live Bout Execution
+LB1[LB1]
+LB2[LB2]
+LB3[LB3]
+LB4{LB4}
+LB5[LB5]
+LB6[LB6]
+LB7([LB7])
+LB8[LB8]
+LB9[LB9]
+LB10{LB10}
+LB11[LB11]
+LB12{LB12}
+LB13[LB13]
+LB14[[LB14]]
+LB15{LB15}
+
+PF12 -->|e| LB1
+LB1 --> LB2
+LB2 --> LB3
+LB3 --> LB4
+LB4 -->|e| LB5
+LB4 -->|e| LB3
+LB5 --> LB6
+LB6 --> LB7
+LB7 --> LB8
+LB8 --> LB9
+LB9 --> LB10
+LB10 -->|e| LB11
+LB10 -->|e| LB13
+LB11 --> LB12
+LB12 -->|e| LB13
+LB12 -->|e| SR1
+LB13 --> LB14
+LB14 -->|e| LB15
+LB15 -->|e| LB9
+LB15 -->|e| SR2
+SR1 -->|e| LB15
+SR2 --> IO2
+IO2 -->|e| PC1
+end
+
+subgraph Post-Fight Closure
+PC1[PC1]
+PC2[PC2]
+PC3[/PC3/]
+PC4{PC4}
+PC5[PC5]
+PC6[PC6]
+PC7[PC7]
+PC8{PC8}
+PC9[PC9]
+PC10[PC10]
+
+PC1 --> PC2
+PC2 --> PC3
+PC3 --> PC4
+PC4 -->|e| PF12
+PC4 -->|e| PC5
+PC5 --> PC6
+PC6 --> PC7
+PC7 --> PC8
+PC8 -->|e| DB1
+PC8 -->|e| PC9
+PC9 --> PC10
+end

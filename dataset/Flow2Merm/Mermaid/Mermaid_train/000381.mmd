@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive arr, n, sum"/]
+    B --> C["Set count to 0"]
+    C --> D{"For i from 0 to n-1"}
+    D -->|Loop i| E{"For j from i+1 to n-1"}
+    E -->|Loop j| F{"Is arr[i] + arr[j] equal to sum?"}
+    F -->|"Yes"| G["Increment count by 1"]
+    G --> H[/"Continue to the next iteration of j"/]
+    H --> E
+    F -->|"No"| H
+    E -->|End Loop j| I[/"Continue to the next iteration of i"/]
+    I --> D
+    D -->|End Loop i| J[/"Return the value of count"/]
+    J --> K(["End"])

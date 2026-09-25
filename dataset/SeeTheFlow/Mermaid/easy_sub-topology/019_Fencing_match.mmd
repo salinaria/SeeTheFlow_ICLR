@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([Start])
+Schedule[(Schedule)]
+Start --> Schedule
+
+subgraph Pre_Bout_Preparation [Pre_Bout_Preparation]
+    Arrival[Arrival]
+    EquipmentCheck[EquipmentCheck]
+    ReadyDecision{ReadyDecision}
+    FixIssues[FixIssues]
+    Warmup[Warmup]
+end
+
+Schedule --> Arrival
+Arrival --> EquipmentCheck
+EquipmentCheck --> ReadyDecision
+ReadyDecision -- No --> FixIssues
+FixIssues --> EquipmentCheck
+ReadyDecision -- Yes --> Warmup
+
+subgraph Bout_Execution [Bout_Execution]
+    EnGarde[EnGarde]
+    StartCommand[StartCommand]
+    Exchange[Exchange]
+    TouchDecision{TouchDecision}
+    RecordTouch[/RecordTouch/]
+    ScoreUpdate[ScoreUpdate]
+    TimeCheck{TimeCheck}
+end
+
+Warmup --> EnGarde
+EnGarde --> StartCommand
+StartCommand --> Exchange
+Exchange --> TouchDecision
+TouchDecision -- Yes --> RecordTouch
+RecordTouch --> ScoreUpdate
+ScoreUpdate --> TimeCheck
+TouchDecision -- No --> Exchange
+TimeCheck -- No --> EnGarde
+
+subgraph Review_and_Control [Review_and_Control]
+    Appeal{Appeal}
+    VideoReview[[VideoReview]]
+    ConfirmDecision[ConfirmDecision]
+end
+
+ScoreUpdate --> Appeal
+Appeal -- Yes --> VideoReview
+VideoReview --> ConfirmDecision
+ConfirmDecision --> ScoreUpdate
+Appeal -- No --> TimeCheck
+
+EndBout([EndBout])
+Results[/Results/]
+Archive[(Archive)]
+Transition([Transition])
+
+TimeCheck -- Yes --> EndBout
+EndBout --> Results
+Results --> Archive
+Archive --> Transition
+Transition --> ([ ])

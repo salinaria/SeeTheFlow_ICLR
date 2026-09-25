@@ -1,0 +1,46 @@
+flowchart TD
+    Start([Start Home Appliance Shopping])
+    Browse[Browse available appliances online or in store]
+    NeedDecision{Is a specific appliance identified?}
+    Filter[Apply filters for brand, size, and features]
+    Compare[[Compare shortlisted models]]
+    CheckReviews[/Read customer reviews and ratings/]
+    BudgetDecision{Does the price fit your budget?}
+    AdjustBudget[Adjust budget or financing options]
+    SelectModel[Select preferred model]
+    InventoryDB[(Inventory Database)]
+    AddToCart[Add item to shopping cart]
+    Warranty[/Review warranty and protection plans/]
+    CartReview[Review cart details and total cost]
+    ProceedDecision{Proceed to checkout?}
+    PaymentProcess[[Process Payment]]
+    PaymentGateway[(Payment Gateway)]
+    OrderConfirm[/Receive order confirmation/]
+    ScheduleDelivery[Arrange delivery or pickup schedule]
+    End([End Shopping Process])
+    Exit([Exit Without Purchase])
+    EmptyEnd([ ])
+
+    Start -- Begin search --> Browse
+    Browse --> NeedDecision
+    NeedDecision -- Yes --> Filter
+    NeedDecision -- No --> Exit
+    Filter -- Refine options --> Compare
+    Compare --> CheckReviews
+    CheckReviews --> BudgetDecision
+    BudgetDecision -- Within budget --> SelectModel
+    BudgetDecision -- Over budget --> AdjustBudget
+    AdjustBudget --> Filter
+    SelectModel --> InventoryDB
+    InventoryDB -- In stock --> AddToCart
+    InventoryDB -- Out of stock --> Browse
+    AddToCart --> Warranty
+    Warranty --> CartReview
+    CartReview --> ProceedDecision
+    ProceedDecision -- Proceed --> PaymentProcess
+    ProceedDecision -- Cancel --> EmptyEnd
+    PaymentProcess --> PaymentGateway
+    PaymentGateway -- Approved --> OrderConfirm
+    PaymentGateway -- Declined --> PaymentProcess
+    OrderConfirm --> ScheduleDelivery
+    ScheduleDelivery --> End

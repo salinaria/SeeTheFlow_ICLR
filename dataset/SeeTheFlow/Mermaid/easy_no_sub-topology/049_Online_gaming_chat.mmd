@@ -1,0 +1,42 @@
+flowchart TD
+A([A]) 
+B([B]) 
+C[/C/] 
+D{D} 
+E[E] 
+F[[F]] 
+G[(G)] 
+H[H] 
+I[/I/] 
+J{J} 
+K[K] 
+L[[L]] 
+M{M} 
+N[N] 
+O[(O)] 
+P[P] 
+Q[(Q)] 
+R[R] 
+S[/S/] 
+T([T]) 
+
+A --> B
+B --> C -- Provide credentials -->
+C --> D
+D -- Yes --> F
+D -- No --> E
+F --> G -- Verify user record -->
+G --> H -- Valid user -->
+H --> I
+I --> J -- Send message -->
+J -- Yes --> K
+J -- No --> L
+L --> M -- Analyze content -->
+M -- Violates policy --> N
+M -- Clean --> P
+N --> O -- Store violation -->
+P --> Q -- Queue message -->
+Q --> R
+R --> S -- Push to client -->
+S --> I
+H --> T -- User logs out -->

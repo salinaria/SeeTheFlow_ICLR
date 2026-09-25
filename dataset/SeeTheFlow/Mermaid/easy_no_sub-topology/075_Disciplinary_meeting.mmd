@@ -1,0 +1,46 @@
+flowchart TD
+Start([Start]) 
+ReportReceived[ReportReceived]
+LogCase[(LogCase)]
+PreliminaryReview[PreliminaryReview]
+SufficientEvidence{SufficientEvidence}
+CloseCase[CloseCase]
+NotifyComplainant[/NotifyComplainant/]
+ScheduleMeeting[ScheduleMeeting]
+SendNotice[/SendNotice/]
+PrepareDocs[[PrepareDocs]]
+Transition([Transition])
+ConductMeeting[ConductMeeting]
+EmployeeResponse[/EmployeeResponse/]
+PolicyBreach{PolicyBreach}
+DecideOutcome[DecideOutcome]
+RecordOutcome[(RecordOutcome)]
+CommunicateOutcome[/CommunicateOutcome/]
+AppealOption{AppealOption}
+ProcessAppeal[[ProcessAppeal]]
+FinalizeCase[FinalizeCase]
+End([End])
+
+Start --> ReportReceived
+ReportReceived --> LogCase
+LogCase --> PreliminaryReview
+PreliminaryReview --> SufficientEvidence
+SufficientEvidence -- No --> CloseCase
+CloseCase --> NotifyComplainant
+NotifyComplainant --> End
+SufficientEvidence -- Yes --> ScheduleMeeting
+ScheduleMeeting --> SendNotice
+SendNotice --> PrepareDocs
+PrepareDocs --> Transition
+Transition --> ConductMeeting
+ConductMeeting --> EmployeeResponse
+EmployeeResponse --> PolicyBreach
+PolicyBreach -- No --> CloseCase
+PolicyBreach -- Yes --> DecideOutcome
+DecideOutcome --> RecordOutcome
+RecordOutcome --> CommunicateOutcome
+CommunicateOutcome --> AppealOption
+AppealOption -- No --> FinalizeCase
+AppealOption -- Yes --> ProcessAppeal
+ProcessAppeal --> FinalizeCase
+FinalizeCase --> End

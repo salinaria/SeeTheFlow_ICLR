@@ -1,0 +1,56 @@
+graph RL
+    N0([start])
+    N1(Delivery Confirmation)
+    N2[Carrier Selection]
+    N3(Global Trade Compliance)
+    N4{Cold Chain Management}
+    N5[Supply Chain Visibility]
+    N6([end])
+    S0(( ))
+    subgraph Container Loading
+        nest0_0{Route Optimization Software}
+        nest0_1[Sorting Center]
+        nest0_2[[Consolidation]]
+        nest0_3[[Customs Clearance]]
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 --> |stacks| N5
+    N5 -.-> N6
+    nest0_0 -.-> |weighs| nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 --> nest0_3
+    N3 -.-> nest0_0
+    nest0_3 -.-> N2
+    N0 --> S0
+    S0 -.-> |audits| N3
+    S0 --> |notifies| N6
+    style N0 fill:#FFF6D9,stroke:#FFCC7A
+    style N1 fill:#FFF6D9,stroke:#FFCC7A
+    style N2 fill:#C8E6C9,stroke:#4CAF50
+    style N3 fill:#F0F0F0,stroke:#D2D2D2
+    style N4 fill:#C8E6C9,stroke:#4CAF50
+    style N5 fill:#C8E6C9,stroke:#4CAF50
+    style N6 fill:#F0F0F0,stroke:#D2D2D2
+    style S0 fill:#FFF6D9,stroke:#FFCC7A
+    style nest0_0 fill:#F0F0F0,stroke:#D2D2D2
+    style nest0_1 fill:#FFF6D9,stroke:#FFCC7A
+    style nest0_2 fill:#F0F0F0,stroke:#D2D2D2
+    style nest0_3 fill:#FFF6D9,stroke:#FFCC7A
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#D2D2D2,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFCC7A,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#D2D2D2,stroke-width:2px,fill:none;

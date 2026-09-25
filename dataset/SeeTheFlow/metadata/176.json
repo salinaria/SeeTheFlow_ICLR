@@ -1,0 +1,72 @@
+{
+  "index": 176,
+  "context": "Trying clothes in fitting room",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Customer enters store])\n    B[Browse clothing racks and displays]\n    C[Select items to try]\n    D{Items available in desired size?}\n    E[Request assistance from sales associate]\n    F[(Inventory database)]\n    G[/Associate provides selected items/]\n    H[Assign fitting room]\n    I([ ])\n    J[Enter fitting room and close door]\n    K[Try on first garment]\n    L{Does the item fit properly?}\n    M[Check appearance in mirror]\n    N{Is the item comfortable and flattering?}\n    O[/Review price and promotions/]\n    P{Within budget?}\n    Q[Place item in keep pile]\n    R[Remove item and set aside]\n    S[[Request different size or color]]\n    T[(Update stock records)]\n    U[Proceed to checkout with selected items]\n    V[/Return unwanted items to associate/]\n    W([Shopping decision completed])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F -- Stock confirmed --> G\n    D -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- No --> R\n    L -- Yes --> M\n    M --> N\n    N -- No --> R\n    N -- Yes --> O\n    O --> P\n    P -- No --> R\n    P -- Yes --> Q\n    R --> S\n    S -- New size received --> K\n    Q --> U\n    R --> V\n    V --> T\n    U --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Customer enters store])\nEnd([Purchase completed or exit store])\nAbandon([ ])\n\nStoreDB[(Inventory System)]\n\nStart --> Browse\n\nsubgraph Selection Phase\nBrowse[Browse clothing racks]\nPickItems[Select garments to try]\nCheckSize[/Check size and color availability/]\nDecisionSize{Correct size available?}\nRequestAssist[[Request staff assistance]]\nAltChoice[Choose alternative size or style]\nAddToCart[Hold selected items]\nend\n\nBrowse --> PickItems\nPickItems --> CheckSize\nCheckSize --> DecisionSize\nDecisionSize -- Yes --> AddToCart\nDecisionSize -- No --> RequestAssist\nRequestAssist --> AltChoice\nAltChoice --> AddToCart\n\nAddToCart --> FittingQueue\n\nsubgraph Fitting Room Process\nFittingQueue[Wait for fitting room]\nRoomReady{Room available?}\nAssignRoom[[Assign fitting room]]\nEnterRoom[Enter fitting room]\nTryClothes[Try on garments]\nMirrorCheck[/Evaluate fit and appearance/]\nFitDecision{Does it fit well?}\nKeepItem[Keep item for purchase]\nRejectItem[Remove and set aside]\nend\n\nFittingQueue --> RoomReady\nRoomReady -- Available --> AssignRoom\nRoomReady -- Not available --> FittingQueue\nAssignRoom --> EnterRoom\nEnterRoom --> TryClothes\nTryClothes --> MirrorCheck\nMirrorCheck --> FitDecision\nFitDecision -- Yes --> KeepItem\nFitDecision -- No --> RejectItem\n\nKeepItem --> ExitRoom\nRejectItem --> ExitRoom\n\nsubgraph Post Fitting Actions\nExitRoom[Exit fitting room]\nReturnItems[/Return unwanted items to rack/]\nProceedCheckout[Proceed to checkout]\nPaymentProcess[[Process payment]]\nPaymentApproved{Payment successful?}\nend\n\nExitRoom --> ReturnItems\nExitRoom --> ProceedCheckout\nProceedCheckout --> PaymentProcess\nPaymentProcess --> PaymentApproved\nPaymentApproved -- Approved --> End\nPaymentApproved -- Declined --> ProceedCheckout\n\nReturnItems --> StoreDB\nStoreDB --> End\nRejectItem -- All rejected --> Abandon\nAbandon --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Customer enters fitting area])\n    B[Browse selected garments]\n    C[/Request fitting room access/]\n    D{Fitting room available?}\n    E[Wait in queue]\n    F[(Queue List)]\n    G[Assign fitting room]\n    H[/Receive room number and tag/]\n    I[Enter fitting room]\n    J[Hang garments properly]\n    K[Try first garment]\n    L{Does the size fit?}\n    M[Check fit and comfort in mirror]\n    N{Style satisfactory?}\n    O[Consider purchasing item]\n    P[Remove garment]\n    Q[Try next garment]\n    R{More items to try?}\n    S[[Request different size or color]]\n    T[/Associate provides new item/]\n    U[(Inventory System)]\n    V[Place unwanted items aside]\n    W[Get dressed in own clothes]\n    X[Leave fitting room]\n    Y[/Return unwanted garments/]\n    Z[(Sales Inventory Database)]\n    AA[Proceed to checkout with selected items]\n    AB([Purchase completed])\n    AC([Exit store])\n    AD([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F --> D\n    D -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- Yes --> M\n    L -- No --> S\n    S -- Request processed --> T\n    T --> U\n    U -- Stock confirmed --> S\n    M --> N\n    N -- Yes --> O\n    N -- No --> P\n    O --> V\n    P --> Q\n    Q --> R\n    R -- Yes --> K\n    R -- No --> W\n    V --> R\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 33,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Nodes\nStart([Customer enters store])\nBrowse[/Browse clothing racks/]\nInventoryDB[(Inventory System)]\nEnd([Purchase completed and customer leaves])\nExit([Customer exits without purchase])\nEmpty([ ])\n\nStart --> Browse\nBrowse --> CheckItem{Item selected?}\nCheckItem -- No --> Exit\nCheckItem -- Yes --> RequestRoom\n\nsubgraph Preparation Phase\n    RequestRoom[Request fitting room access]\n    WaitQueue{Fitting room available?}\n    WaitArea[Wait in designated area]\n    AssignRoom[Assign fitting room number]\n    ProvideTag[/Issue garment count tag/]\n    LogItems[[Record items in tracking system]]\nend\n\nRequestRoom --> WaitQueue\nWaitQueue -- No --> WaitArea\nWaitArea --> WaitQueue\nWaitQueue -- Yes --> AssignRoom\nAssignRoom --> ProvideTag\nProvideTag --> LogItems\nLogItems --> InventoryDB\n\nsubgraph Fitting Room Activities\n    EnterRoom[Enter fitting room]\n    HangItems[Hang clothes on hooks]\n    TryGarment[Try on selected garment]\n    MirrorCheck[Check fit in mirror]\n    FitDecision{Does the garment fit well?}\n    ComfortCheck{Is it comfortable and suitable?}\n    KeepItem[Place item in keep pile]\n    RejectItem[Place item in return pile]\n    RequestAlt{Need different size or color?}\n    CallAssociate[/Request assistance via button or door/]\n    ReceiveAlt[Receive alternative item]\nend\n\nLogItems --> EnterRoom\nEnterRoom --> HangItems\nHangItems --> TryGarment\nTryGarment --> MirrorCheck\nMirrorCheck --> FitDecision\nFitDecision -- No --> RequestAlt\nFitDecision -- Yes --> ComfortCheck\nComfortCheck -- Yes --> KeepItem\nComfortCheck -- No --> RejectItem\nRequestAlt -- Yes --> CallAssociate\nRequestAlt -- No --> RejectItem\nCallAssociate --> ReceiveAlt\nReceiveAlt --> TryGarment\n\nsubgraph Post Fitting Evaluation\n    FinalDecision{Proceed to purchase?}\n    DressBack[Change back into own clothes]\n    OrganizeItems[Organize keep and return piles]\n    ExitRoom[Exit fitting room]\n    ReturnItems[/Hand unwanted items to staff/]\n    UpdateInventory[[Update inventory records]]\n    ProceedCheckout[Go to checkout counter]\nend\n\nKeepItem --> FinalDecision\nRejectItem --> FinalDecision\nFinalDecision -- No --> DressBack\nFinalDecision -- Yes --> DressBack\nDressBack --> OrganizeItems\nOrganizeItems --> ExitRoom\nExitRoom --> ReturnItems\nReturnItems --> UpdateInventory\nUpdateInventory --> InventoryDB\nFinalDecision -- Purchase --> ProceedCheckout\nProceedCheckout --> End\nFinalDecision -- Cancel --> Exit\nExit --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 37,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Customer enters store])\n    B[Browse clothing racks]\n    C[/Check garment size tag/]\n    D{Size available?}\n    E[Select desired items]\n    F[Request assistance from staff]\n    G[[Check stock availability]] \n    H[(Inventory database)]\n    I{Item found in stockroom?}\n    J[Receive item from staff]\n    K[Proceed to fitting room area]\n    L[/Wait for fitting room assignment/]\n    M{Fitting room available?}\n    N[Stand in queue]\n    O([ ])\n    P[Enter fitting room]\n    Q[Close and lock door]\n    R[Hang clothes on hooks]\n    S[Remove current clothing]\n    T[Try on first garment]\n    U{Fit acceptable?}\n    V[Check comfort and movement]\n    W{Style satisfactory?}\n    X[Look at mirror reflection]\n    Y{Need different size?}\n    Z[Put on next item]\n    AA[Place rejected item aside]\n    AB[[Request alternate size]]\n    AC[Receive new size item]\n    AD{All items tried?}\n    AE[Change back into original clothes]\n    AF[Collect selected items]\n    AG[Open fitting room door]\n    AH[Return unwanted items]\n    AI[/Provide feedback to staff/]\n    AJ[Proceed to checkout]\n    AK([Purchase completed])\n    AL([Exit store])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    F --> G\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> B\n    E --> K\n    J --> K\n    K --> L\n    L --> M\n    M -- No --> N\n    N --> M\n    M -- Yes --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- Yes --> V\n    U -- No --> AA\n    V --> W\n    W -- Yes --> X\n    W -- No --> AA\n    X --> Y\n    Y -- Yes --> AB\n    Y -- No --> Z\n    AB --> AC\n    AC --> T\n    Z --> AD\n    AA --> AD\n    AD -- No --> T\n    AD -- Yes --> AE\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 43,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Customer decides to try clothes])\nStoreDB[(Inventory Database)]\nEnd([Customer leaves fitting area])\nVoid([ ])\n\nStart --> EnterStore\nEnterStore[Enter store and browse sections] --> SelectItems\nSelectItems[Pick garments from racks] --> CheckSizeTag\nCheckSizeTag{Correct size available?}\nCheckSizeTag -- No --> AskAssociate\nCheckSizeTag -- Yes --> ProceedToFitting\n\nAskAssociate[Request size assistance from staff] --> StaffCheckSystem\nStaffCheckSystem[[Check stock in system]] --> StoreDB\nStoreDB -- Stock info --> StaffProvideItem\nStaffProvideItem[Associate brings requested size] --> ProceedToFitting\n\nProceedToFitting[Walk to fitting room area] --> WaitQueue\nWaitQueue{Fitting room available?}\nWaitQueue -- No --> StandInLine\nWaitQueue -- Yes --> AssignRoom\n\nStandInLine[Wait in queue] --> AssignRoom\nAssignRoom[Staff assigns fitting room] --> ReceiveTag\nReceiveTag[/Receive item count tag/] --> EnterRoom\n\nsubgraph Preparation_Phase [Preparation Inside Fitting Room]\nEnterRoom[Enter fitting room] --> CloseCurtain\nCloseCurtain[Close door or curtain for privacy] --> HangItems\nHangItems[Hang selected garments on hooks] --> Undress\nUndress[Remove current clothing as needed] --> TryFirstItem\nTryFirstItem[Put on first garment] --> MirrorCheck\nMirrorCheck[Look in mirror and assess fit] --> ComfortDecision\nComfortDecision{Is the fit comfortable?}\nComfortDecision -- No --> RemoveItem\nComfortDecision -- Yes --> StyleDecision\nRemoveItem[Take off garment] --> TryNextItem\nTryNextItem[Try next garment] --> MirrorCheck\nStyleDecision{Does the style meet expectations?}\nStyleDecision -- No --> RemoveItem\nStyleDecision -- Yes --> CheckPriceTag\nCheckPriceTag[/Review price and tag details/] --> PurchaseDecision\nPurchaseDecision{Ready to purchase item?}\nend\n\nPurchaseDecision -- Yes --> KeepItem\nPurchaseDecision -- No --> ConsiderExchange\n\nKeepItem[Keep garment aside for purchase] --> TryAdditional\nConsiderExchange{Try different size or color?}\n\nConsiderExchange -- Yes --> RequestNewSize\nConsiderExchange -- No --> ReturnToRack\n\nRequestNewSize[Open door slightly and request assistance] --> StaffRetrieve\nStaffRetrieve[[Retrieve alternate size or color]] --> StoreDB\nStoreDB -- Availability confirmed --> ReceiveNewItem\nReceiveNewItem[Receive new garment] --> TryNextItem\n\nReturnToRack[Place unwanted items back on hanger] --> TryAdditional\n\nTryAdditional{Any more items to try?}\nTryAdditional -- Yes --> TryNextItem\nTryAdditional -- No --> GetDressed\n\nsubgraph Completion_Phase [Completion and Exit]\nGetDressed[Put original clothes back on] --> GatherItems\nGatherItems[Collect selected and rejected items] --> ExitRoom\nExitRoom[Leave fitting room] --> ReturnTag\nReturnTag[/Return item count tag/] --> FinalDecision\nFinalDecision{Proceed to checkout?}\nFinalDecision -- Yes --> GoToCheckout\nFinalDecision -- No --> LeaveItems\nGoToCheckout[Walk to cashier with chosen items] --> PaymentProcess\nPaymentProcess[[Process payment transaction]] --> End\nLeaveItems[Hand unwanted items to staff] --> End\nend\n\nEnd --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 50,
+        "subgraphs": 2,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Patient arrives for eye examination])
+End([Examination completed and patient discharged])
+ExitEmpty([ ])
+
+EHR[(Electronic Health Record Database)]
+BillingDB[(Billing System)]
+DeviceCalibration[[Calibrate diagnostic devices]]
+PhysicianReview[[Ophthalmologist review and sign-off]]
+
+Start --> CheckIn
+
+subgraph Reception and Administrative Intake
+CheckIn[Register patient at reception desk]
+VerifyID[/Verify identity and insurance details/]
+NewPatient{Is the patient new?}
+CreateRecord[Create new patient profile]
+RetrieveRecord[Retrieve existing medical record]
+ConsentForm[/Obtain consent and privacy acknowledgment/]
+UpdateHistory[Update medical and ocular history]
+PaymentPreAuth[/Process insurance pre-authorization/]
+QueuePatient[Place patient in examination queue]
+end
+
+CheckIn --> VerifyID
+VerifyID --> NewPatient
+NewPatient -- Yes --> CreateRecord
+NewPatient -- No --> RetrieveRecord
+CreateRecord --> EHR
+RetrieveRecord --> EHR
+CreateRecord --> ConsentForm
+RetrieveRecord --> ConsentForm
+ConsentForm --> UpdateHistory
+UpdateHistory --> PaymentPreAuth
+PaymentPreAuth -- Approved --> QueuePatient
+PaymentPreAuth -- Denied --> BillingIssue
+BillingIssue[Resolve billing issue with patient]
+BillingIssue --> PaymentPreAuth
+
+QueuePatient --> DeviceCalibration
+
+subgraph Pre-Examination Assessment
+CallPatient[Call patient to pre-test area]
+MeasureVA[Measure visual acuity]
+AutoRefraction[Perform automated refraction]
+IOPTest[Measure intraocular pressure]
+ColorVision[Test color vision]
+StereoTest[Assess depth perception]
+PrelimFindings[/Record preliminary findings/]
+AbnormalIOP{Is intraocular pressure elevated?}
+FlagUrgent[Flag chart for urgent review]
+end
+
+DeviceCalibration -- Completed --> CallPatient
+QueuePatient -- Ready --> CallPatient
+CallPatient --> MeasureVA
+MeasureVA --> AutoRefraction
+AutoRefraction --> IOPTest
+IOPTest --> ColorVision
+ColorVision --> StereoTest
+StereoTest --> PrelimFindings
+IOPTest --> AbnormalIOP
+AbnormalIOP -- Yes --> FlagUrgent
+AbnormalIOP -- No --> PrelimFindings
+FlagUrgent --> PhysicianReview
+
+subgraph Comprehensive Eye Examination
+EscortRoom[Escort patient to exam room]
+SubjectiveRefraction[Perform subjective refraction]
+SlitLamp[Conduct slit lamp examination]
+PupilDilation{Is dilation required?}
+DilatePupils[Administer dilating drops]
+WaitDilation[Allow time for pupil dilation]
+Fundoscopy[Examine retina and optic nerve]
+VisualField[Test visual field if indicated]
+ImagingNeeded{Is imaging required?}
+OCTScan[Perform OCT scan]
+FundusPhoto[Capture fundus photographs]
+Diagnosis[Formulate clinical diagnosis]
+TreatmentPlan[Develop treatment or prescription plan]
+PatientEducation[/Explain findings and recommendations/]
+end
+
+PrelimFindings --> EscortRoom
+FlagUrgent -- Immediate --> EscortRoom
+EscortRoom --> SubjectiveRefraction
+SubjectiveRefraction --> SlitLamp
+SlitLamp --> PupilDilation
+PupilDilation -- Yes --> DilatePupils
+PupilDilation -- No --> Fundoscopy
+DilatePupils --> WaitDilation
+WaitDilation --> Fundoscopy
+Fundoscopy --> VisualField
+VisualField --> ImagingNeeded
+ImagingNeeded -- Yes --> OCTScan
+ImagingNeeded -- No --> Diagnosis
+OCTScan --> FundusPhoto
+FundusPhoto --> Diagnosis
+Diagnosis --> TreatmentPlan
+TreatmentPlan --> PatientEducation
+PatientEducation --> PhysicianReview
+
+PhysicianReview -- Signed --> EHR
+PhysicianReview --> GeneratePrescription
+GeneratePrescription[/Generate eyeglass or medication prescription/]
+GeneratePrescription --> BillingProcess
+
+subgraph Checkout and Follow-Up
+BillingProcess[Process final billing]
+ScheduleFollowUp[/Schedule follow-up appointment if needed/]
+ProvideDocuments[Provide prescription and visit summary]
+CloseVisit[Close encounter in system]
+end
+
+BillingProcess --> BillingDB
+BillingProcess --> ScheduleFollowUp
+ScheduleFollowUp --> ProvideDocuments
+ProvideDocuments --> CloseVisit
+CloseVisit --> End
+End --> ExitEmpty

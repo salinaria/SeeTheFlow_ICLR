@@ -1,0 +1,123 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+SuppliesDB[(SuppliesDB)]
+BudgetDB[(BudgetDB)]
+ReceiptArchive[(ReceiptArchive)]
+
+Start --> NeedIdentify
+NeedIdentify --> SchoolNotice
+SchoolNotice --> ListDraft
+ListDraft --> SuppliesDB
+SuppliesDB --> CheckInventory
+CheckInventory -->|e| MarkOwned
+CheckInventory -->|e| AddToBuy
+MarkOwned --> ReviewList
+AddToBuy --> ReviewList
+
+subgraph Planning and Preparation
+NeedIdentify[NeedIdentify]
+SchoolNotice[/SchoolNotice/]
+ListDraft[ListDraft]
+CheckInventory[CheckInventory]
+MarkOwned[MarkOwned]
+AddToBuy[AddToBuy]
+ReviewList[ReviewList]
+Categorize{Categorize}
+GroupItems[GroupItems]
+SetBudget[SetBudget]
+BudgetCheck{BudgetCheck}
+AdjustBudget[AdjustBudget]
+Approval{Approval}
+GetApproval[[GetApproval]]
+Approved[Approved]
+Rejected[Rejected]
+end
+
+ReviewList --> Categorize
+Categorize -->|e| GroupItems
+Categorize -->|e| SetBudget
+GroupItems --> SetBudget
+SetBudget --> BudgetCheck
+BudgetCheck -->|e| AdjustBudget
+AdjustBudget --> Approval
+BudgetCheck -->|e| Approval
+Approval -->|e| GetApproval
+Approval -->|e| Approved
+GetApproval -->|e| Approved
+GetApproval -->|e| Rejected
+Rejected --> AdjustBudget
+Approved --> ChooseStore
+
+subgraph Store Selection and Purchasing
+ChooseStore[ChooseStore]
+ComparePrices[/ComparePrices/]
+PriceDecision{PriceDecision}
+VisitStore[VisitStore]
+OpenWebsite[OpenWebsite]
+SearchItems[SearchItems]
+StockAvailable{StockAvailable}
+AskStaff[AskStaff]
+AddCart[AddCart]
+ReviewCart[ReviewCart]
+ApplyDiscount[/ApplyDiscount/]
+Checkout[[Checkout]]
+PaymentMethod{PaymentMethod}
+ProcessPayment[ProcessPayment]
+PaymentSuccess{PaymentSuccess}
+RetryPayment[RetryPayment]
+ReceiveItems[ReceiveItems]
+end
+
+ChooseStore --> ComparePrices
+ComparePrices --> PriceDecision
+PriceDecision -->|e| OpenWebsite
+PriceDecision -->|e| VisitStore
+VisitStore --> SearchItems
+OpenWebsite --> SearchItems
+SearchItems --> StockAvailable
+StockAvailable -->|e| AskStaff
+AskStaff --> StockAvailable
+StockAvailable -->|e| AddCart
+AddCart --> ReviewCart
+ReviewCart --> ApplyDiscount
+ApplyDiscount --> Checkout
+Checkout --> PaymentMethod
+PaymentMethod --> ProcessPayment
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -->|e| RetryPayment
+RetryPayment --> PaymentMethod
+PaymentSuccess -->|e| ReceiveItems
+
+subgraph Post Purchase and Organization
+VerifyItems[VerifyItems]
+MissingItems{MissingItems}
+ReturnStore[ReturnStore]
+UpdateInventory[UpdateInventory]
+StoreReceipt[/StoreReceipt/]
+RecordExpense[RecordExpense]
+OrganizeSupplies[OrganizeSupplies]
+ReadyStatus{ReadyStatus}
+PackBag[PackBag]
+end
+
+ReceiveItems --> VerifyItems
+VerifyItems --> MissingItems
+MissingItems -->|e| ReturnStore
+ReturnStore --> VerifyItems
+MissingItems -->|e| UpdateInventory
+UpdateInventory --> SuppliesDB
+ReceiveItems --> StoreReceipt
+StoreReceipt --> ReceiptArchive
+UpdateInventory --> RecordExpense
+RecordExpense --> BudgetDB
+RecordExpense --> OrganizeSupplies
+OrganizeSupplies --> ReadyStatus
+ReadyStatus -->|e| PackBag
+PackBag --> ReadyStatus
+ReadyStatus -->|e| End
+
+Approved -->|e| Abort
+Abort --> End

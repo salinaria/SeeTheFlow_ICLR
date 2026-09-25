@@ -1,0 +1,55 @@
+flowchart TD
+    A([Start Checkout])
+    B[Browse products and select items]
+    C[Add items to cart]
+    D[Review cart contents]
+    E{Have a coupon code?}
+    F[/Enter coupon code/]
+    G[[Validate coupon]]
+    H[(Coupon Database)]
+    I{Is coupon valid?}
+    J{Is coupon expired?}
+    K[Apply discount to order]
+    L[Recalculate order total]
+    M[/Display updated total/]
+    N[Proceed to secure checkout]
+    O[/Enter payment information/]
+    P[Confirm order details]
+    Q[Process payment]
+    R[(Payment Gateway)]
+    S{Payment successful?}
+    T[[Generate receipt]]
+    U[Send confirmation email]
+    V([Order Completed])
+    W([ ])
+    X([End Session])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> N
+    F --> G
+    G -- Query --> H
+    H -- Return data --> G
+    G --> I
+    I -- No --> M
+    I -- Yes --> J
+    J -- Expired --> M
+    J -- Valid --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- Authorization request --> R
+    R -- Response --> Q
+    Q --> S
+    S -- Yes --> T
+    S -- No --> W
+    T --> U
+    U --> V
+    W --> X
+    V --> X

@@ -1,0 +1,52 @@
+flowchart TD
+    Start([Office party planning begins])
+    DefineObjectives[Clarify event goals, audience, and desired outcomes]
+    BudgetApproval{Is the proposed budget approved?}
+    AdjustBudget[Revise cost estimates and adjust scope]
+    BudgetDB[(Budget records)]
+    FormCommittee[Assign organizing committee members]
+    VenueResearch[Research and compare potential venues]
+    VenueDecision{Does the venue meet requirements?}
+    CateringSelection[Select catering and menu options]
+    VendorContract[[Formalize vendor agreements]]
+    SendInvites[/Distribute invitations to employees/]
+    RSVPDB[(RSVP database)]
+    RSVPCheck{Is attendance response adequate?}
+    PromotionPush[Send reminders and promote participation]
+    EntertainmentPlan[Arrange entertainment and agenda]
+    RiskAssessment{Are there significant event risks?}
+    MitigationPlan[Develop contingency and safety measures]
+    EventDayPrep[Finalize logistics and confirm vendors]
+    RegistrationDesk[/Manage guest check-in desk/]
+    CollectFeedback[/Gather post-event feedback/]
+    AnalyzeFeedback[[Evaluate feedback and lessons learned]]
+    ArchiveDocs[(Event documentation archive)]
+    End([Office party successfully concluded])
+    UnsuccessfulEnd([ ])
+
+    Start -- Initiate planning --> DefineObjectives
+    DefineObjectives -- Objectives documented --> BudgetApproval
+    BudgetApproval -- Approved --> FormCommittee
+    BudgetApproval -- Rejected --> AdjustBudget
+    AdjustBudget --> BudgetApproval
+    AdjustBudget -- Budget exhausted --> UnsuccessfulEnd
+    FormCommittee -- Team assigned --> VenueResearch
+    VenueResearch --> VenueDecision
+    VenueDecision -- Suitable --> CateringSelection
+    VenueDecision -- Not suitable --> VenueResearch
+    CateringSelection --> VendorContract
+    VendorContract -- Signed --> SendInvites
+    SendInvites --> RSVPDB
+    RSVPDB --> RSVPCheck
+    RSVPCheck -- Low response --> PromotionPush
+    PromotionPush --> RSVPDB
+    RSVPCheck -- Adequate --> EntertainmentPlan
+    EntertainmentPlan --> RiskAssessment
+    RiskAssessment -- Risks identified --> MitigationPlan
+    RiskAssessment -- No major risks --> EventDayPrep
+    MitigationPlan --> EventDayPrep
+    EventDayPrep --> RegistrationDesk
+    RegistrationDesk --> CollectFeedback
+    CollectFeedback --> AnalyzeFeedback
+    AnalyzeFeedback --> ArchiveDocs
+    ArchiveDocs --> End

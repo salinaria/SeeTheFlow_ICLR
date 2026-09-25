@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"INPUT: test_tup"/]
+    B --> C["Define function adjac(ele, sub=[])"]
+    C --> D{"Is ele empty?"}
+    D -->|Yes| E[/"OUTPUT: sub"/]
+    E --> F(["End"])
+    D -->|No| G["Generate coordinates by iterating through the range from (ele[0] - 1) to (ele[0] + 2)"]
+    G --> H["idx IN adjac(ele[1:], sub + [j])"]
+    H --> I[/"OUTPUT: idx"/]
+    I --> D
+    B --> J["Define function get_coordinates(test_tup)"]
+    J --> K["res = list(adjac(test_tup))"]
+    K --> L[/"OUTPUT: res"/]
+    L --> M(["End"])

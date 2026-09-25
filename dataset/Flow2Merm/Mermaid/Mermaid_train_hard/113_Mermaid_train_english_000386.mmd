@@ -1,0 +1,36 @@
+flowchart TD
+    A(["Start"]) --> B["Check State Eligibility"]
+    B --> C{"Driver Safety Course Allowed?"}
+    C -->|Yes| D["Check Personal Eligibility"]
+    C -->|No| Z(["End"])
+    D --> E{"Personally Eligible?"}
+    E -->|Yes| F["Confirm Course Timing"]
+    E -->|No| Z
+    F --> G{"Course Within Time Window?"}
+    G -->|Yes| H["Course Election Requirement"]
+    G -->|No| Z
+    H --> I{"Elected Course When Paying Fine?"}
+    I -->|Yes| J["Select State-Approved Course"]
+    I -->|No| Z
+    J --> K{"State Provides Pre-approved List?"}
+    K -->|Yes| L["Select Course From List"]
+    K -->|No| M["Find and Verify Course"]
+    L --> N[/"Selected Driver Safety Course"/]
+    M --> N
+    N --> O["Course Schedule Compatibility"]
+    O --> P{"Course Compatible With Schedule?"}
+    P -->|Yes| Q["Enroll in Course"]
+    P -->|No| O
+    Q --> R["Course Mode Selection"]
+    R --> S{"Online Course Option Suitable?"}
+    S -->|Yes| T["Choose Online Course"]
+    S -->|No| U["Choose Classroom Course"]
+    T --> V[/"Chosen Course Mode (Online)"/]
+    U --> V
+    V --> W["Complete the Course"]
+    W --> X["Attend Full Course Duration"]
+    X --> Y[/"Course Completion Certificate"/]
+    Y --> Z1["Submit Proof to DMV"]
+    Z1 --> Z2["Present Completion Certificate"]
+    Z2 --> Z3["Keep Copy of Certificate"]
+    Z3 --> Z4(["End"])

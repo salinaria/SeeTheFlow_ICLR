@@ -1,0 +1,61 @@
+flowchart TD
+A([Patient arrives for scheduled surgery])
+B[Register patient and verify identity]
+C[/Collect demographics and insurance information/]
+D{Insurance coverage valid?}
+E[Confirm financial clearance]
+F[Arrange financial counseling]
+G[/Obtain informed consent documentation/]
+H{Consent signed?}
+I[[Conduct comprehensive preoperative assessment]]
+J[/Order labs and imaging studies/]
+K[(Electronic Medical Record)]
+L{Medically cleared for surgery?}
+M[Prepare anesthesia plan]
+N[(Operating Room Schedule)]
+O[Transport patient to operating room]
+P{Pre-surgical time-out completed?}
+Q[Perform surgical procedure]
+R[/Send specimens to pathology/]
+S[(Pathology Database)]
+T{Surgery completed successfully?}
+U[Transfer patient to recovery unit]
+V{Any postoperative complications?}
+W[Transfer to ICU for critical care]
+X[Move patient to surgical ward]
+Y[Prepare discharge instructions and medications]
+Z([Patient discharged safely])
+AA([ ])
+
+A --> B
+B --> C
+C -->|Data recorded| K
+C --> D
+D -- Yes --> E
+D -- No --> F
+E --> G
+F --> G
+G --> H
+H -- Yes --> I
+H -- No --> AA
+I -->|Assessment complete| J
+J --> K
+I --> L
+L -- Yes --> M
+L -- No --> AA
+M --> N
+N -->|Scheduled| O
+O --> P
+P -- Confirmed --> Q
+P -- Not confirmed --> AA
+Q --> R
+R -->|Specimens logged| S
+Q --> T
+T -- Yes --> U
+T -- No --> W
+U --> V
+V -- Yes --> W
+V -- No --> X
+W --> Y
+X --> Y
+Y --> Z

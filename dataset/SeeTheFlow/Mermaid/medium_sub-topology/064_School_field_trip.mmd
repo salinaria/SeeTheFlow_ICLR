@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+ArchiveDB[(ArchiveDB)]
+BudgetDB[(BudgetDB)]
+EmergencyContactsDB[(EmergencyContactsDB)]
+
+Start --> ProposalForm[/ProposalForm/]
+ProposalForm --> ReviewProposal[ReviewProposal]
+ReviewProposal --> ApprovalDecision{ApprovalDecision}
+
+ApprovalDecision -- No --> RevisePlan[RevisePlan]
+RevisePlan --> ProposalForm
+ApprovalDecision -- Yes --> Transition1
+
+Transition1 --> subgraph Planning Phase
+    DefineDestination[DefineDestination]
+    RiskAssessment[RiskAssessment]
+    BudgetEstimate[BudgetEstimate]
+    CheckBudget{CheckBudget}
+    RequestFunds[/RequestFunds/]
+    ConfirmFunding[ConfirmFunding]
+    BookTransport[[BookTransport]]
+    BookVenue[[BookVenue]]
+    VendorConfirm{VendorConfirm}
+end
+
+Transition1 --> DefineDestination
+DefineDestination --> RiskAssessment
+RiskAssessment --> BudgetEstimate
+BudgetEstimate --> CheckBudget
+CheckBudget -- No --> RequestFunds
+RequestFunds --> BudgetDB
+BudgetDB --> ConfirmFunding
+ConfirmFunding --> BookTransport
+CheckBudget -- Yes --> BookTransport
+BookTransport --> BookVenue
+BookVenue --> VendorConfirm
+VendorConfirm -- No --> BookVenue
+VendorConfirm -- Yes --> Transition2
+
+Transition2 --> subgraph Preparation Phase
+    InformParents[/InformParents/]
+    DistributeConsent[/DistributeConsent/]
+    CollectConsent[CollectConsent]
+    ConsentCheck{ConsentCheck}
+    AssignChaperones[AssignChaperones]
+    PrepareItinerary[PrepareItinerary]
+    BriefStudents[BriefStudents]
+    PrepareMaterials[PrepareMaterials]
+end
+
+Transition2 --> InformParents
+InformParents --> DistributeConsent
+DistributeConsent --> CollectConsent
+CollectConsent --> ConsentCheck
+ConsentCheck -- No --> InformParents
+ConsentCheck -- Yes --> AssignChaperones
+AssignChaperones --> PrepareItinerary
+PrepareItinerary --> BriefStudents
+BriefStudents --> PrepareMaterials
+PrepareMaterials --> EmergencyContactsDB
+
+PrepareMaterials --> subgraph Trip Execution
+    Departure([Departure])
+    AttendanceCheck[AttendanceCheck]
+    Travel[Travel]
+    MonitorStudents[MonitorStudents]
+    IncidentDecision{IncidentDecision}
+    HandleIncident[[HandleIncident]]
+    ReturnTravel[ReturnTravel]
+    FinalAttendance[FinalAttendance]
+end
+
+PrepareMaterials --> Departure
+Departure --> AttendanceCheck
+AttendanceCheck --> Travel
+Travel --> MonitorStudents
+MonitorStudents --> IncidentDecision
+IncidentDecision -- Yes --> HandleIncident
+HandleIncident --> MonitorStudents
+IncidentDecision -- No --> ReturnTravel
+ReturnTravel --> FinalAttendance
+FinalAttendance --> End
+
+End --> ArchiveDB
+ArchiveDB --> Transition2

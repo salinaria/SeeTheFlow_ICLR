@@ -1,0 +1,34 @@
+flowchart TD
+    START(["Start"]) --> SMH["Seek Medical Help"]
+    SMH --> AVOID_BATH["Avoid bathing or disposing of clothes"]
+    AVOID_BATH --> DECIDE_REPORT{"Decision: Report the rape?"}
+    DECIDE_REPORT -->|"Yes"| CONTACT_MEDICAL_EVIDENCE["Contact medical care provider for evidence collection"]
+    DECIDE_REPORT -->|"No"| RECEIVE_MEDICAL_CARE["Receive medical care without evidence collection"]
+    CONTACT_MEDICAL_EVIDENCE --> TREATMENT["Treatment for physical injuries and STI testing"]
+    RECEIVE_MEDICAL_CARE --> TREATMENT
+    TREATMENT --> CONTACT_HELP["Contact medical help"]
+    CONTACT_HELP --> DECIDE_CONTACT_AUTH{"Decision: Victim wants provider to contact authorities?"}
+    DECIDE_CONTACT_AUTH -->|"Yes"| PROVIDER_CONTACTS_AUTH["Medical care provider contacts authorities"]
+    DECIDE_CONTACT_AUTH -->|"No"| VICTIM_CONTACTS_LATER["Victim may contact authorities later"]
+    PROVIDER_CONTACTS_AUTH --> MEDICAL_END(["End Medical Assistance"])
+    VICTIM_CONTACTS_LATER --> MEDICAL_END
+
+    MEDICAL_END --> FS["Find Support"]
+    FS --> IDENTIFY_INDIVIDUAL["Identify a trusted individual to confide in"]
+    IDENTIFY_INDIVIDUAL --> EMOTIONAL_SUPPORT["Emotional support and protection"]
+    EMOTIONAL_SUPPORT --> SUPPORT_END(["End Support Process"])
+
+    SUPPORT_END --> RI["Report the Incident"]
+    RI --> DECIDE_UNDERAGE{"Decision: Victim under 18?"}
+    DECIDE_UNDERAGE -->|"Yes"| TELL_ADULT["Tell an adult to contact the police"]
+    DECIDE_UNDERAGE -->|"No"| CONTACT_POLICE_DIRECTLY["Victim contacts the police directly"]
+    TELL_ADULT --> FILE_REPORT["File a police report"]
+    CONTACT_POLICE_DIRECTLY --> FILE_REPORT
+    FILE_REPORT --> DECIDE_SUPPORT_REPORT{"Decision: Support during reporting?"}
+    DECIDE_SUPPORT_REPORT -->|"Yes"| SUPPORT_PERSON["Have a support person during reporting"]
+    DECIDE_SUPPORT_REPORT -->|"No"| REPORT_ALONE["Report alone"]
+    SUPPORT_PERSON --> POLICE_REPORT_FILED["Police report filed and potential protection"]
+    REPORT_ALONE --> POLICE_REPORT_FILED
+    POLICE_REPORT_FILED --> REPORT_END(["End Reporting Process"])
+
+    REPORT_END --> END(["End"])

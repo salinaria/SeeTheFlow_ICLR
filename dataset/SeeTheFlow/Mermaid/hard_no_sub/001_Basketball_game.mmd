@@ -1,0 +1,117 @@
+flowchart TD
+
+A([Stadiums])
+B([ ])
+C[/Game schedule/]
+D[Teams arrive at arena]
+E[/Player roster check/]
+F{All players eligible?}
+G[Resolve eligibility issues]
+H[(League database)]
+I[Warm-up session]
+J[Coaches confirm starting lineup]
+K[/Starting lineup card/]
+L{Officials ready?}
+M[Delay game start]
+N([ ])
+O[Opening tip-off]
+P{Possession secured?}
+Q[Offensive play execution]
+R[Defensive setup]
+S{Shot attempt?}
+T[Field goal attempt]
+U{Shot successful?}
+V[Update scoreboard]
+W[(Score database)]
+X[Inbound ball]
+Y{Foul committed?}
+Z[Call foul]
+AA{Free throws awarded?}
+AB[Free throw attempt]
+AC{Free throw made?}
+AD[Rebound play]
+AE{Turnover?}
+AF[Fast break]
+AG[Timeout requested]
+AH[[Review play]]
+AI{Challenge initiated?}
+AJ[Video review process]
+AK{Call overturned?}
+AL[Adjust score or possession]
+AM[Resume play]
+AN{Quarter ended?}
+AO[Quarter break]
+AP{Halftime reached?}
+AQ[Halftime analysis]
+AR[Second half kickoff]
+AS{Game tied at end?}
+AT[Overtime period]
+AU[Declare winner]
+AV[/Game statistics report/]
+AW[(Statistics database)]
+AX([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+G --> H
+H --> I
+F -- Yes --> I
+I --> J
+J --> K
+K --> L
+L -- No --> M
+M --> N
+N --> O
+L -- Yes --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> S
+R --> S
+S -- Yes --> T
+S -- No --> Y
+T --> U
+U -- Yes --> V
+V --> W
+W --> X
+U -- No --> AD
+X --> Y
+Y -- Yes --> Z
+Y -- No --> AE
+Z --> AA
+AA -- Yes --> AB
+AA -- No --> AM
+AB --> AC
+AC -- Yes --> V
+AC -- No --> AD
+AD --> AE
+AE -- Yes --> AF
+AE -- No --> AG
+AF --> S
+AG --> AH
+AH --> AI
+AI -- Yes --> AJ
+AI -- No --> AM
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AM
+AL --> AM
+AM --> AN
+AN -- No --> S
+AN -- Yes --> AO
+AO --> AP
+AP -- Yes --> AQ
+AP -- No --> O
+AQ --> AR
+AR --> O
+AN -- End of 4th quarter --> AS
+AS -- Yes --> AT
+AS -- No --> AU
+AT --> O
+AU --> AV
+AV --> AW
+AW --> AX

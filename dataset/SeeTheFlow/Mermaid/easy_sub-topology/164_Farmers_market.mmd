@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+Weather{Weather}
+AccountingDB[(AccountingDB)]
+CustomerDB[(CustomerDB)]
+Feedback[[Feedback]]
+
+Start --> Weather
+Weather -- Yes --> Empty
+Weather -- No --> SetupArea
+
+subgraph Vendor_Preparation [Vendor_Preparation]
+    SetupArea[SetupArea]
+    VendorArrival[/VendorArrival/]
+    VerifyPermits{VerifyPermits}
+    RejectVendor[RejectVendor]
+    ApproveVendor[ApproveVendor]
+    InventoryCheck[/InventoryCheck/]
+end
+
+subgraph Market_Operations [Market_Operations]
+    OpenGates[OpenGates]
+    CustomerArrival[/CustomerArrival/]
+    BrowseStalls[BrowseStalls]
+    Purchase{Purchase}
+    ProcessPayment[[ProcessPayment]]
+    IssueReceipt[/IssueReceipt/]
+    UpdateInventory[UpdateInventory]
+    Restock{Restock}
+    CloseSales[CloseSales]
+end
+
+subgraph Customer_Journey [Customer_Journey]
+    Sampling[Sampling]
+    AnswerQuestions[AnswerQuestions]
+    PromoteEvents[PromoteEvents]
+end
+
+SetupArea --> VendorArrival
+VendorArrival --> VerifyPermits
+VerifyPermits -- Valid --> ApproveVendor
+VerifyPermits -- Invalid --> RejectVendor
+ApproveVendor --> InventoryCheck
+InventoryCheck --> OpenGates
+
+OpenGates --> CustomerArrival
+CustomerArrival --> BrowseStalls
+BrowseStalls --> Sampling
+Sampling --> AnswerQuestions
+AnswerQuestions --> Purchase
+Purchase -- Yes --> ProcessPayment
+Purchase -- No --> BrowseStalls
+ProcessPayment --> IssueReceipt
+IssueReceipt --> UpdateInventory
+UpdateInventory --> Restock
+Restock -- Yes --> InventoryCheck
+Restock -- No --> BrowseStalls
+
+BrowseStalls -- End of day --> CloseSales
+CloseSales --> AccountingDB
+AccountingDB --> Feedback
+Feedback --> CustomerDB
+CustomerDB --> End

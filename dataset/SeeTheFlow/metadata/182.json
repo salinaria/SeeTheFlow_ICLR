@@ -1,0 +1,72 @@
+{
+  "index": 182,
+  "context": "Social media post",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Social Media Post Process])\n    B[Define content objective and target audience]\n    C[/Collect content inputs/]\n    D[Content Draft]\n    E{Is the message aligned with brand voice?}\n    F[Revise tone and structure]\n    G[Create visual assets and captions]\n    H[/Attach media files/]\n    I[[Compliance Review]]\n    J{Approved by compliance team?}\n    K[Apply required compliance edits]\n    L[Schedule Post]\n    M[/Select platform and timing/]\n    N[(Content Repository)]\n    O[(Analytics Database)]\n    P[Monitor engagement and audience response]\n    Q{Performance meets expectations?}\n    R[Optimize content strategy]\n    S([End Process])\n    T([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> D\n    E -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> G\n    J -- Yes --> L\n    L --> M\n    M -- Store assets --> N\n    L -- Publish --> P\n    P --> O\n    P --> Q\n    Q -- No --> R\n    R --> B\n    Q -- Yes --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n    Start([Start Social Media Lifecycle])\n    End([Campaign Closed])\n    EmptyEnd([ ])\n    AudienceDB[(Audience Insights DB)]\n    MetricsDB[(Performance Metrics DB)]\n    Archive[(Content Archive)]\n\n    Start --> CP1\n\n    subgraph Content_Planning_Phase\n        CP1[Identify campaign objective and target audience]\n        CP2[/Collect audience insights/]\n        CP3[Define content strategy]\n        CP4{Is approval required?}\n        CP5[[Stakeholder Alignment]]\n        CP6[Content Calendar Update]\n    end\n\n    subgraph Creation_and_Review\n        CR1[Draft post copy and visuals]\n        CR2[/Upload media assets/]\n        CR3[[Brand Compliance Check]]\n        CR4{Content compliant?}\n        CR5[Revise content]\n        CR6[Finalize Post]\n    end\n\n    subgraph Publishing_and_Engagement\n        PE1[Schedule Post]\n        PE2[Publish to platform]\n        PE3[/Notify audience/]\n        PE4[Monitor Engagement]\n        PE5{High engagement?}\n        PE6[Community Management]\n        PE7[[Performance Analysis]]\n    end\n\n    CP1 --> CP2\n    CP2 -- Pull data --> AudienceDB\n    AudienceDB -- Insights --> CP3\n    CP3 --> CP4\n    CP4 -- Yes --> CP5\n    CP4 -- No --> CP6\n    CP5 --> CP6\n    CP6 --> CR1\n\n    CR1 --> CR2\n    CR2 --> CR3\n    CR3 --> CR4\n    CR4 -- No --> CR5\n    CR5 --> CR1\n    CR4 -- Yes --> CR6\n    CR6 --> PE1\n\n    PE1 -- Scheduled --> PE2\n    PE2 --> PE3\n    PE2 --> PE4\n    PE4 --> PE5\n    PE5 -- Yes --> PE6\n    PE5 -- No --> PE7\n    PE6 --> PE7\n    PE7 -- Store metrics --> MetricsDB\n    MetricsDB -- Report --> Archive\n    Archive --> End\n    End --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Social Media Post Requested])\nB[Clarify campaign objective and audience]\nC[/Collect post requirements/]\nD[Content Brief]\nE{Is objective clearly defined?}\nF[Refine goals with stakeholders]\nG[[Audience Research]]\nH[(Content Library)]\nI[Generate content ideas]\nJ{Is idea aligned with brand voice?}\nK[Adjust tone and messaging]\nL[Draft post copy]\nM[Create visual asset]\nN[/Upload media files/]\nO{Are compliance rules satisfied?}\nP[Legal and policy review]\nQ[Revise content based on feedback]\nR[Finalize post content]\nS[[Quality Assurance Review]]\nT{Approved for publishing?}\nU[Schedule publication]\nV[/Select publishing time/]\nW[(Social Media Platform)]\nX[Publish post]\nY[Monitor engagement metrics]\nZ[(Analytics Database)]\nAA{Performance meets expectations?}\nAB[Optimize targeting or budget]\nAC[Respond to comments and messages]\nAD[Archive post assets]\nAE([Process Complete])\nAF([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> B\nE -- Yes --> G\nG --> H\nH --> I\nI --> J\nJ -- No --> K\nK --> L\nJ -- Yes --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nP --> Q\nQ --> L\nO -- Yes --> R\nR --> S\nS --> T\nT -- No --> Q\nT -- Yes --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- No --> AB\nAB --> U\nAA -- Yes --> AC\nAC --> AD\nAD --> AE\nAE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Social Media Process])\nEnd([End Process])\nEmptyEnd([ ])\n\nScheduler[/Scheduled Campaign Trigger/]\nContentDB[(Content Library Database)]\nAnalyticsDB[(Analytics Data Store)]\nErrorLog[(Error Log Database)]\n\nStart --> Scheduler\nScheduler -- Trigger received --> IdeaCapture\nStart --> IdeaCapture\n\nsubgraph Planning Phase\nIdeaCapture[Capture content idea from team brainstorming]\nTrendResearch[Research current trends and hashtags]\nAudienceReview[Analyze target audience insights]\nContentStrategy[Define content goal and key message]\nApprovalDecision{Is strategy aligned with brand guidelines?}\nReviseContent[Revise concept to meet brand standards]\nend\n\nsubgraph Creation Phase\nDraftPost[Draft post caption and structure]\nMediaCreation[[Design graphics or edit media assets]]\nComplianceCheck{Does content meet legal and policy rules?}\nFinalApproval{Manager approves final content?}\nSchedulePost[Schedule post in social media tool]\nPublishNow[Publish immediately]\nArchiveAssets[Archive media and copy for reuse]\nend\n\nsubgraph Publishing and Monitoring\nAPIRequest[/Send post data to platform API/]\nPlatformResponse{Did platform return success status?}\nPostLive[Post is live on social platform]\nMonitorEngagement[Track likes, comments, shares, and reach]\nRespondComments[Engage with audience comments and messages]\nEscalateIssue{Is there a negative or sensitive comment?}\nPerformanceReport[[Generate performance analytics report]]\nOptimizeStrategy[Adjust future content based on insights]\nNotificationSent[/Send notification to stakeholders/]\nRetryPublish[Retry publishing process]\nend\n\nIdeaCapture --> TrendResearch\nTrendResearch --> AudienceReview\nAudienceReview --> ContentStrategy\nContentStrategy --> ApprovalDecision\nApprovalDecision -- No --> ReviseContent\nReviseContent --> ContentStrategy\nApprovalDecision -- Yes --> DraftPost\n\nDraftPost --> MediaCreation\nMediaCreation --> ComplianceCheck\nComplianceCheck -- No --> DraftPost\nComplianceCheck -- Yes --> FinalApproval\nFinalApproval -- Rejected --> DraftPost\nFinalApproval -- Approved --> SchedulePost\nSchedulePost --> APIRequest\nFinalApproval -- Urgent --> PublishNow\nPublishNow --> APIRequest\n\nAPIRequest --> PlatformResponse\nPlatformResponse -- Success --> PostLive\nPlatformResponse -- Error --> RetryPublish\nRetryPublish --> APIRequest\nPlatformResponse -- Failed repeatedly --> ErrorLog\nErrorLog --> EmptyEnd\n\nPostLive --> MonitorEngagement\nMonitorEngagement --> RespondComments\nRespondComments --> EscalateIssue\nEscalateIssue -- Yes --> NotificationSent\nEscalateIssue -- No --> PerformanceReport\nNotificationSent --> PerformanceReport\nPerformanceReport --> AnalyticsDB\nPerformanceReport --> OptimizeStrategy\nOptimizeStrategy --> ContentStrategy\nPostLive --> ArchiveAssets\nArchiveAssets --> ContentDB\nOptimizeStrategy --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 37,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Social Media Initiative])\n    B[Capture campaign idea and context]\n    C[(Content Brief Repository)]\n    D[Conduct audience and persona research]\n    E[(Market Insights Database)]\n    F{Is the objective clearly defined?}\n    G[Clarify measurable goals and KPIs]\n    H[Refine positioning and value proposition]\n    I[[Develop Content Strategy Framework]]\n    J{Select primary platform?}\n    K[(Platform Matrix Database)]\n    L[/Tone and Brand Guidelines/]\n    M[Draft engaging post copy]\n    N[/Create or request visual assets/]\n    O[(Digital Asset Library)]\n    P{Does content meet compliance standards?}\n    Q[[Legal and Compliance Review]]\n    R[Edit content for clarity and impact]\n    S{Is quality sufficient for publishing?}\n    T[/Collect peer feedback/]\n    U[Incorporate feedback into final draft]\n    V[Schedule post in content calendar]\n    W[(Content Calendar Database)]\n    X[[Configure Automation Tool]]\n    Y[Publish post to selected platform]\n    Z[/Live post URL and confirmation/]\n    AA[Monitor engagement and comments]\n    AB[(Analytics Dashboard)]\n    AC{Is performance meeting targets?}\n    AD[Optimize messaging and targeting]\n    AE{Run A/B test?}\n    AF[Create Variant A]\n    AG[Create Variant B]\n    AH[/Collect comparative results/]\n    AI[/Generate performance insights report/]\n    AJ[Archive final content and assets]\n    AK[(Content Repository)]\n    AL{Is there a reputational risk detected?}\n    AM[Escalate issue to leadership]\n    AN[[Activate Reputation Management Team]]\n    AO[Update or retract post if required]\n    AP([End of Social Media Cycle])\n    AQ([ ])\n\n    A --> B\n    B --> C\n    B --> D\n    D --> E\n    D --> F\n    F -- No --> G\n    G --> H\n    H --> I\n    F -- Yes --> I\n    I --> J\n    J -- Platform confirmed --> L\n    J -- Need evaluation --> K\n    K --> J\n    L --> M\n    M --> N\n    N --> O\n    O -- Assets available --> P\n    O -- Assets missing --> N\n    P -- No --> Q\n    Q -- Approved --> R\n    P -- Yes --> R\n    R --> S\n    S -- No --> T\n    T --> U\n    U --> R\n    S -- Yes --> V\n    V --> W\n    V --> X\n    X -- Scheduled successfully --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC -- No --> AD\n    AD --> AE\n    AE -- Yes --> AF\n    AE -- No --> AI\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AC -- Yes --> AI\n    AI --> AL\n    AL -- Yes --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AJ\n    AL -- No --> AJ\n    AJ --> AK\n    AK --> AP\n    AP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Global Nodes Outside Subgraphs\nSTART([User initiates social media post])\nEND([Post lifecycle completed])\nABORT([ ])\nANALYTICS_DB[(Analytics Database)]\nCONTENT_DB[(Content Repository)]\nNOTIFY_SYS[[Notification Service]]\nSCHED_SERVICE[[Scheduling Service]]\n\nSTART --> DRAFT\nSTART -->|User cancels| ABORT\n\n%% Content Creation Phase\nsubgraph Content_Creation_Phase [Content Creation and Editing]\n\nDRAFT[Open post editor interface]\nINPUT[/Enter text, hashtags, and mentions/]\nUPLOAD[/Upload media files/]\nMEDIA_CHECK{Is media attached?}\nFORMAT[Apply formatting and tagging]\nSAVE_DRAFT[Save draft locally]\nAUTO_SAVE[[Auto-save routine]]\nSPELL_CHECK[[Grammar and spell check]]\nPREVIEW[Preview post layout]\nCONTENT_READY{Is content ready for review?}\n\nDRAFT --> INPUT\nINPUT --> UPLOAD\nUPLOAD --> MEDIA_CHECK\nMEDIA_CHECK -- Yes --> FORMAT\nMEDIA_CHECK -- No --> FORMAT\nFORMAT --> SPELL_CHECK\nSPELL_CHECK --> PREVIEW\nPREVIEW --> CONTENT_READY\nCONTENT_READY -- No --> SAVE_DRAFT\nSAVE_DRAFT --> AUTO_SAVE\nAUTO_SAVE --> INPUT\nCONTENT_READY -- Yes --> REVIEW\n\nend\n\n%% Review and Approval Phase\nsubgraph Review_and_Approval_Phase [Review and Approval Workflow]\n\nREVIEW[Submit post for review]\nEDITOR_NOTIFY[/Notify assigned reviewer/]\nREVIEW_DECISION{Is post approved?}\nFEEDBACK[/Reviewer provides feedback/]\nREVISE[Revise content based on feedback]\nCOMPLIANCE[[Compliance validation]]\nLEGAL_CHECK{Requires legal approval?}\nLEGAL_APPROVE[Legal team approval]\nREJECTED[Mark post as rejected]\n\nREVIEW --> EDITOR_NOTIFY\nEDITOR_NOTIFY --> REVIEW_DECISION\nREVIEW_DECISION -- Approved --> COMPLIANCE\nREVIEW_DECISION -- Rejected --> FEEDBACK\nFEEDBACK --> REVISE\nREVISE --> REVIEW\nCOMPLIANCE --> LEGAL_CHECK\nLEGAL_CHECK -- Yes --> LEGAL_APPROVE\nLEGAL_CHECK -- No --> SCHEDULE_DECISION\nLEGAL_APPROVE --> SCHEDULE_DECISION\nREVIEW_DECISION -- Final rejection --> REJECTED\nREJECTED --> ABORT\n\nend\n\n%% Publishing Phase\nsubgraph Publishing_and_Distribution_Phase [Publishing and Distribution]\n\nSCHEDULE_DECISION{Publish immediately?}\nSCHEDULE_TIME[/Select date and time/]\nQUEUE_POST[Queue post for publishing]\nPUBLISH_NOW[Publish instantly]\nAPI_CALL[[Platform API call]]\nAPI_RESPONSE{API response successful?}\nERROR_HANDLE[Log publishing error]\nRETRY{Retry publishing?}\nCONFIRMATION[/Receive publish confirmation/]\nSTORE_CONTENT[Store published content]\nUPDATE_STATUS[Update post status to live]\nTRIGGER_NOTIFY[Trigger follower notifications]\nCOLLECT_METRICS[Collect engagement metrics]\n\nSCHEDULE_DECISION -- Yes --> PUBLISH_NOW\nSCHEDULE_DECISION -- No --> SCHEDULE_TIME\nSCHEDULE_TIME --> SCHED_SERVICE\nSCHED_SERVICE --> QUEUE_POST\nQUEUE_POST --> API_CALL\nPUBLISH_NOW --> API_CALL\nAPI_CALL --> API_RESPONSE\nAPI_RESPONSE -- Success --> CONFIRMATION\nAPI_RESPONSE -- Failure --> ERROR_HANDLE\nERROR_HANDLE --> RETRY\nRETRY -- Yes --> API_CALL\nRETRY -- No --> ABORT\nCONFIRMATION --> STORE_CONTENT\nSTORE_CONTENT --> CONTENT_DB\nSTORE_CONTENT --> UPDATE_STATUS\nUPDATE_STATUS --> TRIGGER_NOTIFY\nTRIGGER_NOTIFY --> NOTIFY_SYS\nUPDATE_STATUS --> COLLECT_METRICS\nCOLLECT_METRICS --> ANALYTICS_DB\n\nend\n\nCOLLECT_METRICS -->|Lifecycle complete| END",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 46,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,18 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept `arr` as the input array and `n` as the number of elements"/]
+    B --> C["Sort the array `arr`"]
+    C --> D["Initialize `count` to 0"]
+    D --> E["Initialize `max_count` to 0"]
+    E --> F["Initialize `min_count` to `n`"]
+    F --> G{"Iterate `i` from 0 to `n - 2`"}
+    G -->|"Yes"| H["Is `arr[i]` equal to `arr[i + 1]`?"]
+    H -->|"Yes"| I["Increment `count` by 1"]
+    I --> G
+    H -->|"No"| J["Update `max_count` and `min_count`"]
+    J --> K["Reset `count` to 0"]
+    K --> G
+    G -->|"No"| L{"Is the count of the last element not considered?"}
+    L -->|"Yes"| M["Update `max_count` and `min_count` for the last element"]
+    L -->|"No"| N[/"Calculate and return the difference between `max_count` and `min_count`"/]
+    M --> N
+    N --> O(["End"])

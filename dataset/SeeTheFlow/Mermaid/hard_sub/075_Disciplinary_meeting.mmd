@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Disciplinary issue reported])
+Trigger[/Incident report submitted/]
+Log[(Case Records Database)]
+NotifyHR[Notify HR department]
+PreCheck{Is immediate action required?}
+AdminLeave[Place employee on administrative leave]
+NoLeave[Continue regular duties]
+Transition1([ ])
+
+Start --> Trigger
+Trigger --> Log
+Trigger --> NotifyHR
+NotifyHR --> PreCheck
+PreCheck -- Yes --> AdminLeave
+PreCheck -- No --> NoLeave
+AdminLeave --> Transition1
+NoLeave --> Transition1
+
+subgraph Case_Preparation [Case Preparation Phase]
+    AssignInvestigator[Assign investigator]
+    PlanInvestigation[Define investigation scope and plan]
+    CollectEvidence[Gather documents and records]
+    InterviewWitnesses[Conduct witness interviews]
+    InterviewEmployee[Meet employee for initial statement]
+    EvidenceReview{Is evidence sufficient?}
+    RequestMoreInfo[Request additional information]
+    CloseNoCase[Close case with no action]
+    InvestigationReport[[Compile investigation report]]
+    StoreEvidence[(Evidence Repository)]
+end
+
+Transition1 --> AssignInvestigator
+AssignInvestigator --> PlanInvestigation
+PlanInvestigation --> CollectEvidence
+CollectEvidence --> StoreEvidence
+CollectEvidence --> InterviewWitnesses
+InterviewWitnesses --> InterviewEmployee
+InterviewEmployee --> EvidenceReview
+EvidenceReview -- No --> RequestMoreInfo
+RequestMoreInfo --> CollectEvidence
+EvidenceReview -- Yes --> InvestigationReport
+EvidenceReview -- Unsubstantiated --> CloseNoCase
+
+CloseNoCase --> Log
+
+subgraph Meeting_Preparation [Meeting Preparation Phase]
+    ReviewFindings[Review investigation findings]
+    DeterminePolicy[/Check policy alignment/]
+    PolicyBreach{Policy violation confirmed?}
+    DraftNotice[Prepare disciplinary notice]
+    ScheduleMeeting[Schedule disciplinary meeting]
+    SendInvite[/Send formal invitation/]
+    EmployeeResponse{Employee confirms attendance?}
+    RescheduleMeeting[Reschedule meeting]
+    ConfirmPanel[Confirm panel members]
+end
+
+InvestigationReport --> ReviewFindings
+ReviewFindings --> DeterminePolicy
+DeterminePolicy --> PolicyBreach
+PolicyBreach -- No --> CloseNoCase
+PolicyBreach -- Yes --> DraftNotice
+DraftNotice --> ScheduleMeeting
+ScheduleMeeting --> SendInvite
+SendInvite --> EmployeeResponse
+EmployeeResponse -- No --> RescheduleMeeting
+RescheduleMeeting --> ScheduleMeeting
+EmployeeResponse -- Yes --> ConfirmPanel
+
+subgraph Disciplinary_Meeting [Disciplinary Meeting & Outcome]
+    OpenMeeting([Meeting opened])
+    PresentAllegations[Present allegations clearly]
+    EmployeeStatement[/Employee provides response/]
+    ClarifyQuestions[Panel asks clarifying questions]
+    AdjournDeliberation([ ])
+    EvaluateFacts[Evaluate facts and consistency]
+    DecideOutcome{Misconduct established?}
+    NoAction[No disciplinary action]
+    VerbalWarning[Issue verbal warning]
+    WrittenWarning[Issue written warning]
+    FinalWarning[Issue final warning]
+    Termination[Terminate employment]
+    DocumentDecision[[Document final decision]]
+    UpdateRecords[(HR System Database)]
+    CommunicateOutcome[/Communicate outcome in writing/]
+    AppealOption{Employee appeals?}
+    AppealProcess[[Initiate appeal procedure]]
+end
+
+ConfirmPanel --> OpenMeeting
+OpenMeeting --> PresentAllegations
+PresentAllegations --> EmployeeStatement
+EmployeeStatement --> ClarifyQuestions
+ClarifyQuestions --> AdjournDeliberation
+AdjournDeliberation --> EvaluateFacts
+EvaluateFacts --> DecideOutcome
+DecideOutcome -- No --> NoAction
+DecideOutcome -- Minor --> VerbalWarning
+DecideOutcome -- Moderate --> WrittenWarning
+DecideOutcome -- Serious --> FinalWarning
+DecideOutcome -- Gross --> Termination
+
+NoAction --> DocumentDecision
+VerbalWarning --> DocumentDecision
+WrittenWarning --> DocumentDecision
+FinalWarning --> DocumentDecision
+Termination --> DocumentDecision
+
+DocumentDecision --> UpdateRecords
+UpdateRecords --> CommunicateOutcome
+CommunicateOutcome --> AppealOption
+AppealOption -- Yes --> AppealProcess
+AppealOption -- No --> End([Case closed])
+
+AppealProcess --> End

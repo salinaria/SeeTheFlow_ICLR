@@ -1,0 +1,49 @@
+flowchart TD
+    A([Start Online Banking Session])
+    B[/Enter login credentials/]
+    C[Validate user input format]
+    D{Credentials valid?}
+    E[[Authenticate User]]
+    F[(User Database)]
+    G{Account locked?}
+    H[Display authentication error message]
+    I[Create secure session for the customer]
+    J[[Load Dashboard]]
+    K[/Select banking service/]
+    L{Transaction type?}
+    M[Process Funds Transfer]
+    N[Bill Payment]
+    O[Balance Inquiry]
+    P[(Transaction Database)]
+    Q[/Enter transaction details/]
+    R{Sufficient balance?}
+    S[Execute transaction and update records]
+    T[/Generate confirmation receipt/]
+    U([End Session])
+    V([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> H
+    E --> F
+    F --> G
+    G -- Yes --> H
+    G -- No --> I
+    H --> V
+    I --> J
+    J --> K
+    K --> L
+    L -- Transfer --> M
+    L -- Payment --> N
+    L -- Inquiry --> O
+    M --> Q
+    N --> Q
+    Q --> R
+    R -- Yes --> S
+    R -- No --> H
+    S --> P
+    P --> T
+    O --> T
+    T --> U

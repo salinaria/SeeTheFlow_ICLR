@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Start])
+Exit([Exit])
+Abandon([Abandon])
+CustomerDB[(CustomerDB)]
+InventoryDB[(InventoryDB)]
+SalesDB[(SalesDB)]
+
+Start --> Browse
+
+subgraph Customer_Journey [Customer_Journey]
+Browse[Browse]
+Assist[/Assist/]
+NeedHelp{NeedHelp}
+Recommend[[Recommend]]
+ViewDemo[ViewDemo]
+CheckPrice[/CheckPrice/]
+Interested{Interested}
+AddCart[AddCart]
+ContinueShop{ContinueShop}
+ProceedCheckout[ProceedCheckout]
+MemberAsk{MemberAsk}
+CaptureInfo[/CaptureInfo/]
+ApplyDiscount[ApplyDiscount]
+PaymentMethod{PaymentMethod}
+ProcessCard[[ProcessCard]]
+AcceptCash[AcceptCash]
+PaymentSuccess{PaymentSuccess}
+PrintReceipt[/PrintReceipt/]
+GiftWrap{GiftWrap}
+WrapItem[[WrapItem]]
+ThankCustomer[ThankCustomer]
+end
+
+subgraph Inventory_Procurement [Inventory_Procurement]
+MonitorStock[MonitorStock]
+LowStock{LowStock}
+CreatePO[[CreatePO]]
+SendSupplier[/SendSupplier/]
+ReceiveGoods[ReceiveGoods]
+InspectGoods[InspectGoods]
+UpdateInventory[UpdateInventory]
+LabelItems[LabelItems]
+RestockShelves[RestockShelves]
+HandleReturns{HandleReturns}
+InspectReturn[InspectReturn]
+RefundProcess[[RefundProcess]]
+end
+
+subgraph Store_Operations [Store_Operations]
+OpenStore[OpenStore]
+AssignStaff[AssignStaff]
+TrainStaff[[TrainStaff]]
+LaunchPromo[LaunchPromo]
+Advertise[/Advertise/]
+TrackSales[TrackSales]
+AnalyzeTrends[[AnalyzeTrends]]
+ReorderDecision{ReorderDecision}
+CloseStore[CloseStore]
+end
+
+Browse --> NeedHelp
+NeedHelp -- Yes --> Assist
+NeedHelp -- No --> CheckPrice
+Assist --> Recommend
+Recommend --> ViewDemo
+ViewDemo --> Interested
+CheckPrice --> Interested
+Interested -- Yes --> AddCart
+Interested -- No --> ContinueShop
+AddCart --> ContinueShop
+ContinueShop -- Yes --> Browse
+ContinueShop -- No --> ProceedCheckout
+ProceedCheckout --> MemberAsk
+MemberAsk -- Yes --> CaptureInfo
+MemberAsk -- No --> PaymentMethod
+CaptureInfo --> ApplyDiscount
+ApplyDiscount --> PaymentMethod
+PaymentMethod -- Card --> ProcessCard
+PaymentMethod -- Cash --> AcceptCash
+ProcessCard --> PaymentSuccess
+AcceptCash --> PaymentSuccess
+PaymentSuccess -- Yes --> PrintReceipt
+PaymentSuccess -- No --> PaymentMethod
+PrintReceipt --> GiftWrap
+GiftWrap -- Yes --> WrapItem
+GiftWrap -- No --> ThankCustomer
+WrapItem --> ThankCustomer
+ThankCustomer --> Exit
+Interested -- No purchase --> Abandon
+
+OpenStore --> AssignStaff
+AssignStaff --> TrainStaff
+TrainStaff --> LaunchPromo
+LaunchPromo --> Advertise
+Advertise --> Browse
+TrackSales --> AnalyzeTrends
+AnalyzeTrends --> ReorderDecision
+ReorderDecision -- Yes --> CreatePO
+ReorderDecision -- No --> CloseStore
+
+MonitorStock --> LowStock
+LowStock -- Yes --> CreatePO
+LowStock -- No --> MonitorStock
+CreatePO --> SendSupplier
+SendSupplier --> ReceiveGoods
+ReceiveGoods --> InspectGoods
+InspectGoods -- Approved --> UpdateInventory
+InspectGoods -- Rejected --> SendSupplier
+UpdateInventory --> InventoryDB
+UpdateInventory --> LabelItems
+LabelItems --> RestockShelves
+RestockShelves --> Browse
+
+HandleReturns -- Yes --> InspectReturn
+InspectReturn -- Approved --> RefundProcess
+InspectReturn -- Rejected --> ThankCustomer
+RefundProcess --> SalesDB
+RefundProcess --> UpdateInventory
+
+CaptureInfo --> CustomerDB
+PrintReceipt --> SalesDB
+TrackSales --> SalesDB
+MonitorStock --> InventoryDB

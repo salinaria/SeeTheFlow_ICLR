@@ -1,0 +1,121 @@
+flowchart TD
+
+START([Rehearsal Scheduled])
+END([Rehearsal Closed])
+TRANS1([ ])
+TRANS2([ ])
+DB1[(Music Library)]
+DB2[(Rehearsal Log Database)]
+
+START --> TRANS1
+TRANS1 --> A1
+
+subgraph Preparation Phase
+A1[Confirm rehearsal objectives with the ensemble]
+A2[Set rehearsal goals]
+A3[/Distribute sheet music and charts/]
+A4[Check equipment availability]
+A5{All musicians confirmed?}
+A6[Send reminder notifications]
+A7[Update attendance list]
+A8[[Arrange room layout]]
+A9[Prepare instruments and stands]
+A10[/Collect special requirements/]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A7
+A7 --> A5
+A5 -- Yes --> A8
+A8 --> A9
+A9 --> A10
+end
+
+A10 --> TRANS2
+TRANS2 --> B1
+
+subgraph Setup and Soundcheck
+B1[Musicians arrive and unpack instruments]
+B2[Warm up individually]
+B3[Power on audio equipment]
+B4[Soundcheck]
+B5{Sound balanced?}
+B6[Adjust levels and monitor mix]
+B7[Resolve technical issues]
+B8[[Tune instruments together]]
+B9[/Record initial sound sample/]
+B10[Log setup status]
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No --> B6
+B6 --> B7
+B7 --> B4
+B5 -- Yes --> B8
+B8 --> B9
+B9 --> B10
+end
+
+B10 --> DB2
+DB2 --> C1
+
+subgraph Practice and Refinement
+C1[Select first piece]
+C2[Play through entire piece]
+C3{Major mistakes detected?}
+C4[Mark problem sections]
+C5[Section rehearsal]
+C6[[Isolate difficult passages]]
+C7[Slow tempo practice]
+C8[Gradually increase tempo]
+C9{Tempo stable?}
+C10[Full ensemble run]
+C11[/Capture rehearsal recording/]
+C12[Provide constructive feedback]
+C13{Artistic goals achieved?}
+C14[Refine dynamics and expression]
+C15[Document improvement notes]
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- No --> C7
+C9 -- Yes --> C10
+C3 -- No --> C10
+C10 --> C11
+C11 --> DB1
+DB1 --> C12
+C12 --> C13
+C13 -- No --> C14
+C14 --> C10
+C13 -- Yes --> C15
+end
+
+C15 --> D1
+D1[Summarize rehearsal outcomes]
+D2[/Share recordings with musicians/]
+D3[Assign individual practice tasks]
+D4[Schedule next rehearsal]
+D5{Next date confirmed?}
+D6[Send follow-up email]
+D7[Archive session data]
+
+C15 --> D1
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- No --> D4
+D5 -- Yes --> D6
+D6 --> D7
+D7 --> END

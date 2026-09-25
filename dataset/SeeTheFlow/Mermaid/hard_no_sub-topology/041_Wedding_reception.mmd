@@ -1,0 +1,96 @@
+flowchart TD
+Start([Start])
+Vision[Vision]
+Budget[/Budget/]
+BudgetDB[(BudgetDB)]
+BudgetOK{BudgetOK}
+Revise[Revise]
+VenueSearch[[VenueSearch]]
+VenueDB[(VenueDB)]
+VenueTour[VenueTour]
+VenueSelect{VenueSelect}
+ContractSign[ContractSign]
+Deposit[/Deposit/]
+VendorPlan[VendorPlan]
+Caterer[[Caterer]]
+MenuTasting[MenuTasting]
+MenuApprove{MenuApprove}
+Decorator[[Decorator]]
+ThemeDesign[ThemeDesign]
+Entertainment[[Entertainment]]
+Playlist[/Playlist/]
+Photographer[[Photographer]]
+Timeline[Timeline]
+InviteDesign[InviteDesign]
+GuestListDB[(GuestListDB)]
+SendInvites[/SendInvites/]
+RSVPCollect[/RSVPCollect/]
+RSVPDecision{RSVPDecision}
+SeatingPlan[SeatingPlan]
+SeatingChart[/SeatingChart/]
+LogisticsPlan[LogisticsPlan]
+Rehearsal[Rehearsal]
+SetupDay[SetupDay]
+SetupCheck{SetupCheck}
+FixIssues[FixIssues]
+GuestArrival([GuestArrival])
+WelcomeDrinks[/WelcomeDrinks/]
+GrandEntrance([GrandEntrance])
+DinnerService[DinnerService]
+Toasts[Toasts]
+FirstDance([FirstDance])
+OpenDance[OpenDance]
+CakeCut[CakeCut]
+Bouquet[Bouquet]
+Closing[Closing]
+End([End])
+
+Start -- Initiate planning --> Vision
+Vision -- Establish financial framework --> Budget
+Budget -- Record estimates --> BudgetDB
+BudgetDB -- Review totals --> BudgetOK
+BudgetOK -- Approved --> VenueSearch
+BudgetOK -- Not approved --> Revise
+Revise -- Adjust allocations --> Budget
+VenueSearch -- Store options --> VenueDB
+VenueDB -- Retrieve shortlist --> VenueTour
+VenueTour -- Evaluate suitability --> VenueSelect
+VenueSelect -- Yes --> ContractSign
+VenueSelect -- No --> VenueSearch
+ContractSign -- Confirm commitment --> Deposit
+Deposit -- Secure booking --> VendorPlan
+VendorPlan -- Source catering --> Caterer
+Caterer -- Coordinate tasting --> MenuTasting
+MenuTasting -- Capture feedback --> MenuApprove
+MenuApprove -- Approved --> Decorator
+MenuApprove -- Changes needed --> Caterer
+Decorator -- Develop concept --> ThemeDesign
+ThemeDesign -- Align entertainment --> Entertainment
+Entertainment -- Gather preferences --> Playlist
+Playlist -- Share media brief --> Photographer
+Photographer -- Build event schedule --> Timeline
+Timeline -- Prepare guest outreach --> InviteDesign
+InviteDesign -- Update records --> GuestListDB
+GuestListDB -- Distribute invites --> SendInvites
+SendInvites -- Await responses --> RSVPCollect
+RSVPCollect -- Monitor status --> RSVPDecision
+RSVPDecision -- Yes --> SeatingPlan
+RSVPDecision -- No --> RSVPCollect
+SeatingPlan -- Finalize layout --> SeatingChart
+SeatingChart -- Coordinate access --> LogisticsPlan
+LogisticsPlan -- Prepare participants --> Rehearsal
+Rehearsal -- Transition to setup --> SetupDay
+SetupDay -- Inspect readiness --> SetupCheck
+SetupCheck -- Yes --> GuestArrival
+SetupCheck -- No --> FixIssues
+FixIssues -- Reinspect --> SetupDay
+GuestArrival -- Hospitality service --> WelcomeDrinks
+WelcomeDrinks -- Introduce couple --> GrandEntrance
+GrandEntrance -- Begin dining --> DinnerService
+DinnerService -- Invite speeches --> Toasts
+Toasts -- Highlight couple --> FirstDance
+FirstDance -- Celebrate together --> OpenDance
+OpenDance -- Dessert feature --> CakeCut
+CakeCut -- Engage guests --> Bouquet
+Bouquet -- Conclude festivities --> Closing
+Closing -- Event completed --> End

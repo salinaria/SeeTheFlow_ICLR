@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+
+WeatherDB[(WeatherDB)]
+PlantDB[(PlantDB)]
+
+Start --> Transition1
+Transition1 --> CheckSchedule
+CheckSchedule{CheckSchedule}
+CheckSchedule -- No --> End
+CheckSchedule -- Yes --> ReviewWeather
+
+ReviewWeather[/ReviewWeather/]
+ReviewWeather --> WeatherDB
+WeatherDB --> AnalyzeRain
+AnalyzeRain{AnalyzeRain}
+AnalyzeRain -- Yes --> DelayWatering
+AnalyzeRain -- No --> InspectPlants
+
+DelayWatering[DelayWatering]
+DelayWatering --> LogDelay
+LogDelay[[LogDelay]]
+LogDelay --> PlantDB
+PlantDB --> End
+
+subgraph Preparation Phase
+InspectPlants[InspectPlants]
+CheckSoil{CheckSoil}
+GatherTools[GatherTools]
+CheckWaterSource{CheckWaterSource}
+FillCan[FillCan]
+AttachHose[AttachHose]
+TestFlow[TestFlow]
+AdjustNozzle[AdjustNozzle]
+TransitionPrep([TransitionPrep])
+end
+
+InspectPlants --> CheckSoil
+CheckSoil -- No --> SkipWatering
+CheckSoil -- Yes --> GatherTools
+GatherTools --> CheckWaterSource
+CheckWaterSource -- No --> ResolveSupply
+CheckWaterSource -- Yes --> FillCan
+FillCan --> TestFlow
+TestFlow -- Adequate --> AdjustNozzle
+TestFlow -- Weak --> ResolveSupply
+AdjustNozzle --> TransitionPrep
+
+ResolveSupply[ResolveSupply]
+ResolveSupply --> End
+
+SkipWatering[SkipWatering]
+SkipWatering --> LogSkip
+LogSkip[[LogSkip]]
+LogSkip --> PlantDB
+PlantDB --> End
+
+subgraph Watering Execution
+IdentifyZones[IdentifyZones]
+ZoneDecision{ZoneDecision}
+SelectZone[SelectZone]
+WaterBase[WaterBase]
+AvoidLeaves[AvoidLeaves]
+ControlAmount{ControlAmount}
+ReduceFlow[ReduceFlow]
+IncreaseFlow[IncreaseFlow]
+CheckDrainage{CheckDrainage}
+FixDrainage[FixDrainage]
+TransitionExec([TransitionExec])
+end
+
+TransitionPrep --> IdentifyZones
+IdentifyZones --> ZoneDecision
+ZoneDecision -- Yes --> SelectZone
+ZoneDecision -- No --> WaterBase
+SelectZone --> WaterBase
+WaterBase --> AvoidLeaves
+AvoidLeaves --> ControlAmount
+ControlAmount -- Too much --> ReduceFlow
+ControlAmount -- Too little --> IncreaseFlow
+ControlAmount -- Correct --> CheckDrainage
+ReduceFlow --> CheckDrainage
+IncreaseFlow --> CheckDrainage
+CheckDrainage -- No --> FixDrainage
+CheckDrainage -- Yes --> TransitionExec
+FixDrainage --> TransitionExec
+
+subgraph Post-Watering Tasks
+TurnOff[TurnOff]
+DrainHose[DrainHose]
+StoreTools[StoreTools]
+FinalInspection[FinalInspection]
+UpdateLog[[UpdateLog]]
+TransitionPost([TransitionPost])
+end
+
+TransitionExec --> TurnOff
+TurnOff --> DrainHose
+DrainHose --> StoreTools
+StoreTools --> FinalInspection
+FinalInspection --> UpdateLog
+UpdateLog --> PlantDB
+PlantDB --> TransitionPost
+TransitionPost --> End

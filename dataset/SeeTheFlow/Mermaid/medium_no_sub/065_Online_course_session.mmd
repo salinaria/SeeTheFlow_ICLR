@@ -1,0 +1,78 @@
+flowchart TD
+
+A([Online session begins])
+B([ ])
+C[/Login credentials entered/]
+D{Are credentials valid?}
+E[Display login error message]
+F[[Authenticate User]]
+G[(User Database)]
+H[Load user dashboard]
+I[/Course selection input/]
+J{Course available?}
+K[Show course not found notice]
+L[Enroll or resume course]
+M[[Initialize Live Session]]
+N[(Course Content Repository)]
+O[Prepare virtual classroom environment]
+P[Notify instructor and participants]
+Q{Instructor joined?}
+R[Send reminder notification]
+S{Minimum participants met?}
+T[Reschedule session]
+U[Start live video stream]
+V[/Real-time audio and video data/]
+W[Monitor chat and Q and A panel]
+X{Technical issue detected?}
+Y[Display troubleshooting guide]
+Z[[Connect to Support Service]]
+AA[Continue lesson delivery]
+AB[Record session for archive]
+AC[(Session Recordings Database)]
+AD[Collect feedback form responses]
+AE[/Feedback submission data/]
+AF{Session completed successfully?}
+AG[Generate completion certificate]
+AH[(Certificate Database)]
+AI([Session ends])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> C
+D -- Yes --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+K --> I
+J -- Yes --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- No --> R
+R --> Q
+Q -- Yes --> S
+S -- No --> T
+T --> AI
+S -- Yes --> U
+U --> V
+V --> W
+W --> X
+X -- Yes --> Y
+Y --> Z
+Z --> AA
+X -- No --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AG --> AH
+AH --> AI
+AF -- No --> AI

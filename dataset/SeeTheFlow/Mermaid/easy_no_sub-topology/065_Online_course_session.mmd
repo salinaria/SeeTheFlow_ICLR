@@ -1,0 +1,52 @@
+flowchart TD
+    Start([Start])
+    Empty1([Empty1])
+    LoginPage[LoginPage]
+    EnterCreds[/EnterCreds/]
+    AuthService[[AuthService]]
+    AuthDB[(AuthDB)]
+    AuthDecision{AuthDecision}
+    Dashboard[Dashboard]
+    CourseCatalog[/CourseCatalog/]
+    SelectSession[SelectSession]
+    EnrollmentDecision{EnrollmentDecision}
+    PaymentIO[/PaymentIO/]
+    PaymentGateway[[PaymentGateway]]
+    EnrollmentDB[(EnrollmentDB)]
+    VirtualClassroom[VirtualClassroom]
+    TechCheck{TechCheck}
+    ResolveIssues[ResolveIssues]
+    LiveSession[LiveSession]
+    SessionRecording[(SessionRecording)]
+    FeedbackForm[/FeedbackForm/]
+    Certificate[[Certificate]]
+    EndEmpty([EndEmpty])
+    End([End])
+
+    Start -- Begin session --> Empty1
+    Empty1 --> LoginPage
+    LoginPage -- Credentials requested --> EnterCreds
+    EnterCreds --> AuthService
+    AuthService -- Validate --> AuthDB
+    AuthDB --> AuthDecision
+    AuthDecision -- Valid --> Dashboard
+    AuthDecision -- Invalid --> LoginPage
+    Dashboard -- View catalog --> CourseCatalog
+    CourseCatalog --> SelectSession
+    SelectSession --> EnrollmentDecision
+    EnrollmentDecision -- Already Enrolled --> VirtualClassroom
+    EnrollmentDecision -- Payment Required --> PaymentIO
+    PaymentIO --> PaymentGateway
+    PaymentGateway -- Success --> EnrollmentDB
+    PaymentGateway -- Failure --> PaymentIO
+    EnrollmentDB --> VirtualClassroom
+    VirtualClassroom --> TechCheck
+    TechCheck -- Issues Found --> ResolveIssues
+    TechCheck -- Ready --> LiveSession
+    ResolveIssues --> LiveSession
+    LiveSession --> SessionRecording
+    LiveSession -- Provide feedback --> FeedbackForm
+    FeedbackForm --> Certificate
+    Certificate -- Issued --> EndEmpty
+    SessionRecording --> EndEmpty
+    EndEmpty --> End

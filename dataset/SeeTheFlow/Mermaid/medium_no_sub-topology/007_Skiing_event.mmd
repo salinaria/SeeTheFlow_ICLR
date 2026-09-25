@@ -1,0 +1,76 @@
+flowchart TD
+    Start([Start])
+    E0([E0])
+    N1[N1]
+    N2[/N2/]
+    N3[N3]
+    N4{N4}
+    N5[N5]
+    N6[(N6)]
+    N7[[N7]]
+    N8[N8]
+    N9{N9}
+    N10[N10]
+    N11[[N11]]
+    N12[N12]
+    N13[N13]
+    N14[/N14/]
+    N15{N15}
+    N16[N16]
+    N17[N17]
+    N18[(N18)]
+    N19[N19]
+    N20[[N20]]
+    N21[N21]
+    N22([N22])
+    N23[N23]
+    N24{N24}
+    N25[N25]
+    N26[[N26]]
+    N27[N27]
+    N28[(N28)]
+    N29[N29]
+    N30[/N30/]
+    N31{N31}
+    N32[N32]
+    End([End])
+
+    Start -- Begin --> E0
+    E0 --> N1
+    N1 -- Arrival logged --> N2
+    N2 -- Documents submitted --> N3
+    N3 -- Validation process --> N4
+    N4 -- Yes --> N5
+    N4 -- No --> N10
+    N10 -- Sent for repair --> N11
+    N11 -- Completed --> N3
+    N5 -- Data stored --> N6
+    N6 -- Sync --> N7
+    N7 --> N8
+    N8 -- Inspection outcome --> N9
+    N9 -- Yes --> N12
+    N9 -- No --> N10
+    N12 -- After warm-up --> N13
+    N13 -- Request data --> N14
+    N14 --> N15
+    N15 -- No --> N16
+    N16 --> N17
+    N17 --> N18
+    N18 --> N13
+    N15 -- Yes --> N19
+    N19 -- Course ready --> N20
+    N20 --> N21
+    N21 --> N22
+    N22 --> N23
+    N23 -- Monitor race --> N24
+    N24 -- Yes --> N25
+    N25 --> N26
+    N26 --> N18
+    N24 -- No --> N27
+    N27 -- Time captured --> N28
+    N28 --> N29
+    N29 --> N30
+    N30 --> N31
+    N31 -- No --> N21
+    N31 -- Yes --> N32
+    N32 --> End

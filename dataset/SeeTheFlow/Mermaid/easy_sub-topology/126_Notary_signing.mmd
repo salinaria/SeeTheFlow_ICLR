@@ -1,0 +1,65 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C[(C)]
+D([D])
+E([E])
+
+A -->|e| F
+D --> E
+
+%% Preparation Phase
+subgraph Preparation Phase
+F[/F/]
+G[G]
+H{H}
+I[I]
+J[[J]]
+K[(K)]
+end
+
+F --> G
+G --> H
+H -- No --> I
+I -->|e| F
+H -- Yes --> J
+J --> K
+
+%% Verification Phase
+subgraph Identity and Document Verification
+L[L]
+M{M}
+N[N]
+O[/O/]
+P{P}
+end
+
+J --> L
+L --> M
+M -- No --> N
+M -- Yes --> O
+O --> P
+P -- No --> N
+
+%% Signing Session
+subgraph Notary Signing Session
+Q([Q])
+R[R]
+S{S}
+T[T]
+U[/U/]
+V[[V]]
+end
+
+P -- Yes --> Q
+Q --> R
+R --> S
+S -- No --> N
+S -- Yes --> U
+U --> T
+T --> V
+V -->|e| B
+V -->|e| C
+V --> D

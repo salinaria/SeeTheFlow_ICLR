@@ -1,0 +1,114 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Daily Standup Trigger])
+B[(Team Task Board Database)]
+C[(Impediment Log Database)]
+D([Standup Completed])
+E([ ])
+F[/Calendar Reminder/]
+G[/Video Conference Link/]
+
+A -->|Scheduled time reached| F
+F --> G
+G --> H
+
+%% Preparation Phase
+subgraph Preparation Phase
+H([Start Standup])
+I[Facilitator opens meeting room]
+J{Are all core members present?}
+K[Wait briefly for late members]
+L[/Collect attendance status/]
+M[Review sprint goal]
+N[Display task board]
+O[[Sync Task Board Data]]
+P[Clarify meeting timebox]
+Q{Is quorum met?}
+R[Reschedule meeting]
+S([Abort Session])
+
+H --> I
+I --> L
+L --> J
+J -- No --> K
+K --> Q
+Q -- No --> R
+R --> S
+Q -- Yes --> M
+J -- Yes --> M
+M --> N
+N --> O
+O --> P
+end
+
+P --> T
+
+%% Team Updates Phase
+subgraph Team Updates
+T[Invite first speaker]
+U{More team members to report?}
+V[/State yesterday progress/]
+W[/Describe today's plan/]
+X[/Raise blockers if any/]
+Y{Any impediments raised?}
+Z[Log impediment]
+AA[(Impediment Log Database)]
+AB[Discuss quick clarifications]
+AC{Discussion exceeding timebox?}
+AD[Park topic for offline follow up]
+AE[Update task status]
+AF[[Update Board Entry]]
+AG[Confirm understanding]
+AH[Next speaker]
+
+T --> U
+U -- Yes --> V
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Z --> AA
+Y -- No --> AE
+Z --> AB
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> U
+U -- No --> AI
+end
+
+%% Closing Phase
+subgraph Closing and Alignment
+AI[Review key impediments]
+AJ[Assign owners to blockers]
+AK{Any critical risks identified?}
+AL[Escalate to project manager]
+AM[[Create Follow Up Meeting]]
+AN[Summarize commitments clearly]
+AO[/Confirm next standup time/]
+AP[Capture meeting notes]
+AQ[(Team Task Board Database)]
+AR[Thank participants]
+AS([End Standup])
+
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AL --> AM
+AK -- No --> AN
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+end
+
+AI -->|After last speaker| AI
+AS --> D
+D --> E

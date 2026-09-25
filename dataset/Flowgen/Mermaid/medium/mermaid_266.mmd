@@ -1,0 +1,50 @@
+graph RL
+    N0([start])
+    N1[[Autonomous Flight]]
+    N2[Remote Piloting Training]
+    N3[(Flight Planning Software)]
+    N4(Battery Management System)
+    N5(AI for Drone Autonomy)
+    N6[(Aerial Photography)]
+    N7[Geofencing Implementation]
+    N8[Inspection]
+    N9([end])
+    M0(( ))
+    subgraph Ethical Drone Use
+        nest0_0[/Drone Maintenance/]
+        nest0_1(Security Surveillance)
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 --> |yes| N3
+    N3 --> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 --> |yes| N8
+    N8 --> |no| N9
+    nest0_0 -.-> nest0_1
+    N3 -.-> nest0_0
+    nest0_1 -.-> N5
+    N3 --> |no| M0
+    N1 -.-> M0
+    M0 --> N5
+    N3 -.-> |no| nest0_1
+    style M0 fill:#FFF9D4,stroke:#FFE69C
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#4DD0E1,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#4DD0E1,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#4DD0E1,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#61CAC3,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#61CAC3,stroke-width:2px,fill:none;

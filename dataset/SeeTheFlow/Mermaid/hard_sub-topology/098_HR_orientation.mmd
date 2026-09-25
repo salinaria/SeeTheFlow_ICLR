@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+ITSystem[(ITSystem)]
+PayrollDB[(PayrollDB)]
+Exit([Exit])
+
+Start --> -- New hire confirmed --> OfferSigned{OfferSigned}
+OfferSigned -- No --> FollowUpOffer[FollowUpOffer]
+FollowUpOffer --> OfferSigned
+OfferSigned -- Yes --> CreateProfile[CreateProfile]
+CreateProfile --> Archive
+Archive --> NotifyHR[NotifyHR]
+
+subgraph PreBoarding Phase
+    SendWelcomeEmail[/SendWelcomeEmail/]
+    CollectDocuments[/CollectDocuments/]
+    DocumentsComplete{DocumentsComplete}
+    VerifyIdentity[VerifyIdentity]
+    BackgroundCheck[[BackgroundCheck]]
+    BackgroundClear{BackgroundClear}
+    PrepareContract[PrepareContract]
+    SignContract[/SignContract/]
+    ScheduleOrientation[ScheduleOrientation]
+    AssignBuddy[AssignBuddy]
+end
+
+NotifyHR --> SendWelcomeEmail
+SendWelcomeEmail --> CollectDocuments
+CollectDocuments --> DocumentsComplete
+DocumentsComplete -- No --> ReminderDocs[ReminderDocs]
+ReminderDocs --> CollectDocuments
+DocumentsComplete -- Yes --> VerifyIdentity
+VerifyIdentity --> BackgroundCheck
+BackgroundCheck --> BackgroundClear
+BackgroundClear -- No --> EscalateIssue[EscalateIssue]
+EscalateIssue --> Exit
+BackgroundClear -- Yes --> PrepareContract
+PrepareContract --> SignContract
+SignContract --> ScheduleOrientation
+ScheduleOrientation --> AssignBuddy
+
+subgraph First Day Activities
+    WelcomeSession[WelcomeSession]
+    OfficeTour[OfficeTour]
+    IssueBadge[IssueBadge]
+    ITSetup[[ITSetup]]
+    SystemAccess{SystemAccess}
+    FixAccess[FixAccess]
+    PolicyReview[PolicyReview]
+    SafetyTraining[[SafetyTraining]]
+    ComplianceForm[/ComplianceForm/]
+end
+
+AssignBuddy --> WelcomeSession
+WelcomeSession --> OfficeTour
+OfficeTour --> IssueBadge
+IssueBadge --> ITSetup
+ITSetup --> ITSystem
+ITSetup --> SystemAccess
+SystemAccess -- No --> FixAccess
+FixAccess --> -- Retry --> SystemAccess
+SystemAccess -- Yes --> PolicyReview
+PolicyReview --> SafetyTraining
+SafetyTraining --> ComplianceForm
+
+subgraph Integration and Follow Up
+    RoleTraining[[RoleTraining]]
+    SetObjectives[SetObjectives]
+    ManagerCheckIn[ManagerCheckIn]
+    FeedbackSurvey[/FeedbackSurvey/]
+    SurveyCompleted{SurveyCompleted}
+    ReminderSurvey[ReminderSurvey]
+    ConfirmPayroll[ConfirmPayroll]
+    BenefitsEnrollment[/BenefitsEnrollment/]
+    UpdateRecords[UpdateRecords]
+end
+
+ComplianceForm --> RoleTraining
+RoleTraining --> SetObjectives
+SetObjectives --> ManagerCheckIn
+ManagerCheckIn --> FeedbackSurvey
+FeedbackSurvey --> SurveyCompleted
+SurveyCompleted -- No --> ReminderSurvey
+ReminderSurvey --> FeedbackSurvey
+SurveyCompleted -- Yes --> ConfirmPayroll
+ConfirmPayroll --> PayrollDB
+ConfirmPayroll --> BenefitsEnrollment
+BenefitsEnrollment --> UpdateRecords
+UpdateRecords --> Archive
+UpdateRecords --> -- All tasks closed --> End
+End --> Exit

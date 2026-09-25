@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([Light restored successfully])
+Abort([Process terminated safely])
+Transition1([ ])
+Transition2([ ])
+BulbInventory[(Spare Bulb Storage)]
+SafetyLog[(Home Maintenance Log)]
+
+Start --> CheckLight
+Start -- Triggered by outage --> ConfirmIssue
+
+CheckLight[Notice that the light is not working]
+ConfirmIssue[/Flip wall switch to confirm failure/]
+ConfirmIssue -- Light still off --> IdentifyBulbType
+ConfirmIssue -- Light works --> Abort
+
+IdentifyBulbType[Determine bulb type and wattage]
+IdentifyBulbType --> AccessInventory
+AccessInventory[/Retrieve matching bulb from storage/]
+AccessInventory --> BulbInventory
+BulbInventory -- Bulb available --> PrepareArea
+BulbInventory -- No bulb found --> PurchaseBulb
+
+PurchaseBulb[[Acquire correct replacement bulb]]
+PurchaseBulb --> PrepareArea
+
+subgraph Preparation Phase
+PrepareArea[Clear area beneath fixture]
+PrepareArea --> GatherTools
+GatherTools[Collect ladder and safety gloves]
+GatherTools --> InspectLadder
+InspectLadder{Is ladder stable and undamaged?}
+InspectLadder -- No --> ReplaceLadder
+InspectLadder -- Yes --> PositionLadder
+ReplaceLadder[[Obtain safe ladder]]
+ReplaceLadder --> PositionLadder
+PositionLadder[Place ladder on even surface]
+PositionLadder --> TurnOffPower
+TurnOffPower[/Switch off power at wall or breaker/]
+TurnOffPower --> VerifyPowerOff
+VerifyPowerOff{Is electricity fully off?}
+VerifyPowerOff -- No --> Abort
+VerifyPowerOff -- Yes --> Transition1
+end
+
+Transition1 --> RemovalProcess
+
+subgraph Removal and Installation
+RemovalProcess[Climb ladder carefully]
+RemovalProcess --> AllowCooling
+AllowCooling{Is bulb hot?}
+AllowCooling -- Yes --> WaitCool
+AllowCooling -- No --> RemoveBulb
+WaitCool[Allow bulb to cool down]
+WaitCool --> RemoveBulb
+RemoveBulb[Unscrew old bulb counterclockwise]
+RemoveBulb --> InspectSocket
+InspectSocket{Is socket damaged?}
+InspectSocket -- Yes --> RepairSocket
+InspectSocket -- No --> InstallBulb
+RepairSocket[[Perform socket maintenance]]
+RepairSocket --> InstallBulb
+InstallBulb[Insert new bulb clockwise]
+InstallBulb --> SecureBulb
+SecureBulb{Is bulb firmly seated?}
+SecureBulb -- No --> AdjustBulb
+SecureBulb -- Yes --> DescendLadder
+AdjustBulb[Adjust alignment gently]
+AdjustBulb --> SecureBulb
+DescendLadder[Climb down safely]
+DescendLadder --> Transition2
+end
+
+Transition2 --> TestingPhase
+
+subgraph Testing and Closure
+TestingPhase[Restore electrical power]
+TestingPhase --> TestSwitch
+TestSwitch[/Turn on wall switch/]
+TestSwitch --> LightStatus
+LightStatus{Does the light turn on?}
+LightStatus -- Yes --> LogCompletion
+LightStatus -- No --> Troubleshoot
+Troubleshoot[[Diagnose wiring or fixture issue]]
+Troubleshoot --> Abort
+LogCompletion[/Record maintenance in log/]
+LogCompletion --> SafetyLog
+SafetyLog --> End
+end

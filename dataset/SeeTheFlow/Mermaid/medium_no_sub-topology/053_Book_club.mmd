@@ -1,0 +1,63 @@
+flowchart TD
+    A([A])
+    B([B])
+    C[C]
+    D[D]
+    E[/E/]
+    F[(F)]
+    G{G}
+    H[H]
+    I[/I/]
+    J[J]
+    K[[K]]
+    L[L]
+    M[/M/]
+    N{N}
+    O[O]
+    P[(P)]
+    Q[Q]
+    R[/R/]
+    S{S}
+    T[T]
+    U[U]
+    V[[V]]
+    W[W]
+    X[/X/]
+    Y[(Y)]
+    Z{Z}
+    AA[AA]
+    AB([AB])
+    AC([AC])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Publish --> I
+    I --> E
+    E -- Store --> F
+    F --> G
+    G -- No --> H
+    H -- Retry --> I
+    G -- Yes --> J
+    J --> K
+    K -- Complete --> L
+    L --> M
+    M --> N
+    N -- No --> O
+    O -- Confirm --> P
+    N -- Yes --> P
+    P --> R
+    R --> S
+    S -- No --> R
+    S -- Yes --> Q
+    Q -- Announce --> T
+    T --> U
+    U -- After reading --> V
+    V --> W
+    W --> X
+    X -- Store --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    AA -- Restart cycle --> L
+    Z -- No --> AB
+    AB --> AC

@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Dinner Party Idea Sparked])
+End([Guests Depart and Event Closed])
+Transition1([ ])
+GuestDB[(Guest Preferences Database)]
+BudgetDB[(Budget Tracker)]
+
+Start --> Transition1
+Transition1 --> Vision[Define the purpose and vibe of the evening]
+Vision --> GuestDB
+GuestDB -->|Review preferences| GuestList[Draft Guest List]
+
+subgraph Planning Phase
+    GuestList --> CheckBudget{Is budget sufficient?}
+    CheckBudget -- No --> AdjustBudget[Revise budget allocations]
+    AdjustBudget --> BudgetDB
+    BudgetDB --> CheckBudget
+    CheckBudget -- Yes --> SelectDate[Choose date and time]
+    SelectDate --> VenueDecision{Host at home?}
+    VenueDecision -- Yes --> PrepareHome[Inspect and prepare home space]
+    VenueDecision -- No --> BookVenue[Book external venue]
+    BookVenue --> ConfirmVenue[/Receive venue confirmation/]
+    PrepareHome --> LayoutPlan[Design seating and table layout]
+    ConfirmVenue --> LayoutPlan
+end
+
+LayoutPlan --> MenuPlanning
+
+subgraph Menu and Supplies
+    MenuPlanning[Plan balanced menu courses] --> DietaryCheck{Any dietary restrictions?}
+    DietaryCheck -- Yes --> CustomizeMenu[Adjust menu for restrictions]
+    DietaryCheck -- No --> FinalizeMenu[Finalize menu selection]
+    CustomizeMenu --> FinalizeMenu
+    FinalizeMenu --> ShoppingList[/Create detailed shopping list/]
+    ShoppingList --> PurchaseGroceries[Buy groceries and beverages]
+    PurchaseGroceries --> InventoryUpdate[(Update inventory records)]
+    InventoryUpdate --> PrepSchedule[Create food preparation timeline]
+end
+
+PrepSchedule --> Invitations
+
+subgraph Invitations and Communication
+    Invitations[Design invitations] --> SendInvites[/Send invitations to guests/]
+    SendInvites --> RSVPTrack[[Track RSVPs]]
+    RSVPTrack --> RSVPDecision{All responses received?}
+    RSVPDecision -- No --> Reminder[Send friendly reminders]
+    Reminder --> RSVPTrack
+    RSVPDecision -- Yes --> ConfirmHeadcount[Confirm final guest count]
+end
+
+ConfirmHeadcount --> CookingPrep
+
+subgraph Event Execution
+    CookingPrep[Begin food preparation] --> SetupAmbience[Arrange lighting and music]
+    SetupAmbience --> TableSetup[Set table and serving stations]
+    TableSetup --> GuestArrival([Guests Arrive])
+    GuestArrival --> WelcomeDrinks[/Serve welcome drinks/]
+    WelcomeDrinks --> ServeCourses[Serve courses according to timeline]
+    ServeCourses --> MonitorFlow{Is timing on track?}
+    MonitorFlow -- No --> AdjustPace[Adjust serving pace]
+    AdjustPace --> ServeCourses
+    MonitorFlow -- Yes --> DessertService[Serve dessert and coffee]
+    DessertService --> Socializing[Facilitate conversation and activities]
+end
+
+Socializing --> Closing
+Closing[Thank guests and provide takeaways] --> End

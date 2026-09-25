@@ -1,0 +1,114 @@
+flowchart TD
+
+Start([Start Reading in Bed])
+Motivation{Feeling like reading tonight?}
+SleepDB[(Sleep Quality Log)]
+ClockDB[(Time of Night)]
+Transition([ ])
+End([End Routine])
+
+Start --> Motivation
+Motivation -- No --> End
+Motivation -- Yes --> ClockDB
+ClockDB -- Late night --> Transition
+ClockDB -- Early evening --> Transition
+Transition --> PrepLight
+
+subgraph Preparation Phase
+PrepLight[Adjust bedroom lighting for comfort]
+SelectBook[/Choose book or eBook/]
+CheckDevice{Using electronic device?}
+ChargeDevice[Ensure device battery is sufficient]
+FetchBookmark[Locate current bookmark]
+ArrangePillows[Arrange pillows for back support]
+SetTemperature[Adjust room temperature]
+FillWater[/Bring a glass of water/]
+SilencePhone[Enable silent mode]
+NoiseCheck{Is environment quiet?}
+ActivateNoise[Turn on white noise machine]
+BedEntry[Get into bed carefully]
+ComfortCheck{Comfortable position achieved?}
+Reposition[Shift posture gently]
+PrepDone([ ])
+end
+
+Transition --> PrepLight
+PrepLight --> SelectBook
+SelectBook --> CheckDevice
+CheckDevice -- Yes --> ChargeDevice
+CheckDevice -- No --> FetchBookmark
+ChargeDevice -- Charged --> FetchBookmark
+ChargeDevice -- Low battery --> SilencePhone
+FetchBookmark --> ArrangePillows
+ArrangePillows --> SetTemperature
+SetTemperature --> FillWater
+FillWater --> SilencePhone
+SilencePhone --> NoiseCheck
+NoiseCheck -- No --> ActivateNoise
+NoiseCheck -- Yes --> BedEntry
+ActivateNoise --> BedEntry
+BedEntry --> ComfortCheck
+ComfortCheck -- No --> Reposition
+Reposition --> ComfortCheck
+ComfortCheck -- Yes --> PrepDone
+
+subgraph Reading Session
+OpenBook[Open the book to the marked page]
+ReadingLoop[[Read and process content]]
+TrackProgress[/Track pages read/]
+ImmersionCheck{Fully focused on text?}
+Refocus[Take a breath and refocus on story]
+HighlightIdea[Mark meaningful passages]
+EmotionalReact[Experience emotional response]
+SleepinessCheck{Feeling sleepy?}
+YawnAction[Pause to stretch or yawn]
+ContinueReading[Continue reading steadily]
+TimeCheck{Past intended bedtime?}
+DecisionStop{Stop reading now?}
+SessionLog[[Log reading session details]]
+SessionEnd([ ])
+end
+
+PrepDone --> OpenBook
+OpenBook --> ReadingLoop
+ReadingLoop --> TrackProgress
+TrackProgress --> ImmersionCheck
+ImmersionCheck -- No --> Refocus
+Refocus --> ReadingLoop
+ImmersionCheck -- Yes --> EmotionalReact
+EmotionalReact --> HighlightIdea
+HighlightIdea --> SleepinessCheck
+SleepinessCheck -- No --> ContinueReading
+ContinueReading --> TimeCheck
+TimeCheck -- No --> ReadingLoop
+TimeCheck -- Yes --> DecisionStop
+SleepinessCheck -- Yes --> YawnAction
+YawnAction --> DecisionStop
+DecisionStop -- No --> ReadingLoop
+DecisionStop -- Yes --> SessionLog
+SessionLog --> SessionEnd
+
+subgraph Wrap-Up Phase
+InsertBookmark[Place bookmark neatly]
+CloseBook[Close book or power off device]
+SetAlarm[/Set morning alarm/]
+TurnOffLight[Switch off bedside lamp]
+FinalComfort{Comfortable sleeping posture?}
+AdjustBlanket[Adjust blanket and pillow]
+DeepBreath[Take slow calming breaths]
+DriftSleep[[Allow mind to drift]]
+WrapDone([ ])
+end
+
+SessionEnd --> InsertBookmark
+InsertBookmark --> CloseBook
+CloseBook --> SetAlarm
+SetAlarm --> TurnOffLight
+TurnOffLight --> FinalComfort
+FinalComfort -- No --> AdjustBlanket
+AdjustBlanket --> FinalComfort
+FinalComfort -- Yes --> DeepBreath
+DeepBreath --> DriftSleep
+DriftSleep --> WrapDone
+WrapDone --> SleepDB
+SleepDB --> End

@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Network Setup Request Received])
+End([Operational Network Delivered])
+EmptyEnd([ ])
+
+ReqDB[(Requirements Repository)]
+ConfigDB[(Configuration Database)]
+LogDB[(Network Logs Archive)]
+
+Start --> A1
+
+subgraph Planning and Requirements
+A1[Gather business and technical requirements]
+A2[/Collect user count, locations, bandwidth needs/]
+A3{Scope approved?}
+A4[Revise requirements with stakeholders]
+A5[Define network topology model]
+A6[[Create high level network design document]]
+A7[Risk assessment]
+end
+
+subgraph Design and Procurement
+B1[Select hardware and software vendors]
+B2{Budget sufficient?}
+B3[Adjust design to meet budget]
+B4[/Request quotes from suppliers/]
+B5[Evaluate proposals]
+B6[[Approve bill of materials]]
+B7[Order equipment]
+B8[(Asset Inventory Database)]
+end
+
+subgraph Implementation and Configuration
+C1[Receive and inspect equipment]
+C2{All components delivered?}
+C3[Report missing items]
+C4[Install racks, cabling, and power]
+C5[Configure core switches and routers]
+C6[Assign IP addressing scheme]
+C7[Implement firewall and security policies]
+C8[[Deploy network monitoring tools]]
+C9{Configuration validated?}
+C10[Perform corrective configuration]
+C11[/Conduct connectivity and performance tests/]
+C12[User acceptance testing]
+C13{Tests successful?}
+C14[Resolve defects and retest]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A1
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 --> ReqDB
+ReqDB --> B1
+
+B1 --> B2
+B2 -- No --> B3
+B3 --> A5
+B2 -- Yes --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> C1
+
+C1 --> C2
+C2 -- No --> C3
+C3 --> B7
+C2 -- Yes --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- No --> C10
+C10 --> C5
+C9 -- Yes --> C11
+C11 --> C12
+C12 --> C13
+C13 -- No --> C14
+C14 --> C11
+C13 -- Yes --> ConfigDB
+ConfigDB --> LogDB
+LogDB --> End
+End --> EmptyEnd

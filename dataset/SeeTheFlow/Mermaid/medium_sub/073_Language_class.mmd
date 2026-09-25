@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Language Class Begins])
+End([Class Session Complete])
+Transition([ ])
+
+LMS[(Learning Management System)]
+ContentDB[(Content Repository)]
+AttendanceDB[(Attendance Records)]
+
+Start --> Transition
+Transition --> CheckSchedule
+CheckSchedule{Is class scheduled today?}
+CheckSchedule -- Yes --> PrepareRoom
+CheckSchedule -- No --> End
+
+PrepareRoom[Prepare classroom and equipment]
+PrepareRoom --> LoadMaterials
+LoadMaterials[/Retrieve lesson materials/]
+LoadMaterials --> LMS
+LMS --> ContentDB
+ContentDB --> ReviewPlan
+ReviewPlan[Review lesson objectives and outcomes]
+
+subgraph Pre-Class Preparation
+TeacherArrival[Instructor arrives early]
+SetupTech[Set up projector and audio system]
+PrintHandouts[Print worksheets and activities]
+AttendanceSheet[Download attendance list]
+TeacherArrival --> SetupTech
+SetupTech --> PrintHandouts
+PrintHandouts --> AttendanceSheet
+AttendanceSheet --> ReviewPlan
+end
+
+ReviewPlan --> WelcomeStudents
+WelcomeStudents[Welcome students and open session]
+WelcomeStudents --> TakeAttendance
+TakeAttendance[/Record attendance/]
+TakeAttendance --> AttendanceDB
+TakeAttendance --> IceBreaker
+
+subgraph Instruction Phase
+IceBreaker[Conduct speaking warm-up activity]
+PresentTopic[Introduce new language topic]
+ExplainRules[Explain grammar and usage clearly]
+CheckUnderstanding{Do students understand concept?}
+ProvideExamples[Provide contextual examples]
+GuidedPractice[[Facilitate guided practice]]
+MonitorStudents[Monitor student participation]
+FeedbackLoop[Give corrective feedback]
+IceBreaker --> PresentTopic
+PresentTopic --> ExplainRules
+ExplainRules --> CheckUnderstanding
+CheckUnderstanding -- No --> ProvideExamples
+ProvideExamples --> ExplainRules
+CheckUnderstanding -- Yes --> GuidedPractice
+GuidedPractice --> MonitorStudents
+MonitorStudents --> FeedbackLoop
+FeedbackLoop --> GuidedPractice
+end
+
+GuidedPractice --> IndependentTask
+IndependentTask[Assign independent exercise]
+IndependentTask --> CollectResponses
+CollectResponses[/Collect student answers/]
+CollectResponses --> EvaluateWork
+EvaluateWork[[Assess student performance]]
+EvaluateWork --> PerformanceCheck
+PerformanceCheck{Performance satisfactory?}
+PerformanceCheck -- Yes --> Enrichment
+PerformanceCheck -- No --> RemedialSupport
+
+subgraph Support Activities
+Enrichment[Provide enrichment activities]
+RemedialSupport[Offer targeted remediation]
+PeerDiscussion[Organize peer discussion]
+ShortQuiz[Conduct short formative quiz]
+Enrichment --> PeerDiscussion
+RemedialSupport --> PeerDiscussion
+PeerDiscussion --> ShortQuiz
+end
+
+ShortQuiz --> RecordResults
+RecordResults[/Upload quiz results/]
+RecordResults --> LMS
+LMS --> AttendanceDB
+
+RecordResults --> SummarizeLesson
+SummarizeLesson[Summarize key language points]
+SummarizeLesson --> AssignHomework
+AssignHomework[/Assign homework tasks/]
+AssignHomework --> ContentDB
+AssignHomework --> CloseSession
+CloseSession[Provide closing remarks and next steps]
+CloseSession --> End

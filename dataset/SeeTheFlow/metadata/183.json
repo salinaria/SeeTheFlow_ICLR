@@ -1,0 +1,72 @@
+{
+  "index": 183,
+  "context": "Online banking",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Online Banking Session])\n    B[/Enter login credentials/]\n    C[Validate user input format]\n    D{Credentials valid?}\n    E[[Authenticate User]]\n    F[(User Database)]\n    G{Account locked?}\n    H[Display authentication error message]\n    I[Create secure session for the customer]\n    J[[Load Dashboard]]\n    K[/Select banking service/]\n    L{Transaction type?}\n    M[Process Funds Transfer]\n    N[Bill Payment]\n    O[Balance Inquiry]\n    P[(Transaction Database)]\n    Q[/Enter transaction details/]\n    R{Sufficient balance?}\n    S[Execute transaction and update records]\n    T[/Generate confirmation receipt/]\n    U([End Session])\n    V([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> H\n    E --> F\n    F --> G\n    G -- Yes --> H\n    G -- No --> I\n    H --> V\n    I --> J\n    J --> K\n    K --> L\n    L -- Transfer --> M\n    L -- Payment --> N\n    L -- Inquiry --> O\n    M --> Q\n    N --> Q\n    Q --> R\n    R -- Yes --> S\n    R -- No --> H\n    S --> P\n    P --> T\n    O --> T\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([User opens online banking portal])\nEnd([Session terminated])\nEmptyStart([ ])\nEmptyEnd([ ])\n\nCoreBanking[(Core Banking Database)]\nAuditLogs[(Audit Logs Database)]\n\nStart --> EmptyStart\nEmptyStart --> LP\n\nsubgraph Authentication Phase\nLP[/Enter username and password/]\nValidateInput[Validate input format]\nAuthService[[Authentication Service]]\nCheckCreds{Are credentials valid?}\nSendOTP[/Send one time password/]\nVerifyOTP[/Enter and verify OTP/]\nOTPDecision{Is OTP correct?}\nAuthFail[Display authentication error]\nLockAccount[Lock account after multiple failures]\nend\n\nLP --> ValidateInput\nValidateInput --> AuthService\nAuthService --> CheckCreds\nCheckCreds -- No --> AuthFail\nAuthFail --> LockAccount\nCheckCreds -- Yes --> SendOTP\nSendOTP --> VerifyOTP\nVerifyOTP --> OTPDecision\nOTPDecision -- No --> AuthFail\nOTPDecision -- Yes --> Dashboard\n\nsubgraph Account Services\nDashboard[User dashboard overview]\nSelectService{Select banking service}\nViewBalance[[Retrieve account balance]]\nTransactionHistory[[Fetch transaction history]]\nInitiateTransfer[Create fund transfer request]\nend\n\nDashboard --> SelectService\nSelectService -- View Balance --> ViewBalance\nSelectService -- View History --> TransactionHistory\nSelectService -- Transfer Funds --> InitiateTransfer\n\nViewBalance --> CoreBanking\nTransactionHistory --> CoreBanking\n\nsubgraph Transaction Processing\nEnterDetails[/Provide beneficiary and amount/]\nValidateFunds{Sufficient balance available?}\nProcessTransfer[[Execute transfer transaction]]\nUpdateLedger[Update account ledger]\nGenerateReceipt[/Generate digital receipt/]\nTransferFail[Notify insufficient funds]\nend\n\nInitiateTransfer --> EnterDetails\nEnterDetails --> ValidateFunds\nValidateFunds -- No --> TransferFail\nValidateFunds -- Yes --> ProcessTransfer\nProcessTransfer --> CoreBanking\nProcessTransfer --> UpdateLedger\nUpdateLedger --> GenerateReceipt\nGenerateReceipt --> AuditLogs\n\nTransferFail --> Dashboard\nGenerateReceipt --> Dashboard\n\nDashboard --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B[Open online banking portal]\n    C[/Enter username and password/]\n    D[(User Credentials DB)]\n    E[Validate submitted credentials]\n    F{Are credentials valid?}\n    G[Initiate multi-factor authentication]\n    H[/Send one-time passcode/]\n    I[/Enter OTP code/]\n    J{Is OTP correct?}\n    K[Create authenticated session]\n    L[Load user dashboard]\n    M{Select banking service}\n    N[View account balances]\n    O[(Accounts Database)]\n    P[Fetch account data]\n    Q[/Display balance information/]\n    R[Transfer funds]\n    S[/Enter transfer details/]\n    T[Validate transfer request]\n    U{Sufficient funds available?}\n    V[Execute fund transfer]\n    W[(Transaction Database)]\n    X[Log transaction activity]\n    Y[(Audit Log DB)]\n    Z[Send transaction notification]\n    AA{User chooses to logout?}\n    BB[Terminate user session]\n    CC([End])\n    DD[Display authentication error message]\n    EE[Lock user account after repeated failures]\n    FF[[Run compliance and fraud checks]]\n    GG{Compliance check passed?}\n    HH([ ])\n\n    A --> B\n    B --> C\n    C --> E\n    E --> D\n    D --> F\n    F -- Yes --> G\n    F -- No --> DD\n    DD -->|Retry| C\n    DD -->|Too many attempts| EE\n    EE --> HH\n    G --> H\n    H --> I\n    I --> J\n    J -- Valid --> K\n    J -- Invalid --> DD\n    K --> L\n    L --> M\n    M -- View Balance --> N\n    M -- Transfer Funds --> R\n    N --> P\n    P --> O\n    O --> Q\n    Q --> AA\n    R --> S\n    S --> T\n    T --> U\n    U -- Yes --> FF\n    U -- No --> DD\n    FF --> GG\n    GG -- Approved --> V\n    GG -- Rejected --> DD\n    V --> W\n    W --> X\n    X --> Y\n    V --> Z\n    Z --> AA\n    AA -- Yes --> BB\n    AA -- No --> M\n    BB --> CC",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([User opens online banking portal])\nEnd([Session terminated])\nEmpty([ ])\n\nCoreDB[(Core Banking Database)]\nUserDB[(User Profile Database)]\nAuditDB[(Audit Log Database)]\n\nStart --> LP\n\nsubgraph Authentication Phase\nLP[/Login page displayed to user/]\nEnterCreds[User enters username and password]\nValidateInput[Validate input format]\nCheckUser[[Authenticate User Credentials]]\nAuthDecision{Are credentials valid?}\nSendOTP[/Send one time password/]\nVerifyOTP[User submits OTP]\nOTPDecision{Is OTP correct?}\nAuthSuccess[Grant secure access to dashboard]\nAuthFail[Display authentication error message]\nLockAccount[Temporarily lock account]\nend\n\nLP --> EnterCreds\nEnterCreds --> ValidateInput\nValidateInput --> CheckUser\nCheckUser -->|Query| UserDB\nUserDB -->|User record| CheckUser\nCheckUser --> AuthDecision\nAuthDecision -- Yes --> SendOTP\nAuthDecision -- No --> AuthFail\nAuthFail -->|Too many attempts| LockAccount\nSendOTP --> VerifyOTP\nVerifyOTP --> OTPDecision\nOTPDecision -- Valid --> AuthSuccess\nOTPDecision -- Invalid --> AuthFail\n\nsubgraph Account Management\nDashboard[User dashboard overview]\nViewAccounts[Retrieve account list]\nDisplayBalances[/Show balances and recent transactions/]\nSelectAccount{Select specific account?}\nAccountDetails[Display detailed account information]\nDownloadStatement[[Generate account statement]]\nLogoutRequest[User initiates logout]\nend\n\nAuthSuccess --> Dashboard\nDashboard --> ViewAccounts\nViewAccounts -->|Fetch data| CoreDB\nCoreDB -->|Account data| ViewAccounts\nViewAccounts --> DisplayBalances\nDisplayBalances --> SelectAccount\nSelectAccount -- Yes --> AccountDetails\nSelectAccount -- No --> Dashboard\nAccountDetails --> DownloadStatement\nDownloadStatement -->|Store log| AuditDB\nDashboard --> LogoutRequest\n\nsubgraph Transaction Processing\nInitiateTransfer[User starts fund transfer]\nEnterTransferDetails[/Enter beneficiary and amount/]\nValidateTransfer[Validate transfer details]\nSufficientFunds{Sufficient balance available?}\nProcessTransfer[[Execute funds transfer]]\nUpdateBalances[Update account balances]\nTransferStatus[/Display transfer confirmation/]\nTransferFail[Show transfer failure notice]\nend\n\nDashboard --> InitiateTransfer\nInitiateTransfer --> EnterTransferDetails\nEnterTransferDetails --> ValidateTransfer\nValidateTransfer --> SufficientFunds\nSufficientFunds -- Yes --> ProcessTransfer\nSufficientFunds -- No --> TransferFail\nProcessTransfer -->|Debit and credit| CoreDB\nProcessTransfer --> UpdateBalances\nUpdateBalances --> TransferStatus\nTransferStatus -->|Write audit entry| AuditDB\nTransferFail -->|Log error| AuditDB\n\nLogoutRequest -->|User confirms| End\nLockAccount --> End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Online Banking Session])\nB[/Access login page/]\nC[Enter username and password]\nD{Credentials valid?}\nE[[Authenticate User]]\nF[(User Database)]\nG{Multi-factor required?}\nH[/Send OTP code/]\nI[Enter OTP]\nJ{OTP valid?}\nK([Authentication Failed])\nL[Load user dashboard]\nM[(Account Database)]\nN[View account summary]\nO{Select transaction type?}\nP[Funds Transfer]\nQ[Bill Payment]\nR[Account Settings]\nS[[Process Funds Transfer]]\nT[/Enter transfer details/]\nU{Sufficient balance?}\nV[(Transaction Ledger)]\nW[Confirm transfer]\nX{User confirms?}\nY[Execute transfer]\nZ[Generate receipt]\nAA[/Display confirmation/]\nAB[[Process Bill Payment]]\nAC[/Enter biller information/]\nAD{Biller valid?}\nAE[Schedule payment]\nAF[Update payment history]\nAG[[Update Account Settings]]\nAH[/Modify profile details/]\nAI{Changes valid?}\nAJ[Save changes]\nAK[(Audit Log Database)]\nAL{Session timeout?}\nAM[Log user activity]\nAN([Logout])\nAO([ ])\nAP([End Session])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> K\nE --> F\nF --> G\nG -- Yes --> H\nG -- No --> L\nH --> I\nI --> J\nJ -- Valid --> L\nJ -- Invalid --> K\nK --> AO\nAO --> AP\nL --> M\nM --> N\nN --> O\nO -- Transfer --> P\nO -- Bill Payment --> Q\nO -- Settings --> R\nP --> S\nS --> T\nT --> U\nU -- Yes --> W\nU -- No --> AA\nW --> X\nX -- Confirm --> Y\nX -- Cancel --> L\nY --> V\nV --> Z\nZ --> AA\nAA --> AM\nQ --> AB\nAB --> AC\nAC --> AD\nAD -- Valid --> AE\nAD -- Invalid --> AA\nAE --> AF\nAF --> V\nR --> AG\nAG --> AH\nAH --> AI\nAI -- Valid --> AJ\nAI -- Invalid --> R\nAJ --> AK\nAK --> AM\nAM --> AL\nAL -- Timeout --> AN\nAL -- Active --> O\nAN --> AP",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([User Opens Online Banking])\nEnd([Session Closed])\nEmptyEnd([ ])\n\nInternet[/Internet Connection/]\nCoreDB[(Core Banking Database)]\nAuthDB[(Authentication Database)]\nAuditDB[(Audit Log Database)]\nNotifyService[[Notification Service]]\n\nStart --> Internet\nInternet --> L1[Load banking homepage]\nL1 --> L2[/Display login form/]\nL2 --> D1{Existing customer?}\nD1 -- Yes --> LoginInput[/Enter username and password/]\nD1 -- No --> RegStart[Begin account registration]\n\nsubgraph User Authentication\nA1[Validate input format]\nA2{Credentials valid?}\nA3[Generate OTP]\nA4[/Enter OTP code/]\nA5{OTP verified?}\nA6[Create secure session]\nA7[Log failed attempt]\nA8[[Fraud detection check]]\nend\n\nLoginInput --> A1\nA1 --> A2\nA2 -- Yes --> A3\nA2 -- No --> A7\nA7 --> NotifyService\nA3 --> A4\nA4 --> A5\nA5 -- Verified --> A6\nA5 -- Invalid --> A7\nA6 --> A8\nA8 -- Clear --> Dashboard[Display user dashboard]\nA8 -- Suspicious --> NotifyService\n\nsubgraph Registration Process\nR1[/Collect personal details/]\nR2[Verify identity information]\nR3{Identity confirmed?}\nR4[Create online profile]\nR5[Store credentials securely]\nR6[[Send welcome notification]]\nend\n\nRegStart --> R1\nR1 --> R2\nR2 --> R3\nR3 -- Yes --> R4\nR3 -- No --> EmptyEnd\nR4 --> R5\nR5 --> AuthDB\nR5 --> R6\nR6 --> Dashboard\n\nsubgraph Account Services\nS1{Select banking service}\nS2[View account summary]\nS3[/Retrieve account data/]\nS4[Initiate funds transfer]\nS5[/Enter transfer details/]\nS6{Sufficient balance?}\nS7[Debit source account]\nS8[Credit destination account]\nS9[[Process bill payment]]\nS10[Download account statement]\nS11[/Generate PDF statement/]\nend\n\nDashboard --> S1\nS1 -- View Summary --> S2\nS1 -- Transfer Funds --> S4\nS1 -- Pay Bills --> S9\nS1 -- Download Statement --> S10\n\nS2 --> S3\nS3 --> CoreDB\nCoreDB --> S2\n\nS4 --> S5\nS5 --> S6\nS6 -- Yes --> S7\nS6 -- No --> NotifyService\nS7 --> CoreDB\nS7 --> S8\nS8 --> CoreDB\nS8 --> NotifyService\n\nS9 --> CoreDB\nS9 --> NotifyService\n\nS10 --> S11\nS11 --> CoreDB\n\nsubgraph Security and Monitoring\nM1[Monitor session activity]\nM2{Session timeout?}\nM3[Invalidate session]\nM4[Record transaction log]\nend\n\nDashboard --> M1\nM1 --> M2\nM2 -- Yes --> M3\nM2 -- No --> S1\nM3 --> End\n\nS7 --> M4\nS8 --> M4\nS9 --> M4\nM4 --> AuditDB\n\nNotifyService --> AuditDB\nA6 --> AuthDB\nA7 --> AuditDB\n\nDashboard --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 61,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

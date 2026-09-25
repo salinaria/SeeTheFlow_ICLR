@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+End([End])
+FollowUp([FollowUp])
+Exit([Exit])
+
+EHR[(EHR)]
+LabDB[(LabDB)]
+AlertSystem[[AlertSystem]]
+
+Start --> IntakeForm
+Start --> EHR
+
+IntakeForm[/IntakeForm/]
+VerifyIdentity[VerifyIdentity]
+Consent[/Consent/]
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity -- Confirmed --> Consent
+VerifyIdentity -- Not matched --> AlertSystem
+Consent --> OpenChart
+
+OpenChart[OpenChart]
+OpenChart --> EHR
+
+subgraph Reception_and_Triage
+TriageStart([TriageStart])
+CollectVitals[CollectVitals]
+RecordVitals[/RecordVitals/]
+AssessGestAge[AssessGestAge]
+UpdateHistory[UpdateHistory]
+RiskScreen{RiskScreen}
+FlagHighRisk[FlagHighRisk]
+RoutineTrack[RoutineTrack]
+TriageEnd([TriageEnd])
+
+TriageStart --> CollectVitals
+CollectVitals --> RecordVitals
+RecordVitals --> AssessGestAge
+AssessGestAge --> UpdateHistory
+UpdateHistory --> RiskScreen
+RiskScreen -- Yes --> FlagHighRisk
+RiskScreen -- No --> RoutineTrack
+FlagHighRisk --> TriageEnd
+RoutineTrack --> TriageEnd
+end
+
+OpenChart --> TriageStart
+TriageEnd --> ProviderReview
+
+subgraph Clinical_Assessment
+ProviderReview[ProviderReview]
+DiscussSymptoms[DiscussSymptoms]
+PhysicalExam[PhysicalExam]
+FundalHeight[FundalHeight]
+FetalHeart[FetalHeart]
+OrderLabs{OrderLabs}
+OrderLabTests[OrderLabTests]
+NoLabs[NoLabs]
+UltrasoundCheck{UltrasoundCheck}
+OrderUltrasound[OrderUltrasound]
+NoUltrasound[NoUltrasound]
+AssessResults{AssessResults}
+ManageNormal[ManageNormal]
+ManageAbnormal[[ManageAbnormal]]
+ClinicalEnd([ClinicalEnd])
+
+ProviderReview --> DiscussSymptoms
+DiscussSymptoms --> PhysicalExam
+PhysicalExam --> FundalHeight
+FundalHeight --> FetalHeart
+FetalHeart --> OrderLabs
+OrderLabs -- Yes --> OrderLabTests
+OrderLabs -- No --> NoLabs
+OrderLabTests --> LabDB
+NoLabs --> UltrasoundCheck
+OrderLabTests --> UltrasoundCheck
+UltrasoundCheck -- Yes --> OrderUltrasound
+UltrasoundCheck -- No --> NoUltrasound
+OrderUltrasound --> AssessResults
+NoUltrasound --> AssessResults
+AssessResults -- Normal --> ManageNormal
+AssessResults -- Abnormal --> ManageAbnormal
+ManageNormal --> ClinicalEnd
+ManageAbnormal --> AlertSystem
+ManageAbnormal --> ClinicalEnd
+end
+
+ClinicalEnd --> EducationStart
+
+subgraph Education_and_Planning
+EducationStart([EducationStart])
+NutritionAdvice[NutritionAdvice]
+Supplements[Supplements]
+BirthPlan[BirthPlan]
+WarningSigns[WarningSigns]
+ImmunizationCheck{ImmunizationCheck}
+AdministerVaccine[AdministerVaccine]
+SkipVaccine[SkipVaccine]
+PlanFollowUp[PlanFollowUp]
+EducationEnd([EducationEnd])
+
+EducationStart --> NutritionAdvice
+NutritionAdvice --> Supplements
+Supplements --> BirthPlan
+BirthPlan --> WarningSigns
+WarningSigns --> ImmunizationCheck
+ImmunizationCheck -- No --> AdministerVaccine
+ImmunizationCheck -- Yes --> SkipVaccine
+AdministerVaccine --> PlanFollowUp
+SkipVaccine --> PlanFollowUp
+PlanFollowUp --> EducationEnd
+end
+
+EducationEnd --> FollowUp
+FollowUp -- Appointment confirmed --> End
+FollowUp -- Patient declines scheduling --> Exit
+
+AlertSystem --> ProviderReview
+EHR --> ProviderReview
+LabDB --> AssessResults

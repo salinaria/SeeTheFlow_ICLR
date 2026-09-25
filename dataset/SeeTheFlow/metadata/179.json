@@ -1,0 +1,72 @@
+{
+  "index": 179,
+  "context": "Asking for a discount",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Discount Request])\n    B[Clarify your purchase intention and budget]\n    C[/Collect competitor prices and promotions/]\n    D[(Pricing Data Repository)]\n    E[Set target price]\n    F[Define BATNA]\n    G[[Prepare negotiation script]]\n    H[Approach seller and build rapport]\n    I[Express genuine interest in the product]\n    J{Is the seller authorized to discount?}\n    K[Request discount]\n    L[/Provide price evidence and justification/]\n    M{Counteroffer received?}\n    N[Evaluate offer against target]\n    O{Acceptable margin?}\n    P[Finalize purchase at agreed price]\n    Q[Politely decline and restate target]\n    R[Record savings outcome]\n    S([Successful Close])\n    T([No Deal Exit])\n    U([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> T\n    J -- Yes --> K\n    K --> L\n    L --> M\n    M -- No response --> Q\n    M -- Counteroffer --> N\n    N --> O\n    O -- Yes --> P\n    O -- No --> Q\n    P --> R\n    R --> S\n    Q --> T\n    S --> U\n    T --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Discount Request])\nEnd([End Process])\nAbort([ ])\nCRM[(Customer Records Database)]\n\nStart --> A1\nA1 --> A2\nA2 -- Profile Found --> CRM\nA2 -- Not Found --> A3\nA3 --> Abort\n\nsubgraph Preparation Phase\nA1[Customer expresses interest in a discount]\nA2{Existing customer?}\nA3[Collect basic customer information]\nA4[/Gather pricing and competitor data/]\nA5[Review internal discount policy]\nA6[[Calculate allowable discount range]]\nend\n\nCRM --> A4\nA4 --> A5\nA5 --> A6\n\nsubgraph Negotiation Phase\nB1[Present value before mentioning price reduction]\nB2{Customer insists on discount?}\nB3[Ask for justification and volume commitment]\nB4[/Receive customer counteroffer/]\nB5{Is counteroffer within allowable range?}\nB6[Propose adjusted offer within policy]\nB7[Politely decline and restate value]\nend\n\nA6 --> B1\nB1 --> B2\nB2 -- No --> C1\nB2 -- Yes --> B3\nB3 --> B4\nB4 --> B5\nB5 -- Within Range --> B6\nB5 -- Exceeds Limit --> B7\n\nsubgraph Approval and Closure\nC1[Confirm standard pricing agreement]\nC2{Additional approval required?}\nC3[[Submit discount for manager approval]]\nC4{Manager approved?}\nC5[Finalize discounted agreement]\nC6[Communicate rejection and alternatives]\nC7[/Update agreement in system/]\nend\n\nB6 --> C2\nB7 --> C1\nC1 --> C7\nC2 -- No --> C5\nC2 -- Yes --> C3\nC3 --> C4\nC4 -- Approved --> C5\nC4 -- Rejected --> C6\nC5 --> C7\nC6 --> End\nC7 -- Deal Closed --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B[Clarify purchase intention and target product]\n    C[/Collect price and competitor data/]\n    D[(Pricing database)]\n    E[Define target discount]\n    F{Is discount realistic?}\n    G[Adjust expectations]\n    H[Prepare value justification]\n    I[[Research seller policies]]\n    J[/Document competitor offers/]\n    K[Initiate conversation with seller]\n    L{Is decision maker available?}\n    M[Request meeting with authority]\n    N[Present loyalty and purchase volume]\n    O[State desired discount clearly]\n    P{Seller shows openness?}\n    Q[Handle objections professionally]\n    R[[Apply negotiation tactics]]\n    S{Counteroffer received?}\n    T[Evaluate counteroffer]\n    U{Meets minimum target?}\n    V[Accept revised terms]\n    W[Propose alternative concessions]\n    X{Agreement reached?}\n    Y[/Confirm terms in writing/]\n    Z[(CRM record)]\n    AA[Maintain relationship for future deals]\n    AB([End])\n    AC([ ])\n    AD[Walk away respectfully]\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    F -- Yes --> H\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- No --> M\n    L -- Yes --> N\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> Q\n    P -- Yes --> S\n    Q --> R\n    R --> S\n    S -- Yes --> T\n    S -- No --> W\n    T --> U\n    U -- Yes --> V\n    U -- No --> W\n    W --> X\n    V --> X\n    X -- Yes --> Y\n    X -- No --> AD\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AD --> AC",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Start])\nENDSUCCESS([Discount Granted])\nENDFAIL([Request Closed Without Discount])\nABORT([ ])\nCRM[(Customer Database)]\nPOLICYDB[(Pricing Policy Database)]\n\nSTART --> CUSTTYPE\n\n%% Phase 1: Preparation\nsubgraph Preparation Phase\nCUSTTYPE{Are you an existing customer?}\nGATHERINFO[Collect pricing details and competitor offers]\nREVIEWHISTORY[/Retrieve past purchases/]\nBUDGETCHECK[Check available budget]\nDEFINEGOAL[Define target discount rate]\nALTPLAN[Prepare fallback options]\nCONFIDENCE[[Build negotiation mindset]]\nREADY{Ready to approach seller?}\nENDPREP([Preparation Complete])\n\nCUSTTYPE -- Yes --> REVIEWHISTORY\nCUSTTYPE -- No --> GATHERINFO\nREVIEWHISTORY --> CRM\nCRM --> BUDGETCHECK\nGATHERINFO --> DEFINEGOAL\nDEFINEGOAL --> ALTPLAN\nALTPLAN --> CONFIDENCE\nCONFIDENCE --> READY\nBUDGETCHECK --> READY\nREADY -- Yes --> ENDPREP\nREADY -- No --> ABORT\nend\n\nENDPREP --> INITCONTACT\n\n%% Phase 2: Initiating the Request\nsubgraph Request Phase\nINITCONTACT[Initiate conversation with seller]\nRAPPORT[Establish positive rapport]\nSTATEVALUE[/Express satisfaction and loyalty/]\nASKDISCOUNT[Request a price reduction]\nJUSTIFY[Present logical justification]\nPROVIDEEVIDENCE[/Share competitor pricing or constraints/]\nSELLERREACT{Seller response type?}\nPOSITIVE[Seller shows openness]\nNEGATIVE[Seller declines immediately]\nCOUNTEROFFER[Seller proposes alternative]\nLOGREQUEST[[Log request in system]]\nENDREQUEST([Request Evaluated])\n\nINITCONTACT --> RAPPORT\nRAPPORT --> STATEVALUE\nSTATEVALUE --> ASKDISCOUNT\nASKDISCOUNT --> JUSTIFY\nJUSTIFY --> PROVIDEEVIDENCE\nPROVIDEEVIDENCE --> SELLERREACT\nSELLERREACT -- Open --> POSITIVE\nSELLERREACT -- Decline --> NEGATIVE\nSELLERREACT -- Counter --> COUNTEROFFER\nASKDISCOUNT --> LOGREQUEST\nLOGREQUEST --> CRM\nPOSITIVE --> ENDREQUEST\nNEGATIVE --> ENDREQUEST\nCOUNTEROFFER --> ENDREQUEST\nend\n\nENDREQUEST --> EVALUATE\n\n%% Phase 3: Negotiation and Decision\nsubgraph Negotiation Phase\nEVALUATE{Is discount acceptable?}\nACCEPT[Accept offered discount]\nNEGOTIATE[Propose revised terms]\nCHECKPOLICY[/Verify discount limits/]\nAPPROVAL{Manager approval required?}\nREQUESTAPPROVAL[[Submit approval request]]\nAPPROVED[Approval granted]\nREJECTED[Approval denied]\nFINALIZE[Confirm updated agreement]\nUPDATECRM[/Update CRM records/]\nTHANKYOU[Express appreciation professionally]\nENDNEGOTIATION([Negotiation Complete])\n\nEVALUATE -- Yes --> ACCEPT\nEVALUATE -- No --> NEGOTIATE\nNEGOTIATE --> CHECKPOLICY\nCHECKPOLICY --> POLICYDB\nCHECKPOLICY --> APPROVAL\nAPPROVAL -- Yes --> REQUESTAPPROVAL\nAPPROVAL -- No --> FINALIZE\nREQUESTAPPROVAL --> APPROVED\nREQUESTAPPROVAL --> REJECTED\nAPPROVED --> FINALIZE\nREJECTED --> ENDFAIL\nACCEPT --> FINALIZE\nFINALIZE --> UPDATECRM\nUPDATECRM --> THANKYOU\nTHANKYOU --> ENDNEGOTIATION\nend\n\nEVALUATE --> ENDSUCCESS\nENDNEGOTIATION -- Success --> ENDSUCCESS\nNEGATIVE -- No deal --> ENDFAIL\nABORT --> ENDFAIL",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 47,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Discount Request Process])\nB[Identify the product or service of interest]\nC[/Review listed price and terms/]\nD[Research market alternatives]\nE[(Pricing Database)]\nF[Assess your budget limits]\nG{Is the price within budget?}\nH[Proceed with standard purchase]\nI([ ])\nJ[Clarify reason for requesting a discount]\nK[Prepare supporting justification]\nL[[Calculate Target Discount Range]] \nM[/Document competitor offers/]\nN{Is there competitive leverage?}\nO[Highlight competitor pricing]\nP[Emphasize loyalty or volume potential]\nQ[Estimate seller flexibility]\nR[(Customer History Records)]\nS{Existing relationship found?}\nT[Reference past purchases]\nU[Initiate conversation with seller]\nV[/Present request clearly and confidently/]\nW{Seller open to discussion?}\nX[Address seller concerns professionally]\nY[Offer win win proposal]\nZ{Counteroffer received?}\nAA[Evaluate counteroffer objectively]\nAB{Is counteroffer acceptable?}\nAC[Accept revised terms]\nAD[Politely restate target price]\nAE{Maximum attempts reached?}\nAF[Escalate to supervisor]\nAG[[Recalculate Value Proposition]]\nAH{Supervisor approves discount?}\nAI[Confirm final agreement in writing]\nAJ[/Update internal budget records/]\nAK[(Negotiation Log)]\nAL[Express appreciation regardless of outcome]\nAM[Consider alternative vendor]\nAN{Alternative available?}\nAO[Switch to new supplier]\nAP[Close negotiation respectfully]\nAQ([End Process])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- Yes --> H\nH --> I\nI --> AQ\nG -- No --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> P\nO --> Q\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nS -- No --> U\nT --> U\nU --> V\nV --> W\nW -- Yes --> X\nW -- No --> AM\nX --> Y\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AD\nAA --> AB\nAB -- Acceptable --> AC\nAB -- Too Low --> AD\nAC --> AI\nAD --> AE\nAE -- No --> V\nAE -- Yes --> AF\nAF --> AG\nAG --> AH\nAH -- Approved --> AI\nAH -- Rejected --> AM\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AP\nAP --> AQ\nAM --> AN\nAN -- Yes --> AO\nAN -- No --> AP\nAO --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 51,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Start])\nEnd([End])\nAbort([ ])\nCRM[(Customer Relationship Database)]\nPolicyDB[(Discount Policy Database)]\nApprovalLog[(Approval Log Database)]\nNotifyFinance[/Send update to finance system/]\nArchiveRequest[[Archive discount request]]\n\nStart --> A1\n\n%% Subgraph 1: Preparation Phase\nsubgraph Preparation Phase\nA1[Identify need for discount]\nA2[/Collect pricing details/]\nA3[Clarify customer expectations]\nA4{Is the request justified?}\nA5[Define target discount range]\nA6[/Retrieve customer history/]\nA7[[Analyze purchase patterns]]\nA8{Loyal customer?}\nA9[Estimate potential revenue impact]\nA10[Prepare justification summary]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> Abort\nA4 -- Yes --> A5\nA5 --> A6\nA6 --> CRM\nCRM --> A7\nA7 --> A8\nA8 -- Yes --> A9\nA8 -- No --> A9\nA9 --> A10\n\n%% Subgraph 2: Strategy and Approval\nsubgraph Strategy and Approval\nB1[Select negotiation strategy]\nB2{Within standard policy?}\nB3[/Check discount limits/]\nB4[[Auto approval process]]\nB5[Prepare approval request]\nB6[/Submit request to manager/]\nB7{Manager approves?}\nB8[Revise discount proposal]\nB9[Escalate to senior authority]\nB10{Senior approval granted?}\nB11[Document approved terms]\nend\n\nA10 --> B1\nB1 --> B2\nB2 -- Yes --> B3\nB2 -- No --> B5\nB3 --> PolicyDB\nPolicyDB --> B4\nB4 -- Approved --> B11\nB4 -- Rejected --> B5\nB5 --> B6\nB6 --> B7\nB7 -- No --> B8\nB7 -- Yes --> B11\nB8 --> B9\nB9 --> B10\nB10 -- No --> Abort\nB10 -- Yes --> B11\n\n%% Subgraph 3: Negotiation and Closure\nsubgraph Negotiation and Closure\nC1[Present discount proposal to customer]\nC2{Customer accepts offer?}\nC3[Address objections professionally]\nC4[Adjust offer within limits]\nC5{Further concession possible?}\nC6[Confirm final agreement]\nC7[/Send written confirmation/]\nC8[Update contract terms]\nC9[[Trigger billing adjustment]]\nC10[Request feedback on negotiation experience]\nend\n\nB11 --> ApprovalLog\nApprovalLog --> C1\nC1 --> C2\nC2 -- Yes --> C6\nC2 -- No --> C3\nC3 --> C4\nC4 --> C5\nC5 -- Yes --> C1\nC5 -- No --> Abort\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> NotifyFinance\nNotifyFinance --> C10\nC10 --> ArchiveRequest\nArchiveRequest --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 45,
+        "subgraphs": 6,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

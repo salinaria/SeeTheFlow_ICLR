@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Obtain the `stream` object"/]
+    B --> C["Call the `recv` function with the `stream` object"]
+    C --> D{"Does `message` have content?"}
+    D -->|Yes| E["Proceed to the loop to yield messages"]
+    E --> F[/"Yield the current message to the caller"/]
+    F --> G["Call the `recv` function again"]
+    G --> H{"Is there a new `message`?"}
+    H -->|Yes| E
+    H -->|No| I(["End"])
+    D -->|No| I

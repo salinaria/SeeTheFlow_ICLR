@@ -1,0 +1,133 @@
+flowchart TD
+
+Start([Client seeks mental health support])
+CrisisTrigger{Is there an immediate safety risk?}
+SelfReferral[Client self referral]
+ExternalReferral[Referral from physician or school]
+IntakeForm[/Complete intake form/]
+IntakeDB[(Client Records Database)]
+InsuranceCheck[Verify insurance benefits]
+CoverageDecision{Coverage approved?}
+Waitlist[Place on waitlist]
+AssignTherapist[Assign therapist]
+EmptyNode([ ])
+End([Therapy process concluded])
+AlumniProgram[Offer alumni support program]
+FeedbackForm[/Collect client feedback/]
+OutcomesDB[(Outcomes Database)]
+
+Start --> CrisisTrigger
+CrisisTrigger -- Yes --> EmergencyProtocol
+CrisisTrigger -- No --> SelfReferral
+SelfReferral --> IntakeForm
+ExternalReferral --> IntakeForm
+IntakeForm --> IntakeDB
+IntakeDB --> InsuranceCheck
+InsuranceCheck --> CoverageDecision
+CoverageDecision -- No --> Waitlist
+CoverageDecision -- Yes --> AssignTherapist
+Waitlist --> AssignTherapist
+AssignTherapist --> ScheduleIntake
+AssignTherapist --> EmptyNode
+
+subgraph Assessment Phase
+ScheduleIntake[Schedule intake appointment]
+ConductIntake[Conduct comprehensive intake interview]
+RiskAssessment[Assess risk of harm]
+RiskDecision{High risk identified?}
+EmergencyProtocol[[Activate crisis intervention protocol]]
+DiagnosticEval[Perform diagnostic evaluation]
+DiagnosisDecision{Clear diagnosis established?}
+CaseConceptualization[Develop case conceptualization]
+AssessmentComplete[Assessment complete]
+
+ScheduleIntake --> ConductIntake
+ConductIntake --> RiskAssessment
+RiskAssessment --> RiskDecision
+RiskDecision -- Yes --> EmergencyProtocol
+RiskDecision -- No --> DiagnosticEval
+DiagnosticEval --> DiagnosisDecision
+DiagnosisDecision -- No --> CaseConceptualization
+DiagnosisDecision -- Yes --> CaseConceptualization
+CaseConceptualization --> AssessmentComplete
+end
+
+subgraph Treatment Planning
+SetGoals[Collaboratively define therapy goals]
+TreatmentPlanDoc[/Document treatment plan/]
+ClientConsent[Review plan with client]
+ConsentDecision{Client agrees with plan?}
+AdjustPlan[Revise treatment plan]
+PlanApproved[Plan approved]
+ModalitySelection{Select therapeutic modality}
+SessionSchedule[Schedule recurring sessions]
+
+AssessmentComplete --> SetGoals
+SetGoals --> TreatmentPlanDoc
+TreatmentPlanDoc --> ClientConsent
+ClientConsent --> ConsentDecision
+ConsentDecision -- No --> AdjustPlan
+AdjustPlan --> ClientConsent
+ConsentDecision -- Yes --> PlanApproved
+PlanApproved --> ModalitySelection
+ModalitySelection --> SessionSchedule
+end
+
+subgraph Therapeutic Intervention
+BeginTherapy([Therapy sessions begin])
+CBTSession[Conduct CBT interventions]
+PsychodynamicSession[Explore unconscious patterns]
+MedicationReferral[[Refer for psychiatric evaluation]]
+SkillsTraining[Teach coping skills]
+HomeworkAssign[/Assign between session tasks/]
+CrisisSession[Provide crisis session]
+FamilySession[Facilitate family therapy]
+GroupTherapy[Coordinate group therapy]
+ReviewProgress[Review therapeutic progress]
+PlateauDecision{Is progress stalled?}
+ModifyIntervention[Adjust therapeutic approach]
+
+SessionSchedule --> BeginTherapy
+BeginTherapy --> CBTSession
+BeginTherapy --> PsychodynamicSession
+BeginTherapy --> SkillsTraining
+BeginTherapy --> FamilySession
+BeginTherapy --> GroupTherapy
+BeginTherapy --> MedicationReferral
+CBTSession --> HomeworkAssign
+PsychodynamicSession --> ReviewProgress
+SkillsTraining --> ReviewProgress
+HomeworkAssign --> ReviewProgress
+ReviewProgress --> PlateauDecision
+PlateauDecision -- Yes --> ModifyIntervention
+ModifyIntervention --> BeginTherapy
+PlateauDecision -- No --> ProgressMeasure
+RiskDecision -- Yes --> CrisisSession
+CrisisSession --> ReviewProgress
+end
+
+subgraph Monitoring and Evaluation
+ProgressMeasure[/Administer symptom scales/]
+SymptomScale[Standardized assessment tools]
+DataEntry[/Enter session data/]
+ProgressDecision{Goals achieved?}
+ContinueTherapy[Continue therapy plan]
+PrepareDischarge[Prepare discharge summary]
+RelapsePlan[Develop relapse prevention plan]
+FollowUpSchedule[Schedule follow up check]
+
+ProgressMeasure --> SymptomScale
+SymptomScale --> DataEntry
+DataEntry --> ProgressDecision
+ProgressDecision -- No --> ContinueTherapy
+ContinueTherapy --> BeginTherapy
+ProgressDecision -- Yes --> PrepareDischarge
+PrepareDischarge --> RelapsePlan
+RelapsePlan --> FollowUpSchedule
+FollowUpSchedule --> FeedbackForm
+end
+
+FeedbackForm --> OutcomesDB
+OutcomesDB --> AlumniProgram
+AlumniProgram --> End
+PrepareDischarge --> End

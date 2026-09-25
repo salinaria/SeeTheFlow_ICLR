@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Daily Standup Triggered])
+Calendar[/Calendar Reminder/]
+TeamDB[(Team Roster Database)]
+BoardDB[(Task Board Database)]
+End([Standup Completed])
+EmptyEnd([ ])
+
+Start --> Calendar
+Calendar -->|Notification sent| StartCheck{Team available?}
+StartCheck -- No --> Reschedule[Reschedule meeting]
+Reschedule --> End
+StartCheck -- Yes --> LoadTeam[Retrieve team list]
+LoadTeam --> TeamDB
+TeamDB --> ConfirmQuorum{Quorum met?}
+ConfirmQuorum -- No --> NotifyAbsence[Notify missing members]
+NotifyAbsence --> ProceedPartial[Proceed with available members]
+ConfirmQuorum -- Yes --> ProceedPartial
+
+ProceedPartial --> OpenMeeting
+
+subgraph Preparation Phase
+OpenMeeting([Open virtual or physical room])
+SetTimer[Set 15 minute timebox]
+ReviewBoard[[Load active sprint board]]
+FetchTasks[/Pull current tasks/]
+SyncBoard[Sync board state]
+CheckImpediments{Impediments logged?}
+LogStart[Record attendance]
+end
+
+OpenMeeting --> SetTimer
+SetTimer --> ReviewBoard
+ReviewBoard --> FetchTasks
+FetchTasks --> BoardDB
+BoardDB --> SyncBoard
+SyncBoard --> CheckImpediments
+CheckImpediments -- Yes --> NoteExisting[Highlight existing blockers]
+CheckImpediments -- No --> ContinueFlow[Continue without blockers]
+NoteExisting --> LogStart
+ContinueFlow --> LogStart
+
+subgraph Team Updates
+MemberQueue[Create speaking order]
+MemberUpdate[[Each member shares update]]
+Yesterday[Report yesterday progress]
+Today[Outline today plan]
+Blockers{Any new blockers?}
+CaptureBlocker[/Log new blocker/]
+UpdateBoard[Update task status]
+TimeCheck{Within timebox?}
+end
+
+LogStart --> MemberQueue
+MemberQueue --> MemberUpdate
+MemberUpdate --> Yesterday
+Yesterday --> Today
+Today --> Blockers
+Blockers -- Yes --> CaptureBlocker
+Blockers -- No --> UpdateBoard
+CaptureBlocker --> UpdateBoard
+UpdateBoard --> TimeCheck
+TimeCheck -- Yes --> MemberQueue
+TimeCheck -- No --> Escalate[Park discussion offline]
+
+subgraph Wrap Up
+Summarize[Summarize key points]
+AssignFollowup[[Assign follow up actions]]
+ConfirmNext[Confirm next standup time]
+CloseMeeting([Close meeting])
+end
+
+Escalate --> Summarize
+TimeCheck -->|All members done| Summarize
+Summarize --> AssignFollowup
+AssignFollowup --> ConfirmNext
+ConfirmNext --> CloseMeeting
+CloseMeeting --> End
+End --> EmptyEnd

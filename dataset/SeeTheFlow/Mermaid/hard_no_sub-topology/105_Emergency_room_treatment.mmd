@@ -1,0 +1,102 @@
+flowchart TD
+    Start([Start])
+    AmbulanceArrival[AmbulanceArrival]
+    WalkInArrival[WalkInArrival]
+    TriageNurseAssess[TriageNurseAssess]
+    ImmediateLifeThreat{ImmediateLifeThreat}
+    ActivateResusTeam[[ActivateResusTeam]]
+    MoveToResusBay[MoveToResusBay]
+    RegisterPatient[RegisterPatient]
+    CreateEHR[/CreateEHR/]
+    RecordVitals[/RecordVitals/]
+    HighPriority{HighPriority}
+    AssignESILevel[AssignESILevel]
+    WaitInLobby[WaitInLobby]
+    MonitorWaiting[MonitorWaiting]
+    BedAvailable{BedAvailable}
+    MoveToTreatmentRoom[MoveToTreatmentRoom]
+    PrimarySurvey[PrimarySurvey]
+    AirwayCompromised{AirwayCompromised}
+    SecureAirway[[SecureAirway]]
+    BreathingIssue{BreathingIssue}
+    ProvideOxygen[ProvideOxygen]
+    CirculationIssue{CirculationIssue}
+    EstablishIV[EstablishIV]
+    ControlBleeding[ControlBleeding]
+    CardiacArrest{CardiacArrest}
+    StartCPR[[StartCPR]]
+    ReturnOfSpontaneous{ReturnOfSpontaneous}
+    NotifyFamily[/NotifyFamily/]
+    SecondarySurvey[SecondarySurvey]
+    OrderLabs[/OrderLabs/]
+    OrderImaging[/OrderImaging/]
+    LabResultsDB[(LabResultsDB)]
+    ImagingResultsDB[(ImagingResultsDB)]
+    CriticalResults{CriticalResults}
+    ConsultSpecialist[[ConsultSpecialist]]
+    AdministerMedication[AdministerMedication]
+    ResponseAdequate{ResponseAdequate}
+    PrepareDischarge[PrepareDischarge]
+    ProvideInstructions[/ProvideInstructions/]
+    AdmitHospital[AdmitHospital]
+    TransferICU[TransferICU]
+    EndDischarge([EndDischarge])
+    EndAdmission([EndAdmission])
+    Empty1([Empty1])
+    Empty2([Empty2])
+
+    Start --> AmbulanceArrival
+    Start --> WalkInArrival
+    AmbulanceArrival --> TriageNurseAssess
+    WalkInArrival --> TriageNurseAssess
+    TriageNurseAssess --> ImmediateLifeThreat
+    ImmediateLifeThreat -- Yes --> ActivateResusTeam
+    ActivateResusTeam --> MoveToResusBay
+    MoveToResusBay --> PrimarySurvey
+    ImmediateLifeThreat -- No --> RegisterPatient
+    RegisterPatient --> CreateEHR
+    CreateEHR --> RecordVitals
+    RecordVitals --> HighPriority
+    HighPriority -- Yes --> AssignESILevel
+    HighPriority -- No --> AssignESILevel
+    AssignESILevel --> BedAvailable
+    BedAvailable -- No --> WaitInLobby
+    WaitInLobby --> MonitorWaiting
+    MonitorWaiting --> BedAvailable
+    BedAvailable -- Yes --> MoveToTreatmentRoom
+    MoveToTreatmentRoom --> PrimarySurvey
+    PrimarySurvey --> AirwayCompromised
+    AirwayCompromised -- Yes --> SecureAirway
+    AirwayCompromised -- No --> BreathingIssue
+    SecureAirway --> BreathingIssue
+    BreathingIssue -- Yes --> ProvideOxygen
+    BreathingIssue -- No --> CirculationIssue
+    ProvideOxygen --> CirculationIssue
+    CirculationIssue -- Yes --> EstablishIV
+    CirculationIssue -- No --> CardiacArrest
+    EstablishIV --> ControlBleeding
+    ControlBleeding --> CardiacArrest
+    CardiacArrest -- Yes --> StartCPR
+    CardiacArrest -- No --> SecondarySurvey
+    StartCPR --> ReturnOfSpontaneous
+    ReturnOfSpontaneous -- No --> StartCPR
+    ReturnOfSpontaneous -- Yes --> NotifyFamily
+    NotifyFamily --> SecondarySurvey
+    SecondarySurvey --> OrderLabs
+    SecondarySurvey --> OrderImaging
+    OrderLabs --> LabResultsDB
+    OrderImaging --> ImagingResultsDB
+    LabResultsDB --> CriticalResults
+    ImagingResultsDB --> CriticalResults
+    CriticalResults -- Yes --> ConsultSpecialist
+    CriticalResults -- No --> AdministerMedication
+    ConsultSpecialist --> AdministerMedication
+    AdministerMedication --> ResponseAdequate
+    ResponseAdequate -- Yes --> PrepareDischarge
+    ResponseAdequate -- No --> AdmitHospital
+    PrepareDischarge --> ProvideInstructions
+    ProvideInstructions --> EndDischarge
+    AdmitHospital --> TransferICU
+    TransferICU --> EndAdmission
+    EndDischarge --> Empty1
+    EndAdmission --> Empty2

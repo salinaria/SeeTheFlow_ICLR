@@ -1,0 +1,79 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+Z([Z])
+DB[(DB)]
+X([X])
+
+A --> B
+Z --> X
+
+%% Booking Phase
+subgraph Booking Phase
+B[/B/]
+C[C]
+D[/D/]
+E{E}
+F[F]
+G[[G]]
+H[H]
+
+B --> C
+C --> D
+D --> E
+E -- Yes --> F
+E -- No --> H
+H --> D
+F --> G
+end
+
+F -- Save --> DB
+G -- Confirmation sent --> I
+
+%% Pre-Appointment Preparation
+subgraph Pre-Appointment Preparation
+I[I]
+J[/J/]
+K{K}
+L[L]
+M[M]
+N[[N]]
+
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> N
+M -- Update --> DB
+N --> DB
+end
+
+L --> O
+
+%% Salon Visit and Service
+subgraph Salon Visit and Service
+O([O])
+P[/P/]
+Q{Q}
+R[R]
+S[S]
+T[[T]]
+U[/U/]
+V{V}
+W[W]
+
+O --> P
+P --> Q
+Q -- Yes --> R
+Q -- No --> S
+S --> R
+R --> T
+T --> U
+U --> V
+V -- Approved --> W
+V -- Declined --> U
+W --> Z
+end
+
+W -- Record transaction --> DB

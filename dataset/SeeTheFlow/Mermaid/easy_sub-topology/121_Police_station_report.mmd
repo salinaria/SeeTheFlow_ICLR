@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+RecordsDB[(RecordsDB)]
+EvidenceDB[(EvidenceDB)]
+ProsecutorOffice[(ProsecutorOffice)]
+
+Start --> IntakeForm
+Void --> Start
+
+subgraph Intake and Registration
+    IntakeForm[/IntakeForm/]
+    VerifyIdentity[VerifyIdentity]
+    JurisdictionCheck{JurisdictionCheck}
+    CreateCase[CreateCase]
+    AssignCaseID[AssignCaseID]
+end
+
+subgraph Investigation Process
+    AssignOfficer[AssignOfficer]
+    PlanInvestigation[PlanInvestigation]
+    CollectEvidence[/CollectEvidence/]
+    LogEvidence[LogEvidence]
+    AnalyzeFindings[[AnalyzeFindings]]
+    SuspectIdentified{SuspectIdentified}
+    ArrestDecision{ArrestDecision}
+    ArrestSuspect[ArrestSuspect]
+end
+
+subgraph Review and Reporting
+    CompileReport[CompileReport]
+    SupervisorReview[[SupervisorReview]]
+    ReportApproved{ReportApproved}
+    SubmitProsecutor[/SubmitProsecutor/]
+end
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity --> JurisdictionCheck
+JurisdictionCheck -- Yes --> CreateCase
+JurisdictionCheck -- No --> End
+CreateCase --> AssignCaseID
+AssignCaseID --> RecordsDB
+AssignCaseID --> AssignOfficer
+AssignOfficer --> PlanInvestigation
+PlanInvestigation --> CollectEvidence
+CollectEvidence --> LogEvidence
+LogEvidence --> EvidenceDB
+LogEvidence --> AnalyzeFindings
+AnalyzeFindings --> SuspectIdentified
+SuspectIdentified -- Yes --> ArrestDecision
+SuspectIdentified -- No --> CompileReport
+ArrestDecision -- Yes --> ArrestSuspect
+ArrestDecision -- No --> CompileReport
+ArrestSuspect --> CompileReport
+CompileReport --> SupervisorReview
+SupervisorReview --> ReportApproved
+ReportApproved -- Approved --> SubmitProsecutor
+ReportApproved -- Revisions required --> CompileReport
+SubmitProsecutor --> ProsecutorOffice
+SubmitProsecutor --> End

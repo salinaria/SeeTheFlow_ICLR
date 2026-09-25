@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive([Archive])
+ParticipantsDB[(ParticipantsDB)]
+BudgetDB[(BudgetDB)]
+
+Start --> NeedsAssessment
+Start --> ParticipantsDB
+
+subgraph Planning Phase
+    NeedsAssessment[NeedsAssessment]
+    DefineGoals[DefineGoals]
+    BudgetPlan[BudgetPlan]
+    ApproveBudget{ApproveBudget}
+    ReviseBudget[ReviseBudget]
+    SelectDate[SelectDate]
+    BookVenue[BookVenue]
+end
+
+NeedsAssessment --> DefineGoals
+DefineGoals --> BudgetPlan
+BudgetPlan --> ApproveBudget
+ApproveBudget -- No --> ReviseBudget
+ReviseBudget --> BudgetPlan
+ApproveBudget -- Yes --> SelectDate
+SelectDate --> BookVenue
+BookVenue --> BudgetDB
+
+subgraph Preparation Phase
+    DesignAgenda[DesignAgenda]
+    VendorCoord[[VendorCoord]]
+    SendInvites[/SendInvites/]
+    TrackRSVP[/TrackRSVP/]
+    ConfirmAttendance{ConfirmAttendance}
+    AdjustPlan[AdjustPlan]
+end
+
+BookVenue --> DesignAgenda
+DesignAgenda --> VendorCoord
+VendorCoord --> SendInvites
+SendInvites --> TrackRSVP
+TrackRSVP --> ConfirmAttendance
+ConfirmAttendance -- No --> AdjustPlan
+AdjustPlan --> SendInvites
+ConfirmAttendance -- Yes --> ExecuteEvent
+
+subgraph Execution Phase
+    ExecuteEvent[ExecuteEvent]
+    MonitorEngagement[MonitorEngagement]
+    IssueResolution{IssueResolution}
+    ResolveIssues[ResolveIssues]
+    CollectFeedback[/CollectFeedback/]
+end
+
+ExecuteEvent --> MonitorEngagement
+MonitorEngagement --> IssueResolution
+IssueResolution -- Yes --> ResolveIssues
+ResolveIssues --> MonitorEngagement
+IssueResolution -- No --> CollectFeedback
+CollectFeedback --> ParticipantsDB
+
+CollectFeedback --> EvaluateResults
+EvaluateResults[EvaluateResults]
+EvaluateResults --> End
+End --> Archive

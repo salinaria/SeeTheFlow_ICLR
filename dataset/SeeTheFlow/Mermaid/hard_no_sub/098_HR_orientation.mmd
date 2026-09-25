@@ -1,0 +1,96 @@
+flowchart TD
+Start([Start Orientation Process])
+OfferAccepted{Offer accepted by candidate?}
+CreateEmployeeRecord[Create employee record in HR system]
+EmployeeDB[(Employee Database)]
+SendWelcomeEmail[Send personalized welcome email]
+ProvidePortalAccess[Provide access to onboarding portal]
+PortalCredentials[/Portal credentials and login details/]
+PreBoardForms[Complete pre-boarding forms online]
+FormsComplete{All mandatory forms completed?}
+RemindEmployee[Send reminder for pending forms]
+ScheduleOrientation[Schedule orientation sessions]
+OrientationCalendar[(Orientation Calendar)]
+PrepareWorkspace[Prepare workstation and seating]
+ITSetup[Configure hardware and software]
+EquipmentInventory[(IT Asset Inventory)]
+CreateAccounts[Provision corporate accounts]
+AccountsDB[(Accounts Repository)]
+BackgroundCheck[Initiate background verification]
+BackgroundClear{Background check cleared?}
+EscalateHR[Escalate issue to HR manager]
+ContractSigning[Collect signed employment contract]
+SignedContractDB[(Signed Contracts Archive)]
+PolicyAcknowledgment[Obtain policy acknowledgments]
+PoliciesDB[(Policy Records)]
+EmptyGate([ ])
+DayOneArrival[Employee arrives on first day]
+WelcomeSession[[Conduct welcome session]]
+CompanyOverview[Present company mission and values]
+FacilitiesTour[Provide office facilities tour]
+SecurityBriefing[Deliver security and compliance briefing]
+IssueBadge[Issue access badge]
+BadgeDB[(Access Control System)]
+AssignBuddy[Assign onboarding buddy]
+BuddyNotification[/Notify assigned buddy/]
+TrainingPlan[Create individual training plan]
+TrainingModulesDB[(Training Catalog)]
+MandatoryTraining[Complete mandatory compliance training]
+TrainingComplete{Training requirements satisfied?}
+FeedbackSurvey[/Collect onboarding feedback survey/]
+SurveyDB[(Survey Results Database)]
+ManagerCheckIn[[Manager conducts check-in meeting]]
+ProbationReview[Initiate probation performance review]
+EmploymentConfirmed{Confirm employment after probation?}
+UpdateStatus[Update employee status to confirmed]
+EndProbation([End Orientation Process])
+
+Start --> OfferAccepted
+OfferAccepted -- Yes --> CreateEmployeeRecord
+OfferAccepted -- No --> EndProbation
+CreateEmployeeRecord --> EmployeeDB
+CreateEmployeeRecord --> SendWelcomeEmail
+SendWelcomeEmail --> ProvidePortalAccess
+ProvidePortalAccess --> PortalCredentials
+PortalCredentials --> PreBoardForms
+PreBoardForms --> FormsComplete
+FormsComplete -- No --> RemindEmployee
+RemindEmployee --> PreBoardForms
+FormsComplete -- Yes --> BackgroundCheck
+BackgroundCheck --> BackgroundClear
+BackgroundClear -- No --> EscalateHR
+EscalateHR --> ContractSigning
+BackgroundClear -- Yes --> ContractSigning
+ContractSigning --> SignedContractDB
+ContractSigning --> PolicyAcknowledgment
+PolicyAcknowledgment --> PoliciesDB
+PolicyAcknowledgment --> ScheduleOrientation
+ScheduleOrientation --> OrientationCalendar
+ScheduleOrientation --> PrepareWorkspace
+PrepareWorkspace --> ITSetup
+ITSetup --> EquipmentInventory
+ITSetup --> CreateAccounts
+CreateAccounts --> AccountsDB
+CreateAccounts --> EmptyGate
+EmptyGate --> DayOneArrival
+DayOneArrival --> WelcomeSession
+WelcomeSession --> CompanyOverview
+CompanyOverview --> FacilitiesTour
+FacilitiesTour --> SecurityBriefing
+SecurityBriefing --> IssueBadge
+IssueBadge --> BadgeDB
+IssueBadge --> AssignBuddy
+AssignBuddy --> BuddyNotification
+AssignBuddy --> TrainingPlan
+TrainingPlan --> TrainingModulesDB
+TrainingPlan --> MandatoryTraining
+MandatoryTraining --> TrainingComplete
+TrainingComplete -- No --> MandatoryTraining
+TrainingComplete -- Yes --> ManagerCheckIn
+ManagerCheckIn --> FeedbackSurvey
+FeedbackSurvey --> SurveyDB
+ManagerCheckIn --> ProbationReview
+ProbationReview --> EmploymentConfirmed
+EmploymentConfirmed -- Yes --> UpdateStatus
+EmploymentConfirmed -- No --> EndProbation
+UpdateStatus --> EndProbation

@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+WarrantDB[(WarrantDB)]
+RecordsDB[(RecordsDB)]
+EvidenceDB[(EvidenceDB)]
+
+Tip[/Tip/]
+Dispatch[/Dispatch/]
+
+Start --> Tip
+Tip --> Dispatch
+Dispatch -- Check records --> WarrantDB
+Dispatch -- Query history --> RecordsDB
+
+subgraph Pre-Arrest Assessment
+    A1[A1]
+    A2[A2]
+    A3{A3}
+    A4[A4]
+    A5{A5}
+    A6[A6]
+    A7[A7]
+    A8[[A8]]
+    A9[/A9/]
+end
+
+Dispatch --> A1
+A1 --> A2
+A2 --> A3
+WarrantDB -- Match found --> A3
+A3 -- Yes --> A4
+A3 -- No warrant --> A5
+A4 --> A6
+A5 -- Yes --> A6
+A5 -- No --> End
+A6 --> A8
+A8 --> A7
+A7 --> A9
+
+subgraph Field Engagement
+    B1[B1]
+    B2{B2}
+    B3[B3]
+    B4[B4]
+    B5{B5}
+    B6[B6]
+    B7[B7]
+    B8{B8}
+    B9[[B9]]
+    B10[B10]
+    B11[B11]
+    B12[/B12/]
+end
+
+A9 --> B1
+B1 --> B2
+B2 -- No --> End
+B2 -- Yes --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B10
+B5 -- No --> B6
+B6 --> B8
+B8 -- Yes --> B7
+B8 -- No --> B10
+B7 --> B9
+B9 --> B10
+B10 --> B11
+B11 --> B12
+B12 --> EvidenceDB
+
+subgraph Custody Processing
+    C1[C1]
+    C2[C2]
+    C3[[C3]]
+    C4[C4]
+    C5[/C5/]
+    C6{C6}
+    C7[C7]
+    C8{C8}
+    C9[C9]
+    C10[C10]
+    C11[C11]
+    C12[[C12]]
+end
+
+B11 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+RecordsDB --> C6
+C6 -- Yes --> C11
+C6 -- No --> C7
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C10
+C9 --> C10
+C10 --> C11
+C11 --> C12
+
+subgraph Judicial Outcome
+    D1[D1]
+    D2{D2}
+    D3[D3]
+    D4[D4]
+    D5[D5]
+    D6[D6]
+end
+
+C12 --> D1
+D1 --> D2
+D2 -- Yes --> D3
+D2 -- No --> D6
+D3 --> D4
+D4 --> D5
+D5 --> End
+D6 --> End
+
+End --> Void

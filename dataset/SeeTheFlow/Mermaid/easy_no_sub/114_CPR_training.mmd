@@ -1,0 +1,45 @@
+flowchart TD
+    A([Start CPR Training Session])
+    B[Welcome participants and outline objectives]
+    C[/Collect participant registration forms/]
+    D[(Training Records Database)]
+    E[Assess prior CPR knowledge]
+    F{Is participant certified?}
+    G[Provide full CPR course instruction]
+    H[Offer refresher module]
+    I[[Demonstrate CPR technique on manikin]]
+    J[Hands-on chest compression practice]
+    K{Compression depth adequate?}
+    L[Provide corrective feedback and coaching]
+    M[Introduce AED operation]
+    N[[Simulate emergency scenario]]
+    O{Scenario completed successfully?}
+    P[/Administer written knowledge test/]
+    Q{Pass assessment?}
+    R[Issue CPR certification card]
+    S([End Training Session])
+    T([ ])
+
+    A --> B
+    B --> C
+    C -->|Store data| D
+    D --> E
+    E --> F
+    F -->|No| G
+    F -->|Yes| H
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+    K -->|No| L
+    L -->|Retry practice| J
+    K -->|Yes| M
+    M --> N
+    N --> O
+    O -->|No| L
+    O -->|Yes| P
+    P --> Q
+    Q -->|Pass| R
+    Q -->|Fail| G
+    R --> S
+    S --> T

@@ -1,0 +1,129 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B{B}
+C([C])
+D[/D/]
+E[(E)]
+F([F])
+G([G])
+H([H])
+I([I])
+
+A --> B
+B -- No --> C
+B -- Yes --> D
+C --> I
+D --> E
+E -- Retrieve preferences --> F
+F --> J
+
+%% Planning Phase
+subgraph Planning Phase
+J[J]
+K{K}
+L[L]
+M[M]
+N[/N/]
+O[(O)]
+P{P}
+Q[Q]
+R[[R]]
+S{S}
+T[T]
+U[U]
+end
+
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+P -- Yes --> S
+Q --> S
+S -- No --> R
+S -- Yes --> T
+R --> T
+T --> U
+U --> V
+
+%% Preparation Phase
+subgraph Preparation Phase
+V[V]
+W{W}
+X[X]
+Y[Y]
+Z[Z]
+AA[[AA]]
+AB{AB}
+AC[AC]
+AD[/AD/]
+AE[AE]
+AF{AF}
+AG[AG]
+AH[AH]
+AI[(AI)]
+end
+
+V --> W
+W -- No --> X
+W -- Yes --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- No --> AC
+AB -- Yes --> AD
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- No --> AG
+AF -- Yes --> AH
+AG --> AH
+AH --> AI
+AI --> AJ
+
+%% Event Phase
+subgraph Dinner Event
+AJ([AJ])
+AK[AK]
+AL[/AL/]
+AM{AM}
+AN[AN]
+AO{AO}
+AP[AP]
+AQ[AQ]
+AR{AR}
+AS[AS]
+AT[[AT]]
+AU[AU]
+AV{AV}
+AW[AW]
+AX([AX])
+end
+
+AJ --> AK
+AK --> AL
+AL --> AM
+AM -- Yes --> AN
+AM -- No --> AQ
+AN --> AO
+AO -- Yes --> AP
+AO -- No --> AQ
+AP --> AQ
+AQ --> AR
+AR -- No --> AS
+AR -- Yes --> AT
+AS --> AT
+AT --> AU
+AU --> AV
+AV -- Yes --> AW
+AV -- No --> AT
+AW --> AX
+AX --> G
+G --> H
+H --> I

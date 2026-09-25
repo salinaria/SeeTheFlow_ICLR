@@ -1,0 +1,95 @@
+flowchart TD
+A([A])
+B[/B/]
+C[C]
+D{D}
+E[[E]]
+F[(F)]
+G{G}
+H[/H/]
+I[I]
+J{J}
+K([K])
+L[L]
+M[(M)]
+N[N]
+O{O}
+P[P]
+Q[Q]
+R[R]
+S[[S]]
+T[/T/]
+U{U}
+V[(V)]
+W[W]
+X{X}
+Y[Y]
+Z[Z]
+AA[/AA/]
+AB[[AB]]
+AC[/AC/]
+AD{AD}
+AE[AE]
+AF[AF]
+AG[[AG]]
+AH[/AH/]
+AI{AI}
+AJ[AJ]
+AK[(AK)]
+AL{AL}
+AM[AM]
+AN([AN])
+AO([AO])
+AP([AP])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> K
+E --> F
+F --> G
+G -- Yes --> H
+G -- No --> L
+H --> I
+I --> J
+J -- Valid --> L
+J -- Invalid --> K
+K --> AO
+AO --> AP
+L --> M
+M --> N
+N --> O
+O -- Transfer --> P
+O -- Bill Payment --> Q
+O -- Settings --> R
+P --> S
+S --> T
+T --> U
+U -- Yes --> W
+U -- No --> AA
+W --> X
+X -- Confirm --> Y
+X -- Cancel --> L
+Y --> V
+V --> Z
+Z --> AA
+AA --> AM
+Q --> AB
+AB --> AC
+AC --> AD
+AD -- Valid --> AE
+AD -- Invalid --> AA
+AE --> AF
+AF --> V
+R --> AG
+AG --> AH
+AH --> AI
+AI -- Valid --> AJ
+AI -- Invalid --> R
+AJ --> AK
+AK --> AM
+AM --> AL
+AL -- Timeout --> AN
+AL -- Active --> O
+AN --> AP

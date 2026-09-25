@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([Purchase Complete])
+Abort([ ])
+InventoryDB[(Store Inventory Database)]
+BudgetDB[(Budget Records)]
+
+Start --> NeedIdentify
+NeedIdentify[Identify required school supplies based on list]
+
+NeedIdentify --> CheckHome
+CheckHome{Supplies already available at home?}
+CheckHome -- Yes --> UpdateList
+CheckHome -- No --> CreateList
+
+UpdateList[Update list by removing existing items]
+UpdateList --> CreateList
+
+CreateList[Create final shopping list]
+CreateList --> BudgetReview
+
+subgraph Planning Phase
+BudgetReview{Is there a defined budget?}
+BudgetReview -- No --> SetBudget
+BudgetReview -- Yes --> CompareBudget
+
+SetBudget[Set spending limit]
+SetBudget --> CompareBudget
+
+CompareBudget{Estimated cost within budget?}
+CompareBudget -- No --> AdjustList
+CompareBudget -- Yes --> ChooseStore
+
+AdjustList[Adjust quantities or brands]
+AdjustList --> CompareBudget
+end
+
+ChooseStore[Select preferred store or online platform]
+ChooseStore --> CheckAvailability
+
+subgraph Store Selection and Availability
+CheckAvailability[/Check item availability/]
+CheckAvailability --> InventoryDB
+InventoryDB --> AvailabilityDecision{All items in stock?}
+
+AvailabilityDecision -- No --> AlternativeStore
+AvailabilityDecision -- Yes --> PrepareCart
+
+AlternativeStore[Search alternative store]
+AlternativeStore --> CheckAvailability
+end
+
+subgraph Purchasing Process
+PrepareCart[Add items to cart]
+PrepareCart --> ReviewCart
+
+ReviewCart{Review cart for accuracy}
+ReviewCart -- Changes needed --> ModifyCart
+ReviewCart -- Confirm --> PaymentMethod
+
+ModifyCart[Modify cart items]
+ModifyCart --> ReviewCart
+
+PaymentMethod[/Enter payment details/]
+PaymentMethod --> ProcessPayment[[Process transaction]]
+
+ProcessPayment -- Approved --> Receipt
+ProcessPayment -- Declined --> PaymentRetry
+
+PaymentRetry[Retry or change payment method]
+PaymentRetry --> PaymentMethod
+
+Receipt[/Receive digital or printed receipt/]
+Receipt --> BudgetUpdate
+end
+
+BudgetUpdate[Update expense records]
+BudgetUpdate --> BudgetDB
+BudgetDB --> End
+
+AvailabilityDecision -- Cancel purchase --> Abort
+CompareBudget -- Cannot adjust --> Abort
+Abort --> End

@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept `name` as input"/]
+    B --> C["Initialize loop over `self._framespec`"]
+    C --> D{"Check if `s.name` matches `name`"}
+    D --> |"Yes"| E[/"Return matching spec `s`"/]
+    E --> F(["End"])
+    D --> |"No"| G["Continue to next spec"]
+    G --> C
+    C --> H{"Loop completed"}
+    H --> |"Yes"| I["Raise ValueError with message 'Unknown spec: ' + `name`"]
+    I --> J(["End"])
+    H --> |"No"| C

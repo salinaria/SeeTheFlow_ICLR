@@ -1,0 +1,95 @@
+flowchart TD
+A([Start Appointment Process])
+B[/Patient requests appointment/]
+C[Open scheduling interface]
+D{Existing patient?}
+E[/Collect new patient details/]
+F[Verify patient identity]
+G[(Patient Database)]
+H[Create patient record]
+I[Update contact information]
+J{Preferred contact method?}
+K[Send email confirmation]
+L[Send SMS confirmation]
+M[Log communication activity]
+N[[Check Doctor Availability]] 
+O[(Doctor Schedule Database)]
+P{Doctor available on requested date?}
+Q[Offer alternative dates]
+R{Patient accepts alternative?}
+S[Select confirmed time slot]
+T[[Reserve Time Slot]]
+U[(Appointment Database)]
+V[Generate appointment ID]
+W[/Provide appointment details to patient/]
+X{Insurance information provided?}
+Y[Validate insurance coverage]
+Z[(Insurance Provider System)]
+AA{Coverage valid?}
+AB[Request payment method]
+AC[Collect co-payment]
+AD[(Billing System)]
+AE[Issue payment receipt]
+AF[Send reminder 24 hours before visit]
+AG{Patient confirms attendance?}
+AH[Mark appointment as confirmed]
+AI[Flag as tentative]
+AJ{Cancellation request received?}
+AK[Process cancellation]
+AL[Release reserved slot]
+AM[Notify waiting list patients]
+AN[(Waiting List Database)]
+AO([Appointment Completed])
+AP([Process Terminated])
+AQ([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> F
+D -- No --> E
+E --> H
+H --> G
+F --> G
+G --> I
+I --> J
+J -- Email --> K
+J -- SMS --> L
+K --> M
+L --> M
+M --> N
+N --> O
+O --> P
+P -- Yes --> S
+P -- No --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> AP
+S --> T
+T --> U
+U --> V
+V --> W
+W --> X
+X -- Yes --> Y
+X -- No --> AB
+Y --> Z
+Z --> AA
+AA -- Valid --> AC
+AA -- Invalid --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- Confirmed --> AH
+AG -- No Response --> AI
+AH --> AJ
+AI --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AO
+AK --> AL
+AL --> AM
+AM --> AN
+AN --> AQ
+AQ --> AP
+AO --> AP

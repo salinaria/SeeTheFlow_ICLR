@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive list `l` and desired `size`"/]
+    B --> C["Calculate the difference between `size` and current length of `l`"]
+    C --> D{"Is the length of `l` less than `size`?"}
+    D -->|"Yes"| E["Loop to extend `l` by appending `False`"]
+    E --> F[/"Return the modified list `l`"/]
+    D -->|"No"| G{"Is the length of `l` greater than `size`?"}
+    G -->|"Yes"| H["Loop to crop `l` by popping elements"]
+    H --> F
+    G -->|"No"| F
+    F --> I(["End"])

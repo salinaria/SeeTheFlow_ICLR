@@ -1,0 +1,62 @@
+flowchart TD
+
+    Start([CPR Training Initiated])
+    End([Training Completed])
+    ExitEmpty([ ])
+    Records[(Training Records Database)]
+
+    Start --> PreCheck
+
+    subgraph Preparation Phase
+        PreCheck[Verify participant registration and prerequisites]
+        Materials[/Provide manuals and training materials/]
+        Schedule[Session Scheduling]
+        TrainerAssign[Assign certified instructor]
+        PreCheck -- Approved --> Materials
+        PreCheck -- Missing info --> ExitEmpty
+        Materials --> Schedule
+        Schedule --> TrainerAssign
+    end
+
+    TrainerAssign --> TheoryIntro
+
+    subgraph Theory and Demonstration
+        TheoryIntro[Explain principles of cardiopulmonary resuscitation]
+        ChainSurvival[Chain of Survival Overview]
+        DemoCPR[Demonstrate chest compressions and ventilation]
+        AEDIntro[/Introduce AED device usage/]
+        TheoryIntro --> ChainSurvival
+        ChainSurvival --> DemoCPR
+        DemoCPR -- Includes AED --> AEDIntro
+    end
+
+    AEDIntro --> PracticeStart
+
+    subgraph Practical Skills Development
+        PracticeStart[Hands-on CPR practice on manikins]
+        SkillModule[[Skill Assessment Module]]
+        CompressionCheck{Are compressions correct?}
+        Feedback[Provide corrective feedback and coaching]
+        PracticeStart --> SkillModule
+        SkillModule --> CompressionCheck
+        CompressionCheck -- No --> Feedback
+        Feedback --> PracticeStart
+        CompressionCheck -- Yes --> ScenarioDrill
+        ScenarioDrill[Simulated emergency scenario drill]
+    end
+
+    ScenarioDrill --> WrittenTest
+
+    subgraph Evaluation and Certification
+        WrittenTest[/Conduct written knowledge test/]
+        PracticalExam[Final practical skills evaluation]
+        PassDecision{Did participant meet standards?}
+        IssueCert[Issue CPR certification card]
+        WrittenTest --> PracticalExam
+        PracticalExam --> PassDecision
+        PassDecision -- Pass --> IssueCert
+        PassDecision -- Fail --> PracticeStart
+    end
+
+    IssueCert --> Records
+    Records --> End

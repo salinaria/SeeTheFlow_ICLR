@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start]) 
+Transition([Transition]) 
+End([End])
+DetergentDB[(DetergentDB)]
+
+Start --> Transition
+Transition --> SortDecision
+
+subgraph Preparation Phase
+    SortDecision{SortDecision}
+    SortClothes[SortClothes]
+    CheckLabels[CheckLabels]
+    EmptyPockets[EmptyPockets]
+    Pretreat[Pretreat]
+end
+
+subgraph Washing Cycle
+    LoadMachine[LoadMachine]
+    AddDetergent[/AddDetergent/]
+    SelectProgram{SelectProgram}
+    ChooseTemp[ChooseTemp]
+    ChooseCycle[ChooseCycle]
+    StartMachine[[StartMachine]]
+    WaitCycle[WaitCycle]
+end
+
+subgraph Drying and Finishing
+    UnloadWasher[UnloadWasher]
+    DryDecision{DryDecision}
+    LoadDryer[LoadDryer]
+    AirDry[AirDry]
+    StartDryer[[StartDryer]]
+    FoldClothes[FoldClothes]
+    StoreClothes[StoreClothes]
+end
+
+SortDecision -- No --> SortClothes
+SortDecision -- Yes --> CheckLabels
+SortClothes --> CheckLabels
+CheckLabels --> EmptyPockets
+EmptyPockets --> Pretreat
+Pretreat --> LoadMachine
+
+LoadMachine --> AddDetergent
+AddDetergent --> SelectProgram
+SelectProgram -- Yes --> ChooseTemp
+SelectProgram -- No --> ChooseCycle
+ChooseTemp --> StartMachine
+ChooseCycle --> StartMachine
+StartMachine -- Cycle running --> WaitCycle
+WaitCycle --> UnloadWasher
+
+UnloadWasher --> DryDecision
+DryDecision -- Yes --> LoadDryer
+DryDecision -- No --> AirDry
+LoadDryer --> StartDryer
+StartDryer -- Dry complete --> FoldClothes
+AirDry -- Fully dry --> FoldClothes
+FoldClothes --> StoreClothes
+StoreClothes --> End
+
+AddDetergent -- Refill if low --> DetergentDB
+DetergentDB -- Supplies available --> AddDetergent

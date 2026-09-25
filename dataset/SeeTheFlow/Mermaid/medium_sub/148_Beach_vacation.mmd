@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([Start Beach Vacation Planning])
+Inspiration[/Gather inspiration from blogs and friends/]
+BudgetDB[(Travel Budget Database)]
+End([Vacation Completed])
+EmptyEnd([ ])
+
+Start --> Inspiration
+Inspiration -- Ideas collected --> BudgetDB
+
+subgraph Planning Phase
+    A1[Define travel dates and duration]
+    A2{Is destination local or international?}
+    A3[Research beach destinations]
+    A4[/Compare flight and hotel prices/]
+    A5[[Consult travel agent]]
+    A6[Create preliminary itinerary]
+    A7{Within allocated budget?}
+    A8[Adjust destination or dates]
+    A9[Confirm travel destination]
+end
+
+subgraph Booking and Preparation
+    B1[Book flights]
+    B2[Reserve beachfront hotel]
+    B3[/Receive booking confirmations/]
+    B4[(Reservation Records)]
+    B5[Purchase travel insurance]
+    B6{Passport valid?}
+    B7[Renew passport]
+    B8[Arrange local transportation]
+    B9[Pack beach essentials]
+    B10[[Arrange pet care or house sitting]]
+end
+
+subgraph Travel and Stay
+    C1[Travel to destination]
+    C2[/Check in at hotel reception/]
+    C3{Weather suitable for beach?}
+    C4[Relax on the beach]
+    C5[Participate in water sports]
+    C6[[Explore local attractions]]
+    C7[Document memories with photos]
+    C8[Prepare for return travel]
+end
+
+A1 --> A2
+A2 -- Local --> A3
+A2 -- International --> A5
+A3 --> A4
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A3
+A7 -- Yes --> A9
+A9 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B2 --> B5
+B5 --> B6
+B6 -- No --> B7
+B7 --> B8
+B6 -- Yes --> B8
+B8 --> B9
+B9 --> B10
+B10 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C6
+C4 --> C5
+C5 --> C7
+C6 --> C7
+C7 --> C8
+C8 --> End
+End --> EmptyEnd

@@ -1,0 +1,90 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Patient arrives at dental clinic])
+End([Cleaning visit completed])
+FollowUp([ ])
+PatientDB[(Patient Records Database)]
+InsuranceDB[(Insurance Database)]
+
+Start --> CheckIn
+
+subgraph Administrative Phase
+    CheckIn[Confirm patient identity and appointment]
+    UpdateInfo[/Collect and verify contact information/]
+    VerifyInsurance{Insurance valid?}
+    CoPay[/Collect co-payment/]
+    Consent[Obtain signed treatment consent]
+    RecordUpdate[Update patient chart]
+end
+
+CheckIn --> UpdateInfo
+UpdateInfo --> VerifyInsurance
+VerifyInsurance -- Yes --> CoPay
+VerifyInsurance -- No --> RecordUpdate
+CoPay --> Consent
+Consent --> RecordUpdate
+RecordUpdate --> PatientDB
+VerifyInsurance -- Check policy --> InsuranceDB
+
+subgraph Clinical Assessment
+    SeatPatient[Escort patient to operatory]
+    Vitals[/Record blood pressure and medical alerts/]
+    ReviewHistory[Review medical history with patient]
+    Exam[[Comprehensive oral examination]]
+    XrayDecision{Are new radiographs required?}
+    TakeXray[/Capture dental radiographs/]
+    Diagnose[Document findings in chart]
+end
+
+PatientDB --> SeatPatient
+RecordUpdate --> SeatPatient
+SeatPatient --> Vitals
+Vitals --> ReviewHistory
+ReviewHistory --> Exam
+Exam --> XrayDecision
+XrayDecision -- Yes --> TakeXray
+XrayDecision -- No --> Diagnose
+TakeXray --> Diagnose
+Diagnose --> PatientDB
+
+subgraph Cleaning Procedure
+    PreRinse[Ask patient to rinse with antimicrobial solution]
+    Scale[Remove plaque and tartar deposits]
+    Ultrasonic[[Ultrasonic scaling subroutine]]
+    HandScale[Hand scaling for fine debridement]
+    Polish[Polish teeth with prophy paste]
+    Floss[Floss interproximal surfaces]
+    FluorideDecision{Is fluoride indicated?}
+    ApplyFluoride[/Apply topical fluoride treatment/]
+    PostRinse[Provide final rinse]
+end
+
+Diagnose --> PreRinse
+PreRinse --> Scale
+Scale --> Ultrasonic
+Ultrasonic --> HandScale
+HandScale --> Polish
+Polish --> Floss
+Floss --> FluorideDecision
+FluorideDecision -- Yes --> ApplyFluoride
+FluorideDecision -- No --> PostRinse
+ApplyFluoride --> PostRinse
+
+subgraph Post Treatment and Education
+    HomeCare[Explain personalized oral hygiene instructions]
+    ProductRecommend[/Recommend dental care products/]
+    NextVisit{Schedule next hygiene visit?}
+    Schedule[/Book next appointment/]
+    Billing[Process remaining balance]
+end
+
+PostRinse --> HomeCare
+HomeCare --> ProductRecommend
+ProductRecommend --> NextVisit
+NextVisit -- Yes --> Schedule
+NextVisit -- Later --> Billing
+Schedule --> Billing
+Billing --> PatientDB
+Billing --> FollowUp
+FollowUp --> End

@@ -1,0 +1,99 @@
+flowchart TD
+START([Managing database lifecycle])
+PLAN[Initiate database management plan]
+DEFINE_REQ[Gather functional and nonfunctional requirements]
+IDENTIFY_STAKE[Identify key stakeholders]
+DATA_MODEL[Design conceptual data model]
+ERD[/Create ER diagram/]
+REVIEW_MODEL[Conduct data model review session]
+MODEL_OK{Is the data model approved?}
+REVISE_MODEL[Refine entities and relationships]
+SELECT_DB[Select database technology]
+DB_TYPE{Relational or NoSQL?}
+PROVISION[Provision infrastructure resources]
+CONFIG_ENV[Configure server environment]
+INSTALL_DB[Install database engine]
+CONFIG_SEC[Apply baseline security configuration]
+CREATE_SCHEMA[Create logical schema objects]
+DB_INSTANCE[(Production Database)]
+SETUP_USERS[Set up user accounts]
+DEFINE_ROLES[Define roles and privileges]
+MIGRATE_PLAN[Develop data migration strategy]
+DATA_SOURCES[/Identify data sources/]
+EXTRACT[Extract legacy data]
+TRANSFORM[Transform and normalize datasets]
+LOAD[Load data into database]
+DATA_VALID{Is loaded data valid?}
+CLEANSE[Cleanse inconsistent records]
+BACKUP_PLAN[Define backup and recovery policy]
+SCHEDULE_BACKUP[Schedule automated backups]
+BACKUP_STORAGE[(Backup Repository)]
+TEST_BACKUP[Perform backup restoration test]
+BACKUP_OK{Did backup test succeed?}
+FIX_BACKUP[Resolve backup configuration issues]
+MONITOR[Continuously monitor database health]
+PERF_METRICS[/Collect performance metrics/]
+PERF_ISSUE{Performance degradation detected?}
+TUNE_QUERY[Optimize slow queries]
+ADD_INDEX[Create or adjust indexes]
+SCALE[[Scale infrastructure resources]] 
+AUDIT_LOG[/Review audit logs/]
+SECURITY_REVIEW{Security risks identified?}
+PATCH_DB[Apply patches and security updates]
+INCIDENT{Is there a critical incident?}
+RESTORE[[Execute disaster recovery procedure]]
+REPORTING[Generate operational reports]
+END([Database management complete])
+EMPTY1([ ])
+
+START --> PLAN
+PLAN --> DEFINE_REQ
+DEFINE_REQ --> IDENTIFY_STAKE
+IDENTIFY_STAKE --> DATA_MODEL
+DATA_MODEL --> ERD
+ERD --> REVIEW_MODEL
+REVIEW_MODEL --> MODEL_OK
+MODEL_OK -- No --> REVISE_MODEL
+REVISE_MODEL --> DATA_MODEL
+MODEL_OK -- Yes --> SELECT_DB
+SELECT_DB --> DB_TYPE
+DB_TYPE -- Relational --> PROVISION
+DB_TYPE -- NoSQL --> PROVISION
+PROVISION --> CONFIG_ENV
+CONFIG_ENV --> INSTALL_DB
+INSTALL_DB --> CONFIG_SEC
+CONFIG_SEC --> CREATE_SCHEMA
+CREATE_SCHEMA --> DB_INSTANCE
+DB_INSTANCE --> SETUP_USERS
+SETUP_USERS --> DEFINE_ROLES
+DEFINE_ROLES --> MIGRATE_PLAN
+MIGRATE_PLAN --> DATA_SOURCES
+DATA_SOURCES --> EXTRACT
+EXTRACT --> TRANSFORM
+TRANSFORM --> LOAD
+LOAD --> DATA_VALID
+DATA_VALID -- No --> CLEANSE
+CLEANSE --> TRANSFORM
+DATA_VALID -- Yes --> BACKUP_PLAN
+BACKUP_PLAN --> SCHEDULE_BACKUP
+SCHEDULE_BACKUP --> BACKUP_STORAGE
+BACKUP_STORAGE --> TEST_BACKUP
+TEST_BACKUP --> BACKUP_OK
+BACKUP_OK -- No --> FIX_BACKUP
+FIX_BACKUP --> SCHEDULE_BACKUP
+BACKUP_OK -- Yes --> MONITOR
+MONITOR --> PERF_METRICS
+PERF_METRICS --> PERF_ISSUE
+PERF_ISSUE -- Yes --> TUNE_QUERY
+TUNE_QUERY --> ADD_INDEX
+ADD_INDEX --> PERF_METRICS
+PERF_ISSUE -- No --> AUDIT_LOG
+AUDIT_LOG --> SECURITY_REVIEW
+SECURITY_REVIEW -- Yes --> PATCH_DB
+PATCH_DB --> MONITOR
+SECURITY_REVIEW -- No --> INCIDENT
+INCIDENT -- Yes --> RESTORE
+RESTORE --> DB_INSTANCE
+INCIDENT -- No --> REPORTING
+REPORTING --> EMPTY1
+EMPTY1 --> END

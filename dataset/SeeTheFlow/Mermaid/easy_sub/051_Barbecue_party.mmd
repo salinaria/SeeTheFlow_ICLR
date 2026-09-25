@@ -1,0 +1,61 @@
+flowchart TD
+
+Start([Barbecue Party Initiated])
+End([Guests Depart and Event Closed])
+Transition([ ])
+WeatherDB[(Weather Forecast Database)]
+GuestListDB[(Guest List Database)]
+
+Start --> Transition
+Transition --> CheckDate{Is the date confirmed?}
+CheckDate -- No --> SelectDate[Coordinate suitable date with key guests]
+SelectDate --> CheckDate
+CheckDate -- Yes --> ReviewWeather[/Check weather forecast/]
+ReviewWeather --> WeatherDB
+WeatherDB --> WeatherOK{Favorable weather?}
+WeatherOK -- No --> ActivateBackupPlan[[Activate indoor backup plan]]
+WeatherOK -- Yes --> PlanMenu[Design barbecue menu]
+
+subgraph Planning and Preparation
+    PlanMenu --> DietaryCheck{Dietary restrictions identified?}
+    DietaryCheck -- Yes --> AdjustMenu[Update menu for restrictions]
+    DietaryCheck -- No --> FinalizeMenu[Finalize food and drink list]
+    AdjustMenu --> FinalizeMenu
+    FinalizeMenu --> CreateShoppingList[/Prepare shopping list/]
+    CreateShoppingList --> PurchaseSupplies[Buy food, drinks, and charcoal]
+    PurchaseSupplies --> StoreItems[Store perishables safely]
+end
+
+subgraph Setup and Cooking
+    SetupGrill[Set up grill and fuel]
+    PrepFood[Marinate meat and prep sides]
+    LightGrill[[Ignite grill safely]]
+    CookFood[Grill food to proper temperature]
+    TempCheck{Food cooked safely?}
+    SetupGrill --> PrepFood
+    PrepFood --> LightGrill
+    LightGrill --> CookFood
+    CookFood --> TempCheck
+    TempCheck -- No --> CookFood
+end
+
+subgraph Guest Experience
+    WelcomeGuests[Welcome guests warmly]
+    ServeFood[/Serve food and beverages/]
+    MonitorSupplies{Supplies sufficient?}
+    RefillStation[Refill food and drink stations]
+    FacilitateActivities[Organize games and music]
+    WelcomeGuests --> ServeFood
+    ServeFood --> MonitorSupplies
+    MonitorSupplies -- Low --> RefillStation
+    RefillStation --> ServeFood
+    MonitorSupplies -- Adequate --> FacilitateActivities
+end
+
+ActivateBackupPlan --> SetupGrill
+StoreItems --> SetupGrill
+TempCheck -- Yes --> WelcomeGuests
+FacilitateActivities --> Cleanup[Clean grill and dispose of waste]
+Cleanup --> CollectFeedback[/Collect guest feedback/]
+CollectFeedback --> GuestListDB
+GuestListDB --> End

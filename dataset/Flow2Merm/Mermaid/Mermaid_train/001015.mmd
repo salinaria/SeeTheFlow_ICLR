@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept number x as input"/]
+    B --> C["Initialize 'terms' list, 'temp' variable, 'n' counter"]
+    C --> D{"temp > 0 ?"}
+    D -->|"Yes"| E["Append 'temp' % 10 to 'terms', 'temp' = 'temp' / 10, 'n'++"]
+    E --> D
+    D -->|"No"| F["Reverse 'terms' list"]
+    F --> G["Initialize 'next_term' to 0, 'i' to 'n'"]
+    G --> H{"next_term < x ?"}
+    H -->|"Yes"| I["Reset 'next_term' to 0"]
+    I --> J{"j = 1 to n ?"}
+    J -->|"Yes"| K["Add ('i' - 'j')th term to 'next_term'"]
+    K --> L{"j < n ?"}
+    L -->|"Yes"| M["Increment 'j'"]
+    M --> J
+    L -->|"No"| N["Append 'next_term' to 'terms', Increment 'i'"]
+    N --> H
+    H -->|"No"| O{"next_term == x ?"}
+    O -->|"Yes"| P[/"Output True"/]
+    O -->|"No"| Q[/"Output False"/]
+    P --> R(["End"])
+    Q --> R

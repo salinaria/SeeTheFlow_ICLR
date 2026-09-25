@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start Play Session])
+PetProfile[(Pet Profile Database)]
+End([End Play Session])
+Transition([ ])
+
+Start --> CheckTime
+CheckTime{Is this a good time to play?}
+CheckTime -- No --> End
+CheckTime -- Yes --> SelectToy
+
+SelectToy[/Choose toy or activity/]
+SelectToy --> PetProfile
+PetProfile --> PrepareArea
+
+subgraph Preparation Phase
+    PrepareArea[Prepare safe play area]
+    RemoveHazards[Remove dangerous objects]
+    EnergyCheck{Pet energy level sufficient?}
+    QuickCare[[Provide water or short rest]]
+end
+
+PrepareArea --> RemoveHazards
+RemoveHazards --> EnergyCheck
+EnergyCheck -- Low energy --> QuickCare
+QuickCare --> Transition
+EnergyCheck -- Ready --> Transition
+
+Transition --> subgraphEngage
+
+subgraphEngage[Engagement Phase]
+    InvitePlay[Invite pet with enthusiastic cues]
+    ObserveResponse{Does the pet respond positively?}
+    AdjustApproach[Change toy or tone]
+    StartGame[[Initiate selected game routine]]
+    MonitorBehavior[Monitor body language continuously]
+end
+
+Transition --> InvitePlay
+InvitePlay --> ObserveResponse
+ObserveResponse -- No --> AdjustApproach
+AdjustApproach --> InvitePlay
+ObserveResponse -- Yes --> StartGame
+StartGame --> MonitorBehavior
+
+MonitorBehavior --> OverstimulatedCheck
+OverstimulatedCheck{Signs of stress or fatigue?}
+
+OverstimulatedCheck -- Yes --> CalmDown
+OverstimulatedCheck -- No --> ContinueGame
+
+subgraph Play Management
+    ContinueGame[Continue interactive play]
+    RewardPet[/Give praise or treats/]
+    CalmDown[Pause and calm the pet]
+    HydrationBreak[[Offer water break]]
+end
+
+ContinueGame --> RewardPet
+RewardPet --> MonitorBehavior
+CalmDown --> HydrationBreak
+HydrationBreak --> EndDecision
+
+EndDecision{End session now?}
+EndDecision -- Resume --> ContinueGame
+EndDecision -- Finish --> CoolDown
+
+CoolDown[Gradually reduce activity]
+CoolDown --> StoreToys
+StoreToys[Clean and store toys properly]
+StoreToys --> UpdateLog
+UpdateLog[/Record session notes/]
+UpdateLog --> PetProfile
+PetProfile --> End

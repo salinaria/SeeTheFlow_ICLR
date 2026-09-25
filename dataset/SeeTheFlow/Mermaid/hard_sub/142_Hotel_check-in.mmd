@@ -1,0 +1,111 @@
+flowchart TD
+
+Start([Guest arrives at hotel])
+End([Check-in completed])
+Abort([ ])
+AuditLog[(Audit Log Database)]
+PMS[(Property Management System)]
+PaymentGateway[(Payment Gateway)]
+KeySystem[(Key Card System)]
+
+Start --> A1
+A10 --> AuditLog
+C9 --> End
+C10 --> Abort
+
+subgraph Pre_Arrival_and_Reservation_Validation
+A1[Welcome guest at reception desk]
+A2[/Request guest name and ID/]
+A3[Search reservation in system]
+A4{Reservation found?}
+A5[Create walk-in booking]
+A6[Retrieve reservation details]
+A7{Room available and clean?}
+A8[Assign available room]
+A9[[Call housekeeping for priority cleaning]]
+A10[Update room status in PMS]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 --> A7
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A9
+A9 --> A8
+A8 --> A10
+end
+
+subgraph Guest_Verification_and_Details
+B1[/Scan guest identification document/]
+B2[Verify identity with reservation]
+B3{Identity match?}
+B4[Request additional verification]
+B5[Capture guest contact details]
+B6[Confirm length of stay]
+B7{Changes to booking?}
+B8[Modify reservation details]
+B9[Recalculate rate and taxes]
+B10[Present updated summary to guest]
+
+A10 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B3 -- Yes --> B5
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B10
+B8 --> B9
+B9 --> B10
+end
+
+subgraph Payment_and_Authorization
+C1[/Request payment method/]
+C2{Credit card provided?}
+C3[Process card authorization]
+C4[[Send transaction to payment gateway]]
+C5{Authorization approved?}
+C6[Request alternative payment]
+C7[Accept cash or other method]
+C8[Generate registration card]
+C9[Issue room key cards]
+C10[Escalate to supervisor]
+
+B10 --> C1
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C7
+C3 --> C4
+C4 --> PaymentGateway
+PaymentGateway --> C5
+C5 -- Approved --> C8
+C5 -- Declined --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C6 -- Unable to pay --> C10
+end
+
+C9 --> KeySystem
+KeySystem --> D1
+D1[Activate key cards]
+D2[/Provide Wi-Fi and hotel information/]
+D3[Explain breakfast and amenities]
+D4[Offer luggage assistance]
+D5{Guest needs assistance?}
+D6[Notify bell staff]
+D7[Wish guest a pleasant stay]
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- Yes --> D6
+D5 -- No --> D7
+D6 --> D7
+D7 --> End

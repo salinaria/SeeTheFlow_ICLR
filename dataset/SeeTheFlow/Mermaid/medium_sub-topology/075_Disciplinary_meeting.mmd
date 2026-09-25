@@ -1,0 +1,104 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+Policy[(Policy)]
+Trigger[/Trigger/]
+Log[/Log/]
+Transition1([Transition1])
+
+Start --> Trigger
+Trigger --> Log
+Log --> Archive
+Start --> Transition1
+Transition1 --> Policy
+
+subgraph Preparation Phase
+A1[A1]
+A2{A2}
+A3[A3]
+A4[[A4]]
+A5[/A5/]
+A6[/A6/]
+A7[(A7)]
+A8[A8]
+A9{A9}
+A10([A10])
+end
+
+Transition1 --> A1
+A1 --> A2
+A2 -- No --> End
+A2 -- Yes --> A3
+A3 --> A4
+A4 --> A5
+A4 --> A6
+A5 --> A7
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- No --> End
+A9 -- Yes --> A10
+
+subgraph Notification and Scheduling
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[/B6/]
+B7[B7]
+end
+
+A10 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B4 --> B5
+B3 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+
+subgraph Disciplinary Hearing
+C1([C1])
+C2[C2]
+C3[C3]
+C4[C4]
+C5{C5}
+C6[[C6]]
+C7[C7]
+C8{C8}
+C9[C9]
+C10[C10]
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C6 --> C3
+C5 -- No --> C7
+C7 --> C8
+C8 -- No --> C10
+C8 -- Yes --> C9
+C9 --> C10
+
+C10 --> Archive
+C10 --> D1
+
+D1[D1]
+D2[/D2/]
+D3{D3}
+D4[[D4]]
+D5[D5]
+
+D1 --> D2
+D2 --> D3
+D3 -- Yes --> D4
+D3 -- No --> D5
+D4 --> Archive
+D5 --> Archive
+Archive --> End

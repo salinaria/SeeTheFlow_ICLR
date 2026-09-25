@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+Transition1([Transition1])
+End([End])
+CentralDB[(CentralDB)]
+PublicPortal[/PublicPortal/]
+
+Start --> Transition1
+Transition1 --> PlanKickoff
+End --> CentralDB
+
+subgraph Planning Phase
+    PlanKickoff[PlanKickoff]
+    BudgetApproval{BudgetApproval}
+    SecureVenue[SecureVenue]
+    SponsorDeals[[SponsorDeals]]
+    SetupSystems[SetupSystems]
+end
+
+PlanKickoff --> BudgetApproval
+BudgetApproval -- Yes --> SecureVenue
+BudgetApproval -- No --> PlanKickoff
+SecureVenue --> SponsorDeals
+SponsorDeals --> SetupSystems
+SetupSystems --> CentralDB
+
+subgraph Registration Phase
+    OpenRegistration[OpenRegistration]
+    CollectForms[/CollectForms/]
+    VerifyEligibility{VerifyEligibility}
+    ConfirmTeams[ConfirmTeams]
+    RejectNotice[RejectNotice]
+end
+
+SetupSystems --> OpenRegistration
+OpenRegistration -- Online --> PublicPortal
+PublicPortal --> CollectForms
+CollectForms --> VerifyEligibility
+VerifyEligibility -- Yes --> ConfirmTeams
+VerifyEligibility -- No --> RejectNotice
+ConfirmTeams --> CentralDB
+RejectNotice --> PublicPortal
+
+subgraph Competition Phase
+    GenerateSchedule[[GenerateSchedule]]
+    PublishSchedule[/PublishSchedule/]
+    ConductMatch[ConductMatch]
+    RecordScores[/RecordScores/]
+    UpdateStandings[UpdateStandings]
+    KnockoutCheck{KnockoutCheck}
+end
+
+CentralDB --> GenerateSchedule
+GenerateSchedule --> PublishSchedule
+PublishSchedule --> ConductMatch
+ConductMatch --> RecordScores
+RecordScores --> UpdateStandings
+UpdateStandings --> KnockoutCheck
+KnockoutCheck -- No --> ConductMatch
+KnockoutCheck -- Yes --> FinalMatch[FinalMatch]
+
+FinalMatch --> AwardCeremony[[AwardCeremony]]
+AwardCeremony --> End

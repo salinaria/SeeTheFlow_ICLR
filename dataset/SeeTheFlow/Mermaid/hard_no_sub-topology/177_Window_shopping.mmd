@@ -1,0 +1,93 @@
+flowchart TD
+S([S]) 
+ET1([ET1])
+E([E])
+
+A1[A1]
+A2[A2]
+A3[A3]
+A4[A4]
+A5[A5]
+A6[A6]
+A7[A7]
+A8[A8]
+A9[A9]
+A10[A10]
+A11[A11]
+A12[A12]
+A13[A13]
+A14[A14]
+A15[A15]
+A16[A16]
+A17[A17]
+A18[A18]
+A19[A19]
+A20[A20]
+
+D1{D1}
+D2{D2}
+D3{D3}
+D4{D4}
+D5{D5}
+D6{D6}
+D7{D7}
+D8{D8}
+
+IO1[/IO1/]
+IO2[/IO2/]
+IO3[/IO3/]
+IO4[/IO4/]
+
+DB1[(DB1)]
+DB2[(DB2)]
+
+SR1[[SR1]]
+SR2[[SR2]]
+SR3[[SR3]]
+
+S --> A1
+A1 --> D1
+D1 -- Yes --> A2
+D1 -- No --> E
+A2 --> A3
+A3 --> A4
+A4 --> IO1
+IO1 --> A5
+A5 --> A6
+A6 --> D2
+D2 -- Yes --> A9
+D2 -- No --> A11
+A9 --> IO2
+IO2 --> D4
+D4 -- Within budget --> SR2
+D4 -- Too expensive --> A10
+SR2 --> IO4
+IO4 --> D5
+D5 -- Just browsing --> A10
+D5 -- Interested --> SR1
+SR1 --> DB1
+DB1 --> A13
+A13 --> IO3
+IO3 --> D3
+D3 -- Need clarification --> A15
+D3 -- Sufficient info --> D8
+A15 --> A16
+A16 --> D8
+D8 -- Not suitable --> A10
+D8 -- पसंद --> SR3
+SR3 --> A14
+A14 --> DB2
+DB2 --> A8
+A8 --> A10
+A10 --> D6
+D6 -- Crowded --> A11
+D6 -- Comfortable --> D7
+A11 --> D7
+D7 -- Need break --> A12
+D7 -- Continue browsing --> A6
+A12 --> A17
+A17 --> A18
+A18 --> A19
+A19 --> A20
+A20 --> ET1
+ET1 --> E

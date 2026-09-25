@@ -1,0 +1,108 @@
+flowchart TD
+    Start([Start Divorce Process])
+    PetitionFiled[/Petition for divorce submitted to court/]
+    FilePetition[Clerk files petition in the system]
+    CourtClerkReview[Administrative review of submitted documents]
+    DocsComplete{Are all required documents complete?}
+    NotifyPetitioner[Notify petitioner to correct deficiencies]
+    ServiceProcess[Serve divorce papers to respondent]
+    ServiceCompleted{Was service of process completed?}
+    RespondentResponse[/Respondent files formal response/]
+    ResponseFiled{Has respondent filed a response?}
+    DefaultRequest[Petitioner requests default judgment]
+    ScheduleHearing[Schedule divorce hearing date]
+    MediationRequired{Is mediation required by court policy?}
+    MediationSession[[Conduct mediation session]]
+    SettlementReached{Did parties reach a settlement?}
+    DraftSettlement[Draft marital settlement agreement]
+    JudgeReviewSettlement[Judge reviews settlement terms]
+    SettlementApproved{Does judge approve settlement?}
+    IssueSettlementDecree[Issue divorce decree based on settlement]
+    PretrialConference[Conduct pretrial conference]
+    DiscoveryPhase[Discovery process begins]
+    EvidenceExchange[/Exchange financial and factual evidence/]
+    FinancialDisclosure[/Submit financial disclosure statements/]
+    ExpertReports[/Obtain expert evaluations if needed/]
+    TrialPreparation[Prepare legal strategy and documentation]
+    WitnessList[/Submit witness and exhibit lists/]
+    HearingDay([Divorce Hearing Day])
+    CourtCallToOrder[Judge calls court to order]
+    VerifyAttendance[Verify attendance of both parties]
+    BothPresent{Are both parties present?}
+    ProceedInAbsence[Proceed in absence of one party]
+    OpeningStatements[Attorneys present opening statements]
+    PresentEvidence[Parties present testimony and documents]
+    CrossExamination[Cross examination of witnesses]
+    JudgeQuestions[Judge asks clarifying questions]
+    ClosingArguments[Closing arguments presented]
+    JudicialDeliberation[Judge deliberates on issues]
+    TemporaryOrders{Are temporary orders necessary?}
+    IssueTemporaryOrders[Issue temporary custody or support orders]
+    FinalDecision[Judge announces final decision]
+    DraftFinalDecree[Prepare final divorce decree]
+    CourtRecord[(Court Records Database)]
+    CourtRecordUpdate[Update official court records]
+    NotifyParties[Send certified copies to both parties]
+    AppealFiled{Is an appeal filed within deadline?}
+    ProcessAppeal[[Process appeal procedure]]
+    CloseCase[Administrative case closure]
+    End([Divorce Case Closed])
+    Empty([ ])
+
+    Start --> PetitionFiled
+    PetitionFiled --> FilePetition
+    FilePetition --> CourtClerkReview
+    CourtClerkReview --> DocsComplete
+    DocsComplete -- No --> NotifyPetitioner
+    NotifyPetitioner --> PetitionFiled
+    DocsComplete -- Yes --> ServiceProcess
+    ServiceProcess --> ServiceCompleted
+    ServiceCompleted -- No --> ServiceProcess
+    ServiceCompleted -- Yes --> RespondentResponse
+    RespondentResponse --> ResponseFiled
+    ResponseFiled -- No --> DefaultRequest
+    DefaultRequest --> ScheduleHearing
+    ResponseFiled -- Yes --> ScheduleHearing
+    ScheduleHearing --> MediationRequired
+    MediationRequired -- Yes --> MediationSession
+    MediationRequired -- No --> PretrialConference
+    MediationSession --> SettlementReached
+    SettlementReached -- Yes --> DraftSettlement
+    DraftSettlement --> JudgeReviewSettlement
+    JudgeReviewSettlement --> SettlementApproved
+    SettlementApproved -- Yes --> IssueSettlementDecree
+    SettlementApproved -- No --> PretrialConference
+    SettlementReached -- No --> PretrialConference
+    PretrialConference --> DiscoveryPhase
+    DiscoveryPhase --> EvidenceExchange
+    EvidenceExchange --> FinancialDisclosure
+    FinancialDisclosure --> ExpertReports
+    ExpertReports --> TrialPreparation
+    TrialPreparation --> WitnessList
+    WitnessList --> HearingDay
+    IssueSettlementDecree --> CourtRecordUpdate
+    HearingDay --> CourtCallToOrder
+    CourtCallToOrder --> VerifyAttendance
+    VerifyAttendance --> BothPresent
+    BothPresent -- No --> ProceedInAbsence
+    BothPresent -- Yes --> OpeningStatements
+    ProceedInAbsence --> OpeningStatements
+    OpeningStatements --> PresentEvidence
+    PresentEvidence --> CrossExamination
+    CrossExamination --> JudgeQuestions
+    JudgeQuestions --> ClosingArguments
+    ClosingArguments --> JudicialDeliberation
+    JudicialDeliberation --> TemporaryOrders
+    TemporaryOrders -- Yes --> IssueTemporaryOrders
+    TemporaryOrders -- No --> FinalDecision
+    IssueTemporaryOrders --> FinalDecision
+    FinalDecision --> DraftFinalDecree
+    DraftFinalDecree --> CourtRecordUpdate
+    CourtRecordUpdate --> CourtRecord
+    CourtRecord --> NotifyParties
+    NotifyParties --> AppealFiled
+    AppealFiled -- Yes --> ProcessAppeal
+    ProcessAppeal --> CloseCase
+    AppealFiled -- No --> CloseCase
+    CloseCase --> End
+    End --> Empty

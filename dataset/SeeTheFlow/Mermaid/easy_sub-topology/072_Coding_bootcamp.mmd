@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+CRM[(CRM)]
+LMS[(LMS)]
+
+Start --> MarketingLead[/MarketingLead/]
+MarketingLead --> CRM
+CRM --> ApplicationForm[/ApplicationForm/]
+
+subgraph Admissions and Enrollment
+A1[A1]
+A2{A2}
+A3[A3]
+A4[[A4]]
+A5{A5}
+A6[A6]
+A7[A7]
+A8[/A8/]
+end
+
+ApplicationForm --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A7
+A3 --> A4
+A4 --> A5
+A5 -- Passed --> A6
+A5 -- Failed --> A7
+A6 --> A8
+A8 -- Signed --> Transition
+
+subgraph Onboarding Phase
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[[B4]]
+B5[B5]
+end
+
+Transition --> B1
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B2
+B4 --> LMS
+B4 --> B5
+
+subgraph Training and Evaluation
+C1[C1]
+C2[C2]
+C3[[C3]]
+C4{C4}
+C5[C5]
+C6[C6]
+C7[/C7/]
+C8{C8}
+end
+
+B5 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C5 --> C2
+C4 -- Yes --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Yes --> CareerSupport[CareerSupport]
+C8 -- No --> C5
+
+CareerSupport --> End

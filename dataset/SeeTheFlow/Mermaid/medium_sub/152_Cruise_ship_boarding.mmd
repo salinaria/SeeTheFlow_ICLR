@@ -1,0 +1,70 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Passenger Arrives at Port])
+B([Boarded Successfully])
+C([Boarding Denied])
+D[(Reservation Database)]
+E[(Security Watchlist Database)]
+F([ ])
+G[[Emergency Response Procedure]]
+
+A --> H
+Z --> B
+Y --> C
+
+subgraph Pre-Arrival and Documentation
+H[/Present travel documents at terminal/] --> I[Verify booking details]
+I -->|Query| D
+D --> J{Reservation valid?}
+J -- Yes --> K[Issue boarding number]
+J -- No --> Y
+K --> L[/Capture passenger photo/]
+L --> M[Print boarding pass]
+M --> N[Attach luggage tags]
+end
+
+subgraph Security and Compliance Screening
+N --> O[Proceed to security checkpoint]
+O --> P[/Scan carry-on baggage/]
+P --> Q{Prohibited items detected?}
+Q -- Yes --> R[Confiscate item and log incident]
+Q -- No --> S[Walk through metal detector]
+R --> S
+S --> T{Alarm triggered?}
+T -- Yes --> U[Perform manual inspection]
+T -- No --> V[Clear passenger for health screening]
+U --> V
+V --> W[/Collect health declaration form/]
+W --> X{Health risk identified?}
+X -- Yes --> G
+X -- No --> AA[Stamp security clearance]
+end
+
+subgraph Check-In and Boarding Authorization
+AA --> AB[Approach check-in counter]
+AB --> AC[/Scan boarding pass/]
+AC --> AD{Identity match confirmed?}
+AD -- No --> Y
+AD -- Yes --> AE[Activate onboard account]
+AE --> AF[(Onboard Account Database)]
+AF --> AG[Link payment method]
+AG --> AH{Payment authorization successful?}
+AH -- No --> Y
+AH -- Yes --> AI[Issue cabin key card]
+AI --> AJ[[Safety Briefing Acknowledgment]]
+AJ --> AK[/Record acknowledgment in system/]
+AK --> AL[Direct passenger to gangway]
+AL --> AM{Final boarding call announced?}
+AM -- No --> AN[Wait in departure lounge]
+AN --> AM
+AM -- Yes --> Z[Scan key card at gangway]
+end
+
+Z -->|Access Granted| B
+Z -->|Access Denied| Y
+Q -- Severe Threat --> G
+X -- Medical Emergency --> G
+G --> C
+B --> F
+C --> F

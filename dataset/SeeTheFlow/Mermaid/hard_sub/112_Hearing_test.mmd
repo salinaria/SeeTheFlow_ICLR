@@ -1,0 +1,110 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Patient Arrives for Hearing Test])
+B([End Assessment])
+C[(Electronic Health Record Database)]
+D[/Patient Demographics and History/]
+E([ ])
+
+A -->|Check-in| D
+D --> C
+C -->|Record retrieved| F
+
+%% Subgraph 1: Pre-Test Preparation
+subgraph PREP [Pre-Test Preparation Phase]
+
+F[Verify patient identity and consent]
+G{Consent signed?}
+H[Explain the hearing test procedure clearly]
+I[/Collect medical and noise exposure history/]
+J[Otoscopy examination]
+K{Obstruction or infection present?}
+L[Refer for medical treatment]
+M[[Calibrate Audiometer]]
+N[Prepare soundproof booth]
+O[Position patient comfortably]
+P[Provide response instructions]
+Q{Patient understands instructions?}
+
+F --> G
+G -- No --> H
+G -- Yes --> I
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- No --> P
+Q -- Yes --> R
+
+end
+
+%% Subgraph 2: Pure Tone Audiometry
+subgraph PTA [Pure Tone Audiometry]
+
+R[Start pure tone test]
+S[/Present tone at 1000 Hz/]
+T{Tone heard?}
+U[Decrease intensity by 10 dB]
+V[Increase intensity by 5 dB]
+W[Mark threshold on audiogram]
+X{All frequencies tested?}
+Y[Switch test ear]
+Z{Both ears completed?}
+
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> V
+U --> W
+V --> S
+W --> X
+X -- No --> S
+X -- Yes --> Y
+Y --> Z
+Z -- No --> S
+Z -- Yes --> AA
+
+end
+
+%% Subgraph 3: Speech and Advanced Testing
+subgraph SPEECH [Speech and Advanced Evaluation]
+
+AA[Begin speech audiometry]
+AB[/Present speech recognition words/]
+AC{Words repeated correctly?}
+AD[Adjust presentation level]
+AE[Calculate speech reception threshold]
+AF{Additional tests required?}
+AG[[Tympanometry Procedure]]
+AH[[Otoacoustic Emissions Test]]
+AI[Interpret combined results]
+AJ{Hearing loss detected?}
+AK[Classify type and degree]
+AL[Provide counseling and recommendations]
+
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AC -- Yes --> AE
+AD --> AB
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AI
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AL
+AK --> AL
+
+end
+
+AL -->|Document findings| C
+AL --> B
+B --> E

@@ -1,0 +1,87 @@
+flowchart TD
+
+A1([Customer Enters Store])
+A2([ ])
+A3[Welcome customer and offer assistance]
+A4{Is customer browsing or seeking help?}
+A5[Provide guided assistance]
+A6[Allow independent browsing]
+A7[/Capture customer preferences/]
+A8[Recommend suitable devices]
+A9{Is demo unit available?}
+A10[Retrieve demo device]
+A11[Apologize and suggest alternatives]
+A12[/Check inventory system/]
+A13[(Inventory DB)]
+A14[Update demo status]
+A15[[Run product demonstration routine]]
+A16[Show core features and benefits]
+A17[Highlight technical specifications]
+A18[/Collect customer questions/]
+A19{Are there technical questions?}
+A20[[Consult technical specialist]]
+A21[Provide detailed explanation]
+A22{Customer interested in purchase?}
+A23[/Create quotation/]
+A24[(Pricing DB)]
+A25[Discuss pricing and promotions]
+A26{Discount applicable?}
+A27[Apply promotional discount]
+A28[Present final offer]
+A29{Customer confirms purchase?}
+A30[Generate sales order]
+A31[(Sales DB)]
+A32[/Process payment/]
+A33{Payment approved?}
+A34[Issue receipt and warranty]
+A35[Arrange product handover]
+A36[[Schedule delivery setup]]
+A37[Send thank you message]
+A38([End Visit])
+A39[Log demo feedback]
+A40[(CRM DB)]
+
+A1 --> A3
+A3 --> A4
+A4 -- Needs help --> A5
+A4 -- Just browsing --> A6
+A5 --> A7
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- Available --> A10
+A9 -- Not available --> A11
+A11 --> A12
+A12 --> A13
+A10 --> A14
+A14 --> A15
+A15 --> A16
+A16 --> A17
+A17 --> A18
+A18 --> A19
+A19 -- Yes --> A20
+A19 -- No --> A22
+A20 --> A21
+A21 --> A22
+A22 -- Interested --> A23
+A22 -- Not interested --> A39
+A23 --> A24
+A23 --> A25
+A25 --> A26
+A26 -- Eligible --> A27
+A26 -- Not eligible --> A28
+A27 --> A28
+A28 --> A29
+A29 -- Confirmed --> A30
+A29 -- Declined --> A39
+A30 --> A31
+A30 --> A32
+A32 --> A33
+A33 -- Approved --> A34
+A33 -- Rejected --> A32
+A34 --> A35
+A35 --> A36
+A36 --> A37
+A37 --> A39
+A39 --> A40
+A40 --> A38

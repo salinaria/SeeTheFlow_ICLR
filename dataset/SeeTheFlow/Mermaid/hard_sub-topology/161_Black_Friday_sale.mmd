@@ -1,0 +1,133 @@
+flowchart TD
+
+%% مستقل nodes خارج subgraphs
+START([START])
+END([END])
+ABORT([ABORT])
+GLOBALDB[(GLOBALDB)]
+ANALYTICS[(ANALYTICS)]
+PAYMENTGW[(PAYMENTGW)]
+SHIPAPI[(SHIPAPI)]
+EMPTY([EMPTY])
+
+START --> PL1
+END --> ANALYTICS
+ABORT --> ANALYTICS
+GLOBALDB --> INV1
+PAYMENTGW --> PAY6
+SHIPAPI --> FUL3
+
+subgraph Planning Phase
+PL1[PL1]
+PL2[PL2]
+PL3[/PL3/]
+PL4{PL4}
+PL5[PL5]
+PL6[PL6]
+PL7[[PL7]]
+PL8[PL8]
+PL1 --> PL2
+PL2 --> PL3
+PL3 --> PL4
+PL4 -- No --> PL5
+PL5 --> PL4
+PL4 -- Yes --> PL6
+PL6 --> PL7
+PL7 --> PL8
+end
+
+subgraph Marketing and Traffic Generation
+M1[M1]
+M2[/M2/]
+M3[M3]
+M4{M4}
+M5[M5]
+M6[[M6]]
+M7[[M7]]
+M8[M8]
+M9{M9}
+M1 --> M2
+M2 --> M3
+M3 --> M4
+M4 -- No --> M5
+M5 --> M3
+M4 -- Yes --> M6
+M6 --> M7
+M7 --> M8
+M8 --> M9
+end
+
+subgraph Website and Inventory Preparation
+INV1[INV1]
+INV2[INV2]
+INV3[(INV3)]
+INV4{INV4}
+INV5[INV5]
+WEB1[[WEB1]]
+WEB2{WEB2}
+WEB3[WEB3]
+WEB4[WEB4]
+INV1 --> INV2
+INV2 --> INV3
+INV3 --> INV4
+INV4 -- No --> INV5
+INV5 --> INV4
+INV4 -- Yes --> WEB1
+WEB1 --> WEB2
+WEB2 -- No --> WEB3
+WEB3 --> WEB2
+WEB2 -- Yes --> WEB4
+end
+
+subgraph Order Processing and Fulfillment
+ORD1[/ORD1/]
+ORD2{ORD2}
+PAY6[[PAY6]]
+ORD3[ORD3]
+ORD4[(ORD4)]
+FUL1[FUL1]
+FUL2{FUL2}
+FUL3[[FUL3]]
+FUL4[/FUL4/]
+FUL5[FUL5]
+ORD1 --> ORD2
+ORD2 -- Yes --> PAY6
+ORD2 -- No --> EMPTY
+PAY6 -- Success --> ORD3
+PAY6 -- Failure --> ORD2
+ORD3 --> ORD4
+ORD4 --> FUL1
+FUL1 --> FUL2
+FUL2 -- No --> INV5
+FUL2 -- Yes --> FUL3
+FUL3 --> FUL4
+FUL4 --> FUL5
+end
+
+subgraph Monitoring and Optimization
+MON1[MON1]
+MON2[/MON2/]
+MON3{MON3}
+MON4[MON4]
+MON5[MON5]
+MON6[[MON6]]
+MON7{MON7}
+MON8[MON8]
+MON1 --> MON2
+MON2 --> MON3
+MON3 -- Yes --> MON4
+MON4 --> MON5
+MON3 -- No --> MON6
+MON6 --> MON7
+MON7 -- Yes --> MON8
+MON7 -- No --> MON1
+end
+
+PL8 --> M1
+PL8 --> INV1
+M9 -- Yes --> MON1
+M9 -- No --> MON1
+WEB4 --> ORD1
+FUL5 --> MON1
+MON5 --> END
+MON8 --> ABORT

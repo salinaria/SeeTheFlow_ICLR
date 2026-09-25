@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+CentralDB[(CentralDB)]
+
+Start --> CheckIn
+
+subgraph Registration and Screening
+    CheckIn[CheckIn]
+    DonorForm[/DonorForm/]
+    VerifyID[VerifyID]
+    Eligibility{Eligibility}
+    Defer[Defer]
+    RecordDeferral[(RecordDeferral)]
+end
+
+subgraph Medical Assessment
+    VitalsCheck[VitalsCheck]
+    HbTest[/HbTest/]
+    MedicalReview[[MedicalReview]]
+    FitToDonate{FitToDonate}
+    TemporaryHold[TemporaryHold]
+end
+
+subgraph Collection and Processing
+    PrepArm[PrepArm]
+    CollectBlood[[CollectBlood]]
+    MonitorDonor[MonitorDonor]
+    AdverseEvent{AdverseEvent}
+    ManageReaction[ManageReaction]
+    LabelUnit[LabelUnit]
+    StoreBlood[(StoreBlood)]
+    Refreshments[Refreshments]
+end
+
+CheckIn --> DonorForm
+DonorForm --> VerifyID
+VerifyID --> Eligibility
+Eligibility -- No --> Defer
+Defer --> RecordDeferral
+RecordDeferral --> ExitEmpty
+Eligibility -- Yes --> VitalsCheck
+
+VitalsCheck --> HbTest
+HbTest --> MedicalReview
+MedicalReview --> FitToDonate
+FitToDonate -- No --> TemporaryHold
+TemporaryHold --> CentralDB
+FitToDonate -- Yes --> PrepArm
+
+PrepArm --> CollectBlood
+CollectBlood --> MonitorDonor
+MonitorDonor --> AdverseEvent
+AdverseEvent -- Yes --> ManageReaction
+ManageReaction --> MonitorDonor
+AdverseEvent -- No --> LabelUnit
+LabelUnit --> StoreBlood
+StoreBlood --> CentralDB
+MonitorDonor --> Refreshments
+Refreshments --> End

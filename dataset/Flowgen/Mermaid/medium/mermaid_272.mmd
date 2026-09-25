@@ -1,0 +1,71 @@
+graph LR
+    N0([start])
+    N1([Customer Support])
+    N2(Regulatory Compliance)
+    N3(Route Optimization)
+    N4[Supply_Demand Balancing]
+    N5(Driver Management)
+    N6(Vehicle Rebalancing)
+    N7{Maintenance Scheduling}
+    N8([Ride_sharing Services])
+    N9(Smart City Integration)
+    N10(Fraud Prevention)
+    N11[/Public Transit Integration/]
+    N12[User Onboarding]
+    N13(Scooter_sharing Services)
+    N14([end])
+    S0(( ))
+    M0(( ))
+    subgraph Vehicle Booking
+        nest0_0(Subscription Model Management)
+        nest0_1[/Policy Advocacy for Shared Mobility/]
+    end
+    N0 -.-> N1
+    N1 -.-> N2
+    N2 -.-> |yes| N3
+    N3 -.-> N4
+    N4 --> |no| N5
+    N5 --> |yes| N6
+    N6 -.-> N7
+    N7 --> N8
+    N8 --> N9
+    N9 --> N10
+    N10 --> N11
+    N11 -.-> |no| N12
+    N12 -.-> N13
+    N13 -.-> N14
+    nest0_0 --> nest0_1
+    N10 -.-> nest0_0
+    nest0_1 --> |yes| N4
+    N8 --> S0
+    S0 -.-> |yes| N10
+    S0 --> N14
+    N0 -.-> |no| M0
+    N8 --> |yes| M0
+    M0 --> N12
+    style S0 fill:#FCFCE7,stroke:#DCE775
+    style M0 fill:#FFF8E1,stroke:#FFD54F
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#DCE775,stroke-width:2px,fill:none;

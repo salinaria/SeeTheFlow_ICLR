@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Passenger Arrives at Terminal])
+End([Passenger Leaves Terminal])
+Empty([ ])
+
+TicketDB[(Ticketing Database)]
+ScheduleDB[(Schedule Database)]
+
+Start --> EntranceCheck
+Start -- Needs Information --> InfoDesk
+
+subgraph Passenger_Entry_and_Ticketing [Passenger Entry and Ticketing]
+EntranceCheck[Security screening at entrance]
+EntranceCheck --> SecurityDecision{Security check passed?}
+SecurityDecision -- Yes --> TicketOption
+SecurityDecision -- No --> DenyAccess[Access denied and exit instruction]
+
+TicketOption{Has valid ticket?}
+TicketOption -- No --> TicketCounter
+TicketOption -- Yes --> BoardingAreaAccess
+
+TicketCounter[/Purchase or collect ticket/]
+TicketCounter --> PaymentProcess[Process payment transaction]
+PaymentProcess -- Approved --> IssueTicket
+PaymentProcess -- Declined --> PaymentRetry[Request alternative payment]
+
+IssueTicket[Print or send digital ticket]
+IssueTicket --> TicketDB
+IssueTicket --> BoardingAreaAccess
+
+InfoDesk[[Provide travel assistance]]
+InfoDesk --> TicketOption
+end
+
+subgraph Waiting_and_Services [Waiting and Passenger Services]
+BoardingAreaAccess[Enter waiting hall]
+BoardingAreaAccess --> CheckSchedule
+
+CheckSchedule[/View departure schedule/]
+CheckSchedule --> ScheduleDB
+CheckSchedule --> PlatformDecision{Platform assigned?}
+
+PlatformDecision -- Yes --> MoveToPlatform
+PlatformDecision -- No --> WaitAnnouncement[Wait for platform announcement]
+
+WaitAnnouncement --> CheckSchedule
+
+MoveToPlatform[Proceed to designated platform]
+MoveToPlatform --> LuggageCheck
+
+LuggageCheck{Excess luggage?}
+LuggageCheck -- Yes --> LuggagePayment[/Pay excess luggage fee/]
+LuggageCheck -- No --> WaitBoarding
+
+LuggagePayment --> WaitBoarding
+WaitBoarding[Wait for boarding call]
+end
+
+subgraph Boarding_and_Departure [Boarding and Departure]
+WaitBoarding --> BoardingCall{Boarding announced?}
+BoardingCall -- Yes --> ScanTicket
+BoardingCall -- Delayed --> WaitBoarding
+
+ScanTicket[/Scan ticket at gate/]
+ScanTicket --> ValidationProcess[[Validate ticket information]]
+
+ValidationProcess --> ValidationDecision{Ticket valid?}
+ValidationDecision -- Valid --> BoardBus
+ValidationDecision -- Invalid --> ResolveIssue[Resolve ticket issue]
+
+ResolveIssue --> TicketCounter
+BoardBus[Passenger boards the bus]
+BoardBus --> End
+end
+
+DenyAccess --> End
+TicketDB --> ValidationProcess
+ScheduleDB --> InfoDesk
+End --> Empty

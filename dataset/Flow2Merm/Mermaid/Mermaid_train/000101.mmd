@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B["Iterate over each key-value pair in the dictionary"]
+    B --> C{"Is the value a byte?"}
+    C -->|"Yes"| D["Encode the current byte value to hexadecimal"]
+    D --> E["Update the dictionary with the encoded value for the current key"]
+    E --> F[/"Continue to the next key-value pair"/]
+    F --> B
+    C -->|"No"| F
+    F --> G(["End"])

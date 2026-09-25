@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+ArchiveDB[(ArchiveDB)]
+AuditDB[(AuditDB)]
+
+Start --> IntakeForm
+Start --> ClientDB
+
+IntakeForm[/IntakeForm/]
+ClientDB[(ClientDB)]
+IntakeForm -->|e| ReviewRequest
+ClientDB --> ReviewRequest
+
+ReviewRequest[ReviewRequest]
+EligibilityCheck{EligibilityCheck}
+ReviewRequest --> EligibilityCheck
+
+EligibilityCheck -- No --> RejectNotice
+EligibilityCheck -- Yes --> ScheduleMeeting
+
+RejectNotice[RejectNotice]
+RejectNotice --> Abort
+
+subgraph Identity_Verification_Phase
+IDCheck[IDCheck]
+IDScan[/IDScan/]
+IDDatabase[(IDDatabase)]
+ComparePhoto[ComparePhoto]
+WitnessCheck{WitnessCheck}
+AddWitness[AddWitness]
+WitnessID[WitnessID]
+ComplianceCheck[[ComplianceCheck]]
+FraudCheck{FraudCheck}
+Escalate[Escalate]
+ClearToProceed[ClearToProceed]
+
+IDCheck --> IDScan
+IDScan --> IDDatabase
+IDDatabase --> ComparePhoto
+ComparePhoto --> WitnessCheck
+WitnessCheck -- Yes --> AddWitness
+WitnessCheck -- No --> ComplianceCheck
+AddWitness --> WitnessID
+WitnessID --> ComplianceCheck
+ComplianceCheck --> FraudCheck
+FraudCheck -- Yes --> Escalate
+FraudCheck -- No --> ClearToProceed
+Escalate --> Abort
+end
+
+ScheduleMeeting[ScheduleMeeting]
+ScheduleMeeting -->|e| MeetingReminder
+MeetingReminder[/MeetingReminder/]
+MeetingReminder --> IDCheck
+
+ClearToProceed --> DocumentReview
+
+subgraph Document_Execution_Phase
+DocumentReview[DocumentReview]
+ExplainTerms[ExplainTerms]
+ConsentCheck{ConsentCheck}
+RefuseProcess[RefuseProcess]
+CapacityCheck{CapacityCheck}
+SignatureAction[SignatureAction]
+WitnessSign[WitnessSign]
+NotarySign[NotarySign]
+SealApply[/SealApply/]
+RecordEntry[RecordEntry]
+JournalDB[(JournalDB)]
+Thumbprint[/Thumbprint/]
+CompleteExecution[CompleteExecution]
+
+DocumentReview --> ExplainTerms
+ExplainTerms --> ConsentCheck
+ConsentCheck -- No --> RefuseProcess
+ConsentCheck -- Yes --> CapacityCheck
+CapacityCheck -- No --> RefuseProcess
+CapacityCheck -- Yes --> SignatureAction
+SignatureAction --> WitnessSign
+WitnessSign --> NotarySign
+NotarySign --> SealApply
+SealApply --> RecordEntry
+RecordEntry --> JournalDB
+RecordEntry --> Thumbprint
+Thumbprint --> CompleteExecution
+RefuseProcess --> Abort
+end
+
+CompleteExecution --> PostProcessing
+
+subgraph Post_Processing_and_Archiving
+PostProcessing[PostProcessing]
+GenerateCopy[/GenerateCopy/]
+FeeCalculation[FeeCalculation]
+PaymentProcess[/PaymentProcess/]
+PaymentOK{PaymentOK}
+IssueReceipt[/IssueReceipt/]
+StoreArchive[StoreArchive]
+UpdateArchiveDB[UpdateArchiveDB]
+LogAudit[LogAudit]
+CloseSession[CloseSession]
+
+PostProcessing --> GenerateCopy
+GenerateCopy --> FeeCalculation
+FeeCalculation --> PaymentProcess
+PaymentProcess --> PaymentOK
+PaymentOK -- No --> PaymentProcess
+PaymentOK -- Yes --> IssueReceipt
+IssueReceipt --> StoreArchive
+StoreArchive --> UpdateArchiveDB
+UpdateArchiveDB --> ArchiveDB
+StoreArchive --> LogAudit
+LogAudit --> AuditDB
+LogAudit --> CloseSession
+end
+
+CloseSession --> End
+ArchiveDB --> End
+AuditDB --> End

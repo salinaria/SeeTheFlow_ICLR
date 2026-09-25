@@ -1,0 +1,48 @@
+flowchart TD
+    Start([Start])
+    T1([T1])
+    DefineTheme[DefineTheme]
+    BudgetCheck{BudgetCheck}
+    SetBudget[SetBudget]
+    GuestCount[/GuestCount/]
+    InventoryDB[(InventoryDB)]
+    CheckInventory{CheckInventory}
+    PurchaseList[/PurchaseList/]
+    ShopSupplies[ShopSupplies]
+    DIYWorkshop[[DIYWorkshop]]
+    PrepSpace[PrepSpace]
+    CleanArea[CleanArea]
+    SetupLighting[SetupLighting]
+    ArrangeDecor[ArrangeDecor]
+    SafetyCheck{SafetyCheck}
+    FixIssues[FixIssues]
+    MusicPlaylist[/MusicPlaylist/]
+    SetupMusic[SetupMusic]
+    FinalWalkthrough[FinalWalkthrough]
+    TransitionEnd([TransitionEnd])
+    End([End])
+
+    Start --> T1
+    T1 --> DefineTheme
+    DefineTheme -- Theme approved --> BudgetCheck
+    BudgetCheck -- Within limits --> GuestCount
+    BudgetCheck -- Over budget --> SetBudget
+    SetBudget -- Budget defined --> GuestCount
+    GuestCount --> InventoryDB
+    InventoryDB --> CheckInventory
+    CheckInventory -- Sufficient stock --> PrepSpace
+    CheckInventory -- Missing items --> PurchaseList
+    PurchaseList --> ShopSupplies
+    ShopSupplies -- Items acquired --> DIYWorkshop
+    DIYWorkshop --> PrepSpace
+    PrepSpace --> CleanArea
+    CleanArea -- Area ready --> SetupLighting
+    SetupLighting --> ArrangeDecor
+    ArrangeDecor --> SafetyCheck
+    SafetyCheck -- Issues found --> FixIssues
+    SafetyCheck -- Safe --> MusicPlaylist
+    FixIssues --> MusicPlaylist
+    MusicPlaylist --> SetupMusic
+    SetupMusic -- Audio verified --> FinalWalkthrough
+    FinalWalkthrough --> TransitionEnd
+    TransitionEnd -- Celebration begins --> End

@@ -1,0 +1,76 @@
+flowchart TD
+A([Court session begins])
+B[Clerk calls the case]
+C[/Case file submitted/]
+D[(Evidence repository)]
+E[Judge reviews procedural status]
+F{Are all parties present?}
+G[Issue bench warrant]
+H[Proceed with trial]
+I[/Swear in jury panel/]
+J{Jury selection challenged?}
+K[Conduct voir dire questioning]
+L[Finalize jury]
+M[[Opening statements procedure]]
+N[Prosecution presents opening argument]
+O[Defense presents opening argument]
+P[[Witness examination cycle]]
+Q[Call prosecution witness]
+R[/Submit physical evidence/]
+S{Objection raised?}
+T[Judge rules on objection]
+U[Cross examination by defense]
+V{Motion to dismiss?}
+W[Judge evaluates motion]
+X[Defense presents case]
+Y[Closing arguments delivered]
+Z[[Jury deliberation process]]
+AA{Verdict reached?}
+AB[/Read verdict in court/]
+AC{Guilty verdict?}
+AD[Sentencing hearing scheduled]
+AE[Defendant released]
+AF[(Court record archive)]
+AG([ ])
+AH([Court session adjourned])
+
+A -- Session opens --> B
+B -- Case announced --> C
+C -- Recorded --> D
+D --> E
+E -- Check attendance --> F
+F -- No --> G
+G --> AG
+AG --> AH
+F -- Yes --> H
+H -- Jury phase --> I
+I --> J
+J -- Yes --> K
+K --> L
+J -- No --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+T --> U
+S -- No --> U
+U --> V
+V -- Yes --> W
+W -- Granted --> AE
+W -- Denied --> X
+V -- No --> X
+X --> Y
+Y -- Instruct jury --> Z
+Z --> AA
+AA -- No --> Z
+AA -- Yes --> AB
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> AF
+AE --> AF
+AF --> AH

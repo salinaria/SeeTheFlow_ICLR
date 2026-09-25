@@ -1,0 +1,73 @@
+flowchart TD
+Start([Remote Work Request Initiated])
+ReqReceived[HR receives remote work request form]
+ManagerApprove[Manager reviews role eligibility]
+ApprovalDecision{Is the role eligible for remote work?}
+BudgetCheck[Finance evaluates budget availability]
+BudgetDecision{Budget approved?}
+ProcureHardware[Order laptop and peripherals]
+VendorDB[(Approved Vendor Database)]
+CreateAccounts[Provision corporate accounts]
+ITTicketDB[(IT Service Management System)]
+ShipEquipment[/Ship equipment to employee address/]
+SetupGuide[[Remote Setup Instructions]]
+EmployeeConfirm[/Employee confirms receipt of equipment/]
+ConnectivityCheck[Verify home internet connectivity]
+VPNConfig[Configure secure VPN access]
+VPNDecision{VPN connection successful?}
+SecurityTraining[[Security Awareness Training Module]]
+TrainingPortal[(Learning Management System)]
+PolicyAck[/Employee signs remote work policy/]
+AccessProvision[Grant access to required systems]
+AccessDB[(Access Control Repository)]
+TestAccess[User performs system access test]
+AccessDecision{All systems accessible?}
+IssueResolution[Log and resolve technical issues]
+HelpdeskSub[[Helpdesk Support Process]]
+ProductivityTools[Install productivity applications]
+CollaborationSuite[Configure collaboration tools]
+ScheduleOrientation[Schedule virtual orientation session]
+OrientationSession[Conduct remote onboarding meeting]
+FeedbackForm[/Collect remote setup feedback/]
+ComplianceAudit[Perform compliance and security audit]
+EmptyNode([ ])
+End([Remote Work Setup Completed])
+
+Start --> ReqReceived
+ReqReceived --> ManagerApprove
+ManagerApprove --> ApprovalDecision
+ApprovalDecision -- Yes --> BudgetCheck
+ApprovalDecision -- No --> End
+BudgetCheck --> BudgetDecision
+BudgetDecision -- Approved --> ProcureHardware
+BudgetDecision -- Rejected --> End
+ProcureHardware --> VendorDB
+VendorDB --> ShipEquipment
+ShipEquipment --> EmployeeConfirm
+EmployeeConfirm -- Received --> SetupGuide
+SetupGuide --> CreateAccounts
+CreateAccounts --> ITTicketDB
+ITTicketDB --> AccessProvision
+EmployeeConfirm -- Not Received --> IssueResolution
+IssueResolution --> HelpdeskSub
+HelpdeskSub --> ShipEquipment
+SetupGuide --> ConnectivityCheck
+ConnectivityCheck --> VPNConfig
+VPNConfig --> VPNDecision
+VPNDecision -- Success --> SecurityTraining
+VPNDecision -- Failure --> IssueResolution
+SecurityTraining --> TrainingPortal
+TrainingPortal --> PolicyAck
+PolicyAck --> ProductivityTools
+ProductivityTools --> CollaborationSuite
+CollaborationSuite --> TestAccess
+AccessProvision --> AccessDB
+AccessDB --> TestAccess
+TestAccess --> AccessDecision
+AccessDecision -- Yes --> ScheduleOrientation
+AccessDecision -- No --> IssueResolution
+ScheduleOrientation --> OrientationSession
+OrientationSession --> FeedbackForm
+FeedbackForm --> ComplianceAudit
+ComplianceAudit --> EmptyNode
+EmptyNode --> End

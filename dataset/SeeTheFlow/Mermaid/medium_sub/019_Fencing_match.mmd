@@ -1,0 +1,90 @@
+flowchart TD
+
+Start([Fencing Match Begins])
+End([Match Concluded])
+Transition([ ])
+ScoreDB[(Official Scoring System)]
+VideoDB[(Video Replay Archive)]
+Medical([Medical Assistance Required])
+
+Start --> CheckIn
+
+subgraph Pre_Bout_Preparation [Pre-Bout Preparation]
+CheckIn[Verify fencers registration and equipment]
+GearInspect{Equipment compliant?}
+FixGear[Resolve equipment issues]
+WeaponTest[Conduct weapon and body cord test]
+AssignRef[Assign referee and judges]
+ReadyCall[Call athletes to en garde lines]
+Salute[Respectful salute between opponents]
+RuleBrief[[Review rules and scoring protocol]]
+CheckIn --> GearInspect
+GearInspect -- No --> FixGear
+FixGear --> GearInspect
+GearInspect -- Yes --> WeaponTest
+WeaponTest --> AssignRef
+AssignRef --> RuleBrief
+RuleBrief --> ReadyCall
+ReadyCall --> Salute
+end
+
+Salute --> Transition
+Transition --> StartBout
+
+subgraph Bout_Execution [Bout Execution]
+StartBout[Referee signals start of fencing]
+TimerStart[Activate match timer]
+Exchange[Engage in tactical exchange]
+TouchScored{Valid touch registered?}
+AwardPoint[Referee awards point]
+UpdateScore[/Update scoreboard display/]
+ScoreCheck{Reached target score?}
+PeriodEnd{Time expired?}
+InjuryCheck{Injury or incident?}
+VideoReview[[Initiate video replay review]]
+Penalty[Issue penalty card]
+PriorityCheck{Priority required?}
+SuddenDeath[Conduct priority minute]
+StartBout --> TimerStart
+TimerStart --> Exchange
+Exchange --> TouchScored
+TouchScored -- Yes --> AwardPoint
+TouchScored -- No --> Exchange
+AwardPoint --> UpdateScore
+UpdateScore --> ScoreCheck
+ScoreCheck -- No --> Exchange
+ScoreCheck -- Yes --> PeriodEnd
+Exchange -- Foul detected --> Penalty
+Penalty --> UpdateScore
+Exchange -- Injury observed --> InjuryCheck
+InjuryCheck -- Yes --> Medical
+InjuryCheck -- No --> Exchange
+AwardPoint -- Disputed --> VideoReview
+VideoReview --> AwardPoint
+PeriodEnd -- Time remaining --> Exchange
+PeriodEnd -- Final period over --> PriorityCheck
+PriorityCheck -- Tie --> SuddenDeath
+SuddenDeath --> UpdateScore
+end
+
+ScoreCheck -- Victory --> ConfirmWinner
+PriorityCheck -- Winner decided --> ConfirmWinner
+
+subgraph Post_Bout_Processing [Post-Bout Processing]
+ConfirmWinner[Referee confirms winner]
+RecordResult[/Record official result sheet/]
+UploadData[Store match data digitally]
+Sportsmanship[Final salute and handshake]
+Announce[Publicly announce match result]
+ArchiveVideo[Archive bout footage]
+ConfirmWinner --> Sportsmanship
+Sportsmanship --> RecordResult
+RecordResult --> UploadData
+UploadData --> ArchiveVideo
+ArchiveVideo --> Announce
+end
+
+UpdateScore --> ScoreDB
+ArchiveVideo --> VideoDB
+Medical --> End
+Announce --> End

@@ -1,0 +1,93 @@
+flowchart TD
+
+%% Independent Nodes
+A([Donor Arrives])
+Z([Donation Process Completed])
+DB[(Central Blood Bank Database)]
+E([ ])
+
+A --> B
+Z --> E
+
+%% Registration Phase
+subgraph Registration Phase
+    B[/Provide identification and contact details/]
+    C[Create or retrieve donor record]
+    D{Existing donor?}
+    F[Verify donor eligibility history]
+    G[Create new donor profile]
+    H[(Donor Records Database)]
+    I[[Update donor registry system]]
+end
+
+B --> C
+C --> D
+D -- Yes --> F
+D -- No --> G
+F --> I
+G --> I
+I --> H
+H --> J
+
+%% Health Screening Phase
+subgraph Health Screening
+    J[Complete health questionnaire]
+    K[/Capture vital signs/]
+    L[Assess medical history]
+    M{Meets eligibility criteria?}
+    N[Defer donor temporarily]
+    O[Approve donor for donation]
+    P[/Inform donor about deferral reason/]
+end
+
+J --> K
+K --> L
+L --> M
+M -- No --> N
+N --> P
+P --> Z
+M -- Yes --> O
+
+%% Collection Phase
+subgraph Blood Collection
+    Q[Prepare donation area]
+    R[Sanitize venipuncture site]
+    S[[Perform venipuncture procedure]]
+    T[/Collect blood unit/]
+    U{Adverse reaction?}
+    V[Provide immediate care]
+    W[Complete donation successfully]
+    X[/Label blood bag with barcode/]
+    Y[(Blood Inventory Database)]
+end
+
+O --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+V --> W
+U -- No --> W
+W --> X
+X --> Y
+Y --> DB
+
+%% Post-Donation Phase
+subgraph Post-Donation Care
+    AA[Monitor donor recovery]
+    AB[/Provide refreshments/]
+    AC[Give post-donation instructions]
+    AD{Stable condition?}
+    AE[Extend observation period]
+    AF[Release donor]
+end
+
+W --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AF
+AD -- Yes --> AF
+AF --> Z

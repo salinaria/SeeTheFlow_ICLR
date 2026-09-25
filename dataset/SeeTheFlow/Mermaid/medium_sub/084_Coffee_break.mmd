@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Coffee Break Triggered])
+CalendarCheck[/Check calendar availability/]
+BreakLog[(Break Log Database)]
+End([Return to Work])
+EmptyEnd([ ])
+
+Start --> CalendarCheck
+CalendarCheck -- Available --> DecideLocation
+CalendarCheck -- Busy --> RescheduleBreak
+RescheduleBreak[Adjust break timing]
+RescheduleBreak --> End
+
+subgraph Preparation Phase
+DecideLocation{Workplace or Cafe?}
+SelectSupplies[Gather cup and essentials]
+CheckMachine{Coffee machine available?}
+RefillWater[/Refill water tank/]
+GrindBeans[Grind coffee beans]
+UsePods[Insert coffee pod]
+BoilWater[Heat water]
+PrepareMug[Place mug under dispenser]
+end
+
+subgraph Brewing Phase
+StartMachine[Start brewing process]
+MonitorBrew[Observe extraction flow]
+BrewReady{Coffee ready?}
+PourCoffee[Pour coffee into cup]
+AddExtras{Add milk or sugar?}
+AddMilk[Add milk]
+AddSugar[Add sugar]
+StirCoffee[Stir the coffee]
+end
+
+subgraph Break Experience
+ChooseSpot[Select comfortable spot]
+EnjoyCoffee[Drink and relax]
+Socialize{Colleagues nearby?}
+ChatPeers[Engage in conversation]
+QuietTime[Enjoy quiet moment]
+CheckTime{Break time over?}
+CleanUp[Dispose waste and rinse cup]
+LogBreak[[Record break details]]
+end
+
+DecideLocation -- Workplace --> SelectSupplies
+DecideLocation -- Cafe --> OrderCoffee
+OrderCoffee[Order coffee from barista]
+OrderCoffee --> WaitOrder
+WaitOrder[Wait for order preparation]
+WaitOrder --> ReceiveOrder
+ReceiveOrder[/Receive prepared coffee/]
+ReceiveOrder --> ChooseSpot
+
+SelectSupplies --> CheckMachine
+CheckMachine -- No --> RefillWater
+CheckMachine -- Yes --> GrindBeans
+RefillWater --> GrindBeans
+GrindBeans --> BoilWater
+BoilWater --> PrepareMug
+PrepareMug --> StartMachine
+UsePods --> StartMachine
+
+StartMachine --> MonitorBrew
+MonitorBrew --> BrewReady
+BrewReady -- Yes --> PourCoffee
+BrewReady -- No --> MonitorBrew
+PourCoffee --> AddExtras
+AddExtras -- Milk --> AddMilk
+AddExtras -- Sugar --> AddSugar
+AddExtras -- None --> ChooseSpot
+AddMilk --> StirCoffee
+AddSugar --> StirCoffee
+StirCoffee --> ChooseSpot
+
+ChooseSpot --> EnjoyCoffee
+EnjoyCoffee --> Socialize
+Socialize -- Yes --> ChatPeers
+Socialize -- No --> QuietTime
+ChatPeers --> CheckTime
+QuietTime --> CheckTime
+CheckTime -- No --> EnjoyCoffee
+CheckTime -- Yes --> CleanUp
+CleanUp --> LogBreak
+LogBreak --> BreakLog
+BreakLog --> End
+End --> EmptyEnd

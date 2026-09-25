@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+DB[(DB)]
+Transition([Transition])
+
+Start --> Trigger
+Trigger --> DB
+DB --> ReviewCheck{ReviewCheck}
+
+ReviewCheck -- Approved --> Transition
+ReviewCheck -- Rejected --> End([End])
+
+Transition --> PlanStart
+
+subgraph Planning Phase
+PlanStart[PlanStart]
+BudgetCalc[BudgetCalc]
+VendorContact[VendorContact]
+RiskAssess[RiskAssess]
+ApprovalBoard{ApprovalBoard}
+BoardReview[[BoardReview]]
+ConfirmVendors[ConfirmVendors]
+end
+
+PlanStart --> BudgetCalc
+BudgetCalc --> VendorContact
+VendorContact --> RiskAssess
+RiskAssess --> ApprovalBoard
+ApprovalBoard -- Yes --> BoardReview
+ApprovalBoard -- No --> ConfirmVendors
+BoardReview -- Approved --> ConfirmVendors
+BoardReview -- Denied --> End
+
+subgraph Preparation Phase
+NotifyParents[/NotifyParents/]
+CollectForms[CollectForms]
+PaymentProcess[/PaymentProcess/]
+MedicalInfo[/MedicalInfo/]
+FormCheck{FormCheck}
+Reminder[[Reminder]]
+FinalizeList[FinalizeList]
+end
+
+ConfirmVendors --> NotifyParents
+NotifyParents --> CollectForms
+CollectForms --> PaymentProcess
+PaymentProcess --> MedicalInfo
+MedicalInfo --> FormCheck
+FormCheck -- No --> Reminder
+Reminder --> CollectForms
+FormCheck -- Yes --> FinalizeList
+
+subgraph Execution Phase
+PreTripBrief[PreTripBrief]
+Depart([Depart])
+Travel[Travel]
+AttendActivities[AttendActivities]
+SafetyCheck{SafetyCheck}
+IncidentReport[[IncidentReport]]
+ReturnSchool[ReturnSchool]
+end
+
+FinalizeList --> PreTripBrief
+PreTripBrief --> Depart
+Depart --> Travel
+Travel --> AttendActivities
+AttendActivities --> SafetyCheck
+SafetyCheck -- Yes --> IncidentReport
+IncidentReport --> ReturnSchool
+SafetyCheck -- No --> ReturnSchool
+
+ReturnSchool --> Feedback[/Feedback/]
+Feedback --> Archive[(Archive)]
+Archive --> EndSuccess([EndSuccess])

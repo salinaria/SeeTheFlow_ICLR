@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive parameter 'conf'"/]
+    B --> C{"Is 'conf' not None?"}
+    C -->|"Yes"| D["Loop through 'conf'"]
+    D --> E["Retrieve 'key' and 'value'"]
+    E --> F["Assign 'value' to 'self.__conf[key]'"]
+    F --> G{"Is there another item?"}
+    G -->|"Yes"| E
+    G -->|"No"| H[/"Return instance 'self'"/]
+    C -->|"No"| H
+    H --> I(["End"])

@@ -1,0 +1,79 @@
+graph BT
+    N0([start])
+    N1(Home Health Aide Services)
+    N2([Chronic Disease Management])
+    N3[[Fall Prevention]]
+    N4(Physical Therapy)
+    N5(Elder Abuse Prevention)
+    N6[/Meal Preparation/]
+    N7[(Respite Care)]
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    subgraph Personal Care Assistance
+        nest0_0[Pain Management]
+        nest0_1[Long_Term Care Planning]
+        nest0_2[Companionship]
+        nest0_3([Smart Home Integration for Seniors])
+    end
+    subgraph Emergency Response System Monitoring
+        nest1_0(Medication Management)
+        nest1_1[/Community Resource Connection/]
+        nest1_2[Occupational Therapy]
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 --> N6
+    N6 -.-> N7
+    nest0_0 --> |yes| nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 -.-> nest0_3
+    N6 --> nest0_0
+    nest0_3 -.-> N2
+    nest1_0 --> nest1_1
+    nest1_1 --> nest1_2
+    N6 --> |no| nest1_0
+    nest1_2 -.-> N5
+    N0 --> S0
+    S0 --> N2
+    S0 --> |yes| N3
+    S0 -.-> N4
+    N4 --> S1
+    S1 -.-> N6
+    S1 --> N7
+    N0 --> |no| M0
+    N1 --> M0
+    M0 --> N4
+    style S0 fill:#CADEDE,stroke:#94C0C0
+    style S1 fill:#D6D9F0,stroke:#9FA9E1
+    style M0 fill:#DACBE3,stroke:#A188D0
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#94C0C0,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#A188D0,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#9FA9E1,stroke-width:2px,fill:none;

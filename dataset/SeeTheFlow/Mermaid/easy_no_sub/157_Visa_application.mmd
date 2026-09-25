@@ -1,0 +1,50 @@
+flowchart TD
+A([Start Visa Application]) 
+B[/Submit personal information and travel details/]
+C[Create applicant profile]
+D[(Applicant Database)]
+E{Is passport valid?}
+F[Renew passport before proceeding]
+G{Select visa category}
+H[[Check eligibility criteria]]
+I{Eligible for selected visa?}
+J[/Upload supporting documents/]
+K[(Document Repository)]
+L[Pay visa processing fee]
+M[/Receive payment confirmation/]
+N{Payment successful?}
+O[Schedule biometric appointment]
+P[[Conduct background verification]]
+Q{Background check cleared?}
+R[Consular officer reviews application]
+S{Approved?}
+T([Issue visa and notify applicant])
+U([Reject application and notify applicant])
+V([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+E -- Yes --> G
+F --> G
+G --> H
+H --> I
+I -- No --> U
+I -- Yes --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- No --> L
+N -- Yes --> O
+O --> P
+P --> Q
+Q -- No --> U
+Q -- Yes --> R
+R --> S
+S -- Approved --> T
+S -- Rejected --> U
+T --> V
+U --> V

@@ -1,0 +1,123 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Stadiums])
+END([Stadiums])
+TRANSITION1([ ])
+TRANSITION2([ ])
+StatsDB[(Game Statistics Database)]
+ReplayDB[(Video Replay Archive)]
+
+START --> TRANSITION1
+TRANSITION1 --> PREP1
+GAMEEND --> TRANSITION2
+TRANSITION2 --> END
+
+%% =======================
+subgraph Pre_Game_Preparation
+PREP1[Teams arrive at arena]
+PREP2[/Verify player eligibility/]
+PREP3[Warm-up session begins]
+PREP4[[Medical and fitness check]]
+PREP5{All players fit to play?}
+PREP6[Adjust starting lineup]
+PREP7[Confirm starting five]
+PREP8[/Upload roster to system/]
+PREP9[(Official Score System)]
+PREP10[Coaches discuss strategy]
+
+PREP1 --> PREP2
+PREP2 --> PREP3
+PREP3 --> PREP4
+PREP4 --> PREP5
+PREP5 -- No --> PREP6
+PREP6 --> PREP7
+PREP5 -- Yes --> PREP7
+PREP7 --> PREP8
+PREP8 --> PREP9
+PREP7 --> PREP10
+PREP10 --> TIP1
+end
+
+%% =======================
+subgraph Game_Play
+TIP1[Opening tip-off]
+TIP2{Possession secured?}
+OFF1[Half-court offense]
+OFF2[Attempt shot]
+OFF3{Shot successful?}
+OFF4[Update scoreboard]
+OFF5[/Record scoring play/]
+DEF1[Transition defense]
+FOUL1{Foul committed?}
+FOUL2[Call foul]
+FOUL3{Free throws awarded?}
+FT1[Attempt free throw]
+REB1{Rebound secured?}
+TURN1{Turnover occurred?}
+SUB1[[Player substitution routine]]
+TIME1{Timeout requested?}
+TIME2[Conduct timeout huddle]
+CLOCK1[Game clock running]
+QTR1{End of quarter?}
+BREAK1[Quarter break activities]
+
+TIP1 --> TIP2
+TIP2 -- Yes --> OFF1
+TIP2 -- No --> DEF1
+OFF1 --> OFF2
+OFF2 --> OFF3
+OFF3 -- Yes --> OFF4
+OFF4 --> OFF5
+OFF5 --> StatsDB
+OFF3 -- No --> REB1
+REB1 -- Yes --> OFF1
+REB1 -- No --> DEF1
+DEF1 --> TURN1
+TURN1 -- Yes --> OFF1
+TURN1 -- No --> FOUL1
+FOUL1 -- Yes --> FOUL2
+FOUL2 --> FOUL3
+FOUL3 -- Yes --> FT1
+FT1 --> OFF4
+FOUL3 -- No --> OFF1
+FOUL1 -- No --> OFF1
+OFF1 --> TIME1
+TIME1 -- Yes --> TIME2
+TIME2 --> OFF1
+TIME1 -- No --> CLOCK1
+CLOCK1 --> QTR1
+QTR1 -- No --> OFF1
+QTR1 -- Yes --> BREAK1
+BREAK1 --> TIP1
+OFF1 --> SUB1
+SUB1 --> OFF1
+OFF2 --> ReplayDB
+end
+
+%% =======================
+subgraph Game_Conclusion
+ENDCHK{Final buzzer sounded?}
+WIN1{Tie game?}
+OT1[Start overtime period]
+WIN2[Determine winning team]
+CER1[Post-game handshake]
+CER2[/Publish final statistics/]
+MEDIA1[[Media interview process]]
+ARCH1[Archive match data]
+GAMEEND[Game officially closed]
+
+BREAK1 --> ENDCHK
+ENDCHK -- No --> TIP1
+ENDCHK -- Yes --> WIN1
+WIN1 -- Yes --> OT1
+OT1 --> TIP1
+WIN1 -- No --> WIN2
+WIN2 --> CER1
+CER1 --> CER2
+CER2 --> StatsDB
+CER2 --> MEDIA1
+MEDIA1 --> ARCH1
+ARCH1 --> ReplayDB
+ARCH1 --> GAMEEND
+end

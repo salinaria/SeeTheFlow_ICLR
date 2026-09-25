@@ -1,0 +1,74 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+StatsDB[(StatsDB)]
+ReplayCenter[[ReplayCenter]]
+
+Start --> Transition
+Transition --> Arrival[/Arrival/]
+Arrival --> Warmup[Warmup]
+
+subgraph Pre-Game Preparation
+    Lineup[Lineup]
+    StrategyMeeting[StrategyMeeting]
+    UniformCheck{UniformCheck}
+    FixIssues[FixIssues]
+    ReadySignal[ReadySignal]
+end
+
+Warmup --> Lineup
+Lineup --> StrategyMeeting
+StrategyMeeting --> UniformCheck
+UniformCheck -- No --> FixIssues
+FixIssues --> UniformCheck
+UniformCheck -- Yes --> ReadySignal
+
+ReadySignal --> TipOff([TipOff])
+
+subgraph Game Play
+    OpeningTip[OpeningTip]
+    Possession[Possession]
+    ShotAttempt[ShotAttempt]
+    ScoreUpdate[/ScoreUpdate/]
+    Turnover[Turnover]
+    FoulCheck{FoulCheck}
+    FreeThrows[FreeThrows]
+    QuarterEnd{QuarterEnd}
+end
+
+TipOff --> OpeningTip
+OpeningTip --> Possession
+Possession --> ShotAttempt
+ShotAttempt -- Successful --> ScoreUpdate
+ShotAttempt -- Missed --> Turnover
+Turnover --> Possession
+Possession --> FoulCheck
+FoulCheck -- Yes --> FreeThrows
+FreeThrows --> ScoreUpdate
+FoulCheck -- No --> QuarterEnd
+ScoreUpdate --> StatsDB
+QuarterEnd -- No --> Possession
+
+subgraph Game Management
+    TimeoutCall[TimeoutCall]
+    ReviewDecision{ReviewDecision}
+    AdjustStrategy[AdjustStrategy]
+    RecordStats[/RecordStats/]
+end
+
+QuarterEnd -- Yes --> TimeoutCall
+TimeoutCall --> AdjustStrategy
+AdjustStrategy --> Possession
+ScoreUpdate --> RecordStats
+RecordStats --> StatsDB
+FoulCheck --> ReviewDecision
+ReviewDecision -- Yes --> ReplayCenter
+ReplayCenter --> ScoreUpdate
+ReviewDecision -- No --> Possession
+
+OvertimeCheck{OvertimeCheck}
+QuarterEnd --> OvertimeCheck
+OvertimeCheck -- Yes --> OpeningTip
+OvertimeCheck -- No --> End

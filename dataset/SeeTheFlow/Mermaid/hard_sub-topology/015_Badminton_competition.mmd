@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+
+DBPlayers[(DBPlayers)]
+DBResults[(DBResults)]
+DBRankings[(DBRankings)]
+
+Start --> Transition1
+Transition1 --> RegOpen
+DBResults --> End
+
+subgraph Registration and Eligibility
+RegOpen[RegOpen]
+PlayerApply[/PlayerApply/]
+UploadDocs[/UploadDocs/]
+FeePayment[/FeePayment/]
+CheckEligibility{CheckEligibility}
+ApprovePlayer[ApprovePlayer]
+RejectPlayer[RejectPlayer]
+UpdateDB[UpdateDB]
+CloseReg[CloseReg]
+GenerateList[[GenerateList]]
+EndReg([EndReg])
+
+RegOpen --> PlayerApply
+PlayerApply --> UploadDocs
+UploadDocs --> FeePayment
+FeePayment -- Payment success --> CheckEligibility
+FeePayment -- Payment failure --> RejectPlayer
+CheckEligibility -- Yes --> ApprovePlayer
+CheckEligibility -- No --> RejectPlayer
+ApprovePlayer --> UpdateDB
+RejectPlayer --> EndReg
+UpdateDB --> DBPlayers
+DBPlayers --> CloseReg
+CloseReg --> GenerateList
+GenerateList --> EndReg
+end
+
+EndReg --> Transition2
+
+subgraph Tournament Planning
+CreateDraw[[CreateDraw]]
+SeedPlayers[SeedPlayers]
+ScheduleMatches[ScheduleMatches]
+AssignCourts[AssignCourts]
+PublishSchedule[/PublishSchedule/]
+NotifyPlayers[/NotifyPlayers/]
+PrepareVenue[PrepareVenue]
+UmpireAssign[UmpireAssign]
+ReadyCheck{ReadyCheck}
+FixIssues[FixIssues]
+PlanningComplete([PlanningComplete])
+
+Transition2 --> CreateDraw
+CreateDraw --> SeedPlayers
+SeedPlayers --> ScheduleMatches
+ScheduleMatches --> AssignCourts
+AssignCourts --> PublishSchedule
+PublishSchedule --> NotifyPlayers
+NotifyPlayers --> PrepareVenue
+PrepareVenue --> UmpireAssign
+UmpireAssign --> ReadyCheck
+ReadyCheck -- Yes --> PlanningComplete
+ReadyCheck -- No --> FixIssues
+FixIssues --> PrepareVenue
+end
+
+PlanningComplete --> MatchStart
+
+subgraph Match Execution
+MatchStart[MatchStart]
+PlayerCheckIn[/PlayerCheckIn/]
+VerifyIdentity{VerifyIdentity}
+WarmUp[WarmUp]
+CoinToss[CoinToss]
+PlayGame[PlayGame]
+RecordScore[/RecordScore/]
+InjuryCheck{InjuryCheck}
+MedicalTimeout[MedicalTimeout]
+ResumeMatch[ResumeMatch]
+DetermineWinner{DetermineWinner}
+AnnounceWinner[AnnounceWinner]
+UpdateResults[UpdateResults]
+AdvancePlayer[AdvancePlayer]
+EliminatePlayer[EliminatePlayer]
+MatchEnd([MatchEnd])
+
+MatchStart --> PlayerCheckIn
+PlayerCheckIn --> VerifyIdentity
+VerifyIdentity -- Yes --> WarmUp
+VerifyIdentity -- No --> EliminatePlayer
+WarmUp --> CoinToss
+CoinToss --> PlayGame
+PlayGame --> RecordScore
+RecordScore --> InjuryCheck
+InjuryCheck -- Yes --> MedicalTimeout
+InjuryCheck -- No --> DetermineWinner
+MedicalTimeout --> ResumeMatch
+ResumeMatch --> PlayGame
+DetermineWinner -- No --> PlayGame
+DetermineWinner -- Yes --> AnnounceWinner
+AnnounceWinner --> UpdateResults
+UpdateResults --> DBResults
+UpdateResults --> AdvancePlayer
+UpdateResults --> EliminatePlayer
+AdvancePlayer --> MatchEnd
+EliminatePlayer --> MatchEnd
+end
+
+MatchEnd --> RankingUpdate
+
+RankingUpdate[[RankingUpdate]]
+RankingUpdate --> DBRankings
+DBRankings --> PublishFinal[/PublishFinal/]
+PublishFinal --> AwardCeremony[AwardCeremony]
+AwardCeremony --> End

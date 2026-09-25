@@ -1,0 +1,91 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Dinner Invitation Received])
+End([Evening Concluded])
+Blank1([ ])
+FamilyDB[(Family Preferences Database)]
+FollowUp[[Send Thank You Message]]
+
+%% المجموعة 1: التحضير قبل العشاء
+subgraph Preparation Phase
+A1[/Receive invitation details/]
+A2{Is the date available?}
+A3[Confirm attendance with appreciation]
+A4[Politely decline with reason]
+A5[[Coordinate with spouse on expectations]]
+A6[Review dietary restrictions]
+A7{Any special dietary needs?}
+A8[Select appropriate dish or gift]
+A9[Purchase ingredients or gift item]
+A10[Plan conversation topics]
+A11[Choose respectful outfit]
+A12[Arrange transportation logistics]
+end
+
+%% المجموعة 2: الوصول والتفاعل
+subgraph Arrival and Engagement
+B1([Arrive at in-laws home])
+B2[Warm greeting and handshake]
+B3[/Offer brought dish or gift/]
+B4{Is everyone present?}
+B5[Engage in small talk]
+B6[Assist with table setup]
+B7[[Observe family dynamics]]
+B8{Sensitive topic raised?}
+B9[Respond diplomatically]
+B10[Redirect conversation gracefully]
+B11[Express appreciation for the meal]
+end
+
+%% المجموعة 3: إغلاق الأمسية
+subgraph Closing and Follow Up
+C1[Participate in cleanup]
+C2{Offer help accepted?}
+C3[Continue light conversation]
+C4[Prepare to depart respectfully]
+C5[/Thank hosts sincerely/]
+C6[Travel back home]
+C7[Reflect on evening with spouse]
+end
+
+%% الاتصالات
+Start --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A4
+A3 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A10
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 --> Blank1
+Blank1 --> B1
+A6 -- Update --> FamilyDB
+FamilyDB --> A8
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B6
+B5 --> B7
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B11
+B9 --> B10
+B10 --> B11
+B11 --> C1
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C4
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Appreciation message --> FollowUp
+FollowUp --> End

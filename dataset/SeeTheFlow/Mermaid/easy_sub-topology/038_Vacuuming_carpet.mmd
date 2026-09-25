@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+HomeDB[(HomeDB)]
+
+Start --> CheckSchedule
+CheckSchedule[/CheckSchedule/]
+CheckSchedule -- Logged --> HomeDB
+CheckSchedule --> Transition
+
+subgraph Preparation Phase
+    InspectArea[InspectArea]
+    ClearItems[ClearItems]
+    CheckBag{CheckBag}
+    EmptyBag[EmptyBag]
+    CheckFilter{CheckFilter}
+    CleanFilter[CleanFilter]
+    PlugIn[/PlugIn/]
+end
+
+Transition --> InspectArea
+InspectArea --> ClearItems
+ClearItems --> CheckBag
+CheckBag -- Yes --> EmptyBag
+CheckBag -- No --> CheckFilter
+EmptyBag --> CheckFilter
+CheckFilter -- Dirty --> CleanFilter
+CheckFilter -- Clean --> PlugIn
+CleanFilter --> PlugIn
+
+subgraph Vacuuming Operation
+    PowerOn[PowerOn]
+    AdjustHeight[AdjustHeight]
+    StartPass[[StartPass]]
+    Overlap{Overlap}
+    RepeatPass[RepeatPass]
+    MoveSection[MoveSection]
+end
+
+PlugIn --> PowerOn
+PowerOn --> AdjustHeight
+AdjustHeight --> StartPass
+StartPass --> Overlap
+Overlap -- No --> RepeatPass
+Overlap -- Yes --> MoveSection
+RepeatPass --> MoveSection
+
+subgraph Completion Phase
+    MoreAreas{MoreAreas}
+    PowerOff[PowerOff]
+    Unplug[/Unplug/]
+    StoreUnit[StoreUnit]
+    UpdateLog[/UpdateLog/]
+end
+
+MoveSection --> MoreAreas
+MoreAreas -- Yes --> StartPass
+MoreAreas -- No --> PowerOff
+PowerOff --> Unplug
+Unplug --> StoreUnit
+StoreUnit --> UpdateLog
+UpdateLog -- Saved --> HomeDB
+UpdateLog --> End

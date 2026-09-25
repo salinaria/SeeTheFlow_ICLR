@@ -1,0 +1,47 @@
+flowchart TD
+A([Golf Course Lifecycle Begins])
+B([ ])
+C[/Player booking request received/]
+D[Check tee time availability]
+E{Tee Time Available?}
+F[Offer alternative slots]
+G[/Confirm reservation details/]
+H[(Booking Database)]
+I[[Process Payment Authorization]]
+J{Payment Approved?}
+K[Send confirmation email to player]
+L[Update tee sheet schedule]
+M[Prepare course and assign staff]
+N[Groundskeeping Operations]
+O{Weather Conditions Acceptable?}
+P[Delay tee times and notify players]
+Q[Player check-in at clubhouse]
+R[/Collect scorecards and cart assignment/]
+S[Monitor pace of play]
+T[(Course Performance Data)]
+U[[Generate Daily Revenue Report]]
+V([Golf Day Closed])
+
+A --> B
+B --> C -- Player initiates booking -->
+C --> D
+D --> E
+E -- No --> F
+F --> C -- Player selects new time -->
+E -- Yes --> G
+G --> I
+I --> J
+J -- No --> F
+J -- Yes --> H
+H --> K
+K --> L
+L --> M
+M --> O
+O -- No --> P
+P --> Q -- Conditions improve -->
+O -- Yes --> Q
+Q --> R
+R --> S
+S --> T -- Capture metrics -->
+T --> U
+U --> V -- End of operations -->

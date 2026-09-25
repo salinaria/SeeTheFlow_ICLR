@@ -1,0 +1,103 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+CRM[(CRM)]
+ContentDB[(ContentDB)]
+Notify[/Notify/]
+
+Start -->|e| LeadCapture[/LeadCapture/]
+LeadCapture --> CRM
+CRM --> QualifyLead{QualifyLead}
+QualifyLead -- No --> Disqualify[Disqualify]
+Disqualify --> Exit
+QualifyLead -- Yes --> DiscoverySchedule[DiscoverySchedule]
+
+subgraph Preparation Phase
+    Research[Research]
+    IdentifyStakeholders[IdentifyStakeholders]
+    DefineObjectives[DefineObjectives]
+    TailorValueProp[TailorValueProp]
+    PrepareDeck[[PrepareDeck]]
+    GatherCaseStudies[GatherCaseStudies]
+    ReviewPricing[ReviewPricing]
+    RehearsePitch[RehearsePitch]
+end
+
+DiscoverySchedule -->|e| Research
+Research --> IdentifyStakeholders
+IdentifyStakeholders --> DefineObjectives
+DefineObjectives --> TailorValueProp
+TailorValueProp --> PrepareDeck
+PrepareDeck --> GatherCaseStudies
+GatherCaseStudies --> ReviewPricing
+ReviewPricing --> RehearsePitch
+
+subgraph Discovery Phase
+    ConductMeeting[ConductMeeting]
+    AskQuestions[AskQuestions]
+    CapturePainPoints[/CapturePainPoints/]
+    AssessBudget{AssessBudget}
+    AssessAuthority{AssessAuthority}
+    AssessTimeline{AssessTimeline}
+    UpdateCRM[/UpdateCRM/]
+end
+
+RehearsePitch --> ConductMeeting
+ConductMeeting --> AskQuestions
+AskQuestions --> CapturePainPoints
+CapturePainPoints --> AssessBudget
+AssessBudget -- No --> HandleBudget[HandleBudget]
+AssessBudget -- Yes --> AssessAuthority
+HandleBudget --> AssessAuthority
+AssessAuthority -- No --> ScheduleWithDecisionMaker[ScheduleWithDecisionMaker]
+AssessAuthority -- Yes --> AssessTimeline
+ScheduleWithDecisionMaker --> AssessTimeline
+AssessTimeline --> UpdateCRM
+UpdateCRM --> CRM
+
+subgraph Pitch Delivery Phase
+    PresentSolution[PresentSolution]
+    DemoProduct[[DemoProduct]]
+    ShareCaseStudies[ShareCaseStudies]
+    HandleObjections{HandleObjections}
+    ClarifyConcerns[ClarifyConcerns]
+    ConfirmValue{ConfirmValue}
+    DiscussPricing[DiscussPricing]
+    ProposalSent[/ProposalSent/]
+end
+
+CRM -->|e| PresentSolution
+PresentSolution --> DemoProduct
+DemoProduct --> ShareCaseStudies
+ShareCaseStudies --> HandleObjections
+HandleObjections -- Yes --> ClarifyConcerns
+ClarifyConcerns --> ConfirmValue
+HandleObjections -- No --> ConfirmValue
+ConfirmValue -- No --> NurtureSequence[NurtureSequence]
+ConfirmValue -- Yes --> DiscussPricing
+DiscussPricing --> ProposalSent
+ProposalSent --> ContentDB
+
+subgraph Closing Phase
+    FollowUpCall[FollowUpCall]
+    NegotiateTerms{NegotiateTerms}
+    AdjustProposal[AdjustProposal]
+    FinalApproval{FinalApproval}
+    SendContract[/SendContract/]
+    ReceiveSignature[/ReceiveSignature/]
+    OnboardClient[[OnboardClient]]
+end
+
+ProposalSent --> FollowUpCall
+FollowUpCall --> NegotiateTerms
+NegotiateTerms -- Yes --> AdjustProposal
+AdjustProposal -->|e| FollowUpCall
+NegotiateTerms -- No --> FinalApproval
+FinalApproval -- No --> FollowUpCall
+FinalApproval -- Yes --> SendContract
+SendContract --> ReceiveSignature
+ReceiveSignature -->|e| OnboardClient
+OnboardClient --> Notify
+Notify --> End

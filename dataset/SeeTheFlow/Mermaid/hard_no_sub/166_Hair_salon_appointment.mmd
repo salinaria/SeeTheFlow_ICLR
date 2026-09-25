@@ -1,0 +1,95 @@
+flowchart TD
+
+A([Start]) 
+B([ ])
+C[Client considers booking a service]
+D{Existing client?}
+E[/Collect new client details/]
+F[Retrieve client profile]
+G[(Client Database)]
+H[Browse available services]
+I[(Service Catalog)]
+J{Service selected?}
+K[Provide service recommendations]
+L[Select preferred stylist]
+M[(Stylist Schedule DB)]
+N{Stylist available?}
+O[Offer alternative stylist]
+P{Accept alternative?}
+Q[Choose date and time]
+R{Slot available?}
+S[Suggest nearby time slots]
+T[/Capture appointment request/]
+U[[Validate business rules]]
+V{Within business hours?}
+W[Adjust to valid hours]
+X[[Calculate service price]]
+Y[/Present price estimate/]
+Z{Client confirms booking?}
+AA[Create appointment record]
+AB[(Appointment Database)]
+AC[/Send confirmation message/]
+AD[[Process deposit payment]]
+AE{Payment successful?}
+AF[Notify payment failure]
+AG[Issue receipt]
+AH[Update stylist calendar]
+AI[Prepare reminder schedule]
+AJ[[Send reminder notifications]]
+AK{Client requests reschedule?}
+AL[Modify appointment details]
+AM{Client cancels appointment?}
+AN[Apply cancellation policy]
+AO[Free reserved time slot]
+AP([End])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> F
+D -- No --> E
+E --> G
+F --> G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+K --> H
+J -- Yes --> L
+L --> M
+M --> N
+N -- No --> O
+O --> P
+P -- No --> L
+P -- Yes --> Q
+N -- Yes --> Q
+Q --> R
+R -- No --> S
+S --> Q
+R -- Yes --> T
+T --> U
+U --> V
+V -- No --> W
+W --> Q
+V -- Yes --> X
+X --> Y
+Y --> Z
+Z -- No --> AP
+Z -- Yes --> AA
+AA --> AB
+AB --> AD
+AD -- Success --> AG
+AD -- Failure --> AF
+AF --> Z
+AG --> AC
+AC --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AL --> M
+AK -- No --> AM
+AM -- Yes --> AN
+AN --> AO
+AO --> AP
+AM -- No --> AP

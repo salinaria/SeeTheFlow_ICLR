@@ -1,0 +1,66 @@
+flowchart TD
+    Start([Start Social Media Lifecycle])
+    End([Campaign Closed])
+    EmptyEnd([ ])
+    AudienceDB[(Audience Insights DB)]
+    MetricsDB[(Performance Metrics DB)]
+    Archive[(Content Archive)]
+
+    Start --> CP1
+
+    subgraph Content_Planning_Phase
+        CP1[Identify campaign objective and target audience]
+        CP2[/Collect audience insights/]
+        CP3[Define content strategy]
+        CP4{Is approval required?}
+        CP5[[Stakeholder Alignment]]
+        CP6[Content Calendar Update]
+    end
+
+    subgraph Creation_and_Review
+        CR1[Draft post copy and visuals]
+        CR2[/Upload media assets/]
+        CR3[[Brand Compliance Check]]
+        CR4{Content compliant?}
+        CR5[Revise content]
+        CR6[Finalize Post]
+    end
+
+    subgraph Publishing_and_Engagement
+        PE1[Schedule Post]
+        PE2[Publish to platform]
+        PE3[/Notify audience/]
+        PE4[Monitor Engagement]
+        PE5{High engagement?}
+        PE6[Community Management]
+        PE7[[Performance Analysis]]
+    end
+
+    CP1 --> CP2
+    CP2 -- Pull data --> AudienceDB
+    AudienceDB -- Insights --> CP3
+    CP3 --> CP4
+    CP4 -- Yes --> CP5
+    CP4 -- No --> CP6
+    CP5 --> CP6
+    CP6 --> CR1
+
+    CR1 --> CR2
+    CR2 --> CR3
+    CR3 --> CR4
+    CR4 -- No --> CR5
+    CR5 --> CR1
+    CR4 -- Yes --> CR6
+    CR6 --> PE1
+
+    PE1 -- Scheduled --> PE2
+    PE2 --> PE3
+    PE2 --> PE4
+    PE4 --> PE5
+    PE5 -- Yes --> PE6
+    PE5 -- No --> PE7
+    PE6 --> PE7
+    PE7 -- Store metrics --> MetricsDB
+    MetricsDB -- Report --> Archive
+    Archive --> End
+    End --> EmptyEnd

@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start Draining Fuel Tank"]) --> B[/"Locate Fuel Tank"/]
+    B --> C[/"Gather Tools and Containers"/]
+    C --> D{"Is there a drain plug?"}
+    D -->|Yes| E["Remove Drain Plug"]
+    E --> F[/"Drain Fuel into Pan"/]
+    F --> G["Reattach Plug"]
+    G --> H[/"Fuel Tank Drained and Sealed"/]
+    H --> I(["End"])
+    D -->|No| J["Locate Fuel Lines"]
+    J --> K{"Is there a fuel test port?"}
+    K -->|Yes| L["Use Fuel Test Port"]
+    L --> M[/"Drain Fuel into Containers"/]
+    M --> N{"Is all fuel drained?"}
+    N -->|No| L
+    N -->|Yes| O["Reattach Fuel Lines"]
+    O --> H
+    K -->|No| P["Turn Car On and Off to Drain"]
+    P --> Q[/"Monitor and Collect Fuel"/]
+    Q --> R{"Is all fuel drained?"}
+    R -->|No| P
+    R -->|Yes| O

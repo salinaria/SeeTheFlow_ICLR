@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Speed Dating Event Initiated])
+End([Event Closed])
+Transition([ ])
+
+GlobalDB[(Participant Database)]
+MatchDB[(Match Results Database)]
+
+Start --> Transition
+Transition --> PromoLaunch[Launch event promotion campaign]
+PromoLaunch --> RegOpen[/Open online registration form/]
+RegOpen --> GlobalDB
+
+subgraph Registration and Preparation
+    A1[Collect participant applications]
+    A2{Profile complete?}
+    A3[/Request missing information/]
+    A4[Approve participant]
+    A5[Send confirmation email with event details]
+    A6[(Store participant profiles)]
+    A7[[Verify payment transaction]]
+    A8{Payment successful?}
+    A9[/Notify payment failure/]
+end
+
+GlobalDB --> A1
+A1 --> A2
+A2 -- No --> A3
+A3 --> A1
+A2 -- Yes --> A7
+A7 --> A8
+A8 -- No --> A9
+A9 --> A7
+A8 -- Yes --> A4
+A4 --> A5
+A5 --> A6
+A6 --> PreEventBrief[Send pre-event briefing guide]
+
+subgraph Event Setup
+    B1[Prepare venue layout and seating plan]
+    B2[Assign participant ID badges]
+    B3[/Check-in participants at reception/]
+    B4{All participants arrived?}
+    B5[Adjust seating rotations dynamically]
+    B6[[Explain event rules and timing]]
+end
+
+PreEventBrief --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B4
+B4 -- Yes --> B6
+B6 --> SessionStart([Dating Rounds Begin])
+
+subgraph Speed Dating Rounds
+    C1[Start timed conversation round]
+    C2[/Ring bell after time expires/]
+    C3[Rotate participants to next seat]
+    C4{More rounds scheduled?}
+    C5[Collect match interest selections]
+    C6[(Temporary Match Storage)]
+end
+
+SessionStart --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C1
+C4 -- No --> C5
+C5 --> C6
+C6 --> MatchProcess[[Run mutual match algorithm]]
+
+MatchProcess --> MatchDB
+MatchDB --> Notify[/Send match result notifications/]
+Notify --> Feedback{Collect post-event feedback?}
+Feedback -- Yes --> Survey[/Distribute feedback survey/]
+Survey --> Analyze[Analyze satisfaction metrics]
+Feedback -- No --> CloseEvent[Finalize event report]
+Analyze --> CloseEvent
+CloseEvent --> End

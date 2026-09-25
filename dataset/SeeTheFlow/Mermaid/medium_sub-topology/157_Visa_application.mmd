@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+GlobalDB[(GlobalDB)]
+PaymentGateway[(PaymentGateway)]
+NotificationSystem[[NotificationSystem]]
+InterviewSystem[[InterviewSystem]]
+SecurityCheck[[SecurityCheck]]
+
+Start --> A1
+A25 -- Approved --> End
+A26 -- Rejected --> End
+End --> EmptyEnd
+
+subgraph Applicant_Preparation [Applicant_Preparation]
+A1[A1]
+A2{A2}
+A3[A3]
+A4[/A4/]
+A5[/A5/]
+A6[A6]
+A7{A7}
+A8[A8]
+A9[A9]
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A26
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A5
+A7 -- Yes --> A9
+end
+
+subgraph Fee_and_Registration [Fee_and_Registration]
+A10[/A10/]
+A11[/A11/]
+A12{A12}
+A13[A13]
+A14[A14]
+A9 --> A10
+A10 --> A11
+A11 --> PaymentGateway
+PaymentGateway -- Confirmation --> A12
+A12 -- No --> A11
+A12 -- Yes --> A13
+A13 --> A14
+A14 --> GlobalDB
+end
+
+subgraph Processing_and_Decision [Processing_and_Decision]
+A15[A15]
+A16{A16}
+A17[/A17/]
+A18[A18]
+A19{A19}
+A20[[A20]]
+A21[[A21]]
+A22{A22}
+A23[A23]
+A24{A24}
+A25([A25])
+A26([A26])
+GlobalDB --> A15
+A15 --> A16
+A16 -- Yes --> A17
+A17 --> NotificationSystem
+NotificationSystem --> A18
+A18 --> A15
+A16 -- No --> A19
+A19 -- Yes --> InterviewSystem
+InterviewSystem --> A20
+A20 --> A21
+A19 -- No --> A21
+A21 --> SecurityCheck
+SecurityCheck --> A22
+A22 -- No --> A26
+A22 -- Yes --> A23
+A23 --> A24
+A24 -- Yes --> A25
+A24 -- No --> A26
+A25 --> NotificationSystem
+A26 --> NotificationSystem
+end

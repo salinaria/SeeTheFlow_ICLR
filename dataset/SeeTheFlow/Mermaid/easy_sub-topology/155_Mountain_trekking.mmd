@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+WeatherDB[(WeatherDB)]
+MapDB[(MapDB)]
+
+Start --> PlanCheck
+
+subgraph Preparation Phase
+    PlanCheck[PlanCheck]
+    GearPack[GearPack]
+    FitnessCheck{FitnessCheck}
+    Permit[/Permit/]
+    GuideBook[[GuideBook]]
+end
+
+subgraph Ascent Phase
+    TrailStart[TrailStart]
+    PaceControl[PaceControl]
+    Hydration[/Hydration/]
+    WeatherCheck{WeatherCheck}
+    RouteAdjust[RouteAdjust]
+    EmergencyCall[[EmergencyCall]]
+end
+
+subgraph Summit and Descent Phase
+    SummitReach[SummitReach]
+    PhotoLog[/PhotoLog/]
+    DescentStart[DescentStart]
+    FatigueCheck{FatigueCheck}
+    RestPoint[RestPoint]
+    TrailEnd[TrailEnd]
+end
+
+PlanCheck --> GearPack
+GearPack --> FitnessCheck
+FitnessCheck -- Yes --> Permit
+FitnessCheck -- No --> Abort
+Permit --> GuideBook
+GuideBook -->|e| TrailStart
+Permit -->|e| WeatherDB
+WeatherDB -->|e| WeatherCheck
+TrailStart --> PaceControl
+PaceControl --> Hydration
+Hydration --> WeatherCheck
+WeatherCheck -- Stable --> RouteAdjust
+WeatherCheck -- Severe storm --> EmergencyCall
+RouteAdjust -->|e| SummitReach
+EmergencyCall --> Abort
+SummitReach --> PhotoLog
+PhotoLog --> DescentStart
+DescentStart --> FatigueCheck
+FatigueCheck -- Yes --> RestPoint
+FatigueCheck -- No --> TrailEnd
+RestPoint -->|e| TrailEnd
+TrailEnd --> End
+TrailStart -->|e| MapDB
+MapDB --> RouteAdjust

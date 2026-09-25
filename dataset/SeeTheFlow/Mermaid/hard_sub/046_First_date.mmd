@@ -1,0 +1,135 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([First Date Initiated])
+End([Date Concluded])
+ExitPositive([Potential Relationship])
+ExitNeutral([No Further Action])
+MemoryDB[(Shared Memories Log)]
+FeedbackDB[(Personal Reflection Notes)]
+Transition1([ ])
+Transition2([ ])
+
+Start --> Transition1
+
+%% Phase 1: Preparation
+subgraph Preparation Phase
+A1[/Receive date invitation or match confirmation/]
+A2{Interested in proceeding?}
+A3[Send confirmation message]
+A4[Politely decline invitation]
+A5[[Select venue and time]]
+A6[/Check calendar availability/]
+A7{Schedule conflict?}
+A8[Propose alternative schedule]
+A9[Confirm final plan]
+A10[[Plan outfit and appearance]]
+A11[Prepare conversation topics]
+A12[/Review profile or prior chats/]
+A13[Personal grooming routine]
+A14([Ready for date])
+end
+
+Transition1 --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A4
+A4 --> ExitNeutral
+A3 --> A6
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A5
+A8 --> A5
+A5 --> A9
+A9 --> A10
+A10 --> A13
+A13 --> A11
+A11 --> A12
+A12 --> A14
+A14 --> Transition2
+
+%% Phase 2: Meeting and Interaction
+subgraph Date Interaction
+B1([Arrive at venue])
+B2{Arrived on time?}
+B3[Send delay notification]
+B4[/Greet with smile and eye contact/]
+B5[Initiate light conversation]
+B6{Conversation flowing naturally?}
+B7[Ask open ended questions]
+B8[Adjust topic based on response]
+B9[[Active listening routine]]
+B10[/Order food or drinks/]
+B11{Shared interests discovered?}
+B12[Explore common topics deeper]
+B13[Respect differences politely]
+B14{Observe body language comfort?}
+B15[Maintain comfortable boundaries]
+B16[Adjust tone and pace]
+B17[Share personal story appropriately]
+B18[(Bill Processing)]
+B19{Split or single payment?}
+B20[Agree on payment method]
+B21([Wrap up conversation])
+end
+
+Transition2 --> B1
+B1 --> B2
+B2 -- No --> B3
+B2 -- Yes --> B4
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- No --> B7
+B6 -- Yes --> B10
+B7 --> B8
+B8 --> B9
+B9 --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> B13
+B12 --> B14
+B13 --> B14
+B14 -- Comfortable --> B17
+B14 -- Uncertain --> B15
+B15 --> B16
+B16 --> B18
+B17 --> B18
+B18 --> B19
+B19 --> B20
+B20 --> B21
+
+%% Phase 3: Post-Date Evaluation
+subgraph Follow Up and Reflection
+C1([Say goodbye])
+C2{Express interest in seeing again?}
+C3[Send follow up message within 24 hours]
+C4[Thank them and close politely]
+C5{Receive positive response?}
+C6[Schedule second date]
+C7[Accept mutual closure]
+C8[[Self reflection routine]]
+C9[/Record key impressions/]
+C10[Assess compatibility and values]
+C11{Personal interest sustained?}
+end
+
+B21 --> C1
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C4
+C3 --> C5
+C5 -- Yes --> C6
+C5 -- No --> C7
+C4 --> C8
+C6 --> MemoryDB
+C7 --> FeedbackDB
+MemoryDB --> C8
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 -- Yes --> ExitPositive
+C11 -- No --> ExitNeutral
+
+ExitPositive --> End
+ExitNeutral --> End

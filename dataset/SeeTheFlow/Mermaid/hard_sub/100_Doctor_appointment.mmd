@@ -1,0 +1,118 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Patient needs medical consultation])
+End([Appointment process completed])
+ExitEmpty([ ])
+PatientDB[(Patient Records Database)]
+ScheduleDB[(Scheduling Database)]
+BillingDB[(Billing Database)]
+InsuranceDB[(Insurance Database)]
+
+Start -->|Initiates request| AccessPortal[/Access website or call center/]
+AccessPortal --> ChooseMethod{Select booking method?}
+
+%% Booking Phase
+subgraph Booking Phase
+B1[Create new appointment request]
+B2[/Enter personal details/]
+B3{Existing patient?}
+B4[Retrieve patient profile]
+B5[Register new patient]
+B6[/Provide insurance information/]
+B7{Insurance valid?}
+B8[Update insurance records]
+B9[[Verify coverage with insurer]]
+B10[Select preferred date and time]
+B11{Slot available?}
+B12[Offer alternative slots]
+B13[Confirm appointment slot]
+B14[/Send confirmation notification/]
+end
+
+ChooseMethod -->|Online| B1
+ChooseMethod -->|Phone| B1
+B1 --> B2
+B2 --> B3
+B3 -->|Yes| B4
+B3 -->|No| B5
+B4 --> PatientDB
+B5 --> PatientDB
+B4 --> B6
+B5 --> B6
+B6 --> B7
+B7 -->|Valid| B8
+B7 -->|Invalid| B9
+B9 -->|Approved| B8
+B9 -->|Denied| ExitEmpty
+B8 --> InsuranceDB
+B8 --> B10
+B10 --> B11
+B11 -->|Yes| B13
+B11 -->|No| B12
+B12 -->|Select new time| B11
+B13 --> ScheduleDB
+B13 --> B14
+
+%% Pre-Visit Preparation
+subgraph Pre-Visit Preparation
+P1[Send appointment reminders]
+P2[/Patient completes pre-visit forms/]
+P3{Forms completed?}
+P4[Send reminder notification]
+P5[[Pre-authorization check]]
+P6{Pre-authorization required?}
+P7[Obtain insurer approval]
+P8[Flag account for billing review]
+end
+
+B14 --> P1
+P1 --> P2
+P2 --> P3
+P3 -->|No| P4
+P4 --> P2
+P3 -->|Yes| P5
+P5 --> P6
+P6 -->|Yes| P7
+P6 -->|No| P8
+P7 -->|Approved| P8
+P7 -->|Denied| ExitEmpty
+P8 --> BillingDB
+
+%% Visit Execution
+subgraph Visit Execution
+V1([Patient arrives at clinic])
+V2[/Check in at reception/]
+V3{Identity verified?}
+V4[Update patient status to arrived]
+V5[Request identification documents]
+V6[Measure vital signs]
+V7[[Conduct medical consultation]]
+V8[/Document diagnosis and notes/]
+V9{Additional tests required?}
+V10[Order laboratory tests]
+V11[Schedule follow-up appointment]
+V12[Prepare prescription]
+V13[/Provide visit summary to patient/]
+V14([Consultation finished])
+end
+
+P8 --> V1
+V1 --> V2
+V2 --> V3
+V3 -->|Yes| V4
+V3 -->|No| V5
+V5 --> V3
+V4 --> V6
+V6 --> V7
+V7 --> V8
+V8 --> PatientDB
+V8 --> V9
+V9 -->|Yes| V10
+V9 -->|No| V12
+V10 --> V11
+V11 --> ScheduleDB
+V12 --> V13
+V11 --> V13
+V13 --> V14
+V14 --> End

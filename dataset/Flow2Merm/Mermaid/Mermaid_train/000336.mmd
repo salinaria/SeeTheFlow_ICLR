@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive array 'a' and its size 'n'"/]
+    B --> C["Create an array 'dp' of size 'n' with all elements initialized to 0"]
+    C --> D["Assign the value 1 to the last element of 'dp' (dp[n - 1])"]
+    D --> E["Loop through the array 'a' in reverse order starting from the second-to-last element"]
+    E --> F{"For each subsequent element 'j', check if 'a[j]' is divisible by 'a[i]' or vice versa"}
+    F -->|Yes| G["Update the maximum subset size 'mxm' using 'dp[j]'"]
+    G --> H{"Is there another element 'j' to check?"}
+    H -->|Yes| F
+    H -->|No| I["After inner loop, set 'dp[i]' to 1 + 'mxm'"]
+    I --> J{"Is there another element 'i' to process?"}
+    J -->|Yes| E
+    J -->|No| K[/"Return the maximum value found in the 'dp' array"/]
+    K --> L(["End"])

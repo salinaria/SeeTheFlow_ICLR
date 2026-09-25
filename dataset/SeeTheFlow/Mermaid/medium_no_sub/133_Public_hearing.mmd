@@ -1,0 +1,82 @@
+flowchart TD
+A([Start Public Hearing Process])
+B[Schedule hearing date]
+C[Publish public notice to community]
+D[/Receive written submissions/]
+E[(Submission Repository)]
+F[Verify submission compliance]
+G{Compliant?}
+H[Notify participant of rejection]
+I[Request corrections from participant]
+J[Register approved submission]
+K[Update public record]
+L[Prepare hearing agenda]
+M[Confirm panel members]
+N[Arrange venue logistics]
+O[/Open hearing session/]
+P[Present procedural rules]
+Q[Invite speaker to podium]
+R{Speaker present?}
+S[Record oral testimony]
+T[(Hearing Record Database)]
+U[Manage time allocation]
+V{Time exceeded?}
+W[Issue warning to speaker]
+X[Close testimony]
+Y[Allow panel questions]
+Z[Capture panel inquiries]
+AA[Deliberate on evidence]
+AB{Additional information required?}
+AC[Request supplementary documents]
+AD[/Receive supplementary documents/]
+AE[Update case file]
+AF[Draft findings and recommendations]
+AG[[Legal review process]]
+AH{Approved by authority?}
+AI[Publish final decision]
+AJ[Archive all materials]
+AK([End Public Hearing Process])
+AL([ ])
+
+A -- Initiate process --> B
+B -- Scheduled --> C
+C -- Public notice issued --> D
+D -- Store submissions --> E
+E --> F
+F --> G
+G -- Yes --> J
+G -- No --> H
+H --> I
+I -- Resubmitted --> D
+J -- Registered --> K
+K --> L
+L -- Agenda prepared --> M
+M --> N
+N -- Logistics confirmed --> O
+O --> P
+P -- Rules explained --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> AL
+AL -- Await next speaker --> Q
+S -- Record testimony --> T
+T --> U
+U --> V
+V -- Yes --> W
+V -- No --> X
+W -- Warning issued --> X
+X --> Y
+Y -- Panel questions invited --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AF
+AC --> AD
+AD -- Documents received --> AE
+AE --> AA
+AF --> AG
+AG -- Legal clearance requested --> AH
+AH -- Approved --> AI
+AH -- Revisions required --> AF
+AI -- Decision published --> AJ
+AJ --> AK

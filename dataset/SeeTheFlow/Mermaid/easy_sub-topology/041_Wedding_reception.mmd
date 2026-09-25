@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+GuestDB[(GuestDB)]
+
+Start --> ArrivalCheck
+Start --> GuestDB
+
+subgraph Guest_Arrival_and_Welcome
+    ArrivalCheck[/ArrivalCheck/]
+    VerifyRSVP{VerifyRSVP}
+    UpdateGuestLog[[UpdateGuestLog]]
+    IssueEscort[IssueEscort]
+    ResolveSeating[ResolveSeating]
+end
+
+ArrivalCheck --> VerifyRSVP
+VerifyRSVP -- Yes --> UpdateGuestLog
+VerifyRSVP -- No --> ResolveSeating
+ResolveSeating -- Resolved --> UpdateGuestLog
+UpdateGuestLog --> IssueEscort
+IssueEscort --> Transition
+
+subgraph Ceremony_Opening_and_Dining
+    GrandEntrance[GrandEntrance]
+    OpeningSpeech[OpeningSpeech]
+    Blessing{Blessing}
+    ConductBlessing[[ConductBlessing]]
+    ServeDinner[/ServeDinner/]
+    MealQualityCheck{MealQualityCheck}
+    AddressCateringIssue[AddressCateringIssue]
+end
+
+Transition --> GrandEntrance
+GrandEntrance --> OpeningSpeech
+OpeningSpeech --> Blessing
+Blessing -- Yes --> ConductBlessing
+Blessing -- No --> ServeDinner
+ConductBlessing --> ServeDinner
+ServeDinner --> MealQualityCheck
+MealQualityCheck -- Issue detected --> AddressCateringIssue
+MealQualityCheck -- All good --> Toasts
+AddressCateringIssue --> Toasts
+
+subgraph Celebration_and_Entertainment
+    Toasts[Toasts]
+    FirstDance[FirstDance]
+    OpenDanceFloor[OpenDanceFloor]
+    EntertainmentCheck{EntertainmentCheck}
+    LivePerformance[[LivePerformance]]
+    CakeCutting[/CakeCutting/]
+    BouquetToss[BouquetToss]
+end
+
+Toasts --> FirstDance
+FirstDance --> OpenDanceFloor
+OpenDanceFloor --> EntertainmentCheck
+EntertainmentCheck -- Yes --> LivePerformance
+EntertainmentCheck -- No --> CakeCutting
+LivePerformance --> CakeCutting
+CakeCutting --> BouquetToss
+BouquetToss --> End

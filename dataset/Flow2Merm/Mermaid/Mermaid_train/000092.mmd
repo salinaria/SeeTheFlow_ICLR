@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input the 'value' to be looked up"/]
+    B --> C["Iterate over each key-value pair in the dictionary or collection"]
+    C --> D{"Check if the current value equals the input value"}
+    D -->|"Yes"| E[/"Return the corresponding key"/]
+    E --> F(["End"])
+    D -->|"No"| G{"Is iteration complete?"}
+    G -->|"Yes"| H[/"Return None"/]
+    H --> F
+    G -->|"No"| C

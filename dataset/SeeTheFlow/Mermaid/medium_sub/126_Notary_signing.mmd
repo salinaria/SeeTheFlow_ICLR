@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start Notary Signing Process])
+End([Signing Completed])
+Abort([Process Terminated])
+Void([ ])
+
+ClientDB[(Client Records Database)]
+DocRepo[(Document Repository)]
+AuditLog[(Audit Trail Archive)]
+
+Start --> IntakeForm
+Start -- Trigger request --> ClientDB
+
+subgraph PreSigning Preparation
+    IntakeForm[/Receive signing request form/]
+    VerifyIdentity[Verify client identity documents]
+    IDCheck{Identity valid?}
+    KYCCheck[Perform compliance screening]
+    ComplianceOK{Compliance cleared?}
+    DraftDocs[Prepare draft agreement]
+    ReviewDraft[[Legal review subroutine]]
+    SendPreview[/Send draft to parties/]
+    ConfirmMeeting[Schedule signing appointment]
+end
+
+subgraph Signing Session
+    CheckIn[Client check-in at office]
+    ReconfirmID[Reconfirm identity in person]
+    CapacityCheck{Client has legal capacity?}
+    ExplainTerms[Explain document terms clearly]
+    ConsentConfirm{Client agrees to terms?}
+    ExecuteSign[Witness signatures]
+    ApplySeal[Affix notary seal and stamp]
+    CollectFees[/Collect notarization fees/]
+end
+
+subgraph PostSigning Processing
+    RecordEntry[Create notarial record entry]
+    ScanDocs[/Scan and digitize signed documents/]
+    StorePhysical[Store original in secure archive]
+    UpdateRegistry[[Update official registry]]
+    IssueCopies[/Issue certified copies/]
+    NotifyParties[Send completion notification]
+end
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity --> IDCheck
+IDCheck -- Yes --> KYCCheck
+IDCheck -- No --> Abort
+KYCCheck --> ComplianceOK
+ComplianceOK -- Approved --> DraftDocs
+ComplianceOK -- Rejected --> Abort
+DraftDocs --> ReviewDraft
+ReviewDraft -- Approved --> SendPreview
+ReviewDraft -- Revisions required --> DraftDocs
+SendPreview --> ConfirmMeeting
+ConfirmMeeting -- Confirmed --> CheckIn
+ConfirmMeeting -- Cancelled --> Abort
+
+CheckIn --> ReconfirmID
+ReconfirmID --> CapacityCheck
+CapacityCheck -- Yes --> ExplainTerms
+CapacityCheck -- No --> Abort
+ExplainTerms --> ConsentConfirm
+ConsentConfirm -- Agrees --> ExecuteSign
+ConsentConfirm -- Declines --> Abort
+ExecuteSign --> ApplySeal
+ApplySeal --> CollectFees
+CollectFees -- Payment received --> RecordEntry
+CollectFees -- Payment failed --> Void
+
+RecordEntry --> AuditLog
+RecordEntry --> ScanDocs
+ScanDocs --> StorePhysical
+StorePhysical --> DocRepo
+ScanDocs --> UpdateRegistry
+UpdateRegistry -- Success --> IssueCopies
+UpdateRegistry -- Error --> AuditLog
+IssueCopies --> NotifyParties
+NotifyParties --> ClientDB
+NotifyParties --> End
+Abort --> AuditLog
+Void --> Abort

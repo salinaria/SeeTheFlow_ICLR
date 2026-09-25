@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Customer approaches return counter])
+End([Return process completed])
+Abort([ ])
+PolicyDB[(Return Policy Database)]
+InventoryDB[(Inventory System)]
+PaymentGateway[(Payment Gateway)]
+FraudSystem[(Fraud Detection Engine)]
+
+Start --> Greet
+Start --> TicketIssue
+
+Greet[Welcome customer and request receipt]
+TicketIssue[/Scan receipt or order number/]
+
+subgraph Intake_and_Verification [Intake and Verification]
+    ReceiptCheck{Is receipt provided?}
+    LookupOrder[Search transaction in system]
+    OrderFound{Order located?}
+    CheckWindow{Within return window?}
+    VerifyIdentity[/Request customer identification/]
+    IdentityValid{Identity verified?}
+end
+
+subgraph Product_Assessment [Product Inspection and Eligibility]
+    InspectItem[Inspect item condition carefully]
+    ConditionOK{Item in acceptable condition?}
+    CheckTags{Original packaging and tags present?}
+    EligibleReason{Valid return reason?}
+    CapturePhotos[[Capture item images for records]]
+end
+
+subgraph Refund_Processing [Refund or Exchange Processing]
+    SelectResolution{Refund or exchange?}
+    CalculateAmount[Calculate refundable amount]
+    RestockingFee{Restocking fee applicable?}
+    UpdateInventory[[Update inventory records]]
+    ProcessRefund[[Execute refund transaction]]
+    RefundMethod{Original payment method available?}
+    IssueStoreCredit[Issue store credit]
+    PrintReceipt[/Print confirmation receipt/]
+end
+
+Greet --> ReceiptCheck
+TicketIssue --> ReceiptCheck
+
+ReceiptCheck -- Yes --> LookupOrder
+ReceiptCheck -- No --> VerifyIdentity
+
+LookupOrder --> OrderFound
+OrderFound -- Yes --> CheckWindow
+OrderFound -- No --> Abort
+
+VerifyIdentity --> IdentityValid
+IdentityValid -- Valid --> LookupOrder
+IdentityValid -- Invalid --> Abort
+
+CheckWindow -- Within policy --> InspectItem
+CheckWindow -- Expired --> Abort
+CheckWindow --> PolicyDB
+
+InspectItem --> ConditionOK
+ConditionOK -- Acceptable --> CheckTags
+ConditionOK -- Damaged --> EligibleReason
+
+CheckTags -- Complete --> EligibleReason
+CheckTags -- Missing --> RestockingFee
+
+EligibleReason -- Approved --> CapturePhotos
+EligibleReason -- Rejected --> Abort
+
+CapturePhotos --> SelectResolution
+CapturePhotos --> FraudSystem
+
+SelectResolution -- Refund --> CalculateAmount
+SelectResolution -- Exchange --> UpdateInventory
+
+CalculateAmount --> RestockingFee
+RestockingFee -- Apply fee --> ProcessRefund
+RestockingFee -- No fee --> ProcessRefund
+
+ProcessRefund --> RefundMethod
+RefundMethod -- Yes --> PaymentGateway
+RefundMethod -- No --> IssueStoreCredit
+
+PaymentGateway -- Success --> UpdateInventory
+PaymentGateway -- Failure --> Abort
+
+IssueStoreCredit --> UpdateInventory
+UpdateInventory --> InventoryDB
+UpdateInventory --> PrintReceipt
+
+PrintReceipt --> End
+Abort --> End

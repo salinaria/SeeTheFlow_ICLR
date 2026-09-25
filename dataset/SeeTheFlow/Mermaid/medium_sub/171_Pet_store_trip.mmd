@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Start Pet Store Trip])
+End([Trip Completed])
+Abort([ ])
+InventoryDB[(Inventory Database)]
+LoyaltyDB[(Customer Loyalty Database)]
+
+Start --> PlanNeed
+PlanNeed[Decide what the pet needs]
+PlanNeed --> CheckSupplies{Supplies already available?}
+CheckSupplies -- Yes --> Abort
+CheckSupplies -- No --> CreateList
+
+CreateList[Create shopping list]
+CreateList --> BudgetCheck{Budget sufficient?}
+BudgetCheck -- No --> AdjustBudget
+BudgetCheck -- Yes --> TravelPrep
+
+AdjustBudget[Adjust budget or remove items]
+AdjustBudget --> TravelPrep
+
+subgraph Preparation Phase
+TravelPrep[Prepare wallet and reusable bags]
+ChooseStore{Preferred store selected?}
+SearchStore[Search nearby pet stores]
+ReviewHours[/Check store hours online/]
+ConfirmOpen{Store open now?}
+DelayTrip[Reschedule visit]
+RoutePlan[[Plan travel route]]
+LeaveHome[Leave home]
+end
+
+TravelPrep --> ChooseStore
+ChooseStore -- No --> SearchStore
+ChooseStore -- Yes --> ReviewHours
+SearchStore --> ReviewHours
+ReviewHours --> ConfirmOpen
+ConfirmOpen -- No --> DelayTrip
+ConfirmOpen -- Yes --> RoutePlan
+DelayTrip --> End
+RoutePlan --> LeaveHome
+
+subgraph In-Store Shopping
+ArriveStore[Arrive at pet store]
+GetCart[Pick up cart or basket]
+LocateItems{Items easy to find?}
+AskStaff[[Request assistance from staff]]
+BrowseAisles[Browse aisles]
+SelectProduct[Select appropriate product]
+CheckQuality{Product meets quality standards?}
+CompareOptions[/Compare brands and prices/]
+AddToCart[Place item in cart]
+MoreItems{More items on list?}
+ViewPets[Look at live animals]
+end
+
+LeaveHome --> ArriveStore
+ArriveStore --> GetCart
+GetCart --> LocateItems
+LocateItems -- No --> AskStaff
+LocateItems -- Yes --> BrowseAisles
+AskStaff --> BrowseAisles
+BrowseAisles --> SelectProduct
+SelectProduct --> CheckQuality
+CheckQuality -- No --> CompareOptions
+CheckQuality -- Yes --> AddToCart
+CompareOptions --> AddToCart
+AddToCart --> MoreItems
+MoreItems -- Yes --> BrowseAisles
+MoreItems -- No --> ViewPets
+
+subgraph Checkout and Exit
+ProceedCheckout[Go to checkout counter]
+WaitLine{Long queue?}
+WaitPatiently[Wait patiently]
+QuickCheckout[[Use self-checkout]]
+ScanItems[/Scan items/]
+ApplyLoyalty[/Provide loyalty number/]
+ProcessPayment{Payment approved?}
+RetryPayment[Retry or use different method]
+ReceiveReceipt[/Receive receipt/]
+PackItems[Pack purchases securely]
+ExitStore[Exit store]
+end
+
+ViewPets --> ProceedCheckout
+ProceedCheckout --> WaitLine
+WaitLine -- Yes --> WaitPatiently
+WaitLine -- No --> QuickCheckout
+WaitPatiently --> ScanItems
+QuickCheckout --> ScanItems
+ScanItems --> InventoryDB
+ScanItems --> ApplyLoyalty
+ApplyLoyalty --> LoyaltyDB
+ApplyLoyalty --> ProcessPayment
+ProcessPayment -- No --> RetryPayment
+ProcessPayment -- Yes --> ReceiveReceipt
+RetryPayment --> ProcessPayment
+ReceiveReceipt --> PackItems
+PackItems --> ExitStore
+ExitStore --> End

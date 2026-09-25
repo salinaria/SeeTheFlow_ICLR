@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input 'self' object"/]
+    B --> C{"Is the length of 'self' equal to 0?"}
+    C -->|"Yes"| D[/"Return an empty list"/]
+    D --> E(["End"])
+    C -->|"No"| F["Retrieve model by calling self.getModel()"]
+    F --> G["Call save method of model with 'self'"]
+    G --> H[/"Return result of model's save method"/]
+    H --> E

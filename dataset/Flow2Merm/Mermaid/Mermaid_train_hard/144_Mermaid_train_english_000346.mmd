@@ -1,0 +1,39 @@
+flowchart TD
+    A(["Start"]) --> B1["Control pre-shower temperature"]
+    B1 --> C1["Run cold water for 30 seconds"]
+    C1 --> D1{"Is the bathroom large?"}
+    D1 -->|Yes| E1["No additional action needed"]
+    D1 -->|No| E2["Extend cold water run time"]
+    E1 --> F1[/"Cooler environment reduces fogging"/]
+    E2 --> F1
+
+    A --> B2["Towel draping method"]
+    B2 --> C2["Cover the mirror with a towel"]
+    C2 --> D2{"Can the towel be draped?"}
+    D2 -->|Yes| E3["Drape towel over mirror"]
+    D2 -->|No| E4["Use putty or thumb tacks"]
+    E3 --> F2[/"Mirror protected from moisture"/]
+    E4 --> D3{"Concerned about wall damage?"}
+    D3 -->|Yes| E5["Do not use thumb tacks"]
+    D3 -->|No| E6["Proceed with thumb tacks"]
+    E5 --> F2
+    E6 --> F2
+
+    A --> B3["Cool down the room"]
+    B3 --> C3["Create cross-breeze by opening windows/doors"]
+    C3 --> D4{"Is it cold outside?"}
+    D4 -->|Yes| E7["Skip this method"]
+    D4 -->|No| E8["Open windows or doors"]
+    E7 --> F3[/"Avoid method in cold to prevent sickness"/]
+    E8 --> F3[/"Reduced vapor & less mirror fog"/]
+
+    A --> B4["Post-shower defogging with hair dryer"]
+    B4 --> C4["Use hair dryer to clear fog"]
+    C4 --> D5["Aim dryer at mirror"]
+    D5 --> D6["Set to hot or cool"]
+    D6 --> F4[/"Defogged mirror"/]
+
+    F1 --> G(["End"])
+    F2 --> G
+    F3 --> G
+    F4 --> G

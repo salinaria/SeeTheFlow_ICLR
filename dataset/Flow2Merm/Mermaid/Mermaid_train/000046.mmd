@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept string `str1` as input"/]
+    B --> C["Initialize `ASCII_SIZE` to 256"]
+    C --> D["Create array `ctr` of size `ASCII_SIZE` with all elements initialized to 0"]
+    D --> E["Set `max` to -1"]
+    E --> F["Initialize empty string `ch`"]
+    F --> G["For each character `i` in `str1`"]
+    G --> H["Increment the counter at the ASCII index of `i` in `ctr` array"]
+    H --> I["For each character `i` in `str1`"]
+    I --> J{"Check if count of character `i` is greater than `max`"}
+    J -->|"Yes"| K["Set `max` to the count of character `i`"]
+    K --> L["Set `ch` to character `i`"]
+    L --> I
+    J -->|"No"| M["Continue to the next character"]
+    M --> I
+    I --> N[/"Return character `ch` with maximum occurrence"/]
+    N --> O(["End"])

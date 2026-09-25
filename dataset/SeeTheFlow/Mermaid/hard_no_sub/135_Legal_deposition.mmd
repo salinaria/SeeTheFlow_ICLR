@@ -1,0 +1,106 @@
+flowchart TD
+
+A([Deposition Process Initiated])
+B[Receive notice of deposition]
+C{Is deposition court-ordered?}
+D[Confirm compliance requirements]
+E[Coordinate voluntary appearance]
+F[/Send deposition notice to parties/]
+G[/Record service confirmation/]
+H{Was notice properly served?}
+I[Reschedule deposition date]
+J[Confirm date, time, and location]
+K[Select court reporter]
+L[Arrange videographer if required]
+M[[Prepare witness outline]]
+N[[Review case file and exhibits]]
+O[(Evidence Repository)]
+P[/Retrieve relevant documents/]
+Q[Prepare exhibit copies]
+R{Are protective orders required?}
+S[Draft protective order motion]
+T[File motion with court]
+U{Motion approved?}
+V[Implement confidentiality measures]
+W[Notify parties of restrictions]
+X([ ])
+Y([Witness sworn in])
+Z[Explain deposition procedures]
+AA{Any objections to proceeding?}
+AB[Address objections on record]
+AC[Proceed with questioning]
+AD[Attorney conducts direct examination]
+AE[Opposing counsel cross-examines]
+AF{Is clarification needed?}
+AG[Rephrase or clarify question]
+AH[/Mark exhibits for identification/]
+AI[Witness reviews exhibit]
+AJ{Does witness request break?}
+AK[Pause deposition]
+AL[Resume deposition]
+AM[Conclude questioning]
+AN[/Court reporter prepares transcript/]
+AO[(Transcript Archive)]
+AP[Distribute transcript to parties]
+AQ{Are corrections requested?}
+AR[Witness reviews transcript]
+AS[/Submit errata sheet/]
+AT[Finalize certified transcript]
+AU[Use deposition in litigation strategy]
+AV([Deposition Closed])
+
+A --> B
+B --> C
+C -- Yes --> D
+C -- No --> E
+D --> F
+E --> F
+F --> G
+G --> H
+H -- No --> I
+H -- Yes --> J
+I --> F
+J --> K
+K --> L
+L --> M
+M --> N
+N --> P
+P --> O
+P --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> Y
+S --> T
+T --> U
+U -- Approved --> V
+U -- Denied --> Y
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA -- Yes --> AB
+AA -- No --> AC
+AB --> AC
+AC --> AD
+AD --> AH
+AH --> AI
+AI --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> AJ
+AG --> AE
+AJ -- Yes --> AK
+AJ -- No --> AM
+AK --> AL
+AL --> AE
+AM --> AN
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ -- Yes --> AR
+AQ -- No --> AT
+AR --> AS
+AS --> AT
+AT --> AU
+AU --> AV

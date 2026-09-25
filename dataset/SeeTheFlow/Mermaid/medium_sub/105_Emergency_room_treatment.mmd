@@ -1,0 +1,114 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Patient arrives at emergency department])
+End([Patient discharged or admitted])
+Exit([ ])
+EHR[(Electronic Health Record Database)]
+LabDB[(Laboratory System)]
+ImagingDB[(Imaging Archive)]
+NotifyPrimary[/Send discharge summary to primary care/]
+
+Start --> TriageEntry
+
+%% Triage and Registration
+subgraph Triage_and_Registration [Triage and Registration]
+TriageEntry[Initial reception and quick visual assessment]
+Register[/Collect patient identification and insurance information/]
+CreateChart[[Create or retrieve patient record]]
+TriageAssess[Perform vital signs and symptom evaluation]
+SeverityCheck{Is condition life threatening?}
+AssignLevel[Assign triage level]
+FastTrack{Eligible for fast track?}
+FastTrackCare[Direct to fast track treatment area]
+QueueBed[Place patient in waiting queue]
+CriticalAlert[[Activate emergency response team]]
+end
+
+TriageEntry --> Register
+Register --> CreateChart
+CreateChart --> EHR
+CreateChart --> TriageAssess
+TriageAssess --> SeverityCheck
+SeverityCheck -- Yes --> CriticalAlert
+SeverityCheck -- No --> AssignLevel
+AssignLevel --> FastTrack
+FastTrack -- Yes --> FastTrackCare
+FastTrack -- No --> QueueBed
+
+%% Immediate Critical Care
+subgraph Resuscitation [Immediate Critical Care]
+ResusRoom[Transfer patient to resuscitation room]
+PrimarySurvey[Conduct primary survey assessment]
+Airway{Airway compromised?}
+SecureAirway[Perform airway management]
+Breathing{Breathing adequate?}
+SupportBreathing[Provide oxygen or ventilation]
+Circulation{Circulation stable?}
+ControlBleeding[Control bleeding and start IV access]
+Stabilized{Patient stabilized?}
+end
+
+CriticalAlert --> ResusRoom
+ResusRoom --> PrimarySurvey
+PrimarySurvey --> Airway
+Airway -- Yes --> SecureAirway
+Airway -- No --> Breathing
+SecureAirway --> Breathing
+Breathing -- No --> SupportBreathing
+Breathing -- Yes --> Circulation
+SupportBreathing --> Circulation
+Circulation -- No --> ControlBleeding
+Circulation -- Yes --> Stabilized
+ControlBleeding --> Stabilized
+Stabilized -- Yes --> DiagnosticEntry
+Stabilized -- No --> PrimarySurvey
+
+%% Diagnostics and Treatment
+subgraph Diagnostics_and_Treatment [Diagnostics and Treatment]
+DiagnosticEntry[Move patient to treatment area]
+HistoryExam[Obtain detailed history and physical examination]
+OrderLabs[/Order laboratory tests/]
+OrderImaging[/Request imaging studies/]
+PerformLabs[[Process laboratory samples]]
+PerformImaging[[Conduct imaging procedures]]
+ReviewResults[Review diagnostic results]
+Diagnosis{Is diagnosis confirmed?}
+ConsultSpecialist[[Request specialist consultation]]
+TreatmentPlan[Develop treatment plan]
+AdministerTreatment[Administer medications or procedures]
+ResponseCheck{Patient responding to treatment?}
+end
+
+QueueBed --> DiagnosticEntry
+FastTrackCare --> DiagnosticEntry
+DiagnosticEntry --> HistoryExam
+HistoryExam --> OrderLabs
+HistoryExam --> OrderImaging
+OrderLabs --> PerformLabs
+PerformLabs --> LabDB
+OrderImaging --> PerformImaging
+PerformImaging --> ImagingDB
+PerformLabs --> ReviewResults
+PerformImaging --> ReviewResults
+ReviewResults --> Diagnosis
+Diagnosis -- No --> ConsultSpecialist
+ConsultSpecialist --> TreatmentPlan
+Diagnosis -- Yes --> TreatmentPlan
+TreatmentPlan --> AdministerTreatment
+AdministerTreatment --> ResponseCheck
+ResponseCheck -- No --> TreatmentPlan
+ResponseCheck -- Yes --> Disposition
+
+%% Disposition
+Disposition{Admit to hospital?}
+AdmitPatient[Arrange inpatient bed and handoff]
+PrepareDischarge[Provide discharge instructions and prescriptions]
+
+ResponseCheck --> Disposition
+Disposition -- Yes --> AdmitPatient
+Disposition -- No --> PrepareDischarge
+AdmitPatient --> End
+PrepareDischarge --> NotifyPrimary
+NotifyPrimary --> End
+End --> Exit

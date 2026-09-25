@@ -1,0 +1,111 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C{C}
+D[[D]]
+E[(E)]
+F([F])
+G[(G)]
+H([H])
+
+A --> B
+B --> C
+C -- No --> D
+D -- Verify credentials --> E
+E -- Auth success --> F
+C -- Yes --> F
+F --> G
+
+%% Pre-Session Preparation
+subgraph Pre-Session Setup
+P1[P1]
+P2[/P2/]
+P3[(P3)]
+P4{P4}
+P5[P5]
+P6[P6]
+P7[[P7]]
+P8[P8]
+P9{P9}
+P10[P10]
+P11[P11]
+end
+
+F --> P1
+P1 --> P2
+P2 --> P3
+P3 -- Return course list --> P4
+P4 -- No --> P5
+P5 --> P6
+P4 -- Yes --> P7
+P7 --> P8
+P8 --> P9
+P9 -- Yes --> P10
+P10 --> P11
+P9 -- No --> P11
+P11 --> G
+
+%% Live Session Execution
+subgraph Live Session
+L1([L1])
+L2[L2]
+L3[/L3/]
+L4[(L4)]
+L5{L5}
+L6[L6]
+L7[[L7]]
+L8[L8]
+L9[L9]
+L10[L10]
+L11[/L11/]
+L12{L12}
+L13[L13]
+L14[L14]
+L15[L15]
+end
+
+P11 --> L1
+L1 --> L2
+L2 --> L3
+L3 --> L4
+L4 -- Streaming active --> L5
+L5 -- No --> L6
+L6 -- Retry --> L3
+L5 -- Yes --> L7
+L7 --> L8
+L7 --> L9
+L7 --> L10
+L10 --> L11
+L7 --> L12
+L12 -- Yes --> L13
+L13 --> L14
+L14 --> L15
+L12 -- No --> L15
+
+%% Post-Session Activities
+subgraph Post-Session
+S1[S1]
+S2[/S2/]
+S3[(S3)]
+S4[S4]
+S5{S5}
+S6[/S6/]
+S7[(S7)]
+S8[[S8]]
+S9[S9]
+end
+
+L15 --> S1
+S1 --> S2
+S2 --> S3
+S1 --> S4
+S4 --> S5
+S5 -- Yes --> S6
+S6 --> S7
+S5 -- No --> S8
+S7 --> S8
+S8 --> S9
+S9 -- Log completion --> G
+S9 --> H

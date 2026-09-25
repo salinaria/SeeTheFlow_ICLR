@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+RegistrationDB[(RegistrationDB)]
+ResultsDB[(ResultsDB)]
+
+Start --> OpenReg[OpenReg]
+OpenReg -->|e| RegistrationDB
+RegistrationDB --> VerifyDocs[VerifyDocs]
+VerifyDocs --> Eligibility{Eligibility}
+Eligibility -- No --> RejectEntry[RejectEntry]
+Eligibility -- Yes --> ConfirmEntry[ConfirmEntry]
+ConfirmEntry --> Transition
+
+subgraph Tournament_Planning
+DrawSetup[DrawSetup]
+SeedPlayers[SeedPlayers]
+ScheduleMatches[ScheduleMatches]
+AllocateCourts[AllocateCourts]
+NotifyPlayers[/NotifyPlayers/]
+end
+
+Transition --> DrawSetup
+DrawSetup --> SeedPlayers
+SeedPlayers --> ScheduleMatches
+ScheduleMatches --> AllocateCourts
+AllocateCourts --> NotifyPlayers
+
+subgraph Match_Execution
+CallMatch[CallMatch]
+EquipmentCheck[[EquipmentCheck]]
+WarmUp[WarmUp]
+StartMatch[StartMatch]
+ScorePoint[ScorePoint]
+GameEnd{GameEnd}
+RecordScore[/RecordScore/]
+UploadResults[[UploadResults]]
+end
+
+NotifyPlayers -->|e| CallMatch
+CallMatch --> EquipmentCheck
+EquipmentCheck --> WarmUp
+WarmUp --> StartMatch
+StartMatch --> ScorePoint
+ScorePoint --> GameEnd
+GameEnd -- No -->|e| ScorePoint
+GameEnd -- Yes --> RecordScore
+RecordScore -->|e| ResultsDB
+ResultsDB --> UploadResults
+
+subgraph Finals_and_Awards
+CheckBracket[CheckBracket]
+FinalMatch{FinalMatch}
+ConductFinal[ConductFinal]
+PrepareCeremony[PrepareCeremony]
+AwardPrizes[AwardPrizes]
+end
+
+UploadResults --> CheckBracket
+CheckBracket --> FinalMatch
+FinalMatch -- No --> CallMatch
+FinalMatch -- Yes --> ConductFinal
+ConductFinal --> PrepareCeremony
+PrepareCeremony --> AwardPrizes
+AwardPrizes --> End

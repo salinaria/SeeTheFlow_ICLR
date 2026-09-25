@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start Visa Application])
+End([Visa Process Closed])
+EmptyEnd([ ])
+
+GlobalDB[(Immigration Database)]
+PaymentGateway[(Payment Gateway)]
+NotificationSystem[[Send Notifications]]
+InterviewSystem[[Schedule Interview]]
+SecurityCheck[[Run Security Screening]]
+
+Start --> A1
+A25 -- Approved --> End
+A26 -- Rejected --> End
+End --> EmptyEnd
+
+subgraph Applicant_Preparation [Applicant Preparation]
+A1[Review visa requirements and eligibility criteria]
+A2{Eligible for visa type?}
+A3[Select visa category]
+A4[/Complete online application form/]
+A5[/Upload supporting documents/]
+A6[Validate document completeness]
+A7{All documents provided?}
+A8[Collect missing documents]
+A9[Submit application]
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A26
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A5
+A7 -- Yes --> A9
+end
+
+subgraph Fee_and_Registration [Fee and Registration]
+A10[/Calculate visa fee/]
+A11[/Process payment/]
+A12{Payment successful?}
+A13[Generate receipt]
+A14[Create application record]
+A9 --> A10
+A10 --> A11
+A11 --> PaymentGateway
+PaymentGateway -- Confirmation --> A12
+A12 -- No --> A11
+A12 -- Yes --> A13
+A13 --> A14
+A14 --> GlobalDB
+end
+
+subgraph Processing_and_Decision [Processing and Decision]
+A15[Initial review by visa officer]
+A16{Additional documents required?}
+A17[/Request additional documents/]
+A18[Receive additional documents]
+A19{Interview required?}
+A20[[Conduct interview]]
+A21[[Run background and security checks]]
+A22{Security clearance passed?}
+A23[Final evaluation]
+A24{Approve visa?}
+A25([Issue visa and notify applicant])
+A26([Send rejection notice])
+GlobalDB --> A15
+A15 --> A16
+A16 -- Yes --> A17
+A17 --> NotificationSystem
+NotificationSystem --> A18
+A18 --> A15
+A16 -- No --> A19
+A19 -- Yes --> InterviewSystem
+InterviewSystem --> A20
+A20 --> A21
+A19 -- No --> A21
+A21 --> SecurityCheck
+SecurityCheck --> A22
+A22 -- No --> A26
+A22 -- Yes --> A23
+A23 --> A24
+A24 -- Yes --> A25
+A24 -- No --> A26
+A25 --> NotificationSystem
+A26 --> NotificationSystem
+end

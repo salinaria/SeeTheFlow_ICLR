@@ -1,0 +1,25 @@
+flowchart TD
+    A(["Start Mail Registration Process"]) --> B["Check School Resources"]
+    B --> C{"Counselor has mail packet?"}
+    C -->|"Yes"| D["Proceed to Eligibility Check"]
+    C -->|"No"| E["Request Packet Online"]
+    E --> F[/"Mail packet obtained"/]
+    F --> D
+    D --> G{"Eligible for mail registration?"}
+    G -->|"Yes"| H["Collect Personal Information"]
+    G -->|"No"| Z(["End: Must register online"])
+    H --> I["Choose Test Details"]
+    I --> J["Provide Photo"]
+    J --> K{"Have ACT web account?"}
+    K -->|"Yes"| L["Upload Photo Online"]
+    K -->|"No"| M["Include Printed Photo"]
+    L --> N[/"Photo uploaded to account"/]
+    M --> N
+    N --> O["Mail Registration Packet"]
+    O --> P[/"Test ticket will be received"/]
+    P --> Q{"Print test ticket?"}
+    Q -->|"Yes"| R["Print Test Ticket"]
+    Q -->|"No"| S(["End: Wait for test ticket in mail"])
+    R --> T["Create Online Account for Results"]
+    T --> U[/"Online account created"/]
+    U --> V(["End Mail Registration Process Complete"])

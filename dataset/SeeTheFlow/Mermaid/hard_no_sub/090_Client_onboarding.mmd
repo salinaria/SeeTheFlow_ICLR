@@ -1,0 +1,97 @@
+flowchart TD
+    A([Client Onboarding Start])
+    B[Receive initial inquiry from prospective client]
+    C[/Capture client contact details/]
+    D[(CRM Database)]
+    E[Log lead]
+    F{Is inquiry complete?}
+    G[Request missing information from client]
+    H[/Receive completed information/]
+    I[Qualify lead]
+    J{Is client qualified?}
+    K[Send polite decline notice]
+    L([ ])
+    M[Assign account manager]
+    N[[Conduct needs assessment meeting]]
+    O[/Document client requirements/]
+    P[(Requirements Repository)]
+    Q[Define scope]
+    R{Scope approved internally?}
+    S[Revise scope]
+    T[Prepare proposal and pricing]
+    U[/Send proposal to client/]
+    V{Client approves proposal?}
+    W[Negotiate terms]
+    X{Agreement reached?}
+    Y[Close opportunity as lost]
+    Z([ ])
+    AA[Generate contract]
+    AB[[Legal review process]]
+    AC{Contract approved by legal?}
+    AD[Amend contract]
+    AE[/Send contract for signature/]
+    AF{Client signed contract?}
+    AG[Send reminder]
+    AH[(Signed Contracts Archive)]
+    AI[Create client profile]
+    AJ[(Client Master Database)]
+    AK[Provision services]
+    AL[[Internal kickoff meeting]]
+    AM[/Share onboarding plan with client/]
+    AN[Schedule training sessions]
+    AO[Configure systems]
+    AP{Configuration complete?}
+    AQ[Resolve setup issues]
+    AR[Go live]
+    AS([Client Onboarding Complete])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    G --> H
+    H --> I
+    F -- Yes --> I
+    I --> J
+    J -- No --> K
+    K --> L
+    J -- Yes --> M
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- No --> S
+    S --> Q
+    R -- Yes --> T
+    T --> U
+    U --> V
+    V -- No --> W
+    W --> X
+    X -- No --> Y
+    Y --> Z
+    X -- Yes --> AA
+    V -- Yes --> AA
+    AA --> AB
+    AB --> AC
+    AC -- No --> AD
+    AD --> AA
+    AC -- Yes --> AE
+    AE --> AF
+    AF -- No --> AG
+    AG --> AF
+    AF -- Yes --> AH
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AK --> AL
+    AL --> AM
+    AM --> AN
+    AN --> AO
+    AO --> AP
+    AP -- No --> AQ
+    AQ --> AO
+    AP -- Yes --> AR
+    AR --> AS

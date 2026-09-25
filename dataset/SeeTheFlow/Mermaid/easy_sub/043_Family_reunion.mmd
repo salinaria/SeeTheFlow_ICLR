@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Family Reunion Idea Emerges])
+End([Family Reunion Successfully Concluded])
+Transition([ ])
+
+FamilyDB[(Family Contact Database)]
+BudgetDB[(Shared Budget Records)]
+
+Start --> Transition
+Transition --> Vision[Define purpose and expectations for the reunion]
+FamilyDB --> Outreach
+BudgetDB --> BudgetReview
+
+subgraph Planning Phase
+    Vision --> Committee[[Form Reunion Planning Committee]]
+    Committee --> DateSelect[Select date and location]
+    DateSelect --> Availability{Is venue available?}
+    Availability -- Yes --> Reserve[/Submit reservation request/]
+    Availability -- No --> DateSelect
+    Reserve --> Confirmation[/Receive booking confirmation/]
+    Confirmation --> BudgetReview[Review estimated expenses]
+    BudgetReview --> BudgetOK{Within approved budget?}
+    BudgetOK -- No --> AdjustPlan[Adjust scope or collect more funds]
+    AdjustPlan --> BudgetReview
+end
+
+subgraph Invitations and Coordination
+    Outreach[Send invitations to family members]
+    Outreach --> RSVPCollect[/Collect RSVPs/]
+    RSVPCollect --> RSVPDeadline{RSVP deadline reached?}
+    RSVPDeadline -- No --> Reminder[Send friendly reminders]
+    Reminder --> RSVPCollect
+    RSVPDeadline -- Yes --> Headcount[Finalize attendee headcount]
+    Headcount --> Catering[[Arrange catering services]]
+    Headcount --> Activities[[Plan activities and games]]
+    Catering --> MenuConfirm[/Confirm menu and dietary needs/]
+end
+
+subgraph Event Day Execution
+    Setup[Prepare venue and decorations]
+    Arrival[/Register arriving family members/]
+    Welcome[Deliver welcome speech and agenda overview]
+    ActivitiesRun[Facilitate games and group activities]
+    MealServe[Serve food and refreshments]
+    CaptureMoments[/Capture photos and videos/]
+    Cleanup[Organize cleanup and thank helpers]
+end
+
+Confirmation -- Confirmed --> Outreach
+BudgetOK -- Yes --> Outreach
+MenuConfirm --> Setup
+Activities --> Setup
+Setup --> Arrival
+Arrival --> Welcome
+Welcome --> ActivitiesRun
+ActivitiesRun --> MealServe
+MealServe --> CaptureMoments
+CaptureMoments --> Cleanup
+Cleanup --> Feedback[/Collect feedback from attendees/]
+Feedback --> FamilyDB
+Cleanup --> End

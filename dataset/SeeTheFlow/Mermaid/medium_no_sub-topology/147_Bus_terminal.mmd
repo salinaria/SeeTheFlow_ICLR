@@ -1,0 +1,72 @@
+flowchart TD
+Start([Start])
+End([End])
+Idle([Idle])
+
+PassengerArrival[PassengerArrival]
+EntryGate[EntryGate]
+SecurityCheck[SecurityCheck]
+SecurityDecision{SecurityDecision}
+TicketCounter[TicketCounter]
+TicketDB[(TicketDB)]
+TicketIssue[TicketIssue]
+DigitalTicket[/DigitalTicket/]
+PaymentProcess[PaymentProcess]
+PaymentGatewayDB[(PaymentGatewayDB)]
+PaymentDecision{PaymentDecision}
+WaitingArea[WaitingArea]
+PlatformAssign[PlatformAssign]
+ScheduleDB[(ScheduleDB)]
+DelayDecision{DelayDecision}
+Announcement[Announcement]
+BoardingCall[BoardingCall]
+BoardingGate[BoardingGate]
+ScanTicket[ScanTicket]
+ScanDecision{ScanDecision}
+BusDispatch[BusDispatch]
+FleetDB[(FleetDB)]
+MaintenanceCheck[[MaintenanceCheck]]
+MaintenanceDecision{MaintenanceDecision}
+BaggageDrop[BaggageDrop]
+BaggageTagDB[(BaggageTagDB)]
+CustomerSupport[[CustomerSupport]]
+FeedbackForm[/FeedbackForm/]
+ArchiveDB[(ArchiveDB)]
+
+Start --> PassengerArrival
+PassengerArrival --> EntryGate
+EntryGate --> SecurityCheck
+SecurityCheck --> SecurityDecision
+SecurityDecision -- Yes --> TicketCounter
+SecurityDecision -- No --> CustomerSupport
+TicketCounter --> PaymentProcess
+PaymentProcess --> PaymentDecision
+PaymentDecision -- Approved --> TicketIssue
+PaymentDecision -- Declined --> CustomerSupport
+TicketIssue --> TicketDB
+TicketIssue --> WaitingArea
+DigitalTicket -- Presented --> ScanTicket
+PaymentProcess --> PaymentGatewayDB
+WaitingArea --> PlatformAssign
+PlatformAssign --> ScheduleDB
+ScheduleDB --> DelayDecision
+DelayDecision -- Yes --> Announcement
+DelayDecision -- No --> BoardingCall
+Announcement --> WaitingArea
+BoardingCall --> BoardingGate
+BoardingGate --> ScanTicket
+ScanTicket --> ScanDecision
+ScanDecision -- Valid --> BaggageDrop
+ScanDecision -- Invalid --> CustomerSupport
+BaggageDrop --> BaggageTagDB
+BaggageDrop --> MaintenanceCheck
+MaintenanceCheck --> MaintenanceDecision
+MaintenanceDecision -- Ready --> BusDispatch
+MaintenanceDecision -- Not Ready --> FleetDB
+FleetDB --> MaintenanceCheck
+BusDispatch --> FleetDB
+BusDispatch --> FeedbackForm
+FeedbackForm --> ArchiveDB
+ArchiveDB --> End
+CustomerSupport --> Idle
+Idle --> End

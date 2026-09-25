@@ -1,0 +1,16 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept coins, m, and V as inputs"/]
+    B --> C{"Is V equal to 0?"}
+    C -->|"Yes"| D[/"Return 0"/]
+    D --> E(["End"])
+    C -->|"No"| F["Initialize res to sys.maxsize"]
+    F --> G{"i from 0 to m-1"}
+    G -->|"Loop"| H{"Is coins[i] <= V?"}
+    H -->|"Yes"| I["Call min_coins with V - coins[i]"]
+    I --> J{"Is sub_res not sys.maxsize and sub_res + 1 < res?"}
+    J -->|"Yes"| K["Update res to sub_res + 1"]
+    K --> L{"i from 0 to m-1"}
+    J -->|"No"| L
+    H -->|"No"| L
+    L --> M[/"Return res as the result"/]
+    M --> E

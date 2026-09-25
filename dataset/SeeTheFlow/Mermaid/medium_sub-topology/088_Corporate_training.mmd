@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+LMS[(LMS)]
+HRSystem[(HRSystem)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> HRSystem
+HRSystem --> NeedsTrigger{NeedsTrigger}
+NeedsTrigger -- Yes --> InitiateAnalysis
+NeedsTrigger -- No --> End
+
+subgraph Analysis Phase
+    InitiateAnalysis[InitiateAnalysis]
+    StakeholderMeetings[StakeholderMeetings]
+    SkillAssessment[/SkillAssessment/]
+    AnalyzeData[AnalyzeData]
+    DefineObjectives[DefineObjectives]
+    ApprovalGate{ApprovalGate}
+end
+
+InitiateAnalysis --> StakeholderMeetings
+StakeholderMeetings --> SkillAssessment
+SkillAssessment --> AnalyzeData
+AnalyzeData --> DefineObjectives
+DefineObjectives --> ApprovalGate
+ApprovalGate -- Approved --> DesignStart
+ApprovalGate -- Rejected --> InitiateAnalysis
+
+subgraph Design and Development
+    DesignStart[DesignStart]
+    SelectFormat{SelectFormat}
+    CreateMaterials[CreateMaterials]
+    BuildELearning[[BuildELearning]]
+    PrepareILT[[PrepareILT]]
+    UploadLMS[/UploadLMS/]
+    PilotSession[PilotSession]
+    ReviseContent[ReviseContent]
+end
+
+DesignStart --> SelectFormat
+SelectFormat -- Online --> BuildELearning
+SelectFormat -- Classroom --> PrepareILT
+BuildELearning --> CreateMaterials
+PrepareILT --> CreateMaterials
+CreateMaterials --> UploadLMS
+UploadLMS --> LMS
+CreateMaterials --> PilotSession
+PilotSession --> ReviseContent
+ReviseContent --> UploadLMS
+
+subgraph Delivery and Evaluation
+    LaunchProgram[LaunchProgram]
+    EnrollLearners[/EnrollLearners/]
+    DeliverTraining[DeliverTraining]
+    TrackAttendance[/TrackAttendance/]
+    Assessment{Assessment}
+    IssueCertificates[IssueCertificates]
+    CollectFeedback[/CollectFeedback/]
+    EvaluateImpact[EvaluateImpact]
+    ReportResults[ReportResults]
+end
+
+LMS --> LaunchProgram
+LaunchProgram --> EnrollLearners
+EnrollLearners --> DeliverTraining
+DeliverTraining --> TrackAttendance
+TrackAttendance --> Assessment
+Assessment -- Yes --> IssueCertificates
+Assessment -- No --> DeliverTraining
+IssueCertificates --> CollectFeedback
+CollectFeedback --> FeedbackDB
+CollectFeedback --> EvaluateImpact
+EvaluateImpact --> ReportResults
+ReportResults --> Archive
+Archive --> End

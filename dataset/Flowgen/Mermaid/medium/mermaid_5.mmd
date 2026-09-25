@@ -1,0 +1,80 @@
+graph RL
+    N0([Medical History])
+    N1[Medical Record Keeping]
+    N2[/Patient Intake/]
+    N3[/Nutritional Counseling/]
+    N4(Dental Check_up)
+    N5(Epidemiological Tracking)
+    N6[[Insurance Claim]]
+    N7[Case Review]
+    N8([Patient Education])
+    N9[Telemedicine Consultation]
+    N10([Biopsy])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Patient Transfer
+        nest0_0[/Rehabilitation Therapy/]
+        nest0_1(Mental Health Assessment)
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 -.-> |discharges| N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 -.-> |admits| N8
+    N8 --> |triages| N9
+    N9 --> N10
+    nest0_0 --> nest0_1
+    N9 -.-> nest0_0
+    nest0_1 --> N5
+    N2 --> S0
+    S0 -.-> N8
+    S0 -.-> |counsels| N10
+    N7 --> |educates| M0
+    N8 -.-> M0
+    M0 -.-> N10
+    N2 --> |escalates| M1
+    N1 --> M1
+    M1 -.-> N4
+    style N0 fill:#FFF0CC,stroke:#FFCC80
+    style N1 fill:#F1F8E9,stroke:#81C784
+    style N2 fill:#FFF0CC,stroke:#FFCC80
+    style N3 fill:#F2E6F5,stroke:#CB9BE1
+    style N4 fill:#FFF0CC,stroke:#FFCC80
+    style N5 fill:#FFF0CC,stroke:#FFCC80
+    style N6 fill:#F1F8E9,stroke:#81C784
+    style N7 fill:#FFF0CC,stroke:#FFCC80
+    style N8 fill:#F2E6F5,stroke:#CB9BE1
+    style N9 fill:#F2E6F5,stroke:#CB9BE1
+    style N10 fill:#FFF0CC,stroke:#FFCC80
+    style S0 fill:#F2E6F5,stroke:#CB9BE1
+    style M0 fill:#FFF0CC,stroke:#FFCC80
+    style M1 fill:#F2E6F5,stroke:#CB9BE1
+    style nest0_0 fill:#F1F8E9,stroke:#81C784
+    style nest0_1 fill:#FFF0CC,stroke:#FFCC80
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#81C784,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#81C784,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#81C784,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#81C784,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFCC80,stroke-width:2px,fill:none;

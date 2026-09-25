@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Dinner Invitation Received])
+Calendar[(Shared Calendar)]
+PrefsDB[(Family Preferences Database)]
+End([Evening Concludes])
+Buffer([ ])
+
+Start --> Calendar
+Start -- Check expectations --> PrefsDB
+Calendar -- Confirm availability --> PrepStart
+PrefsDB -- Review preferences --> PrepStart
+
+subgraph Preparation Phase
+PrepStart[Plan the visit thoughtfully]
+MenuCheck{Dietary restrictions?}
+DishDecision[Select appropriate dish]
+BuyIngredients[/Purchase ingredients/]
+CookMeal[Prepare the dish carefully]
+DressUp[Choose suitable attire]
+GiftCheck{Bring a gift?}
+BuyGift[/Select host gift/]
+TravelPlan[Arrange transportation]
+PrepComplete([Preparation complete])
+
+PrepStart --> MenuCheck
+MenuCheck -- Yes --> DishDecision
+MenuCheck -- No --> DishDecision
+DishDecision --> BuyIngredients
+BuyIngredients --> CookMeal
+CookMeal --> DressUp
+DressUp --> GiftCheck
+GiftCheck -- Yes --> BuyGift
+GiftCheck -- No --> TravelPlan
+BuyGift --> TravelPlan
+TravelPlan --> PrepComplete
+end
+
+PrepComplete --> Buffer
+Buffer --> Arrival
+
+subgraph Dinner Interaction
+Arrival[Arrive and greet warmly]
+SmallTalk[Engage in polite conversation]
+HelpOffer{Offer to help host?}
+AssistHost[Assist with table setup]
+DeclineHelp[Respectfully step back]
+ServeDinner[Participate in dinner service]
+SensitiveTopic{Sensitive topic raised?}
+ConflictProtocol[[Conflict resolution protocol]]
+ShareStories[/Share positive updates/]
+ExpressThanks[Thank hosts sincerely]
+InteractionComplete([Dinner interaction complete])
+
+Arrival --> SmallTalk
+SmallTalk --> HelpOffer
+HelpOffer -- Offer accepted --> AssistHost
+HelpOffer -- Offer declined --> DeclineHelp
+AssistHost --> ServeDinner
+DeclineHelp --> ServeDinner
+ServeDinner --> SensitiveTopic
+SensitiveTopic -- Yes --> ConflictProtocol
+SensitiveTopic -- No --> ShareStories
+ConflictProtocol -- Deescalated --> ShareStories
+ShareStories --> ExpressThanks
+ExpressThanks --> InteractionComplete
+end
+
+InteractionComplete --> End

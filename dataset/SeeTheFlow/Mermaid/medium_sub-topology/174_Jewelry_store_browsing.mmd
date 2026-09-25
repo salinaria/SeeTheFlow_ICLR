@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyExit([EmptyExit])
+
+InventoryDB[(InventoryDB)]
+CustomerDB[(CustomerDB)]
+
+Start --> EntranceScan
+EntranceScan[/EntranceScan/]
+EntranceScan --> WelcomeDesk
+
+subgraph InStore_Engagement [InStore_Engagement]
+WelcomeDesk[WelcomeDesk]
+OfferHelp{OfferHelp}
+BrowseIndependently[BrowseIndependently]
+AssignAssociate[[AssignAssociate]]
+CapturePreferences[/CapturePreferences/]
+RecordProfile[RecordProfile]
+WelcomeDesk --> OfferHelp
+OfferHelp -- Yes --> AssignAssociate
+OfferHelp -- No --> BrowseIndependently
+AssignAssociate --> CapturePreferences
+CapturePreferences --> RecordProfile
+RecordProfile --> CustomerDB
+BrowseIndependently --> DisplayView
+end
+
+subgraph Product_Discovery [Product_Discovery]
+DisplayView[DisplayView]
+RequestItem[/RequestItem/]
+FetchItem[[FetchItem]]
+PresentItem[PresentItem]
+ExplainDetails[ExplainDetails]
+CheckInterest{CheckInterest}
+DisplayView --> RequestItem
+RequestItem --> FetchItem
+FetchItem --> PresentItem
+PresentItem --> ExplainDetails
+ExplainDetails --> CheckInterest
+end
+
+subgraph Evaluation_and_Decision [Evaluation_and_Decision]
+OfferMirror[OfferMirror]
+TryOn[TryOn]
+CheckFit{CheckFit}
+SuggestAdjustment[SuggestAdjustment]
+CustomizationProcess[[CustomizationProcess]]
+PriceDiscussion[/PriceDiscussion/]
+PurchaseDecision{PurchaseDecision}
+OfferMirror --> TryOn
+TryOn --> CheckFit
+CheckFit -- No --> SuggestAdjustment
+SuggestAdjustment --> CustomizationProcess
+CheckFit -- Yes --> PriceDiscussion
+CustomizationProcess --> PriceDiscussion
+PriceDiscussion --> PurchaseDecision
+end
+
+subgraph Checkout_Process [Checkout_Process]
+CreateInvoice[CreateInvoice]
+ProcessPayment[/ProcessPayment/]
+PaymentApproved{PaymentApproved}
+ProvideReceipt[ProvideReceipt]
+PackageItem[PackageItem]
+UpdateInventory[UpdateInventory]
+CreateInvoice --> ProcessPayment
+ProcessPayment --> PaymentApproved
+PaymentApproved -- Yes --> ProvideReceipt
+ProvideReceipt --> PackageItem
+PackageItem --> UpdateInventory
+UpdateInventory --> InventoryDB
+end
+
+DisplayView --> OfferMirror
+CheckInterest -- No --> DisplayView
+CheckInterest -- Yes --> OfferMirror
+PurchaseDecision -- No --> BrowseIndependently
+PurchaseDecision -- Yes --> CreateInvoice
+PaymentApproved -- No --> ProcessPayment
+UpdateInventory --> End
+BrowseIndependently --> End
+End --> EmptyExit

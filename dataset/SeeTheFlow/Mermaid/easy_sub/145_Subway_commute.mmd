@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Begin commute])
+End([Arrive at destination])
+Buffer([ ])
+
+WeatherDB[(Weather and Service Database)]
+CardDB[(Fare Card System)]
+
+Start --> CheckSchedule
+Start --> WeatherDB
+
+CheckSchedule[/Review subway schedule and service alerts/]
+WeatherDB -- Service status --> CheckSchedule
+
+CheckSchedule -->|Service disruption| PlanAlternate
+CheckSchedule -->|On time| LeaveHome
+
+PlanAlternate[Select alternate route]
+PlanAlternate --> LeaveHome
+
+LeaveHome[Leave home and walk to station]
+LeaveHome --> StationEntrance
+
+subgraph Station_Access [Station Access]
+    StationEntrance[Enter station building]
+    TicketDecision{Ticket available?}
+    BuyTicket[/Purchase or reload fare card/]
+    TapIn[Tap card at gate]
+    AccessGranted{Gate open?}
+    SeekHelp[[Request assistance from staff]]
+end
+
+StationEntrance --> TicketDecision
+TicketDecision -- No --> BuyTicket
+TicketDecision -- Yes --> TapIn
+BuyTicket --> CardDB
+CardDB -- Payment approved --> TapIn
+TapIn --> AccessGranted
+AccessGranted -- Yes --> ProceedPlatform
+AccessGranted -- Error --> SeekHelp
+SeekHelp --> TapIn
+
+subgraph Platform_Waiting [Platform and Boarding]
+    ProceedPlatform[Walk to assigned platform]
+    CheckDirection{Correct direction?}
+    ChangePlatform[Move to correct platform]
+    WaitTrain[Wait for arriving train]
+    TrainArrives([ ])
+    BoardTrain[Board the train]
+end
+
+ProceedPlatform --> CheckDirection
+CheckDirection -- No --> ChangePlatform
+CheckDirection -- Yes --> WaitTrain
+ChangePlatform --> WaitTrain
+WaitTrain -->|Train arrives| TrainArrives
+TrainArrives --> BoardTrain
+
+subgraph Onboard_Travel [Onboard Travel]
+    RideTrain[Ride toward destination station]
+    MonitorStops[/Monitor stop announcements/]
+    DestinationReached{Destination reached?}
+    PrepareExit[Move to door and prepare to exit]
+end
+
+BoardTrain --> RideTrain
+RideTrain --> MonitorStops
+MonitorStops --> DestinationReached
+DestinationReached -- No --> RideTrain
+DestinationReached -- Yes --> PrepareExit
+
+PrepareExit --> ExitTrain
+ExitTrain[Exit the train]
+ExitTrain --> TapOut
+TapOut[Tap card at exit gate]
+TapOut --> End
+End --> Buffer

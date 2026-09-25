@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+TicketDB[(TicketDB)]
+StatsDB[(StatsDB)]
+Transition([Transition])
+End([End])
+
+Start --> TicketCheck
+Start --> TicketDB
+TicketCheck -->|e| Entry
+TicketCheck -->|e| DenyEntry
+DenyEntry --> End
+
+subgraph Pre_Match_Preparation [Pre_Match_Preparation]
+    TicketCheck[/TicketCheck/]
+    Entry[Entry]
+    WarmUp[WarmUp]
+    CoinToss[[CoinToss]]
+    Anthem[Anthem]
+    TossDecision{TossDecision}
+end
+
+Entry --> WarmUp
+WarmUp --> Anthem
+Anthem --> CoinToss
+CoinToss --> TossDecision
+TossDecision -->|e| KickOff
+TossDecision -->|e| KickOff
+
+subgraph First_Half_Play [First_Half_Play]
+    KickOff([KickOff])
+    OpenPlay[OpenPlay]
+    Advantage{Advantage}
+    Scrum[[Scrum]]
+    Lineout[[Lineout]]
+    Try[/Try/]
+    Conversion[[Conversion]]
+    PenaltyKick[[PenaltyKick]]
+end
+
+KickOff --> OpenPlay
+OpenPlay --> Advantage
+Advantage -->|e| Scrum
+Advantage -->|e| ContinuePlay
+ContinuePlay[ContinuePlay]
+Scrum --> OpenPlay
+OpenPlay --> Try
+Try -->|e| Conversion
+Conversion --> StatsUpdate
+Advantage -->|e| PenaltyKick
+PenaltyKick --> StatsUpdate
+
+subgraph Second_Half_and_Closure [Second_Half_and_Closure]
+    HalfTime([HalfTime])
+    StrategyReview[StrategyReview]
+    SecondHalfKick([SecondHalfKick])
+    FinalWhistle([FinalWhistle])
+    ScoreReview{ScoreReview}
+    ExtraTime[[ExtraTime]]
+end
+
+StatsUpdate[/StatsUpdate/]
+StatsUpdate --> StatsDB
+Conversion --> HalfTime
+PenaltyKick --> HalfTime
+HalfTime --> StrategyReview
+StrategyReview --> SecondHalfKick
+SecondHalfKick --> OpenPlay
+OpenPlay -->|e| FinalWhistle
+FinalWhistle --> ScoreReview
+ScoreReview -->|e| ExtraTime
+ScoreReview -->|e| Transition
+ExtraTime --> FinalWhistle
+Transition --> End

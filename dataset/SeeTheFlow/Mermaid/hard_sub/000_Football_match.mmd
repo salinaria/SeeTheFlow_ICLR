@@ -1,0 +1,135 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Stadiums])
+B([ ])
+C([ ])
+Z([Stadiums])
+DB[(Match Database)]
+EXT[[Broadcasting Service]]
+REP[[Generate Match Report]]
+
+A -->|Season Schedule| PRE1
+Z -->|Archive Data| DB
+
+%% Pre-Match Preparation
+subgraph Pre-Match Preparation
+PRE1[Confirm match schedule and venue]
+PRE2[/Sell tickets and register attendees/]
+PRE3[Prepare stadium facilities]
+PRE4[Inspect pitch condition]
+PRE5{Is pitch playable?}
+PRE6[Perform maintenance work]
+PRE7[Security briefing]
+PRE8[Team arrival coordination]
+PRE9[/Submit team lineups/]
+PRE10[[Verify player eligibility]]
+PRE11[(Player Registry)]
+PRE12[Warm-up session begins]
+PRE13([ ])
+end
+
+PRE1 --> PRE2
+PRE2 -->|Completed| PRE3
+PRE3 --> PRE4
+PRE4 --> PRE5
+PRE5 -->|No| PRE6
+PRE6 --> PRE4
+PRE5 -->|Yes| PRE7
+PRE7 --> PRE8
+PRE8 --> PRE9
+PRE9 --> PRE10
+PRE10 -->|Check records| PRE11
+PRE11 -->|Validated| PRE12
+PRE12 --> PRE13
+PRE13 --> B
+
+%% Kickoff Phase
+subgraph Kickoff and First Half
+K1[Teams enter the field]
+K2[National anthem ceremony]
+K3[Coin toss]
+K4{Which team starts?}
+K5[Kickoff]
+K6[Referee monitors play]
+K7{Foul committed?}
+K8[Issue warning or card]
+K9[/Record foul event/]
+K10{Goal scored?}
+K11[Celebrate goal]
+K12[/Update scoreboard/]
+K13[(Score Database)]
+K14[Continue play]
+K15{End of first half?}
+K16([ ])
+end
+
+B --> K1
+K1 --> K2
+K2 --> K3
+K3 --> K4
+K4 -->|Home| K5
+K4 -->|Away| K5
+K5 --> K6
+K6 --> K7
+K7 -->|Yes| K8
+K8 --> K9
+K9 --> K6
+K7 -->|No| K10
+K10 -->|Yes| K11
+K11 --> K12
+K12 --> K13
+K13 -->|Store| DB
+K10 -->|No| K14
+K14 --> K6
+K6 --> K15
+K15 -->|Yes| K16
+K16 --> C
+
+%% Second Half and Closing
+subgraph Second Half and Closing
+S1[Halftime team talk]
+S2[Second half kickoff]
+S3{Injury occurs?}
+S4[Medical team intervention]
+S5[/Record injury report/]
+S6{Substitution required?}
+S7[Process substitution]
+S8{Full time reached?}
+S9[Blow final whistle]
+S10{Is it a draw in knockout?}
+S11[Extra time]
+S12{Penalty shootout needed?}
+S13[Conduct penalties]
+S14[Declare winner]
+S15[/Update final score/]
+S16[(Statistics Database)]
+S17([ ])
+end
+
+C --> S1
+S1 --> S2
+S2 --> S3
+S3 -->|Yes| S4
+S4 --> S5
+S5 --> DB
+S3 -->|No| S6
+S6 -->|Yes| S7
+S7 --> S2
+S6 -->|No| S8
+S2 --> S8
+S8 -->|Yes| S9
+S9 --> S10
+S10 -->|Yes| S11
+S11 --> S12
+S12 -->|Yes| S13
+S13 --> S14
+S10 -->|No| S14
+S12 -->|No| S14
+S14 --> S15
+S15 --> S16
+S16 -->|Store stats| DB
+S14 --> S17
+S17 --> REP
+REP --> EXT
+EXT -->|Broadcast summary| Z

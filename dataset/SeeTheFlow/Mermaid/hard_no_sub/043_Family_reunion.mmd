@@ -1,0 +1,81 @@
+flowchart TD
+    A([Family Reunion Planning Starts])
+    B([ ])
+    C[Define reunion vision and objectives]
+    D[Set Goals]
+    E[/Collect family contact information/]
+    F[(Family Contact Database)]
+    G[Clean and update contact records]
+    H{Is contact list complete?}
+    I[Request missing details from relatives]
+    J[Confirm Final List]
+    K[Select potential dates]
+    L{Date conflict?}
+    M[Adjust proposed dates]
+    N[Finalize Date]
+    O[Identify possible venues]
+    P[/Request venue quotes/]
+    Q[(Venue Options Database)]
+    R{Within budget?}
+    S[Negotiate pricing and terms]
+    T[Confirm Venue Booking]
+    U[[Send Invitations]]
+    V[/Receive RSVPs/]
+    W[(RSVP Tracker)]
+    X{Minimum attendance reached?}
+    Y[Send reminder messages]
+    Z[Lock Attendance Count]
+    AA[Plan catering requirements]
+    AB[[Arrange Catering Services]]
+    AC{Dietary restrictions?}
+    AD[/Collect dietary details/]
+    AE[(Dietary Needs Database)]
+    AF[Plan activities and games]
+    AG[[Hire Photographer]]
+    AH[Prepare event schedule]
+    AI[Distribute final agenda]
+    AJ[Host the reunion event]
+    AK[/Collect feedback forms/]
+    AL[(Feedback Archive)]
+    AM[Evaluate event success and lessons learned]
+    AN([Family Reunion Successfully Concluded])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E -- Gather data --> F
+    F --> G
+    G --> H
+    H -- No --> I
+    I --> E
+    H -- Yes --> J
+    J --> K
+    K --> L
+    L -- Yes --> M
+    M --> K
+    L -- No --> N
+    N --> O
+    O --> P -- Request pricing --> Q
+    Q --> R
+    R -- No --> S
+    S --> P
+    R -- Yes --> T
+    T --> U
+    U --> V -- Invitations sent --> W
+    W --> X
+    X -- No --> Y
+    Y --> V
+    X -- Yes --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC -- Yes --> AD
+    AD --> AE
+    AE --> AB
+    AC -- No --> AF
+    AF --> AG
+    AG --> AH
+    AH --> AI -- Share schedule --> AJ
+    AJ --> AK -- After event --> AL
+    AL --> AM
+    AM --> AN

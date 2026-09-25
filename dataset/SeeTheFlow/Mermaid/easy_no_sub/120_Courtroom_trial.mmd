@@ -1,0 +1,44 @@
+flowchart TD
+    A([Trial Initiated]) 
+    B[/Case filing submitted to court clerk/]
+    C[Pre-trial conference scheduled]
+    D{Has the defendant entered a plea?}
+    E[Plea: Guilty]
+    F[Plea: Not Guilty]
+    G{Is a jury required?}
+    H[Jury selection process]
+    I[Bench trial confirmed]
+    J[Opening statements delivered]
+    K[Prosecution presents evidence]
+    L[(Evidence Repository)]
+    M[Witness testimony recorded]
+    N[Cross-examination conducted]
+    O[Defense presents case]
+    P[[Jury deliberation procedure]] 
+    Q{Verdict reached?}
+    R[Sentencing hearing scheduled]
+    S[Case closed and judgment entered]
+    T([ ])
+
+    A --> B
+    B -->|File accepted| C
+    C --> D
+    D -->|Yes| E
+    D -->|No plea entered| F
+    E -->|Admits guilt| R
+    F --> G
+    G -->|Yes| H
+    G -->|No| I
+    H --> J
+    I --> J
+    J --> K
+    K -->|Submit exhibits| L
+    K --> M
+    M --> N
+    N -->|After cross| O
+    O -->|Defense rests| P
+    P --> Q
+    Q -->|Yes| R
+    Q -->|No unanimous decision| P
+    R -->|Sentence imposed| S
+    S --> T

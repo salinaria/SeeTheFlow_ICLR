@@ -1,0 +1,73 @@
+flowchart TD
+A([Prenatal Checkup Begins])
+B[/Patient arrives at clinic/]
+C[Verify patient identity and appointment details]
+D{Existing patient record available?}
+E[(Electronic Health Record Database)]
+F[Create new patient profile]
+G[Update demographic information]
+H[/Collect vital signs/]
+I[Measure blood pressure, weight, and temperature]
+J{Vital signs within normal range?}
+K[Alert obstetric provider immediately]
+L[Review medical and obstetric history]
+M{High-risk pregnancy factors identified?}
+N[Flag as high-risk pregnancy]
+O[[Comprehensive Risk Assessment]]
+P[Perform physical examination]
+Q[Assess fetal growth and position]
+R[/Request laboratory tests/]
+S[(Laboratory Information System)]
+T{Lab results abnormal?}
+U[Notify provider of abnormal findings]
+V[Provide routine prenatal counseling]
+W[Discuss nutrition, supplements, and lifestyle]
+X[Administer required immunizations]
+Y{Gestational age appropriate for ultrasound?}
+Z[[Ultrasound Examination]]
+AA[/Document findings in EHR/]
+AB[(Clinical Documentation Database)]
+AC[Schedule next prenatal visit]
+AD{Any urgent complications detected?}
+AE[Arrange hospital admission]
+AF([Prenatal Checkup Completed])
+AG([ ])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+F --> G
+E --> G
+G --> H
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+K --> L
+L --> M
+M -- Yes --> N
+M -- No --> P
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> V
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> AA
+Z --> AA
+AA --> AB
+AB --> AD
+AD -- Yes --> AE
+AD -- No --> AC
+AE --> AG
+AC --> AF
+AF --> AG

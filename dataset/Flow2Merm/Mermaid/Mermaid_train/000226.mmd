@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B[/"Listen for noises while driving"/]
+    B --> C["Identify Noise Type"]
+    C --> D{"Is the noise snapping, popping, or clicking?"}
+    D -->|Yes| E["Assess Outer CV Joint"]
+    D -->|No| F{"Is the noise a grinding sound?"}
+    E --> G{"Does the noise intensify during severe turns?"}
+    G -->|Yes| H[/"Likely a bad axle"/]
+    G -->|No| I["Store information and continue monitoring"]
+    F -->|Yes| J["Evaluate Wheel Bearings"]
+    F -->|No| K{"Does the noise change with acceleration?"}
+    J --> L["Perform Speed Test"]
+    L --> M[/"Grinding Noise Identification"/]
+    K -->|Yes| N[/"Possible wheel bearing issue"/]
+    K -->|No| O(["End"])
+    H --> O
+    I --> O
+    M --> O
+    N --> O

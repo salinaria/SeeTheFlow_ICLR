@@ -1,0 +1,72 @@
+{
+  "index": 139,
+  "context": "Legal aid clinic",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Client seeks legal assistance]) \n    B[/Collect client intake information/]\n    C[Register case in system]\n    D[(Client Records Database)]\n    E{Eligibility criteria met?}\n    F[/Request income and residency documents/]\n    G[[Run conflict of interest check]]\n    H[(Conflict Database)]\n    I{Conflict found?}\n    J[Assign attorney to case]\n    K[(Attorney Pool Database)]\n    L[/Schedule initial consultation/]\n    M[Conduct detailed legal consultation]\n    N[[Develop legal strategy and case plan]]\n    O[(Case Management Database)]\n    P{Client agrees to representation terms?}\n    Q[/Sign representation agreement/]\n    R[Open official case file]\n    S[Provide legal advice and court representation]\n    T{Case resolved successfully?}\n    U[Close case and notify client]\n    V[(Archive Database)]\n    W([Case completed])\n    X([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> E\n    E -- Yes --> G\n    G --> H\n    H --> I\n    I -- Yes --> U\n    I -- No --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> U\n    P -- Yes --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T -- Yes --> U\n    T -- No --> S\n    U --> V\n    V --> W\n    W --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n    Start([Client Seeks Legal Assistance])\n    End([Case Closed])\n    ExitEmpty([ ])\n    CaseDB[(Case Management Database)]\n    DocRepo[(Document Repository)]\n    NotifyCourt[/Send Court Notification/]\n\n    Start --> IntakeForm\n    IntakeForm --> EligibilityCheck\n    EligibilityCheck -- Eligible --> OpenCase\n    EligibilityCheck -- Not Eligible --> ReferOut\n    ReferOut --> ExitEmpty\n    OpenCase --> CaseDB\n    CaseDB --> AssignAttorney\n    AssignAttorney --> ConflictCheck\n    ConflictCheck -- Conflict Found --> Reassign\n    ConflictCheck -- No Conflict --> ScheduleConsult\n    ScheduleConsult --> ClientMeeting\n    ClientMeeting --> CaseStrategy\n    CaseStrategy --> DocCollection\n    DocCollection --> DocRepo\n    DocRepo --> PrepareFiling\n    PrepareFiling -- Approved --> NotifyCourt\n    PrepareFiling -- Needs Revision --> CaseStrategy\n    NotifyCourt --> CourtDecision\n    CourtDecision -- Favorable Outcome --> CloseCase\n    CourtDecision -- Unfavorable Outcome --> AppealDecision\n    AppealDecision -- Proceed --> PrepareFiling\n    AppealDecision -- Decline --> CloseCase\n    CloseCase --> End\n\n    subgraph Client Intake and Eligibility\n        IntakeForm[/Client submits intake form/]\n        EligibilityCheck{Financial and legal eligibility verified?}\n        ReferOut[Provide referral to external services]\n    end\n\n    subgraph Case Preparation and Assignment\n        OpenCase[Create new case file]\n        AssignAttorney[Assign staff attorney]\n        ConflictCheck{Conflict of interest present?}\n        Reassign[Reassign to different attorney]\n        ScheduleConsult[Book initial consultation]\n        ClientMeeting[Conduct detailed client interview]\n    end\n\n    subgraph Legal Work and Resolution\n        CaseStrategy[[Develop legal strategy]]\n        DocCollection[Collect evidence and documents]\n        PrepareFiling[[Draft and review legal filings]]\n        CourtDecision{Court ruling received?}\n        AppealDecision{File an appeal?}\n        CloseCase[Archive file and notify client]\n    end",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Client Seeks Legal Assistance])\nB[/Client Intake Form/]\nC[Capture personal and case details]\nD[(Client Database)]\nE{Is the client financially eligible?}\nF[Notify client of ineligibility]\nG([Case Closed])\nH[Verify supporting documents]\nI{Are documents complete?}\nJ[Request missing documents]\nK[/Upload supporting files/]\nL[Create case record]\nM[(Case Management System)]\nN[Assign attorney to case]\nO{Conflict of interest check}\nP[Reassign to different attorney]\nQ[[Conduct Legal Consultation]]\nR[Provide preliminary legal advice]\nS{Is full representation required?}\nT[Prepare representation agreement]\nU[/Client signs agreement/]\nV[(Document Repository)]\nW[Develop case strategy]\nX[[File Legal Documents]]\nY[/Submit filings to court/]\nZ{Court accepts filing?}\nAA[Resolve filing errors]\nAB[Schedule hearing date]\nAC[Represent client at hearing]\nAD{Case resolved?}\nAE[Negotiate settlement]\nAF[Close case and archive records]\nAG([End of Service])\nAH([ ])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nE -- Yes --> H\nH --> I\nI -- No --> J\nJ --> K\nK --> H\nI -- Yes --> L\nL --> M\nM --> N\nN --> O\nO -- Conflict Found --> P\nP --> N\nO -- No Conflict --> Q\nQ --> R\nR --> S\nS -- No --> AF\nS -- Yes --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ -- No --> AA\nAA --> Y\nZ -- Yes --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAE --> AC\nAD -- Yes --> AF\nAF --> AG\nAG --> AH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 38,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Client Seeks Legal Help])\nEnd([Case Closed])\nExitEmpty([ ])\n\nClientDB[(Client Database)]\nCaseDB[(Case Management Database)]\nPartnerDB[(Referral Partner Database)]\n\nStart --> IntakeForm\nStart -- Emergency walk-in --> ConflictCheck\n\nIntakeForm[/Client submits intake form/]\nHotline[/Receive hotline inquiry/]\nIntakeForm --> ConflictCheck\nHotline --> ConflictCheck\n\nConflictCheck{Conflict of interest?}\nConflictCheck -- Yes --> DeclineCase\nConflictCheck -- No --> CreateRecord\n\nDeclineCase[Send non-engagement letter]\nDeclineCase --> ExitEmpty\n\nCreateRecord[Open client profile]\nCreateRecord --> ClientDB\nCreateRecord --> EligibilityReview\n\nsubgraph Intake_and_Eligibility [Intake and Eligibility Assessment]\nEligibilityReview[Review financial eligibility]\nIncomeVerify[/Collect income documents/]\nResidencyCheck[Confirm residency status]\nEligibilityDecision{Eligible for services?}\nPartialEligibility{Eligible for limited scope?}\nCreateCaseFile[Generate case file]\nCloseIneligible[Notify client of ineligibility]\n\nEligibilityReview --> IncomeVerify\nIncomeVerify --> ResidencyCheck\nResidencyCheck --> EligibilityDecision\nEligibilityDecision -- No --> CloseIneligible\nEligibilityDecision -- Yes --> CreateCaseFile\nEligibilityDecision -- Partial --> PartialEligibility\nPartialEligibility -- Approved --> CreateCaseFile\nPartialEligibility -- Denied --> CloseIneligible\nend\n\nCloseIneligible --> ExitEmpty\nCreateCaseFile --> CaseDB\nCreateCaseFile --> AssignAttorney\n\nsubgraph Case_Preparation [Case Preparation and Strategy]\nAssignAttorney[Assign staff attorney]\nAssignVolunteer[[Assign volunteer lawyer]]\nInitialConsult[[Conduct legal consultation]]\nDefineStrategy[Develop case strategy]\nUrgencyCheck{Urgent legal deadline?}\nPrepareDocs[Draft legal documents]\nRequestEvidence[/Request supporting evidence/]\n\nAssignAttorney --> InitialConsult\nAssignVolunteer --> InitialConsult\nInitialConsult --> DefineStrategy\nDefineStrategy --> UrgencyCheck\nUrgencyCheck -- Yes --> PrepareDocs\nUrgencyCheck -- No --> RequestEvidence\nRequestEvidence --> PrepareDocs\nend\n\nPrepareDocs --> FileDocuments\nFileDocuments[/File documents with court/]\nFileDocuments --> CourtDecision\n\nsubgraph Representation_and_Followup [Representation and Follow Up]\nCourtDecision{Court decision received?}\nNegotiateSettlement[Negotiate settlement terms]\nHearing[[Attend court hearing]]\nOutcomeReview[Review outcome with client]\nAppealDecision{Appeal required?}\nCloseCaseFile[Archive case file]\n\nCourtDecision -- Hearing scheduled --> Hearing\nCourtDecision -- Settlement option --> NegotiateSettlement\nHearing --> OutcomeReview\nNegotiateSettlement --> OutcomeReview\nOutcomeReview --> AppealDecision\nAppealDecision -- Yes --> PrepareDocs\nAppealDecision -- No --> CloseCaseFile\nend\n\nCloseCaseFile --> CaseDB\nCloseCaseFile --> End\n\nDefineStrategy -- External support needed --> ReferPartner\nReferPartner[Refer to external partner]\nReferPartner --> PartnerDB\nReferPartner --> ExitEmpty",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 41,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Client Seeks Legal Help])\nB[/Client Intake Form/]\nC[Receive walk-in, phone, or online request]\nD{Is the request within service scope?}\nE[Provide referral to external organization]\nF([ ])\n\nG[Open Case File]\nH[(Case Management Database)]\nI[/Collect identification and documents/]\nJ{Are documents complete?}\nK[Request missing documents]\nL[Schedule intake interview]\nM[[Conduct Eligibility Assessment]]\nN{Income within threshold?}\nO{Conflict of interest found?}\nP[Decline representation with explanation letter]\nQ[Approve client for services]\nR[(Conflict Check Database)]\nS[Assign case to attorney]\nT[[Perform Legal Research]]\nU[Develop case strategy and action plan]\nV[/Client Agreement and Consent/]\nW{Client signs agreement?}\nX[Close inquiry without representation]\nY([ ])\n\nZ[Prepare legal documents]\nAA[/File documents with court or agency/]\nAB[(Court Filing System)]\nAC{Court accepts filing?}\nAD[Correct and resubmit filing]\nAE[Represent client in hearing or negotiation]\nAF{Settlement achieved?}\nAG[Draft settlement agreement]\nAH{Judgment favorable?}\nAI[Discuss appeal options]\nAJ{Client wants to appeal?}\nAK[File appeal notice]\nAL[Close case and archive records]\nAM[(Document Archive Database)]\nAN[[Provide Post-Case Counseling]]\nAO([Case Closed])\n\nA --> C\nC --> B\nB --> D\nD -- No --> E\nE --> F\nD -- Yes --> G\nG --> H\nG --> I\nI --> J\nJ -- No --> K\nK --> I\nJ -- Yes --> L\nL --> M\nM --> N\nN -- No --> P\nN -- Yes --> O\nO -- Yes --> P\nO -- No --> Q\nP --> Y\nQ --> R\nR --> S\nS --> T\nT --> U\nU --> V\nV --> W\nW -- No --> X\nX --> Y\nW -- Yes --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAD --> AA\nAC -- Yes --> AE\nAE --> AF\nAF -- Yes --> AG\nAG --> AL\nAF -- No --> AH\nAH -- No --> AI\nAI --> AJ\nAJ -- Yes --> AK\nAK --> AL\nAJ -- No --> AL\nAH -- Yes --> AL\nAL --> AM\nAM --> AN\nAN --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Client seeks legal assistance])\nEnd([Case closed and archived])\nVoid([ ])\n\nWebsite[/Online intake form/]\nHotline[/Call hotline/]\nWalkIn[/Walk-in request/]\nCaseDB[(Case Management Database)]\nDocRepo[(Document Repository)]\nReportDB[(Reporting Database)]\n\nStart --> Website\nStart --> Hotline\nStart --> WalkIn\n\nWebsite -- Submit form --> IntakeReview\nHotline -- Call logged --> IntakeReview\nWalkIn -- Front desk note --> IntakeReview\n\nIntakeReview[Initial intake review]\nConflictCheck{Conflict of interest found?}\nEligibilityCheck{Client financially eligible?}\nUrgentCheck{Urgent legal risk?}\nRejectNotice[/Send rejection notice/]\nWaitlist[/Place on waitlist/]\nCreateRecord[Create digital case record]\n\nIntakeReview --> ConflictCheck\nConflictCheck -- Yes --> RejectNotice\nConflictCheck -- No --> EligibilityCheck\nEligibilityCheck -- No --> RejectNotice\nEligibilityCheck -- Yes --> UrgentCheck\nUrgentCheck -- Yes --> CreateRecord\nUrgentCheck -- No --> Waitlist\nCreateRecord --> CaseDB\nRejectNotice --> End\nWaitlist --> Void\n\nsubgraph Intake_and_Eligibility\nClientInterview[Conduct detailed client interview]\nCollectDocs[/Collect supporting documents/]\nVerifyIncome[Verify income documentation]\nRiskAssessment[Assess legal risks and deadlines]\nIntakeApproval{Approve case for representation?}\nEnd subgraph\n\nCreateRecord --> ClientInterview\nClientInterview --> CollectDocs\nCollectDocs --> DocRepo\nCollectDocs --> VerifyIncome\nVerifyIncome --> RiskAssessment\nRiskAssessment --> IntakeApproval\nIntakeApproval -- No --> RejectNotice\nIntakeApproval -- Yes --> AssignAttorney\n\nsubgraph Case_Preparation_and_Representation\nAssignAttorney[Assign staff attorney]\nAssignParalegal[Assign paralegal]\nStrategyMeeting[[Develop legal strategy]]\nDraftPleadings[Draft pleadings and motions]\nFileCourt[/File documents with court/]\nNegotiate[[Negotiate settlement]]\nHearingPrep[Prepare client for hearing]\nCourtHearing[Attend court hearing]\nSettlementDecision{Settlement reached?}\nJudgmentReceived[/Receive court judgment/]\nEnd subgraph\n\nAssignAttorney --> AssignParalegal\nAssignParalegal --> StrategyMeeting\nStrategyMeeting --> DraftPleadings\nDraftPleadings --> FileCourt\nFileCourt -- Accepted --> HearingPrep\nFileCourt -- Rejected --> DraftPleadings\nHearingPrep --> CourtHearing\nCourtHearing --> SettlementDecision\nSettlementDecision -- Yes --> Negotiate\nSettlementDecision -- No --> JudgmentReceived\nNegotiate -- Agreement signed --> JudgmentReceived\nJudgmentReceived --> CaseOutcome\n\nCaseOutcome{Favorable outcome?}\nCloseFile[Close case file]\nClientFeedback[/Request client feedback/]\nUpdateDatabase[Update case records]\nGenerateReport[[Generate performance report]]\nArchiveDocs[Archive documents securely]\n\nCaseOutcome -- Yes --> CloseFile\nCaseOutcome -- No --> CloseFile\nCloseFile --> ClientFeedback\nClientFeedback --> UpdateDatabase\nUpdateDatabase --> CaseDB\nUpdateDatabase --> ReportDB\nCloseFile --> ArchiveDocs\nArchiveDocs --> DocRepo\nGenerateReport --> ReportDB\nUpdateDatabase --> GenerateReport\nArchiveDocs --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 47,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

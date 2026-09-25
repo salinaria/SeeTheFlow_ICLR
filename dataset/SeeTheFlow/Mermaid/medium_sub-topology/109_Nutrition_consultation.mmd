@@ -1,0 +1,90 @@
+flowchart TD
+    Start([Start])
+    ReferralReceived[/ReferralReceived/]
+    AppointmentScheduled[AppointmentScheduled]
+    ClientDB[(ClientDB)]
+    InsuranceCheck[InsuranceCheck]
+    CoverageDecision{CoverageDecision}
+    PreVisitQuestionnaire[/PreVisitQuestionnaire/]
+    QuestionnaireDB[(QuestionnaireDB)]
+    ReminderSent[ReminderSent]
+    NoShowDecision{NoShowDecision}
+    EmptyEnd([EmptyEnd])
+    
+    subgraph Initial_Assessment[Initial_Assessment]
+        CheckIn[CheckIn]
+        ConsentForm[/ConsentForm/]
+        CollectVitals[CollectVitals]
+        MedicalHistory[MedicalHistory]
+        DietaryRecall[DietaryRecall]
+        LifestyleAssessment[LifestyleAssessment]
+        GoalsDiscussion[GoalsDiscussion]
+        RiskFlagDecision{RiskFlagDecision}
+        PhysicianReferral[PhysicianReferral]
+    end
+
+    subgraph Analysis_and_Planning[Analysis_and_Planning]
+        AnalyzeData[AnalyzeData]
+        CalculateNeeds[CalculateNeeds]
+        IdentifyDeficiencies[IdentifyDeficiencies]
+        PlanDraft[PlanDraft]
+        EvidenceCheck[[EvidenceCheck]]
+        PlanApprovedDecision{PlanApprovedDecision}
+        RevisePlan[RevisePlan]
+    end
+
+    subgraph Implementation_and_Monitoring[Implementation_and_Monitoring]
+        PresentPlan[PresentPlan]
+        EducationSession[EducationSession]
+        ProvideMaterials[/ProvideMaterials/]
+        SetFollowUp[SetFollowUp]
+        FollowUpVisit[FollowUpVisit]
+        ProgressDecision{ProgressDecision}
+        AdjustPlan[AdjustPlan]
+        MaintenancePlan[MaintenancePlan]
+    end
+
+    EndConsultation([EndConsultation])
+
+    Start --> ReferralReceived
+    ReferralReceived --> AppointmentScheduled
+    AppointmentScheduled --> ClientDB
+    ClientDB --> InsuranceCheck
+    InsuranceCheck --> CoverageDecision
+    CoverageDecision -- Yes --> PreVisitQuestionnaire
+    CoverageDecision -- No --> AppointmentScheduled
+    PreVisitQuestionnaire --> QuestionnaireDB
+    QuestionnaireDB --> ReminderSent
+    ReminderSent --> NoShowDecision
+    NoShowDecision -- No --> EmptyEnd
+    NoShowDecision -- Yes --> CheckIn
+
+    CheckIn --> ConsentForm
+    ConsentForm --> CollectVitals
+    CollectVitals --> MedicalHistory
+    MedicalHistory --> DietaryRecall
+    DietaryRecall --> LifestyleAssessment
+    LifestyleAssessment --> GoalsDiscussion
+    GoalsDiscussion --> RiskFlagDecision
+    RiskFlagDecision -- Yes --> PhysicianReferral
+    RiskFlagDecision -- No --> AnalyzeData
+    PhysicianReferral --> EndConsultation
+
+    AnalyzeData --> CalculateNeeds
+    CalculateNeeds --> IdentifyDeficiencies
+    IdentifyDeficiencies --> PlanDraft
+    PlanDraft --> EvidenceCheck
+    EvidenceCheck --> PlanApprovedDecision
+    PlanApprovedDecision -- No --> RevisePlan
+    RevisePlan --> PlanDraft
+    PlanApprovedDecision -- Yes --> PresentPlan
+
+    PresentPlan --> EducationSession
+    EducationSession --> ProvideMaterials
+    ProvideMaterials --> SetFollowUp
+    SetFollowUp --> FollowUpVisit
+    FollowUpVisit --> ProgressDecision
+    ProgressDecision -- On track --> MaintenancePlan
+    ProgressDecision -- Needs adjustment --> AdjustPlan
+    AdjustPlan --> SetFollowUp
+    MaintenancePlan --> EndConsultation

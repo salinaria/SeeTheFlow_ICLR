@@ -1,0 +1,78 @@
+graph RL
+    N0([start])
+    N1[(Microbial Fermentation)]
+    N2[/Intellectual Property Protection/]
+    N3[(Computational Biology Modeling)]
+    N4[Tissue Engineering]
+    N5(Genomic Editing)
+    N6{Drug Discovery}
+    N7[(Data Management and Analysis)]
+    N8(Ethical Review Board Approval)
+    N9{Target Identification}
+    N10[Nanobiotechnology Application]
+    N11[Clinical Trial Design]
+    N12(Gene Therapy Delivery)
+    N13([end])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    subgraph Vaccine Development
+        nest0_0[Diagnostic Test Development]
+        nest0_1[[Monoclonal Antibody Production]]
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 --> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 --> |no| N8
+    N8 -.-> N9
+    N9 --> N10
+    N10 -.-> |yes| N11
+    N11 --> N12
+    N12 -.-> N13
+    nest0_0 --> nest0_1
+    N5 -.-> |yes| nest0_0
+    nest0_1 -.-> N4
+    N4 -.-> S0
+    S0 --> N7
+    S0 --> |yes| N9
+    N5 -.-> S1
+    S1 --> N7
+    S1 --> N11
+    N1 -.-> M0
+    N3 --> M0
+    N0 --> |no| M0
+    M0 --> N11
+    style S0 fill:#F6F6F6,stroke:#CFCFCF
+    style S1 fill:#DFE7EB,stroke:#B0C5CD
+    style M0 fill:#DFE7EB,stroke:#B0C5CD
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#CFCFCF,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#000000,stroke-width:2px,fill:none;

@@ -1,0 +1,107 @@
+flowchart TD
+
+Start([Start VR Gaming Session])
+End([End VR Session])
+Exit([ ])
+
+CloudDB[(Cloud Save Database)]
+StoreDB[(Game Store Database)]
+
+Start --> CheckSpace
+CheckSpace{Is play area clear and safe?}
+CheckSpace -- No --> ClearArea[Remove obstacles and ensure safe boundaries]
+ClearArea --> CheckSpace
+CheckSpace -- Yes --> PowerOn
+
+PowerOn[Turn on VR headset]
+PowerOn --> CheckBattery{Battery level sufficient?}
+CheckBattery -- No --> ChargeHeadset[Charge headset or replace batteries]
+ChargeHeadset --> PowerOn
+CheckBattery -- Yes --> ConnectSystem
+
+ConnectSystem[Initialize VR system]
+ConnectSystem --> LoadProfile[/Load user profile/]
+LoadProfile --> CloudDB
+CloudDB --> SyncData[Sync saved data]
+SyncData --> MainMenu
+
+subgraph Setup and Configuration
+CalibrateRoom[[Run room calibration]]
+AdjustStraps[Adjust headset and controllers]
+PairControllers[Pair motion controllers]
+AudioSetup[Configure audio output]
+GraphicsSettings[Optimize graphics settings]
+BoundarySet[/Define play boundary/]
+TrackingCheck{Tracking accurate?}
+Recalibrate[Recalibrate sensors]
+
+MainMenu[Access main VR dashboard]
+MainMenu --> CalibrateRoom
+CalibrateRoom --> BoundarySet
+BoundarySet --> TrackingCheck
+TrackingCheck -- No --> Recalibrate
+Recalibrate --> CalibrateRoom
+TrackingCheck -- Yes --> AdjustStraps
+AdjustStraps --> PairControllers
+PairControllers --> AudioSetup
+AudioSetup --> GraphicsSettings
+end
+
+GraphicsSettings --> SelectGame
+
+subgraph Game Selection and Launch
+BrowseStore[Browse available VR titles]
+GameLibrary[/Open game library/]
+SelectGame[Select a VR game]
+PurchaseCheck{Game owned?}
+PurchaseGame[Complete purchase transaction]
+DownloadGame[[Download and install game]]
+LaunchGame[Launch selected game]
+StoreDB[(Game Store Database)]
+
+SelectGame --> PurchaseCheck
+PurchaseCheck -- No --> BrowseStore
+BrowseStore --> StoreDB
+StoreDB --> PurchaseGame
+PurchaseGame -- Success --> DownloadGame
+DownloadGame --> LaunchGame
+PurchaseCheck -- Yes --> GameLibrary
+GameLibrary --> LaunchGame
+end
+
+LaunchGame --> GameplayStart
+
+subgraph Active Gameplay
+GameplayStart([Enter immersive gameplay])
+TutorialCheck{First time playing?}
+RunTutorial[[Start interactive tutorial]]
+PlaySession[Engage in VR gameplay]
+PlayerInput[/Capture head and hand movements/]
+GameEngine[[Process game logic]]
+RenderWorld[Render 3D environment]
+MultiplayerCheck{Multiplayer mode?}
+ConnectServer[/Connect to game server/]
+NetworkDB[(Online Server Database)]
+SaveProgress[Save progress locally and to cloud]
+PauseMenu[Open pause menu]
+ExitDecision{Exit game?}
+
+GameplayStart --> TutorialCheck
+TutorialCheck -- Yes --> RunTutorial
+RunTutorial --> PlaySession
+TutorialCheck -- No --> PlaySession
+PlaySession --> PlayerInput
+PlayerInput --> GameEngine
+GameEngine --> RenderWorld
+RenderWorld --> MultiplayerCheck
+MultiplayerCheck -- Yes --> ConnectServer
+ConnectServer --> NetworkDB
+NetworkDB --> SaveProgress
+MultiplayerCheck -- No --> SaveProgress
+SaveProgress --> PauseMenu
+PauseMenu --> ExitDecision
+end
+
+ExitDecision -- No --> PlaySession
+ExitDecision -- Yes --> End
+End --> Exit

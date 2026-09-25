@@ -1,0 +1,85 @@
+flowchart TD
+
+Start([Start])
+Fans[/Fans/]
+TicketScan[TicketScan]
+Security[Security]
+PreGameDB[(PreGameDB)]
+Empty1([Empty1])
+
+Start --> Fans
+Fans --> TicketScan
+TicketScan -- Valid --> Security
+TicketScan -- Invalid --> PreGameDB
+PreGameDB --> TicketScan
+Security --> Empty1
+
+subgraph Pre-Game Preparation
+    TeamArrival[TeamArrival]
+    WarmUp[WarmUp]
+    LineupCard[/LineupCard/]
+    Anthem[Anthem]
+    UmpMeeting[[UmpMeeting]]
+    EquipmentCheck[EquipmentCheck]
+    WeatherCheck{WeatherCheck}
+end
+
+Empty1 --> TeamArrival
+TeamArrival --> WarmUp
+WarmUp --> LineupCard
+LineupCard --> UmpMeeting
+UmpMeeting --> EquipmentCheck
+EquipmentCheck --> WeatherCheck
+WeatherCheck -- No --> Start
+WeatherCheck -- Yes --> Anthem
+
+subgraph Game Play
+    FirstPitch([FirstPitch])
+    HalfInning[HalfInning]
+    AtBat[AtBat]
+    HitResult{HitResult}
+    WalkK{WalkK}
+    RunScore[RunScore]
+    ThreeOuts{ThreeOuts}
+    SwitchSides[SwitchSides]
+    InjuryCheck{InjuryCheck}
+    ReviewPlay[[ReviewPlay]]
+end
+
+Anthem --> FirstPitch
+FirstPitch --> HalfInning
+HalfInning --> AtBat
+AtBat --> HitResult
+HitResult -- Yes --> RunScore
+HitResult -- No --> WalkK
+WalkK -- Walk --> RunScore
+WalkK -- Strikeout --> ThreeOuts
+RunScore --> InjuryCheck
+InjuryCheck -- Yes --> ReviewPlay
+InjuryCheck -- No --> ThreeOuts
+ReviewPlay --> ThreeOuts
+ThreeOuts -- No --> AtBat
+ThreeOuts -- Yes --> SwitchSides
+SwitchSides --> HalfInning
+
+subgraph Game Conclusion
+    NinthInning{NinthInning}
+    ExtraInnings{ExtraInnings}
+    DeclareWinner[DeclareWinner]
+    RecordStats[/RecordStats/]
+end
+
+HalfInning --> NinthInning
+NinthInning -- No --> HalfInning
+NinthInning -- Yes --> ExtraInnings
+ExtraInnings -- Yes --> HalfInning
+ExtraInnings -- No --> DeclareWinner
+DeclareWinner --> RecordStats
+
+StatsDB[(StatsDB)]
+Media[/Media/]
+End([End])
+
+RecordStats --> StatsDB
+StatsDB --> Media
+Media --> End

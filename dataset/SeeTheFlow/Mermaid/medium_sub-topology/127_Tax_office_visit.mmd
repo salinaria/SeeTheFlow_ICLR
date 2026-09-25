@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+TaxDB[(TaxDB)]
+ArchiveRecords[(ArchiveRecords)]
+
+Start --> CheckWebsite
+CheckWebsite[/CheckWebsite/]
+CheckWebsite --> DecisionAppt{DecisionAppt}
+
+DecisionAppt -- Yes --> BookAppt[BookAppt]
+DecisionAppt -- No --> WalkInQueue[WalkInQueue]
+BookAppt --> Arrival
+WalkInQueue --> Arrival
+
+subgraph PreVisit Preparation
+Arrival[Arrival]
+SecurityCheck[SecurityCheck]
+TicketKiosk[/TicketKiosk/]
+WaitingArea[WaitingArea]
+CallNumber{CallNumber}
+Arrival --> SecurityCheck
+SecurityCheck --> TicketKiosk
+TicketKiosk --> WaitingArea
+WaitingArea --> CallNumber
+CallNumber -- No --> WaitingArea
+end
+
+CallNumber -- Yes --> ServiceDesk
+
+subgraph Onsite Reception
+ServiceDesk[ServiceDesk]
+VerifyID[/VerifyID/]
+DecisionDocs{DecisionDocs}
+RequestMissing[RequestMissing]
+ProvideDocs[/ProvideDocs/]
+ServiceDesk --> VerifyID
+VerifyID --> DecisionDocs
+DecisionDocs -- No --> RequestMissing
+RequestMissing --> Empty
+DecisionDocs -- Yes --> ProvideDocs
+end
+
+ProvideDocs --> AccessSystem
+
+subgraph Case Processing and Resolution
+AccessSystem[[AccessSystem]]
+ReviewCase[ReviewCase]
+DecisionIssue{DecisionIssue}
+CalculateAmount[CalculateAmount]
+ExplainOutcome[/ExplainOutcome/]
+PaymentDecision{PaymentDecision}
+Cashier[Cashier]
+ProcessPayment[[ProcessPayment]]
+ReceiptIO[/ReceiptIO/]
+ScheduleFollowUp[ScheduleFollowUp]
+FeedbackForm[/FeedbackForm/]
+AccessSystem --> TaxDB
+TaxDB --> ReviewCase
+ReviewCase --> DecisionIssue
+DecisionIssue -- Yes --> CalculateAmount
+DecisionIssue -- No --> ExplainOutcome
+CalculateAmount --> ExplainOutcome
+ExplainOutcome --> PaymentDecision
+PaymentDecision -- Yes --> Cashier
+PaymentDecision -- No --> ScheduleFollowUp
+Cashier --> ProcessPayment
+ProcessPayment --> ReceiptIO
+ReceiptIO --> ScheduleFollowUp
+ScheduleFollowUp --> FeedbackForm
+end
+
+FeedbackForm --> ArchiveRecords
+ArchiveRecords --> End
+End --> Empty

@@ -1,0 +1,105 @@
+flowchart TD
+
+Start([Client onboarding initiated])
+IntakeForm[/Client submits onboarding request/]
+CRM[(CRM Database)]
+Archive[(Document Archive)]
+End([Client fully onboarded])
+Abort([Onboarding terminated])
+EmptyEnd([ ])
+
+Start --> IntakeForm
+IntakeForm -->|Data captured| CRM
+
+subgraph Pre-Qualification Phase
+PQ1[Review submitted information for completeness]
+PQ2{Is the application complete?}
+PQ3[/Request missing information/]
+PQ4[Receive additional documents]
+PQ5[Perform initial eligibility screening]
+PQ6{Eligible client?}
+PQ7[Send polite rejection notice]
+PQ8[[Log rejection reason]] 
+end
+
+IntakeForm --> PQ1
+PQ1 --> PQ2
+PQ2 -- No --> PQ3
+PQ3 -->|Client responds| PQ4
+PQ4 --> PQ1
+PQ2 -- Yes --> PQ5
+PQ5 --> PQ6
+PQ6 -- No --> PQ7
+PQ7 --> PQ8
+PQ8 --> Abort
+PQ6 -- Yes --> KYC1
+
+subgraph Compliance and Risk Assessment
+KYC1[Collect identity verification documents]
+KYC2[[Run KYC verification]]
+KYC3{KYC passed?}
+KYC4[Initiate enhanced due diligence]
+KYC5[[Risk scoring engine]]
+KYC6{Risk acceptable?}
+KYC7[Escalate to compliance officer]
+KYC8{Compliance approval?}
+KYC9[Mark client as rejected due to risk]
+end
+
+KYC1 --> KYC2
+KYC2 --> KYC3
+KYC3 -- No --> KYC4
+KYC4 --> KYC5
+KYC3 -- Yes --> KYC5
+KYC5 --> KYC6
+KYC6 -- High risk --> KYC7
+KYC7 --> KYC8
+KYC8 -- Denied --> KYC9
+KYC9 --> Abort
+KYC8 -- Approved --> Setup1
+KYC6 -- Acceptable --> Setup1
+
+subgraph Account Setup and Agreement
+Setup1[Create client profile in system]
+Setup2[/Send service agreement to client/]
+Setup3{Agreement signed?}
+Setup4[Send reminder notification]
+Setup5[Receive signed agreement]
+Setup6[[Provision account and credentials]]
+Setup7[Configure billing details]
+Setup8[(Billing System)]
+Setup9[Store signed documents]
+end
+
+Setup1 --> CRM
+Setup1 --> Setup2
+Setup2 --> Setup3
+Setup3 -- No --> Setup4
+Setup4 --> Setup3
+Setup3 -- Yes --> Setup5
+Setup5 --> Setup6
+Setup6 --> Setup7
+Setup7 --> Setup8
+Setup5 --> Setup9
+Setup9 --> Archive
+Setup6 --> Welcome1
+
+subgraph Activation and Orientation
+Welcome1[Prepare welcome package]
+Welcome2[/Send welcome email with credentials/]
+Welcome3[Schedule kickoff meeting]
+Welcome4{Kickoff completed?}
+Welcome5[Conduct onboarding training session]
+Welcome6[Collect initial feedback]
+end
+
+Welcome1 --> Welcome2
+Welcome2 --> Welcome3
+Welcome3 --> Welcome4
+Welcome4 -- No --> Welcome3
+Welcome4 -- Yes --> Welcome5
+Welcome5 --> Welcome6
+Welcome6 -->|Feedback logged| CRM
+Welcome6 --> End
+
+Abort --> EmptyEnd

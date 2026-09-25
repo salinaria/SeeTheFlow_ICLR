@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive N and k"/]
+    B --> C["Initialize sum to 0"]
+    C --> D{"i = 1 to N"}
+    D -->|"i is divisible by k"| E["sum = sum + i"]
+    E --> F{"i < N"}
+    F -->|"Yes"| G["Increment i"]
+    G --> D
+    F -->|"No"| H[/"Return sum"/]
+    D -->|"i is not divisible by k"| I["Continue to next iteration"]
+    I --> F
+    H --> J(["End"])

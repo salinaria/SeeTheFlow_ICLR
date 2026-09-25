@@ -1,0 +1,72 @@
+flowchart TD
+
+A([Start])
+B[/Prospective student inquiry/]
+C[Provide program overview and schedule]
+D{Is the student a minor?}
+E[/Collect guardian information/]
+F[/Collect adult applicant details/]
+G[(Student Database)]
+H[Schedule trial class]
+I([ ])
+J[Conduct trial training session]
+K{Trial satisfactory?}
+L[Offer membership options]
+M[Send follow-up and feedback request]
+N{Membership accepted?}
+O[Create membership record]
+P[(Billing System)]
+Q[/Issue invoice/]
+R{Payment received?}
+S[Activate membership]
+T[[Assign instructor and class group]]
+U[Provide dojo orientation]
+V[Regular training sessions]
+W{Belt test eligibility met?}
+X[[Conduct belt examination]]
+Y{Exam passed?}
+Z[Update rank records]
+AA[/Issue new belt and certificate/]
+AB[Provide improvement plan]
+AC{Continue membership?}
+AD[Process cancellation]
+AE([End])
+
+A --> B
+B -- Inquiry received --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+E --> G
+F --> G
+G -- Record saved --> H
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+M --> AE
+L --> N
+N -- Accepted --> O
+N -- Declined --> M
+O --> P
+P --> Q
+Q --> R
+R -- Payment confirmed --> S
+R -- Payment failed --> Q
+S --> T
+T --> U
+U --> V
+V --> W
+W -- Eligible --> X
+W -- Not yet --> V
+X --> Y
+Y -- Passed --> Z
+Y -- Failed --> AB
+Z --> AA
+AA --> V
+AB --> V
+V --> AC
+AC -- Yes --> V
+AC -- No --> AD
+AD --> AE

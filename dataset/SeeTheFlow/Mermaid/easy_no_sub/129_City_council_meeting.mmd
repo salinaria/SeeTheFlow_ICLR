@@ -1,0 +1,44 @@
+flowchart TD
+    A([City Council Meeting Begins])
+    B[Call meeting to order and confirm quorum]
+    C{Is quorum present?}
+    D[Reschedule meeting and notify members]
+    E([ ])
+    F[Approve agenda]
+    G[/Receive public comments/]
+    H[[Review submitted proposals]]
+    I[(City Records Database)]
+    J[Department reports]
+    K{Is urgent business raised?}
+    L[Discuss urgent matter]
+    M[Deliberate on agenda items]
+    N{Is a motion proposed?}
+    O[Amend motion]
+    P[Vote on motion]
+    Q{Motion approved?}
+    R[Record decision in official minutes]
+    S[/Publish resolutions to public/]
+    T([Meeting Adjourned])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    D --> E
+    C -- Yes --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- Yes --> L
+    K -- No --> M
+    L --> M
+    M --> N
+    N -- No --> M
+    N -- Yes --> O
+    O --> P
+    P --> Q
+    Q -- No --> M
+    Q -- Yes --> R
+    R --> S
+    S --> T

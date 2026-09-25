@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Signing Request Initiated])
+End([Notarial Process Completed])
+Abort([ ])
+ArchiveDB[(Notarial Archive Database)]
+AuditDB[(Audit Log Repository)]
+
+Start --> IntakeForm
+Start --> ClientDB
+
+IntakeForm[/Client submits signing request form/]
+ClientDB[(Client Records Database)]
+IntakeForm -->|Request received| ReviewRequest
+ClientDB --> ReviewRequest
+
+ReviewRequest[Preliminary review of documents]
+EligibilityCheck{Is signer eligible?}
+ReviewRequest --> EligibilityCheck
+
+EligibilityCheck -- No --> RejectNotice
+EligibilityCheck -- Yes --> ScheduleMeeting
+
+RejectNotice[Notify client of rejection]
+RejectNotice --> Abort
+
+subgraph Identity_Verification_Phase
+IDCheck[Verify government-issued ID]
+IDScan[/Scan and capture ID data/]
+IDDatabase[(Identity Verification System)]
+ComparePhoto[Compare photo and physical appearance]
+WitnessCheck{Witness required?}
+AddWitness[Register witness details]
+WitnessID[Verify witness identification]
+ComplianceCheck[[Run compliance screening]]
+FraudCheck{Fraud indicators detected?}
+Escalate[Escalate to compliance officer]
+ClearToProceed[Identity verification cleared]
+
+IDCheck --> IDScan
+IDScan --> IDDatabase
+IDDatabase --> ComparePhoto
+ComparePhoto --> WitnessCheck
+WitnessCheck -- Yes --> AddWitness
+WitnessCheck -- No --> ComplianceCheck
+AddWitness --> WitnessID
+WitnessID --> ComplianceCheck
+ComplianceCheck --> FraudCheck
+FraudCheck -- Yes --> Escalate
+FraudCheck -- No --> ClearToProceed
+Escalate --> Abort
+end
+
+ScheduleMeeting[Schedule signing appointment]
+ScheduleMeeting -->|Confirmed date| MeetingReminder
+MeetingReminder[/Send appointment reminder/]
+MeetingReminder --> IDCheck
+
+ClearToProceed --> DocumentReview
+
+subgraph Document_Execution_Phase
+DocumentReview[Review document contents with signer]
+ExplainTerms[Explain legal implications clearly]
+ConsentCheck{Does signer confirm understanding?}
+RefuseProcess[Stop process due to lack of consent]
+CapacityCheck{Signer mentally competent?}
+SignatureAction[Signer applies signature]
+WitnessSign[Witness signs document]
+NotarySign[Notary signs and seals document]
+SealApply[/Apply official notary seal/]
+RecordEntry[Create notarial journal entry]
+JournalDB[(Notary Journal Database)]
+Thumbprint[/Capture thumbprint if required/]
+CompleteExecution[Execution phase completed]
+
+DocumentReview --> ExplainTerms
+ExplainTerms --> ConsentCheck
+ConsentCheck -- No --> RefuseProcess
+ConsentCheck -- Yes --> CapacityCheck
+CapacityCheck -- No --> RefuseProcess
+CapacityCheck -- Yes --> SignatureAction
+SignatureAction --> WitnessSign
+WitnessSign --> NotarySign
+NotarySign --> SealApply
+SealApply --> RecordEntry
+RecordEntry --> JournalDB
+RecordEntry --> Thumbprint
+Thumbprint --> CompleteExecution
+RefuseProcess --> Abort
+end
+
+CompleteExecution --> PostProcessing
+
+subgraph Post_Processing_and_Archiving
+PostProcessing[Finalize documentation package]
+GenerateCopy[/Generate certified copies/]
+FeeCalculation[Calculate notary fees]
+PaymentProcess[/Process payment transaction/]
+PaymentOK{Payment successful?}
+IssueReceipt[/Issue official receipt/]
+StoreArchive[Store signed documents securely]
+UpdateArchiveDB[Update archive system]
+LogAudit[Record transaction in audit log]
+CloseSession[Close client session]
+
+PostProcessing --> GenerateCopy
+GenerateCopy --> FeeCalculation
+FeeCalculation --> PaymentProcess
+PaymentProcess --> PaymentOK
+PaymentOK -- No --> PaymentProcess
+PaymentOK -- Yes --> IssueReceipt
+IssueReceipt --> StoreArchive
+StoreArchive --> UpdateArchiveDB
+UpdateArchiveDB --> ArchiveDB
+StoreArchive --> LogAudit
+LogAudit --> AuditDB
+LogAudit --> CloseSession
+end
+
+CloseSession --> End
+ArchiveDB --> End
+AuditDB --> End

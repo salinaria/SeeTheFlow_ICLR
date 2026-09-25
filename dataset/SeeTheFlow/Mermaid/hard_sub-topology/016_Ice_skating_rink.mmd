@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Start])
+Empty1([Empty1])
+End([End])
+
+CustomerDB[(CustomerDB)]
+PaymentGateway[(PaymentGateway)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> Empty1
+Empty1 --> MarketingCampaign[MarketingCampaign]
+MarketingCampaign --> OnlineBooking[/OnlineBooking/]
+MarketingCampaign --> WalkIn[/WalkIn/]
+
+OnlineBooking -- Submit details --> CheckAvailability[CheckAvailability]
+WalkIn -- Request session --> CheckAvailability
+CheckAvailability --> SlotAvailable{SlotAvailable}
+
+SlotAvailable -- No --> OfferAlternatives[OfferAlternatives]
+OfferAlternatives --> OnlineBooking
+
+SlotAvailable -- Yes --> ConfirmReservation[ConfirmReservation]
+ConfirmReservation --> PaymentProcess[PaymentProcess]
+PaymentProcess --> PaymentGateway
+PaymentGateway -- Approved --> PaymentSuccess{PaymentSuccess}
+PaymentGateway -- Declined --> PaymentSuccess
+
+PaymentSuccess -- No --> OfferAlternatives
+PaymentSuccess -- Yes --> SendConfirmation[/SendConfirmation/]
+SendConfirmation --> IssueTicket[IssueTicket]
+IssueTicket --> CustomerDB
+
+IssueTicket --> Arrival[Arrival]
+Arrival --> TicketScan[TicketScan]
+TicketScan --> ValidTicket{ValidTicket}
+
+ValidTicket -- No --> DenyEntry[DenyEntry]
+ValidTicket -- Yes --> WaiverDesk[WaiverDesk]
+
+WaiverDesk --> SignedWaiver{SignedWaiver}
+SignedWaiver -- No --> ProvideWaiverForm[ProvideWaiverForm]
+ProvideWaiverForm --> SignedWaiver
+SignedWaiver -- Yes --> EquipmentRental[[EquipmentRental]]
+
+EquipmentRental --> AssignLocker[AssignLocker]
+AssignLocker --> OpenSession[OpenSession]
+
+subgraph Ice Rink Preparation
+IceInspection[IceInspection]
+ResurfaceIce[ResurfaceIce]
+ZamboniMaintenance[ZamboniMaintenance]
+TemperatureCheck[TemperatureCheck]
+SafetyCheck[SafetyCheck]
+OpenSession
+end
+
+IceInspection --> ResurfaceIce
+ResurfaceIce --> TemperatureCheck
+TemperatureCheck -- Within range --> SafetyCheck
+TemperatureCheck -- Out of range --> ZamboniMaintenance
+ZamboniMaintenance --> ResurfaceIce
+SafetyCheck -- Approved --> OpenSession
+
+subgraph Skating Session Operations
+MonitorCrowd[MonitorCrowd]
+EnforceRules[EnforceRules]
+IncidentOccur{IncidentOccur}
+FirstAid[FirstAid]
+RecordIncident[RecordIncident]
+Announcements[Announcements]
+MusicSystem[MusicSystem]
+LightingControl[LightingControl]
+end
+
+OpenSession --> MonitorCrowd
+MonitorCrowd --> EnforceRules
+EnforceRules --> IncidentOccur
+IncidentOccur -- Yes --> FirstAid
+FirstAid --> RecordIncident
+RecordIncident --> CustomerDB
+IncidentOccur -- No --> Announcements
+Announcements --> MusicSystem
+MusicSystem --> LightingControl
+
+subgraph Facility and Administration
+MaintainHVAC[MaintainHVAC]
+CleanFacilities[CleanFacilities]
+InventoryCheck[InventoryCheck]
+OrderSupplies[OrderSupplies]
+StaffScheduling[StaffScheduling]
+PayrollProcess[PayrollProcess]
+end
+
+MaintainHVAC --> CleanFacilities
+CleanFacilities --> InventoryCheck
+InventoryCheck -- Low stock --> OrderSupplies
+InventoryCheck -- पर्याप्त --> StaffScheduling
+StaffScheduling --> PayrollProcess
+
+MonitorCrowd --> EndSession{EndSession}
+EndSession -- No --> MonitorCrowd
+EndSession -- Yes --> CollectFeedback[/CollectFeedback/]
+CollectFeedback --> FeedbackDB
+FeedbackDB --> AnalyticsReport[AnalyticsReport]
+AnalyticsReport --> ManagementReview[ManagementReview]
+ManagementReview --> CloseRink[CloseRink]
+CloseRink --> End

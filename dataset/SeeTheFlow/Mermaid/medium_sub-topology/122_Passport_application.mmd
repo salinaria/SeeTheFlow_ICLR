@@ -1,0 +1,112 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+EndApproved([EndApproved])
+EndRejected([EndRejected])
+Abandon([Abandon])
+PassportDB[(PassportDB)]
+CitizenDB[(CitizenDB)]
+NotificationSystem[[NotificationSystem]]
+
+Start --> PrepEntry
+EndApproved --> NotificationSystem
+EndRejected --> NotificationSystem
+NotificationSystem --> Abandon
+
+%% Subgraph 1: Preparation Phase
+subgraph Preparation Phase
+PrepEntry[PrepEntry]
+EligibilityCheck{EligibilityCheck}
+CreateAccount[CreateAccount]
+LoginAccount[LoginAccount]
+FillForm[FillForm]
+UploadDocs[/UploadDocs/]
+PhotoCheck{PhotoCheck}
+FixPhoto[FixPhoto]
+FeeCalculation[FeeCalculation]
+ReviewData[ReviewData]
+ConfirmSubmit{ConfirmSubmit}
+CancelProcess[CancelProcess]
+end
+
+PrepEntry --> EligibilityCheck
+EligibilityCheck -- No --> CancelProcess
+EligibilityCheck -- Yes --> CreateAccount
+CreateAccount --> LoginAccount
+LoginAccount --> FillForm
+FillForm --> UploadDocs
+UploadDocs --> PhotoCheck
+PhotoCheck -- No --> FixPhoto
+FixPhoto --> PhotoCheck
+PhotoCheck -- Yes --> FeeCalculation
+FeeCalculation --> ReviewData
+ReviewData --> ConfirmSubmit
+ConfirmSubmit -- No --> CancelProcess
+ConfirmSubmit -- Yes --> PaymentEntry
+
+CancelProcess --> EndRejected
+
+%% Subgraph 2: Payment and Submission
+subgraph Payment and Submission
+PaymentEntry[/PaymentEntry/]
+ProcessPayment[[ProcessPayment]]
+PaymentSuccess{PaymentSuccess}
+GenerateReceipt[GenerateReceipt]
+StoreApplication[StoreApplication]
+end
+
+PaymentEntry --> ProcessPayment
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -- Failure --> PaymentEntry
+PaymentSuccess -- Success --> GenerateReceipt
+GenerateReceipt --> StoreApplication
+StoreApplication --> PassportDB
+StoreApplication --> VerificationEntry
+
+%% Subgraph 3: Verification and Background Checks
+subgraph Verification and Background Checks
+VerificationEntry[VerificationEntry]
+IdentityCheck[[IdentityCheck]]
+CriminalCheck[[CriminalCheck]]
+DataMatch{DataMatch}
+RequestMoreInfo[/RequestMoreInfo/]
+ReceiveInfo[/ReceiveInfo/]
+ApproveApplication[ApproveApplication]
+RejectApplication[RejectApplication]
+end
+
+VerificationEntry --> IdentityCheck
+IdentityCheck --> CitizenDB
+IdentityCheck --> CriminalCheck
+CriminalCheck --> DataMatch
+DataMatch -- No --> RequestMoreInfo
+RequestMoreInfo --> ReceiveInfo
+ReceiveInfo --> IdentityCheck
+DataMatch -- Yes --> ApproveApplication
+DataMatch -- Fraud detected --> RejectApplication
+
+RejectApplication --> EndRejected
+ApproveApplication --> ProductionEntry
+
+%% Subgraph 4: Passport Production and Delivery
+subgraph Passport Production and Delivery
+ProductionEntry[ProductionEntry]
+PrintPassport[[PrintPassport]]
+QualityCheck{QualityCheck}
+ReprintPassport[ReprintPassport]
+DispatchPassport[DispatchPassport]
+DeliveryConfirm{DeliveryConfirm}
+ArchiveRecord[ArchiveRecord]
+end
+
+ProductionEntry --> PrintPassport
+PrintPassport --> QualityCheck
+QualityCheck -- No --> ReprintPassport
+ReprintPassport --> PrintPassport
+QualityCheck -- Yes --> DispatchPassport
+DispatchPassport --> DeliveryConfirm
+DeliveryConfirm -- No --> DispatchPassport
+DeliveryConfirm -- Yes --> ArchiveRecord
+ArchiveRecord --> PassportDB
+ArchiveRecord --> EndApproved

@@ -1,0 +1,104 @@
+flowchart TD
+
+A([Taxpayer decides to visit tax office])
+B([ ])
+C[Review tax notice and identify purpose]
+D[/Collect required documents/]
+E[Prepare identification and forms]
+F{All documents available?}
+G[Print or download missing forms]
+H[/Complete required forms/]
+I[Travel to tax office]
+J[Arrive at reception desk]
+K[/Provide ID and state purpose/]
+L{Appointment scheduled?}
+M[Verify appointment in system]
+N[Walk-in registration]
+O[(Appointment Database)]
+P[Receive queue number]
+Q[Wait in seating area]
+R{Number called?}
+S[Proceed to service counter]
+T[[Open taxpayer case file]]
+U[(Tax Records Database)]
+V[Officer reviews submitted documents]
+W{Documents valid and complete?}
+X[/Request additional information/]
+Y[Explain missing requirements]
+Z[Collect additional documents]
+AA{Issue type identified?}
+AB[Income tax case]
+AC[Property tax case]
+AD[Business tax case]
+AE[[Calculate tax liability]]
+AF[/Present calculation summary/]
+AG{Taxpayer agrees with assessment?}
+AH[Provide clarification and legal references]
+AI{Dispute raised?}
+AJ[[Initiate dispute resolution process]]
+AK[(Dispute Records Database)]
+AL[Generate payment order]
+AM[/Provide payment instructions/]
+AN{Immediate payment?}
+AO[/Process payment at cashier/]
+AP[(Payment Database)]
+AQ[Issue payment receipt]
+AR[Schedule future payment date]
+AS[/Provide follow-up instructions/]
+AT([Case closed successfully])
+AU([Visit ended without resolution])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+G --> H
+H --> I
+F -- Yes --> I
+I --> J
+J --> K
+K --> L
+L -- Yes --> M
+L -- No --> N
+M --> O
+N --> O
+O --> P
+P --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> Q
+S --> T
+T --> U
+U --> V
+V --> W
+W -- No --> X
+X --> Y
+Y --> Z
+Z --> W
+W -- Yes --> AA
+AA -- Income --> AB
+AA -- Property --> AC
+AA -- Business --> AD
+AB --> AE
+AC --> AE
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- No --> AH
+AH --> AI
+AI -- Yes --> AJ
+AJ --> AK
+AK --> AS
+AS --> AU
+AI -- No --> AL
+AG -- Yes --> AL
+AL --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- No --> AR
+AO --> AP
+AP --> AQ
+AQ --> AT
+AR --> AS

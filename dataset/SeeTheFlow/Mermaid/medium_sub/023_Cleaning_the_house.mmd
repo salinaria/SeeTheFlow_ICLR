@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start Cleaning Routine])
+End([Cleaning Complete])
+Pause([ ])
+SuppliesDB[(Cleaning Supplies Inventory)]
+ChecklistDB[(Cleaning Checklist Log)]
+
+Start --> SuppliesDB
+SuppliesDB -->|Check stock| CheckSupplies{Are supplies available?}
+CheckSupplies -- No --> BuySupplies[/Purchase missing items/]
+BuySupplies --> SuppliesDB
+CheckSupplies -- Yes --> Pause
+Pause --> ReviewPlan[/Review cleaning checklist/]
+ReviewPlan --> ChecklistDB
+ChecklistDB --> EnterHome[Enter cleaning mode]
+
+subgraph Preparation Phase
+PrepDeclutter[Remove visible clutter]
+SortItems[Sort items by category]
+LaundryLoad[[Run laundry cycle]]
+TrashBag[/Collect trash into bags/]
+CheckTools{Are tools ready?}
+AssembleTools[Gather vacuum and mop]
+Ventilate[Open windows for airflow]
+end
+
+EnterHome --> PrepDeclutter
+PrepDeclutter --> SortItems
+SortItems --> LaundryLoad
+LaundryLoad --> TrashBag
+TrashBag --> CheckTools
+CheckTools -- No --> AssembleTools
+AssembleTools --> Ventilate
+CheckTools -- Yes --> Ventilate
+
+subgraph Room Cleaning Phase
+SelectRoom{Select next room}
+DustSurfaces[Wipe and dust surfaces thoroughly]
+CleanWindows[Clean windows and mirrors]
+VacuumFloor[[Vacuum carpets and rugs]]
+MopFloor[[Mop hard floors]]
+InspectRoom{Room cleaned properly?}
+end
+
+Ventilate --> SelectRoom
+SelectRoom -- Living Room --> DustSurfaces
+SelectRoom -- Bedroom --> DustSurfaces
+SelectRoom -- Kitchen --> DustSurfaces
+DustSurfaces --> CleanWindows
+CleanWindows --> VacuumFloor
+VacuumFloor --> MopFloor
+MopFloor --> InspectRoom
+InspectRoom -- No --> DustSurfaces
+InspectRoom -- Yes --> UpdateLog[/Mark room as cleaned/]
+UpdateLog --> ChecklistDB
+InspectRoom -->|Next room| SelectRoom
+
+subgraph Finishing Phase
+DisposeTrash[Take trash outside]
+FoldLaundry[Fold and store laundry]
+SanitizeTools[[Clean and store equipment]]
+FinalCheck{Final inspection passed?}
+end
+
+SelectRoom -->|All rooms done| DisposeTrash
+DisposeTrash --> FoldLaundry
+FoldLaundry --> SanitizeTools
+SanitizeTools --> FinalCheck
+FinalCheck -- No --> SelectRoom
+FinalCheck -- Yes --> End

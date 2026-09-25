@@ -1,0 +1,98 @@
+graph RL
+    N0([Risk Management Framework])
+    N1[(Incident Response)]
+    N2{Malware Analysis}
+    N3[DevSecOps Integration]
+    N4[Penetration Testing]
+    N5[Network Security]
+    N6([Supply Chain Security])
+    N7(Phishing Simulation)
+    S0(( ))
+    S2(( ))
+    subgraph Dark Web Monitoring
+        nest0_0([Cryptography Implementation])
+        nest0_1([Zero Trust Architecture])
+        nest0_2[Security Information and Event Management]
+        nest0_3[Backup and Recovery]
+    end
+    subgraph Disaster Recovery Planning
+        nest1_0(Identity Management)
+        nest1_1[Access Control]
+        nest1_2[(User Training)]
+        nest1_3[Firewall Configuration]
+    end
+    N0 -.-> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
+    N6 -.-> N7
+    nest0_0 --> nest0_1
+    nest0_1 --> nest0_2
+    nest0_2 --> nest0_3
+    N1 --> nest0_0
+    nest0_3 -.-> N5
+    nest1_0 --> nest1_1
+    nest1_1 -.-> nest1_2
+    nest1_2 --> |vulnerabilities| nest1_3
+    N5 -.-> nest1_0
+    nest1_3 -.-> N3
+    N3 -.-> S0
+    S0 --> |patches| N7
+    S0 -.-> N6
+    S0 --> |alerts| N5
+    N4 --> S2
+    S2 --> N6
+    S2 --> N7
+    N2 --> nest0_1
+    N3 --> N2
+    N2 --> nest1_0
+    N4 --> nest1_1
+    style N0 fill:#F8BBD0,stroke:#E91E63
+    style N1 fill:#E0F2F1,stroke:#4DB6AC
+    style N2 fill:#FBE9E7,stroke:#FF8A65
+    style N3 fill:#E0F2F1,stroke:#4DB6AC
+    style N4 fill:#F8BBD0,stroke:#E91E63
+    style N5 fill:#FBE9E7,stroke:#FF8A65
+    style N6 fill:#F8BBD0,stroke:#E91E63
+    style N7 fill:#F8BBD0,stroke:#E91E63
+    style S0 fill:#F8BBD0,stroke:#E91E63
+    style S2 fill:#F8BBD0,stroke:#E91E63
+    style nest0_0 fill:#FBE9E7,stroke:#FF8A65
+    style nest0_1 fill:#FBE9E7,stroke:#FF8A65
+    style nest0_2 fill:#FBE9E7,stroke:#FF8A65
+    style nest0_3 fill:#FBE9E7,stroke:#FF8A65
+    style nest1_0 fill:#FBE9E7,stroke:#FF8A65
+    style nest1_1 fill:#E0F2F1,stroke:#4DB6AC
+    style nest1_2 fill:#F8BBD0,stroke:#E91E63
+    style nest1_3 fill:#E0F2F1,stroke:#4DB6AC
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#E91E63,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#4DB6AC,stroke-width:2px,fill:none;

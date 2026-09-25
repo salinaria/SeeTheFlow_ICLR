@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+UserDB[(UserDB)]
+KnowledgeDB[(KnowledgeDB)]
+LogDB[(LogDB)]
+
+Start --> UI[/UI/]
+UI -- Message submitted --> InputCheck{InputCheck}
+
+InputCheck -- No --> ErrorMsg[ErrorMsg]
+ErrorMsg --> UI
+InputCheck -- Yes --> Preprocess[Preprocess]
+
+subgraph Understanding Phase
+    Intent[[Intent]]
+    Entities[[Entities]]
+    Context[Context]
+    ContextDB[(ContextDB)]
+    Preprocess --> Intent
+    Intent --> Entities
+    Entities -- Extracted data --> Context
+    Context --> ContextDB
+end
+
+subgraph Processing and Retrieval
+    DecisionKB{DecisionKB}
+    QueryKB[QueryKB]
+    FetchProfile[FetchProfile]
+    Intent --> DecisionKB
+    DecisionKB -- Yes --> QueryKB
+    QueryKB --> KnowledgeDB
+    DecisionKB -- No --> FetchProfile
+    FetchProfile --> UserDB
+end
+
+subgraph Response Generation
+    Compose[Compose]
+    SafetyCheck{SafetyCheck}
+    Refine[Refine]
+    Format[/Format/]
+    DecisionKB --> Compose
+    KnowledgeDB --> Compose
+    UserDB --> Compose
+    Compose --> SafetyCheck
+    SafetyCheck -- No --> Refine
+    Refine --> Compose
+    SafetyCheck -- Yes --> Format
+end
+
+Format --> Output[/Output/]
+Output --> Log[Log]
+Log --> LogDB
+LogDB --> End
+
+Output -- Await next input --> UI
+End --> Empty

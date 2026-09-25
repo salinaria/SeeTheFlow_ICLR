@@ -1,0 +1,51 @@
+flowchart TD
+    A([Babysitting Request Initiated])
+    B[/Parent submits date, time, and child details/]
+    C[Review job requirements and expectations]
+    D{Is babysitter available?}
+    E[Confirm availability with parent]
+    F[Offer alternative schedule]
+    G{Parent accepts alternative?}
+    H([ ])
+    I[[Conduct pre-job briefing]]
+    J[/Collect emergency contacts and house rules/]
+    K[(Family Information Database)]
+    L[Arrive at home on scheduled time]
+    M[Discuss child's routine and special needs]
+    N{Are there special medical or dietary needs?}
+    O[[Follow specialized care instructions]]
+    P[Engage child in safe activities]
+    Q[Prepare meals or snacks as required]
+    R{Any incidents or issues?}
+    S[[Execute emergency protocol]]
+    T[/Document activities and observations/]
+    U[(Babysitting Log Records)]
+    V[Provide summary report to parent]
+    W([Babysitting Service Completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    F --> G
+    G -- Yes --> E
+    G -- No --> W
+    E --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N -- Yes --> O
+    N -- No --> P
+    O --> P
+    P --> Q
+    Q --> R
+    R -- Yes --> S
+    R -- No --> T
+    S --> T
+    T --> U
+    U --> V
+    V --> W

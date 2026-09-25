@@ -1,0 +1,108 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start])
+ENDSUCCESS([Discount Granted])
+ENDFAIL([Request Closed Without Discount])
+ABORT([ ])
+CRM[(Customer Database)]
+POLICYDB[(Pricing Policy Database)]
+
+START --> CUSTTYPE
+
+%% Phase 1: Preparation
+subgraph Preparation Phase
+CUSTTYPE{Are you an existing customer?}
+GATHERINFO[Collect pricing details and competitor offers]
+REVIEWHISTORY[/Retrieve past purchases/]
+BUDGETCHECK[Check available budget]
+DEFINEGOAL[Define target discount rate]
+ALTPLAN[Prepare fallback options]
+CONFIDENCE[[Build negotiation mindset]]
+READY{Ready to approach seller?}
+ENDPREP([Preparation Complete])
+
+CUSTTYPE -- Yes --> REVIEWHISTORY
+CUSTTYPE -- No --> GATHERINFO
+REVIEWHISTORY --> CRM
+CRM --> BUDGETCHECK
+GATHERINFO --> DEFINEGOAL
+DEFINEGOAL --> ALTPLAN
+ALTPLAN --> CONFIDENCE
+CONFIDENCE --> READY
+BUDGETCHECK --> READY
+READY -- Yes --> ENDPREP
+READY -- No --> ABORT
+end
+
+ENDPREP --> INITCONTACT
+
+%% Phase 2: Initiating the Request
+subgraph Request Phase
+INITCONTACT[Initiate conversation with seller]
+RAPPORT[Establish positive rapport]
+STATEVALUE[/Express satisfaction and loyalty/]
+ASKDISCOUNT[Request a price reduction]
+JUSTIFY[Present logical justification]
+PROVIDEEVIDENCE[/Share competitor pricing or constraints/]
+SELLERREACT{Seller response type?}
+POSITIVE[Seller shows openness]
+NEGATIVE[Seller declines immediately]
+COUNTEROFFER[Seller proposes alternative]
+LOGREQUEST[[Log request in system]]
+ENDREQUEST([Request Evaluated])
+
+INITCONTACT --> RAPPORT
+RAPPORT --> STATEVALUE
+STATEVALUE --> ASKDISCOUNT
+ASKDISCOUNT --> JUSTIFY
+JUSTIFY --> PROVIDEEVIDENCE
+PROVIDEEVIDENCE --> SELLERREACT
+SELLERREACT -- Open --> POSITIVE
+SELLERREACT -- Decline --> NEGATIVE
+SELLERREACT -- Counter --> COUNTEROFFER
+ASKDISCOUNT --> LOGREQUEST
+LOGREQUEST --> CRM
+POSITIVE --> ENDREQUEST
+NEGATIVE --> ENDREQUEST
+COUNTEROFFER --> ENDREQUEST
+end
+
+ENDREQUEST --> EVALUATE
+
+%% Phase 3: Negotiation and Decision
+subgraph Negotiation Phase
+EVALUATE{Is discount acceptable?}
+ACCEPT[Accept offered discount]
+NEGOTIATE[Propose revised terms]
+CHECKPOLICY[/Verify discount limits/]
+APPROVAL{Manager approval required?}
+REQUESTAPPROVAL[[Submit approval request]]
+APPROVED[Approval granted]
+REJECTED[Approval denied]
+FINALIZE[Confirm updated agreement]
+UPDATECRM[/Update CRM records/]
+THANKYOU[Express appreciation professionally]
+ENDNEGOTIATION([Negotiation Complete])
+
+EVALUATE -- Yes --> ACCEPT
+EVALUATE -- No --> NEGOTIATE
+NEGOTIATE --> CHECKPOLICY
+CHECKPOLICY --> POLICYDB
+CHECKPOLICY --> APPROVAL
+APPROVAL -- Yes --> REQUESTAPPROVAL
+APPROVAL -- No --> FINALIZE
+REQUESTAPPROVAL --> APPROVED
+REQUESTAPPROVAL --> REJECTED
+APPROVED --> FINALIZE
+REJECTED --> ENDFAIL
+ACCEPT --> FINALIZE
+FINALIZE --> UPDATECRM
+UPDATECRM --> THANKYOU
+THANKYOU --> ENDNEGOTIATION
+end
+
+EVALUATE --> ENDSUCCESS
+ENDNEGOTIATION -- Success --> ENDSUCCESS
+NEGATIVE -- No deal --> ENDFAIL
+ABORT --> ENDFAIL

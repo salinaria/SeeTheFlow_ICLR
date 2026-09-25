@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Start Vaccination Visit])
+    Arrival[Patient arrives at clinic reception]
+    RegistrationForm[/Registration details are entered into the system/]
+    VerifyID[Verify identity documents]
+    IDDecision{Is identification valid?}
+    CreateRecord[Create or retrieve patient record]
+    UpdateDB[(Patient Records Database)]
+    MedicalScreen[Conduct medical screening interview]
+    EligibilityDecision{Is patient eligible for vaccination?}
+    AllergyCheck[Review allergy and medical history]
+    ConsentForm[/Informed consent form is provided and explained/]
+    ConsentDecision{Consent obtained?}
+    PrepareDose[Prepare vaccine dose]
+    VaccineInventoryDB[(Vaccine Inventory Database)]
+    AdministerVaccine[Administer vaccine to patient]
+    ObservePatient[Monitor patient for observation period]
+    ReactionDecision{Any adverse reaction observed?}
+    EmergencyProtocol[[Emergency Response Protocol]]
+    RecordVaccination[Document vaccination details]
+    ScheduleNext[/Schedule next dose appointment if required/]
+    ProvideCertificate[/Provide vaccination certificate to patient/]
+    End([Vaccination Process Complete])
+    EmptyTerminal([ ])
+
+    Start --> Arrival
+    Arrival -- Check-in --> RegistrationForm
+    RegistrationForm --> VerifyID
+    VerifyID --> IDDecision
+    IDDecision -- Valid --> CreateRecord
+    IDDecision -- Invalid --> EmptyTerminal
+    CreateRecord --> UpdateDB
+    UpdateDB --> MedicalScreen
+    MedicalScreen --> EligibilityDecision
+    EligibilityDecision -- Eligible --> AllergyCheck
+    EligibilityDecision -- Not eligible --> End
+    AllergyCheck --> ConsentForm
+    ConsentForm --> ConsentDecision
+    ConsentDecision -- Approved --> PrepareDose
+    ConsentDecision -- Declined --> End
+    PrepareDose --> VaccineInventoryDB
+    VaccineInventoryDB -- Stock confirmed --> AdministerVaccine
+    AdministerVaccine --> ObservePatient
+    ObservePatient --> ReactionDecision
+    ReactionDecision -- No reaction --> RecordVaccination
+    ReactionDecision -- Adverse reaction --> EmergencyProtocol
+    EmergencyProtocol -- Stabilized --> RecordVaccination
+    RecordVaccination --> ScheduleNext
+    ScheduleNext --> ProvideCertificate
+    ProvideCertificate -- Process complete --> End

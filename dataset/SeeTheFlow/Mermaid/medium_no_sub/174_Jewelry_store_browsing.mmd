@@ -1,0 +1,77 @@
+flowchart TD
+    A([Customer enters store]) 
+    B([ ]) 
+    C[Welcome and greet customer warmly]
+    D{Is the customer browsing or looking for a specific item?}
+    E[Casual browsing]
+    F[Targeted search]
+    G[/Capture customer preferences/]
+    H[Show display sections]
+    I[Present curated collection]
+    J{Interested in a specific category?}
+    K[Necklaces section]
+    L[Rings section]
+    M[Bracelets section]
+    N[Display product details]
+    O[/Provide pricing information/]
+    P{Request to try item?}
+    Q[Arrange product trial]
+    R[Assess fit and comfort]
+    S{Fits properly?}
+    T[Offer resizing service]
+    U[[Process resizing request]] 
+    V[(Inventory database)]
+    W{Item in stock?}
+    X[Create special order]
+    Y[/Collect customer contact details/]
+    Z{Proceed to purchase?}
+    AA[Prepare invoice]
+    AB[/Process payment/]
+    AC{Payment approved?}
+    AD[(Sales records)]
+    AE[Package jewelry securely]
+    AF[Provide care instructions]
+    AG([Transaction completed])
+    AH([Customer leaves store])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Browsing --> E
+    D -- Specific item --> F
+    E --> H
+    F --> G
+    G --> I
+    H --> J
+    I --> J
+    J -- Necklaces --> K
+    J -- Rings --> L
+    J -- Bracelets --> M
+    K --> N
+    L --> N
+    M --> N
+    N --> O
+    O --> P
+    P -- Yes --> Q
+    P -- No --> Z
+    Q --> R
+    R --> S
+    S -- No --> T
+    S -- Yes --> Z
+    T --> U
+    U --> V
+    N --> W
+    W -- No --> X
+    W -- Yes --> P
+    X --> Y
+    Y --> Z
+    Z -- Yes --> AA
+    Z -- No --> AH
+    AA --> AB
+    AB --> AC
+    AC -- Approved --> AD
+    AC -- Declined --> AB
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AH

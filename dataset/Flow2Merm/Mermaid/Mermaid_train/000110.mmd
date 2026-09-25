@@ -1,0 +1,32 @@
+flowchart TD
+    A(["Start: Initiate Search for Criminal Records"]) --> B["Determine Counties of Interest"]
+    B -->|Identify counties| C["Visit County Court Website"]
+    C --> D{"Online Database Available?"}
+    D -->|Yes| E["Create Account for Access"]
+    D -->|No| F["Visit Local Sheriff's Department Website"]
+    E -->|Register if required| G["Search for Criminal Cases"]
+    G -->|Use party name| H["Review Search Results"]
+    H --> I{"Criminal Case Found?"}
+    I -->|Yes| J["Assess Case Disposition"]
+    J --> K{"Additional Counties?"}
+    I -->|No| K
+    K -->|Yes| C
+    K -->|No| L{"Information Not Found on County Websites?"}
+    L -->|Yes| F
+    L -->|No| Z(["End: Conclude Search for Criminal Records"])
+    F --> M["Access Sheriff's Department Website"]
+    M --> N{"Searchable Database Available?"}
+    N -->|Yes| O["Use Database to Conduct Search"]
+    N -->|No| P["Consider Using Private Website"]
+    O --> Q["Review Search Results from Sheriff's Dept."]
+    Q --> R{"Information Not Found on Sheriff's Dept. Website?"}
+    R -->|Yes| P
+    R -->|No| Z
+    P --> S["Use Privately Run Websites"]
+    S --> T["Pay Fee & Request Criminal Background Search"]
+    T --> U{"Aware of Limitations of Private Websites?"}
+    U -->|Yes| V["Review Search Results from Private Website"]
+    U -->|No| W["Inform About Potential Inaccuracies"]
+    W --> V
+    V --> X["Compile Information from Various Sources"]
+    X --> Z

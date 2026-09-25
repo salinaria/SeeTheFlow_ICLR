@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+AltStart([AltStart])
+End([End])
+EmptyEnd([EmptyEnd])
+
+CitizenDB[(CitizenDB)]
+CaseDB[(CaseDB)]
+EvidenceDB[(EvidenceDB)]
+
+Start --> Reception
+AltStart -- Online submission --> OnlineForm
+OnlineForm[/OnlineForm/] --> ValidateOnline
+ValidateOnline{ValidateOnline}
+ValidateOnline -- No --> RequestMoreInfo
+ValidateOnline -- Yes --> CreateOnlineCase
+CreateOnlineCase --> CaseDB
+CreateOnlineCase --> AssignOfficer
+
+subgraph Intake Phase
+Reception[Reception]
+ProvideForm[/ProvideForm/]
+AssistCitizen[AssistCitizen]
+CollectID[/CollectID/]
+VerifyID{VerifyID}
+CreateCase[CreateCase]
+GenerateCaseID[GenerateCaseID]
+AssignOfficer[AssignOfficer]
+NotifyOfficer[/NotifyOfficer/]
+RequestMoreInfo[RequestMoreInfo]
+OnlineForm[/OnlineForm/]
+end
+
+Reception --> ProvideForm
+ProvideForm --> AssistCitizen
+AssistCitizen --> CollectID
+CollectID --> VerifyID
+VerifyID -- No --> RequestMoreInfo
+VerifyID -- Yes --> CreateCase
+CreateCase --> GenerateCaseID
+GenerateCaseID --> CaseDB
+GenerateCaseID --> AssignOfficer
+AssignOfficer --> NotifyOfficer
+
+subgraph Investigation Phase
+InitialInterview[InitialInterview]
+RecordStatement[/RecordStatement/]
+CollectEvidence[CollectEvidence]
+LogEvidence[LogEvidence]
+NeedInvestigation{NeedInvestigation}
+FieldInvestigation[[FieldInvestigation]]
+InterviewWitness[InterviewWitness]
+SuspectIdentified{SuspectIdentified}
+IssueWarrant[[IssueWarrant]]
+ArrestSuspect[ArrestSuspect]
+CloseNoSuspect[CloseNoSuspect]
+end
+
+NotifyOfficer --> InitialInterview
+InitialInterview --> RecordStatement
+RecordStatement --> CitizenDB
+InitialInterview --> CollectEvidence
+CollectEvidence --> LogEvidence
+LogEvidence --> EvidenceDB
+LogEvidence --> NeedInvestigation
+NeedInvestigation -- Yes --> FieldInvestigation
+NeedInvestigation -- No --> ReviewCase
+FieldInvestigation --> InterviewWitness
+InterviewWitness --> SuspectIdentified
+SuspectIdentified -- Yes --> IssueWarrant
+SuspectIdentified -- No --> CloseNoSuspect
+IssueWarrant -- Approved --> ArrestSuspect
+ArrestSuspect --> UpdateCaseFile
+
+subgraph Review and Closure
+ReviewCase[ReviewCase]
+UpdateCaseFile[UpdateCaseFile]
+PrepareReport[[PrepareReport]]
+SubmitProsecutor[/SubmitProsecutor/]
+ProsecutorDecision{ProsecutorDecision}
+ArchiveCase[ArchiveCase]
+end
+
+ReviewCase --> PrepareReport
+PrepareReport --> SubmitProsecutor
+SubmitProsecutor --> ProsecutorDecision
+ProsecutorDecision -- Yes --> ArchiveCase
+ProsecutorDecision -- No --> UpdateCaseFile
+ArchiveCase --> CaseDB
+ArchiveCase --> End
+CloseNoSuspect --> ArchiveCase
+UpdateCaseFile --> ReviewCase
+ArrestSuspect --> PrepareReport
+End --> EmptyEnd

@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start Visit])
+End([Visit Completed])
+Empty([ ])
+TaxDB[(Central Tax Database)]
+ArchiveRecords[(Records Archive)]
+
+Start --> CheckWebsite
+CheckWebsite[/Review office hours and required documents online/]
+CheckWebsite --> DecisionAppt{Appointment required?}
+
+DecisionAppt -- Yes --> BookAppt[Schedule appointment online]
+DecisionAppt -- No --> WalkInQueue[Prepare for walk-in visit]
+BookAppt --> Arrival
+WalkInQueue --> Arrival
+
+subgraph PreVisit Preparation
+Arrival[Arrive at tax office]
+SecurityCheck[Pass security screening]
+TicketKiosk[/Obtain queue ticket from kiosk/]
+WaitingArea[Wait until number is displayed]
+CallNumber{Is your number called?}
+Arrival --> SecurityCheck
+SecurityCheck --> TicketKiosk
+TicketKiosk --> WaitingArea
+WaitingArea --> CallNumber
+CallNumber -- No --> WaitingArea
+end
+
+CallNumber -- Yes --> ServiceDesk
+
+subgraph Onsite Reception
+ServiceDesk[Approach assigned service desk]
+VerifyID[/Present identification and reference number/]
+DecisionDocs{Are all documents complete?}
+RequestMissing[Request missing documentation]
+ProvideDocs[/Submit required forms and evidence/]
+ServiceDesk --> VerifyID
+VerifyID --> DecisionDocs
+DecisionDocs -- No --> RequestMissing
+RequestMissing --> Empty
+DecisionDocs -- Yes --> ProvideDocs
+end
+
+ProvideDocs --> AccessSystem
+
+subgraph Case Processing and Resolution
+AccessSystem[[Open taxpayer profile in system]]
+ReviewCase[Review tax declaration and history]
+DecisionIssue{Any discrepancies detected?}
+CalculateAmount[Calculate outstanding tax or refund]
+ExplainOutcome[/Explain assessment results to citizen/]
+PaymentDecision{Payment required?}
+Cashier[Proceed to cashier desk]
+ProcessPayment[[Process payment transaction]]
+ReceiptIO[/Issue official receipt/]
+ScheduleFollowUp[Schedule follow-up appointment if needed]
+FeedbackForm[/Collect service feedback/]
+AccessSystem --> TaxDB
+TaxDB --> ReviewCase
+ReviewCase --> DecisionIssue
+DecisionIssue -- Yes --> CalculateAmount
+DecisionIssue -- No --> ExplainOutcome
+CalculateAmount --> ExplainOutcome
+ExplainOutcome --> PaymentDecision
+PaymentDecision -- Yes --> Cashier
+PaymentDecision -- No --> ScheduleFollowUp
+Cashier --> ProcessPayment
+ProcessPayment --> ReceiptIO
+ReceiptIO --> ScheduleFollowUp
+ScheduleFollowUp --> FeedbackForm
+end
+
+FeedbackForm --> ArchiveRecords
+ArchiveRecords --> End
+End --> Empty

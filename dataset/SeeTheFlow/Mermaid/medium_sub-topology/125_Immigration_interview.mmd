@@ -1,0 +1,97 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Start])
+ApplicationDB[(ApplicationDB)]
+SecurityDB[(SecurityDB)]
+ArchiveDB[(ArchiveDB)]
+ExitApproved([ExitApproved])
+ExitDenied([ExitDenied])
+EmptyEnd([EmptyEnd])
+
+Start --> CheckIn
+
+%% المرحلة 1: التحضير قبل المقابلة
+subgraph Pre-Interview Preparation
+    CheckIn[CheckIn]
+    TicketIssue[/TicketIssue/]
+    WaitArea[WaitArea]
+    CallApplicant[/CallApplicant/]
+    IdentityCheck[IdentityCheck]
+    CaptureBiometrics[[CaptureBiometrics]]
+    BiometricsData[/BiometricsData/]
+    CompletenessCheck{CompletenessCheck}
+    RequestMissing[RequestMissing]
+    RescheduleInterview[RescheduleInterview]
+    CreateCaseFile[CreateCaseFile]
+end
+
+CheckIn --> TicketIssue
+TicketIssue --> WaitArea
+WaitArea --> CallApplicant
+CallApplicant --> IdentityCheck
+IdentityCheck --> CaptureBiometrics
+CaptureBiometrics --> BiometricsData
+BiometricsData --> CompletenessCheck
+CompletenessCheck -- No --> RequestMissing
+RequestMissing --> RescheduleInterview
+RescheduleInterview --> EmptyEnd
+CompletenessCheck -- Yes --> CreateCaseFile
+CreateCaseFile --> ApplicationDB
+
+%% المرحلة 2: جلسة المقابلة
+subgraph Interview Session
+    AssignOfficer[AssignOfficer]
+    ReviewApplication[[ReviewApplication]]
+    OpenQuestions[OpenQuestions]
+    TravelHistory[/TravelHistory/]
+    PurposeAssessment{PurposeAssessment}
+    FinancialReview[FinancialReview]
+    FundsProof[/FundsProof/]
+    SecurityQuestions[SecurityQuestions]
+    RecordResponses[/RecordResponses/]
+    CredibilityCheck{CredibilityCheck}
+    EscalateSupervisor[[EscalateSupervisor]]
+end
+
+ApplicationDB --> AssignOfficer
+AssignOfficer --> ReviewApplication
+ReviewApplication --> OpenQuestions
+OpenQuestions --> TravelHistory
+TravelHistory --> PurposeAssessment
+PurposeAssessment -- No --> CredibilityCheck
+PurposeAssessment -- Yes --> FinancialReview
+FinancialReview --> FundsProof
+FundsProof --> SecurityQuestions
+SecurityQuestions --> RecordResponses
+RecordResponses --> CredibilityCheck
+CredibilityCheck -- Inconsistent --> EscalateSupervisor
+CredibilityCheck -- Consistent --> PostReviewStart
+
+%% المرحلة 3: المراجعة بعد المقابلة
+subgraph Post-Interview Review
+    PostReviewStart[PostReviewStart]
+    SecurityCheck[[SecurityCheck]]
+    BackgroundResult[/BackgroundResult/]
+    RiskAssessment{RiskAssessment}
+    ApproveCase[ApproveCase]
+    RefuseCase[RefuseCase]
+    UpdateSystem[/UpdateSystem/]
+    NotifyApplicant[/NotifyApplicant/]
+end
+
+EscalateSupervisor --> PostReviewStart
+PostReviewStart --> SecurityCheck
+SecurityCheck --> SecurityDB
+SecurityDB --> BackgroundResult
+BackgroundResult --> RiskAssessment
+RiskAssessment -- Yes --> RefuseCase
+RiskAssessment -- No --> ApproveCase
+ApproveCase --> UpdateSystem
+RefuseCase --> UpdateSystem
+UpdateSystem --> ArchiveDB
+ArchiveDB --> NotifyApplicant
+NotifyApplicant -- Approved --> ExitApproved
+NotifyApplicant -- Refused --> ExitDenied
+ExitApproved --> EmptyEnd
+ExitDenied --> EmptyEnd

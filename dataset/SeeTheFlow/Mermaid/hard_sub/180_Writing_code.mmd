@@ -1,0 +1,113 @@
+flowchart TD
+
+Start([Start Coding Process])
+Idea[/Feature request or bug report received/]
+Repo[(Source Code Repository)]
+End([Deployment Complete])
+Abort([ ])
+Start --> Idea
+Idea --> Repo
+
+subgraph Planning and Design
+A1[Clarify requirements with stakeholders]
+A2[Define acceptance criteria]
+A3{Are requirements clear?}
+A4[Refine requirements]
+A5[Create technical design draft]
+A6{Design approved?}
+A7[Revise architecture]
+A8[Estimate effort]
+A9[/Create task ticket/]
+A10[[Peer design review]]
+end
+
+Idea --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A2
+A3 -- Yes --> A5
+A5 --> A10
+A10 -- Feedback --> A6
+A6 -- No --> A7
+A7 --> A5
+A6 -- Yes --> A8
+A8 --> A9
+
+subgraph Environment Setup
+B1[Clone repository locally]
+B2[Create feature branch]
+B3[/Install dependencies/]
+B4[Configure environment variables]
+B5{Build successful?}
+B6[Fix setup issues]
+B7[[Run initial test suite]]
+end
+
+Repo --> B1
+A9 --> B2
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No --> B6
+B6 --> B3
+B5 -- Yes --> B7
+
+subgraph Implementation
+C1[Write core logic]
+C2[Implement edge case handling]
+C3[Add logging statements]
+C4[Write unit tests]
+C5{Tests passing?}
+C6[Debug failing tests]
+C7[[Refactor code]]
+C8[Ensure code readability]
+C9[/Update documentation/]
+C10{Code meets standards?}
+C11[Apply linting fixes]
+C12[(Local Test Database)]
+end
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- No --> C6
+C6 --> C1
+C5 -- Yes --> C7
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 -- No --> C11
+C11 --> C7
+C10 -- Yes --> C12
+
+subgraph Review and Integration
+D1[Commit changes]
+D2[Push branch to remote]
+D3[/Open pull request/]
+D4[[Automated CI pipeline]]
+D5{CI checks passed?}
+D6[Fix integration issues]
+D7[Address reviewer comments]
+D8{Approved by reviewers?}
+D9[Merge into main branch]
+D10[Trigger deployment pipeline]
+end
+
+C12 --> D1
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> D5
+D5 -- No --> D6
+D6 --> D1
+D5 -- Yes --> D7
+D7 --> D8
+D8 -- No --> C7
+D8 -- Yes --> D9
+D9 --> D10
+D10 -- Success --> End
+D10 -- Failure --> Abort

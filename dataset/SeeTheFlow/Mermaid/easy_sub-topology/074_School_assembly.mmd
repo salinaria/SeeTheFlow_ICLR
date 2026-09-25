@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+Archive[(Archive)]
+
+Start --> Arrival
+Start -- Event Day Begins --> Transition
+Transition --> Arrival
+
+subgraph Preparation Phase
+    Arrival[Arrival]
+    SetupStage[SetupStage]
+    CheckEquipment{CheckEquipment}
+    FixIssues[FixIssues]
+    ConfirmReady[ConfirmReady]
+end
+
+subgraph Assembly Activities
+    LineUp[LineUp]
+    TakeAttendance[/TakeAttendance/]
+    AttendanceDB[(AttendanceDB)]
+    OpeningPrayer[OpeningPrayer]
+    NationalAnthem[NationalAnthem]
+    PrincipalSpeech[[PrincipalSpeech]]
+    GuestSegment{GuestSegment}
+    GuestSpeech[GuestSpeech]
+    StudentPerformance[StudentPerformance]
+end
+
+subgraph Closing Phase
+    ClosingRemarks[ClosingRemarks]
+    DismissalPlan{DismissalPlan}
+    StaggeredExit[StaggeredExit]
+    GeneralExit[GeneralExit]
+    ReturnToClass[ReturnToClass]
+end
+
+Arrival --> SetupStage
+SetupStage --> CheckEquipment
+CheckEquipment -- No --> FixIssues
+FixIssues --> SetupStage
+CheckEquipment -- Yes --> ConfirmReady
+ConfirmReady --> LineUp
+
+LineUp --> TakeAttendance
+TakeAttendance --> AttendanceDB
+AttendanceDB -- Store --> Archive
+TakeAttendance --> OpeningPrayer
+OpeningPrayer --> NationalAnthem
+NationalAnthem --> PrincipalSpeech
+PrincipalSpeech --> GuestSegment
+
+GuestSegment -- Yes --> GuestSpeech
+GuestSegment -- No --> StudentPerformance
+GuestSpeech --> StudentPerformance
+StudentPerformance --> ClosingRemarks
+
+ClosingRemarks --> DismissalPlan
+DismissalPlan -- Yes --> StaggeredExit
+DismissalPlan -- No --> GeneralExit
+StaggeredExit --> ReturnToClass
+GeneralExit --> ReturnToClass
+ReturnToClass --> End

@@ -1,0 +1,110 @@
+flowchart TD
+
+Start([Neighborhood Concern Raised]) 
+Trigger[/Resident submits concern or observation/]
+DB[(Community Incident Log)]
+Transition([ ])
+
+Start --> Trigger
+Trigger -- Log entry --> DB
+DB --> Transition
+
+subgraph Planning_Phase [Planning and Preparation]
+A1[Review reported issues and trends]
+A2{Is a meeting required?}
+A3[Define meeting objectives]
+A4[Select date and venue]
+A5[/Send invitations to residents/]
+A6[/Notify local police liaison/]
+A7{Confirm minimum attendance?}
+A8[Adjust schedule]
+A9[Prepare agenda document]
+A10[[Arrange venue logistics]]
+A11[Print materials and sign-in sheet]
+A12([ ])
+end
+
+Transition --> A1
+A1 --> A2
+A2 -- No --> A12
+A2 -- Yes --> A3
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A5
+A7 -- Yes --> A9
+A9 --> A10
+A10 --> A11
+A11 --> A12
+
+subgraph Meeting_Execution [Meeting Execution]
+B1([Meeting Begins])
+B2[/Collect attendee signatures/]
+B3[Welcome participants and state purpose]
+B4[Review agenda]
+B5[/Present recent incident data/]
+B6{Any urgent threats reported?}
+B7[Discuss urgent threat details]
+B8[[Contact authorities immediately]]
+B9[Facilitate open discussion]
+B10{Propose new initiatives?}
+B11[Document proposed initiatives]
+B12[Vote on priority actions]
+B13{Consensus achieved?}
+B14[Assign action owners]
+B15[Schedule follow-up date]
+B16([ ])
+end
+
+A12 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- Yes --> B7
+B7 --> B8
+B8 --> B9
+B6 -- No --> B9
+B9 --> B10
+B10 -- Yes --> B11
+B11 --> B12
+B12 --> B13
+B13 -- No --> B9
+B13 -- Yes --> B14
+B10 -- No --> B14
+B14 --> B15
+B15 --> B16
+
+subgraph Post_Meeting_Follow_Up [Post Meeting Follow Up]
+C1[Compile meeting minutes]
+C2[/Distribute summary to residents/]
+C3[Update action tracker]
+C4[(Action Tracker Database)]
+C5{Actions on schedule?}
+C6[Send reminder to responsible parties]
+C7[[Evaluate impact of actions]]
+C8{Improvements observed?}
+C9[Document improvements]
+C10[Plan corrective measures]
+C11([ ])
+end
+
+B16 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 -- No --> C6
+C6 --> C3
+C5 -- Yes --> C7
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C10
+C9 --> C11
+C10 --> C11
+
+C11 --> DB
+C11 --> End([Meeting Cycle Closed])

@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+EMSDB[(EMSDB)]
+
+Start --> SceneSafe
+
+subgraph Scene_Assessment [Scene_Assessment]
+SceneSafe{SceneSafe}
+SecureArea[SecureArea]
+CallHelp[/CallHelp/]
+InfoProvide[/InfoProvide/]
+DangerPersist{DangerPersist}
+Retreat[Retreat]
+end
+
+subgraph Primary_Assessment [Primary_Assessment]
+CheckResponse[CheckResponse]
+Responsive{Responsive}
+OpenAirway[OpenAirway]
+CheckBreathing{CheckBreathing}
+RecoveryPos[RecoveryPos]
+NoBreathing[NoBreathing]
+AttachAED[[AttachAED]]
+end
+
+subgraph Secondary_Care [Secondary_Care]
+ControlBleed[ControlBleed]
+ApplyPressure[ApplyPressure]
+TreatShock[TreatShock]
+MonitorVitals[MonitorVitals]
+WaitEMS[WaitEMS]
+end
+
+SceneSafe -- No --> SecureArea
+SceneSafe -- Yes --> CheckResponse
+SecureArea --> DangerPersist
+DangerPersist -- Yes --> Retreat
+DangerPersist -- No --> CallHelp
+Retreat --> CallHelp
+CallHelp --> InfoProvide
+InfoProvide --> EMSDB
+InfoProvide --> CheckResponse
+
+CheckResponse --> Responsive
+Responsive -- Yes --> RecoveryPos
+Responsive -- No --> OpenAirway
+OpenAirway --> CheckBreathing
+CheckBreathing -- Yes --> RecoveryPos
+CheckBreathing -- No --> NoBreathing
+NoBreathing --> AttachAED
+AttachAED -- Shock advised --> NoBreathing
+AttachAED -- No shock --> MonitorVitals
+
+RecoveryPos --> ControlBleed
+NoBreathing --> ControlBleed
+ControlBleed --> ApplyPressure
+ApplyPressure --> TreatShock
+TreatShock --> MonitorVitals
+MonitorVitals --> WaitEMS
+WaitEMS --> End
+End --> Empty

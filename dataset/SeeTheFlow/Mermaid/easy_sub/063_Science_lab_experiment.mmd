@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start Experiment])
+Trigger[/Research request received/]
+End([Experiment Completed])
+Archive[(Lab Results Database)]
+Transition([ ])
+
+Start --> Trigger
+Trigger -- Approved study --> Plan
+Trigger -- Rejected --> End
+
+subgraph Planning Phase
+    Plan[Define research objective and hypothesis]
+    Review[/Review scientific literature/]
+    Design[Design experimental methodology]
+    Risk{Are there safety risks?}
+    Mitigate[Implement risk mitigation measures]
+    Approve{Protocol approved by supervisor?}
+end
+
+Plan --> Review
+Review --> Design
+Design --> Risk
+Risk -- Yes --> Mitigate
+Risk -- No --> Approve
+Mitigate --> Approve
+Approve -- No --> Plan
+Approve -- Yes --> Transition
+
+subgraph Preparation Phase
+    Materials[Gather required materials and equipment]
+    Calibrate[[Calibrate instruments]]
+    Setup[Prepare laboratory workspace]
+    Sample[/Collect or prepare samples/]
+end
+
+Transition --> Materials
+Materials --> Calibrate
+Calibrate -- Completed --> Setup
+Setup --> Sample
+
+subgraph Execution Phase
+    Conduct[Conduct experimental procedure]
+    Observe[/Record observations and measurements/]
+    Issue{Any anomaly detected?}
+    Troubleshoot[[Troubleshoot procedure]]
+    Repeat{Repeat trial?}
+end
+
+Sample --> Conduct
+Conduct --> Observe
+Observe --> Issue
+Issue -- Yes --> Troubleshoot
+Troubleshoot --> Conduct
+Issue -- No --> Repeat
+Repeat -- Yes --> Conduct
+Repeat -- No --> Analyze
+
+subgraph Analysis and Reporting
+    Analyze[Analyze collected data statistically]
+    Validate{Do results support hypothesis?}
+    Document[Document findings in lab report]
+    PeerReview[[Internal peer review]]
+end
+
+Analyze --> Validate
+Validate -- No --> Conduct
+Validate -- Yes --> Document
+Document --> PeerReview
+PeerReview -- Approved --> Archive
+PeerReview -- Revisions required --> Document
+
+Archive --> End
+End --> ([ ])

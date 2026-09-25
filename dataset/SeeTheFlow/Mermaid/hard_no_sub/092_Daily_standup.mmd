@@ -1,0 +1,87 @@
+flowchart TD
+S1([Daily Standup Begins])
+A1[Prepare a focused agenda for the team]
+A2[Review sprint board]
+D1[/Collect latest progress metrics/]
+DB1[(Metrics Repository)]
+A3[Identify blockers from previous day]
+A4[Update personal task status]
+A5[Join virtual or physical meeting room]
+D2{Is quorum met?}
+A6[Confirm attendee availability]
+A7[Reschedule meeting]
+E1([ ])
+A8[Open the standup session]
+A9[Reiterate sprint goal and priorities]
+A10[Facilitate round robin updates]
+D3[/Developer update input/]
+D4[/QA update input/]
+D5[/Operations update input/]
+A11[Capture new risks and impediments]
+DB2[(Risk Log)]
+D6{Need deep dive discussion?}
+A12[Schedule follow up session]
+P1[[Deep Dive Review Subroutine]]
+D7[/Add topic to parking lot/]
+D8{Is time nearly exhausted?}
+A13[Adjust pace of discussion]
+A14[Encourage concise updates]
+A15[Review active impediments]
+A16[Assign owner to each blocker]
+D9{Owner confirmed?}
+A17[Escalate unresolved impediment]
+P2[[Escalation Procedure]]
+A18[Summarize key actions and owners]
+D10{All commitments clear?}
+A19[Close the meeting positively]
+S2([Standup Complete])
+D11[/Request quick feedback/]
+P3[[Continuous Improvement Routine]]
+A20[Archive meeting notes]
+DB3[(Standup Archive Database)]
+
+S1 --> A1
+A1 --> A2
+A2 --> D1
+D1 -- Store metrics --> DB1
+DB1 --> A3
+A3 --> A4
+A4 --> A5
+A5 --> D2
+D2 -- Yes --> A6
+D2 -- No --> A7
+A7 --> E1
+A6 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- Collect input --> D3
+A10 -- Collect input --> D4
+A10 -- Collect input --> D5
+D3 --> A11
+D4 --> A11
+D5 --> A11
+A11 -- Log risk --> DB2
+DB2 --> D6
+D6 -- Yes --> A12
+D6 -- No --> D7
+A12 --> P1
+P1 --> D7
+D7 --> D8
+D8 -- Yes --> A13
+D8 -- No --> A15
+A13 --> A14
+A14 --> A15
+A15 --> A16
+A16 --> D9
+D9 -- Yes --> A18
+D9 -- No --> A17
+A17 --> P2
+P2 -- Escalated --> A18
+A18 --> D10
+D10 -- Yes --> A19
+D10 -- No --> A18
+A19 --> D11
+D11 --> P3
+P3 --> A20
+A20 -- Store notes --> DB3
+DB3 --> S2

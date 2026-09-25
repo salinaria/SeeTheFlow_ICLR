@@ -1,0 +1,85 @@
+flowchart TD
+
+Start([Community Festival Idea Approved])
+Trigger[/Collect Community Feedback/]
+DB[(Vendor and Sponsor Database)]
+Transition([ ])
+
+Start --> Trigger
+Trigger -- Insights gathered --> Transition
+Transition --> A1
+
+subgraph Planning and Approvals
+A1[Define festival vision and objectives]
+A2[Budget Planning]
+A3[/Estimate costs and revenue/]
+A4{Is budget balanced?}
+A5[Revise sponsorship packages]
+A6[Secure permits from authorities]
+A7{Permits approved?}
+A8[Adjust event plan to meet regulations]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A2
+A4 -- Yes --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A6
+end
+
+subgraph Logistics and Vendors
+B1[Vendor Outreach]
+B2[/Send vendor applications/]
+B3{Sufficient vendors confirmed?}
+B4[Negotiate contracts]
+B5[(Vendor Database Update)]
+B6[Arrange equipment rentals]
+B7[[Emergency Response Plan]]
+
+A7 -- Approved --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B1
+B3 -- Yes --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B5 --> DB
+end
+
+subgraph Marketing and Community Engagement
+C1[Launch promotional campaign]
+C2[/Publish event schedule online/]
+C3[Engage local media partners]
+C4{Ticket sales on target?}
+C5[Adjust marketing strategy]
+C6[Coordinate volunteers]
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C5 --> C1
+C4 -- Yes --> C6
+end
+
+Execution[Host Community Festival Day]
+Monitor[/Monitor safety and attendance/]
+D1{Any critical incidents?}
+D2[Activate response protocol]
+D3[Continue scheduled activities]
+Close[Conduct post-event evaluation]
+End([Festival Successfully Concluded])
+
+C6 --> Execution
+Execution --> Monitor
+Monitor --> D1
+D1 -- Yes --> D2
+D2 --> D3
+D1 -- No --> D3
+D3 --> Close
+Close --> End

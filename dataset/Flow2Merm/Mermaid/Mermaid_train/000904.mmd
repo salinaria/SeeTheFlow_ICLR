@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B[/"Gather Materials"/]
+    B --> C["Disassemble the floppy disk"]
+    C --> D["Cut plastic square from floppy disk"]
+    D --> E["Open camera case with screwdriver"]
+    E --> F["Store removed screws"]
+    F --> G["Detach lens assembly to access CCD"]
+    G --> H["Store lens assembly screws"]
+    H --> I{"Is filter atop CCD?"}
+    I -->|Yes| J["Remove visible light filter"]
+    I -->|No| Z(["End - Camera not suitable"])
+    J --> K[/"Camera modified for IR light"/]
+    K --> L["Install floppy disk plastic as new filter"]
+    L --> M{"Has glue dried?"}
+    M -->|Yes| N["Reassemble camera"]
+    M -->|No| L
+    N --> O["Close camera case with stored screws"]
+    O --> P[/"Infrared Camera Ready"/]
+    P --> Q(["End - Conversion Complete"])

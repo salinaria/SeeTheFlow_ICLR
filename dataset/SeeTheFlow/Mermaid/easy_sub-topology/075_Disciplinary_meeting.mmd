@@ -1,0 +1,65 @@
+flowchart TD
+
+START([START])
+TRIGGER[/TRIGGER/]
+DB[(DB)]
+EXTEND([EXTEND])
+VOID([VOID])
+
+START --> TRIGGER
+TRIGGER --> DB
+DB -- Retrieve employee file --> VOID
+
+subgraph Case_Review_Phase [Case_Review_Phase]
+    A1[A1]
+    A2{A2}
+    A3[A3]
+    A4[A4]
+    A5[/A5/]
+end
+
+VOID --> A1
+A1 --> A2
+A2 -- No --> A3
+A2 -- Yes --> A4
+A4 --> A5
+
+subgraph Investigation_Phase [Investigation_Phase]
+    B1[B1]
+    B2[[B2]] 
+    B3[/B3/]
+    B4{B4}
+    B5[B5]
+end
+
+A5 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+
+subgraph Disciplinary_Meeting [Disciplinary_Meeting]
+    C1[C1]
+    C2[/C2/]
+    C3[C3]
+    C4{C4}
+    C5[C5]
+    C6[/C6/]
+    C7{C7}
+    C8[[C8]]
+end
+
+B4 -- Yes --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> EXTEND
+C4 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> EXTEND
+C8 -- Final decision --> EXTEND
+
+A3 --> EXTEND
+B5 --> EXTEND

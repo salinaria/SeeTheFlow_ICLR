@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Start])
+Transition1([Transition1])
+CentralDB[(CentralDB)]
+ResultsDB[(ResultsDB)]
+End([End])
+
+Start --> Transition1
+Transition1 --> CentralDB
+
+subgraph Registration Phase
+R1[R1]
+R2[/R2/]
+R3[R3]
+R4{R4}
+R5[R5]
+R6[R6]
+R7[[R7]]
+R8[/R8/]
+end
+
+CentralDB --> R1
+R1 --> R2
+R2 --> R3
+R3 --> R4
+R4 -- No --> R5
+R4 -- Yes --> R6
+R6 --> R7
+R7 --> R8
+R8 -- Payment confirmed --> CentralDB
+
+subgraph Scheduling and Preparation
+S1[S1]
+S2[[S2]]
+S3{S3}
+S4[S4]
+S5[S5]
+S6[/S6/]
+S7[S7]
+S8[/S8/]
+end
+
+CentralDB --> S1
+S1 --> S2
+S2 --> S3
+S3 -- No --> S4
+S3 -- Yes --> S5
+S4 --> S5
+S5 --> S6
+S6 --> S7
+S7 --> S8
+
+subgraph Match Day Operations
+M1([M1])
+M2[M2]
+M3{M3}
+M4[M4]
+M5[M5]
+M6[[M6]]
+M7[M7]
+M8{M8}
+M9[M9]
+M10[/M10/]
+M11[M11]
+M12{M12}
+end
+
+S8 --> M1
+M1 --> M2
+M2 --> M3
+M3 -- No --> M4
+M3 -- Yes --> M5
+M5 --> M6
+M6 --> M7
+M7 --> M8
+M8 -- No --> M7
+M8 -- Yes --> M9
+M9 --> M10
+M10 --> ResultsDB
+M10 --> M11
+M11 --> M12
+M12 -- No --> M2
+M12 -- Yes --> End
+
+ResultsDB --> End

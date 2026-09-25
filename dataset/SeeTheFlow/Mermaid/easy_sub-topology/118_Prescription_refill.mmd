@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+PrescriptionDB[(PrescriptionDB)]
+InventoryDB[(InventoryDB)]
+NotificationSystem[[NotificationSystem]]
+
+Start --> RequestChannel
+
+subgraph Request_Intake_Phase [Request_Intake_Phase]
+RequestChannel[/RequestChannel/]
+CaptureDetails[CaptureDetails]
+ValidateIdentity{ValidateIdentity}
+RejectRequest[RejectRequest]
+EndIntake([EndIntake])
+end
+
+RequestChannel --> CaptureDetails
+CaptureDetails --> ValidateIdentity
+ValidateIdentity -- No --> RejectRequest
+RejectRequest --> EndIntake
+ValidateIdentity -- Yes --> EndIntake
+
+EndIntake --> CheckPrescription
+
+subgraph Clinical_Verification [Clinical_Verification]
+CheckPrescription[CheckPrescription]
+ReviewValidity{ReviewValidity}
+CheckRefills{CheckRefills}
+ContactProvider[[ContactProvider]]
+AuthorizationReceived{AuthorizationReceived}
+ClinicalHold[ClinicalHold]
+end
+
+CheckPrescription --> PrescriptionDB
+PrescriptionDB --> ReviewValidity
+ReviewValidity -- Expired --> ContactProvider
+ReviewValidity -- Valid --> CheckRefills
+CheckRefills -- None left --> ContactProvider
+CheckRefills -- Refills available --> InventoryCheck
+ContactProvider --> AuthorizationReceived
+AuthorizationReceived -- Denied --> ClinicalHold
+AuthorizationReceived -- Approved --> InventoryCheck
+
+subgraph Dispensing_and_Billing [Dispensing_and_Billing]
+InventoryCheck[InventoryCheck]
+StockAvailable{StockAvailable}
+OrderStock[OrderStock]
+PrepareMedication[PrepareMedication]
+PerformSafetyCheck[[PerformSafetyCheck]]
+ProcessPayment[/ProcessPayment/]
+PaymentApproved{PaymentApproved}
+end
+
+InventoryCheck --> InventoryDB
+InventoryDB --> StockAvailable
+StockAvailable -- No --> OrderStock
+OrderStock --> EmptyEnd
+StockAvailable -- Yes --> PrepareMedication
+PrepareMedication --> PerformSafetyCheck
+PerformSafetyCheck --> ProcessPayment
+ProcessPayment --> PaymentApproved
+PaymentApproved -- Rejected --> ClinicalHold
+PaymentApproved -- Approved --> NotifyPatient
+
+NotifyPatient[NotifyPatient]
+PickupOrDelivery{PickupOrDelivery}
+CompleteHandover[CompleteHandover]
+ArchiveRecord[ArchiveRecord]
+
+NotifyPatient --> NotificationSystem
+NotificationSystem --> PickupOrDelivery
+PickupOrDelivery -- Pickup --> CompleteHandover
+PickupOrDelivery -- Delivery --> CompleteHandover
+CompleteHandover --> ArchiveRecord
+ArchiveRecord --> End
+ClinicalHold --> End
+EmptyEnd --> End

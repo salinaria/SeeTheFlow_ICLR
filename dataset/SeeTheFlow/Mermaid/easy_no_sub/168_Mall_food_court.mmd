@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Customer arrives at food court])
+    Enter[Enter mall food court area]
+    Browse[Browse available vendors]
+    ViewMenus[/Display digital and printed menus/]
+    DecideVendor[Vendor selection]
+    IsVendorSelected{Vendor chosen?}
+    EmptyExit([ ])
+    JoinQueue[Queue entry]
+    CheckQueue{Is waiting time acceptable?}
+    WaitLine[Wait in line]
+    PlaceOrder[/Submit food order to cashier/]
+    OrderDB[(Order Management Database)]
+    PaymentDecision{Select payment method}
+    ProcessPayment[[Execute payment processing]]
+    PaymentApproved{Payment approved?}
+    IssueReceipt[/Generate and print receipt/]
+    NotifyKitchen[Send order to kitchen]
+    KitchenDB[(Kitchen Queue Database)]
+    PrepareFood[Prepare ordered items]
+    OrderReady{Order ready?}
+    PickupCounter[Pickup counter]
+    CustomerCollects[Customer collects meal]
+    End([Visit completed])
+
+    Start -- Arrival --> Enter
+    Enter --> Browse
+    Browse --> ViewMenus
+    ViewMenus -- Select vendor --> DecideVendor
+    DecideVendor --> IsVendorSelected
+    IsVendorSelected -- No --> EmptyExit
+    IsVendorSelected -- Yes --> JoinQueue
+    JoinQueue --> CheckQueue
+    CheckQueue -- Long wait --> Browse
+    CheckQueue -- Acceptable --> WaitLine
+    WaitLine --> PlaceOrder
+    PlaceOrder --> OrderDB
+    PlaceOrder -- Order logged --> PaymentDecision
+    PaymentDecision -- Card or cash --> ProcessPayment
+    ProcessPayment --> PaymentApproved
+    PaymentApproved -- No --> PaymentDecision
+    PaymentApproved -- Yes --> IssueReceipt
+    IssueReceipt --> NotifyKitchen
+    NotifyKitchen --> KitchenDB
+    KitchenDB --> PrepareFood
+    PrepareFood --> OrderReady
+    OrderReady -- Not ready --> PrepareFood
+    OrderReady -- Ready --> PickupCounter
+    PickupCounter -- Serve meal --> CustomerCollects
+    CustomerCollects --> End

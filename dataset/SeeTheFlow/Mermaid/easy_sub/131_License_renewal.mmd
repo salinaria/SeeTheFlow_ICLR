@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start License Renewal])
+End([License Active])
+Void([ ])
+LicenseDB[(License Database)]
+
+Start --> CheckEligibility
+
+CheckEligibility{Is license eligible for renewal?}
+CheckEligibility -- No --> NotifyIneligible
+CheckEligibility -- Yes --> CreateApplication
+
+NotifyIneligible[/Send ineligibility notice/]
+NotifyIneligible --> End
+
+subgraph Application_Submission [Application Submission Phase]
+CreateApplication[Create renewal application]
+UploadDocs[/Upload required documents/]
+ValidateDocs{Are documents complete?}
+SaveDraft[[Save application draft]]
+SubmitApp[Submit renewal request]
+IncompleteNotice[/Request missing information/]
+end
+
+CreateApplication --> UploadDocs
+UploadDocs --> ValidateDocs
+ValidateDocs -- No --> IncompleteNotice
+IncompleteNotice --> SaveDraft
+SaveDraft --> UploadDocs
+ValidateDocs -- Yes --> SubmitApp
+SubmitApp --> RecordApplication
+
+RecordApplication[Record application in system]
+RecordApplication --> LicenseDB
+
+subgraph Review_and_Verification [Review and Verification Phase]
+AssignOfficer[Assign reviewing officer]
+ReviewDetails[Review application details]
+BackgroundCheck[[Run compliance verification]]
+ComplianceOK{Compliance verified?}
+RequestClarification[/Request clarification from applicant/]
+end
+
+RecordApplication --> AssignOfficer
+AssignOfficer --> ReviewDetails
+ReviewDetails --> BackgroundCheck
+BackgroundCheck --> ComplianceOK
+ComplianceOK -- No --> RequestClarification
+RequestClarification --> ReviewDetails
+ComplianceOK -- Yes --> FeeAssessment
+
+subgraph Payment_and_Issuance [Payment and Issuance Phase]
+FeeAssessment[Calculate renewal fees]
+SendInvoice[/Issue payment invoice/]
+PaymentReceived{Payment confirmed?}
+GenerateLicense[[Generate renewed license]]
+UpdateStatus[Update license status to active]
+SendConfirmation[/Send renewal confirmation/]
+end
+
+FeeAssessment --> SendInvoice
+SendInvoice --> PaymentReceived
+PaymentReceived -- No --> Void
+PaymentReceived -- Yes --> GenerateLicense
+GenerateLicense --> UpdateStatus
+UpdateStatus --> LicenseDB
+UpdateStatus --> SendConfirmation
+SendConfirmation --> End

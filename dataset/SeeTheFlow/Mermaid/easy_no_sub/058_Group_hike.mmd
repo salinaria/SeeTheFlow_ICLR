@@ -1,0 +1,57 @@
+flowchart TD
+A([Start Group Hike Planning])
+B[Define hike objectives and expected experience]
+C[/Collect participant registrations/]
+D[(Participant Database)]
+E[Assess trail options and difficulty levels]
+F{Is trail suitable for group fitness?}
+G[Select trail]
+H[Choose alternate trail]
+I[/Check weather forecast/]
+J{Weather acceptable?}
+K[Confirm hike date and time]
+L[Reschedule hike]
+M[[Conduct risk assessment]]
+N[Prepare safety and emergency plan]
+O[/Send gear checklist to participants/]
+P{All required permits secured?}
+Q[Obtain permits]
+R[(Permit Records)]
+S[Arrange transportation and meeting point]
+T[Brief participants on safety guidelines]
+U([ ])
+V[Execute group hike]
+W{Any incidents during hike?}
+X[Activate emergency response]
+Y[Complete hike and return safely]
+Z([End Group Hike])
+
+A --> B
+B --> C
+C -->|Store data| D
+D --> E
+E --> F
+F -- Yes --> G
+F -- No --> H
+H --> E
+G --> I
+I --> J
+J -- Yes --> K
+J -- No --> L
+L --> I
+K --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+Q -->|Update records| R
+R --> S
+P -- Yes --> S
+S --> T
+T --> U
+U --> V
+V --> W
+W -- Yes --> X
+W -- No --> Y
+X --> Y
+Y --> Z

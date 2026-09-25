@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Start])
+CalendarCheck[/CalendarCheck/]
+DateDecision{DateDecision}
+AltDate[AltDate]
+ConfirmDate[ConfirmDate]
+GuestList[(GuestList)]
+MenuArchive[(MenuArchive)]
+BudgetSheet[(BudgetSheet)]
+End([End])
+Transition([Transition])
+
+Start --> CalendarCheck
+CalendarCheck --> DateDecision
+DateDecision -- No --> AltDate
+AltDate --> CalendarCheck
+DateDecision -- Yes --> ConfirmDate
+ConfirmDate --> GuestList
+ConfirmDate --> Transition
+
+subgraph Planning Phase
+    InviteFamily[InviteFamily]
+    CollectRSVP[/CollectRSVP/]
+    AttendanceCheck{AttendanceCheck}
+    ReminderCall[ReminderCall]
+    FinalHeadcount[FinalHeadcount]
+    BudgetReview[BudgetReview]
+    BudgetDecision{BudgetDecision}
+    AdjustMenu[AdjustMenu]
+    SelectMenu[SelectMenu]
+    CheckRecipes[/CheckRecipes/]
+end
+
+Transition --> InviteFamily
+InviteFamily --> CollectRSVP
+CollectRSVP --> AttendanceCheck
+AttendanceCheck -- No --> ReminderCall
+ReminderCall --> CollectRSVP
+AttendanceCheck -- Yes --> FinalHeadcount
+FinalHeadcount --> BudgetReview
+BudgetReview --> BudgetDecision
+BudgetDecision -- No --> AdjustMenu
+AdjustMenu --> BudgetReview
+BudgetDecision -- Yes --> SelectMenu
+SelectMenu --> CheckRecipes
+CheckRecipes --> MenuArchive
+
+subgraph Preparation Phase
+    CreateShoppingList[CreateShoppingList]
+    InventoryCheck[/InventoryCheck/]
+    MissingItems{MissingItems}
+    GroceryTrip[[GroceryTrip]]
+    StoreGroceries[StoreGroceries]
+    PrepIngredients[PrepIngredients]
+    CookingProcess[[CookingProcess]]
+    SetTable[SetTable]
+end
+
+MenuArchive --> CreateShoppingList
+CreateShoppingList --> InventoryCheck
+InventoryCheck --> MissingItems
+MissingItems -- Yes --> GroceryTrip
+GroceryTrip --> StoreGroceries
+MissingItems -- No --> PrepIngredients
+StoreGroceries --> PrepIngredients
+PrepIngredients --> CookingProcess
+CookingProcess --> SetTable
+
+subgraph Dinner Event
+    GuestArrival([GuestArrival])
+    WelcomeGuests[WelcomeGuests]
+    ServeDrinks[ServeDrinks]
+    DinnerReady{DinnerReady}
+    ServeDinner[ServeDinner]
+    FamilyConversation[FamilyConversation]
+    DessertServe[DessertServe]
+    CleanupProcess[[CleanupProcess]]
+    LeftoversStore[LeftoversStore]
+end
+
+SetTable --> GuestArrival
+GuestArrival --> WelcomeGuests
+WelcomeGuests --> ServeDrinks
+ServeDrinks --> DinnerReady
+CookingProcess --> DinnerReady
+DinnerReady -- Yes --> ServeDinner
+DinnerReady -- Not yet --> CookingProcess
+ServeDinner --> FamilyConversation
+FamilyConversation --> DessertServe
+DessertServe --> CleanupProcess
+CleanupProcess --> LeftoversStore
+LeftoversStore --> BudgetSheet
+BudgetSheet --> End

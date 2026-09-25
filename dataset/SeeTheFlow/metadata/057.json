@@ -1,0 +1,72 @@
+{
+  "index": 57,
+  "context": "Speed dating event",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Event Planning Begins])\n    B[Define event concept and target audience]\n    C[/Collect participant registrations/]\n    D[(Participant Database)]\n    E{Is registration complete?}\n    F[Send confirmation emails]\n    G[[Arrange venue and logistics]]\n    H[/Generate matching schedule/]\n    I[(Match Records)]\n    J{Are participants balanced by preference?}\n    K[Adjust pairings manually]\n    L([ ])\n    M[Host welcome briefing]\n    N[Conduct timed dating rounds]\n    O{Mutual interest expressed?}\n    P[/Collect match cards/]\n    Q[(Final Matches)]\n    R[Notify matched participants]\n    S([Event Closed])\n\n    A --> B\n    B --> C\n    C -- Store data --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> C\n    F --> G\n    G --> H\n    H -- Save schedule --> I\n    I --> J\n    J -- No --> K\n    J -- Yes --> L\n    K --> H\n    L --> M\n    M --> N\n    N --> O\n    O -- Yes --> P\n    O -- No --> N\n    P -- Record results --> Q\n    Q --> R\n    R --> S",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Event Begins])\nEnd([Event Concludes])\nBuffer([ ])\nMatchesDB[(Matches Database)]\nFeedbackDB[(Feedback Records)]\n\nStart --> Buffer\nBuffer --> RegOpen\n\nsubgraph Registration Phase\n    RegOpen[Open participant check-in desk]\n    CollectInfo[/Collect participant details and preferences/]\n    VerifyID{Valid ID provided?}\n    IssueBadge[Print badge and assign ID number]\n    RejectEntry[Politely deny entry]\n    UpdateDB[[Store participant profile]]\nend\n\nRegOpen --> CollectInfo\nCollectInfo --> VerifyID\nVerifyID -- Yes --> IssueBadge\nVerifyID -- No --> RejectEntry\nIssueBadge --> UpdateDB\nUpdateDB -- Saved --> MatchesDB\n\nsubgraph Event Preparation\n    ArrangeSeating[Arrange tables and rotation numbers]\n    BriefParticipants[Explain rules and rotation process]\n    AssignTables[[Generate initial seating plan]]\nend\n\nMatchesDB --> AssignTables\nAssignTables --> ArrangeSeating\nArrangeSeating --> BriefParticipants\n\nsubgraph Speed Dating Rounds\n    StartRounds[Begin timed conversations]\n    Timer{Time expired?}\n    RotateParticipants[Rotate to next table]\n    RecordInterest[/Mark interest on scorecard/]\n    ContinueRounds{More rounds scheduled?}\nend\n\nBriefParticipants --> StartRounds\nStartRounds --> Timer\nTimer -- Yes --> RecordInterest\nTimer -- No --> StartRounds\nRecordInterest --> RotateParticipants\nRotateParticipants --> ContinueRounds\nContinueRounds -- Yes --> StartRounds\nContinueRounds -- No --> CollectCards\n\nCollectCards[Collect all scorecards]\nProcessMatches[[Run mutual match algorithm]]\nNotifyMatches[/Send match results via email/]\nCollectFeedback[/Gather participant feedback forms/]\n\nContinueRounds -->|All rounds done| CollectCards\nCollectCards --> ProcessMatches\nProcessMatches -- Matches found --> MatchesDB\nProcessMatches --> NotifyMatches\nNotifyMatches --> CollectFeedback\nCollectFeedback --> FeedbackDB\nFeedbackDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Event Planning Begins])\nB[Define event goals and target audience]\nC[/Collect participant registrations/]\nD[(Participant Database)]\nE[Verify registration details]\nF{Is registration complete?}\nG[Request missing information]\nH[Confirm attendance via email]\nI([ ])\nJ[Design matching criteria]\nK[[Configure matching algorithm]] \nL[Generate participant pairings]\nM[(Matching Records)]\nN[Prepare venue layout and seating plan]\nO[Set up check-in desk]\nP[/Check in participants on arrival/]\nQ{Is participant on list?}\nR[Resolve registration issues]\nS[Provide name tag and schedule]\nT([ ])\nU[Host opening briefing and explain rules]\nV[Start timed dating rounds]\nW{Is round time over?}\nX[Signal rotation]\nY[Move participants to next table]\nZ[(Match Feedback Database)]\nAA[/Collect mutual interest selections/]\nAB[[Process mutual matches]]\nAC{Are there mutual matches?}\nAD[Notify matched participants]\nAE[Send follow-up thank you email]\nAF([Event Concludes])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nG --> C\nF -- Yes --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- No --> R\nR --> O\nQ -- Yes --> S\nS --> T\nT --> U\nU --> V\nV --> W\nW -- Yes --> X\nX --> Y\nY -- Next Round --> V\nW -- No --> AA\nAA --> Z\nZ --> AB\nAB --> AC\nAC -- Yes --> AD\nAC -- No --> AE\nAD --> AE\nAE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Speed Dating Event Initiated])\nEnd([Event Closed])\nTransition([ ])\n\nGlobalDB[(Participant Database)]\nMatchDB[(Match Results Database)]\n\nStart --> Transition\nTransition --> PromoLaunch[Launch event promotion campaign]\nPromoLaunch --> RegOpen[/Open online registration form/]\nRegOpen --> GlobalDB\n\nsubgraph Registration and Preparation\n    A1[Collect participant applications]\n    A2{Profile complete?}\n    A3[/Request missing information/]\n    A4[Approve participant]\n    A5[Send confirmation email with event details]\n    A6[(Store participant profiles)]\n    A7[[Verify payment transaction]]\n    A8{Payment successful?}\n    A9[/Notify payment failure/]\nend\n\nGlobalDB --> A1\nA1 --> A2\nA2 -- No --> A3\nA3 --> A1\nA2 -- Yes --> A7\nA7 --> A8\nA8 -- No --> A9\nA9 --> A7\nA8 -- Yes --> A4\nA4 --> A5\nA5 --> A6\nA6 --> PreEventBrief[Send pre-event briefing guide]\n\nsubgraph Event Setup\n    B1[Prepare venue layout and seating plan]\n    B2[Assign participant ID badges]\n    B3[/Check-in participants at reception/]\n    B4{All participants arrived?}\n    B5[Adjust seating rotations dynamically]\n    B6[[Explain event rules and timing]]\nend\n\nPreEventBrief --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB5 --> B4\nB4 -- Yes --> B6\nB6 --> SessionStart([Dating Rounds Begin])\n\nsubgraph Speed Dating Rounds\n    C1[Start timed conversation round]\n    C2[/Ring bell after time expires/]\n    C3[Rotate participants to next seat]\n    C4{More rounds scheduled?}\n    C5[Collect match interest selections]\n    C6[(Temporary Match Storage)]\nend\n\nSessionStart --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C1\nC4 -- No --> C5\nC5 --> C6\nC6 --> MatchProcess[[Run mutual match algorithm]]\n\nMatchProcess --> MatchDB\nMatchDB --> Notify[/Send match result notifications/]\nNotify --> Feedback{Collect post-event feedback?}\nFeedback -- Yes --> Survey[/Distribute feedback survey/]\nSurvey --> Analyze[Analyze satisfaction metrics]\nFeedback -- No --> CloseEvent[Finalize event report]\nAnalyze --> CloseEvent\nCloseEvent --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 40,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Event Concept Approved])\nB[Define target audience and age range]\nC[Select event format and rotation style]\nD[/Estimate budget and ticket price/]\nE[(Budget Database)]\nF{Budget approved?}\nG[Adjust scope and costs]\nH([ ])\nI[Secure venue and date]\nJ[/Sign venue contract/]\nK[(Venue Records)]\nL{Venue confirmed?}\nM[Search alternative venue]\nN[Recruit participants]\nO[/Open online registration form/]\nP[(Participant Database)]\nQ{Minimum registrations reached?}\nR[Launch marketing campaign]\nS[[Run social media ads]]\nT[Send reminder emails]\nU{Capacity reached?}\nV[Close registrations]\nW[Create seating and rotation plan]\nX[[Generate match cards]]\nY[Prepare name badges]\nZ[Arrange check-in desk]\nAA([Event Day Begins])\nAB[/Check in participants/]\nAC{Participant verified?}\nAD[Resolve registration issue]\nAE[Provide welcome briefing]\nAF[Start first dating round]\nAG[Manage timed rotations]\nAH{All rounds completed?}\nAI[Facilitate short break]\nAJ[Collect match selections]\nAK[(Match Results Database)]\nAL[[Process mutual matches]]\nAM{Matches found?}\nAN[Send match notifications]\nAO[Send thank you message]\nAP[Gather feedback survey]\nAQ[/Collect feedback responses/]\nAR[(Feedback Database)]\nAS[Analyze event performance]\nAT{Improvements required?}\nAU[Update process documentation]\nAV([Event Closed])\n\nA --> B\nB --> C\nC --> D\nD -- Store --> E\nE --> F\nF -- No --> G\nG --> D\nF -- Yes --> H\nH --> I\nI --> J\nJ -- Record --> K\nK --> L\nL -- No --> M\nM --> I\nL -- Yes --> N\nN --> O\nO -- Save data --> P\nP --> Q\nQ -- No --> R\nR --> S\nS --> T\nT --> Q\nQ -- Yes --> U\nU -- No --> R\nU -- Yes --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC -- No --> AD\nAD --> AB\nAC -- Yes --> AE\nAE --> AF\nAF --> AG\nAG --> AH\nAH -- No --> AI\nAI --> AG\nAH -- Yes --> AJ\nAJ -- Store --> AK\nAK --> AL\nAL --> AM\nAM -- Yes --> AN\nAM -- No --> AO\nAN --> AP\nAO --> AP\nAP --> AQ\nAQ -- Save --> AR\nAR --> AS\nAS --> AT\nAT -- Yes --> AU\nAT -- No --> AV\nAU --> AV",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 55,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Event Concept Initiated])\nEnd([Event Closed])\n\nDB[(Participant Database)]\nMatchDB[(Match Results Database)]\n\nTrigger[/Event Date Announced/]\nFeedbackForm[/Collect Feedback Forms/]\n\nStart --> Trigger\nTrigger --> DB\n\nsubgraph PreEvent_Planning [Pre-Event Planning]\nA1[Define target audience and age range]\nA2[Select venue and confirm capacity]\nA3[Set ticket price and packages]\nA4[Launch registration page]\nA5[/Receive participant applications/]\nA6{Is application complete?}\nA7[Request missing information]\nA8[Approve registration]\nA9[Send confirmation email with event details]\nA10[[Process Payment]]\nA11{Payment successful?}\nA12[Send payment failure notification]\nA13[Add participant to confirmed list]\nA14[(Confirmed Participants List)]\nA15[Prepare name badges and ID numbers]\nend\n\nTrigger --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 --> A6\nA6 -- No --> A7\nA7 --> A5\nA6 -- Yes --> A10\nA10 --> A11\nA11 -- No --> A12\nA12 --> A10\nA11 -- Yes --> A8\nA8 --> A9\nA9 --> A13\nA13 --> A14\nA14 --> A15\nA13 --> DB\n\nsubgraph Event_Setup_and_CheckIn [Event Setup and Check-In]\nB1[Arrange tables and seating numbers]\nB2[Prepare rotation schedule]\nB3[Brief hosts and facilitators]\nB4([ ])\nB5[/Participant arrival and check-in/]\nB6{Is participant on confirmed list?}\nB7[Resolve registration issue at desk]\nB8[Issue badge and scorecard]\nB9[Direct participant to starting table]\nend\n\nA15 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB6 -- No --> B7\nB7 --> B6\nB6 -- Yes --> B8\nB8 --> B9\n\nsubgraph Speed_Dating_Sessions [Speed Dating Sessions]\nC1([ ])\nC2[Host explains rules and timing]\nC3[Start first round timer]\nC4{Time expired?}\nC5[Participants converse]\nC6[Mark interest on scorecard]\nC7[Rotate to next table]\nC8{More rounds remaining?}\nC9[Announce final round completion]\nC10[/Collect completed scorecards/]\nC11[[Compile Mutual Matches]]\nC12{Are there mutual matches?}\nC13[Prepare match notification emails]\nC14[Send polite no-match message]\nend\n\nB9 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C5\nC5 --> C4\nC4 -- No --> C5\nC4 -- Yes --> C6\nC6 --> C7\nC7 --> C8\nC8 -- Yes --> C3\nC8 -- No --> C9\nC9 --> C10\nC10 --> C11\nC11 --> C12\nC12 -- Yes --> C13\nC12 -- No --> C14\n\nC13 --> MatchDB\nC14 --> MatchDB\n\nMatchDB --> FeedbackForm\nFeedbackForm --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 50,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

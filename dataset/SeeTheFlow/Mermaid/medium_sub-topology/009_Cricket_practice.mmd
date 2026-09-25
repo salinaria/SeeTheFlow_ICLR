@@ -1,0 +1,95 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+PlayerDB[(PlayerDB)]
+PerformanceDB[(PerformanceDB)]
+WeatherAPI[/WeatherAPI/]
+
+Start --> TriggerSession
+TriggerSession[TriggerSession]
+TriggerSession --> WeatherCheck
+WeatherCheck{WeatherCheck}
+WeatherCheck -- No --> Reschedule
+WeatherCheck -- Yes --> Transition1
+Reschedule[Reschedule]
+Reschedule --> End
+Transition1 --> Arrival
+
+subgraph Preparation Phase
+Arrival[Arrival]
+Attendance[/Attendance/]
+GearCheck[GearCheck]
+WarmupBrief[WarmupBrief]
+Stretching[Stretching]
+HydrationCheck[/HydrationCheck/]
+FitnessDrill[[FitnessDrill]]
+InjuryCheck{InjuryCheck}
+PhysioSupport[[PhysioSupport]]
+ClearToTrain[ClearToTrain]
+
+Arrival --> Attendance
+Attendance --> GearCheck
+GearCheck --> WarmupBrief
+WarmupBrief --> Stretching
+Stretching --> HydrationCheck
+HydrationCheck --> FitnessDrill
+FitnessDrill --> InjuryCheck
+InjuryCheck -- Yes --> PhysioSupport
+InjuryCheck -- No --> ClearToTrain
+PhysioSupport --> ClearToTrain
+end
+
+ClearToTrain --> Transition2
+
+subgraph Skill Development Drills
+BattingDrill[BattingDrill]
+BowlingDrill[BowlingDrill]
+FieldingDrill[FieldingDrill]
+WicketkeepingDrill[WicketkeepingDrill]
+TechniqueReview[[TechniqueReview]]
+AdjustTechnique[AdjustTechnique]
+DrillIntensity{DrillIntensity}
+AdvancedDrill[AdvancedDrill]
+
+Transition2 --> BattingDrill
+BattingDrill --> BowlingDrill
+BowlingDrill --> FieldingDrill
+FieldingDrill --> WicketkeepingDrill
+WicketkeepingDrill --> TechniqueReview
+TechniqueReview --> AdjustTechnique
+AdjustTechnique --> DrillIntensity
+DrillIntensity -- Yes --> AdvancedDrill
+DrillIntensity -- No --> AdvancedDrill
+end
+
+AdvancedDrill --> SimulationDecision
+
+subgraph Match Simulation and Review
+SimulationDecision{SimulationDecision}
+PracticeMatch[PracticeMatch]
+AssignRoles[/AssignRoles/]
+ScoreTracking[/ScoreTracking/]
+StrategyMeet[StrategyMeet]
+CoolDown[CoolDown]
+FeedbackSession[FeedbackSession]
+LogMetrics[LogMetrics]
+
+SimulationDecision -- Yes --> AssignRoles
+AssignRoles --> PracticeMatch
+PracticeMatch --> ScoreTracking
+ScoreTracking --> StrategyMeet
+SimulationDecision -- No --> StrategyMeet
+StrategyMeet --> CoolDown
+CoolDown --> FeedbackSession
+FeedbackSession --> LogMetrics
+end
+
+LogMetrics --> PerformanceDB
+Attendance --> PlayerDB
+ScoreTracking --> PerformanceDB
+WeatherCheck -- API Call --> WeatherAPI
+LogMetrics -- Store Results --> PlayerDB
+PerformanceDB --> End

@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+KnowledgeBase[(KnowledgeBase)]
+VendorSupport[[VendorSupport]]
+
+Start --> IntakeForm
+Start --> KnowledgeBase
+
+IntakeForm[/IntakeForm/]
+IssueLogged[IssueLogged]
+InitialCheck{InitialCheck}
+
+IntakeForm --> IssueLogged
+IssueLogged --> InitialCheck
+
+subgraph Basic Inspection Phase
+PowerCable[PowerCable]
+PlugTest[PlugTest]
+PowerLight{PowerLight}
+TurnOn[TurnOn]
+RestartPrinter[RestartPrinter]
+BasicResolved{BasicResolved}
+end
+
+InitialCheck -- No --> PowerCable
+InitialCheck -- Yes --> RestartPrinter
+PowerCable --> PlugTest
+PlugTest --> PowerLight
+PowerLight -- No --> VendorSupport
+PowerLight -- Yes --> TurnOn
+TurnOn --> RestartPrinter
+RestartPrinter --> BasicResolved
+BasicResolved -- Yes --> End
+BasicResolved -- No --> ConnectionCheck
+
+subgraph Connectivity and Software Diagnostics
+ConnectionCheck{ConnectionCheck}
+CheckUSB[CheckUSB]
+CheckNetwork[CheckNetwork]
+ReinstallDriver[[ReinstallDriver]]
+DriverUpdated{DriverUpdated}
+PrintTestPage[/PrintTestPage/]
+TestSuccess{TestSuccess}
+end
+
+ConnectionCheck -- USB --> CheckUSB
+ConnectionCheck -- Network --> CheckNetwork
+CheckUSB --> ReinstallDriver
+CheckNetwork --> ReinstallDriver
+ReinstallDriver --> DriverUpdated
+DriverUpdated -- No --> VendorSupport
+DriverUpdated -- Yes --> PrintTestPage
+PrintTestPage --> TestSuccess
+TestSuccess -- Yes --> End
+TestSuccess -- No --> HardwareDiag
+
+subgraph Hardware Troubleshooting
+HardwareDiag{HardwareDiag}
+ClearJam[ClearJam]
+CheckToner[CheckToner]
+ReplaceCartridge[ReplaceCartridge]
+CloseCovers[CloseCovers]
+CalibratePrinter[[CalibratePrinter]]
+HardwareResolved{HardwareResolved}
+end
+
+TestSuccess -- No print --> HardwareDiag
+HardwareDiag -- Paper jam --> ClearJam
+HardwareDiag -- Low ink --> CheckToner
+CheckToner -- Empty --> ReplaceCartridge
+CheckToner -- Sufficient --> CloseCovers
+ClearJam --> CloseCovers
+ReplaceCartridge --> CloseCovers
+CloseCovers --> CalibratePrinter
+CalibratePrinter --> HardwareResolved
+HardwareResolved -- Yes --> End
+HardwareResolved -- No --> VendorSupport
+
+VendorSupport --> KnowledgeBase
+VendorSupport -- Escalated --> Abort
+KnowledgeBase --> ReinstallDriver

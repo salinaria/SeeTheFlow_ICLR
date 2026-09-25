@@ -1,0 +1,52 @@
+flowchart TD
+    A([Start 3D Printing Process])
+    B[Prepare the 3D model in CAD software]
+    C[/Import or create STL file/]
+    D{Is the model manifold and error free?}
+    E[[Repair mesh in slicer or CAD tool]]
+    F[Slice model into layers]
+    G[/Select printer profile and material/]
+    H{Are print settings optimized?}
+    I[Adjust temperature, speed, and infill]
+    J[(Material and profile database)]
+    K[Preheat printer and build plate]
+    L{Is the build plate leveled?}
+    M[Level the build plate]
+    N[Load filament into extruder]
+    O([ ])
+    P[Start the print job]
+    Q{Is print adhering properly?}
+    R[Monitor print progress]
+    S[[Pause or adjust during print]]
+    T{Did the print complete successfully?}
+    U[Remove printed object]
+    V[Post process the part]
+    W([End Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    D -- Yes --> F
+    F --> G
+    G --> H
+    H -- No --> I
+    I --> H
+    H -- Yes --> J
+    J --> K
+    K --> L
+    L -- No --> M
+    M --> L
+    L -- Yes --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- No --> S
+    S --> R
+    Q -- Yes --> R
+    R --> T
+    T -- No --> S
+    T -- Yes --> U
+    U --> V
+    V --> W

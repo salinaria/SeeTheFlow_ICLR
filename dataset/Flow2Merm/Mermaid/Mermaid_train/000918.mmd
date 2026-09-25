@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Presence of a tick on a dog"/]
+    B --> C{"Is the tick large enough to grip?"}
+    C -->|Yes| D["Rub the tick in a circular motion"]
+    C -->|No| I{"Wait another day before attempting removal?"}
+    I -->|Yes| J[/"Store information to try again"/] --> K(["End"])
+    I -->|No| L["Use tweezers to remove tick (for humans)"]
+    D --> E{"Has the tick been removed within a minute?"}
+    E -->|Yes| F[/"Tick detaches on its own"/] --> G["Wrap the tick in tape to kill it"]
+    E -->|No| D
+    G --> H{"Is the tick removal from a human?"}
+    H -->|Yes| M["Place the tick in a jar of rubbing alcohol"] --> N[/"Tick ready for testing"/] --> K
+    H -->|No| K
+    L --> M

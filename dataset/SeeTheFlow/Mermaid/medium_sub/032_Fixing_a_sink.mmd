@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start Sink Repair])
+Trigger[/User reports sink problem/]
+Log[(Maintenance Log Database)]
+EmptyA([ ])
+End([Sink Fully Functional])
+Abort([Repair Aborted])
+
+Start --> Trigger
+Trigger -- Record issue --> Log
+Log --> EmptyA
+EmptyA --> Inspect
+
+subgraph Diagnosis Phase
+Inspect[Inspect sink and surrounding area]
+IdentifyLeak{Is there visible leakage?}
+CheckDrain{Is water draining slowly?}
+CheckPressure{Is water pressure low?}
+NoteFindings[/Document observed symptoms/]
+EndDiag([ ])
+Inspect --> IdentifyLeak
+IdentifyLeak -- Yes --> NoteFindings
+IdentifyLeak -- No --> CheckDrain
+CheckDrain -- Yes --> NoteFindings
+CheckDrain -- No --> CheckPressure
+CheckPressure -- Yes --> NoteFindings
+CheckPressure -- No --> NoteFindings
+NoteFindings --> EndDiag
+end
+
+EmptyA --> Inspect
+EndDiag --> ShutOff
+
+subgraph Preparation Phase
+ShutOff[Turn off water supply valves]
+VerifyOff{Is water fully shut off?}
+DrainLines[Drain remaining water from pipes]
+GatherTools[/Collect wrench, plumber tape, bucket/]
+ProtectArea[Place bucket and towels under sink]
+Ready([ ])
+ShutOff --> VerifyOff
+VerifyOff -- No --> ShutOff
+VerifyOff -- Yes --> DrainLines
+DrainLines --> GatherTools
+GatherTools --> ProtectArea
+ProtectArea --> Ready
+end
+
+Ready --> RepairType
+
+subgraph Repair Phase
+RepairType{Determine primary fault}
+TightenConn[Tighten loose connections]
+ReplaceWasher[[Replace worn washer]]
+ClearClog[[Clear drain clog]]
+ReplaceFaucet[[Install new faucet unit]]
+TestFlow[Turn water supply back on]
+CheckResult{Is issue resolved?}
+Escalate[/Recommend professional plumber/]
+RepairType -- Loose fitting --> TightenConn
+RepairType -- Worn washer --> ReplaceWasher
+RepairType -- Clogged drain --> ClearClog
+RepairType -- Damaged faucet --> ReplaceFaucet
+TightenConn --> TestFlow
+ReplaceWasher --> TestFlow
+ClearClog --> TestFlow
+ReplaceFaucet --> TestFlow
+TestFlow --> CheckResult
+CheckResult -- Yes --> Success
+CheckResult -- No --> Escalate
+Escalate --> Abort
+end
+
+Success[Confirm sink operates without leaks]
+Success --> Log
+Success --> End

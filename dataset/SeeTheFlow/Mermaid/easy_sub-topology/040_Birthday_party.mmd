@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+BudgetDB[(BudgetDB)]
+End([End])
+Void([Void])
+
+Start --> Trigger
+Trigger -->|e| BudgetDB
+BudgetDB -->|e| PlanTheme
+BudgetDB -->|e| AdjustBudget
+AdjustBudget --> BudgetDB
+
+subgraph Planning Phase
+PlanTheme[PlanTheme]
+GuestList[GuestList]
+SelectVenue[SelectVenue]
+BookVenue[[BookVenue]]
+SetDate{SetDate}
+SendInvites[/SendInvites/]
+TrackRSVP[(TrackRSVP)]
+AdjustBudget[AdjustBudget]
+PlanTheme --> GuestList
+GuestList --> SelectVenue
+SelectVenue --> SetDate
+SetDate -- Yes --> BookVenue
+SetDate -- No --> SelectVenue
+BookVenue --> SendInvites
+SendInvites --> TrackRSVP
+end
+
+TrackRSVP -->|e| ConfirmCount{ConfirmCount}
+
+subgraph Preparation Phase
+OrderCake[OrderCake]
+ArrangeCatering[[ArrangeCatering]]
+PlanGames[PlanGames]
+BuyDecor[BuyDecor]
+SetupVenue[SetupVenue]
+ConfirmCount -- Yes --> OrderCake
+ConfirmCount -- No --> SendInvites
+OrderCake --> ArrangeCatering
+ArrangeCatering --> PlanGames
+PlanGames --> BuyDecor
+BuyDecor --> SetupVenue
+end
+
+SetupVenue --> Void
+Void --> WelcomeGuests
+
+subgraph Event Execution
+WelcomeGuests[WelcomeGuests]
+RunActivities[RunActivities]
+ServeFood[ServeFood]
+CakeMoment[CakeMoment]
+CaptureMemories[/CaptureMemories/]
+ThankGuests[ThankGuests]
+WelcomeGuests --> RunActivities
+RunActivities --> ServeFood
+ServeFood --> CakeMoment
+CakeMoment --> CaptureMemories
+CaptureMemories --> ThankGuests
+end
+
+ThankGuests -->|e| End

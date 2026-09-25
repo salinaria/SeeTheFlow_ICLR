@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+Backlog[(Backlog)]
+Repo[(Repo)]
+CIServer[(CIServer)]
+Artifacts[(Artifacts)]
+
+Start --> Backlog
+Backlog -->|e| PlanKickoff
+
+subgraph Planning Phase
+    PlanKickoff[PlanKickoff]
+    GatherReq[/GatherReq/]
+    StakeholderReview{StakeholderReview}
+    DefineScope[DefineScope]
+    CreateTasks[CreateTasks]
+    EstimateEffort[EstimateEffort]
+    RiskAssess[RiskAssess]
+end
+
+PlanKickoff --> GatherReq
+GatherReq --> StakeholderReview
+StakeholderReview -- Yes --> DefineScope
+StakeholderReview -- No --> GatherReq
+DefineScope --> CreateTasks
+CreateTasks --> EstimateEffort
+EstimateEffort --> RiskAssess
+RiskAssess -->|e| DevReady
+RiskAssess -->|e| DefineScope
+
+DevReady[DevReady]
+
+subgraph Development Phase
+    SetupEnv[SetupEnv]
+    DesignArch[DesignArch]
+    SelectStack{SelectStack}
+    ImplementFeature[ImplementFeature]
+    RefactorCode[RefactorCode]
+    WriteTests[WriteTests]
+    LocalRun[/LocalRun/]
+    CommitCode[CommitCode]
+end
+
+DevReady --> SetupEnv
+SetupEnv --> DesignArch
+DesignArch --> SelectStack
+SelectStack -- Yes --> ImplementFeature
+SelectStack -- No --> DesignArch
+ImplementFeature --> RefactorCode
+RefactorCode --> WriteTests
+WriteTests --> LocalRun
+LocalRun -->|e| CommitCode
+LocalRun -->|e| ImplementFeature
+CommitCode --> Repo
+
+subgraph Quality and Review
+    OpenPR[OpenPR]
+    CodeReview[[CodeReview]]
+    ReviewDecision{ReviewDecision}
+    UpdateCode[UpdateCode]
+    MergeCode[MergeCode]
+    RunCI[/RunCI/]
+    CIDecision{CIDecision}
+end
+
+Repo --> OpenPR
+OpenPR --> CodeReview
+CodeReview --> ReviewDecision
+ReviewDecision -- Yes --> UpdateCode
+ReviewDecision -- No --> MergeCode
+UpdateCode --> CommitCode
+MergeCode --> RunCI
+RunCI --> CIServer
+CIServer --> CIDecision
+CIDecision -- Pass --> PackageBuild
+CIDecision -- Fail --> UpdateCode
+
+PackageBuild[PackageBuild]
+
+subgraph Deployment Phase
+    DeployStage[DeployStage]
+    StageTest[/StageTest/]
+    StageDecision{StageDecision}
+    DeployProd[DeployProd]
+    MonitorApp[/MonitorApp/]
+end
+
+PackageBuild --> Artifacts
+Artifacts --> DeployStage
+DeployStage --> StageTest
+StageTest --> StageDecision
+StageDecision -- Yes --> DeployProd
+StageDecision -- No --> UpdateCode
+DeployProd --> MonitorApp
+MonitorApp -->|e| End
+MonitorApp -->|e| UpdateCode
+End --> Empty

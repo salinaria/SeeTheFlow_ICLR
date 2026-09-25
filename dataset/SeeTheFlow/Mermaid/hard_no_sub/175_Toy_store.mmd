@@ -1,0 +1,96 @@
+flowchart TD
+    A([Customer Enters Store])
+    B([ ])
+    C[Welcome customer and offer assistance]
+    D{Customer needs help?}
+    E[Provide guided assistance]
+    F[Browse aisles independently]
+    G[/Display promotional offers/]
+    H{Interested in promotion?}
+    I[Explain promotion details clearly]
+    J[Continue browsing]
+    K[Select toys]
+    L[/Scan product barcode/]
+    M{Item in stock?}
+    N[Retrieve item from shelf]
+    O[Check backroom inventory]
+    P[(Inventory Database)]
+    Q{Stock available in system?}
+    R[Update stock levels]
+    S[Inform customer about shortage]
+    T{Customer wants alternative?}
+    U[Suggest similar products]
+    V[Add item to cart]
+    W[[Apply discount rules]]
+    X{Loyalty member?}
+    Y[/Capture loyalty ID/]
+    Z[(Customer Database)]
+    AA[Calculate loyalty points]
+    AB[Proceed to checkout]
+    AC[/Process payment/]
+    AD{Payment approved?}
+    AE[Print receipt]
+    AF[/Send digital receipt/]
+    AG[Package items securely]
+    AH[Thank customer sincerely]
+    AI([Customer Leaves Store])
+    AJ([ ])
+    AK[Handle payment failure]
+    AL[Request alternate payment method]
+    AM{Gift wrap requested?}
+    AN[Wrap items neatly]
+    AO[Update sales records]
+    AP[(Sales Database)]
+    AQ[[Generate daily sales report]]
+    AR[Notify inventory team]
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> G
+    F --> G
+    G --> H
+    H -- Yes --> I
+    H -- No --> J
+    I --> K
+    J --> K
+    K --> L
+    L --> M
+    M -- Yes --> N
+    M -- No --> O
+    O --> P
+    P --> Q
+    Q -- Available --> R
+    Q -- Not Available --> S
+    R --> N
+    S --> T
+    T -- Yes --> U
+    T -- No --> AJ
+    U --> V
+    N --> V
+    V --> W
+    W --> X
+    X -- Yes --> Y
+    X -- No --> AB
+    Y --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD -- Approved --> AM
+    AD -- Declined --> AK
+    AK --> AL
+    AL --> AC
+    AM -- Yes --> AN
+    AM -- No --> AE
+    AN --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AO
+    AO --> AP
+    AP --> AQ
+    AQ --> AR
+    AR --> AH
+    AH --> AI

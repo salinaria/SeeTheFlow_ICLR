@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+End([End])
+Archive[(Archive)]
+Transition([Transition])
+
+Start --> Trigger
+Trigger -- Approved study --> Plan
+Trigger -- Rejected --> End
+
+subgraph Planning Phase
+    Plan[Plan]
+    Review[/Review/]
+    Design[Design]
+    Risk{Risk}
+    Mitigate[Mitigate]
+    Approve{Approve}
+end
+
+Plan --> Review
+Review --> Design
+Design --> Risk
+Risk -- Yes --> Mitigate
+Risk -- No --> Approve
+Mitigate --> Approve
+Approve -- No --> Plan
+Approve -- Yes --> Transition
+
+subgraph Preparation Phase
+    Materials[Materials]
+    Calibrate[[Calibrate]]
+    Setup[Setup]
+    Sample[/Sample/]
+end
+
+Transition --> Materials
+Materials --> Calibrate
+Calibrate -- Completed --> Setup
+Setup --> Sample
+
+subgraph Execution Phase
+    Conduct[Conduct]
+    Observe[/Observe/]
+    Issue{Issue}
+    Troubleshoot[[Troubleshoot]]
+    Repeat{Repeat}
+end
+
+Sample --> Conduct
+Conduct --> Observe
+Observe --> Issue
+Issue -- Yes --> Troubleshoot
+Troubleshoot --> Conduct
+Issue -- No --> Repeat
+Repeat -- Yes --> Conduct
+Repeat -- No --> Analyze
+
+subgraph Analysis and Reporting
+    Analyze[Analyze]
+    Validate{Validate}
+    Document[Document]
+    PeerReview[[PeerReview]]
+end
+
+Analyze --> Validate
+Validate -- No --> Conduct
+Validate -- Yes --> Document
+Document --> PeerReview
+PeerReview -- Approved --> Archive
+PeerReview -- Revisions required --> Document
+
+Archive --> End
+End --> ([ ])

@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([User initiates video call])
+End([Call session closed])
+Empty([ ])
+
+UserDB[(User Database)]
+SessionDB[(Session Store)]
+MediaServer[(Media Server Cluster)]
+
+Start --> AuthCheck
+Start -- Request sent --> SessionInit
+
+subgraph Authentication and Setup
+AuthCheck[Validate user credentials and permissions]
+CredsIO[/User login details/]
+AuthDecision{Are credentials valid?}
+ProfileLoad[Load user profile and preferences]
+AuthFail[Display authentication error]
+
+CredsIO --> AuthCheck
+AuthCheck --> AuthDecision
+AuthDecision -- Yes --> ProfileLoad
+AuthDecision -- No --> AuthFail
+AuthFail --> End
+end
+
+subgraph Session Establishment
+SessionInit[Create call session]
+GenerateToken[[Generate secure session token]]
+StoreSession[Persist session metadata]
+InviteParticipants[Send call invitations]
+SessionReady{Are participants available?}
+
+ProfileLoad --> SessionInit
+SessionInit --> GenerateToken
+GenerateToken --> StoreSession
+StoreSession --> SessionDB
+StoreSession --> InviteParticipants
+InviteParticipants --> SessionReady
+end
+
+subgraph Media Negotiation and Streaming
+DeviceCheck[Check camera and microphone access]
+PermissionDecision{Permissions granted?}
+InitMedia[[Initialize media pipeline]]
+ExchangeSDP[Exchange SDP and ICE candidates]
+ConnectPeers[Establish peer or server connection]
+StreamMedia[Transmit audio and video streams]
+QualityMonitor[Monitor bandwidth and latency]
+AdjustQuality[Adapt bitrate and resolution dynamically]
+
+SessionReady -- Yes --> DeviceCheck
+SessionReady -- No --> End
+DeviceCheck --> PermissionDecision
+PermissionDecision -- Yes --> InitMedia
+PermissionDecision -- No --> End
+InitMedia --> ExchangeSDP
+ExchangeSDP --> ConnectPeers
+ConnectPeers --> MediaServer
+ConnectPeers --> StreamMedia
+StreamMedia --> QualityMonitor
+QualityMonitor -- Degradation detected --> AdjustQuality
+AdjustQuality --> StreamMedia
+end
+
+StreamMedia -- User ends call --> TerminateSession
+QualityMonitor -- Critical failure --> TerminateSession
+
+TerminateSession[Terminate media connections]
+Cleanup[Release devices and network resources]
+SaveLogs[Store call logs and metrics]
+
+TerminateSession --> Cleanup
+Cleanup --> SaveLogs
+SaveLogs --> UserDB
+SaveLogs --> End
+End --> Empty

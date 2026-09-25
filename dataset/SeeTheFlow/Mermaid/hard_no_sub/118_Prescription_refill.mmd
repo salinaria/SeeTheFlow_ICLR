@@ -1,0 +1,87 @@
+flowchart TD
+A([Start Refill Request])
+B[/Patient submits refill request via portal or phone/]
+C[Capture patient identifiers]
+D[Verify patient identity]
+E{Identity verified?}
+F[Request additional identification details]
+G([ ])
+H[Locate patient profile]
+I[(Patient Database)]
+J{Active prescription on file?}
+K[Notify patient no active prescription exists]
+L([End Process])
+M[Check remaining refills]
+N{Refills remaining?}
+O[Create refill task]
+P[Route request to prescribing provider]
+Q[[Clinical Review Procedure]]
+R[Review patient medication history]
+S[(Medication History DB)]
+T{Clinical issues identified?}
+U[Flag potential interaction or allergy]
+V{Provider approval granted?}
+W[Document denial reason]
+X[/Notify patient of denial/]
+Y[Generate refill authorization]
+Z[(Prescription Records DB)]
+AA[Transmit refill to pharmacy system]
+AB[(Pharmacy System DB)]
+AC{Transmission successful?}
+AD[Log transmission error]
+AE[Retry transmission]
+AF{Retry successful?}
+AG[Escalate to pharmacy support]
+AH[/Confirm refill ready notification to patient/]
+AI[Update refill count]
+AJ[Schedule next eligible refill date]
+AK[(Audit Log DB)]
+AL[Record audit trail entry]
+AM[Close refill task]
+AN([Refill Completed])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+G --> C
+E -- Yes --> H
+H --> I
+I --> J
+J -- No --> K
+K --> L
+J -- Yes --> M
+M --> N
+N -- No --> K
+N -- Yes --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- Yes --> U
+U --> V
+T -- No --> V
+V -- No --> W
+W --> X
+X --> L
+V -- Yes --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AA --> AC
+AC -- No --> AD
+AD --> AE
+AE --> AF
+AF -- No --> AG
+AG --> L
+AF -- Yes --> AH
+AC -- Yes --> AH
+AH --> AI
+AI --> AJ
+AJ --> AL
+AL --> AK
+AK --> AM
+AM --> AN

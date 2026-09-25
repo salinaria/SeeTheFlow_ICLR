@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Black Friday Campaign Initiated])
+End([Sale Closed and Reports Archived])
+Void([ ])
+
+CustomerDB[(Customer Database)]
+InventoryDB[(Inventory Database)]
+OrderDB[(Order Repository)]
+
+Start --> PlanKickoff
+
+subgraph Strategic_Planning [Strategic Planning Phase]
+PlanKickoff[Define revenue targets and campaign scope]
+MarketAnalysis[/Collect last year's sales data/]
+SegmentAudience[Segment customers]
+SetDiscounts[Configure discount rules]
+BudgetApproval{Is budget approved?}
+RiskReview[[Conduct risk assessment]]
+end
+
+PlanKickoff --> MarketAnalysis
+MarketAnalysis --> SegmentAudience
+SegmentAudience --> SetDiscounts
+SetDiscounts --> BudgetApproval
+BudgetApproval -- No --> PlanKickoff
+BudgetApproval -- Yes --> RiskReview
+RiskReview --> InventorySync
+
+subgraph Technical_Preparation [Technical & Inventory Preparation]
+InventorySync[Sync inventory levels]
+LoadTest[[Perform load testing]]
+FixBugs[Resolve critical defects]
+StockDecision{Sufficient stock available?}
+ReplenishStock[Trigger supplier replenishment]
+end
+
+InventorySync --> InventoryDB
+InventoryDB --> StockDecision
+StockDecision -- No --> ReplenishStock
+ReplenishStock --> InventorySync
+StockDecision -- Yes --> LoadTest
+LoadTest --> FixBugs
+FixBugs --> MarketingLaunch
+
+subgraph Marketing_and_Launch [Marketing & Live Operations]
+MarketingLaunch[Launch email and ad campaigns]
+OpenSale([Open website for Black Friday])
+TrafficMonitor[/Monitor real-time traffic/]
+CheckoutProcess[[Process customer checkout]]
+PaymentDecision{Payment successful?}
+SendConfirmation[Send order confirmation email]
+HandleFailure[Notify customer of payment failure]
+end
+
+MarketingLaunch --> OpenSale
+OpenSale -- Traffic spikes --> TrafficMonitor
+TrafficMonitor --> CheckoutProcess
+CheckoutProcess --> PaymentDecision
+PaymentDecision -- Yes --> SendConfirmation
+PaymentDecision -- No --> HandleFailure
+SendConfirmation --> OrderDB
+HandleFailure --> CheckoutProcess
+
+OpenSale --> CustomerDB
+OrderDB --> Reporting
+CustomerDB --> Reporting
+
+Reporting[Generate performance reports]
+Reporting --> End
+End --> Void

@@ -1,0 +1,67 @@
+flowchart TD
+ST([Start Client Onboarding])
+INQ[/Receive client inquiry/]
+LOG[Log inquiry in CRM]
+DB1[(Lead Database)]
+QUAL{Is client qualified?}
+REQ[/Request additional information/]
+WAIT[Await client response]
+NOEND([End onboarding - Not qualified])
+MEET[Schedule discovery meeting]
+CAL[[Coordinate calendars]]
+DISC[Conduct needs assessment]
+SCOPE[Define service scope]
+PROP[[Prepare proposal document]]
+SEND[/Send proposal to client/]
+DEC{Proposal accepted?}
+REV[Revise proposal terms]
+REJ([End onboarding - Proposal declined])
+KYC[[Perform compliance checks]]
+DOCS[/Collect KYC documents/]
+COMP{Compliance approved?}
+COMPDB[(Compliance Records)]
+AGREE[Draft service agreement]
+LEGAL[[Legal review process]]
+SIGN[/Obtain signed agreement/]
+SETUP[Create client account]
+SYS[(Client System Database)]
+CONF[/Send welcome package/]
+TRAIN[Schedule onboarding session]
+GO[Activate services]
+END([Client fully onboarded])
+EMPTY([ ])
+
+ST -- Inquiry received --> INQ
+INQ -- Log details --> LOG
+LOG -- Store record --> DB1
+LOG -- Evaluate lead --> QUAL
+QUAL -- No --> REQ
+REQ --> WAIT
+WAIT -- Information received --> QUAL
+REQ -- No response --> NOEND
+QUAL -- Yes --> MEET
+MEET -- Meeting scheduled --> CAL
+CAL -- Confirmed --> DISC
+DISC -- Requirements captured --> SCOPE
+SCOPE -- Scope approved internally --> PROP
+PROP -- Proposal ready --> SEND
+SEND -- Await decision --> DEC
+DEC -- No --> REV
+REV --> SEND
+REV -- Client withdraws --> REJ
+DEC -- Yes --> KYC
+KYC -- Initiate verification --> DOCS
+DOCS -- Documents submitted --> COMP
+COMP -- No --> REQ
+COMP -- Yes --> COMPDB
+COMPDB --> AGREE
+AGREE -- Draft completed --> LEGAL
+LEGAL -- Approved by legal --> SIGN
+SIGN -- Signed --> SETUP
+SIGN -- Not signed --> REJ
+SETUP -- Account created --> SYS
+SYS -- Data synchronized --> CONF
+CONF -- Welcome sent --> TRAIN
+TRAIN -- Session completed --> GO
+GO -- Services live --> END
+END --> EMPTY

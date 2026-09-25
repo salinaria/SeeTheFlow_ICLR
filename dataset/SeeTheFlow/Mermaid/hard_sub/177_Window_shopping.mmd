@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Begin Window Shopping])
+End([Leave Shopping Area])
+Impulse([ ])
+CustomerDB[(Customer Memory Database)]
+StoreDB[(Store Catalog Database)]
+
+Start --> A1
+Start -- Casual interest --> A2
+
+A1[Notice free time during the day]
+A2[Walk past retail area]
+A2 --> A3
+A3{Attracted by storefront display?}
+
+A3 -- Yes --> B1
+A3 -- No --> A4
+A4[Continue walking along corridor]
+A4 --> A5{Another store catches attention?}
+A5 -- Yes --> B1
+A5 -- No --> End
+
+subgraph Pre_Visit_Context
+P1[Check personal mood and energy]
+P2[/Observe promotions and signage/]
+P3[Assess available time window]
+P4{Enough time to browse?}
+P5[Proceed casually without rush]
+P6[Decide to postpone visit]
+end
+
+A1 --> P1
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 -- Yes --> P5
+P4 -- No --> P6
+P6 --> End
+P5 --> B1
+
+subgraph Store_Entry_and_Exploration
+B1[Approach storefront window]
+B2[/Scan featured products visually/]
+B3{Interesting items spotted?}
+B4[Enter store premises]
+B5[Stay outside and keep observing]
+B6[Walk through main aisle]
+B7[Browse category sections]
+B8[/Pick up product for closer look/]
+B9{Check price tag acceptable?}
+B10[Return item to shelf]
+B11[Compare with nearby alternatives]
+B12[[Request product details from staff]]
+B13[/Listen to explanation and features/]
+B14{Still interested after details?}
+B15[Thank staff and continue browsing]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B5
+B5 --> A4
+B4 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 -- Too high --> B10
+B9 -- Reasonable --> B11
+B10 --> B7
+B11 --> B12
+B12 --> B13
+B13 --> B14
+B14 -- No --> B15
+B15 --> B7
+
+subgraph Evaluation_and_Decision
+C1[Visualize using the product]
+C2{Need the product now?}
+C3[Decide not to purchase today]
+C4[Consider future purchase]
+C5[/Take photo or note product name/]
+C6[[Check online reviews on phone]]
+C7{Reviews positive?}
+C8[Shortlist item mentally]
+C9[Exit store without buying]
+end
+
+B14 -- Yes --> C1
+C1 --> C2
+C2 -- No --> C4
+C2 -- Yes --> C6
+C4 --> C5
+C5 --> C9
+C6 --> C7
+C7 -- Positive --> C8
+C7 -- Negative --> C3
+C3 --> C9
+C8 --> C9
+
+B2 --> StoreDB
+C5 --> CustomerDB
+C9 --> Impulse
+Impulse -- Continue browsing --> A4
+Impulse -- End visit --> End

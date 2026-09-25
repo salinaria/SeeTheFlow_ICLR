@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+CRM[(CRM)]
+Inventory[(Inventory)]
+
+Start -->|e| Inquiry[/Inquiry/]
+Inquiry --> CheckAvailability
+CheckAvailability{CheckAvailability}
+CheckAvailability -- No --> OfferAltDates[/OfferAltDates/]
+OfferAltDates -->|e| ConfirmBooking
+OfferAltDates -->|e| Void
+CheckAvailability -- Yes --> ConfirmBooking[ConfirmBooking]
+ConfirmBooking -->|e| CRM
+ConfirmBooking --> PaymentProcess[/PaymentProcess/]
+PaymentProcess -->|e| IssueVoucher[IssueVoucher]
+PaymentProcess -->|e| PaymentRetry{PaymentRetry}
+PaymentRetry -- Yes --> PaymentProcess
+PaymentRetry -- No --> Void
+
+subgraph Pre-Tour Preparation
+GuideAssign[GuideAssign]
+VehicleAssign[VehicleAssign]
+EquipmentCheck[EquipmentCheck]
+InventoryUpdate[[InventoryUpdate]]
+PickupPlan[PickupPlan]
+CustomerBrief[/CustomerBrief/]
+SafetyChecklist[[SafetyChecklist]]
+end
+
+IssueVoucher --> GuideAssign
+GuideAssign --> VehicleAssign
+VehicleAssign --> EquipmentCheck
+EquipmentCheck --> SafetyChecklist
+SafetyChecklist -->|e| InventoryUpdate
+InventoryUpdate --> Inventory
+InventoryUpdate --> PickupPlan
+PickupPlan --> CustomerBrief
+
+subgraph Desert Experience
+Pickup[/Pickup/]
+ArrivalCamp[ArrivalCamp]
+SafetyBrief[SafetyBrief]
+DuneBash[DuneBash]
+PhotoStop[PhotoStop]
+CamelRide[CamelRide]
+Sandboard[Sandboard]
+CampActivities[[CampActivities]]
+DinnerService[DinnerService]
+FeedbackAsk[/FeedbackAsk/]
+end
+
+CustomerBrief -->|e| Pickup
+Pickup --> ArrivalCamp
+ArrivalCamp --> SafetyBrief
+SafetyBrief -->|e| DuneBash
+DuneBash --> PhotoStop
+PhotoStop --> CamelRide
+CamelRide --> Sandboard
+Sandboard --> CampActivities
+CampActivities --> DinnerService
+DinnerService --> FeedbackAsk
+
+subgraph Post-Tour Closure
+DropOff[DropOff]
+DataArchive[[DataArchive]]
+PerformanceReview[PerformanceReview]
+end
+
+FeedbackAsk --> DropOff
+DropOff -->|e| DataArchive
+DataArchive --> CRM
+DataArchive --> PerformanceReview
+PerformanceReview --> End
+End --> Void

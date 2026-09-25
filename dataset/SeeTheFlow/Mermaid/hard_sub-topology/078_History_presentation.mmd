@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+ArchiveDB[(ArchiveDB)]
+MediaRepo[(MediaRepo)]
+
+Start --> TopicSelect
+Start -- Stakeholder request --> AudienceDefine
+
+TopicSelect[TopicSelect]
+AudienceDefine[AudienceDefine]
+ScopeDecision{ScopeDecision}
+
+TopicSelect --> ScopeDecision
+AudienceDefine --> ScopeDecision
+
+ScopeDecision -- No --> RefineScope[RefineScope]
+RefineScope --> ScopeDecision
+ScopeDecision -- Yes --> ResearchPlan
+
+subgraph Research Phase
+ResearchPlan[ResearchPlan]
+SourceIdentify[SourceIdentify]
+ArchiveAccess[/ArchiveAccess/]
+SourceCollect[SourceCollect]
+SourceValidate{SourceValidate}
+CrossCheck[CrossCheck]
+GapAnalysis[GapAnalysis]
+InterviewExperts[/InterviewExperts/]
+DataStore[DataStore]
+ResearchReview[[ResearchReview]]
+end
+
+ResearchPlan --> SourceIdentify
+SourceIdentify --> ArchiveAccess
+ArchiveAccess -- Approved --> SourceCollect
+ArchiveAccess -- Denied --> InterviewExperts
+SourceCollect --> SourceValidate
+SourceValidate -- No --> SourceIdentify
+SourceValidate -- Yes --> CrossCheck
+CrossCheck --> GapAnalysis
+GapAnalysis -- Gaps found --> InterviewExperts
+GapAnalysis -- Complete --> DataStore
+InterviewExperts --> DataStore
+DataStore --> ResearchReview
+ResearchReview -- Verified --> ArchiveDB
+
+subgraph Structuring Phase
+OutlineCreate[OutlineCreate]
+ThesisDefine[ThesisDefine]
+TimelineBuild[TimelineBuild]
+ThemeGroup[ThemeGroup]
+SlidePlan[SlidePlan]
+NarrativeCraft[NarrativeCraft]
+EvidenceMap[EvidenceMap]
+ContentReview{ContentReview}
+ReviseContent[ReviseContent]
+end
+
+ArchiveDB --> OutlineCreate
+OutlineCreate --> ThesisDefine
+ThesisDefine --> TimelineBuild
+TimelineBuild --> ThemeGroup
+ThemeGroup --> SlidePlan
+SlidePlan --> NarrativeCraft
+NarrativeCraft --> EvidenceMap
+EvidenceMap --> ContentReview
+ContentReview -- No --> ReviseContent
+ReviseContent --> ContentReview
+ContentReview -- Yes --> DesignPrep
+
+subgraph Design and Preparation
+DesignPrep[DesignPrep]
+TemplateSelect[TemplateSelect]
+MediaSelect[/MediaSelect/]
+MediaCheck{MediaCheck}
+CitationAdd[CitationAdd]
+SlideDesign[SlideDesign]
+SpeakerNotes[SpeakerNotes]
+Rehearsal[[Rehearsal]]
+TimingCheck{TimingCheck}
+AdjustTiming[AdjustTiming]
+TechnicalTest[/TechnicalTest/]
+end
+
+DesignPrep --> TemplateSelect
+TemplateSelect --> MediaSelect
+MediaSelect --> MediaCheck
+MediaCheck -- No --> MediaSelect
+MediaCheck -- Yes --> CitationAdd
+CitationAdd --> SlideDesign
+SlideDesign --> SpeakerNotes
+SpeakerNotes --> Rehearsal
+Rehearsal --> TimingCheck
+TimingCheck -- No --> AdjustTiming
+AdjustTiming --> Rehearsal
+TimingCheck -- Yes --> TechnicalTest
+
+TechnicalTest -- Success --> MediaRepo
+TechnicalTest -- Failure --> AdjustTiming
+MediaRepo --> Deliver[Deliver]
+Deliver --> FeedbackCollect[/FeedbackCollect/]
+FeedbackCollect --> ArchiveDB
+Deliver --> End

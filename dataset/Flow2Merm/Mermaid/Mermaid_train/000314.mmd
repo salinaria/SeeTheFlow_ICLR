@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start"]) --> B[/"INPUT `n`, the upper limit for finding prime numbers."/]
+    B --> C["PROCESS Initialize a list `prime` with `True` values of size `n + 1`."]
+    C --> D["PROCESS Set `p` to 2, the first prime number."]
+    D --> E{"DECISION Check if `p * p` <= `n`?"}
+    E -->|"Yes"| F{"DECISION Check if `prime[p] == True`?"}
+    F -->|"No"| I["PROCESS Increment `p`"]
+    I --> E
+    F -->|"Yes"| G["PROCESS Set `i` to `p * 2`."]
+    G --> H{"DECISION Check if `i` <= `n`?"}
+    H -->|"Yes"| J["PROCESS Mark `prime[i] = False` and increment `i` by `p`."]
+    J --> H
+    H -->|"No"| E
+    E -->|"No"| K["PROCESS Initialize `sum` to 0 for accumulating primes."]
+    K --> L{"DECISION Iterate over each number `i` from 2 to `n` inclusive."}
+    L -->|"Yes"| M{"DECISION Check if `prime[i]`?"}
+    M -->|"No"| L
+    M -->|"Yes"| N["PROCESS Add `i` to `sum`."]
+    N --> L
+    L -->|"No"| O[/"OUTPUT Return the `sum` of all prime numbers found."/]
+    O --> P(["End"])

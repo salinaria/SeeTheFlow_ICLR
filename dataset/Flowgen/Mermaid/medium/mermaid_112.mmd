@@ -1,0 +1,50 @@
+graph LR
+    N0([start])
+    N1[/Marine Safety Inspection/]
+    N2[(Shipbuilding)]
+    N3{Route Planning}
+    N4[Terminal Management]
+    N5[/Digitalization of Shipping/]
+    N6([end])
+    S0(( ))
+    M1(( ))
+    subgraph Green Shipping Initiatives
+        nest0_0([Vessel Chartering])
+        nest0_1(Subsea Cable Laying)
+        nest0_2[[Fisheries Management]]
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 --> |no| N5
+    N5 -.-> N6
+    nest0_0 -.-> |no| nest0_1
+    nest0_1 -.-> nest0_2
+    N4 -.-> |no| nest0_0
+    nest0_2 -.-> |no| N1
+    N1 --> S0
+    S0 -.-> |no| N4
+    S0 -.-> N6
+    N1 -.-> |yes| M1
+    N0 -.-> M1
+    M1 -.-> N3
+    style S0 fill:#EFEBE9,stroke:#A1887F
+    style M1 fill:#F2E6F5,stroke:#CB9BE1
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#A188DB,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#A188DB,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#A188DB,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#CB9BE1,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#A1887F,stroke-width:2px,fill:none;

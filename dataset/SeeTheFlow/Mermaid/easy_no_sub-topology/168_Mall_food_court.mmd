@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Start])
+    Enter[Enter]
+    Browse[Browse]
+    ViewMenus[/ViewMenus/]
+    DecideVendor[DecideVendor]
+    IsVendorSelected{IsVendorSelected}
+    EmptyExit([EmptyExit])
+    JoinQueue[JoinQueue]
+    CheckQueue{CheckQueue}
+    WaitLine[WaitLine]
+    PlaceOrder[/PlaceOrder/]
+    OrderDB[(OrderDB)]
+    PaymentDecision{PaymentDecision}
+    ProcessPayment[[ProcessPayment]]
+    PaymentApproved{PaymentApproved}
+    IssueReceipt[/IssueReceipt/]
+    NotifyKitchen[NotifyKitchen]
+    KitchenDB[(KitchenDB)]
+    PrepareFood[PrepareFood]
+    OrderReady{OrderReady}
+    PickupCounter[PickupCounter]
+    CustomerCollects[CustomerCollects]
+    End([End])
+
+    Start -- Arrival --> Enter
+    Enter --> Browse
+    Browse --> ViewMenus
+    ViewMenus -- Select vendor --> DecideVendor
+    DecideVendor --> IsVendorSelected
+    IsVendorSelected -- No --> EmptyExit
+    IsVendorSelected -- Yes --> JoinQueue
+    JoinQueue --> CheckQueue
+    CheckQueue -- Long wait --> Browse
+    CheckQueue -- Acceptable --> WaitLine
+    WaitLine --> PlaceOrder
+    PlaceOrder --> OrderDB
+    PlaceOrder -- Order logged --> PaymentDecision
+    PaymentDecision -- Card or cash --> ProcessPayment
+    ProcessPayment --> PaymentApproved
+    PaymentApproved -- No --> PaymentDecision
+    PaymentApproved -- Yes --> IssueReceipt
+    IssueReceipt --> NotifyKitchen
+    NotifyKitchen --> KitchenDB
+    KitchenDB --> PrepareFood
+    PrepareFood --> OrderReady
+    OrderReady -- Not ready --> PrepareFood
+    OrderReady -- Ready --> PickupCounter
+    PickupCounter -- Serve meal --> CustomerCollects
+    CustomerCollects --> End

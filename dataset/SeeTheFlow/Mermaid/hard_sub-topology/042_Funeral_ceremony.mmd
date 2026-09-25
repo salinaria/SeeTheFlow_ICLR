@@ -1,0 +1,136 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[/B/]
+C[(C)]
+D([D])
+E([E])
+F[(F)]
+
+A -->|e| B
+B -->|e| C
+C -->|e| E
+E --> F
+
+%% Subgraph 1: Initial Arrangements
+subgraph Phase_1_Initial_Arrangements [Phase_1_Initial_Arrangements]
+    IA1[IA1]
+    IA2[/IA2/]
+    IA3{IA3}
+    IA4[IA4]
+    IA5[IA5]
+    IA6[[IA6]]
+    IA7[IA7]
+    IA8[(IA8)]
+    IA9[IA9]
+    IA10{IA10}
+end
+
+E --> IA1
+IA1 --> IA2
+IA2 --> IA3
+IA3 -- No --> IA4
+IA3 -- Yes --> IA5
+IA4 -->|e| IA5
+IA5 --> IA6
+IA6 -->|e| IA7
+IA7 --> IA8
+IA8 --> IA9
+IA9 --> IA10
+
+%% Subgraph 2: Preparation and Planning
+subgraph Phase_2_Preparation_and_Planning [Phase_2_Preparation_and_Planning]
+    PP1[PP1]
+    PP2{PP2}
+    PP3[PP3]
+    PP4[PP4]
+    PP5[PP5]
+    PP6[/PP6/]
+    PP7[[PP7]]
+    PP8[PP8]
+    PP9[PP9]
+    PP10[(PP10)]
+    PP11{PP11}
+    PP12[PP12]
+    PP13[PP13]
+    PP14[PP14]
+end
+
+IA10 -- Burial --> PP1
+IA10 -- Cremation --> PP1
+PP1 --> PP2
+PP2 -- Yes --> PP3
+PP2 -- No --> PP4
+PP3 --> PP5
+PP4 --> PP5
+PP5 --> PP6
+PP6 --> PP7
+PP5 --> PP8
+PP8 --> PP9
+PP9 --> PP10
+PP1 --> PP11
+PP11 -- Yes --> PP12
+PP11 -- No --> PP9
+PP12 --> PP13
+PP13 --> PP14
+PP14 --> PP9
+
+%% Subgraph 3: Ceremony Execution
+subgraph Phase_3_Ceremony_Execution [Phase_3_Ceremony_Execution]
+    CE1([CE1])
+    CE2[CE2]
+    CE3[CE3]
+    CE4[/CE4/]
+    CE5{CE5}
+    CE6[CE6]
+    CE7[CE7]
+    CE8[CE8]
+    CE9[CE9]
+    CE10{CE10}
+    CE11[CE11]
+    CE12[CE12]
+    CE13[CE13]
+    CE14([CE14])
+end
+
+PP10 -->|e| CE1
+CE1 --> CE2
+CE2 --> CE3
+CE3 --> CE4
+CE4 --> CE5
+CE5 -- Yes --> CE6
+CE5 -- No --> CE7
+CE6 --> CE7
+CE7 --> CE8
+CE8 --> CE9
+CE9 --> CE10
+CE10 -- Burial --> CE11
+CE10 -- Cremation --> CE12
+CE11 --> CE13
+CE12 --> CE13
+CE13 --> CE14
+
+%% Subgraph 4: Post-Ceremony Activities
+subgraph Phase_4_Post_Ceremony [Phase_4_Post_Ceremony]
+    PC1[PC1]
+    PC2[/PC2/]
+    PC3[PC3]
+    PC4{PC4}
+    PC5[PC5]
+    PC6[PC6]
+    PC7[[PC7]]
+    PC8[PC8]
+end
+
+CE14 --> PC1
+PC1 --> PC2
+PC2 --> PC3
+PC3 --> PC4
+PC4 -- Yes --> PC5
+PC4 -- No --> PC6
+PC5 -->|e| PC6
+PC6 --> PC7
+PC7 --> PC8
+PC3 --> F
+PC8 --> D

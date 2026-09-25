@@ -1,0 +1,118 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+TravelDB[(TravelDB)]
+WeatherAPI[(WeatherAPI)]
+BudgetDB[(BudgetDB)]
+EmergencyContact[/EmergencyContact/]
+
+Start --> Idea
+Idea[Idea] --> Companions
+Companions{Companions}
+Companions -- Yes --> AlignExpectations
+Companions -- No --> SoloPlan
+SoloPlan[SoloPlan] --> BudgetCheck
+AlignExpectations[AlignExpectations] --> BudgetCheck
+
+subgraph Planning Phase
+DestinationResearch[DestinationResearch]
+SelectDestination{SelectDestination}
+SetBudget[SetBudget]
+BudgetCheck{BudgetCheck}
+AdjustBudget[AdjustBudget]
+CreateItinerary[CreateItinerary]
+BookLodging[[BookLodging]]
+BookActivities[[BookActivities]]
+CheckWeather[/CheckWeather/]
+RoutePlanning[RoutePlanning]
+SavePlan[SavePlan]
+end
+
+Idea --> DestinationResearch
+DestinationResearch --> SelectDestination
+SelectDestination -- No --> DestinationResearch
+SelectDestination -- Yes --> SetBudget
+SetBudget --> BudgetCheck
+BudgetCheck -- No --> AdjustBudget
+AdjustBudget --> SetBudget
+BudgetCheck -- Yes --> CreateItinerary
+CreateItinerary --> BookLodging
+BookLodging --> BookActivities
+BookActivities --> CheckWeather
+CheckWeather --> RoutePlanning
+RoutePlanning --> SavePlan
+SavePlan --> TravelDB
+
+subgraph Preparation Phase
+VehicleCheck[VehicleCheck]
+MaintenanceNeeded{MaintenanceNeeded}
+PerformMaintenance[[PerformMaintenance]]
+PackLuggage[PackLuggage]
+PrepareDocuments[PrepareDocuments]
+DownloadMaps[/DownloadMaps/]
+ChargeDevices[ChargeDevices]
+LoadVehicle[LoadVehicle]
+end
+
+TravelDB --> VehicleCheck
+VehicleCheck --> MaintenanceNeeded
+MaintenanceNeeded -- Yes --> PerformMaintenance
+MaintenanceNeeded -- No --> PackLuggage
+PerformMaintenance --> PackLuggage
+PackLuggage --> PrepareDocuments
+PrepareDocuments --> DownloadMaps
+DownloadMaps --> ChargeDevices
+ChargeDevices --> LoadVehicle
+
+subgraph Travel Phase
+Depart([Depart])
+FollowRoute[FollowRoute]
+TrafficCheck{TrafficCheck}
+Reroute[[Reroute]]
+FuelCheck{FuelCheck}
+Refuel[Refuel]
+MealStop[MealStop]
+Sightseeing[Sightseeing]
+HotelCheckIn[HotelCheckIn]
+Rest[Rest]
+end
+
+LoadVehicle --> Depart
+Depart --> FollowRoute
+FollowRoute --> TrafficCheck
+TrafficCheck -- Yes --> Reroute
+TrafficCheck -- No --> FuelCheck
+Reroute --> FuelCheck
+FuelCheck -- Yes --> Refuel
+FuelCheck -- No --> MealStop
+Refuel --> MealStop
+MealStop --> Sightseeing
+Sightseeing --> HotelCheckIn
+HotelCheckIn --> Rest
+Rest --> WeatherReview
+
+WeatherReview[/WeatherReview/]
+WeatherReview --> WeatherAPI
+WeatherAPI --> ContinueTrip
+ContinueTrip{ContinueTrip}
+ContinueTrip -- No --> Reroute
+ContinueTrip -- Yes --> FollowRoute
+
+Rest --> BudgetUpdate
+BudgetUpdate[BudgetUpdate] --> BudgetDB
+BudgetDB --> ContinueTrip
+
+Rest --> EmergencyCheck
+EmergencyCheck{EmergencyCheck}
+EmergencyCheck -- Yes --> EmergencyContact
+EmergencyCheck -- No --> ContinueTrip
+
+ContinueTrip --> TripComplete
+TripComplete{TripComplete}
+TripComplete -- No --> FollowRoute
+TripComplete -- Yes --> ReturnHome
+
+ReturnHome[ReturnHome] --> End
+Abort --> End

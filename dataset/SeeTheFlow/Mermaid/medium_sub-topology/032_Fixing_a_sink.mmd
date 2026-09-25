@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+Log[(Log)]
+EmptyA([EmptyA])
+End([End])
+Abort([Abort])
+
+Start --> Trigger
+Trigger -- Record issue --> Log
+Log --> EmptyA
+EmptyA --> Inspect
+
+subgraph Diagnosis Phase
+Inspect[Inspect]
+IdentifyLeak{IdentifyLeak}
+CheckDrain{CheckDrain}
+CheckPressure{CheckPressure}
+NoteFindings[/NoteFindings/]
+EndDiag([EndDiag])
+Inspect --> IdentifyLeak
+IdentifyLeak -- Yes --> NoteFindings
+IdentifyLeak -- No --> CheckDrain
+CheckDrain -- Yes --> NoteFindings
+CheckDrain -- No --> CheckPressure
+CheckPressure -- Yes --> NoteFindings
+CheckPressure -- No --> NoteFindings
+NoteFindings --> EndDiag
+end
+
+EmptyA --> Inspect
+EndDiag --> ShutOff
+
+subgraph Preparation Phase
+ShutOff[ShutOff]
+VerifyOff{VerifyOff}
+DrainLines[DrainLines]
+GatherTools[/GatherTools/]
+ProtectArea[ProtectArea]
+Ready([Ready])
+ShutOff --> VerifyOff
+VerifyOff -- No --> ShutOff
+VerifyOff -- Yes --> DrainLines
+DrainLines --> GatherTools
+GatherTools --> ProtectArea
+ProtectArea --> Ready
+end
+
+Ready --> RepairType
+
+subgraph Repair Phase
+RepairType{RepairType}
+TightenConn[TightenConn]
+ReplaceWasher[[ReplaceWasher]]
+ClearClog[[ClearClog]]
+ReplaceFaucet[[ReplaceFaucet]]
+TestFlow[TestFlow]
+CheckResult{CheckResult}
+Escalate[/Escalate/]
+RepairType -- Loose fitting --> TightenConn
+RepairType -- Worn washer --> ReplaceWasher
+RepairType -- Clogged drain --> ClearClog
+RepairType -- Damaged faucet --> ReplaceFaucet
+TightenConn --> TestFlow
+ReplaceWasher --> TestFlow
+ClearClog --> TestFlow
+ReplaceFaucet --> TestFlow
+TestFlow --> CheckResult
+CheckResult -- Yes --> Success
+CheckResult -- No --> Escalate
+Escalate --> Abort
+end
+
+Success[Success]
+Success --> Log
+Success --> End

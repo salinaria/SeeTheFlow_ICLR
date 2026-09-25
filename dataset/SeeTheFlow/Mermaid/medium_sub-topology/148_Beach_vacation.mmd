@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([Start])
+Inspiration[/Inspiration/]
+BudgetDB[(BudgetDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> Inspiration
+Inspiration -- Ideas collected --> BudgetDB
+
+subgraph Planning Phase
+    A1[A1]
+    A2{A2}
+    A3[A3]
+    A4[/A4/]
+    A5[[A5]]
+    A6[A6]
+    A7{A7}
+    A8[A8]
+    A9[A9]
+end
+
+subgraph Booking and Preparation
+    B1[B1]
+    B2[B2]
+    B3[/B3/]
+    B4[(B4)]
+    B5[B5]
+    B6{B6}
+    B7[B7]
+    B8[B8]
+    B9[B9]
+    B10[[B10]]
+end
+
+subgraph Travel and Stay
+    C1[C1]
+    C2[/C2/]
+    C3{C3}
+    C4[C4]
+    C5[C5]
+    C6[[C6]]
+    C7[C7]
+    C8[C8]
+end
+
+A1 --> A2
+A2 -- Local --> A3
+A2 -- International --> A5
+A3 --> A4
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A3
+A7 -- Yes --> A9
+A9 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B2 --> B5
+B5 --> B6
+B6 -- No --> B7
+B7 --> B8
+B6 -- Yes --> B8
+B8 --> B9
+B9 --> B10
+B10 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C6
+C4 --> C5
+C5 --> C7
+C6 --> C7
+C7 --> C8
+C8 --> End
+End --> EmptyEnd

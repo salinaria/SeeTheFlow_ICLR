@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive 'obj' and 'types'"/]
+    B --> C{"Iterate over each 'type_' in 'types'"}
+    C --> D{"Is 'obj' an instance of 'type_'?"}
+    D -->|"Yes"| E[/"Return True"/]
+    E --> F(["End"])
+    D -->|"No"| C
+    C -->|"No more types to check"| G[/"Return False"/]
+    G --> F

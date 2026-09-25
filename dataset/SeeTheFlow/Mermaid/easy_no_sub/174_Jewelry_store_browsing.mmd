@@ -1,0 +1,53 @@
+flowchart TD
+START([Customer enters store])
+BROWSE[Browse display cases]
+ASSIST{Need assistance?}
+GREET[Sales associate offers guidance]
+DECLINE[Continue browsing independently]
+CATALOG[/View digital catalog/]
+DB[(Inventory database)]
+SEARCH[[Check item availability]]
+AVAILABLE{Item in stock?}
+CUSTOM[Discuss custom design options]
+SELECT[Select desired jewelry piece]
+TRY[Try on selected item]
+FIT{Satisfied with look and fit?}
+ADJUST[Request size adjustment]
+RESIZE[[Perform resizing service]]
+PRICE[/Review pricing and promotions/]
+BUDGET{Within budget?}
+PAY[Proceed to payment counter]
+PROCESS[[Process payment transaction]]
+SUCCESS{Payment approved?}
+RETRY[Choose alternative payment method]
+RECEIPT[/Issue receipt and warranty information/]
+END([Purchase completed])
+EXIT([ ])
+
+START -- Arrival --> BROWSE
+BROWSE -- Exploring --> ASSIST
+ASSIST -- Yes --> GREET
+ASSIST -- No --> DECLINE
+GREET --> CATALOG
+DECLINE --> CATALOG
+CATALOG -- Select item --> SEARCH
+SEARCH --> DB
+DB --> AVAILABLE
+AVAILABLE -- Yes --> SELECT
+AVAILABLE -- No --> CUSTOM
+CUSTOM --> PRICE
+SELECT --> TRY
+TRY --> FIT
+FIT -- No --> ADJUST
+ADJUST --> RESIZE
+RESIZE --> TRY
+FIT -- Yes --> PRICE
+PRICE -- Evaluate cost --> BUDGET
+BUDGET -- No --> EXIT
+BUDGET -- Yes --> PAY
+PAY --> PROCESS
+PROCESS --> SUCCESS
+SUCCESS -- No --> RETRY
+RETRY --> PROCESS
+SUCCESS -- Yes --> RECEIPT
+RECEIPT --> END

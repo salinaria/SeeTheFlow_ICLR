@@ -1,0 +1,106 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start Zoom Session])
+End([Meeting Closed])
+Cancel([ ])
+CloudDB[(Zoom Cloud Storage)]
+UserDB[(User Account Database)]
+
+Start --> LaunchApp
+End --> Cancel
+
+%% Scheduling Phase
+subgraph Scheduling and Setup
+LaunchApp[Open Zoom application]
+LoginCheck{Already logged in?}
+EnterCreds[/Enter email and password/]
+AuthProcess[[Authenticate User]]
+AuthOK{Authentication successful?}
+Dashboard[Zoom Dashboard]
+ScheduleBtn[Select Schedule option]
+EnterDetails[/Provide topic, date, and duration/]
+SetOptions[Configure meeting options]
+SaveMeeting[[Create Meeting Record]]
+MeetingCreated{Meeting created?}
+MeetingInfo[/Display meeting ID and link/]
+
+LaunchApp --> LoginCheck
+LoginCheck -- No --> EnterCreds
+LoginCheck -- Yes --> Dashboard
+EnterCreds --> AuthProcess
+AuthProcess --> AuthOK
+AuthOK -- Success --> Dashboard
+AuthOK -- Failure --> EnterCreds
+Dashboard --> ScheduleBtn
+ScheduleBtn --> EnterDetails
+EnterDetails --> SetOptions
+SetOptions --> SaveMeeting
+SaveMeeting --> MeetingCreated
+MeetingCreated -- Yes --> MeetingInfo
+MeetingCreated -- No --> ScheduleBtn
+MeetingInfo --> CloudDB
+AuthProcess --> UserDB
+end
+
+%% Pre-Meeting Preparation
+subgraph Pre-Meeting Preparation
+ShareLink[Send invitation to participants]
+ParticipantsReceive[/Participants receive invite link/]
+ReminderSent[Automated reminder notification]
+HostPrepare[Host prepares presentation material]
+TestAudio[Run audio test]
+TestVideo[Run video test]
+ReadyCheck{Ready to start meeting?}
+
+MeetingInfo --> ShareLink
+ShareLink --> ParticipantsReceive
+ParticipantsReceive --> ReminderSent
+HostPrepare --> TestAudio
+TestAudio --> TestVideo
+TestVideo --> ReadyCheck
+ReminderSent --> ReadyCheck
+ReadyCheck -- Yes --> StartMeeting
+ReadyCheck -- No --> HostPrepare
+end
+
+%% Live Meeting Execution
+subgraph Live Meeting Session
+StartMeeting([Meeting Started])
+JoinMeeting[/Participants click join link/]
+WaitingRoom{Waiting room enabled?}
+AdmitUsers[Admit participants]
+MeetingRoom[Active meeting room]
+RecordOption{Recording enabled?}
+StartRecording[[Start recording]]
+ScreenShare[Share screen]
+ChatFeature[Open chat panel]
+ManageParticipants[Manage participants]
+MuteControl[Control mute and unmute]
+SecurityCheck{Security issue detected?}
+RemoveUser[Remove disruptive participant]
+EndDecision{Host chooses to end meeting?}
+StopRecording[[Stop recording]]
+
+StartMeeting --> JoinMeeting
+JoinMeeting --> WaitingRoom
+WaitingRoom -- Yes --> AdmitUsers
+WaitingRoom -- No --> MeetingRoom
+AdmitUsers --> MeetingRoom
+MeetingRoom --> RecordOption
+RecordOption -- Yes --> StartRecording
+RecordOption -- No --> ScreenShare
+StartRecording --> ScreenShare
+ScreenShare --> ChatFeature
+ChatFeature --> ManageParticipants
+ManageParticipants --> MuteControl
+MuteControl --> SecurityCheck
+SecurityCheck -- Yes --> RemoveUser
+SecurityCheck -- No --> EndDecision
+RemoveUser --> MeetingRoom
+MeetingRoom --> EndDecision
+EndDecision -- Yes --> StopRecording
+EndDecision -- No --> MeetingRoom
+StopRecording --> CloudDB
+StopRecording --> End
+end

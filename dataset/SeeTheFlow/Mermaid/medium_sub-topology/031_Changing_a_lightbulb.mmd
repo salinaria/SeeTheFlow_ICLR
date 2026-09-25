@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start])
+Transition([Transition])
+ObserveLight[/ObserveLight/]
+NoticeFlicker[NoticeFlicker]
+DecideReplace{DecideReplace}
+EndNoChange([EndNoChange])
+HomeInventory[(HomeInventory)]
+PurchaseBulb[/PurchaseBulb/]
+ElectricalPanel[(ElectricalPanel)]
+End([End])
+
+Start --> Transition
+Transition --> ObserveLight
+ObserveLight --> NoticeFlicker
+NoticeFlicker --> DecideReplace
+DecideReplace -- No --> EndNoChange
+DecideReplace -- Yes --> GatherTools
+
+subgraph Preparation Phase
+GatherTools[GatherTools]
+GetReplacement[GetReplacement]
+CheckWattage[CheckWattage]
+Compatible{Compatible}
+StoreReturn[StoreReturn]
+TurnOffSwitch[TurnOffSwitch]
+VerifyOff{VerifyOff}
+ShutBreaker[ShutBreaker]
+ConfirmNoPower[ConfirmNoPower]
+end
+
+GatherTools --> GetReplacement
+GetReplacement --> CheckWattage
+CheckWattage --> Compatible
+Compatible -- No --> StoreReturn
+StoreReturn --> PurchaseBulb
+PurchaseBulb --> GetReplacement
+Compatible -- Yes --> TurnOffSwitch
+TurnOffSwitch --> VerifyOff
+VerifyOff -- No --> ShutBreaker
+ShutBreaker --> ElectricalPanel
+ElectricalPanel --> ConfirmNoPower
+ConfirmNoPower --> PositionLadder
+VerifyOff -- Yes --> PositionLadder
+
+subgraph Removal Phase
+PositionLadder[PositionLadder]
+WearGloves[WearGloves]
+RemoveShade[RemoveShade]
+UnscrewBulb[UnscrewBulb]
+BulbStuck{BulbStuck}
+ApplyLubricant[ApplyLubricant]
+RemoveBulbSuccess[RemoveBulbSuccess]
+DisposeBulb[DisposeBulb]
+end
+
+PositionLadder --> WearGloves
+WearGloves --> RemoveShade
+RemoveShade --> UnscrewBulb
+UnscrewBulb --> BulbStuck
+BulbStuck -- Yes --> ApplyLubricant
+ApplyLubricant --> RemoveBulbSuccess
+BulbStuck -- No --> RemoveBulbSuccess
+RemoveBulbSuccess --> DisposeBulb
+DisposeBulb --> InsertNewBulb
+
+subgraph Installation and Testing
+InsertNewBulb[InsertNewBulb]
+TightenBulb[TightenBulb]
+ReattachShade[ReattachShade]
+RestorePower[RestorePower]
+TestLight[TestLight]
+LightOn{LightOn}
+Troubleshoot[[Troubleshoot]]
+CallElectrician[CallElectrician]
+CleanupArea[CleanupArea]
+end
+
+InsertNewBulb --> TightenBulb
+TightenBulb --> ReattachShade
+ReattachShade --> RestorePower
+RestorePower --> TestLight
+TestLight --> LightOn
+LightOn -- Yes --> CleanupArea
+CleanupArea --> End
+LightOn -- No --> Troubleshoot
+Troubleshoot --> CallElectrician
+CallElectrician --> End

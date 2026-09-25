@@ -1,0 +1,51 @@
+graph LR
+    N0([start])
+    N1[Smoke Alarm Integration]
+    N2[(Routine Scheduling)]
+    N3(Pet Feeder Automation)
+    N4[Device Pairing]
+    N5[Thermostat Adjustment]
+    N6([end])
+    S0(( ))
+    subgraph Leak Detection
+        nest0_0[Child Monitoring]
+        nest0_1[[App Control]]
+        nest0_2[Centralized Hub Configuration]
+        nest0_3[(Irrigation System Control)]
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 --> |no| N3
+    N3 -.-> |no| N4
+    N4 --> |yes| N5
+    N5 --> N6
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 --> nest0_3
+    N2 -.-> |yes| nest0_0
+    nest0_3 --> N1
+    N0 --> S0
+    S0 --> N5
+    S0 -.-> N3
+    nest0_1 --> N6
+    N2 -.-> N1
+    nest0_1 --> |yes| N5
+    style S0 fill:#E0F2F1,stroke:#4DB6AC
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#4FC3F7,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#4DB6AC,stroke-width:2px,fill:none;

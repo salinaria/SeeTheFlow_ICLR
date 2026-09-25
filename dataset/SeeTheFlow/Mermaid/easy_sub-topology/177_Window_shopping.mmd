@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+
+CustomerProfile[(CustomerProfile)]
+StorePolicy[(StorePolicy)]
+
+Start --> ObserveWindow
+ObserveWindow[/ObserveWindow/]
+ObserveWindow --> EnterDecision
+
+EnterDecision{EnterDecision}
+EnterDecision -- Yes --> EnterStore
+EnterDecision -- No --> WalkAway
+WalkAway[WalkAway]
+WalkAway --> ExitEmpty
+
+subgraph In-Store Exploration
+    EnterStore[EnterStore]
+    BrowseSections[BrowseSections]
+    ViewProduct[/ViewProduct/]
+    CompareOptions[[CompareOptions]]
+    CheckPrice{CheckPrice}
+    NoteItem[NoteItem]
+    TakePhoto[/TakePhoto/]
+end
+
+subgraph Social and Assistance
+    AskStaff[AskStaff]
+    StaffResponse[/StaffResponse/]
+    TrySample[TrySample]
+    EvaluateNeed{EvaluateNeed}
+end
+
+subgraph Exit and Reflection
+    ReflectVisit[ReflectVisit]
+    SavePreference[SavePreference]
+    FutureVisit{FutureVisit}
+end
+
+EnterStore --> BrowseSections
+BrowseSections --> ViewProduct
+ViewProduct --> CompareOptions
+CompareOptions --> CheckPrice
+CheckPrice -- Affordable --> EvaluateNeed
+CheckPrice -- Too expensive --> NoteItem
+NoteItem --> TakePhoto
+TakePhoto --> ReflectVisit
+
+EvaluateNeed -- Yes --> AskStaff
+EvaluateNeed -- No --> ReflectVisit
+AskStaff --> StaffResponse
+StaffResponse --> TrySample
+TrySample --> ReflectVisit
+
+ReflectVisit --> SavePreference
+SavePreference --> CustomerProfile
+CustomerProfile --> FutureVisit
+FutureVisit -- Yes --> End
+FutureVisit -- No --> ExitEmpty
+
+StorePolicy --> AskStaff

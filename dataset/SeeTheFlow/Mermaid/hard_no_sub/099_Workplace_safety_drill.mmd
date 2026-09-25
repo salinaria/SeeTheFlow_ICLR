@@ -1,0 +1,49 @@
+flowchart TD
+Start([Workplace safety drill initiated]) --> PlanDrill[Initiate drill planning process]
+PlanDrill --> DefineObjectives[Define drill objectives and success criteria]
+DefineObjectives --> RiskAssessment[Conduct risk assessment]
+RiskAssessment --> ReviewHazards[Review identified workplace hazards]
+ReviewHazards --> HazardAdequate{Are hazards adequately documented?}
+HazardAdequate -- No --> UpdateHazardLog[Update hazard log with missing risks]
+UpdateHazardLog --> SafetyDB[(Safety Management System)]
+SafetyDB --> DevelopScenario[Develop realistic emergency scenario]
+HazardAdequate -- Yes --> DevelopScenario
+DevelopScenario --> ApproveScenario{Scenario approved by safety committee?}
+ApproveScenario -- No --> ReviseScenario[Revise drill scenario]
+ReviseScenario --> DevelopScenario
+ApproveScenario -- Yes --> AssignRoles[Assign emergency response roles]
+AssignRoles --> NotifyEmployees[/Send drill notification to employees/]
+NotifyEmployees --> ConfirmAttendance{Minimum attendance confirmed?}
+ConfirmAttendance -- No --> ResendInvites[Resend notifications and reminders]
+ResendInvites --> ConfirmAttendance
+ConfirmAttendance -- Yes --> PrepareEquipment[Prepare emergency equipment]
+PrepareEquipment --> InspectAlarms[Inspect alarm systems]
+InspectAlarms --> AlarmsFunctional{Alarms functional?}
+AlarmsFunctional -- No --> RepairAlarms[Repair or replace faulty alarms]
+RepairAlarms --> InspectAlarms
+AlarmsFunctional -- Yes --> CoordinateWithAuthorities[Coordinate with local authorities]
+CoordinateWithAuthorities --> BriefFloorWardens[Brief floor wardens on responsibilities]
+BriefFloorWardens --> ConductPreDrillMeeting[[Conduct pre-drill briefing session]]
+ConductPreDrillMeeting --> TrainingMaterials[/Distribute evacuation maps and instructions/]
+TrainingMaterials --> ExecuteDrill[Authorize drill execution]
+ExecuteDrill --> ActivateAlarm[Activate emergency alarm]
+ActivateAlarm --> EmployeesEvacuate[Employees evacuate to assembly points]
+EmployeesEvacuate --> EvacuationComplete{Evacuation completed within target time?}
+EvacuationComplete -- No --> ObservePerformance[Document delays and bottlenecks]
+EvacuationComplete -- Yes --> AccountForPersonnel[Account for all personnel]
+AccountForPersonnel --> MissingPersons{Any missing persons?}
+MissingPersons -- Yes --> InitiateSearch[Initiate search protocol]
+InitiateSearch --> ContactEmergencyServices[Notify external emergency services]
+ContactEmergencyServices --> ProvideFirstAid[Provide first aid if required]
+ProvideFirstAid --> ObservePerformance
+MissingPersons -- No --> ObservePerformance
+ObservePerformance --> CollectFeedback[/Collect participant feedback forms/]
+CollectFeedback --> AnalyzeResults[Analyze drill performance data]
+AnalyzeResults --> ImprovementNeeded{Improvements required?}
+ImprovementNeeded -- Yes --> UpdateProcedures[Update safety procedures and plans]
+UpdateProcedures --> SafetyDB
+ImprovementNeeded -- No --> ArchiveReport[(Archive final drill report)]
+UpdateProcedures --> ArchiveReport
+ArchiveReport --> ScheduleNextDrill[Schedule next safety drill]
+ScheduleNextDrill --> End([Drill process completed])
+End --> EmptyEnd([ ])

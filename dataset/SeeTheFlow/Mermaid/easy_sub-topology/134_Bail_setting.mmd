@@ -1,0 +1,49 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B[(B)]
+C[(C)]
+Z([Z])
+
+A --> D
+
+subgraph Initial_Processing [Initial_Processing]
+D[D] --> E[/E/]
+E --> F[F]
+F --> G[(G)]
+G --> H{H}
+end
+
+H -- No --> I[I]
+I --> Z
+
+H -- Yes --> J
+
+subgraph Risk_and_Background_Assessment [Risk_and_Background_Assessment]
+J[J] --> K[/K/]
+K --> L[L]
+L --> B
+B --> M[M]
+M --> N[/N/]
+N --> C
+C --> O[O]
+O --> P{P}
+end
+
+P -- No --> Q[Q]
+Q --> R[[R]]
+P -- Yes --> S[S]
+S --> R
+
+subgraph Judicial_Determination [Judicial_Determination]
+R --> T[T]
+T --> U{U}
+U -- Monetary bail --> V[V]
+U -- Non-monetary conditions --> W[W]
+U -- Deny bail --> I
+V --> X[/X/]
+W --> X
+end
+
+X --> Z

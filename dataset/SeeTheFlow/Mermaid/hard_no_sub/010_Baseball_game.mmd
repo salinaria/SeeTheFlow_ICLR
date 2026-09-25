@@ -1,0 +1,105 @@
+flowchart TD
+
+A([Stadiums])
+B([Stadiums])
+C([ ])
+D([ ])
+E[Fans enter the stadium]
+F[Teams arrive and warm up]
+G[/Ticket Scanning/]
+H[(Ticket Database)]
+I{Valid ticket?}
+J[Grant stadium access]
+K[Deny entry and redirect to support]
+L[[Resolve Ticket Issue]]
+M[Umpires inspect the field]
+N[Ground crew prepares field conditions]
+O{Field ready?}
+P[Delay game for maintenance]
+Q[Announce lineups]
+R[/Scoreboard Setup/]
+S[(Player Statistics DB)]
+T[National anthem is performed]
+U{Weather conditions acceptable?}
+V[Postpone game]
+W[Play Ball call]
+X[Pitch thrown]
+Y{Ball in play?}
+Z[Record pitch result]
+AA[(Game Stats Database)]
+AB{Hit?}
+AC[Runner advances]
+AD{Home run?}
+AE[Update score]
+AF[Reset bases]
+AG{Three outs?}
+AH[Switch sides]
+AI{Nine innings completed?}
+AJ[Enter extra innings]
+AK{Tie game?}
+AL[Declare winner]
+AM[/Broadcast Update/]
+AN[[Replay Review]]
+AO{Challenge requested?}
+AP{Call overturned?}
+AQ[Adjust call on field]
+AR[Continue play]
+AS[Fans exit stadium]
+AT[Close stadium operations]
+
+A --> C
+C --> E
+E -- Scan ticket --> G
+G --> H
+H -- Verify --> I
+I -- Yes --> J
+I -- No --> K
+K -- Escalate --> L
+L -- Resolved --> J
+J --> D
+D --> F
+F --> M
+M --> N
+N -- Inspect --> O
+O -- No --> P
+P -- Completed --> O
+O -- Yes --> Q
+Q -- Initialize --> R
+R --> S
+Q --> T
+T -- Check weather --> U
+U -- No --> V
+U -- Yes --> W
+V -- Inform fans --> AS
+W --> X
+X -- Ball delivered --> Y
+Y -- No --> Z
+Y -- Yes --> AB
+Z -- Log pitch --> AA
+AB -- No --> AG
+AB -- Yes --> AC
+AC -- Evaluate --> AD
+AD -- Yes --> AE
+AD -- No --> AG
+AE -- Clear bases --> AF
+AF --> AG
+AG -- No --> X
+AG -- Yes --> AH
+AH -- Inning recorded --> AI
+AI -- No --> X
+AI -- Yes --> AK
+AK -- Yes --> AJ
+AK -- No --> AL
+AJ -- Continue --> X
+AL -- Publish result --> AM
+AM --> AS
+Y -- Manager decision --> AO
+AO -- Yes --> AN
+AO -- No --> AR
+AN -- Review --> AP
+AP -- Yes --> AQ
+AP -- No --> AR
+AQ -- Update record --> Z
+AR --> AG
+AS --> AT
+AT --> B

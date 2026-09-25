@@ -1,0 +1,114 @@
+flowchart TD
+
+Start([Start])
+Vision[Vision]
+AlumniDB[(AlumniDB)]
+ArchiveDB[(ArchiveDB)]
+Transition1([Transition1])
+End([End])
+FeedbackDB[(FeedbackDB)]
+
+Start --> Vision
+Vision -- Approved by committee --> Transition1
+Transition1 --> AlumniDB
+AlumniDB -- Retrieve contacts --> ArchiveDB
+
+subgraph Planning_Phase [Planning_Phase]
+P1[P1]
+P2{P2}
+P3[P3]
+P4[/P4/]
+P5[[P5]]
+P6[P6]
+P7{P7}
+P8[P8]
+P9[P9]
+end
+
+Transition1 --> P1
+P1 --> P3
+P3 --> P2
+P2 -- No --> P4
+P4 --> P2
+P2 -- Yes --> P5
+P5 --> P6
+P6 --> P7
+P7 -- No --> P8
+P8 --> P7
+P7 -- Yes --> P9
+
+subgraph Outreach_and_Registration [Outreach_and_Registration]
+O1[O1]
+O2[/O2/]
+O3{O3}
+O4[O4]
+O5[/O5/]
+O6[(O6)]
+O7{O7}
+O8[O8]
+O9[[O9]]
+end
+
+ArchiveDB --> O1
+O1 --> O2
+O2 --> O3
+O3 -- No --> O8
+O8 --> O3
+O3 -- Yes --> O4
+O4 --> O5
+O5 --> O6
+O6 --> O7
+O7 -- No --> O9
+O9 --> O8
+O7 -- Yes --> P9
+
+subgraph Event_Preparation [Event_Preparation]
+E1[E1]
+E2[E2]
+E3[E3]
+E4{E4}
+E5[E5]
+E6[E6]
+E7[/E7/]
+E8[[E8]]
+E9[E9]
+end
+
+P9 --> E1
+E1 --> E2
+E2 --> E3
+E3 --> E4
+E4 -- Yes --> E5
+E4 -- No --> E6
+E5 --> E6
+E6 --> E7
+E7 --> E8
+E8 --> E9
+
+subgraph Event_Day [Event_Day]
+D1([D1])
+D2[D2]
+D3[/D3/]
+D4{D4}
+D5[D5]
+D6[D6]
+D7[D7]
+D8[D8]
+D9[D9]
+end
+
+E9 --> D1
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -- Yes --> D5
+D5 --> D6
+D4 -- No --> D6
+D6 --> D7
+D7 --> D8
+D8 --> D9
+D9 --> End
+
+End --> [/Send post event survey/]
+[/Send post event survey/] --> FeedbackDB
+FeedbackDB -- Insights captured --> Vision

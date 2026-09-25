@@ -1,0 +1,72 @@
+{
+  "index": 129,
+  "context": "City council meeting",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([City Council Meeting Begins])\n    B[Call meeting to order and confirm quorum]\n    C{Is quorum present?}\n    D[Reschedule meeting and notify members]\n    E([ ])\n    F[Approve agenda]\n    G[/Receive public comments/]\n    H[[Review submitted proposals]]\n    I[(City Records Database)]\n    J[Department reports]\n    K{Is urgent business raised?}\n    L[Discuss urgent matter]\n    M[Deliberate on agenda items]\n    N{Is a motion proposed?}\n    O[Amend motion]\n    P[Vote on motion]\n    Q{Motion approved?}\n    R[Record decision in official minutes]\n    S[/Publish resolutions to public/]\n    T([Meeting Adjourned])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    D --> E\n    C -- Yes --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K -- Yes --> L\n    K -- No --> M\n    L --> M\n    M --> N\n    N -- No --> M\n    N -- Yes --> O\n    O --> P\n    P --> Q\n    Q -- No --> M\n    Q -- Yes --> R\n    R --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([City Council Meeting Begins])\nEnd([Meeting Adjourned])\nEmpty([ ])\n\nCityRecords[(City Records Database)]\nPublicArchive[(Public Archive)]\n\nStart --> Notice[/Publish public meeting notice/]\nNotice -- Legal requirement --> CityRecords\nNotice --> AgendaPrep\n\nsubgraph PreMeeting Preparation\n    AgendaPrep[Prepare meeting agenda]\n    CollectReports[/Collect department reports/]\n    LegalReview[[Conduct legal compliance review]]\n    FinalizeAgenda[Finalize agenda and distribute to council members]\n    AgendaApproved{Agenda approved by Mayor?}\nend\n\nAgendaPrep --> CollectReports\nCollectReports --> LegalReview\nLegalReview --> AgendaApproved\nAgendaApproved -- Yes --> FinalizeAgenda\nAgendaApproved -- No --> AgendaPrep\n\nFinalizeAgenda --> CallToOrder\n\nsubgraph Opening Procedures\n    CallToOrder[Call meeting to order]\n    RollCall[/Record attendance/]\n    QuorumCheck{Is quorum present?}\n    ApproveMinutes[Approve previous meeting minutes]\nend\n\nCallToOrder --> RollCall\nRollCall --> QuorumCheck\nQuorumCheck -- Yes --> ApproveMinutes\nQuorumCheck -- No --> Empty\nEmpty -- Reschedule --> End\n\nApproveMinutes --> PublicComment\n\nsubgraph Deliberation and Decisions\n    PublicComment[/Open public comment period/]\n    PresentItems[Present agenda items]\n    CouncilDiscussion[Council deliberates on proposals]\n    Vote{Motion approved?}\n    AssignActions[[Assign follow-up actions]]\nend\n\nPublicComment --> PresentItems\nPresentItems --> CouncilDiscussion\nCouncilDiscussion --> Vote\nVote -- Approved --> AssignActions\nVote -- Rejected --> PresentItems\n\nAssignActions --> UpdateRecords[Update official records]\nUpdateRecords -- Store minutes --> CityRecords\nUpdateRecords --> PublishDecisions[/Publish decisions to public/]\nPublishDecisions -- Archive copy --> PublicArchive\nPublishDecisions --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([City Council Meeting Begins])\n    B[Call meeting to order]\n    C[/Distribute agenda to members/]\n    D{Is quorum present?}\n    E[Delay meeting until quorum]\n    F([ ])\n    G[Approve previous meeting minutes]\n    H{Any corrections to minutes?}\n    I[Revise minutes as requested]\n    J[(Official Meeting Records)]\n    K[Adopt meeting agenda]\n    L{Motion to amend agenda?}\n    M[Vote on agenda amendment]\n    N[Proceed with approved agenda]\n    O[[Public Comment Session]]\n    P[/Citizens provide statements/]\n    Q{Is comment within time limit?}\n    R[Request speaker to conclude]\n    S[Close public comment period]\n    T[[Committee Reports]]\n    U[/Receive written reports/]\n    V[(City Document Archive)]\n    W[Discuss old business items]\n    X{Further deliberation needed?}\n    Y[Table item for future meeting]\n    Z[Introduce new business proposals]\n    AA{Requires formal vote?}\n    AB[Open council debate]\n    AC[Conduct vote]\n    AD{Vote passed?}\n    AE[Adopt resolution or ordinance]\n    AF[Record failed motion]\n    AG[(Legislation Database)]\n    AH[Schedule follow-up actions]\n    AI[Announce meeting adjournment]\n    AJ([Meeting Adjourned])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F --> D\n    D -- Yes --> G\n    G --> H\n    H -- Yes --> I\n    I --> J\n    H -- No --> J\n    J --> K\n    K --> L\n    L -- Yes --> M\n    M -- Approved --> N\n    M -- Rejected --> N\n    L -- No --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> R\n    R --> S\n    Q -- Yes --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -- Yes --> Y\n    Y --> Z\n    X -- No --> Z\n    Z --> AA\n    AA -- Yes --> AB\n    AB --> AC\n    AC --> AD\n    AD -- Yes --> AE\n    AE --> AG\n    AD -- No --> AF\n    AF --> AG\n    AA -- No --> AH\n    AG --> AH\n    AH --> AI\n    AI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 43,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([City Council Meeting Triggered])\nB[(Municipal Records Database)]\nC[(Public Archive Database)]\nD([Meeting Closed])\nE([ ])\nF[/Public Notice Issued/]\n\nA --> F\nF -- Published --> B\nD --> C\nE --> A\n\n%% Planning and Preparation\nsubgraph Planning and Preparation\nP1[Review annual legislative calendar]\nP2{Is meeting required by statute?}\nP3[Schedule council meeting date]\nP4[/Send invitations to council members/]\nP5[/Collect proposed agenda items/]\nP6{Agenda complete?}\nP7[Finalize meeting agenda document]\nP8[[Legal Compliance Review]]\nP9{Compliance approved?}\nP10[Revise agenda for compliance]\nend\n\nA --> P1\nP1 --> P2\nP2 -- Yes --> P3\nP2 -- No --> P5\nP3 --> P4\nP4 --> P5\nP5 --> P6\nP6 -- No --> P5\nP6 -- Yes --> P7\nP7 --> P8\nP8 --> P9\nP9 -- Approved --> P7\nP9 -- Revisions required --> P10\nP10 --> P8\n\n%% Meeting Execution\nsubgraph Meeting Execution\nM1([Call to Order])\nM2[/Verify quorum attendance/]\nM3{Quorum present?}\nM4[Reschedule meeting]\nM5[Approve previous minutes]\nM6{Minutes approved?}\nM7[Amend minutes]\nM8[Discuss agenda items]\nM9[[Public Comment Session]]\nM10{Motion proposed?}\nM11[Council vote]\nM12{Motion passed?}\nM13[Record decision in minutes]\nend\n\nP7 --> M1\nM1 --> M2\nM2 --> M3\nM3 -- No quorum --> M4\nM3 -- Quorum confirmed --> M5\nM5 --> M6\nM6 -- No --> M7\nM7 --> M5\nM6 -- Yes --> M8\nM8 --> M9\nM9 --> M10\nM10 -- No motion --> M8\nM10 -- Motion on floor --> M11\nM11 --> M12\nM12 -- Passed --> M13\nM12 -- Failed --> M8\n\n%% Post-Meeting Activities\nsubgraph Post-Meeting Activities\nR1[Compile official meeting minutes]\nR2[/Distribute summary to stakeholders/]\nR3[[Policy Implementation Process]]\nR4{Follow-up actions required?}\nR5[Assign tasks to departments]\nR6[Monitor implementation progress]\nR7[/Publish final minutes to public portal/]\nend\n\nM13 --> R1\nR1 --> R2\nR2 --> R4\nR4 -- Yes --> R5\nR4 -- No --> R7\nR5 --> R6\nR6 -- Progress tracked --> R3\nR3 --> R7\nR7 --> D",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 43,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([City Council Meeting Begins])\nB([ ])\nC[Publish meeting agenda to public portal]\nD[/Receive citizen registration requests/]\nE{Quorum present?}\nF[Call meeting to order]\nG[Reschedule session]\nH[[Verify attendance and roles]] \nI[(Council Member Database)]\nJ[Approve previous meeting minutes]\nK{Minutes approved?}\nL[Revise minutes based on feedback]\nM[Adopt meeting agenda]\nN{Agenda amendments proposed?}\nO[Vote on agenda amendments]\nP[Confirm final agenda]\nQ[/Public comments intake/]\nR{Public comment time exceeded?}\nS[Close public comment period]\nT[Department reports presentation]\nU[[Financial review process]]\nV[(Budget Records)]\nW{Budget adjustments required?}\nX[Draft budget amendment proposal]\nY[Legal compliance review]\nZ{Legal issues identified?}\nAA[Revise proposal per legal guidance]\nAB[Submit proposal for council vote]\nAC{Proposal approved?}\nAD[Implement approved policy]\nAE[Notify relevant departments]\nAF[/Publish decisions to city website/]\nAG[(Archival Records)]\nAH[Schedule follow-up actions]\nAI{Emergency motion raised?}\nAJ[Discuss emergency motion]\nAK{Emergency approved?}\nAL[Execute emergency action]\nAM[Record meeting minutes]\nAN[[Audit and compliance logging]]\nAO[(Audit Log Database)]\nAP[Prepare summary report]\nAQ[/Distribute summary to stakeholders/]\nAR{Meeting adjourned?}\nAS[Close meeting formally]\nAT([Meeting Ends])\n\nA --> B\nB --> C\nC --> D\nD --> H\nH --> I\nH --> E\nE -- Yes --> F\nE -- No --> G\nG --> AT\nF --> J\nJ --> K\nK -- No --> L\nL --> J\nK -- Yes --> M\nM --> N\nN -- Yes --> O\nN -- No --> P\nO --> P\nP --> Q\nQ --> R\nR -- Yes --> S\nR -- No --> Q\nS --> T\nT --> U\nU --> V\nU --> W\nW -- Yes --> X\nW -- No --> Y\nX --> Y\nY --> Z\nZ -- Yes --> AA\nZ -- No --> AB\nAA --> AB\nAB --> AC\nAC -- Approved --> AD\nAC -- Rejected --> AH\nAD --> AE\nAE --> AF\nAF --> AG\nAD --> AI\nAI -- Yes --> AJ\nAI -- No --> AM\nAJ --> AK\nAK -- Approved --> AL\nAK -- Denied --> AM\nAL --> AM\nAM --> AN\nAN --> AO\nAN --> AP\nAP --> AQ\nAQ --> AR\nAR -- Yes --> AS\nAR -- No --> AI\nAS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% خارج المجموعات\nStart([City Council Meeting Triggered])\nCalendar[(City Calendar Database)]\nPublicPortal[(Public Records Archive)]\nEndMeeting([Meeting Closed])\nEmptyEnd([ ])\n\nStart --> Calendar\nCalendar --> A1\n\n%% المجموعة الأولى: Preparation Phase\nsubgraph Preparation Phase\nA1[Receive agenda proposals from council members]\nA2[/Submit supporting documents/]\nA3[Clerk reviews submissions]\nA4{Are proposals complete?}\nA5[Request missing information]\nA6[Finalize draft agenda]\nA7[[Legal compliance review]] \nA8{Legal approved?}\nA9[Revise agenda items]\nA10[(Agenda Repository)]\nA11[Distribute agenda packet to members]\nA12[/Notify public of meeting/]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A3\nA4 -- Yes --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA9 --> A6\nA8 -- Yes --> A10\nA10 --> A11\nA11 --> A12\nA12 --> B1\n\n%% المجموعة الثانية: Meeting Execution\nsubgraph Meeting Execution\nB1([Call to Order])\nB2[Roll call attendance]\nB3{Is quorum present?}\nB4[Reschedule meeting]\nB5[Approve previous minutes]\nB6[/Public comment session/]\nB7{Time limit reached?}\nB8[Close public comments]\nB9[Discuss agenda items]\nB10[[Expert presentation]] \nB11{Motion proposed?}\nB12[Second the motion]\nB13{Any objections?}\nB14[Open debate]\nB15[Amend motion]\nB16[Vote on motion]\nB17{Majority achieved?}\nB18[Record decision outcome]\nB19[(Voting Record Database)]\nend\n\nB1 --> B2\nB2 --> B3\nB3 -- No --> B4\nB4 --> EndMeeting\nB3 -- Yes --> B5\nB5 --> B6\nB6 --> B7\nB7 -- No --> B6\nB7 -- Yes --> B8\nB8 --> B9\nB9 --> B10\nB10 --> B11\nB11 -- No --> B9\nB11 -- Yes --> B12\nB12 --> B13\nB13 -- Yes --> B14\nB13 -- No --> B16\nB14 --> B15\nB15 --> B16\nB16 --> B17\nB17 -- Yes --> B18\nB17 -- No --> B18\nB18 --> B19\nB19 --> C1\n\n%% المجموعة الثالثة: Post-Meeting and Follow-up\nsubgraph Post-Meeting and Follow-up\nC1[Draft official minutes]\nC2[[Administrative review]]\nC3{Corrections required?}\nC4[Revise meeting minutes]\nC5[Approve final minutes]\nC6[/Publish minutes to public/]\nC7[Assign action items]\nC8[(Task Tracking System)]\nC9{Actions completed?}\nC10[Send reminders to departments]\nC11[Archive supporting materials]\nend\n\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC4 --> C2\nC3 -- No --> C5\nC5 --> C6\nC6 --> PublicPortal\nC5 --> C7\nC7 --> C8\nC8 --> C9\nC9 -- No --> C10\nC10 --> C8\nC9 -- Yes --> C11\nC11 --> EndMeeting\nEndMeeting --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 47,
+        "edges": 55,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,135 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+
+ViewerProfile[(ViewerProfile)]
+StreamingService[(StreamingService)]
+PowerSupply[(PowerSupply)]
+
+Start --> CheckTime
+CheckTime{CheckTime}
+CheckTime -- No --> End
+CheckTime -- Yes --> PrepareLivingRoom
+
+PrepareLivingRoom[PrepareLivingRoom]
+PrepareLivingRoom --> AdjustLighting
+AdjustLighting[AdjustLighting]
+AdjustLighting --> SitDown
+SitDown[SitDown]
+SitDown --> LocateRemote
+LocateRemote[LocateRemote]
+LocateRemote --> RemoteFound{RemoteFound}
+RemoteFound -- No --> SearchRemote
+RemoteFound -- Yes --> PowerOnTV
+
+SearchRemote[SearchRemote]
+SearchRemote --> RemoteBatteryCheck
+RemoteBatteryCheck{RemoteBatteryCheck}
+RemoteBatteryCheck -- No --> ReplaceBatteries
+RemoteBatteryCheck -- Yes --> PowerOnTV
+ReplaceBatteries[ReplaceBatteries]
+ReplaceBatteries --> PowerOnTV
+
+PowerOnTV[PowerOnTV]
+PowerOnTV --> TVPowerCheck{TVPowerCheck}
+TVPowerCheck -- No --> CheckPowerConnection
+TVPowerCheck -- Yes --> TransitionEmpty1
+
+CheckPowerConnection[CheckPowerConnection]
+CheckPowerConnection --> PowerSupply
+PowerSupply --> TVPowerCheck
+
+TransitionEmpty1([TransitionEmpty1])
+
+TransitionEmpty1 --> subgraph1Start
+
+subgraph Living Room Setup
+subgraph1Start[subgraph1Start]
+subgraph1Start --> SelectInput
+SelectInput{SelectInput}
+SelectInput -- No --> ChangeInput
+SelectInput -- Yes --> AdjustVolume
+ChangeInput[ChangeInput]
+ChangeInput --> AdjustVolume
+AdjustVolume[AdjustVolume]
+AdjustVolume --> CheckSound
+CheckSound{CheckSound}
+CheckSound -- No --> TroubleshootAudio
+CheckSound -- Yes --> ReadyForContent
+TroubleshootAudio[[TroubleshootAudio]]
+TroubleshootAudio --> ReadyForContent
+ReadyForContent[ReadyForContent]
+end
+
+ReadyForContent --> ChooseSource
+
+subgraph Content Selection
+ChooseSource{ChooseSource}
+ChooseSource -- Cable --> BrowseChannels
+ChooseSource -- Streaming --> OpenApp
+ChooseSource -- Gaming --> LaunchConsole
+
+BrowseChannels[/BrowseChannels/]
+BrowseChannels --> ChannelSelected{ChannelSelected}
+ChannelSelected -- No --> BrowseChannels
+ChannelSelected -- Yes --> ConfirmSelection
+
+OpenApp[OpenApp]
+OpenApp --> AuthenticateUser
+AuthenticateUser{AuthenticateUser}
+AuthenticateUser -- No --> EnterCredentials
+AuthenticateUser -- Yes --> LoadHomepage
+EnterCredentials[/EnterCredentials/]
+EnterCredentials --> LoadHomepage
+LoadHomepage --> StreamingService
+StreamingService --> BrowseCatalog
+BrowseCatalog[/BrowseCatalog/]
+BrowseCatalog --> SelectTitle
+
+LaunchConsole[LaunchConsole]
+LaunchConsole --> SelectGame[/SelectGame/]
+SelectGame --> ConfirmSelection
+
+SelectTitle --> ConfirmSelection
+ConfirmSelection[ConfirmSelection]
+end
+
+ConfirmSelection --> Buffering
+Buffering[[Buffering]]
+Buffering --> PlaybackStart{PlaybackStart}
+PlaybackStart -- No --> RetryLoad
+PlaybackStart -- Yes --> WatchContent
+
+RetryLoad[RetryLoad]
+RetryLoad --> Buffering
+
+WatchContent[WatchContent]
+WatchContent --> AdjustDuringPlayback
+AdjustDuringPlayback{AdjustDuringPlayback}
+AdjustDuringPlayback -- Volume --> AdjustVolume
+AdjustDuringPlayback -- Change Channel --> ChooseSource
+AdjustDuringPlayback -- No --> ContinueWatching
+
+ContinueWatching[ContinueWatching]
+ContinueWatching --> SnackDecision
+SnackDecision{SnackDecision}
+SnackDecision -- Yes --> GetSnacks
+SnackDecision -- No --> MonitorEnd
+
+GetSnacks[GetSnacks]
+GetSnacks --> ResumeWatching
+ResumeWatching[ResumeWatching]
+ResumeWatching --> MonitorEnd
+
+MonitorEnd{MonitorEnd}
+MonitorEnd -- No --> ContinueWatching
+MonitorEnd -- Yes --> PowerOff
+
+PowerOff[PowerOff]
+PowerOff --> UpdateHistory
+UpdateHistory[[UpdateHistory]]
+UpdateHistory --> ViewerProfile
+ViewerProfile --> ExitEmpty
+ExitEmpty --> End

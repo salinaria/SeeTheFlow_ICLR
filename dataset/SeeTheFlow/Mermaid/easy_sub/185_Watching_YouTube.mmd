@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Open YouTube App or Website])
+End([Leave Platform])
+Idle([ ])
+
+UserDB[(User Account Database)]
+VideoDB[(Video Content Database)]
+AdDB[(Advertising Database)]
+
+Start --> HomeLoad
+HomeLoad --> LoginCheck
+LoginCheck -- Not Logged In --> ShowLogin
+LoginCheck -- Logged In --> LoadHomeFeed
+ShowLogin --> SubmitCreds
+SubmitCreds --> AuthProcess
+AuthProcess -- Success --> LoadHomeFeed
+AuthProcess -- Failure --> ShowError
+ShowError --> LoginCheck
+
+subgraph Access and Authentication
+HomeLoad[Initialize application and load homepage shell]
+LoginCheck{User authenticated?}
+ShowLogin[/Display login form/]
+SubmitCreds[/Enter email and password/]
+AuthProcess[[Validate credentials]]
+ShowError[Show authentication error message]
+end
+
+SubmitCreds --> UserDB
+AuthProcess --> UserDB
+LoadHomeFeed --> RecommendationEngine
+
+subgraph Browsing and Discovery
+LoadHomeFeed[Render personalized home feed]
+RecommendationEngine[[Generate recommendations]]
+SearchAction[/Enter search query/]
+SearchResults[Display matching videos]
+SelectVideo{Select a video to watch?}
+end
+
+RecommendationEngine --> VideoDB
+RecommendationEngine --> LoadHomeFeed
+LoadHomeFeed --> SearchAction
+SearchAction -- Query Submitted --> SearchResults
+SearchResults --> VideoDB
+SearchResults --> SelectVideo
+LoadHomeFeed --> SelectVideo
+
+subgraph Playback and Interaction
+OpenVideo[Open video watch page]
+LoadPlayer[[Initialize video player]]
+PlayVideo[Stream video content]
+AdCheck{Ad required?}
+PlayAd[Play advertisement]
+UserInteract[/Like, comment, share, or subscribe/]
+SaveHistory[[Update watch history]]
+end
+
+SelectVideo -- Yes --> OpenVideo
+SelectVideo -- No --> SearchAction
+OpenVideo --> LoadPlayer
+LoadPlayer --> AdCheck
+AdCheck -- Yes --> PlayAd
+AdCheck -- No --> PlayVideo
+PlayAd --> AdDB
+PlayAd --> PlayVideo
+PlayVideo --> VideoDB
+PlayVideo --> UserInteract
+UserInteract --> SaveHistory
+SaveHistory --> UserDB
+PlayVideo --> ExitDecision
+UserInteract --> ExitDecision
+
+ExitDecision{Continue watching?}
+ExitDecision -- Watch Next --> LoadHomeFeed
+ExitDecision -- Close App --> End
+End --> Idle

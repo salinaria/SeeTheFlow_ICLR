@@ -1,0 +1,70 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Desert Safari Inquiry Received])
+End([Safari Experience Completed])
+FeedbackDB[(Customer Feedback Database)]
+EmptyEnd([ ])
+
+Start --> CheckAvailability
+CollectFeedback[/Collect post-tour feedback form/]
+CollectFeedback --> FeedbackDB
+FeedbackDB --> EmptyEnd
+
+subgraph Booking and Reservation
+    CheckAvailability[Check tour availability]
+    SelectPackage[/Customer selects safari package/]
+    PrivateOrGroup{Private or group booking?}
+    CaptureDetails[/Enter guest details and preferences/]
+    ProcessPayment[[Process secure payment]]
+    PaymentSuccess{Payment successful?}
+    ConfirmBooking[Send booking confirmation]
+end
+
+Start --> CheckAvailability
+CheckAvailability -- Available --> SelectPackage
+CheckAvailability -- Not available --> EmptyEnd
+SelectPackage --> PrivateOrGroup
+PrivateOrGroup -- Private --> CaptureDetails
+PrivateOrGroup -- Group --> CaptureDetails
+CaptureDetails --> ProcessPayment
+ProcessPayment --> PaymentSuccess
+PaymentSuccess -- Yes --> ConfirmBooking
+PaymentSuccess -- No --> SelectPackage
+
+subgraph Pre Safari Preparation
+    SchedulePickup[Schedule hotel pickup]
+    AssignDriver[Assign driver and vehicle]
+    PrepareEquipment[Inspect vehicles and safety gear]
+    NotifyCustomer[/Send pickup details to customer/]
+end
+
+ConfirmBooking --> SchedulePickup
+SchedulePickup --> AssignDriver
+AssignDriver --> PrepareEquipment
+PrepareEquipment --> NotifyCustomer
+
+subgraph Safari Experience
+    PickupGuests[Pick up guests from location]
+    ArriveDesert[Arrive at desert camp]
+    SafetyBriefing[[Conduct safety briefing]]
+    DuneBashing[Perform dune bashing session]
+    OptionalActivities{Add optional activities?}
+    CamelRide[Arrange camel ride]
+    Sandboarding[Provide sandboarding session]
+    DinnerShow[Serve dinner and live entertainment]
+    ReturnTrip[Return guests to hotel]
+end
+
+NotifyCustomer --> PickupGuests
+PickupGuests --> ArriveDesert
+ArriveDesert --> SafetyBriefing
+SafetyBriefing --> DuneBashing
+DuneBashing --> OptionalActivities
+OptionalActivities -- Yes --> CamelRide
+OptionalActivities -- No --> DinnerShow
+CamelRide --> Sandboarding
+Sandboarding --> DinnerShow
+DinnerShow --> ReturnTrip
+ReturnTrip --> End
+End --> CollectFeedback

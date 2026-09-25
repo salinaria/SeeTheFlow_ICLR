@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Public Hearing Triggered])
+End([Hearing Closed])
+Archive[(Public Records Archive)]
+NoticeDB[(Notification Registry)]
+Exit([ ])
+
+Start --> NoticeDB
+NoticeDB -->|Initiate process| PrepNotice
+
+subgraph Pre-Hearing Preparation
+    PrepNotice[Draft public hearing notice with agenda and scope]
+    LegalReview[[Legal compliance review]]
+    PublishNotice[/Publish notice to public channels/]
+    CollectRSVP[/Receive speaker registrations/]
+    AgendaFinalize[Finalize agenda]
+    QuorumCheck{Is quorum confirmed?}
+end
+
+PrepNotice --> LegalReview
+LegalReview -->|Approved| PublishNotice
+LegalReview -->|Revisions required| PrepNotice
+PublishNotice --> NoticeDB
+PublishNotice --> CollectRSVP
+CollectRSVP --> AgendaFinalize
+AgendaFinalize --> QuorumCheck
+QuorumCheck -->|Yes| OpenSession
+QuorumCheck -->|No| Reschedule
+
+Reschedule[Reschedule hearing date]
+Reschedule --> PublishNotice
+
+subgraph Hearing Session
+    OpenSession[Call session to order]
+    OpeningStatement[Chair presents objectives and rules]
+    SpeakerQueue[Manage speaker queue]
+    TimeControl{Within allocated time?}
+    RecordTestimony[/Capture oral and written testimony/]
+    EvidenceReview[[Review submitted evidence]]
+end
+
+OpenSession --> OpeningStatement
+OpeningStatement --> SpeakerQueue
+SpeakerQueue --> TimeControl
+TimeControl -->|Yes| RecordTestimony
+TimeControl -->|No| SpeakerQueue
+RecordTestimony --> EvidenceReview
+
+subgraph Post-Hearing Actions
+    CloseComments[Close public comment period]
+    Deliberation[Panel deliberation]
+    DecisionPoint{Is additional information required?}
+    RequestInfo[/Request supplementary documents/]
+    DraftDecision[Draft formal decision]
+    ApproveDecision[[Authority approval]]
+    PublishOutcome[/Publish final decision/]
+end
+
+EvidenceReview --> CloseComments
+CloseComments --> Deliberation
+Deliberation --> DecisionPoint
+DecisionPoint -->|Yes| RequestInfo
+RequestInfo --> Deliberation
+DecisionPoint -->|No| DraftDecision
+DraftDecision --> ApproveDecision
+ApproveDecision -->|Confirmed| PublishOutcome
+PublishOutcome --> Archive
+Archive --> End
+End --> Exit

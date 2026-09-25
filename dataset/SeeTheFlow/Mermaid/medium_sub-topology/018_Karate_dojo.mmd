@@ -1,0 +1,79 @@
+flowchart TD
+
+Start([Start])
+Inquiry[/Inquiry/]
+DB[(DB)]
+End([End])
+Exit([Exit])
+Certificate[/Certificate/]
+
+Start --> Inquiry
+Inquiry -- Store lead --> DB
+DB --> OrientationCheck{OrientationCheck}
+
+subgraph Enrollment and Onboarding
+    Orientation[Orientation]
+    TrialClass[TrialClass]
+    Waiver[/Waiver/]
+    MedicalCheck{MedicalCheck}
+    Approve[Approve]
+    Reject[Reject]
+    Payment[/Payment/]
+    CreateProfile[[CreateProfile]]
+end
+
+subgraph Training Operations
+    Schedule[Schedule]
+    Warmup[Warmup]
+    Basics[Basics]
+    Kata[Kata]
+    Sparring{Sparring}
+    Kumite[Kumite]
+    Cooldown[Cooldown]
+    RecordAttendance[/RecordAttendance/]
+    UpdateProgress[[UpdateProgress]]
+end
+
+subgraph Evaluation and Advancement
+    Eligibility{Eligibility}
+    PrepClass[PrepClass]
+    Exam[Exam]
+    Result{Result}
+    Promote[Promote]
+    Feedback[Feedback]
+end
+
+OrientationCheck -- Yes --> Orientation
+OrientationCheck -- No --> Exit
+Orientation --> TrialClass
+TrialClass -- Interested --> Waiver
+TrialClass -- Not interested --> Exit
+Waiver --> MedicalCheck
+MedicalCheck -- Yes --> Approve
+MedicalCheck -- No --> Reject
+Reject --> End
+Approve --> Payment
+Payment -- Confirmed --> CreateProfile
+CreateProfile --> Schedule
+
+Schedule --> Warmup
+Warmup --> Basics
+Basics --> Kata
+Kata --> Sparring
+Sparring -- Yes --> Kumite
+Sparring -- No --> Cooldown
+Kumite --> Cooldown
+Cooldown --> RecordAttendance
+RecordAttendance --> UpdateProgress
+UpdateProgress --> Eligibility
+
+Eligibility -- Yes --> PrepClass
+Eligibility -- No --> Schedule
+PrepClass --> Exam
+Exam --> Result
+Result -- Pass --> Promote
+Result -- Fail --> Feedback
+Promote --> Certificate
+Certificate --> DB
+Feedback --> Schedule
+DB --> End

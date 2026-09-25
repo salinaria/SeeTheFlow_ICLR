@@ -1,0 +1,70 @@
+flowchart TD
+A([Start Payment Process])
+B[/Customer selects items for purchase/]
+C[Review shopping cart]
+D{Are coupons available?}
+E[/Enter coupon code manually/]
+F[Select coupon from saved list]
+G[[Validate coupon service]] 
+H{Is coupon code valid?}
+I{Has coupon expired?}
+J{Is minimum order value met?}
+K{Is coupon usage limit reached?}
+L[Calculate discount amount]
+M[Apply discount to cart total]
+N[(Coupon Database)]
+O[(Order Database)]
+P[Update order summary]
+Q[/Display updated total to customer/]
+R{Customer confirms payment?}
+S[[Process payment transaction]]
+T{Payment authorized?}
+U[Generate receipt]
+V[/Send confirmation email/]
+W[Log coupon redemption]
+X[(Redemption Records)]
+Y[Notify customer of invalid coupon]
+Z[Request alternative payment method]
+AA([End Payment Process])
+AB([ ])
+AC[Remove coupon from cart]
+AD{Customer retries coupon?}
+AE[Recalculate totals]
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> R
+E --> G
+F --> G
+G --> H
+H -- Valid --> I
+H -- Invalid --> Y
+Y --> AD
+AD -- Yes --> E
+AD -- No --> AC
+AC --> R
+I -- Not Expired --> J
+I -- Expired --> Y
+J -- شرط Met --> K
+J -- Not Met --> Y
+K -- Within Limit --> L
+K -- Limit Reached --> Y
+L --> AE
+AE --> M
+M --> P
+P --> Q
+Q --> R
+R -- Confirmed --> S
+R -- Cancelled --> AB
+S --> T
+T -- Approved --> U
+T -- Declined --> Z
+Z --> S
+U --> V
+V --> W
+W --> X
+X --> O
+O --> N
+N --> AA

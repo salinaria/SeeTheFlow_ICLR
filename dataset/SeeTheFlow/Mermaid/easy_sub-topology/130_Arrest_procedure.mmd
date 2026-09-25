@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+WarrantDB[(WarrantDB)]
+CustodyDB[(CustodyDB)]
+
+Start --> Report[/Report/]
+Report --> Assess{Assess}
+Assess -- No --> Void
+Void --> End
+Assess -- Yes --> Dispatch[Dispatch]
+Dispatch --> WarrantCheck[/WarrantCheck/]
+WarrantCheck --> WarrantDB
+WarrantDB --> Confirm{Confirm}
+
+subgraph Pre-Arrest Assessment
+RightsReview[RightsReview]
+RiskEval[RiskEval]
+SupervisorNotify[[SupervisorNotify]]
+Confirm -- Yes --> RightsReview
+Confirm -- No --> RightsReview
+RightsReview --> RiskEval
+RiskEval --> SupervisorNotify
+end
+
+SupervisorNotify --> Approach[Approach]
+
+subgraph Arrest Execution
+Identify[Identify]
+Inform[Inform]
+Compliance{Compliance}
+Restrain[Restrain]
+Force[[Force]]
+Search[Search]
+Seize[/Seize/]
+Identify --> Inform
+Inform --> Compliance
+Compliance -- Yes --> Restrain
+Compliance -- No --> Force
+Force --> Restrain
+Restrain --> Search
+Search --> Seize
+end
+
+Approach --> Identify
+
+subgraph Post-Arrest Processing
+Transport[Transport]
+Booking[/Booking/]
+Medical{Medical}
+MedicalCare[[MedicalCare]]
+Statement[Statement]
+UpdateDB[/UpdateDB/]
+Transport --> Booking
+Booking --> Medical
+Medical -- Yes --> MedicalCare
+Medical -- No --> Statement
+MedicalCare --> Statement
+Statement --> UpdateDB
+UpdateDB --> CustodyDB
+end
+
+Seize --> Transport
+CustodyDB --> End
+Booking -- Data verified --> Statement
+Search -- Contraband found --> Seize
+RiskEval -- High risk --> Dispatch

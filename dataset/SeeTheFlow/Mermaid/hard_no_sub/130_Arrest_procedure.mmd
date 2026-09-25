@@ -1,0 +1,96 @@
+flowchart TD
+S1([Arrest process initiated]) 
+A1[Receive complaint or observe offense]
+D1{Is there a valid arrest warrant?}
+A2[Verify warrant authenticity and scope]
+A3[Establish probable cause based on facts]
+D2{Probable cause confirmed?}
+A4[Conduct risk and safety assessment]
+A5[Develop operational arrest plan]
+A6[Brief arrest team on roles and rules]
+A7[Prepare restraints and safety equipment]
+A8[Dispatch units to target location]
+D3{Suspect located?}
+A9[Approach location using tactical awareness]
+D4{Immediate threat detected?}
+A10[Request backup units]
+A11[Secure perimeter]
+A12[Announce identity and intent to arrest]
+D5{Does the suspect comply?}
+A13[Issue clear verbal commands]
+A14[Apply control techniques]
+A15[Use proportionate force]
+A16[Restrain suspect with handcuffs]
+A17[Search for weapons and evidence]
+D6{Contraband discovered?}
+A18[Seize and label evidence]
+DB1[(Evidence log database)]
+A19[Inform suspect of legal rights]
+A20[Transport suspect to facility]
+A21[Complete booking procedure]
+IO1[/Capture biometric data/]
+DB2[(Criminal records database)]
+A22[Conduct medical screening]
+D7{Medical attention required?}
+A23[Provide or arrange medical care]
+A24[Conduct post-arrest interview]
+IO2[/Document statement/]
+A25[Prepare comprehensive arrest report]
+DB3[(Case management system)]
+A26[Notify prosecuting authority]
+D8{Are charges approved?}
+A27[File formal charges]
+A28[Release suspect with documentation]
+E1([Arrest procedure completed])
+E2([ ])
+
+S1 --> A1
+A1 --> D1
+D1 -- Yes --> A2
+D1 -- No --> A3
+A2 --> A4
+A3 --> D2
+D2 -- Yes --> A4
+D2 -- No --> E2
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> D3
+D3 -- Yes --> A9
+D3 -- No --> A8
+A9 --> D4
+D4 -- Yes --> A10
+D4 -- No --> A12
+A10 --> A11
+A11 --> A12
+A12 --> D5
+D5 -- Yes --> A16
+D5 -- No --> A13
+A13 --> A14
+A14 --> A15
+A15 --> A16
+A16 --> A17
+A17 --> D6
+D6 -- Yes --> A18
+D6 -- No --> A19
+A18 --> DB1
+DB1 --> A19
+A19 --> A20
+A20 --> A21
+A21 --> IO1
+IO1 --> DB2
+DB2 --> A22
+A22 --> D7
+D7 -- Yes --> A23
+D7 -- No --> A24
+A23 --> A24
+A24 --> IO2
+IO2 --> A25
+A25 --> DB3
+DB3 --> A26
+A26 --> D8
+D8 -- Approved --> A27
+D8 -- Rejected --> A28
+A27 --> E1
+A28 --> E1

@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+DB[(DB)]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[A6]
+A7[/A7/]
+A8[A8]
+A9[(A9)]
+A10[[A10]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A10
+A10 --> A9
+A9 --> Transition2
+
+Transition2 --> B1
+
+subgraph Warm-Up Routine
+B1[B1]
+B2{B2}
+B3[B3]
+B4[B4]
+B5[[B5]]
+B6[/B6/]
+end
+
+B1 --> B2
+B2 -- No --> B3
+B2 -- Yes --> B4
+B3 --> B2
+B4 --> B5
+B5 --> B6
+B6 --> C1
+
+subgraph Strength Training
+C1[C1]
+C2[/C2/]
+C3[C3]
+C4{C4}
+C5[C5]
+C6[C6]
+C7{C7}
+C8[/C8/]
+C9[[C9]]
+C10[(C10)]
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C4 -- Yes --> C6
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> C3
+C9 --> C10
+C10 --> D1
+
+D1[D1]
+D2[/D2/]
+D3[D3]
+D4{D4}
+D5[D5]
+D6[D6]
+D7[/D7/]
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -- Yes --> D5
+D4 -- No --> D6
+D5 --> D6
+D6 --> D7
+D7 -- Save --> DB
+DB --> End

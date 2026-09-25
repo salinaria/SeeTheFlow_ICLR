@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept 'lines' as the input data"/]
+    B --> C[/"Accept 'kwargs' as additional keyword arguments"/]
+    C --> D["Create an empty list named 'sents'"]
+    D --> E{"For each 'line' in 'lines'?"}
+    E -->|"Yes"| F["Call 'txt2mecab' with 'line' and 'kwargs'"]
+    F --> G["Store the result in a variable named 'sent'"]
+    G --> H["Append 'sent' to the 'sents' list"]
+    H --> E
+    E -->|"No"| I[/"Return 'sents'"/]
+    I --> J(["End"])

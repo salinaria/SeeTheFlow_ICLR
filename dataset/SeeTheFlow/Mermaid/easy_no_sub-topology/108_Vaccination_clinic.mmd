@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Start])
+    Arrival[Arrival]
+    RegistrationForm[/RegistrationForm/]
+    VerifyID[VerifyID]
+    IDDecision{IDDecision}
+    CreateRecord[CreateRecord]
+    UpdateDB[(UpdateDB)]
+    MedicalScreen[MedicalScreen]
+    EligibilityDecision{EligibilityDecision}
+    AllergyCheck[AllergyCheck]
+    ConsentForm[/ConsentForm/]
+    ConsentDecision{ConsentDecision}
+    PrepareDose[PrepareDose]
+    VaccineInventoryDB[(VaccineInventoryDB)]
+    AdministerVaccine[AdministerVaccine]
+    ObservePatient[ObservePatient]
+    ReactionDecision{ReactionDecision}
+    EmergencyProtocol[[EmergencyProtocol]]
+    RecordVaccination[RecordVaccination]
+    ScheduleNext[/ScheduleNext/]
+    ProvideCertificate[/ProvideCertificate/]
+    End([End])
+    EmptyTerminal([EmptyTerminal])
+
+    Start --> Arrival
+    Arrival -- Check-in --> RegistrationForm
+    RegistrationForm --> VerifyID
+    VerifyID --> IDDecision
+    IDDecision -- Valid --> CreateRecord
+    IDDecision -- Invalid --> EmptyTerminal
+    CreateRecord --> UpdateDB
+    UpdateDB --> MedicalScreen
+    MedicalScreen --> EligibilityDecision
+    EligibilityDecision -- Eligible --> AllergyCheck
+    EligibilityDecision -- Not eligible --> End
+    AllergyCheck --> ConsentForm
+    ConsentForm --> ConsentDecision
+    ConsentDecision -- Approved --> PrepareDose
+    ConsentDecision -- Declined --> End
+    PrepareDose --> VaccineInventoryDB
+    VaccineInventoryDB -- Stock confirmed --> AdministerVaccine
+    AdministerVaccine --> ObservePatient
+    ObservePatient --> ReactionDecision
+    ReactionDecision -- No reaction --> RecordVaccination
+    ReactionDecision -- Adverse reaction --> EmergencyProtocol
+    EmergencyProtocol -- Stabilized --> RecordVaccination
+    RecordVaccination --> ScheduleNext
+    ScheduleNext --> ProvideCertificate
+    ProvideCertificate -- Process complete --> End

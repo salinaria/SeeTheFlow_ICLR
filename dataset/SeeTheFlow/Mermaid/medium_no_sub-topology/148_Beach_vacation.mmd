@@ -1,0 +1,83 @@
+flowchart TD
+Start([Start])
+Dream[Dream]
+DecideDestination[DecideDestination]
+ResearchOptions[ResearchOptions]
+CompareBudget[CompareBudget]
+BudgetOK{BudgetOK}
+AdjustPlan[AdjustPlan]
+SelectDates[SelectDates]
+RequestTimeOff[/RequestTimeOff/]
+TimeApproved{TimeApproved}
+SearchFlights[SearchFlights]
+FlightAvailable{FlightAvailable}
+BookFlights[BookFlights]
+PaymentProcess[[PaymentProcess]] 
+PaymentSuccess{PaymentSuccess}
+ReserveHotel[ReserveHotel]
+StoreBookingDB[(StoreBookingDB)]
+PlanActivities[PlanActivities]
+CheckPassport[CheckPassport]
+PassportValid{PassportValid}
+RenewPassport[RenewPassport]
+BuyInsurance[BuyInsurance]
+PreparePackingList[PreparePackingList]
+PackBags[PackBags]
+ArrangeTransportAirport[ArrangeTransportAirport]
+TravelToAirport[TravelToAirport]
+BoardFlight[BoardFlight]
+ArriveDestination[ArriveDestination]
+CheckInHotel[CheckInHotel]
+WeatherCheck[WeatherCheck]
+WeatherGood{WeatherGood}
+BackupPlan[BackupPlan]
+EnjoyBeach[EnjoyBeach]
+HandleIssues{HandleIssues}
+ReturnHome[ReturnHome]
+End([End])
+Empty([Empty])
+
+Start -- Begin --> Dream
+Dream -- Increases motivation --> DecideDestination
+DecideDestination -- Explore options --> ResearchOptions
+ResearchOptions -- Estimate costs --> CompareBudget
+CompareBudget --> BudgetOK
+BudgetOK -- No --> AdjustPlan
+AdjustPlan --> ResearchOptions
+BudgetOK -- Yes --> SelectDates
+SelectDates -- Submit request --> RequestTimeOff
+RequestTimeOff --> TimeApproved
+TimeApproved -- Denied --> SelectDates
+TimeApproved -- Approved --> SearchFlights
+SearchFlights --> FlightAvailable
+FlightAvailable -- No seats --> SelectDates
+FlightAvailable -- Available --> BookFlights
+BookFlights --> PaymentProcess
+PaymentProcess --> PaymentSuccess
+PaymentSuccess -- Failure --> SearchFlights
+PaymentSuccess -- Success --> ReserveHotel
+ReserveHotel --> StoreBookingDB
+StoreBookingDB -- Confirm reservations --> PlanActivities
+PlanActivities --> CheckPassport
+CheckPassport --> PassportValid
+PassportValid -- Expired --> RenewPassport
+RenewPassport --> BuyInsurance
+PassportValid -- Valid --> BuyInsurance
+BuyInsurance --> PreparePackingList
+PreparePackingList --> PackBags
+PackBags --> ArrangeTransportAirport
+ArrangeTransportAirport --> TravelToAirport
+TravelToAirport --> BoardFlight
+BoardFlight --> ArriveDestination
+ArriveDestination -- Landed safely --> CheckInHotel
+CheckInHotel --> WeatherCheck
+WeatherCheck --> WeatherGood
+WeatherGood -- Storm --> BackupPlan
+WeatherGood -- Clear skies --> EnjoyBeach
+BackupPlan --> EnjoyBeach
+EnjoyBeach --> HandleIssues
+HandleIssues -- Minor --> EnjoyBeach
+HandleIssues -- Serious --> ReturnHome
+EnjoyBeach -- Vacation complete --> ReturnHome
+ReturnHome --> End
+End --> Empty

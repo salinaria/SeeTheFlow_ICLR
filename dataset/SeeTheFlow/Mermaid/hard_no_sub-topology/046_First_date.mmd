@@ -1,0 +1,100 @@
+flowchart TD
+Start([Start])
+EmptyStart([EmptyStart])
+DefineIntent[DefineIntent]
+GoalsDB[(GoalsDB)]
+ReviewProfile[ReviewProfile]
+AttractionCheck{AttractionCheck}
+StopNoInterest([StopNoInterest])
+ChooseVenue[ChooseVenue]
+VenueOptionsIO[/VenueOptionsIO/]
+BudgetCheck{BudgetCheck}
+AdjustBudget[AdjustBudget]
+ScheduleCheck{ScheduleCheck}
+ProposeDate[ProposeDate]
+WaitResponse[WaitResponse]
+ResponseDecision{ResponseDecision}
+ConfirmDetails[ConfirmDetails]
+EndNo([EndNo])
+CalendarDB[(CalendarDB)]
+PrepareOutfit[PrepareOutfit]
+OutfitDecision{OutfitDecision}
+Grooming[Grooming]
+TravelPlan[TravelPlan]
+TransportIO[/TransportIO/]
+ArrivalDecision{ArrivalDecision}
+WaitArrival[WaitArrival]
+Greeting[Greeting]
+IceBreaker[IceBreaker]
+ConversationFlow[[ConversationFlow]]
+CommonInterests[CommonInterests]
+OrderFood[OrderFood]
+FoodDecision{FoodDecision}
+ActiveListen[ActiveListen]
+PhoneCheckDecision{PhoneCheckDecision}
+Refocus[Refocus]
+BillDecision{BillDecision}
+PaymentProcess[PaymentProcess]
+FeedbackDecision{FeedbackDecision}
+PlanNextDate[PlanNextDate]
+PoliteClose[PoliteClose]
+FollowUpMessage[/FollowUpMessage/]
+EndSuccess([EndSuccess])
+EndNeutral([EndNeutral])
+EndFail([EndFail])
+EmptyEnd([EmptyEnd])
+
+Start --> EmptyStart
+EmptyStart --> DefineIntent
+DefineIntent --> GoalsDB
+GoalsDB --> ReviewProfile
+ReviewProfile --> AttractionCheck
+AttractionCheck -- No --> StopNoInterest
+AttractionCheck -- Yes --> ChooseVenue
+ChooseVenue --> VenueOptionsIO
+VenueOptionsIO --> BudgetCheck
+BudgetCheck -- No --> AdjustBudget
+AdjustBudget --> ScheduleCheck
+BudgetCheck -- Yes --> ScheduleCheck
+ScheduleCheck -- No --> ProposeDate
+ScheduleCheck -- Yes --> ProposeDate
+ProposeDate --> WaitResponse
+WaitResponse --> ResponseDecision
+ResponseDecision -- No --> EndNo
+ResponseDecision -- Yes --> ConfirmDetails
+ConfirmDetails --> CalendarDB
+CalendarDB --> PrepareOutfit
+PrepareOutfit --> OutfitDecision
+OutfitDecision -- No --> PrepareOutfit
+OutfitDecision -- Yes --> Grooming
+Grooming --> TravelPlan
+TravelPlan --> TransportIO
+TransportIO --> ArrivalDecision
+ArrivalDecision -- No --> WaitArrival
+ArrivalDecision -- Yes --> Greeting
+WaitArrival --> Greeting
+Greeting --> IceBreaker
+IceBreaker --> ConversationFlow
+ConversationFlow --> CommonInterests
+CommonInterests --> OrderFood
+OrderFood --> FoodDecision
+FoodDecision -- No --> ActiveListen
+FoodDecision -- Yes --> ActiveListen
+ActiveListen --> PhoneCheckDecision
+PhoneCheckDecision -- Yes --> Refocus
+PhoneCheckDecision -- No --> BillDecision
+Refocus --> BillDecision
+BillDecision -- Yes --> PaymentProcess
+BillDecision -- Not yet --> ActiveListen
+PaymentProcess --> FeedbackDecision
+FeedbackDecision -- Yes --> PlanNextDate
+FeedbackDecision -- Unsure --> PoliteClose
+FeedbackDecision -- No --> PoliteClose
+PlanNextDate --> FollowUpMessage
+PoliteClose --> FollowUpMessage
+FollowUpMessage -- Positive reply --> EndSuccess
+FollowUpMessage -- Neutral reply --> EndNeutral
+FollowUpMessage -- No reply --> EndFail
+EndSuccess --> EmptyEnd
+EndNeutral --> EmptyEnd
+EndFail --> EmptyEnd

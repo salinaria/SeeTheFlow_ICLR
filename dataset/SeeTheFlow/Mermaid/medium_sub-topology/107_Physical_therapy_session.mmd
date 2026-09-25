@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+EHR[(EHR)]
+BillingDB[(BillingDB)]
+
+Start -->|e| CheckIn
+
+subgraph Patient Intake and Preparation
+CheckIn[/CheckIn/]
+VerifyInfo[VerifyInfo]
+Consent{Consent}
+CollectForms[/CollectForms/]
+Vitals[Vitals]
+UpdateEHR[UpdateEHR]
+RoomAssign[RoomAssign]
+CheckIn --> VerifyInfo
+VerifyInfo --> Consent
+Consent -- No --> CollectForms
+CollectForms --> Consent
+Consent -- Yes --> Vitals
+Vitals --> UpdateEHR
+UpdateEHR --> RoomAssign
+end
+
+RoomAssign -->|e| InitialInterview
+
+subgraph Assessment and Planning
+InitialInterview[InitialInterview]
+ReviewHistory[[ReviewHistory]]
+PainAssessment[/PainAssessment/]
+RedFlags{RedFlags}
+ReferOut[ReferOut]
+PhysicalExam[PhysicalExam]
+FunctionalTests[FunctionalTests]
+ClinicalImpression[ClinicalImpression]
+DefineGoals[DefineGoals]
+PlanProgram[[PlanProgram]]
+InitialInterview --> ReviewHistory
+ReviewHistory --> PainAssessment
+PainAssessment --> RedFlags
+RedFlags -- Yes --> ReferOut
+RedFlags -- No --> PhysicalExam
+PhysicalExam --> FunctionalTests
+FunctionalTests --> ClinicalImpression
+ClinicalImpression --> DefineGoals
+DefineGoals --> PlanProgram
+end
+
+ReferOut -->|e| End
+PlanProgram -->|e| BeginTreatment
+
+subgraph Treatment Execution
+BeginTreatment([BeginTreatment])
+WarmUp[WarmUp]
+ManualTherapy[ManualTherapy]
+TherapeuticExercises[TherapeuticExercises]
+Modalities[/Modalities/]
+PatientResponse{PatientResponse}
+AdjustIntervention[AdjustIntervention]
+Education[Education]
+HomeProgram[[HomeProgram]]
+ProgressNote[ProgressNote]
+BeginTreatment --> WarmUp
+WarmUp --> ManualTherapy
+ManualTherapy --> TherapeuticExercises
+TherapeuticExercises --> Modalities
+Modalities --> PatientResponse
+PatientResponse -- No --> AdjustIntervention
+AdjustIntervention --> TherapeuticExercises
+PatientResponse -- Yes --> Education
+Education --> HomeProgram
+HomeProgram --> ProgressNote
+end
+
+ProgressNote -->|e| EHR
+EHR --> BillingProcess
+BillingProcess[BillingProcess]
+BillingProcess --> BillingDB
+BillingDB -->|e| ScheduleNext
+ScheduleNext{ScheduleNext}
+ScheduleNext -- Yes --> Start
+ScheduleNext -- No --> DischargePlan
+DischargePlan[DischargePlan]
+DischargePlan --> End
+End --> EmptyEnd

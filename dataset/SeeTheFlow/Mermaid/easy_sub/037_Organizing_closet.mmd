@@ -1,0 +1,60 @@
+flowchart TD
+
+Start([Start Organizing Closet])
+End([Organized Closet Achieved])
+Transition([ ])
+InventoryDB[(Inventory List)]
+DonationCenter[(Donation Log)]
+
+Start --> AssessSpace
+AssessSpace -->|Space reviewed| Transition
+Transition --> SortItems
+
+subgraph Preparation Phase
+    AssessSpace[Evaluate current closet space and layout]
+    GatherSupplies[Collect boxes, bins, and cleaning supplies]
+    SetGoals[/Define organization goals and preferences/]
+end
+
+subgraph Sorting and Decision Phase
+    SortItems[Remove all items from closet]
+    Categorize[Group items by type and usage]
+    KeepDecision{Is the item frequently used?}
+    ConditionCheck{Is the item damaged or worn out?}
+    DonateItems[Place suitable items in donation box]
+    DiscardItems[Dispose of unusable items responsibly]
+    KeepItems[Set aside items to keep]
+end
+
+subgraph Arrangement Phase
+    CleanCloset[Clean shelves, rods, and floor thoroughly]
+    PlanLayout[[Design functional storage layout]]
+    InstallOrganizers[Install shelves, dividers, and hooks]
+    ArrangeClothes[Hang and fold clothes neatly]
+    StoreAccessories[Organize shoes and accessories]
+    UpdateInventory[/Record kept items in inventory list/]
+end
+
+AssessSpace --> GatherSupplies
+GatherSupplies --> SetGoals
+SetGoals -->|Goals defined| SortItems
+
+SortItems --> Categorize
+Categorize --> KeepDecision
+KeepDecision -- Yes --> KeepItems
+KeepDecision -- No --> ConditionCheck
+ConditionCheck -- Yes --> DonateItems
+ConditionCheck -- No --> DiscardItems
+
+DonateItems -->|Log donation| DonationCenter
+DiscardItems --> CleanCloset
+KeepItems --> CleanCloset
+DonationCenter --> CleanCloset
+
+CleanCloset --> PlanLayout
+PlanLayout --> InstallOrganizers
+InstallOrganizers --> ArrangeClothes
+ArrangeClothes --> StoreAccessories
+StoreAccessories --> UpdateInventory
+UpdateInventory --> InventoryDB
+InventoryDB -->|Inventory updated| End

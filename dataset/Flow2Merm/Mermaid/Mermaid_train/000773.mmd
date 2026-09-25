@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive 'arr' and 'n'"/]
+    B --> C["Initialize 'noOfZeroes' with zeros"]
+    C --> D["Initialize 'count' to 0"]
+    D --> E["Set 'noOfZeroes[n - 1]' to '1 - arr[n - 1]'"]
+    E --> F["Iterate from 'n - 2' down to '0'"]
+    F --> G["Set 'noOfZeroes[i]' to 'noOfZeroes[i + 1]'"]
+    G --> H{"'arr[i]' is 0?"}
+    H -->|"Yes"| I["Increment 'noOfZeroes[i]'"]
+    I --> J
+    H -->|"No"| J["Iterate from '0' to 'n - 1'"]
+    J --> K{"'arr[i]' is 1?"}
+    K -->|"Yes"| L["Increment 'count' by 'noOfZeroes[i]'"]
+    L --> M
+    K -->|"No"| M
+    M --> N[/"Return 'count'"/]
+    N --> O(["End"])

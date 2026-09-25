@@ -1,0 +1,14 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive an integer `n` as input"/]
+    B --> C["Initialize `result` to `False`"]
+    C --> D["Calculate the square root of `n` and convert to integer"]
+    D --> E{"Start loop with `i` from 2 to square root of `n`"}
+    E --> F{"Check if `n` is divisible by `i`"}
+    F -->|Yes| G["Set `result` to `True`"]
+    G --> H{"Is `i` less than square root of `n`?"}
+    H -->|Yes| E
+    H -->|No| I[/"Return the value of `result`"/]
+    F -->|No| J{"Is `i` less than square root of `n`?"}
+    J -->|Yes| E
+    J -->|No| I
+    I --> K(["End"])

@@ -1,0 +1,110 @@
+flowchart TD
+Start([Charity Event Initiated])
+Empty1([ ])
+DefineVision[Define the charitable mission and impact goals]
+ApproveConcept{Is the event concept aligned with mission?}
+ReviseConcept[Refine event theme and objectives]
+ConceptApproved[Concept approval]
+BudgetPlan[Prepare detailed budget forecast]
+BudgetDB[(Budget Records)]
+BudgetApproved{Is budget approved by board?}
+AdjustBudget[Adjust projected expenses and revenues]
+FormCommittee[Establish organizing committee]
+AssignRoles[Assign leadership roles]
+CreateTimeline[Develop master schedule]
+VenueResearch[Research potential venues]
+VenueSelected{Venue selected?}
+NegotiateVenue[Negotiate venue terms]
+SignContract[Sign venue contract]
+SponsorOutreach[Launch sponsor outreach]
+SponsorsSecured{Minimum sponsorship secured?}
+FollowUpSponsors[Follow up with prospects]
+MarketingPlan[[Marketing strategy development]]
+LaunchCampaign[Launch promotional campaign]
+TicketSales[/Ticket sales platform/]
+SalesMonitor[Monitor ticket sales performance]
+SalesOnTrack{Are ticket sales on target?}
+IntensifyMarketing[Increase promotional efforts]
+VolunteerRecruitment[Recruit event volunteers]
+VolunteersConfirmed{Sufficient volunteers confirmed?}
+TrainingSession[Conduct volunteer training]
+ProgramDesign[[Program agenda planning]]
+ConfirmSpeakers[Confirm speakers and performers]
+LogisticsPlan[Finalize logistics plan]
+VendorBooking[Book catering and equipment vendors]
+PermitsCheck{Are permits required?}
+ApplyPermits[Submit permit applications]
+PermitsApproved{Permits approved?}
+DonationSystem[/Online donation system/]
+PaymentGateway[(Payment Gateway Database)]
+RiskAssessment[Conduct risk assessment]
+RiskMitigated{Risks acceptable?}
+ContingencyPlan[Develop contingency measures]
+EventDayPrep[Prepare venue and materials]
+EventExecution[Execute charity event]
+CollectDonations[/Collect onsite donations/]
+DonorDB[(Donor Database)]
+ReconcileAccounts[Reconcile income and expenses]
+ImpactReport[Prepare impact and financial report]
+ThankYouNotes[Send appreciation messages]
+ArchiveData[Archive event documentation]
+End([Event Closed])
+
+Start --> Empty1
+Empty1 --> DefineVision
+DefineVision --> ApproveConcept
+ApproveConcept -- No --> ReviseConcept
+ReviseConcept --> DefineVision
+ApproveConcept -- Yes --> ConceptApproved
+ConceptApproved --> BudgetPlan
+BudgetPlan --> BudgetDB
+BudgetPlan --> BudgetApproved
+BudgetApproved -- No --> AdjustBudget
+AdjustBudget --> BudgetPlan
+BudgetApproved -- Yes --> FormCommittee
+FormCommittee --> AssignRoles
+AssignRoles --> CreateTimeline
+CreateTimeline --> VenueResearch
+VenueResearch --> VenueSelected
+VenueSelected -- No --> VenueResearch
+VenueSelected -- Yes --> NegotiateVenue
+NegotiateVenue --> SignContract
+SignContract --> SponsorOutreach
+SponsorOutreach --> SponsorsSecured
+SponsorsSecured -- No --> FollowUpSponsors
+FollowUpSponsors --> SponsorOutreach
+SponsorsSecured -- Yes --> MarketingPlan
+MarketingPlan --> LaunchCampaign
+LaunchCampaign --> TicketSales
+TicketSales --> SalesMonitor
+SalesMonitor --> SalesOnTrack
+SalesOnTrack -- No --> IntensifyMarketing
+IntensifyMarketing --> LaunchCampaign
+SalesOnTrack -- Yes --> VolunteerRecruitment
+VolunteerRecruitment --> VolunteersConfirmed
+VolunteersConfirmed -- No --> VolunteerRecruitment
+VolunteersConfirmed -- Yes --> TrainingSession
+TrainingSession --> ProgramDesign
+ProgramDesign --> ConfirmSpeakers
+ConfirmSpeakers --> LogisticsPlan
+LogisticsPlan --> VendorBooking
+VendorBooking --> PermitsCheck
+PermitsCheck -- Yes --> ApplyPermits
+ApplyPermits --> PermitsApproved
+PermitsApproved -- No --> ApplyPermits
+PermitsCheck -- No --> DonationSystem
+PermitsApproved -- Yes --> DonationSystem
+DonationSystem --> PaymentGateway
+DonationSystem --> RiskAssessment
+RiskAssessment --> RiskMitigated
+RiskMitigated -- No --> ContingencyPlan
+ContingencyPlan --> RiskAssessment
+RiskMitigated -- Yes --> EventDayPrep
+EventDayPrep --> EventExecution
+EventExecution --> CollectDonations
+CollectDonations --> DonorDB
+CollectDonations --> ReconcileAccounts
+ReconcileAccounts --> ImpactReport
+ImpactReport --> ThankYouNotes
+ThankYouNotes --> ArchiveData
+ArchiveData --> End

@@ -1,0 +1,62 @@
+flowchart TD
+    A([Start Watering Process])
+    B([ ])
+    C[Review today's watering schedule and plant list]
+    D[/Check weather conditions/]
+    E{Is rain expected today?}
+    F[Postpone watering tasks]
+    G[Proceed with watering routine]
+    H[/Inspect soil moisture level/]
+    I{Is soil already moist?}
+    J[Skip watering for this plant]
+    K[Prepare watering equipment]
+    L[[Inspect hose and nozzle assembly]]
+    M{Equipment functional?}
+    N[Repair or replace faulty parts]
+    O[(Water usage log database)]
+    P[/Fill watering can or connect hose/]
+    Q[Move to plant location]
+    R[Adjust water flow rate]
+    S[Water plant at soil base]
+    T{Water draining properly?}
+    U[Loosen soil to improve drainage]
+    V[Continue steady watering]
+    W[Observe plant response and leaf condition]
+    X{Signs of overwatering?}
+    Y[Reduce volume and stop watering]
+    Z[Clean and store equipment properly]
+    AA[Record completed task in log]
+    AB([End Watering Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> G
+    F --> O
+    G --> H
+    H --> I
+    I -- Yes --> J
+    I -- No --> K
+    J --> Q
+    K --> L
+    L --> M
+    M -- No --> N
+    M -- Yes --> P
+    N --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T -- No --> U
+    T -- Yes --> V
+    U --> V
+    V --> W
+    W --> X
+    X -- Yes --> Y
+    X -- No --> Z
+    Y --> Z
+    Z --> AA
+    AA --> O
+    O --> AB

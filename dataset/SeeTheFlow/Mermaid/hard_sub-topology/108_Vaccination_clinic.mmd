@@ -1,0 +1,132 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+ExitNoVaccine([ExitNoVaccine])
+ExternalRegistry[(ExternalRegistry)]
+InventoryDB[(InventoryDB)]
+AdverseEventDB[(AdverseEventDB)]
+
+Start --> ArrivalCheck
+
+%% Registration and Intake
+subgraph Registration and Intake
+ArrivalCheck[ArrivalCheck]
+QueueMgmt[QueueMgmt]
+PreScreenForm[/PreScreenForm/]
+IDCheck[IDCheck]
+InsuranceCheck[InsuranceCheck]
+CreateRecord[[CreateRecord]]
+ConsentInfo[/ConsentInfo/]
+ConsentDecision{ConsentDecision}
+GuardianConsent[/GuardianConsent/]
+EligibilityCheck{EligibilityCheck}
+ContraindicationReview[ContraindicationReview]
+RegistrationComplete[RegistrationComplete]
+
+ArrivalCheck --> QueueMgmt
+QueueMgmt --> PreScreenForm
+PreScreenForm --> IDCheck
+IDCheck --> InsuranceCheck
+InsuranceCheck --> CreateRecord
+CreateRecord --> ConsentInfo
+ConsentInfo --> ConsentDecision
+ConsentDecision -- No --> ExitNoVaccine
+ConsentDecision -- Yes --> EligibilityCheck
+EligibilityCheck -- No --> ContraindicationReview
+EligibilityCheck -- Yes --> RegistrationComplete
+ContraindicationReview --> GuardianConsent
+GuardianConsent --> RegistrationComplete
+end
+
+RegistrationComplete --> ClinicalAssessment
+
+%% Clinical Assessment
+subgraph Clinical Assessment
+ClinicalAssessment[ClinicalAssessment]
+VitalsCheck[VitalsCheck]
+MedicalHistoryReview[MedicalHistoryReview]
+AllergyCheck{AllergyCheck}
+TempCheck{TempCheck}
+DeferVaccination[DeferVaccination]
+SelectVaccine[[SelectVaccine]]
+DoseValidation{DoseValidation}
+LotScan[/LotScan/]
+UpdateInventory[UpdateInventory]
+AssessmentComplete[AssessmentComplete]
+
+ClinicalAssessment --> VitalsCheck
+VitalsCheck --> MedicalHistoryReview
+MedicalHistoryReview --> AllergyCheck
+AllergyCheck -- Yes --> DeferVaccination
+AllergyCheck -- No --> TempCheck
+TempCheck -- Yes --> DeferVaccination
+TempCheck -- No --> SelectVaccine
+SelectVaccine --> DoseValidation
+DoseValidation -- No --> SelectVaccine
+DoseValidation -- Yes --> LotScan
+LotScan --> UpdateInventory
+UpdateInventory --> AssessmentComplete
+UpdateInventory --> InventoryDB
+end
+
+AssessmentComplete --> AdministrationPrep
+DeferVaccination -- Notify patient --> End
+
+%% Vaccine Administration
+subgraph Vaccine Administration
+AdministrationPrep[AdministrationPrep]
+HandHygiene[HandHygiene]
+PPECheck[PPECheck]
+ConfirmPatient[ConfirmPatient]
+InjectionSitePrep[InjectionSitePrep]
+AdministerVaccine[[AdministerVaccine]]
+SharpsDisposal[SharpsDisposal]
+ApplyBandage[ApplyBandage]
+DocumentAdministration[/DocumentAdministration/]
+PrintCard[/PrintCard/]
+ObservationStart[ObservationStart]
+
+AdministrationPrep --> HandHygiene
+HandHygiene --> PPECheck
+PPECheck --> ConfirmPatient
+ConfirmPatient --> InjectionSitePrep
+InjectionSitePrep --> AdministerVaccine
+AdministerVaccine --> SharpsDisposal
+SharpsDisposal --> ApplyBandage
+ApplyBandage --> DocumentAdministration
+DocumentAdministration --> PrintCard
+PrintCard --> ObservationStart
+DocumentAdministration --> ExternalRegistry
+end
+
+ObservationStart --> ObservationPhase
+
+%% Observation and Follow-up
+subgraph Observation and Follow-up
+ObservationPhase[ObservationPhase]
+TimerSet[TimerSet]
+ReactionCheck{ReactionCheck}
+EmergencyProtocol[[EmergencyProtocol]]
+ProvideCare[ProvideCare]
+RecordAdverseEvent[/RecordAdverseEvent/]
+ScheduleNextDose[ScheduleNextDose]
+ProvideAftercare[/ProvideAftercare/]
+FeedbackRequest[/FeedbackRequest/]
+CloseVisit[CloseVisit]
+
+ObservationPhase --> TimerSet
+TimerSet --> ReactionCheck
+ReactionCheck -- Yes --> EmergencyProtocol
+ReactionCheck -- No --> ScheduleNextDose
+EmergencyProtocol --> ProvideCare
+ProvideCare --> RecordAdverseEvent
+RecordAdverseEvent --> AdverseEventDB
+RecordAdverseEvent --> ScheduleNextDose
+ScheduleNextDose --> ProvideAftercare
+ProvideAftercare --> FeedbackRequest
+FeedbackRequest --> CloseVisit
+end
+
+CloseVisit -- Completed --> End

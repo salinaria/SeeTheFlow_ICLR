@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Customer Arrives at Boutique])
+End([Visit Completed])
+ExitEmpty([ ])
+
+TrafficTrigger[/Foot traffic from mall corridor/]
+CustomerDB[(Customer Profile Database)]
+InventoryDB[(Inventory System)]
+POSDB[(Sales Records Database)]
+
+Start --> TrafficTrigger
+TrafficTrigger --> EntranceDecision{Enter store?}
+EntranceDecision -- Yes --> EnterStore
+EntranceDecision -- No --> ExitEmpty
+ExitEmpty --> End
+
+subgraph Arrival_and_Greeting [Arrival and Greeting Phase]
+
+EnterStore[Customer walks into the boutique]
+AmbientCheck{Store ambiance appealing?}
+OfferGreeting[Associate greets the customer warmly]
+BrowseIndependently[Customer explores independently]
+CaptureProfile[/Collect customer preferences/]
+RetrieveProfile[[Load customer history]]
+
+EnterStore --> AmbientCheck
+AmbientCheck -- Positive --> OfferGreeting
+AmbientCheck -- Neutral --> BrowseIndependently
+OfferGreeting --> CaptureProfile
+CaptureProfile --> RetrieveProfile
+RetrieveProfile --> CustomerDB
+BrowseIndependently --> SectionSelect
+
+end
+
+subgraph Product_Exploration [Product Exploration and Fitting]
+
+SectionSelect[Select product category]
+RecommendItems[[Personalized recommendations]]
+DisplayOptions[/Show curated items/]
+CheckStock{Item available in size?}
+QueryInventory[/Check stock levels/]
+TryOn[Customer tries selected items]
+FitDecision{Fit and style satisfactory?}
+SuggestAlternatives[Propose alternative items]
+AddToCart[Add item to purchase list]
+
+SectionSelect --> RecommendItems
+RecommendItems --> DisplayOptions
+DisplayOptions --> CheckStock
+CheckStock -- No --> QueryInventory
+QueryInventory --> InventoryDB
+InventoryDB --> SuggestAlternatives
+SuggestAlternatives --> DisplayOptions
+CheckStock -- Yes --> TryOn
+TryOn --> FitDecision
+FitDecision -- No --> SuggestAlternatives
+FitDecision -- Yes --> AddToCart
+
+end
+
+subgraph Checkout_Process [Checkout and Payment]
+
+ProceedCheckout{Ready to purchase?}
+UpsellOffer[Suggest complementary products]
+FinalizeSelection[Confirm final items]
+InitiatePOS[[Process transaction]]
+PaymentMethod{Select payment method}
+CapturePayment[/Collect payment details/]
+PaymentSuccess{Payment approved?}
+PrintReceipt[/Generate receipt/]
+UpdateSales[(Record transaction)]
+ThankCustomer[Associate thanks customer sincerely]
+
+AddToCart --> ProceedCheckout
+ProceedCheckout -- Continue shopping --> SectionSelect
+ProceedCheckout -- Proceed --> UpsellOffer
+UpsellOffer --> FinalizeSelection
+FinalizeSelection --> InitiatePOS
+InitiatePOS --> PaymentMethod
+PaymentMethod --> CapturePayment
+CapturePayment --> PaymentSuccess
+PaymentSuccess -- No --> PaymentMethod
+PaymentSuccess -- Yes --> PrintReceipt
+PrintReceipt --> UpdateSales
+UpdateSales --> POSDB
+UpdateSales --> InventoryDB
+PrintReceipt --> ThankCustomer
+
+end
+
+ThankCustomer --> FeedbackRequest[/Request customer feedback/]
+FeedbackRequest --> End

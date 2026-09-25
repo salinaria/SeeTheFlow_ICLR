@@ -1,0 +1,49 @@
+flowchart TD
+    START([Start Application])
+    INFO[/Review passport requirements online/]
+    CREATE[Create online account]
+    LOGINDEC{Existing user account?}
+    REGISTER[Register new profile]
+    LOGIN[Access application portal]
+    FORM[Complete passport application form]
+    UPLOAD[/Upload identity and citizenship documents/]
+    PAY[Submit processing fee]
+    FEEDEC{Payment authorized?}
+    GATEWAY[[Process payment transaction]]
+    PAYDB[(Payment Records Database)]
+    SCHEDULE[Schedule biometric appointment]
+    APPT[/Attend passport office appointment/]
+    BIOMETRIC[Capture photo and fingerprints]
+    BGCHECK[[Run background verification]]
+    CHECKDEC{Application approved?}
+    PRINT[Print passport booklet]
+    NOTIFY[/Send collection notification/]
+    COLLECT[Collect passport in person]
+    REJECT([Application Closed])
+    END([Passport Issued])
+    EMPTY([ ])
+
+    START --> INFO
+    INFO --> CREATE
+    CREATE --> LOGINDEC
+    LOGINDEC -- No --> REGISTER
+    LOGINDEC -- Yes --> LOGIN
+    REGISTER --> LOGIN
+    LOGIN --> FORM
+    FORM --> UPLOAD
+    UPLOAD --> PAY
+    PAY --> GATEWAY
+    GATEWAY --> PAYDB
+    PAYDB --> FEEDEC
+    FEEDEC -- Approved --> SCHEDULE
+    FEEDEC -- Declined --> PAY
+    SCHEDULE --> APPT
+    APPT --> BIOMETRIC
+    BIOMETRIC --> BGCHECK
+    BGCHECK --> CHECKDEC
+    CHECKDEC -- Yes --> PRINT
+    CHECKDEC -- No --> REJECT
+    PRINT --> NOTIFY
+    NOTIFY --> COLLECT
+    COLLECT --> END
+    REJECT --> EMPTY

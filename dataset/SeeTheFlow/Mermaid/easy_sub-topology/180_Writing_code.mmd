@@ -1,0 +1,87 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+RepoDB[(RepoDB)]
+Artifacts[(Artifacts)]
+
+Start --> Idea
+
+subgraph Planning Phase
+Idea[Idea]
+Requirements[/Requirements/]
+Scope{Scope}
+Research[Research]
+Plan[Plan]
+Estimate[/Estimate/]
+end
+
+subgraph Design Phase
+Design[Design]
+Interfaces[Interfaces]
+DataModel[DataModel]
+ReviewDesign{ReviewDesign}
+ReviseDesign[ReviseDesign]
+end
+
+subgraph Implementation Phase
+Setup[Setup]
+FeatureBranch[FeatureBranch]
+Code[Code]
+Refactor[[Refactor]]
+SelfReview[SelfReview]
+Commit[/Commit/]
+end
+
+subgraph Quality Assurance
+WriteTests[WriteTests]
+RunTests[[RunTests]]
+TestsPass{TestsPass}
+FixBugs[FixBugs]
+Build[/Build/]
+end
+
+subgraph Integration and Delivery
+Push[/Push/]
+CI[[CI]]
+CIPass{CIPass}
+Merge[Merge]
+Deploy[/Deploy/]
+end
+
+Start --> Idea
+Idea --> Requirements
+Requirements --> Scope
+Scope -- No --> Research
+Research --> Plan
+Scope -- Yes --> Plan
+Plan --> Estimate
+Estimate --> Design
+Design --> Interfaces
+Interfaces --> DataModel
+DataModel --> ReviewDesign
+ReviewDesign -- No --> ReviseDesign
+ReviseDesign --> Design
+ReviewDesign -- Yes --> Setup
+Setup --> FeatureBranch
+FeatureBranch --> Code
+Code --> Refactor
+Refactor --> SelfReview
+SelfReview --> WriteTests
+WriteTests --> RunTests
+RunTests --> TestsPass
+TestsPass -- No --> FixBugs
+FixBugs --> Code
+TestsPass -- Yes --> Commit
+Commit --> RepoDB
+Commit --> Push
+Push --> CI
+CI --> CIPass
+CIPass -- No --> FixBugs
+CIPass -- Yes --> Merge
+Merge --> Build
+Build --> Artifacts
+Build --> Deploy
+Deploy --> End
+End --> Abort

@@ -1,0 +1,96 @@
+flowchart TD
+Start([Start])
+OfferAccepted{OfferAccepted}
+CreateEmployeeRecord[CreateEmployeeRecord]
+EmployeeDB[(EmployeeDB)]
+SendWelcomeEmail[SendWelcomeEmail]
+ProvidePortalAccess[ProvidePortalAccess]
+PortalCredentials[/PortalCredentials/]
+PreBoardForms[PreBoardForms]
+FormsComplete{FormsComplete}
+RemindEmployee[RemindEmployee]
+ScheduleOrientation[ScheduleOrientation]
+OrientationCalendar[(OrientationCalendar)]
+PrepareWorkspace[PrepareWorkspace]
+ITSetup[ITSetup]
+EquipmentInventory[(EquipmentInventory)]
+CreateAccounts[CreateAccounts]
+AccountsDB[(AccountsDB)]
+BackgroundCheck[BackgroundCheck]
+BackgroundClear{BackgroundClear}
+EscalateHR[EscalateHR]
+ContractSigning[ContractSigning]
+SignedContractDB[(SignedContractDB)]
+PolicyAcknowledgment[PolicyAcknowledgment]
+PoliciesDB[(PoliciesDB)]
+EmptyGate([EmptyGate])
+DayOneArrival[DayOneArrival]
+WelcomeSession[[WelcomeSession]]
+CompanyOverview[CompanyOverview]
+FacilitiesTour[FacilitiesTour]
+SecurityBriefing[SecurityBriefing]
+IssueBadge[IssueBadge]
+BadgeDB[(BadgeDB)]
+AssignBuddy[AssignBuddy]
+BuddyNotification[/BuddyNotification/]
+TrainingPlan[TrainingPlan]
+TrainingModulesDB[(TrainingModulesDB)]
+MandatoryTraining[MandatoryTraining]
+TrainingComplete{TrainingComplete}
+FeedbackSurvey[/FeedbackSurvey/]
+SurveyDB[(SurveyDB)]
+ManagerCheckIn[[ManagerCheckIn]]
+ProbationReview[ProbationReview]
+EmploymentConfirmed{EmploymentConfirmed}
+UpdateStatus[UpdateStatus]
+EndProbation([EndProbation])
+
+Start --> OfferAccepted
+OfferAccepted -- Yes --> CreateEmployeeRecord
+OfferAccepted -- No --> EndProbation
+CreateEmployeeRecord --> EmployeeDB
+CreateEmployeeRecord --> SendWelcomeEmail
+SendWelcomeEmail --> ProvidePortalAccess
+ProvidePortalAccess --> PortalCredentials
+PortalCredentials --> PreBoardForms
+PreBoardForms --> FormsComplete
+FormsComplete -- No --> RemindEmployee
+RemindEmployee --> PreBoardForms
+FormsComplete -- Yes --> BackgroundCheck
+BackgroundCheck --> BackgroundClear
+BackgroundClear -- No --> EscalateHR
+EscalateHR --> ContractSigning
+BackgroundClear -- Yes --> ContractSigning
+ContractSigning --> SignedContractDB
+ContractSigning --> PolicyAcknowledgment
+PolicyAcknowledgment --> PoliciesDB
+PolicyAcknowledgment --> ScheduleOrientation
+ScheduleOrientation --> OrientationCalendar
+ScheduleOrientation --> PrepareWorkspace
+PrepareWorkspace --> ITSetup
+ITSetup --> EquipmentInventory
+ITSetup --> CreateAccounts
+CreateAccounts --> AccountsDB
+CreateAccounts --> EmptyGate
+EmptyGate --> DayOneArrival
+DayOneArrival --> WelcomeSession
+WelcomeSession --> CompanyOverview
+CompanyOverview --> FacilitiesTour
+FacilitiesTour --> SecurityBriefing
+SecurityBriefing --> IssueBadge
+IssueBadge --> BadgeDB
+IssueBadge --> AssignBuddy
+AssignBuddy --> BuddyNotification
+AssignBuddy --> TrainingPlan
+TrainingPlan --> TrainingModulesDB
+TrainingPlan --> MandatoryTraining
+MandatoryTraining --> TrainingComplete
+TrainingComplete -- No --> MandatoryTraining
+TrainingComplete -- Yes --> ManagerCheckIn
+ManagerCheckIn --> FeedbackSurvey
+FeedbackSurvey --> SurveyDB
+ManagerCheckIn --> ProbationReview
+ProbationReview --> EmploymentConfirmed
+EmploymentConfirmed -- Yes --> UpdateStatus
+EmploymentConfirmed -- No --> EndProbation
+UpdateStatus --> EndProbation

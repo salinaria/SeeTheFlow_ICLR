@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+Transition1([Transition1])
+Transition2([Transition2])
+BulbInventory[(BulbInventory)]
+SafetyLog[(SafetyLog)]
+
+Start --> CheckLight
+Start -- Triggered by outage --> ConfirmIssue
+
+CheckLight[CheckLight]
+ConfirmIssue[/ConfirmIssue/]
+ConfirmIssue -- Light still off --> IdentifyBulbType
+ConfirmIssue -- Light works --> Abort
+
+IdentifyBulbType[IdentifyBulbType]
+IdentifyBulbType --> AccessInventory
+AccessInventory[/AccessInventory/]
+AccessInventory --> BulbInventory
+BulbInventory -- Bulb available --> PrepareArea
+BulbInventory -- No bulb found --> PurchaseBulb
+
+PurchaseBulb[[PurchaseBulb]]
+PurchaseBulb --> PrepareArea
+
+subgraph Preparation Phase
+PrepareArea[PrepareArea]
+PrepareArea --> GatherTools
+GatherTools[GatherTools]
+GatherTools --> InspectLadder
+InspectLadder{InspectLadder}
+InspectLadder -- No --> ReplaceLadder
+InspectLadder -- Yes --> PositionLadder
+ReplaceLadder[[ReplaceLadder]]
+ReplaceLadder --> PositionLadder
+PositionLadder[PositionLadder]
+PositionLadder --> TurnOffPower
+TurnOffPower[/TurnOffPower/]
+TurnOffPower --> VerifyPowerOff
+VerifyPowerOff{VerifyPowerOff}
+VerifyPowerOff -- No --> Abort
+VerifyPowerOff -- Yes --> Transition1
+end
+
+Transition1 --> RemovalProcess
+
+subgraph Removal and Installation
+RemovalProcess[RemovalProcess]
+RemovalProcess --> AllowCooling
+AllowCooling{AllowCooling}
+AllowCooling -- Yes --> WaitCool
+AllowCooling -- No --> RemoveBulb
+WaitCool[WaitCool]
+WaitCool --> RemoveBulb
+RemoveBulb[RemoveBulb]
+RemoveBulb --> InspectSocket
+InspectSocket{InspectSocket}
+InspectSocket -- Yes --> RepairSocket
+InspectSocket -- No --> InstallBulb
+RepairSocket[[RepairSocket]]
+RepairSocket --> InstallBulb
+InstallBulb[InstallBulb]
+InstallBulb --> SecureBulb
+SecureBulb{SecureBulb}
+SecureBulb -- No --> AdjustBulb
+SecureBulb -- Yes --> DescendLadder
+AdjustBulb[AdjustBulb]
+AdjustBulb --> SecureBulb
+DescendLadder[DescendLadder]
+DescendLadder --> Transition2
+end
+
+Transition2 --> TestingPhase
+
+subgraph Testing and Closure
+TestingPhase[TestingPhase]
+TestingPhase --> TestSwitch
+TestSwitch[/TestSwitch/]
+TestSwitch --> LightStatus
+LightStatus{LightStatus}
+LightStatus -- Yes --> LogCompletion
+LightStatus -- No --> Troubleshoot
+Troubleshoot[[Troubleshoot]]
+Troubleshoot --> Abort
+LogCompletion[/LogCompletion/]
+LogCompletion --> SafetyLog
+SafetyLog --> End
+end

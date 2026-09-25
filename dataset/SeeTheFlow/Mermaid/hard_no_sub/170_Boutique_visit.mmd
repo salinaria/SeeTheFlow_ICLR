@@ -1,0 +1,101 @@
+flowchart TD
+
+A([Customer Arrives at Boutique])
+B([ ])
+C[Observe storefront display and promotions]
+D{Interested in entering?}
+E[Enter boutique]
+F([End Visit])
+G[/Store operating hours/]
+H{Store open?}
+I[Wait until store opens]
+J[Browse window products]
+K[Check featured items]
+L[Walk through entrance]
+M[Receive greeting from staff]
+N{Needs assistance?}
+O[Explore sections independently]
+P[Request stylist assistance]
+Q[[Provide personalized styling session]]
+R[Discuss preferences and budget]
+S[/Customer preferences/]
+T[Search for suitable products]
+U[(Inventory Database)]
+V{Item available?}
+W[Offer alternative options]
+X[Select product]
+Y[Try item in fitting room]
+Z{Fits well?}
+AA[Adjust size or color]
+AB[Add item to shopping basket]
+AC{Continue shopping?}
+AD[Proceed to checkout counter]
+AE[Review selected items]
+AF[/Pricing details/]
+AG{Loyalty membership?}
+AH[Apply loyalty benefits]
+AI[Register new membership]
+AJ[[Process payment transaction]]
+AK[/Payment method input/]
+AL{Payment approved?}
+AM[Handle payment issue]
+AN[(Sales Record System)]
+AO[Update inventory records]
+AP[Print receipt]
+AQ[/Receipt output/]
+AR[Provide purchase bag]
+AS[Thank customer sincerely]
+AT([Visit Completed])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+E --> G
+G --> H
+H -- No --> I
+H -- Yes --> J
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> P
+N -- No --> O
+P --> Q
+Q --> R
+R --> S
+S --> T
+O --> T
+T --> U
+U --> V
+V -- No stock --> W
+V -- Available --> X
+W --> X
+X --> Y
+Y --> Z
+Z -- No --> AA
+Z -- Yes --> AB
+AA --> Y
+AB --> AC
+AC -- Yes --> T
+AC -- No --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- Yes --> AH
+AG -- No --> AI
+AH --> AJ
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- No --> AM
+AL -- Yes --> AN
+AM --> AK
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS --> AT

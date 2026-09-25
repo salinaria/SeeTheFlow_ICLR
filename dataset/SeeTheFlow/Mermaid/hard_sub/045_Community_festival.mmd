@@ -1,0 +1,124 @@
+flowchart TD
+
+Start([Community Festival Idea Initiated])
+End([Festival Successfully Closed])
+Transition1([ ])
+SponsorsDB[(Sponsors Database)]
+VendorsDB[(Vendors Database)]
+AttendeesDB[(Attendee Registry)]
+BudgetDB[(Budget Records)]
+
+Start --> ConceptApproval
+Start -- Idea Proposed --> Transition1
+Transition1 --> ConceptApproval
+
+ConceptApproval{Is the concept aligned with community goals?}
+ConceptApproval -- Yes --> FormCommittee
+ConceptApproval -- No --> ReviseConcept
+ReviseConcept[Refine festival theme and objectives]
+ReviseConcept --> ConceptApproval
+
+FormCommittee[Establish organizing committee]
+FormCommittee --> AssignRoles
+AssignRoles[Assign leadership roles]
+AssignRoles --> BudgetDraft
+
+subgraph Planning Phase
+BudgetDraft[Prepare initial budget forecast]
+BudgetReview{Is budget realistic?}
+BudgetAdjust[Adjust projected expenses and income]
+VenueResearch[Research potential venues]
+VenueSelect{Is venue available?}
+BookVenue[Confirm venue booking]
+PermitsIdentify[Identify required permits]
+PermitsApply[Submit permit applications]
+PermitsApproved{All permits approved?}
+InsuranceArrange[Arrange event insurance]
+ProgramDesign[Design program schedule]
+GuestInvite[Send invitations to speakers and performers]
+MarketingPlan[Create marketing strategy]
+MarketingLaunch[Launch promotional campaign]
+SponsorOutreach[Reach out to sponsors]
+SponsorConfirm{Sponsors confirmed?}
+UpdateBudget[Update budget with sponsor funds]
+BudgetDraft --> BudgetReview
+BudgetReview -- No --> BudgetAdjust
+BudgetAdjust --> BudgetDraft
+BudgetReview -- Yes --> VenueResearch
+VenueResearch --> VenueSelect
+VenueSelect -- Available --> BookVenue
+VenueSelect -- Not Available --> VenueResearch
+BookVenue --> PermitsIdentify
+PermitsIdentify --> PermitsApply
+PermitsApply --> PermitsApproved
+PermitsApproved -- No --> PermitsApply
+PermitsApproved -- Yes --> InsuranceArrange
+InsuranceArrange --> ProgramDesign
+ProgramDesign --> GuestInvite
+GuestInvite --> MarketingPlan
+MarketingPlan --> MarketingLaunch
+MarketingLaunch --> SponsorOutreach
+SponsorOutreach --> SponsorConfirm
+SponsorConfirm -- Yes --> UpdateBudget
+SponsorConfirm -- No --> SponsorOutreach
+UpdateBudget --> BudgetDB
+end
+
+subgraph Vendor and Logistics
+VendorCall[Open vendor applications]
+VendorReview{Vendors meet criteria?}
+VendorApprove[Approve selected vendors]
+VendorNotify[/Send confirmation emails/]
+LogisticsPlan[Develop site logistics plan]
+EquipmentRent[Arrange equipment rentals]
+SecurityHire[Hire security staff]
+VolunteerRecruit[Recruit community volunteers]
+VolunteerTrain[[Conduct volunteer training session]]
+VendorCall --> VendorReview
+VendorReview -- Yes --> VendorApprove
+VendorReview -- No --> VendorCall
+VendorApprove --> VendorNotify
+VendorNotify --> VendorsDB
+VendorApprove --> LogisticsPlan
+LogisticsPlan --> EquipmentRent
+EquipmentRent --> SecurityHire
+SecurityHire --> VolunteerRecruit
+VolunteerRecruit --> VolunteerTrain
+end
+
+subgraph Event Day Operations
+SetupSite[Set up stages and booths]
+SoundCheck[Perform technical sound and light checks]
+RegistrationDesk[/Register arriving attendees/]
+MonitorCrowd[Monitor crowd flow and safety]
+ManageProgram[Coordinate stage program execution]
+HandleIssues{Any incidents reported?}
+ResolveIssue[Resolve operational issues]
+CollectFeedback[/Collect attendee feedback forms/]
+CloseEvent[Announce event closure]
+SetupSite --> SoundCheck
+SoundCheck --> RegistrationDesk
+RegistrationDesk --> AttendeesDB
+RegistrationDesk --> MonitorCrowd
+MonitorCrowd --> ManageProgram
+ManageProgram --> HandleIssues
+HandleIssues -- Yes --> ResolveIssue
+ResolveIssue --> MonitorCrowd
+HandleIssues -- No --> CollectFeedback
+CollectFeedback --> CloseEvent
+end
+
+BookVenue --> SetupSite
+VolunteerTrain --> SetupSite
+UpdateBudget --> SponsorsDB
+CloseEvent --> FinancialReconcile
+CollectFeedback --> FeedbackReview
+
+FinancialReconcile[Reconcile all financial transactions]
+FeedbackReview[Review feedback for improvements]
+FinancialReconcile --> BudgetDB
+FinancialReconcile --> FeedbackReview
+FeedbackReview --> ReportCreate
+ReportCreate[[Prepare post-event evaluation report]]
+ReportCreate --> End
+CloseEvent --> End

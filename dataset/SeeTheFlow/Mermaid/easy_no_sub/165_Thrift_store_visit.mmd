@@ -1,0 +1,46 @@
+flowchart TD
+A([Start Thrift Store Visit])
+B[Check store hours online before leaving]
+C[/Travel details/]
+D[Arrive at thrift store entrance]
+E{Store open?}
+F([ ])
+G[Grab shopping cart or basket]
+H[Browse racks]
+I[Inspect items carefully for quality and defects]
+J{Item meets needs and budget?}
+K[Add item to cart]
+L[Continue exploring different sections of the store]
+M[(Inventory system)]
+N[[Request staff assistance]]
+O[/Price information/]
+P[Proceed to checkout counter]
+Q{Ready to purchase?}
+R[Complete payment transaction]
+S[/Receipt/]
+T([End Visit])
+
+A --> B
+B -- Plan route --> C
+C --> D
+D --> E
+E -- No --> F
+E -- Yes --> G
+G --> H
+H --> I
+I --> J
+J -- Yes --> K
+J -- No --> L
+K --> L
+L -- Browse more --> H
+H -- Need help --> N
+N --> O
+O -- Review price --> J
+K -- Update stock --> M
+M --> P
+L --> Q
+Q -- No --> H
+Q -- Yes --> P
+P --> R
+R -- Payment approved --> S
+S --> T

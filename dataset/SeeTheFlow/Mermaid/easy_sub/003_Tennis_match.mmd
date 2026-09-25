@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+MatchArchive[(Match Records Database)]
+
+Start --> CheckIn
+CheckIn --> EquipmentPrep
+EquipmentPrep --> Transition
+
+subgraph Pre-Match Preparation
+    CheckIn[Players arrive and check in with officials]
+    EquipmentPrep[Inspect rackets and approve match balls]
+    WarmUp[Warm-up rally between opponents]
+    CoinToss{Coin toss completed?}
+    SelectSide[Winner chooses serve or side]
+end
+
+Transition --> WarmUp
+WarmUp --> CoinToss
+CoinToss -- Yes --> SelectSide
+CoinToss -- No --> CoinToss
+SelectSide --> FirstServe
+
+subgraph Set Progression
+    FirstServe[First serve]
+    ServeFault{Serve fault?}
+    SecondServe[Second serve attempt]
+    DoubleFault[Point to opponent]
+    RallyPlay[Baseline rally exchange]
+    PointWon{Point decided?}
+    UpdateScore[[Update game score]]
+    GamePoint{Game won?}
+    ChangeEnds[Players change ends]
+end
+
+FirstServe --> ServeFault
+ServeFault -- Fault --> SecondServe
+ServeFault -- In --> RallyPlay
+SecondServe --> DoubleFault
+DoubleFault --> UpdateScore
+SecondServe -- Valid --> RallyPlay
+RallyPlay --> PointWon
+PointWon -- Yes --> UpdateScore
+PointWon -- No --> RallyPlay
+UpdateScore --> GamePoint
+GamePoint -- No --> FirstServe
+GamePoint -- Yes --> ChangeEnds
+
+subgraph Match Conclusion
+    SetComplete{Set completed?}
+    RecordSet[/Record set result/]
+    MatchPoint{Match won?}
+    DeclareWinner[Announce match winner]
+    PostMatch[[Post-match handshake and interview]]
+end
+
+ChangeEnds --> SetComplete
+SetComplete -- No --> FirstServe
+SetComplete -- Yes --> RecordSet
+RecordSet --> MatchPoint
+MatchPoint -- No --> FirstServe
+MatchPoint -- Yes --> DeclareWinner
+DeclareWinner --> PostMatch
+PostMatch --> MatchArchive
+MatchArchive --> End

@@ -1,0 +1,70 @@
+flowchart TD
+A([A])
+B[/B/]
+C[C]
+D{D}
+E[/E/]
+F[F]
+G[[G]] 
+H{H}
+I{I}
+J{J}
+K{K}
+L[L]
+M[M]
+N[(N)]
+O[(O)]
+P[P]
+Q[/Q/]
+R{R}
+S[[S]]
+T{T}
+U[U]
+V[/V/]
+W[W]
+X[(X)]
+Y[Y]
+Z[Z]
+AA([AA])
+AB([AB])
+AC[AC]
+AD{AD}
+AE[AE]
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> R
+E --> G
+F --> G
+G --> H
+H -- Valid --> I
+H -- Invalid --> Y
+Y --> AD
+AD -- Yes --> E
+AD -- No --> AC
+AC --> R
+I -- Not Expired --> J
+I -- Expired --> Y
+J -- شرط Met --> K
+J -- Not Met --> Y
+K -- Within Limit --> L
+K -- Limit Reached --> Y
+L --> AE
+AE --> M
+M --> P
+P --> Q
+Q --> R
+R -- Confirmed --> S
+R -- Cancelled --> AB
+S --> T
+T -- Approved --> U
+T -- Declined --> Z
+Z --> S
+U --> V
+V --> W
+W --> X
+X --> O
+O --> N
+N --> AA

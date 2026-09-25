@@ -1,0 +1,72 @@
+{
+  "index": 100,
+  "context": "Doctor appointment",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Patient needs medical consultation])\n    B[Search for available doctors]\n    C[/Enter symptoms and preferred date/]\n    D[(Doctor Schedule Database)]\n    E{Is preferred slot available?}\n    F[Select alternative time slot]\n    G[/Confirm appointment details/]\n    H[[Verify insurance coverage]]\n    I{Insurance valid?}\n    J[Update appointment calendar]\n    K[(Patient Records Database)]\n    L[Send confirmation notification]\n    M([Appointment confirmed])\n    N[Arrive at clinic]\n    O[/Check in at reception/]\n    P{New patient?}\n    Q[Complete registration form]\n    R[[Retrieve patient medical history]]\n    S[Consult with doctor]\n    T([Visit completed])\n    U([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    E -- Yes --> G\n    G --> H\n    H --> I\n    I -- No --> U\n    I -- Yes --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- Yes --> Q\n    Q --> R\n    P -- No --> R\n    R --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Appointment Need Identified])\nEnd([Visit Closed])\nVoid([ ])\n\nPatientDB[(Patient Records Database)]\nScheduleDB[(Scheduling System)]\n\nStart --> ContactChoice\n\nsubgraph Appointment_Request_Phase\n    ContactChoice{Preferred contact method?}\n    CallClinic[/Call clinic desk/]\n    OnlinePortal[/Access online portal/]\n    ProvideInfo[Provide personal and insurance details]\n    CheckPatient[[Verify patient profile]]\n    NewPatient{Existing patient?}\n    CreateProfile[Create new patient record]\nend\n\nsubgraph Scheduling_and_Confirmation\n    CheckAvailability[[Check provider availability]]\n    SlotAvailable{Time slot available?}\n    OfferAlternatives[Offer alternative dates]\n    SelectSlot[Select appointment slot]\n    ConfirmAppointment[Send confirmation message]\n    UpdateSchedule[Update calendar system]\nend\n\nsubgraph Visit_and_Follow_Up\n    Arrival[Patient arrives at clinic]\n    CheckIn[/Complete check-in form/]\n    VerifyInsurance[[Validate insurance coverage]]\n    CopayDue{Copay required?}\n    CollectCopay[Process copay payment]\n    Consultation[Doctor consultation]\n    TestsRequired{Additional tests needed?}\n    OrderTests[Order diagnostic tests]\n    PrescribeTreatment[Provide prescription and advice]\n    ScheduleFollowUp{Follow-up required?}\n    BookFollowUp[Schedule follow-up visit]\nend\n\nContactChoice -- Phone --> CallClinic\nContactChoice -- Online --> OnlinePortal\nCallClinic --> ProvideInfo\nOnlinePortal --> ProvideInfo\nProvideInfo --> CheckPatient\nCheckPatient --> PatientDB\nCheckPatient --> NewPatient\nNewPatient -- No --> CheckAvailability\nNewPatient -- Yes --> CreateProfile\nCreateProfile --> PatientDB\nCreateProfile --> CheckAvailability\n\nCheckAvailability --> ScheduleDB\nCheckAvailability --> SlotAvailable\nSlotAvailable -- No --> OfferAlternatives\nOfferAlternatives --> SelectSlot\nSlotAvailable -- Yes --> SelectSlot\nSelectSlot --> UpdateSchedule\nUpdateSchedule --> ScheduleDB\nUpdateSchedule --> ConfirmAppointment\nConfirmAppointment --> Arrival\n\nArrival --> CheckIn\nCheckIn --> VerifyInsurance\nVerifyInsurance --> CopayDue\nCopayDue -- Yes --> CollectCopay\nCopayDue -- No --> Consultation\nCollectCopay --> Consultation\nConsultation --> TestsRequired\nTestsRequired -- Yes --> OrderTests\nTestsRequired -- No --> PrescribeTreatment\nOrderTests --> PrescribeTreatment\nPrescribeTreatment --> ScheduleFollowUp\nScheduleFollowUp -- Yes --> BookFollowUp\nScheduleFollowUp -- No --> End\nBookFollowUp --> End\n\nEnd --> Void",
+      "validation": {
+        "ok": true,
+        "nodes": 29,
+        "edges": 36,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Patient needs medical consultation])\n    B[Identify symptoms and preferred specialty]\n    C{Is this an emergency?}\n    D[Visit nearest emergency room]\n    E([Emergency case closed])\n    F[/Search available clinics or hospitals/]\n    G[Select provider]\n    H{Existing patient?}\n    I[Create patient profile]\n    J[/Enter personal and insurance information/]\n    K[(Patient Database)]\n    L[Verify insurance eligibility]\n    M{Insurance valid?}\n    N[Notify patient of coverage issue]\n    O[Offer self-pay options]\n    P[Choose appointment date and time]\n    Q{Slot available?}\n    R[Suggest alternative slots]\n    S[Confirm appointment details]\n    T[/Send confirmation via email or SMS/]\n    U[(Appointment Schedule DB)]\n    V[Add appointment to calendar]\n    W([ ])\n    X[Patient arrives at clinic]\n    Y[/Check in at reception desk/]\n    Z[Verify identity and insurance card]\n    AA{Information correct?}\n    AB[Update patient record]\n    AC[[Collect co-payment]]\n    AD[(Billing System)]\n    AE[Wait in lobby]\n    AF[Doctor consultation]\n    AG[/Document diagnosis and treatment plan/]\n    AH[(Electronic Health Record)]\n    AI[Prescribe medication or tests]\n    AJ([Appointment completed])\n\n    A --> B\n    B --> C\n    C -- Yes --> D\n    D --> E\n    C -- No --> F\n    F --> G\n    G --> H\n    H -- No --> I\n    I --> J\n    J --> K\n    H -- Yes --> L\n    K --> L\n    L --> M\n    M -- No --> N\n    N --> O\n    O --> P\n    M -- Yes --> P\n    P --> Q\n    Q -- No --> R\n    R --> P\n    Q -- Yes --> S\n    S --> U\n    S --> T\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- No --> AB\n    AB --> AC\n    AA -- Yes --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% مستقل / Global Elements\nStart([Patient needs medical consultation])\nEndSuccess([Appointment completed successfully])\nEndCancel([ ])\nPatientDB[(Patient Records Database)]\nScheduleDB[(Appointment Schedule Database)]\nBillingDB[(Billing and Insurance Database)]\n\nStart --> C1\n\nsubgraph Appointment_Request_Phase\nC1[Access clinic website or call center]\nC2[/Enter personal and contact details/]\nC3{Existing patient?}\nC4[Create new patient profile]\nC5[[Validate patient information]]\nC6[/Select preferred doctor and date/]\nC7{Doctor available?}\nC8[Offer alternative dates]\nC9[Confirm selected time slot]\nend\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC3 -- Yes --> C5\nC4 --> C5\nC5 -- Valid --> PatientDB\nC5 -- Verified --> C6\nC6 --> C7\nC7 -- No --> C8\nC8 --> C6\nC7 -- Yes --> C9\nC9 --> ScheduleDB\n\nsubgraph Pre_Visit_Preparation\nP1[Send appointment confirmation notification]\nP2[/Receive insurance information/]\nP3{Insurance valid?}\nP4[[Verify insurance coverage]]\nP5[Request updated insurance details]\nP6[Send appointment reminder 24 hours before visit]\nend\n\nScheduleDB --> P1\nP1 --> P2\nP2 --> P3\nP3 -- Yes --> P4\nP3 -- No --> P5\nP5 --> P2\nP4 --> BillingDB\nP4 -- Coverage confirmed --> P6\n\nsubgraph Visit_and_Consultation\nV1[Patient arrives at clinic]\nV2[/Check in at reception desk/]\nV3{Appointment found in system?}\nV4[Resolve scheduling issue]\nV5[Patient waits in lobby]\nV6[Call patient to examination room]\nV7[[Doctor conducts medical examination]]\nV8[/Record symptoms and diagnosis/]\nV9{Additional tests required?}\nV10[Order laboratory tests]\nV11[Provide prescription or treatment plan]\nV12[/Update medical records/]\nend\n\nP6 --> V1\nV1 --> V2\nV2 --> V3\nV3 -- No --> V4\nV4 --> ScheduleDB\nV3 -- Yes --> V5\nV5 --> V6\nV6 --> V7\nV7 --> V8\nV8 --> PatientDB\nV8 --> V9\nV9 -- Yes --> V10\nV10 --> PatientDB\nV9 -- No --> V11\nV10 --> V11\nV11 --> V12\nV12 --> PatientDB\n\nsubgraph Checkout_and_Follow_Up\nF1[/Generate invoice for services/]\nF2{Payment method approved?}\nF3[Process payment transaction]\nF4[Request alternative payment method]\nF5[Schedule follow up appointment if needed]\nF6[Send visit summary to patient email]\nend\n\nV12 --> F1\nF1 --> BillingDB\nF1 --> F2\nF2 -- Yes --> F3\nF2 -- No --> F4\nF4 --> F2\nF3 --> F5\nF5 --> ScheduleDB\nF5 --> F6\nF6 --> EndSuccess\nF4 --> EndCancel",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 49,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Appointment Process])\nB[/Patient requests appointment/]\nC[Open scheduling interface]\nD{Existing patient?}\nE[/Collect new patient details/]\nF[Verify patient identity]\nG[(Patient Database)]\nH[Create patient record]\nI[Update contact information]\nJ{Preferred contact method?}\nK[Send email confirmation]\nL[Send SMS confirmation]\nM[Log communication activity]\nN[[Check Doctor Availability]] \nO[(Doctor Schedule Database)]\nP{Doctor available on requested date?}\nQ[Offer alternative dates]\nR{Patient accepts alternative?}\nS[Select confirmed time slot]\nT[[Reserve Time Slot]]\nU[(Appointment Database)]\nV[Generate appointment ID]\nW[/Provide appointment details to patient/]\nX{Insurance information provided?}\nY[Validate insurance coverage]\nZ[(Insurance Provider System)]\nAA{Coverage valid?}\nAB[Request payment method]\nAC[Collect co-payment]\nAD[(Billing System)]\nAE[Issue payment receipt]\nAF[Send reminder 24 hours before visit]\nAG{Patient confirms attendance?}\nAH[Mark appointment as confirmed]\nAI[Flag as tentative]\nAJ{Cancellation request received?}\nAK[Process cancellation]\nAL[Release reserved slot]\nAM[Notify waiting list patients]\nAN[(Waiting List Database)]\nAO([Appointment Completed])\nAP([Process Terminated])\nAQ([ ])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> F\nD -- No --> E\nE --> H\nH --> G\nF --> G\nG --> I\nI --> J\nJ -- Email --> K\nJ -- SMS --> L\nK --> M\nL --> M\nM --> N\nN --> O\nO --> P\nP -- Yes --> S\nP -- No --> Q\nQ --> R\nR -- Yes --> S\nR -- No --> AP\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX -- Yes --> Y\nX -- No --> AB\nY --> Z\nZ --> AA\nAA -- Valid --> AC\nAA -- Invalid --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- Confirmed --> AH\nAG -- No Response --> AI\nAH --> AJ\nAI --> AJ\nAJ -- Yes --> AK\nAJ -- No --> AO\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AQ\nAQ --> AP\nAO --> AP",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Patient needs medical consultation])\nEnd([Appointment process completed])\nExitEmpty([ ])\nPatientDB[(Patient Records Database)]\nScheduleDB[(Scheduling Database)]\nBillingDB[(Billing Database)]\nInsuranceDB[(Insurance Database)]\n\nStart -->|Initiates request| AccessPortal[/Access website or call center/]\nAccessPortal --> ChooseMethod{Select booking method?}\n\n%% Booking Phase\nsubgraph Booking Phase\nB1[Create new appointment request]\nB2[/Enter personal details/]\nB3{Existing patient?}\nB4[Retrieve patient profile]\nB5[Register new patient]\nB6[/Provide insurance information/]\nB7{Insurance valid?}\nB8[Update insurance records]\nB9[[Verify coverage with insurer]]\nB10[Select preferred date and time]\nB11{Slot available?}\nB12[Offer alternative slots]\nB13[Confirm appointment slot]\nB14[/Send confirmation notification/]\nend\n\nChooseMethod -->|Online| B1\nChooseMethod -->|Phone| B1\nB1 --> B2\nB2 --> B3\nB3 -->|Yes| B4\nB3 -->|No| B5\nB4 --> PatientDB\nB5 --> PatientDB\nB4 --> B6\nB5 --> B6\nB6 --> B7\nB7 -->|Valid| B8\nB7 -->|Invalid| B9\nB9 -->|Approved| B8\nB9 -->|Denied| ExitEmpty\nB8 --> InsuranceDB\nB8 --> B10\nB10 --> B11\nB11 -->|Yes| B13\nB11 -->|No| B12\nB12 -->|Select new time| B11\nB13 --> ScheduleDB\nB13 --> B14\n\n%% Pre-Visit Preparation\nsubgraph Pre-Visit Preparation\nP1[Send appointment reminders]\nP2[/Patient completes pre-visit forms/]\nP3{Forms completed?}\nP4[Send reminder notification]\nP5[[Pre-authorization check]]\nP6{Pre-authorization required?}\nP7[Obtain insurer approval]\nP8[Flag account for billing review]\nend\n\nB14 --> P1\nP1 --> P2\nP2 --> P3\nP3 -->|No| P4\nP4 --> P2\nP3 -->|Yes| P5\nP5 --> P6\nP6 -->|Yes| P7\nP6 -->|No| P8\nP7 -->|Approved| P8\nP7 -->|Denied| ExitEmpty\nP8 --> BillingDB\n\n%% Visit Execution\nsubgraph Visit Execution\nV1([Patient arrives at clinic])\nV2[/Check in at reception/]\nV3{Identity verified?}\nV4[Update patient status to arrived]\nV5[Request identification documents]\nV6[Measure vital signs]\nV7[[Conduct medical consultation]]\nV8[/Document diagnosis and notes/]\nV9{Additional tests required?}\nV10[Order laboratory tests]\nV11[Schedule follow-up appointment]\nV12[Prepare prescription]\nV13[/Provide visit summary to patient/]\nV14([Consultation finished])\nend\n\nP8 --> V1\nV1 --> V2\nV2 --> V3\nV3 -->|Yes| V4\nV3 -->|No| V5\nV5 --> V3\nV4 --> V6\nV6 --> V7\nV7 --> V8\nV8 --> PatientDB\nV8 --> V9\nV9 -->|Yes| V10\nV9 -->|No| V12\nV10 --> V11\nV11 --> ScheduleDB\nV12 --> V13\nV11 --> V13\nV13 --> V14\nV14 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 56,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

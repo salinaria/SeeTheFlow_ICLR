@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Stadiums])
+Transition([ ])
+End([Stadiums])
+DB[(Course Management Database)]
+
+Start -->|Player arrival| Arrival
+Arrival[/Guest check-in at clubhouse/]
+Arrival --> BookingCheck
+
+BookingCheck{Tee time reserved?}
+BookingCheck -->|Yes| Confirm
+BookingCheck -->|No| WalkInProcess
+
+Confirm[Validate booking and player details]
+WalkInProcess[Create walk-in tee time]
+
+Confirm --> Payment
+WalkInProcess -->|Slot available| Payment
+WalkInProcess -->|Fully booked| End
+
+Payment[/Process green fee payment/]
+Payment -->|Approved| IssueCard
+Payment -->|Declined| Arrival
+
+IssueCard[Provide scorecard and cart key]
+IssueCard --> Transition
+
+Transition --> CourseStart
+
+subgraph Course Operations
+CourseStart[Player proceeds to first tee]
+MarshalCheck{Pace of play acceptable?}
+CourseStart --> MarshalCheck
+
+MarshalCheck -->|Yes| ContinuePlay
+MarshalCheck -->|No| PaceControl
+
+ContinuePlay[Continue round play]
+PaceControl[Adjust player spacing]
+
+ContinuePlay --> HoleCompletion
+PaceControl --> HoleCompletion
+
+HoleCompletion{Completed 18 holes?}
+HoleCompletion -->|No| ContinuePlay
+HoleCompletion -->|Yes| ReturnArea
+end
+
+subgraph Maintenance and Grounds
+GroundsCheck[[Inspect turf and hazards]]
+Irrigation[Activate irrigation system]
+RepairBunkers[Maintain bunkers and greens]
+WeatherMonitor[/Monitor weather conditions/]
+
+GroundsCheck --> Irrigation
+GroundsCheck --> RepairBunkers
+WeatherMonitor -->|Storm alert| CourseClosure
+CourseClosure[Temporarily close course]
+CourseClosure --> End
+end
+
+subgraph Clubhouse Services
+ReturnArea[Players return equipment]
+ScoreSubmission[/Submit scorecards/]
+UpdateHandicap[[Update handicap records]]
+ProShop[Offer merchandise and services]
+
+ReturnArea --> ScoreSubmission
+ScoreSubmission -->|Validated| UpdateHandicap
+UpdateHandicap --> DB
+ScoreSubmission --> ProShop
+ProShop --> End
+end
+
+DB --> GroundsCheck
+ReturnArea --> DB

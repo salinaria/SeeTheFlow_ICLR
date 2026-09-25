@@ -1,0 +1,52 @@
+flowchart TD
+    A([Start])
+    B([ ])
+    C[Light is not working]
+    D{Bulb burned out?}
+    E[Turn off power switch]
+    F{Lamp plugged in?}
+    G[Unplug the lamp]
+    H[Switch off circuit breaker]
+    I{Power confirmed off?}
+    J[Allow bulb to cool]
+    K[/Retrieve correct replacement bulb/]
+    L{Wattage and base match?}
+    M[[Retrieve ladder or step stool]]
+    N[Position ladder securely]
+    O[Remove old bulb]
+    P{Socket damaged?}
+    Q[Clean socket contacts]
+    R[Install new bulb]
+    S[Restore power]
+    T{Light operates correctly?}
+    U[(Update maintenance log)]
+    V([End])
+    W([End])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> W
+    E --> F
+    F -- Yes --> G
+    F -- No --> H
+    G --> I
+    H --> I
+    I -- Confirmed --> J
+    I -- Not safe --> W
+    J --> K
+    K --> L
+    L -- Match --> M
+    L -- Mismatch --> K
+    M --> N
+    N --> O
+    O --> P
+    P -- No --> R
+    P -- Yes --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T -- Success --> U
+    T -- Failure --> W
+    U --> V

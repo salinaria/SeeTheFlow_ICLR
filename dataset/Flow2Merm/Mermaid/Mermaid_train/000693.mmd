@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B["Identify Wiper Arm Clip"]
+    B --> C{"Wiper Arm Clip Located?"}
+    C -->|"Yes"| D["Lift Wiper Arm"]
+    C -->|"No"| Z(["End - Clip Not Located"])
+    D --> E["Locate Holes for Pin Insertion"]
+    E --> F{"Holes Located?"}
+    F -->|"Yes"| G["Insert Pin"]
+    F -->|"No"| Z
+    G --> H{"Pin Inserted Successfully?"}
+    H -->|"Yes"| I["Release Wiper Arm onto Pin"]
+    H -->|"No"| G
+    I --> J["Remove Wiper Arm"]
+    J --> K[/"Wiper Arm Removed"/]
+    K --> L(["End - Wiper Arm Removed"])

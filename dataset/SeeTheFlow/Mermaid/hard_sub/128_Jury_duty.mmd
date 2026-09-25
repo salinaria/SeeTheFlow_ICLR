@@ -1,0 +1,139 @@
+flowchart TD
+
+Start([Jury Duty Process Begins])
+End([Service Completed])
+Void([ ])
+
+CitizenDB[(Citizen Registry Database)]
+CourtDB[(Court Case Management Database)]
+
+Notice[/Receive jury summons notice/]
+Response[/Submit response form/]
+
+Start --> Notice
+Notice -- Review details --> Response
+Response --> CitizenDB
+
+subgraph Eligibility_and_Qualification [Eligibility and Qualification Phase]
+
+A1[Verify personal information]
+A2{Are you legally eligible?}
+A3[Confirm citizenship and age requirements]
+A4[Check residency status]
+A5{Disqualifying factors present?}
+A6[Mark as disqualified]
+A7[Approve for jury pool]
+A8[/Request supporting documents/]
+A9[[Process exemption request]]
+A10{Exemption approved?}
+A11[Update eligibility status]
+A12[Notify citizen of decision]
+
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A6
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A6
+A5 -- No --> A7
+A6 --> A11
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- Approved --> A11
+A10 -- Denied --> A7
+A11 --> A12
+
+end
+
+Response --> A1
+
+subgraph Jury_Selection_Process [Jury Selection and Voir Dire]
+
+B1[Add citizen to jury pool]
+B2[(Jury Pool Database)]
+B3[Summon panel to courthouse]
+B4[/Check in at jury assembly room/]
+B5[Provide orientation session]
+B6[[Explain juror responsibilities]]
+B7{Is juror excused before voir dire?}
+B8[Return to jury pool]
+B9[Enter courtroom for voir dire]
+B10[Attorneys question potential jurors]
+B11{Challenge for cause?}
+B12[Dismiss juror]
+B13{Peremptory challenge used?}
+B14[Seat juror in jury box]
+B15{Jury panel complete?}
+
+B1 --> B2
+B2 --> B3
+B3 -- Appear --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B9
+B9 --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> B13
+B13 -- Yes --> B12
+B13 -- No --> B14
+B14 --> B15
+B12 --> B15
+
+end
+
+A12 --> B1
+
+subgraph Trial_and_Deliberation [Trial and Deliberation Phase]
+
+C1[Take juror oath]
+C2[Listen to opening statements]
+C3[Review evidence and testimony]
+C4[/Take notes during trial/]
+C5[Follow judge instructions]
+C6{Any misconduct reported?}
+C7[Report issue to judge]
+C8[Continue proceedings]
+C9[Hear closing arguments]
+C10[[Receive legal instructions]]
+C11[Move to deliberation room]
+C12{Select foreperson?}
+C13[Discuss facts and law]
+C14{Reach unanimous verdict?}
+C15[Declare mistrial]
+C16[/Complete verdict form/]
+C17[Return to courtroom]
+C18[Judge reads verdict aloud]
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C8
+C7 --> C8
+C8 --> C9
+C9 --> C10
+C10 --> C11
+C11 --> C12
+C12 -- Yes --> C13
+C12 -- No --> C13
+C13 --> C14
+C14 -- No --> C15
+C14 -- Yes --> C16
+C16 --> C17
+C17 --> C18
+
+end
+
+B15 -- Panel selected --> C1
+B15 -- Not selected --> B8
+
+C15 --> CourtDB
+C18 --> CourtDB
+CourtDB --> End
+End --> Void

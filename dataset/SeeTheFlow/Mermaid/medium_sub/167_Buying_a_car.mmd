@@ -1,0 +1,98 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Begin Car Buying Journey])
+End([Purchase Completed])
+Abort([ ])
+MarketDB[(Vehicle Listings Database)]
+CreditDB[(Credit Bureau Database)]
+
+Start --> BudgetCheck
+End --> ArchiveDocs
+Abort --> End
+
+%% المرحلة 1
+subgraph Planning and Budgeting
+    BudgetCheck[Assess your financial readiness and goals]
+    SetBudget[Define maximum budget]
+    LoanPreCheck{Need financing?}
+    CheckCredit[/Request credit report/]
+    CreditScore[Review credit score details]
+    ImproveCredit[Improve credit if necessary]
+    PreApproval[[Apply for loan pre-approval]]
+    PreApproved{Pre-approval granted?}
+end
+
+BudgetCheck --> SetBudget
+SetBudget --> LoanPreCheck
+LoanPreCheck -- Yes --> CheckCredit
+LoanPreCheck -- No --> ResearchStart
+CheckCredit --> CreditDB
+CreditDB --> CreditScore
+CreditScore --> ImproveCredit
+ImproveCredit --> PreApproval
+PreApproval --> PreApproved
+PreApproved -- Approved --> ResearchStart
+PreApproved -- Rejected --> Abort
+
+%% المرحلة 2
+subgraph Research and Selection
+    ResearchStart[Research vehicles that meet your needs]
+    DefineCriteria[Set technical criteria]
+    BrowseListings[/Browse online listings/]
+    CompareModels[Compare models and features]
+    Shortlist[Create shortlist]
+    DealerContact[/Contact dealers or sellers/]
+    ScheduleVisit[Schedule dealership visit]
+end
+
+ResearchStart --> DefineCriteria
+DefineCriteria --> BrowseListings
+BrowseListings --> MarketDB
+MarketDB --> CompareModels
+CompareModels --> Shortlist
+Shortlist --> DealerContact
+DealerContact --> ScheduleVisit
+
+%% المرحلة 3
+subgraph Evaluation and Negotiation
+    VisitDealer[Visit dealership]
+    InspectCar[Inspect the vehicle thoroughly]
+    TestDrive[[Conduct test drive]]
+    ConditionOK{Satisfied with condition?}
+    NegotiatePrice[Negotiate price and terms]
+    PriceAgreed{Agreement reached?}
+    WalkAway[Walk away from the deal]
+end
+
+ScheduleVisit --> VisitDealer
+VisitDealer --> InspectCar
+InspectCar --> TestDrive
+TestDrive --> ConditionOK
+ConditionOK -- No --> WalkAway
+ConditionOK -- Yes --> NegotiatePrice
+NegotiatePrice --> PriceAgreed
+PriceAgreed -- No --> WalkAway
+WalkAway --> ResearchStart
+PriceAgreed -- Yes --> FinalizeDeal
+
+%% المرحلة 4
+subgraph Finalization and Delivery
+    FinalizeDeal[Finalize purchase agreement]
+    SignContract[/Sign contract documents/]
+    ArrangePayment[/Arrange payment method/]
+    InsuranceCheck{Insurance arranged?}
+    GetInsurance[[Obtain insurance policy]]
+    RegisterCar[/Register vehicle with authorities/]
+    Delivery[Take vehicle delivery]
+    ArchiveDocs[Store all purchase documents]
+end
+
+FinalizeDeal --> SignContract
+SignContract --> ArrangePayment
+ArrangePayment --> InsuranceCheck
+InsuranceCheck -- No --> GetInsurance
+GetInsurance --> RegisterCar
+InsuranceCheck -- Yes --> RegisterCar
+RegisterCar --> Delivery
+Delivery --> End

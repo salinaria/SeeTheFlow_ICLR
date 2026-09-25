@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input string 's'"/]
+    B --> C["Set 'digit_count' to 0"]
+    C --> D["Set 'letter_count' to 0"]
+    D --> E{"For each character 'c' in 's'"}
+    E --> F{"Is 'c' a digit?"}
+    F -->|"Yes"| G["Increment 'digit_count' by 1"]
+    G --> H{"Is 'c' an alphabet letter?"}
+    F -->|"No"| H
+    H -->|"Yes"| I["Increment 'letter_count' by 1"]
+    I --> J["Continue to next character"]
+    H -->|"No"| J
+    J --> E
+    E -->|"No more characters"| K[/"Return ('letter_count', 'digit_count')"/]
+    K --> L(["End"])

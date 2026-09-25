@@ -1,0 +1,69 @@
+graph BT
+    N0([start])
+    N1{Mortgage Application}
+    N2([Debt Collection])
+    N3[[KYC Validation]]
+    N4([Financial Advisory])
+    N5(Forex Trading)
+    N6{Asset Management}
+    N7(Transaction Logging)
+    N8[[Collateral Evaluation]]
+    N9[Wealth Management]
+    N10{Market Analysis}
+    N11([end])
+    S0(( ))
+    S1(( ))
+    subgraph Transaction Audit
+        nest0_0([IPO Launch])
+        nest0_1{Tax Preparation}
+        nest0_2(Blockchain Verification)
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> |no| N4
+    N4 -.-> |no| N5
+    N5 -.-> N6
+    N6 --> N7
+    N7 --> N8
+    N8 --> N9
+    N9 --> N10
+    N10 --> N11
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    N5 --> |yes| nest0_0
+    nest0_2 --> N2
+    N7 --> S0
+    S0 --> N9
+    S0 -.-> |no| N11
+    S0 --> N10
+    N0 -.-> S1
+    S1 -.-> |no| N8
+    S1 -.-> |no| N3
+    S1 --> N9
+    style S0 fill:#C8E6C9,stroke:#4CAF50
+    style S1 fill:#FCFCE7,stroke:#DCE775
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#DCE775,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#4CAF50,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#B0C5CD,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#000000,stroke-width:2px,fill:none;

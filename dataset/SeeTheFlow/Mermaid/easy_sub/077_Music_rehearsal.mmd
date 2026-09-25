@@ -1,0 +1,71 @@
+flowchart TD
+
+    Start([Rehearsal Begins])
+    End([Rehearsal Complete])
+    Transition([ ])
+    MusicDB[(Music Library)]
+    NotesDB[(Rehearsal Notes Archive)]
+
+    Start -->|Schedule confirmed| CheckSchedule
+    CheckSchedule[/Review rehearsal schedule and set list/]
+    CheckSchedule --> MusicDB
+    MusicDB -->|Scores retrieved| PrepareRoom
+
+    subgraph Preparation Phase
+        PrepareRoom[Set up instruments and sound equipment]
+        SoundCheck[[Run full sound check procedure]]
+        TuneInstruments[Instrument tuning]
+        TechIssues{Any technical issues detected?}
+        FixIssues[Resolve audio or equipment problems]
+        ReadyToPlay[All systems ready]
+        
+        PrepareRoom --> SoundCheck
+        SoundCheck --> TuneInstruments
+        TuneInstruments --> TechIssues
+        TechIssues -- Yes --> FixIssues
+        FixIssues --> SoundCheck
+        TechIssues -- No --> ReadyToPlay
+    end
+
+    ReadyToPlay -->|Setup approved| Transition
+    Transition --> WarmUpStart
+
+    subgraph Warm-Up Phase
+        WarmUpStart[Begin group warm-up]
+        VocalRoutine[[Vocal warm-up routine]]
+        RhythmDrills[Rhythm drills]
+        TempoCheck{Tempo consistent?}
+        AdjustTempo[Adjust tempo and timing]
+        WarmUpComplete[Warm-up complete]
+
+        WarmUpStart --> VocalRoutine
+        VocalRoutine --> RhythmDrills
+        RhythmDrills --> TempoCheck
+        TempoCheck -- No --> AdjustTempo
+        AdjustTempo --> RhythmDrills
+        TempoCheck -- Yes --> WarmUpComplete
+    end
+
+    WarmUpComplete -->|Band aligned| RehearseSongs
+
+    subgraph Song Rehearsal Phase
+        RehearseSongs[Practice selected pieces]
+        SectionFocus[Section focus]
+        PerformanceRun[Full performance run-through]
+        MistakesFound{Critical mistakes observed?}
+        IsolateProblem[Isolate and correct difficult passages]
+        ArtisticReview[/Document artistic notes and feedback/]
+
+        RehearseSongs --> SectionFocus
+        SectionFocus --> PerformanceRun
+        PerformanceRun --> MistakesFound
+        MistakesFound -- Yes --> IsolateProblem
+        IsolateProblem --> SectionFocus
+        MistakesFound -- No --> ArtisticReview
+    end
+
+    ArtisticReview -->|Save feedback| NotesDB
+    NotesDB --> FinalDecision
+    FinalDecision{Additional rehearsal needed?}
+    FinalDecision -- Yes --> RehearseSongs
+    FinalDecision -- No --> End

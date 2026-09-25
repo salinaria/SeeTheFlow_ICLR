@@ -1,0 +1,100 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Begin Night Routine])
+AlarmClock[(Alarm Schedule Database)]
+SleepLog[(Sleep Tracking Data)]
+ExternalNoise[/Environmental Noise Input/]
+End([Wake Up and Exit Sleep Cycle])
+Transition([ ])
+
+Start --> PrepareBedroom
+Start --> AlarmClock
+AlarmClock -- Alarm set --> PreSleepDecision
+ExternalNoise -- Disturbance detected --> NoiseCheck
+
+%% Subgraph 1: Pre-Sleep Preparation
+subgraph PreSleepPreparation [Pre-Sleep Preparation Phase]
+
+PrepareBedroom[Prepare the bedroom environment]
+AdjustLighting[Dim the lights]
+SetTemperature[Adjust room temperature]
+HygieneRoutine[[Evening hygiene routine]]
+ChangeClothes[Change into sleepwear]
+Hydrate[/Drink small amount of water/]
+PreSleepDecision{Is the body relaxed?}
+RelaxationExercise[[Breathing or meditation]]
+ScreenCheck{Screens still active?}
+TurnOffDevices[Turn off electronic devices]
+
+PrepareBedroom --> AdjustLighting
+PrepareBedroom --> SetTemperature
+AdjustLighting --> ScreenCheck
+ScreenCheck -- Yes --> TurnOffDevices
+ScreenCheck -- No --> HygieneRoutine
+TurnOffDevices --> HygieneRoutine
+HygieneRoutine --> ChangeClothes
+ChangeClothes --> Hydrate
+Hydrate --> PreSleepDecision
+PreSleepDecision -- No --> RelaxationExercise
+RelaxationExercise --> PreSleepDecision
+end
+
+PreSleepDecision -- Yes --> GetIntoBed
+
+%% Subgraph 2: Falling Asleep Process
+subgraph SleepOnset [Sleep Onset Phase]
+
+GetIntoBed[Lie down in bed]
+PositionCheck{Comfortable position?}
+AdjustPillow[Adjust pillow and blanket]
+CloseEyes[Close eyes and reduce movement]
+MindRacing{Mind still active?}
+MentalRelease[[Cognitive wind-down routine]]
+BreathingSlow[Slow breathing pattern]
+DriftState[Body transitions toward sleep]
+SleepAchieved([ ])
+
+GetIntoBed --> PositionCheck
+PositionCheck -- No --> AdjustPillow
+AdjustPillow --> PositionCheck
+PositionCheck -- Yes --> CloseEyes
+CloseEyes --> MindRacing
+MindRacing -- Yes --> MentalRelease
+MentalRelease --> BreathingSlow
+BreathingSlow --> DriftState
+MindRacing -- No --> DriftState
+DriftState --> SleepAchieved
+end
+
+SleepAchieved --> SleepCycleStart
+
+%% Subgraph 3: Sleep Maintenance Cycle
+subgraph SleepMaintenance [Sleep Maintenance and Monitoring]
+
+SleepCycleStart[Enter sleep cycles]
+CycleMonitor[[Monitor sleep stages]]
+NoiseCheck{Noise disrupts sleep?}
+MinorAwakening[Brief awakening]
+Reposition[Shift sleeping position]
+DeepSleep[Return to deep sleep]
+REMStage[REM stage processing]
+LogData[/Record sleep metrics/]
+
+SleepCycleStart --> CycleMonitor
+CycleMonitor --> REMStage
+CycleMonitor --> DeepSleep
+REMStage --> LogData
+DeepSleep --> LogData
+LogData --> SleepLog
+CycleMonitor --> NoiseCheck
+NoiseCheck -- Yes --> MinorAwakening
+MinorAwakening --> Reposition
+Reposition --> DeepSleep
+NoiseCheck -- No --> DeepSleep
+end
+
+SleepAchieved --> SleepCycleStart
+SleepCycleStart --> End -- Morning alarm --> End
+AlarmClock -- Trigger --> End
+SleepLog --> End

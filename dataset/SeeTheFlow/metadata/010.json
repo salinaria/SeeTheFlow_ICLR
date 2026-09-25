@@ -1,0 +1,72 @@
+{
+  "index": 10,
+  "context": "Baseball game",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadium Gates Open])\nB[/Fans Enter Stadium/]\nC[Teams Arrive and Warm Up]\nD[(Player Statistics Database)]\nE[[Pre-Game Strategy Review]]\nF{Weather Conditions Acceptable?}\nG[Delay Game for Safety]\nH([ ])\nI[Umpires Inspect Field]\nJ{Field Ready for Play?}\nK[National Anthem Performance]\nL[First Pitch Thrown]\nM{Inning Completed?}\nN[Switch Offensive and Defensive Sides]\nO{Three Outs Recorded?}\nP[Update Scoreboard]\nQ[(Official Score Database)]\nR{Ninth Inning Finished?}\nS{Tie Score?}\nT[Play Extra Innings]\nU[Declare Winning Team]\nV([Stadium Closes])\n\nA -- Arrivals --> B\nB --> C\nC -- Preparation --> E\nE --> D\nD -- Data Reviewed --> F\nF -- No --> G\nF -- Yes --> I\nG --> H\nH -- Conditions Improve --> I\nI --> J\nJ -- No --> G\nJ -- Yes --> K\nK -- Ceremony Complete --> L\nL --> O\nO -- Yes --> P\nO -- No --> L\nP --> Q\nQ -- Score Synced --> M\nM -- No --> L\nM -- Yes --> N\nN --> R\nR -- No --> L\nR -- Yes --> S\nS -- Yes --> T\nS -- No --> U\nT --> L\nU -- Game Over --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadium Gates Open])\nEnd([Game Concludes])\nTransition([ ])\nDB[(Season Statistics Database)]\n\nStart --> PregameSetup\nStart --> TicketIO\n\nTicketIO[/Ticket Scanning Data/] -->|Validated| CrowdSeated\nTicketIO -->|Invalid Ticket| ResolveEntry\n\nResolveEntry[Resolve entry issue at gate] --> CrowdSeated\nCrowdSeated[Fans take their seats across the stadium] --> Transition\nTransition --> PregameSetup\n\nsubgraph PreGame Phase\n    PregameSetup[Prepare field and equipment]\n    Anthem[Perform national anthem ceremony]\n    LineupCard[/Official lineup cards submitted/]\n    UmpireCheck{Are lineups official?}\n    FirstPitchReady[Announce first pitch readiness]\n    \n    PregameSetup --> Anthem\n    Anthem --> LineupCard\n    LineupCard --> UmpireCheck\n    UmpireCheck -->|Yes| FirstPitchReady\n    UmpireCheck -->|No| PregameSetup\nend\n\nFirstPitchReady --> PlayBall\n\nsubgraph Regulation Play\n    PlayBall[Play Ball]\n    AtBat[Conduct player at bat]\n    HitResult{Ball put into play?}\n    PitchSequence[Pitch sequence]\n    BaseRunning[Execute base running plays]\n    ScoreUpdate[Update scoreboard and statistics]\n    ThirdOut{Three outs recorded?}\n    SwitchSides[Teams switch offense and defense]\n    \n    PlayBall --> AtBat\n    AtBat --> HitResult\n    HitResult -->|No| PitchSequence\n    PitchSequence --> AtBat\n    HitResult -->|Yes| BaseRunning\n    BaseRunning --> ScoreUpdate\n    ScoreUpdate --> DB\n    ScoreUpdate --> ThirdOut\n    ThirdOut -->|No| AtBat\n    ThirdOut -->|Yes| SwitchSides\n    SwitchSides --> PlayBall\nend\n\nSwitchSides -->|After 9 innings| ExtraInningsCheck\n\nsubgraph Special Events\n    ExtraInningsCheck{Is the game tied?}\n    ExtraInnings[Initiate extra innings]\n    Replay[[Instant Replay Review]]\n    Challenge{Manager challenge?}\n    \n    ExtraInningsCheck -->|Yes| ExtraInnings\n    ExtraInningsCheck -->|No| FinalScore\n    ExtraInnings --> PlayBall\n    HitResult -->|Close Call| Challenge\n    Challenge -->|Approved| Replay\n    Replay --> ScoreUpdate\nend\n\nFinalScore[/Final score recorded/]\nFinalScore --> DB\nFinalScore --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Teams arrive and prepare in locker rooms]\nD[/Collect lineup cards/]\nE[(Official Lineup Database)]\nF[Ground crew prepares the field]\nG[[Pre-game Ceremony]]\nH{Weather conditions safe?}\nI[Delay game until conditions improve]\nJ([ ])\nK[Play national anthem]\nL[Umpires and managers meet at home plate]\nM{Coin toss for home team dugout?}\nN[Confirm home and away teams]\nO[Start Game]\nP{Top or Bottom of inning?}\nQ[Pitcher throws ball]\nR{Ball put into play?}\nS[Record pitch outcome]\nT{Strike three?}\nU{Ball four?}\nV[Batter becomes runner]\nW[Defensive play attempt]\nX{Out recorded?}\nY[Update outs count]\nZ{Three outs?}\nAA[Switch offensive and defensive sides]\nAB[Advance runners on bases]\nAC{Run scored?}\nAD[/Update scoreboard/]\nAE[(Game Statistics Database)]\nAF{Nine innings completed?}\nAG{Score tied?}\nAH[Play extra innings]\nAI[[Post-game Review]]\nAJ[/Publish final score/]\nAK([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nC --> F\nF --> G\nG --> H\nH -- No --> I\nI --> J\nJ --> H\nH -- Yes --> K\nK --> L\nL --> M\nM -- Confirmed --> N\nM -- Skip --> N\nN --> O\nO --> P\nP -- Top --> Q\nP -- Bottom --> Q\nQ --> R\nR -- No --> S\nR -- Yes --> W\nS --> T\nT -- Yes --> Y\nT -- No --> U\nU -- Yes --> V\nU -- No --> Q\nV --> AB\nAB --> AC\nAC -- Yes --> AD\nAC -- No --> W\nW --> X\nX -- Yes --> Y\nX -- No --> AB\nY --> Z\nZ -- Yes --> AA\nZ -- No --> Q\nAA --> P\nAD --> AE\nAE --> AF\nAF -- No --> P\nAF -- Yes --> AG\nAG -- Yes --> AH\nAG -- No --> AI\nAH --> P\nAI --> AJ\nAJ --> AK",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadium Gates Open])\nFans[/Fans Enter Stadium/]\nTicketScan[Scan Tickets]\nSecurity[Conduct Security Check]\nPreGameDB[(Ticketing Database)]\nEmpty1([ ])\n\nStart --> Fans\nFans --> TicketScan\nTicketScan -- Valid --> Security\nTicketScan -- Invalid --> PreGameDB\nPreGameDB --> TicketScan\nSecurity --> Empty1\n\nsubgraph Pre-Game Preparation\n    TeamArrival[Teams Arrive at Stadium]\n    WarmUp[Players warm up on field]\n    LineupCard[/Submit Official Lineup/]\n    Anthem[Perform National Anthem]\n    UmpMeeting[[Umpire Pre-Game Meeting]]\n    EquipmentCheck[Inspect bats and balls]\n    WeatherCheck{Weather conditions acceptable?}\nend\n\nEmpty1 --> TeamArrival\nTeamArrival --> WarmUp\nWarmUp --> LineupCard\nLineupCard --> UmpMeeting\nUmpMeeting --> EquipmentCheck\nEquipmentCheck --> WeatherCheck\nWeatherCheck -- No --> Start\nWeatherCheck -- Yes --> Anthem\n\nsubgraph Game Play\n    FirstPitch([First Pitch])\n    HalfInning[Play Half Inning]\n    AtBat[Conduct At Bat]\n    HitResult{Ball put in play?}\n    WalkK{Walk or Strikeout?}\n    RunScore[Update Scoreboard]\n    ThreeOuts{Three outs recorded?}\n    SwitchSides[Teams Switch Sides]\n    InjuryCheck{Player injured?}\n    ReviewPlay[[Instant Replay Review]]\nend\n\nAnthem --> FirstPitch\nFirstPitch --> HalfInning\nHalfInning --> AtBat\nAtBat --> HitResult\nHitResult -- Yes --> RunScore\nHitResult -- No --> WalkK\nWalkK -- Walk --> RunScore\nWalkK -- Strikeout --> ThreeOuts\nRunScore --> InjuryCheck\nInjuryCheck -- Yes --> ReviewPlay\nInjuryCheck -- No --> ThreeOuts\nReviewPlay --> ThreeOuts\nThreeOuts -- No --> AtBat\nThreeOuts -- Yes --> SwitchSides\nSwitchSides --> HalfInning\n\nsubgraph Game Conclusion\n    NinthInning{Ninth inning completed?}\n    ExtraInnings{Tie game?}\n    DeclareWinner[Declare Winning Team]\n    RecordStats[/Record Game Statistics/]\nend\n\nHalfInning --> NinthInning\nNinthInning -- No --> HalfInning\nNinthInning -- Yes --> ExtraInnings\nExtraInnings -- Yes --> HalfInning\nExtraInnings -- No --> DeclareWinner\nDeclareWinner --> RecordStats\n\nStatsDB[(League Statistics Database)]\nMedia[/Broadcast Final Score/]\nEnd([Stadium Closes])\n\nRecordStats --> StatsDB\nStatsDB --> Media\nMedia --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Stadiums])\nB([Stadiums])\nC([ ])\nD([ ])\nE[Fans enter the stadium]\nF[Teams arrive and warm up]\nG[/Ticket Scanning/]\nH[(Ticket Database)]\nI{Valid ticket?}\nJ[Grant stadium access]\nK[Deny entry and redirect to support]\nL[[Resolve Ticket Issue]]\nM[Umpires inspect the field]\nN[Ground crew prepares field conditions]\nO{Field ready?}\nP[Delay game for maintenance]\nQ[Announce lineups]\nR[/Scoreboard Setup/]\nS[(Player Statistics DB)]\nT[National anthem is performed]\nU{Weather conditions acceptable?}\nV[Postpone game]\nW[Play Ball call]\nX[Pitch thrown]\nY{Ball in play?}\nZ[Record pitch result]\nAA[(Game Stats Database)]\nAB{Hit?}\nAC[Runner advances]\nAD{Home run?}\nAE[Update score]\nAF[Reset bases]\nAG{Three outs?}\nAH[Switch sides]\nAI{Nine innings completed?}\nAJ[Enter extra innings]\nAK{Tie game?}\nAL[Declare winner]\nAM[/Broadcast Update/]\nAN[[Replay Review]]\nAO{Challenge requested?}\nAP{Call overturned?}\nAQ[Adjust call on field]\nAR[Continue play]\nAS[Fans exit stadium]\nAT[Close stadium operations]\n\nA --> C\nC --> E\nE -- Scan ticket --> G\nG --> H\nH -- Verify --> I\nI -- Yes --> J\nI -- No --> K\nK -- Escalate --> L\nL -- Resolved --> J\nJ --> D\nD --> F\nF --> M\nM --> N\nN -- Inspect --> O\nO -- No --> P\nP -- Completed --> O\nO -- Yes --> Q\nQ -- Initialize --> R\nR --> S\nQ --> T\nT -- Check weather --> U\nU -- No --> V\nU -- Yes --> W\nV -- Inform fans --> AS\nW --> X\nX -- Ball delivered --> Y\nY -- No --> Z\nY -- Yes --> AB\nZ -- Log pitch --> AA\nAB -- No --> AG\nAB -- Yes --> AC\nAC -- Evaluate --> AD\nAD -- Yes --> AE\nAD -- No --> AG\nAE -- Clear bases --> AF\nAF --> AG\nAG -- No --> X\nAG -- Yes --> AH\nAH -- Inning recorded --> AI\nAI -- No --> X\nAI -- Yes --> AK\nAK -- Yes --> AJ\nAK -- No --> AL\nAJ -- Continue --> X\nAL -- Publish result --> AM\nAM --> AS\nY -- Manager decision --> AO\nAO -- Yes --> AN\nAO -- No --> AR\nAN -- Review --> AP\nAP -- Yes --> AQ\nAP -- No --> AR\nAQ -- Update record --> Z\nAR --> AG\nAS --> AT\nAT --> B",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 56,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition([ ])\nStatsDB[(Official Statistics Database)]\nFanExit[/Fans leave the ballpark/]\nArchiveDB[(Historical Records)]\n\nStart --> GateOpen\nStart --> WeatherCheck\nWeatherCheck{Weather suitable for play?}\nWeatherCheck -- No --> DelayGame\nWeatherCheck -- Yes --> GateOpen\n\nDelayGame[Delay or reschedule the game]\nDelayGame --> End\n\nGateOpen[Open stadium gates]\nGateOpen --> TicketScan\nTicketScan[/Scan tickets at entry/]\nTicketScan --> FanSeating\nFanSeating[Direct spectators to seats]\nFanSeating --> Transition\n\nTransition --> PreGameMeeting\n\nsubgraph PreGame Phase\nPreGameMeeting[Managers and umpires meet]\nLineupCard[/Submit lineup cards/]\nNationalAnthem[Perform national anthem ceremony]\nWarmUp[Teams complete warm up drills]\nFieldPrep[[Prepare field and equipment]]\nCoinCheck{All equipment compliant?}\nFixIssues[Resolve equipment issues]\nFirstPitchSignal[Signal readiness for first pitch]\n\nPreGameMeeting --> LineupCard\nLineupCard --> NationalAnthem\nNationalAnthem --> WarmUp\nWarmUp --> FieldPrep\nFieldPrep --> CoinCheck\nCoinCheck -- No --> FixIssues\nFixIssues --> FieldPrep\nCoinCheck -- Yes --> FirstPitchSignal\nend\n\nFirstPitchSignal --> StartGame\n\nsubgraph Regulation Innings\nStartGame[Umpire calls play ball]\nHalfInningStart[Begin half inning]\nPitchSequence[[Execute pitch sequence]]\nBallInPlay{Ball put into play?}\nProcessHit[Advance runners based on hit]\nProcessOut[Record an out]\nWalkEvent[Issue base on balls]\nStrikeout[Record strikeout]\nRunScore[/Update scoreboard with run/]\nThreeOuts{Three outs recorded?}\nSwitchSides[Teams switch offense and defense]\nInningComplete{Nine innings completed?}\n\nStartGame --> HalfInningStart\nHalfInningStart --> PitchSequence\nPitchSequence --> BallInPlay\nBallInPlay -- Yes --> ProcessHit\nBallInPlay -- No --> Strikeout\nStrikeout --> ThreeOuts\nProcessHit --> RunScore\nRunScore --> ThreeOuts\nBallInPlay -- Walk --> WalkEvent\nWalkEvent --> ThreeOuts\nThreeOuts -- No --> PitchSequence\nThreeOuts -- Yes --> SwitchSides\nSwitchSides --> InningComplete\nInningComplete -- No --> HalfInningStart\nend\n\nInningComplete -- Yes --> CheckTie\n\nsubgraph Extra Innings\nCheckTie{Is the score tied?}\nStartExtra[Initiate extra inning]\nRepeatInning[[Repeat inning process]]\nExtraWin{Winner determined?}\n\nCheckTie -- Yes --> StartExtra\nStartExtra --> RepeatInning\nRepeatInning --> ExtraWin\nExtraWin -- No --> RepeatInning\nend\n\nCheckTie -- No --> DeclareWinner\nExtraWin -- Yes --> DeclareWinner\n\nDeclareWinner[Confirm winning team]\nDeclareWinner --> RecordStats\nRecordStats[/Capture final game statistics/]\nRecordStats --> StatsDB\nStatsDB --> ArchiveDB\nRecordStats --> AnnounceResult\nAnnounceResult[Publicly announce final score]\nAnnounceResult --> FanExit\nFanExit --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 45,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

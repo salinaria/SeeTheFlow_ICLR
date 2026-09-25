@@ -1,0 +1,44 @@
+flowchart TD
+    A([Citizen arrives at police station])
+    B[/Receive complaint details from citizen/]
+    C[Register basic information in intake form]
+    D{Is the situation an emergency?}
+    E[Dispatch officers immediately]
+    F[Schedule officer interview]
+    G[[Conduct detailed interview session]]
+    H[/Collect supporting documents and evidence/]
+    I{Is evidence sufficient?}
+    J[Request additional information from citizen]
+    K[Create official incident report]
+    L[(Case Management Database)]
+    M[Assign case number]
+    N{Is a suspect identified?}
+    O[Initiate investigation procedure]
+    P[[Notify investigation unit]]
+    Q[Close report with no suspect]
+    R[/Provide copy of report to citizen/]
+    S([Report process completed])
+    T([ ])
+
+    A --> B
+    B -- Information captured --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> G
+    F -- Appointment confirmed --> G
+    G --> H
+    H --> I
+    I -- No --> J
+    J -- Additional evidence received --> H
+    I -- Yes --> K
+    K --> L
+    L -- Record stored --> M
+    M --> N
+    N -- Yes --> O
+    N -- No --> Q
+    O --> P
+    P -- Investigation started --> R
+    Q --> R
+    R --> S
+    S --> T

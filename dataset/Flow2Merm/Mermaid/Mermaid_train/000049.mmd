@@ -1,0 +1,33 @@
+flowchart TD
+    A(["Start"]) --> B["Identify the state for rehabilitation program"]
+    B --> C{"Is the state Florida or Washington?"}
+    C -->|"Yes"| D["Proceed with employment assistance and counseling"]
+    D --> E
+    C -->|"No"| F{"Is the state Vermont?"}
+    F -->|"Yes"| G["Explore probation options for misdemeanors or nonviolent felonies"]
+    G --> E
+    F -->|"No"| H{"Is the state Pennsylvania or Washington?"}
+    H -->|"Yes"| I["Look into rehabilitation, substance abuse programs, or vocational training"]
+    I --> E
+    H -->|"No"| J["Move on to federal programs"]
+    J --> K["Evaluate eligibility for RDAP"]
+    K --> L{"Does the prisoner have a verifiable substance use disorder?"}
+    L -->|"Yes"| M["Confirm willingness to participate in RDAP"]
+    M --> N{"Is the prisoner willing to participate?"}
+    N -->|"Yes"| O{"Does the prisoner have at least 24 months remaining on their sentence?"}
+    O -->|"Yes"| P["Enroll in RDAP for potential sentence reduction"]
+    P --> E
+    O -->|"No"| Q(["End"])
+    N -->|"No"| Q
+    L -->|"No"| Q
+    J --> R{"Does the inmate have a shorter sentence not meeting RDAP criteria?"}
+    R -->|"Yes"| S["Enroll in 12-week nonresidential drug abuse treatment"]
+    S --> E
+    R -->|"No"| T["Examine other options for sentence reduction"]
+    T --> U["Follow prison rules and maintain appropriate behavior"]
+    U --> V{"Does the state offer 'earned time' or 'good time' credits?"}
+    V -->|"Yes"| W["Earn credits for possible early release based on behavior"]
+    W --> E
+    V -->|"No"| X["Explore alternative avenues for sentence reduction"]
+    X --> E
+    E(["End"])

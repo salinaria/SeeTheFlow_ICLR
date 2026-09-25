@@ -1,0 +1,83 @@
+flowchart TD
+S1([S1])
+ET1([ET1])
+A1[A1]
+D1{D1}
+A2[A2]
+A3[A3]
+DB1[(DB1)]
+A4[A4]
+D2{D2}
+A5[[A5]]
+A6[A6]
+D3{D3}
+A7[A7]
+A8[A8]
+A9[A9]
+IO1[/IO1/]
+DB2[(DB2)]
+A10[A10]
+D4{D4}
+A11[A11]
+A12[A12]
+A13[A13]
+D5{D5}
+A14[[A14]]
+A15[A15]
+IO2[/IO2/]
+A16[A16]
+D6{D6}
+A17[A17]
+A18[A18]
+A19[A19]
+IO3[/IO3/]
+A20[A20]
+D7{D7}
+A21[A21]
+A22[A22]
+A23[A23]
+E1([E1])
+
+S1 -- Scheduled --> ET1
+ET1 --> A1
+A1 -- Initiated --> D1
+D1 -- Yes --> A2
+D1 -- No --> A3
+A2 --> A3
+A3 -- Data required --> DB1
+DB1 --> A4
+A4 -- Review --> D2
+D2 -- Verified --> A5
+D2 -- Pending --> A6
+A5 --> D3
+D3 -- Complete --> A7
+D3 -- Incomplete --> A8
+A7 --> A9
+A8 --> A9
+A9 -- Announced --> IO1
+IO1 --> DB2
+DB2 --> A10
+A10 --> D4
+D4 -- Accurate --> A11
+D4 -- Errors found --> A12
+A11 --> A13
+A12 --> A13
+A13 -- Setup ready --> D5
+D5 -- Pass --> A14
+D5 -- Fail --> A15
+A14 --> IO2
+A15 --> IO2
+IO2 -- Distributed --> A16
+A16 --> D6
+D6 -- Yes --> A17
+D6 -- No --> A18
+A17 --> A19
+A18 --> A19
+A19 --> IO3
+IO3 --> A20
+A20 -- Procession started --> D7
+D7 -- All present --> A21
+D7 -- Some absent --> A22
+A21 --> A23
+A22 --> A23
+A23 --> E1

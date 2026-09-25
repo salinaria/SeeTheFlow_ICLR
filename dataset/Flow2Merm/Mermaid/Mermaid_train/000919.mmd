@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept A, N, L, R"/]
+    B --> C["Set count to 0"]
+    C --> D{"For each i from L to R"}
+    D -->|"Yes"| E{"Check if i % A != 0"}
+    E -->|"Yes"| F["Add 1 to count"]
+    F --> G{"Check if count equals N"}
+    G -->|"Yes"| H[/"Output i as the Nth non-multiple"/]
+    H --> I(["End"])
+    G -->|"No"| D
+    E -->|"No"| D
+    D -->|"No"| I

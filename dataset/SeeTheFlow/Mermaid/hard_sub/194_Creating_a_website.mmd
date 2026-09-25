@@ -1,0 +1,131 @@
+flowchart TD
+
+Start([Project Initiated])
+End([Website Live])
+Void([ ])
+
+Stakeholders[/Stakeholder Input/]
+HostingDB[(Hosting Environment)]
+UserDB[(User Database)]
+AnalyticsDB[(Analytics Data Store)]
+
+Start --> Stakeholders
+Stakeholders --> Vision
+
+subgraph Planning and Discovery
+Vision[Define vision and business goals]
+Scope[Project scope]
+Budget[Estimate budget and timeline]
+Team[Assemble project team]
+Requirements[/Gather functional requirements/]
+Research[Market and competitor research]
+Personas[Define user personas]
+Sitemap[Create sitemap]
+Approval{Stakeholder approval?}
+PlanDoc[[Project Plan Document]]
+
+Vision --> Scope
+Scope --> Budget
+Budget --> Team
+Team --> Requirements
+Requirements --> Research
+Research --> Personas
+Personas --> Sitemap
+Sitemap --> PlanDoc
+PlanDoc --> Approval
+Approval -- Approved --> DesignBrief
+Approval -- Revisions needed --> Vision
+end
+
+subgraph Design Phase
+DesignBrief[Create detailed design brief]
+Wireframes[Design wireframes]
+Prototype[[Interactive prototype]]
+DesignReview{Design approved?}
+UIUX[High fidelity UI design]
+Assets[/Prepare visual assets/]
+
+DesignBrief --> Wireframes
+Wireframes --> Prototype
+Prototype --> DesignReview
+DesignReview -- Yes --> UIUX
+DesignReview -- No --> Wireframes
+UIUX --> Assets
+end
+
+subgraph Development Phase
+SetupEnv[Set up development environment]
+Repo[Initialize repository]
+Frontend[Develop frontend components]
+Backend[Develop backend services]
+API[[API Integration Module]]
+DatabaseDesign[Design database schema]
+ContentEntry[/Content creation and entry/]
+Auth[Implement authentication]
+Responsive[Ensure responsive behavior]
+DevComplete{Development complete?}
+
+SetupEnv --> Repo
+Repo --> Frontend
+Repo --> Backend
+Backend --> DatabaseDesign
+Backend --> API
+DatabaseDesign --> UserDB
+Frontend --> API
+Frontend --> Responsive
+Backend --> Auth
+Assets --> Frontend
+UIUX --> SetupEnv
+Frontend --> DevComplete
+Backend --> DevComplete
+DevComplete -- No --> Frontend
+end
+
+subgraph Testing and Quality Assurance
+TestPlan[Create test plan]
+UnitTest[Run unit tests]
+IntegrationTest[Perform integration testing]
+BugReport[/Log defects/]
+FixBugs[Resolve identified bugs]
+UAT[User acceptance testing]
+QAApproval{QA approved?}
+
+DevComplete -- Yes --> TestPlan
+TestPlan --> UnitTest
+UnitTest --> IntegrationTest
+IntegrationTest --> BugReport
+BugReport --> FixBugs
+FixBugs --> IntegrationTest
+IntegrationTest --> UAT
+UAT --> QAApproval
+QAApproval -- No --> FixBugs
+end
+
+subgraph Deployment and Launch
+DeployPrep[Prepare production environment]
+Domain[Configure domain and DNS]
+Security[Apply security configurations]
+Deploy[[Deployment Pipeline]]
+SmokeTest[Run smoke tests]
+LaunchDecision{Ready for launch?}
+GoLive[Publish website to production]
+Monitor[Monitor performance and uptime]
+Backup[Configure automated backups]
+
+QAApproval -- Yes --> DeployPrep
+DeployPrep --> HostingDB
+DeployPrep --> Domain
+DeployPrep --> Security
+Security --> Deploy
+Deploy --> SmokeTest
+SmokeTest --> LaunchDecision
+LaunchDecision -- Yes --> GoLive
+LaunchDecision -- No --> DeployPrep
+GoLive --> Monitor
+Monitor --> AnalyticsDB
+Monitor --> Backup
+end
+
+Monitor -- Stable --> End
+Monitor -- Issues detected --> FixBugs
+End --> Void

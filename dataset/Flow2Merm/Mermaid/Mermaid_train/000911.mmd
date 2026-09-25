@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B{"Are denominators the same?"}
+    B --> |"Yes"| C[/"Input numerators and common denominator"/]
+    B --> |"No"| Z[/"Cannot use this method; refer to 'Add Fractions With Unlike Denominators'"/] --> Y(["End"])
+    C --> D["Add numerators together"]
+    D --> E[/"Output sum of numerators"/]
+    E --> F["Write sum over common denominator"]
+    F --> G[/"Output new fraction"/]
+    G --> H{"Does the fraction need to be simplified?"}
+    H --> |"No"| I[/"Output final result as is"/] --> X(["End"])
+    H --> |"Yes"| J["Find GCD"]
+    J --> K[/"Output GCD for simplification"/]
+    K --> L["Divide numerator and denominator by GCD"]
+    L --> M[/"Output simplified fraction"/]
+    M --> X

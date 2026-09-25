@@ -1,0 +1,102 @@
+flowchart TD
+A([Start Pharmacy Visit])
+B[Enter pharmacy premises]
+C[/Request assistance at counter/]
+D{Is there a prescription?}
+E[Provide prescription to pharmacist]
+F[Describe symptoms to pharmacist]
+G[[Patient Consultation Procedure]]
+H{Is medication in stock?}
+I[(Inventory Database)]
+J[Check stock levels]
+K{Generic alternative available?}
+L[Offer generic substitute]
+M{Customer accepts substitute?}
+N[Update selection to generic]
+O[Initiate special order]
+P[/Collect patient identification/]
+Q[(Patient Records Database)]
+R[Verify patient profile]
+S{Any allergies recorded?}
+T[Review allergy alerts]
+U{Drug interaction detected?}
+V[Consult prescribing physician]
+W[[Insurance Validation Process]]
+X[/Submit insurance claim/]
+Y{Insurance approved?}
+Z[Inform customer about rejection]
+AA[Collect payment at cashier]
+AB[/Process payment transaction/]
+AC{Payment successful?}
+AD[Print receipt]
+AE[Prepare medication package]
+AF[Attach dosage instructions]
+AG[Pharmacist provides counseling]
+AH[/Obtain customer signature/]
+AI[(Transaction Log Database)]
+AJ[Record completed sale]
+AK([End Visit])
+AL([ ])
+AM[Customer waits in queue]
+AN{Queue long?}
+AO[Open additional counter]
+AP[Call next customer]
+AQ[Receive medication package]
+AR{Customer has questions?}
+AS[Answer medication questions]
+AT[Close consultation session]
+
+A --> B
+B --> AM
+AM --> AN
+AN -- Yes --> AO
+AN -- No --> AP
+AO --> AP
+AP --> C
+C --> D
+D -- Prescription --> E
+D -- No Prescription --> F
+E --> P
+F --> G
+G --> P
+P --> Q
+Q --> R
+R --> S
+S -- Allergy Found --> T
+S -- No Allergy --> U
+T --> U
+U -- Interaction Detected --> V
+U -- Clear --> H
+V --> H
+H -- In Stock --> AE
+H -- Out of Stock --> I
+I --> J
+J --> K
+K -- Available --> L
+K -- Not Available --> O
+L --> M
+M -- Accepted --> N
+M -- Declined --> O
+N --> AE
+O --> AL
+AE --> AF
+AF --> W
+W --> X
+X --> Y
+Y -- Approved --> AA
+Y -- Rejected --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- Success --> AD
+AC -- Failure --> AA
+AD --> AH
+AH --> AI
+AI --> AJ
+AJ --> AQ
+AQ --> AG
+AG --> AR
+AR -- Yes --> AS
+AR -- No --> AT
+AS --> AT
+AT --> AK

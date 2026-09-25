@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Start"]) -->|User on Facebook homepage| B{"User already signed in?"}
+    B -->|"Yes"| C["Access Settings Menu"]
+    B -->|"No"| D[/"Enter Login Credentials"/]
+    D --> E["Initiate Login"]
+    E --> C
+    C --> F["Click arrow at top right"]
+    F --> G["Open Timeline and Tagging Settings"]
+    G --> H[/"Timeline and Tagging Settings Screen"/]
+    H --> I{"Enable Tag Review?"}
+    I -->|"Yes"| J[/"Manual Tag Approval Setting Enabled"/]
+    I -->|"No"| K[/"Manual Tag Approval Setting Disabled"/]
+    J --> L{"Manual Approval Enabled?"}
+    L -->|"Yes"| M["Navigate to Profile for Tag Approval"]
+    L -->|"No"| N(["End"])
+    M --> O["Access Activity Log"]
+    O --> P["Filter Activity Log"]
+    P --> Q["Approve Tags"]
+    Q --> R["Allow Tag on Timeline"]
+    R --> S[/"Tag Approved"/]
+    S --> N

@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+Archive[(Archive)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> A1
+
+subgraph Preparation Phase
+    A1[A1]
+    A2[/A2/]
+    A3{A3}
+    A4[A4]
+    A5[[A5]] 
+end
+
+subgraph Content Development
+    B1[B1]
+    B2[/B2/]
+    B3[(B3)]
+    B4{B4}
+    B5[B5]
+    B6[[B6]]
+end
+
+subgraph Delivery and Follow Up
+    C1[C1]
+    C2{C2}
+    C3[C3]
+    C4[/C4/]
+    C5{C5}
+    C6[C6]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A5
+A3 -- Yes --> A5
+A5 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B6
+B4 -- Yes --> B6
+
+B6 --> C1
+C1 --> C2
+C2 -- Not Yet --> C1
+C2 -- Yes --> C3
+C3 --> C4
+C4 --> C5
+C5 -- Yes --> C6
+C5 -- No --> End
+C6 --> FeedbackDB
+C4 --> Archive
+Archive --> End
+FeedbackDB --> Empty
+Empty --> End

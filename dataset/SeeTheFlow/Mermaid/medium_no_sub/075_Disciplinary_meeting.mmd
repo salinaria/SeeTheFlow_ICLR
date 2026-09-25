@@ -1,0 +1,81 @@
+flowchart TD
+A([Disciplinary Issue Identified]) 
+B([ ])
+C[/Receive complaint or incident report/]
+D[Log case in HR system]
+E[(Case Records Database)]
+F{Is the allegation credible?}
+G[Close case with documented rationale]
+H([End Process])
+I[Appoint investigating officer]
+J[[Conduct Preliminary Investigation]]
+K[/Collect statements and evidence/]
+L[(Evidence Repository)]
+M[Review investigation findings]
+N{Is there sufficient evidence?}
+O[Notify employee of allegations]
+P[/Send formal meeting invitation/]
+Q[Schedule disciplinary meeting]
+R{Employee confirms attendance?}
+S[Reschedule meeting]
+T{Employee attends meeting?}
+U[Proceed in absence with documentation]
+V([ ])
+W[Hold disciplinary meeting]
+X[/Present evidence and allow response/]
+Y[Record meeting minutes]
+Z[(Meeting Minutes Archive)]
+AA{Is further investigation required?}
+AB[[Perform Additional Investigation]]
+AC[Evaluate all information]
+AD{Policy breach confirmed?}
+AE[Determine appropriate sanction]
+AF[/Issue written outcome letter/]
+AG[(Employee File)]
+AH{Employee appeals decision?}
+AI[[Conduct Appeal Review]]
+AJ[Communicate final decision]
+AK([Case Closed])
+
+A --> B
+B --> C
+C -->|Log details| D
+D --> E
+E --> F
+F -->|No| G
+G --> H
+F -->|Yes| I
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -->|Insufficient evidence| G
+N -->|Sufficient evidence| O
+O --> P
+P --> Q
+Q --> R
+R -->|No| S
+S --> Q
+R -->|Yes| T
+T -->|No show| U
+T -->|Attends| V
+U --> W
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA -->|Yes| AB
+AB --> AC
+AA -->|No| AC
+AC --> AD
+AD -->|No breach| G
+AD -->|Breach confirmed| AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH -->|Yes| AI
+AI --> AJ
+AH -->|No| AK
+AJ --> AK

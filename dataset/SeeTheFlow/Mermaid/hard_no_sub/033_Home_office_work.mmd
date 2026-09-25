@@ -1,0 +1,108 @@
+flowchart TD
+    A([Start Workday])
+    B([ ])
+    C[Wake up and prepare for the day]
+    D[Check calendar]
+    E{Calendar synced?}
+    F[Sync calendar with cloud]
+    G[Review task list]
+    H[Prioritize tasks]
+    I[(Task Database)]
+    J[Load tasks]
+    K[Plan daily schedule]
+    L{Workspace ready?}
+    M[Set up ergonomic workspace]
+    N[Boot computer]
+    O{System operational?}
+    P[Resolve technical issues]
+    Q[Connect to VPN]
+    R{VPN connected?}
+    S[Reconnect or troubleshoot VPN]
+    T[Open communication tools]
+    U[/Messages inbox/]
+    V[Review new messages and emails]
+    W{Urgent issue detected?}
+    X[Address urgent issue immediately]
+    Y[Schedule meetings]
+    Z[Join daily standup]
+    AA[/Standup notes/]
+    AB[Update task board]
+    AC[Begin deep work session]
+    AD{Distraction free?}
+    AE[Enable focus mode]
+    AF[Work on assigned task]
+    AG{Task completed?}
+    AH[Commit code changes]
+    AI[(Code Repository)]
+    AJ[Run automated tests]
+    AK{Tests passed?}
+    AL[Fix defects and refactor]
+    AM[Submit work for review]
+    AN{Manager approval?}
+    AO[Revise based on feedback]
+    AP[Deliver output to client]
+    AQ[Log hours worked]
+    AR[(Time Tracking Database)]
+    AS[Backup project files]
+    AT[(Cloud Storage)]
+    AU[Shut down applications]
+    AV([End Workday])
+    AW([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- No --> F
+    E -- Yes --> G
+    F --> G
+    G --> J
+    J --> I
+    I --> H
+    H --> K
+    K --> L
+    L -- No --> M
+    L -- Yes --> N
+    M --> N
+    N --> O
+    O -- No --> P
+    O -- Yes --> Q
+    P --> Q
+    Q --> R
+    R -- No --> S
+    R -- Yes --> T
+    S --> T
+    T --> U
+    U --> V
+    V --> W
+    W -- Yes --> X
+    W -- No --> Y
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD -- No --> AE
+    AD -- Yes --> AF
+    AE --> AF
+    AF --> AG
+    AG -- No --> AF
+    AG -- Yes --> AH
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AK -- No --> AL
+    AK -- Yes --> AM
+    AL --> AJ
+    AM --> AN
+    AN -- Revisions required --> AO
+    AN -- Approved --> AP
+    AO --> AM
+    AP --> AQ
+    AQ --> AR
+    AR --> AS
+    AS --> AT
+    AT --> AU
+    AU --> AW
+    AW --> AV

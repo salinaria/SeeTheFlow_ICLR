@@ -1,0 +1,138 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Trial Process Begins])
+Z([Case Closed])
+DB1[(Court Case Database)]
+DB2[(Evidence Repository)]
+LOG[/Court Record Log/]
+EXIT([ ])
+
+A --> B
+Z --> EXIT
+
+%% Pre-Trial Phase
+subgraph Pre-Trial Phase
+B[Case Filing]
+C[/Complaint Submitted by Plaintiff/]
+D[Clerk reviews submission for completeness]
+E{Jurisdiction valid?}
+F[Assign case number]
+G[(Docket Registry)]
+H[Notify defendant]
+I[/Summons Issued/]
+J{Defendant responds?}
+K[Enter default judgment request]
+L[Schedule preliminary hearing]
+M[[Pre-trial Conference]]
+N[Discuss settlement options]
+O{Settlement reached?}
+P[Record settlement agreement]
+Q[Proceed to trial scheduling]
+end
+
+B --> C
+C --> D
+D --> E
+E -- Yes --> F
+E -- No --> LOG
+LOG --> C
+F --> G
+G --> H
+H --> I
+I --> J
+J -- No response --> K
+J -- Response filed --> L
+K --> DB1
+L --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+P --> DB1
+Q --> DB1
+
+%% Trial Preparation Phase
+subgraph Trial Preparation
+R[Discovery process begins]
+S[/Exchange of Evidence/]
+T[Submit witness list]
+U[[Evidence Review Procedure]]
+V{Evidence admissible?}
+W[File motion to suppress]
+X[Approve evidence for trial]
+Y[(Evidence Repository)]
+AA[Prepare opening statements]
+AB[Finalize jury selection list]
+AC{Jury required?}
+AD[Initiate jury summons]
+AE[Confirm bench trial]
+end
+
+DB1 --> R
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V -- No --> W
+V -- Yes --> X
+W --> DB1
+X --> Y
+Y --> AA
+AA --> AC
+AC -- Yes --> AD
+AC -- No --> AE
+AD --> AB
+AE --> AB
+
+%% Courtroom Proceedings
+subgraph Courtroom Proceedings
+BA([Court in Session])
+BB[Judge enters courtroom]
+BC[/Call to Order/]
+BD[Opening statements presented]
+BE[Plaintiff presents evidence]
+BF[Defense cross-examines witness]
+BG[Defense presents evidence]
+BH[Plaintiff cross-examines defense witness]
+BI{Rebuttal needed?}
+BJ[Present rebuttal evidence]
+BK[Closing arguments delivered]
+BL[[Jury Instructions]]
+BM{Jury deliberation outcome}
+BN[Announce verdict in court]
+BO[/Record Verdict/]
+BP{Post-trial motions filed?}
+BQ[Hear post-trial motions]
+BR{Appeal submitted?}
+BS[Transfer to appellate court]
+BT[Finalize judgment]
+end
+
+AB --> BA
+BA --> BB
+BB --> BC
+BC --> BD
+BD --> BE
+BE --> BF
+BF --> BG
+BG --> BH
+BH --> BI
+BI -- Yes --> BJ
+BI -- No --> BK
+BJ --> BK
+BK --> BL
+BL --> BM
+BM -- Guilty or Liable --> BN
+BM -- Not Guilty or Not Liable --> BN
+BN --> BO
+BO --> BP
+BP -- Yes --> BQ
+BP -- No --> BR
+BQ --> BR
+BR -- Yes --> BS
+BR -- No --> BT
+BS --> DB1
+BT --> Z
+BO --> LOG

@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Update Request Received])
+End([Update Completed Successfully])
+Abort([Update Aborted])
+EmptyEnd([ ])
+
+UserNotify[/Notify users about maintenance window/]
+AuditLog[(Audit Log Database)]
+BackupStore[(Backup Repository)]
+PackageRepo[(Software Package Repository)]
+
+Start --> CheckTrigger
+CheckTrigger{Is update scheduled or manual?}
+CheckTrigger -- Scheduled --> ValidateWindow
+CheckTrigger -- Manual --> ApproveManual
+
+ApproveManual[Review and approve manual request]
+ApproveManual -- Approved --> ValidateWindow
+ApproveManual -- Rejected --> Abort
+
+ValidateWindow[Confirm maintenance window availability]
+ValidateWindow -- Valid --> NotifyUsers
+ValidateWindow -- Conflict --> Reschedule
+
+Reschedule[Reschedule update window]
+Reschedule --> EmptyEnd
+
+NotifyUsers --> UserNotify
+UserNotify --> BackupInit
+
+subgraph Preparation Phase
+BackupInit[Initialize full system backup]
+BackupInit --> BackupData
+BackupData[/Backup critical data and configs/]
+BackupData --> VerifyBackup
+VerifyBackup{Backup integrity verified?}
+VerifyBackup -- Yes --> DownloadPkg
+VerifyBackup -- No --> AbortPrep
+AbortPrep[Stop process and report backup failure]
+end
+
+AbortPrep --> AuditLog
+
+DownloadPkg --> PackageRepo
+DownloadPkg[Download update package]
+PackageRepo --> VerifyPkg
+
+VerifyPkg{Package checksum valid?}
+VerifyPkg -- Valid --> Staging
+VerifyPkg -- Invalid --> Abort
+
+subgraph Deployment Phase
+Staging[Deploy to staging environment]
+Staging --> RunTests
+RunTests[[Execute automated test suite]]
+RunTests --> TestResult
+TestResult{All tests passed?}
+TestResult -- Yes --> ProdDeploy
+TestResult -- No --> RollbackStage
+RollbackStage[Rollback staging deployment]
+end
+
+RollbackStage --> AuditLog
+
+ProdDeploy[Deploy update to production]
+ProdDeploy --> Monitor
+
+subgraph Validation and Closure
+Monitor[Monitor system performance]
+Monitor --> HealthCheck
+HealthCheck{System stable?}
+HealthCheck -- Stable --> LogSuccess
+HealthCheck -- Issues detected --> RollbackProd
+RollbackProd[[Execute production rollback procedure]]
+RollbackProd --> RestoreBackup
+RestoreBackup[/Restore from backup repository/]
+RestoreBackup --> AuditFailure
+AuditFailure[Log failure details]
+AuditFailure --> Abort
+LogSuccess[Record successful deployment]
+end
+
+LogSuccess --> AuditLog
+AuditLog --> End
+Abort --> AuditLog

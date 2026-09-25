@@ -1,0 +1,98 @@
+flowchart TD
+    Start([Start])
+    Inquiry[/Inquiry/]
+    WebsiteVisit[WebsiteVisit]
+    InfoSession[[InfoSession]]
+    Transition1([Transition1])
+    ApplyDecision{ApplyDecision}
+    ApplicationForm[ApplicationForm]
+    SubmitDocs[/SubmitDocs/]
+    AppDB[(AppDB)]
+    ReviewApp[ReviewApp]
+    InterviewDecision{InterviewDecision}
+    ScheduleInterview[ScheduleInterview]
+    ConductInterview[[ConductInterview]]
+    AdmissionDecision{AdmissionDecision}
+    OfferSent[/OfferSent/]
+    EnrollmentDecision{EnrollmentDecision}
+    TuitionPayment[/TuitionPayment/]
+    PaymentGateway[(PaymentGateway)]
+    EnrollmentDB[(EnrollmentDB)]
+    PreworkAccess[PreworkAccess]
+    LMS[(LMS)]
+    OrientationSession[[OrientationSession]]
+    Transition2([Transition2])
+    BootcampStart([BootcampStart])
+    Module1[Module1]
+    Module2[Module2]
+    Module3[Module3]
+    ProjectSprint[[ProjectSprint]]
+    MentorSupport[MentorSupport]
+    CodeReview[CodeReview]
+    MidAssessment[/MidAssessment/]
+    PassDecision{PassDecision}
+    RemedialPlan[RemedialPlan]
+    CareerPrep[[CareerPrep]]
+    PortfolioBuild[PortfolioBuild]
+    MockInterviews[MockInterviews]
+    InternshipDecision{InternshipDecision}
+    InternshipPlacement[InternshipPlacement]
+    JobSearch[JobSearch]
+    EmployerOutreach[/EmployerOutreach/]
+    HiringDecision{HiringDecision}
+    JobOffer[/JobOffer/]
+    Graduation([Graduation])
+    AlumniNetwork[(AlumniNetwork)]
+    End([End])
+
+    Start --> Inquiry
+    Inquiry -- Submitted --> WebsiteVisit
+    WebsiteVisit --> InfoSession
+    InfoSession --> Transition1
+    Transition1 --> ApplyDecision
+    ApplyDecision -- Yes --> ApplicationForm
+    ApplyDecision -- No --> WebsiteVisit
+    ApplicationForm --> SubmitDocs
+    SubmitDocs -- Stored --> AppDB
+    AppDB --> ReviewApp
+    ReviewApp --> InterviewDecision
+    InterviewDecision -- Yes --> ScheduleInterview
+    InterviewDecision -- No --> AdmissionDecision
+    ScheduleInterview --> ConductInterview
+    ConductInterview --> AdmissionDecision
+    AdmissionDecision -- Accepted --> OfferSent
+    AdmissionDecision -- Rejected --> End
+    OfferSent --> EnrollmentDecision
+    EnrollmentDecision -- Accepted --> TuitionPayment
+    EnrollmentDecision -- Declined --> End
+    TuitionPayment --> PaymentGateway
+    PaymentGateway -- Confirmed --> EnrollmentDB
+    EnrollmentDB --> PreworkAccess
+    PreworkAccess -- Credentials issued --> LMS
+    LMS --> OrientationSession
+    OrientationSession --> Transition2
+    Transition2 --> BootcampStart
+    BootcampStart --> Module1
+    Module1 --> Module2
+    Module2 --> Module3
+    Module3 --> ProjectSprint
+    ProjectSprint --> MentorSupport
+    MentorSupport --> CodeReview
+    CodeReview --> MidAssessment
+    MidAssessment --> PassDecision
+    PassDecision -- Yes --> CareerPrep
+    PassDecision -- No --> RemedialPlan
+    RemedialPlan --> Module2
+    CareerPrep --> PortfolioBuild
+    PortfolioBuild --> MockInterviews
+    MockInterviews --> InternshipDecision
+    InternshipDecision -- Yes --> InternshipPlacement
+    InternshipDecision -- No --> JobSearch
+    InternshipPlacement --> JobSearch
+    JobSearch --> EmployerOutreach
+    EmployerOutreach --> HiringDecision
+    HiringDecision -- Yes --> JobOffer
+    HiringDecision -- No --> JobSearch
+    JobOffer --> Graduation
+    Graduation --> AlumniNetwork
+    AlumniNetwork --> End

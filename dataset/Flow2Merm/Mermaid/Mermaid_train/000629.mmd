@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Accept input 'n'"/]
+    B --> C["Initialize array 'dp' with 'n + 1' elements all set to '0'"]
+    C --> D["Set 'dp[0]' to '0'"]
+    D --> E["Set 'dp[1]' to '1'"]
+    E --> F{"i <= n?"}
+    F -->|"Yes"| G["'dp[i]' = 'dp[i - 1]' + 2 * 'dp[i - 2]'"]
+    G --> H["Increment 'i'"]
+    H --> F
+    F -->|"No"| I[/"Return 'dp[n]'"/]
+    I --> J(["End"])

@@ -1,0 +1,91 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([START])
+END([END])
+EXIT([EXIT])
+DBVOTER[(DBVOTER)]
+DBDMV[(DBDMV)]
+
+START --> DBVOTER
+START --> DBDMV
+
+%% Phase 1: Summons and Qualification
+subgraph Summons_and_Qualification [Summons_and_Qualification]
+
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[[A6]]
+A7{A7}
+A8[A8]
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 -- Approved --> EXIT
+A7 -- Denied --> A8
+
+end
+
+%% Phase 2: Reporting and Selection
+subgraph Reporting_and_Selection [Reporting_and_Selection]
+
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[[B6]]
+B7{B7}
+B8[B8]
+
+A8 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B4 -- Yes --> B6
+B5 --> B4
+B6 --> B7
+B7 -- Not selected --> B8
+B7 -- Selected --> C1
+
+end
+
+%% Phase 3: Trial and Deliberation
+subgraph Trial_and_Deliberation [Trial_and_Deliberation]
+
+C1[C1]
+C2[C2]
+C3[/C3/]
+C4{C4}
+C5[C5]
+C6[C6]
+C7[[C7]]
+C8{C8}
+C9[/C9/]
+C10[C10]
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- No --> C7
+C8 -- Yes --> C9
+C9 --> C10
+
+end
+
+C10 --> END
+END --> EXIT

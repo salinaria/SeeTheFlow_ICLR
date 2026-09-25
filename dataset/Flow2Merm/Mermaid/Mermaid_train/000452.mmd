@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Start"]) --> B[/"Obtain the 'coords' list from the object instance"/]
+    B --> C[/"Obtain the 'yy' list from the object instance"/]
+    C --> D["Determine the number of coordinates in 'coords'"]
+    D --> E{"Check if the number of coordinates in 'coords' is less than or equal to 1"}
+    E -->|"Yes"| F[/"If there is only one coordinate or none, the height is 0. Return 0"/]
+    F --> G(["End"])
+    E -->|"No"| H["Calculate the maximum value in 'yy' using 'np.max(self.yy)'"]
+    H --> I["Calculate the minimum value in 'yy' using 'np.min(self.yy)'"]
+    I --> J["Subtract the minimum value from the maximum value to get the height"]
+    J --> K[/"Return the calculated height"/]
+    K --> G

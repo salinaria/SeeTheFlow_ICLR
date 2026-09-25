@@ -1,0 +1,72 @@
+{
+  "index": 191,
+  "context": "Updating software",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Update Process])\nB[Identify available software update]\nC[/Receive update notification/]\nD{Is update required?}\nE[Review release notes and impact]\nF[[Run compatibility check]] \nG{System compatible?}\nH[Create system backup]\nI[(Backup Repository)]\nJ[Download update package]\nK[/Verify checksum and integrity/]\nL{Integrity valid?}\nM[Schedule maintenance window]\nN[Notify users about downtime]\nO[Install update]\nP[[Execute automated test suite]]\nQ{Tests passed?}\nR[Rollback to previous version]\nS[(System Logs Database)]\nT[Confirm system stability and performance]\nU([Update Completed])\nV([ ])\n\nA --> B\nB --> C\nC --> D\nD -- No --> U\nD -- Yes --> E\nE --> F\nF --> G\nG -- No --> R\nG -- Yes --> H\nH --> I\nH --> J\nJ --> K\nK --> L\nL -- No --> J\nL -- Yes --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ -- Fail --> R\nQ -- Pass --> T\nR --> S\nT --> S\nS -- Logged --> U\nU --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Update Requested])\nNotify[/User receives update notification/]\nDB[(Update Repository)]\nEnd([Update Completed])\nAbort([ ])\nArchive[(System Backup Storage)]\n\nStart --> Notify\nNotify -- User confirms --> CheckVersion\nNotify -- User postpones --> Abort\n\nsubgraph Preparation Phase\n    CheckVersion[Verify current software version]\n    Eligible{Is update applicable?}\n    CheckResources[Check disk space and system requirements]\n    Backup[[Execute backup procedure]]\n    BackupStatus{Backup successful?}\nend\n\nCheckVersion --> Eligible\nEligible -- No --> Abort\nEligible -- Yes --> CheckResources\nCheckResources --> Backup\nBackup --> BackupStatus\nBackupStatus -- Failure --> Abort\nBackupStatus -- Success --> Archive\n\nsubgraph Download and Installation\n    FetchPackage[/Download update package/]\n    ValidatePackage[Validate checksum and signature]\n    Valid{Package valid?}\n    InstallUpdate[[Run installation script]]\n    InstallStatus{Installation successful?}\nend\n\nArchive --> FetchPackage\nFetchPackage --> ValidatePackage\nValidatePackage --> Valid\nValid -- No --> Abort\nValid -- Yes --> InstallUpdate\nInstallUpdate --> InstallStatus\nInstallStatus -- Error --> Rollback\nInstallStatus -- Success --> RestartService\n\nsubgraph Post-Update Activities\n    RestartService[Restart application services]\n    RunTests[[Execute post-update tests]]\n    TestResult{Do tests pass?}\n    LogUpdate[/Record update details in log/]\nend\n\nRestartService --> RunTests\nRunTests --> TestResult\nTestResult -- No --> Rollback\nTestResult -- Yes --> LogUpdate\nLogUpdate --> End\n\nRollback[[Initiate rollback procedure]]\nRollback --> Archive\nRollback -- Restored --> Abort\n\nDB --> FetchPackage",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Update Process])\nB[Identify available software update]\nC[/Receive update notification/]\nD{Is update mandatory?}\nE[Review release notes and changes]\nF[/Download update package/]\nG[Verify system compatibility]\nH{Compatible with current environment?}\nI[Schedule update window]\nJ[Notify stakeholders about downtime]\nK[[Backup Procedure]] \nL[/Create full system backup/]\nM[(Backup Repository)]\nN{Backup successful?}\nO[Prepare rollback plan]\nP[[Run Pre-Update Checks]]\nQ{Pre-checks passed?}\nR[Install update]\nS[/Display installation progress/]\nT{Installation successful?}\nU[Log installation errors]\nV[Execute rollback procedure]\nW[(System Logs Database)]\nX[Restart system services]\nY{System functioning correctly?}\nZ[Perform post-update validation tests]\nAA[/Collect user feedback/]\nAB[(Configuration Database)]\nAC[Document update results]\nAD([End Update Process])\nAE([ ])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> I\nE --> F\nF --> G\nG --> H\nH -- No --> AE\nH -- Yes --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nL --> N\nN -- No --> AE\nN -- Yes --> O\nO --> P\nP --> Q\nQ -- Fail --> AE\nQ -- Pass --> R\nR --> S\nS --> T\nT -- Error --> U\nT -- Success --> X\nU --> W\nU -- Trigger --> V\nV --> M\nX --> Y\nY -- No --> V\nY -- Yes --> Z\nZ --> AA\nAA --> AB\nZ -- Completed --> AC\nAC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Update Request Received])\nEnd([Update Completed Successfully])\nAbort([Update Aborted])\nEmptyEnd([ ])\n\nUserNotify[/Notify users about maintenance window/]\nAuditLog[(Audit Log Database)]\nBackupStore[(Backup Repository)]\nPackageRepo[(Software Package Repository)]\n\nStart --> CheckTrigger\nCheckTrigger{Is update scheduled or manual?}\nCheckTrigger -- Scheduled --> ValidateWindow\nCheckTrigger -- Manual --> ApproveManual\n\nApproveManual[Review and approve manual request]\nApproveManual -- Approved --> ValidateWindow\nApproveManual -- Rejected --> Abort\n\nValidateWindow[Confirm maintenance window availability]\nValidateWindow -- Valid --> NotifyUsers\nValidateWindow -- Conflict --> Reschedule\n\nReschedule[Reschedule update window]\nReschedule --> EmptyEnd\n\nNotifyUsers --> UserNotify\nUserNotify --> BackupInit\n\nsubgraph Preparation Phase\nBackupInit[Initialize full system backup]\nBackupInit --> BackupData\nBackupData[/Backup critical data and configs/]\nBackupData --> VerifyBackup\nVerifyBackup{Backup integrity verified?}\nVerifyBackup -- Yes --> DownloadPkg\nVerifyBackup -- No --> AbortPrep\nAbortPrep[Stop process and report backup failure]\nend\n\nAbortPrep --> AuditLog\n\nDownloadPkg --> PackageRepo\nDownloadPkg[Download update package]\nPackageRepo --> VerifyPkg\n\nVerifyPkg{Package checksum valid?}\nVerifyPkg -- Valid --> Staging\nVerifyPkg -- Invalid --> Abort\n\nsubgraph Deployment Phase\nStaging[Deploy to staging environment]\nStaging --> RunTests\nRunTests[[Execute automated test suite]]\nRunTests --> TestResult\nTestResult{All tests passed?}\nTestResult -- Yes --> ProdDeploy\nTestResult -- No --> RollbackStage\nRollbackStage[Rollback staging deployment]\nend\n\nRollbackStage --> AuditLog\n\nProdDeploy[Deploy update to production]\nProdDeploy --> Monitor\n\nsubgraph Validation and Closure\nMonitor[Monitor system performance]\nMonitor --> HealthCheck\nHealthCheck{System stable?}\nHealthCheck -- Stable --> LogSuccess\nHealthCheck -- Issues detected --> RollbackProd\nRollbackProd[[Execute production rollback procedure]]\nRollbackProd --> RestoreBackup\nRestoreBackup[/Restore from backup repository/]\nRestoreBackup --> AuditFailure\nAuditFailure[Log failure details]\nAuditFailure --> Abort\nLogSuccess[Record successful deployment]\nend\n\nLogSuccess --> AuditLog\nAuditLog --> End\nAbort --> AuditLog",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Update Process])\nB[Identify installed software version]\nC[/Collect system information/]\nD{Is update required?}\nE[Review release notes and changes]\nF[Check compatibility matrix]\nG{System compatible?}\nH[Notify incompatibility issue]\nI([ ])\nJ[Create full system backup]\nK[(Backup Repository)]\nL[Verify backup integrity]\nM{Backup valid?}\nN[Resolve backup errors]\nO[[Notify stakeholders of planned update]]\nP[Schedule maintenance window]\nQ{User approval received?}\nR[Postpone update]\nS([ ])\nT[Download update package]\nU[/Validate package checksum/]\nV{Checksum valid?}\nW[Re-download package]\nX[(Vendor Update Server)]\nY[Prepare deployment environment]\nZ[Stop dependent services]\nAA{Services stopped successfully?}\nAB[Force stop services]\nAC[Install update package]\nAD[[Run automated installation script]]\nAE{Installation successful?}\nAF[Rollback to previous version]\nAG[(System Logs Database)]\nAH[Restart services]\nAI{Services running normally?}\nAJ[Initiate troubleshooting procedure]\nAK[Perform smoke testing]\nAL[/Collect test results/]\nAM{Tests passed?}\nAN[Document issues detected]\nAO[Update system documentation]\nAP[Notify users of completion]\nAQ[Archive update artifacts]\nAR([End Update Process])\n\nA --> B\nB --> C\nC --> D\nD -- No --> I\nD -- Yes --> E\nE --> F\nF --> G\nG -- No --> H\nH --> S\nG -- Yes --> J\nJ --> K\nK --> L\nL --> M\nM -- No --> N\nN --> J\nM -- Yes --> O\nO --> P\nP --> Q\nQ -- No --> R\nR --> S\nQ -- Yes --> T\nT --> X\nX --> U\nU --> V\nV -- No --> W\nW --> T\nV -- Yes --> Y\nY --> Z\nZ --> AA\nAA -- No --> AB\nAB --> AC\nAA -- Yes --> AC\nAC --> AD\nAD --> AE\nAE -- No --> AF\nAF --> AG\nAE -- Yes --> AH\nAH --> AI\nAI -- No --> AJ\nAJ --> AG\nAI -- Yes --> AK\nAK --> AL\nAL --> AM\nAM -- No --> AN\nAN --> AG\nAM -- Yes --> AO\nAO --> AP\nAP --> AQ\nAQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Update Triggered])\nEnd([Update Completed Successfully])\nAbort([Update Aborted])\nLogDB[(Update Logs Database)]\nConfigDB[(Configuration Repository)]\nArtifactRepo[(Artifact Repository)]\nNotifyOps[/Send notification to operations/]\n\nStart --> CheckTrigger\nStart --> LogInit\n\nLogInit[Initialize update log entry] --> LogDB\nCheckTrigger{Is update scheduled or manual?}\nCheckTrigger -- Scheduled --> ValidateWindow\nCheckTrigger -- Manual --> ValidateAuth\n\nValidateAuth[Verify administrator authorization] --> AuthDecision\nAuthDecision{Authorization valid?}\nAuthDecision -- No --> Abort\nAuthDecision -- Yes --> ValidateWindow\n\nValidateWindow[Confirm maintenance window availability] --> WindowDecision\nWindowDecision{Within approved window?}\nWindowDecision -- No --> Reschedule\nWindowDecision -- Yes --> PreBackup\n\nReschedule[Reschedule update request] --> NotifyOps\n\nsubgraph Pre_Update_Assessment\nPreBackup[Perform full system backup]\nBackupData[/Backup system files and database/]\nVerifyBackup{Backup integrity confirmed?}\nInventory[Collect system inventory]\nCheckDeps[Check dependency compatibility]\nRiskReview[[Conduct risk assessment]]\nApproval{Change approval granted?}\nend\n\nValidateWindow --> PreBackup\nPreBackup --> BackupData\nBackupData --> VerifyBackup\nVerifyBackup -- Failed --> Abort\nVerifyBackup -- Success --> Inventory\nInventory --> CheckDeps\nCheckDeps --> RiskReview\nRiskReview --> Approval\nApproval -- Rejected --> Abort\nApproval -- Approved --> DownloadPkg\n\nsubgraph Package_Preparation\nDownloadPkg[Download update package]\nPkgSource[/Retrieve package from repository/]\nValidateChecksum{Checksum valid?}\nExtractPkg[Extract update files]\nStageFiles[Stage files to temporary directory]\nend\n\nDownloadPkg --> PkgSource\nPkgSource --> ArtifactRepo\nDownloadPkg --> ValidateChecksum\nValidateChecksum -- No --> Abort\nValidateChecksum -- Yes --> ExtractPkg\nExtractPkg --> StageFiles\nStageFiles --> PreInstallCheck\n\nsubgraph Installation_Process\nPreInstallCheck[Run pre-install validation scripts]\nServiceStop[Stop dependent services]\nInstallCore[[Execute installation script]]\nInstallDecision{Installation successful?}\nRollback[[Execute rollback procedure]]\nServiceStart[Restart services]\nPostConfig[Apply post-install configurations]\nend\n\nPreInstallCheck --> ServiceStop\nServiceStop --> InstallCore\nInstallCore --> InstallDecision\nInstallDecision -- Failure --> Rollback\nRollback --> Abort\nInstallDecision -- Success --> ServiceStart\nServiceStart --> PostConfig\nPostConfig --> PostValidation\n\nsubgraph Post_Update_Validation\nPostValidation[Run functional validation tests]\nPerfTest[Execute performance benchmarks]\nValidateResult{Do tests pass?}\nUpdateDocs[Update system documentation]\nCloseChange[Close change record]\nend\n\nPostValidation --> PerfTest\nPerfTest --> ValidateResult\nValidateResult -- No --> Rollback\nValidateResult -- Yes --> UpdateDocs\nUpdateDocs --> ConfigDB\nUpdateDocs --> CloseChange\nCloseChange --> NotifyOps\nNotifyOps --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 45,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

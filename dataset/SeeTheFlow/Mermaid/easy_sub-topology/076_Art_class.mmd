@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+ArtPortfolio[(ArtPortfolio)]
+
+Start --> Transition
+Transition --> Attendance[/Attendance/]
+
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[[A6]]
+end
+
+Attendance --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A6
+A4 --> A6
+A6 --> A5
+
+subgraph Instruction Phase
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[B6]
+end
+
+A5 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B6
+B5 --> B6
+B6 --> C1
+
+subgraph Reflection and Closure
+C1[C1]
+C2[/C2/]
+C3[[C3]]
+C4{C4}
+C5[C5]
+C6[C6]
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 --> C6
+C6 -- Store results --> ArtPortfolio
+ArtPortfolio --> End

@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Club Night Begins])
+End([Night Closed])
+Transition([ ])
+Archive[(Event Archive Database)]
+
+Start --> EntranceCheck
+Start --> StaffingPrep
+
+subgraph Pre-Event Preparation
+    StaffingPrep[Assign staff roles and brief the team]
+    TechSetup[Set up sound and lighting systems]
+    InventoryCheck[Check bar inventory levels]
+    PromoPush[/Publish last-minute promotions/]
+    TicketDB[(Ticketing Database)]
+    TechRun[[Run full technical rehearsal]]
+end
+
+StaffingPrep --> TechSetup
+TechSetup --> TechRun
+TechRun -- Success --> InventoryCheck
+InventoryCheck --> PromoPush
+PromoPush --> TicketDB
+
+subgraph Guest Arrival and Entry
+    EntranceCheck[Verify guest tickets at entrance]
+    TicketScan[/Scan digital or printed ticket/]
+    ValidTicket{Is ticket valid?}
+    SecurityCheck[Perform security screening]
+    WristbandIssue[Issue wristbands]
+    DenyEntry[Politely refuse entry]
+end
+
+EntranceCheck --> TicketScan
+TicketScan --> ValidTicket
+ValidTicket -- Yes --> SecurityCheck
+ValidTicket -- No --> DenyEntry
+SecurityCheck --> WristbandIssue
+DenyEntry --> Transition
+
+subgraph Live Operations
+    OpenFloor[Open dance floor]
+    DJStart[[DJ performance routine]]
+    MonitorCrowd[Monitor crowd behavior continuously]
+    Incident{Any incidents reported?}
+    ResolveIssue[Handle incident and document]
+    BarService[Serve drinks at bar]
+    RestockBar{Stock running low?}
+    RefillInventory[Refill bar inventory]
+end
+
+WristbandIssue --> OpenFloor
+OpenFloor --> DJStart
+DJStart --> MonitorCrowd
+MonitorCrowd --> Incident
+Incident -- Yes --> ResolveIssue
+Incident -- No --> BarService
+BarService --> RestockBar
+RestockBar -- Yes --> RefillInventory
+RestockBar -- No --> MonitorCrowd
+ResolveIssue --> MonitorCrowd
+
+subgraph Closing Procedures
+    LastCall[Announce last call for drinks]
+    MusicFade[Gradually lower music volume]
+    ClearFloor[Guide guests to exit calmly]
+    CashReconcile[Reconcile cash and digital payments]
+    Cleanup[Clean venue and reset layout]
+    Report[[Generate end-of-night report]]
+end
+
+MonitorCrowd -- Closing time --> LastCall
+LastCall --> MusicFade
+MusicFade --> ClearFloor
+ClearFloor --> CashReconcile
+CashReconcile --> Cleanup
+Cleanup --> Report
+Report --> Archive
+Archive --> End

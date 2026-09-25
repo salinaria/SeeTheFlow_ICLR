@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+EmptyNode([EmptyNode])
+
+UserDB[(UserDB)]
+InventoryDB[(InventoryDB)]
+OrderDB[(OrderDB)]
+PaymentGateway[(PaymentGateway)]
+
+Start --> CartReview
+
+subgraph Cart_Review_and_Validation [Cart_Review_and_Validation]
+CartReview[CartReview]
+UpdateQty[UpdateQty]
+Recalculate[Recalculate]
+StockCheck[[StockCheck]]
+StockDecision{StockDecision}
+OutOfStock[/OutOfStock/]
+ContinueCheckout[ContinueCheckout]
+end
+
+CartReview --> UpdateQty
+UpdateQty --> Recalculate
+Recalculate --> StockCheck
+StockCheck --> StockDecision
+StockDecision -- No --> OutOfStock
+OutOfStock --> UpdateQty
+StockDecision -- Yes --> ContinueCheckout
+
+ContinueCheckout --> AuthCheck
+
+subgraph Authentication_and_Address [Authentication_and_Address]
+AuthCheck{AuthCheck}
+LoginPage[/LoginPage/]
+ValidateLogin[[ValidateLogin]]
+GuestOption[GuestOption]
+FetchProfile[[FetchProfile]]
+AddressForm[/AddressForm/]
+SaveAddress[SaveAddress]
+AddressConfirm{AddressConfirm}
+end
+
+AuthCheck -- Yes --> FetchProfile
+AuthCheck -- No --> LoginPage
+LoginPage --> ValidateLogin
+ValidateLogin -- Success --> FetchProfile
+ValidateLogin -- Failure --> GuestOption
+GuestOption --> AddressForm
+FetchProfile --> AddressForm
+AddressForm --> AddressConfirm
+AddressConfirm -- Invalid --> AddressForm
+AddressConfirm -- Valid --> SaveAddress
+
+SaveAddress --> ShippingMethod
+
+subgraph Shipping_and_Payment [Shipping_and_Payment]
+ShippingMethod[/ShippingMethod/]
+CalculateShipping[[CalculateShipping]]
+ShippingDecision{ShippingDecision}
+PaymentMethod[/PaymentMethod/]
+PaymentDetails[/PaymentDetails/]
+FraudCheck[[FraudCheck]]
+PaymentDecision{PaymentDecision}
+PaymentError[/PaymentError/]
+end
+
+ShippingMethod --> CalculateShipping
+CalculateShipping --> ShippingDecision
+ShippingDecision -- No --> Abort
+ShippingDecision -- Yes --> PaymentMethod
+PaymentMethod --> PaymentDetails
+PaymentDetails --> FraudCheck
+FraudCheck --> PaymentDecision
+PaymentDecision -- No --> PaymentError
+PaymentError --> PaymentMethod
+
+PaymentDecision -- Yes --> CreateOrder
+
+CreateOrder[CreateOrder]
+ReserveInventory[[ReserveInventory]]
+ProcessPayment[[ProcessPayment]]
+GenerateInvoice[[GenerateInvoice]]
+SendConfirmation[/SendConfirmation/]
+
+CreateOrder --> OrderDB
+CreateOrder --> ReserveInventory
+ReserveInventory --> InventoryDB
+ProcessPayment --> PaymentGateway
+ProcessPayment --> GenerateInvoice
+GenerateInvoice --> SendConfirmation
+SendConfirmation --> End
+
+OutOfStock -- User exits --> Abort
+Abort --> EmptyNode
+End --> EmptyNode
+Start --> UserDB
+FetchProfile --> UserDB

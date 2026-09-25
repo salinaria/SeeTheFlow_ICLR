@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([First Date Initiated])
+End([Date Concluded])
+Transition1([ ])
+Transition2([ ])
+
+ProfileDB[(Personal Preferences)]
+VenueDB[(Venue Options Database)]
+
+Start --> ProfileDB
+ProfileDB --> A1
+Transition1 --> B1
+C5 --> Transition2
+Transition2 --> End
+
+subgraph Preparation Phase
+A1[Confirm interest and availability]
+A2[/Propose date idea and time/]
+A3{Is the other person available?}
+A4[Adjust schedule]
+A5[Select suitable venue]
+A6[/Make reservation or booking/]
+A7[[Check dress code and grooming plan]]
+A8[Prepare conversation topics]
+A9{Transportation arranged?}
+A10[Book ride or plan route]
+
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A5
+A3 -- No --> A4
+A4 --> A2
+A5 --> VenueDB
+VenueDB --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- No --> A10
+A9 -- Yes --> B1
+A10 --> B1
+end
+
+subgraph Arrival and First Impression
+B1[Arrive at venue]
+B2{On time?}
+B3[Send polite update message]
+B4[Warm greeting and smile]
+B5[/Offer compliment or kind remark/]
+B6{Positive response?}
+B7[Adjust tone and pace]
+B8[[Order food or drinks]]
+
+B1 --> B2
+B2 -- Late --> B3
+B2 -- On time --> B4
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 -- Yes --> B8
+B6 -- No --> B7
+B7 --> B8
+end
+
+subgraph Conversation and Connection
+C1[Engage in meaningful conversation]
+C2[/Active listening and eye contact/]
+C3{Shared interests discovered?}
+C4[Explore common topics deeper]
+C5[Respect differences gracefully]
+C6[[Monitor body language cues]]
+C7{Comfort level high?}
+C8[Suggest short walk or dessert]
+C9[Maintain polite interaction]
+
+B8 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C6
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> D1
+C9 --> D1
+end
+
+D1[Discuss future plans lightly]
+D2{Mutual interest in second date?}
+D3[/Express appreciation clearly/]
+D4[Politely close the evening]
+D5[[Send follow-up message later]]
+
+D1 --> D2
+D2 -- Yes --> D3
+D2 -- No --> D4
+D3 --> D5
+D4 --> D5
+D5 --> C5
+C5 --> End

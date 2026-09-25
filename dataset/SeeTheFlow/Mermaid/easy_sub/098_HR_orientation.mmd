@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Orientation Triggered])
+End([Employee Fully Onboarded])
+Empty([ ])
+DB[(HRIS Database)]
+Archive[(Personnel Records Archive)]
+
+Start -->|New hire confirmed| A1
+A1 -->|Profile created| DB
+DB --> A2
+A5 --> Archive
+Archive --> End
+
+subgraph Pre_Onboarding_Preparation
+A1[Create employee profile in HRIS]
+A2[Send welcome email with first day details]
+A3[/Collect required documents/]
+A4{All documents received?}
+A5[Schedule orientation session]
+A6[[Background Check Process]]
+A7{Background check cleared?}
+
+A2 -->|Request forms| A3
+A3 --> A4
+A4 -- No -->|Send reminder| A2
+A4 -- Yes --> A6
+A6 --> A7
+A7 -- Cleared --> A5
+A7 -- Issue found --> Empty
+end
+
+subgraph First_Day_Orientation
+B1([Employee Arrival])
+B2[Verify identity and documents]
+B3[/Provide orientation materials/]
+B4[Present company overview and policies]
+B5{Policy acknowledgment signed?}
+B6[Collect signed acknowledgment]
+B7[Assign workplace and equipment]
+
+A5 -->|Orientation scheduled| B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No -->|Clarify policies| B4
+B5 -- Yes --> B6
+B6 --> B7
+end
+
+subgraph System_and_Benefits_Setup
+C1[Provision system access]
+C2[[IT Account Setup]]
+C3{Access working properly?}
+C4[Enroll employee in benefits programs]
+C5[/Provide benefits documentation/]
+C6[Confirm payroll setup]
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Error -->|Create support ticket| C2
+C3 -- Success --> C4
+C4 --> C5
+C5 --> C6
+C6 -->|Data synced| DB
+end
+
+C6 -->|Orientation complete| End
+Empty --> End

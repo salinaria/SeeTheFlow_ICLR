@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start Grocery Shopping])
+End([Shopping Completed])
+Abort([ ])
+StoreDB[(Store Inventory Database)]
+PaymentGateway[(Payment Processing System)]
+
+Start --> PlanTrigger[Decide to restock household items]
+
+subgraph Planning Phase
+    CheckPantry[Review pantry and fridge contents]
+    CreateList[Create shopping list]
+    BudgetCheck{Is budget defined?}
+    SetBudget[Set spending limit]
+    SaveList[/Save list to mobile app/]
+end
+
+PlanTrigger --> CheckPantry
+CheckPantry --> CreateList
+CreateList --> BudgetCheck
+BudgetCheck -- No --> SetBudget
+SetBudget --> SaveList
+BudgetCheck -- Yes --> SaveList
+
+subgraph Store Visit
+    ChooseStore[Select preferred store]
+    TravelStore[Travel to store]
+    EnterStore[Enter store]
+    GetCart[Pick up cart or basket]
+end
+
+SaveList --> ChooseStore
+ChooseStore --> TravelStore
+TravelStore --> EnterStore
+EnterStore --> GetCart
+
+subgraph Shopping Execution
+    BrowseAisles[Locate items by category]
+    ItemAvailable{Item in stock?}
+    AddToCart[Place item in cart]
+    SubstituteItem[Select alternative product]
+    UpdateInventory[[Update inventory records]]
+end
+
+GetCart --> BrowseAisles
+BrowseAisles --> ItemAvailable
+ItemAvailable -- Yes --> AddToCart
+ItemAvailable -- No --> SubstituteItem
+SubstituteItem --> AddToCart
+AddToCart --> UpdateInventory
+UpdateInventory --> StoreDB
+
+BrowseAisles -->|All items collected| ProceedCheckout[Proceed to checkout]
+
+ProceedCheckout --> CheckoutProcess[Scan items at register]
+CheckoutProcess --> ReviewTotal[/Display total amount/]
+ReviewTotal --> PaymentDecision{Payment method valid?}
+
+PaymentDecision -- Yes --> ProcessPayment[Authorize payment]
+PaymentDecision -- No --> Abort
+ProcessPayment --> PaymentGateway
+PaymentGateway -->|Approved| Receipt[/Print or email receipt/]
+PaymentGateway -->|Declined| Abort
+
+Receipt --> End
+Abort --> End

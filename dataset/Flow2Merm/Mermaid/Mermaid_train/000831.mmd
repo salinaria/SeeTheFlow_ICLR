@@ -1,0 +1,10 @@
+flowchart TD
+    A(["Start"]) --> B["Process the parameter 'x' to determine its type."]
+    B --> C{"Is the type of 'x' a string ('str')?"}
+    C -->|"Yes"| D[/"Return the hash of 'x'."/]
+    D --> E(["End"])
+    C -->|"No"| F{"Is the type of 'x' a dictionary ('dict')?"}
+    F -->|"Yes"| G["Process the dictionary 'x' by dumping it into a YAML format string using 'yaml.dump(x)'."]
+    G --> H[/"Return the hash of the YAML formatted string."/]
+    H --> E
+    F -->|"No"| E

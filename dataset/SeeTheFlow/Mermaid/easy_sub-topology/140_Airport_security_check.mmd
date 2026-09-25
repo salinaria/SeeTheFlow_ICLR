@@ -1,0 +1,71 @@
+flowchart TD
+
+    Start([Start])
+    End([End])
+    EmptyEnd([EmptyEnd])
+    SecurityDB[(SecurityDB)]
+    IncidentLog[(IncidentLog)]
+
+    Start --> C1
+
+    subgraph Document_and_Access_Control
+        C1[C1]
+        C2[/C2/]
+        C3{C3}
+        C4[/C4/]
+        C5{C5}
+        C6[[C6]]
+    end
+
+    C1 --> C2
+    C2 --> C3
+    C3 -- No --> C6
+    C3 -- Yes --> C4
+    C4 --> C5
+    C5 -- No --> C6
+    C5 -- Yes --> B1
+
+    C6 -- Escalate --> IncidentLog
+    C6 --> EmptyEnd
+
+    subgraph Baggage_and_Item_Screening
+        B1[B1]
+        B2[/B2/]
+        B3{B3}
+        B4[[B4]]
+        B5[B5]
+    end
+
+    B1 --> B2
+    B2 --> B3
+    B3 -- Yes --> B4
+    B3 -- No --> P1
+    B4 --> B5
+    B5 --> IncidentLog
+    B4 -- Cleared --> P1
+
+    subgraph Passenger_Screening
+        P1[P1]
+        P2[/P2/]
+        P3{P3}
+        P4[[P4]]
+        P5{P5}
+    end
+
+    P1 --> P2
+    P2 --> P3
+    P3 -- No --> D1
+    P3 -- Yes --> P4
+    P4 --> P5
+    P5 -- Yes --> IncidentLog
+    P5 -- No --> D1
+
+    D1[/D1/]
+    D2{D2}
+
+    D1 --> SecurityDB
+    SecurityDB --> D2
+    D2 -- Yes --> IncidentLog
+    D2 -- No --> End
+
+    IncidentLog --> EmptyEnd

@@ -1,0 +1,107 @@
+flowchart TD
+
+Start([Birthday Party Planning Begins])
+End([Celebration Closed Successfully])
+Transition1([ ])
+ArchiveDB[(Event Archive Database)]
+GuestDB[(Guest List Database)]
+BudgetDB[(Budget Tracker Database)]
+
+Start --> Transition1
+Transition1 --> Vision
+
+Vision[Define the purpose and theme of the celebration]
+Vision --> BudgetCheck{Is there a predefined budget?}
+
+BudgetCheck -- Yes --> LoadBudget[/Retrieve allocated funds/]
+BudgetCheck -- No --> SetBudget[Establish total spending limit]
+
+LoadBudget --> BudgetDB
+SetBudget --> BudgetDB
+BudgetDB --> GuestEstimate[Estimate expected guest count]
+
+GuestEstimate --> GuestDB
+GuestDB --> VenueDecision{Is venue required?}
+
+subgraph Planning Phase
+ThemeSelect[Choose party theme and style]
+DateSelect[Select suitable date and time]
+VenueSearch[Research available venues]
+VenueBook[[Confirm and reserve venue]]
+HomePrep[Prepare home for hosting]
+VendorList[Create vendor shortlist]
+SendSaveDate[/Send save-the-date notifications/]
+TrackRSVP[/Collect RSVP responses/]
+RSVPReview{Are most guests attending?}
+AdjustPlan[Adjust arrangements based on responses]
+end
+
+VenueDecision -- External venue --> VenueSearch
+VenueDecision -- Home party --> HomePrep
+
+VenueSearch --> VenueBook
+VenueBook --> ThemeSelect
+HomePrep --> ThemeSelect
+
+ThemeSelect --> DateSelect
+DateSelect --> SendSaveDate
+SendSaveDate --> TrackRSVP
+TrackRSVP --> GuestDB
+TrackRSVP --> RSVPReview
+RSVPReview -- Low attendance --> AdjustPlan
+RSVPReview -- Good attendance --> VendorList
+AdjustPlan --> VendorList
+
+subgraph Preparation Phase
+CateringChoice[Select catering service or menu]
+CakeOrder[[Order custom birthday cake]]
+DecorPlan[Design decoration layout]
+BuyDecor[/Purchase decorations and supplies/]
+EntertainmentBook[[Book entertainer or activities]]
+MusicSetup[Prepare music playlist and equipment]
+GiftRegistry[/Share gift preferences/]
+LogisticsPlan[Plan seating and activity flow]
+ConfirmVendors{All vendors confirmed?}
+FollowUp[Follow up with pending vendors]
+end
+
+VendorList --> CateringChoice
+CateringChoice --> CakeOrder
+CakeOrder --> DecorPlan
+DecorPlan --> BuyDecor
+BuyDecor --> EntertainmentBook
+EntertainmentBook --> MusicSetup
+MusicSetup --> LogisticsPlan
+LogisticsPlan --> ConfirmVendors
+ConfirmVendors -- No --> FollowUp
+FollowUp --> ConfirmVendors
+ConfirmVendors -- Yes --> GiftRegistry
+
+subgraph Event Day Execution
+SetupVenue[Set up decorations and seating]
+VendorArrival[/Vendors arrive and set up/]
+GuestArrival[/Welcome guests at entrance/]
+HostActivities[Coordinate games and activities]
+ServeFood[Serve meals and refreshments]
+CakeMoment[Lead birthday cake ceremony]
+CaptureMemories[/Take photos and videos/]
+IssueCheck{Any issues during event?}
+ResolveIssue[Resolve issues promptly]
+ClosingSpeech[Thank guests for attending]
+Cleanup[Clean venue and pack materials]
+end
+
+GiftRegistry --> SetupVenue
+SetupVenue --> VendorArrival
+VendorArrival --> GuestArrival
+GuestArrival --> HostActivities
+HostActivities --> ServeFood
+ServeFood --> CakeMoment
+CakeMoment --> CaptureMemories
+CaptureMemories --> IssueCheck
+IssueCheck -- Yes --> ResolveIssue
+ResolveIssue --> HostActivities
+IssueCheck -- No --> ClosingSpeech
+ClosingSpeech --> Cleanup
+Cleanup --> ArchiveDB
+ArchiveDB --> End

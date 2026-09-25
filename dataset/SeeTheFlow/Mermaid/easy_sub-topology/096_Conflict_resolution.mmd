@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+Trigger[/Trigger/]
+NeutralExit([NeutralExit])
+
+Start --> Trigger
+Trigger --> Assess
+
+subgraph Assessment Phase
+Assess[Assess]
+Gather[/Gather/]
+Severity{Severity}
+LogCase[LogCase]
+end
+
+Assess --> Gather
+Gather --> Severity
+Severity -- No --> LogCase
+Severity -- Yes --> Escalate
+LogCase --> MediationPrep
+
+subgraph Escalation Path
+Escalate[Escalate]
+LegalReview[[LegalReview]]
+PolicyCheck{PolicyCheck}
+DisciplinaryAction[DisciplinaryAction]
+end
+
+Escalate --> LegalReview
+LegalReview --> PolicyCheck
+PolicyCheck -- Yes --> DisciplinaryAction
+PolicyCheck -- No --> MediationPrep
+
+subgraph Mediation and Dialogue
+MediationPrep[MediationPrep]
+SelectMediator[[SelectMediator]]
+ConductSession[ConductSession]
+AgreementReached{AgreementReached}
+DraftAgreement[/DraftAgreement/]
+end
+
+MediationPrep --> SelectMediator
+SelectMediator --> ConductSession
+ConductSession --> AgreementReached
+AgreementReached -- Yes --> DraftAgreement
+AgreementReached -- No --> Escalate
+
+DraftAgreement --> Approval
+
+subgraph Resolution Closure
+Approval{Approval}
+Implement[Implement]
+Monitor[Monitor]
+CloseCase[CloseCase]
+end
+
+Approval -- Approved --> Implement
+Approval -- Revisions Needed --> ConductSession
+Implement --> Monitor
+Monitor --> CloseCase
+CloseCase --> Archive
+Archive --> End
+DisciplinaryAction --> Archive
+End --> NeutralExit

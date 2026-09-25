@@ -1,0 +1,95 @@
+flowchart TD
+    A([Start Printer Troubleshooting])
+    B[/User reports printing issue/]
+    C[Record printer model and location]
+    D[(Maintenance Log Database)]
+    E[Review recent error history]
+    F{Is the printer powered on?}
+    G[Turn on the printer]
+    H{Does the printer power up?}
+    I[Inspect power cable and outlet]
+    J[Replace faulty power components]
+    K{Is there an error message displayed?}
+    L[/Capture exact error code/]
+    M[(Error Code Reference Database)]
+    N[Interpret error details]
+    O{Is paper jam indicated?}
+    P[[Clear Paper Jam Procedure]]
+    Q[Open all access panels]
+    R[Remove jammed paper carefully]
+    S[Close panels securely]
+    T{Is toner or ink low?}
+    U[Replace toner or ink cartridge]
+    V[Calibrate print heads]
+    W{Is printer connected to network?}
+    X[Check network cable or WiFi status]
+    Y[Restart router or switch]
+    Z{Can printer be pinged?}
+    AA[[Restart Print Spooler Service]]
+    AB[Reinstall or update printer driver]
+    AC[/Send test print job/]
+    AD{Did the test page print correctly?}
+    AE[Inspect print quality]
+    AF{Is print quality acceptable?}
+    AG[Clean print heads or rollers]
+    AH[Schedule preventive maintenance]
+    AI[(Inventory System)]
+    AJ[/Update service record/]
+    AK([Issue Resolved])
+    AL([Escalate to Advanced Support])
+    AM([ ])
+    AN[Notify user of status]
+    AO{Is hardware failure suspected?}
+    AP[Replace defective hardware component]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    F -- Yes --> K
+    G --> H
+    H -- No --> I
+    H -- Yes --> K
+    I --> J
+    J --> H
+    K -- Yes --> L
+    K -- No --> W
+    L --> M
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> T
+    P --> Q
+    Q --> R
+    R --> S
+    S --> AC
+    T -- Yes --> U
+    T -- No --> W
+    U --> V
+    V --> AC
+    W -- No --> X
+    W -- Yes --> Z
+    X --> Y
+    Y --> Z
+    Z -- No --> AA
+    Z -- Yes --> AC
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD -- Yes --> AE
+    AD -- No --> AO
+    AE --> AF
+    AF -- Yes --> AH
+    AF -- No --> AG
+    AG --> AC
+    AH --> AI
+    AI --> AJ
+    AJ --> AN
+    AN --> AK
+    AO -- Yes --> AP
+    AO -- No --> AB
+    AP --> AJ
+    AK --> AM
+    AL --> AM

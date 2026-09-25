@@ -1,0 +1,89 @@
+flowchart TD
+    A([Start Watering Process])
+    B([ ])
+    C[Review plant care plan and recent notes]
+    D[/Check current time and date/]
+    E{Is it scheduled watering day?}
+    F[Delay watering]
+    G[Proceed with preparation]
+    H[/Inspect weather conditions/]
+    I{Has it rained recently?}
+    J[Skip watering for now]
+    K[Assess soil moisture manually]
+    L{Is soil dry 2 inches deep?}
+    M[Postpone and log observation]
+    N[Identify plant types]
+    O[(Plant Care Database)]
+    P[Retrieve watering requirements]
+    Q[[Calculate Water Volume]]
+    R[Determine required volume]
+    S{Are any plants stressed?}
+    T[Adjust watering quantity]
+    U[Collect watering tools]
+    V[/Check water source availability/]
+    W{Is water source functioning?}
+    X[Fix connection or select backup source]
+    Y[Fill watering can or connect hose]
+    Z[Approach first plant]
+    AA[Water base of plant slowly]
+    AB{Is water pooling on surface?}
+    AC[Reduce flow rate]
+    AD[Allow absorption time]
+    AE[Move to next plant]
+    AF{More plants remaining?}
+    AG[Inspect leaves for splashes]
+    AH[Wipe excess water from foliage]
+    AI[/Record amount of water used/]
+    AJ[(Watering Log Database)]
+    AK[[Update Maintenance Log]]
+    AL[Clean and store equipment]
+    AM([ ])
+    AN([End Watering Process])
+
+    A --> B
+    B --> C
+    C --> D
+    D -->|On schedule| E
+    E -->|No| F
+    E -->|Yes| G
+    F --> AM
+    G --> H
+    H --> I
+    I -->|Yes| J
+    I -->|No| K
+    J --> AM
+    K --> L
+    L -->|No| M
+    L -->|Yes| N
+    M --> AM
+    N --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -->|Yes| T
+    S -->|No| U
+    T --> U
+    U --> V
+    V --> W
+    W -->|No| X
+    W -->|Yes| Y
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA --> AB
+    AB -->|Yes| AC
+    AB -->|No| AD
+    AC --> AD
+    AD --> AE
+    AE --> AF
+    AF -->|Yes| Z
+    AF -->|No| AG
+    AG -->|Excess water found| AH
+    AG -->|No splashes| AI
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AK --> AL
+    AL --> AM
+    AM --> AN

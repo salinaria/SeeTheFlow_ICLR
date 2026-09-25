@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive integer `n`"/]
+    B --> C{"For each digit 'i' from 0 to 9"}
+    C --> D["Set `temp` to `n`"]
+    D --> E["Initialize `count` to 0"]
+    E --> F{"Is `temp` not zero?"}
+    F -->|"Yes"| G{"Is last digit of `temp` equal to `i`?"}
+    G -->|"Yes"| H["Increment `count`"]
+    G -->|"No"| I["Do nothing"]
+    H --> I
+    I --> J{"Is `count` greater than `i`?"}
+    J -->|"Yes"| K[/"Return `False`"/] --> L(["End"])
+    J -->|"No"| M["Divide `temp` by 10"]
+    M --> F
+    F -->|"No"| N{"Has looped over all digits?"}
+    N -->|"Yes"| O[/"Return `True`"/] --> L
+    N -->|"No"| C

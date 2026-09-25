@@ -1,0 +1,59 @@
+flowchart TD
+    Start([Start Beach Vacation Planning])
+    End([Return Home Refreshed])
+    EmptyEnd([ ])
+    BudgetDB[(Travel Budget Database)]
+    WeatherDB[(Seasonal Weather Records)]
+    Inspiration[/Gather destination ideas from blogs and friends/]
+    DecideDestination{Is the destination within budget?}
+
+    Start --> Inspiration
+    Inspiration --> DecideDestination
+    BudgetDB --> DecideDestination
+    DecideDestination -- No --> Inspiration
+    DecideDestination -- Yes --> ResearchOptions
+
+    subgraph Planning Phase
+        ResearchOptions[Research destinations and travel requirements]
+        CompareCosts[Compare total estimated costs]
+        SelectAccommodation[Choose preferred accommodation]
+        BookFlights[[Flight Booking Service]]
+        ReserveHotel[[Hotel Reservation System]]
+        PurchaseInsurance[Buy travel insurance policy]
+    end
+
+    ResearchOptions --> CompareCosts
+    CompareCosts --> SelectAccommodation
+    SelectAccommodation --> BookFlights -- Confirm seats --> ReserveHotel
+    ReserveHotel --> PurchaseInsurance -- Policy issued --> PrepTransport
+
+    subgraph Preparation Phase
+        PrepTransport[Arrange airport transportation]
+        PackBags[Pack beachwear and essentials]
+        CheckWeather[/Review updated weather forecast/]
+        NotifyBank[Notify bank about travel plans]
+        DownloadMaps[Download offline maps and tickets]
+    end
+
+    PrepTransport --> PackBags
+    PackBags --> CheckWeather
+    WeatherDB --> CheckWeather
+    CheckWeather -- Storm forecast --> PackBags
+    CheckWeather -- Clear weather --> NotifyBank
+    NotifyBank --> DownloadMaps
+
+    subgraph Beach Experience
+        ArriveBeach[Arrive at beach destination]
+        EnjoyActivities[Swim, sunbathe, and explore locally]
+        MonitorSafety{Any safety concerns?}
+        RelaxSunset[Relax and watch the sunset]
+        HandleEmergency[[Emergency Assistance Procedure]]
+    end
+
+    DownloadMaps --> ArriveBeach -- Arrival confirmed --> EnjoyActivities
+    EnjoyActivities --> MonitorSafety
+    MonitorSafety -- Yes --> HandleEmergency
+    MonitorSafety -- No --> RelaxSunset
+    HandleEmergency --> RelaxSunset
+    RelaxSunset --> End
+    End --> EmptyEnd

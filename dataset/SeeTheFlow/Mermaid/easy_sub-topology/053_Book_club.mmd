@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+Archive[(Archive)]
+
+Start --> Transition
+Transition --> PlanKickoff
+
+subgraph Planning Phase
+    PlanKickoff[PlanKickoff]
+    CollectSuggestions[/CollectSuggestions/]
+    StoreSuggestions[(StoreSuggestions)]
+    ReviewCriteria{ReviewCriteria}
+    Shortlist[Shortlist]
+    ScheduleVote[[ScheduleVote]]
+
+    PlanKickoff --> CollectSuggestions
+    CollectSuggestions --> StoreSuggestions
+    StoreSuggestions --> ReviewCriteria
+    ReviewCriteria -- Yes --> Shortlist
+    ReviewCriteria -- No --> CollectSuggestions
+    Shortlist --> ScheduleVote
+end
+
+ScheduleVote --> OpenVoting
+
+subgraph Selection Phase
+    OpenVoting[/OpenVoting/]
+    MonitorVotes[MonitorVotes]
+    QuorumCheck{QuorumCheck}
+    CloseVoting[CloseVoting]
+    AnnounceWinner[AnnounceWinner]
+
+    OpenVoting --> MonitorVotes
+    MonitorVotes --> QuorumCheck
+    QuorumCheck -- No --> OpenVoting
+    QuorumCheck -- Yes --> CloseVoting
+    CloseVoting --> AnnounceWinner
+end
+
+AnnounceWinner --> UpdateArchive
+
+subgraph Discussion Phase
+    UpdateArchive[UpdateArchive]
+    DistributeReadingPlan[/DistributeReadingPlan/]
+    PrepareSession[[PrepareSession]]
+    ConductMeeting[ConductMeeting]
+    FeedbackForm[/FeedbackForm/]
+    SatisfactionCheck{SatisfactionCheck}
+
+    UpdateArchive --> DistributeReadingPlan
+    DistributeReadingPlan --> PrepareSession
+    PrepareSession --> ConductMeeting
+    ConductMeeting --> FeedbackForm
+    FeedbackForm --> SatisfactionCheck
+end
+
+SatisfactionCheck -- Yes --> Archive
+SatisfactionCheck -- No --> PlanKickoff
+Archive --> End

@@ -1,0 +1,51 @@
+flowchart TD
+    A([Start Notary Signing Process])
+    B[Receive signing request from client]
+    C[/Collect identification documents/]
+    D{Identity verified?}
+    E[Verify identity and legal capacity]
+    F[Reject request and notify client]
+    G[Schedule appointment]
+    H[/Send appointment confirmation/]
+    I[Prepare notarial documents]
+    J[[Review Legal Compliance]]
+    K{Documents compliant?}
+    L[Revise documents with corrections]
+    M[(Client Records Database)]
+    N[Client arrives for signing]
+    O{All parties present?}
+    P[Explain document terms and obligations clearly]
+    Q{Client agrees to terms?}
+    R[Witness signing of documents]
+    S[/Capture signatures and thumbprints/]
+    T[(Notarial Register)]
+    U[Issue certified copies]
+    V([End Process])
+    W([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    E --> G
+    F --> V
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- No --> L
+    L --> I
+    K -- Yes --> M
+    M --> N
+    N --> O
+    O -- No --> W
+    W --> V
+    O -- Yes --> P
+    P --> Q
+    Q -- Declines --> V
+    Q -- Agrees --> R
+    R --> S
+    S --> T
+    T --> U
+    U --> V

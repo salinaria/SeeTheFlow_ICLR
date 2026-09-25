@@ -1,0 +1,75 @@
+flowchart TD
+
+A([Client Seeks Legal Assistance])
+B[/Client Intake Form/]
+C[Capture personal and case details]
+D[(Client Database)]
+E{Is the client financially eligible?}
+F[Notify client of ineligibility]
+G([Case Closed])
+H[Verify supporting documents]
+I{Are documents complete?}
+J[Request missing documents]
+K[/Upload supporting files/]
+L[Create case record]
+M[(Case Management System)]
+N[Assign attorney to case]
+O{Conflict of interest check}
+P[Reassign to different attorney]
+Q[[Conduct Legal Consultation]]
+R[Provide preliminary legal advice]
+S{Is full representation required?}
+T[Prepare representation agreement]
+U[/Client signs agreement/]
+V[(Document Repository)]
+W[Develop case strategy]
+X[[File Legal Documents]]
+Y[/Submit filings to court/]
+Z{Court accepts filing?}
+AA[Resolve filing errors]
+AB[Schedule hearing date]
+AC[Represent client at hearing]
+AD{Case resolved?}
+AE[Negotiate settlement]
+AF[Close case and archive records]
+AG([End of Service])
+AH([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- No --> F
+F --> G
+E -- Yes --> H
+H --> I
+I -- No --> J
+J --> K
+K --> H
+I -- Yes --> L
+L --> M
+M --> N
+N --> O
+O -- Conflict Found --> P
+P --> N
+O -- No Conflict --> Q
+Q --> R
+R --> S
+S -- No --> AF
+S -- Yes --> T
+T --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z -- No --> AA
+AA --> Y
+Z -- Yes --> AB
+AB --> AC
+AC --> AD
+AD -- No --> AE
+AE --> AC
+AD -- Yes --> AF
+AF --> AG
+AG --> AH

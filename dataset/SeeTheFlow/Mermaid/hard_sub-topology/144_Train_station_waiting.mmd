@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+Empty([Empty])
+
+WeatherAPI[(WeatherAPI)]
+ScheduleDB[(ScheduleDB)]
+TicketDB[(TicketDB)]
+
+Start --> EntranceDecision
+EntranceDecision{EntranceDecision}
+EntranceDecision -- Yes --> AltEntrance[AltEntrance]
+EntranceDecision -- No --> MainEntrance[MainEntrance]
+AltEntrance --> SecurityCheck
+MainEntrance --> SecurityCheck
+
+subgraph Entry_and_Ticketing [Entry_and_Ticketing]
+SecurityCheck[SecurityCheck]
+SecurityCheck --> TicketCheck{TicketCheck}
+
+TicketCheck -- Yes --> ValidateTicket[ValidateTicket]
+TicketCheck -- No --> BuyDecision{BuyDecision}
+
+BuyDecision -- Yes --> TicketCounter[/TicketCounter/]
+BuyDecision -- No --> Abort
+
+TicketCounter --> PaymentProcess[PaymentProcess]
+PaymentProcess --> TicketDB
+TicketDB --> IssueTicket[IssueTicket]
+IssueTicket --> ValidateTicket
+
+ValidateTicket --> GateOpen{GateOpen}
+GateOpen -- Yes --> ConcourseEntry[ConcourseEntry]
+GateOpen -- Error --> StaffAssist[[StaffAssist]]
+StaffAssist --> ValidateTicket
+end
+
+ConcourseEntry --> CheckBoard
+
+subgraph Waiting_Area_Activities [Waiting_Area_Activities]
+CheckBoard[/CheckBoard/]
+CheckBoard --> ScheduleDB
+ScheduleDB --> PlatformInfo[PlatformInfo]
+
+PlatformInfo --> PlatformAssigned{PlatformAssigned}
+PlatformAssigned -- Yes --> GoPlatform[GoPlatform]
+PlatformAssigned -- No --> WaitAnnouncement[WaitAnnouncement]
+
+WaitAnnouncement --> AnnouncementHeard{AnnouncementHeard}
+AnnouncementHeard -- Yes --> GoPlatform
+AnnouncementHeard -- No --> RecheckBoard[RecheckBoard]
+RecheckBoard --> CheckBoard
+
+GoPlatform --> FindSeat[FindSeat]
+FindSeat --> SeatAvailable{SeatAvailable}
+SeatAvailable -- Yes --> SitDown[SitDown]
+SeatAvailable -- No --> StandBy[StandBy]
+
+SitDown --> TimeCheck[/TimeCheck/]
+StandBy --> TimeCheck
+
+TimeCheck --> EarlyArrival{EarlyArrival}
+EarlyArrival -- Yes --> LeisureChoice{LeisureChoice}
+EarlyArrival -- No --> MonitorTrain[MonitorTrain]
+
+LeisureChoice -- Yes --> BuySnack[BuySnack]
+LeisureChoice -- No --> MonitorTrain
+
+BuySnack --> VendorPay[/VendorPay/]
+VendorPay --> ReturnSeat[ReturnSeat]
+ReturnSeat --> MonitorTrain
+
+MonitorTrain --> DelayCheck{DelayCheck}
+DelayCheck -- Yes --> DelayNotice[/DelayNotice/]
+DelayCheck -- No --> PreBoardPrep[PreBoardPrep]
+
+DelayNotice --> WeatherAPI
+WeatherAPI --> ExtendedWait[ExtendedWait]
+ExtendedWait --> MonitorTrain
+
+PreBoardPrep --> RestroomNeed{RestroomNeed}
+RestroomNeed -- Yes --> RestroomVisit[[RestroomVisit]]
+RestroomNeed -- No --> LineUp
+
+RestroomVisit --> LineUp[LineUp]
+end
+
+LineUp --> BoardingCall{BoardingCall}
+BoardingCall -- Yes --> QueueForm[QueueForm]
+BoardingCall -- No --> MonitorTrain
+
+QueueForm --> TicketInspect[TicketInspect]
+TicketInspect --> ValidBoard{ValidBoard}
+ValidBoard -- Yes --> BoardTrain[BoardTrain]
+ValidBoard -- No --> StaffAssist
+
+BoardTrain --> End
+Abort --> Empty

@@ -1,0 +1,119 @@
+flowchart TD
+
+Start([Start Gathering Process])
+End([End Gathering])
+Transition([ ])
+
+Announcement[/Public announcement and invitations/]
+RegistrationDB[(Attendee Database)]
+FeedbackDB[(Feedback Repository)]
+FinanceDB[(Finance Records)]
+
+Start --> Announcement
+Announcement -- Published --> RegistrationPortal
+RegistrationPortal[/Online registration form/] --> RegistrationDB
+RegistrationDB -- Data stored --> ReviewRegistrations
+ReviewRegistrations[Validate submitted registrations]
+
+ReviewRegistrations -- Approved --> ConfirmationEmail[/Send confirmation email/]
+ReviewRegistrations -- Rejected --> RejectionNotice[/Send rejection notice/]
+ConfirmationEmail --> Transition
+RejectionNotice --> Transition
+
+subgraph Planning Phase
+VenueSelection[Select suitable venue]
+BudgetPlan[Prepare detailed budget forecast]
+SpeakerInvite[Invite speakers and leaders]
+VolunteerRecruit[Recruit volunteers]
+RiskAssessment[Conduct risk assessment review]
+ScheduleDraft[Draft event schedule]
+ApprovalDecision{Budget and plan approved?}
+ContractSign[[Sign venue and vendor contracts]]
+Insurance[[Obtain event insurance coverage]]
+Procurement[Arrange equipment and supplies]
+LogisticsPlan[Coordinate seating and layout]
+SecurityPlan[Develop security protocol]
+HealthPlan[Prepare health and safety measures]
+ComplianceCheck{Regulatory compliance confirmed?}
+Permits[/Apply for required permits/]
+end
+
+Transition --> VenueSelection
+VenueSelection --> BudgetPlan
+BudgetPlan --> ApprovalDecision
+ApprovalDecision -- Yes --> SpeakerInvite
+ApprovalDecision -- No --> BudgetRevision[Revise budget assumptions]
+BudgetRevision --> BudgetPlan
+SpeakerInvite --> VolunteerRecruit
+VolunteerRecruit --> RiskAssessment
+RiskAssessment --> ScheduleDraft
+ScheduleDraft --> ComplianceCheck
+ComplianceCheck -- No --> Permits
+Permits --> ComplianceCheck
+ComplianceCheck -- Yes --> ContractSign
+ContractSign --> Insurance
+Insurance --> Procurement
+Procurement --> LogisticsPlan
+LogisticsPlan --> SecurityPlan
+SecurityPlan --> HealthPlan
+
+subgraph Event Execution
+SetupVenue[Prepare venue according to plan]
+CheckInDesk[Manage attendee check-in]
+BadgePrint[/Print identification badges/]
+OpeningPrayer[Conduct opening prayer session]
+Sermon[Deliver sermon or keynote]
+BreakSessions[Facilitate breakout sessions]
+DonationCollection[/Collect donations and offerings/]
+DonationDecision{Donation method valid?}
+RecordDonations[Record donation transactions]
+CrowdMonitor[Monitor crowd behavior]
+IssueDecision{Any incident detected?}
+IncidentResponse[[Activate incident response plan]]
+MedicalAid[[Provide medical assistance]]
+ClosingRemarks[Deliver closing remarks]
+Cleanup[Organize cleanup activities]
+ThankVolunteers[Appreciate volunteers publicly]
+end
+
+HealthPlan --> SetupVenue
+SetupVenue --> CheckInDesk
+CheckInDesk --> BadgePrint
+BadgePrint --> OpeningPrayer
+OpeningPrayer --> Sermon
+Sermon --> BreakSessions
+BreakSessions --> DonationCollection
+DonationCollection --> DonationDecision
+DonationDecision -- Yes --> RecordDonations
+DonationDecision -- No --> ManualReview[Manually verify donation]
+ManualReview --> RecordDonations
+RecordDonations --> FinanceDB
+BreakSessions --> CrowdMonitor
+CrowdMonitor --> IssueDecision
+IssueDecision -- Yes --> IncidentResponse
+IncidentResponse --> MedicalAid
+MedicalAid --> CrowdMonitor
+IssueDecision -- No --> ClosingRemarks
+ClosingRemarks --> Cleanup
+Cleanup --> ThankVolunteers
+ThankVolunteers --> Transition
+
+subgraph Post Event Activities
+FeedbackForm[/Distribute feedback forms/]
+CollectFeedback[Collect participant feedback]
+AnalyzeFeedback[Analyze satisfaction metrics]
+ReportCreate[Prepare comprehensive event report]
+FinancialAudit[[Conduct financial audit]]
+ArchiveDocs[Archive documents securely]
+ImprovementPlan[Develop improvement plan]
+end
+
+Transition --> FeedbackForm
+FeedbackForm --> CollectFeedback
+CollectFeedback --> FeedbackDB
+FeedbackDB -- Data available --> AnalyzeFeedback
+AnalyzeFeedback --> ReportCreate
+ReportCreate --> FinancialAudit
+FinancialAudit --> ArchiveDocs
+ArchiveDocs --> ImprovementPlan
+ImprovementPlan --> End

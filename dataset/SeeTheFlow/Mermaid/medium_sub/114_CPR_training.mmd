@@ -1,0 +1,106 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([CPR Training Program Begins])
+End([Certified CPR Provider])
+Empty([ ])
+DB[(Training Records Database)]
+
+Start --> IntakeForm
+Start --> PreAssessment
+
+%% Phase 1: Enrollment and Preparation
+subgraph Enrollment_and_Preparation [Enrollment and Preparation Phase]
+
+IntakeForm[/Collect participant registration details/]
+VerifyEligibility{Meets eligibility criteria?}
+ProvideSchedule[Share course schedule and materials]
+PreAssessment[Assess baseline CPR knowledge]
+BaselineScore[/Record pre-test score/]
+IssueManual[Distribute CPR training manual]
+ConfirmSeat[Confirm seat in training session]
+
+IntakeForm --> VerifyEligibility
+VerifyEligibility -- Yes --> ProvideSchedule
+VerifyEligibility -- No --> Empty
+ProvideSchedule --> ConfirmSeat
+ConfirmSeat --> IssueManual
+PreAssessment --> BaselineScore
+BaselineScore -->|Stored| DB
+
+end
+
+ProvideSchedule --> TheoryIntro
+
+%% Phase 2: Theoretical Instruction
+subgraph Theoretical_Instruction [Theoretical Instruction Phase]
+
+TheoryIntro[Explain importance of early CPR]
+CardiacAnatomy[Review heart and lung function]
+ChainSurvival[Discuss chain of survival]
+SceneSafety{Is the scene safe?}
+CallEMS[Activate emergency response system]
+CPRSteps[Outline adult CPR sequence]
+AEDTheory[Introduce AED principles]
+KnowledgeCheck{Understanding confirmed?}
+
+TheoryIntro --> CardiacAnatomy
+CardiacAnatomy --> ChainSurvival
+ChainSurvival --> SceneSafety
+SceneSafety -- Yes --> CallEMS
+SceneSafety -- No --> CallEMS
+CallEMS --> CPRSteps
+CPRSteps --> AEDTheory
+AEDTheory --> KnowledgeCheck
+KnowledgeCheck -- No --> TheoryIntro
+KnowledgeCheck -- Yes --> SkillsDemo
+
+end
+
+%% Phase 3: Practical Skills Development
+subgraph Practical_Skills_Development [Practical Skills Development Phase]
+
+SkillsDemo[Instructor demonstrates CPR on manikin]
+[[Skill Practice Module]]
+HandPlacement[Correct hand placement]
+CompressionRate[Maintain 100-120 compressions per minute]
+RescueBreaths[Deliver effective rescue breaths]
+AEDPractice[Operate training AED device]
+PerformanceReview{Performance meets standard?}
+ProvideFeedback[Deliver corrective feedback]
+RepeatPractice[Repeat hands-on practice]
+
+SkillsDemo --> [[Skill Practice Module]]
+[[Skill Practice Module]] --> HandPlacement
+HandPlacement --> CompressionRate
+CompressionRate --> RescueBreaths
+RescueBreaths --> AEDPractice
+AEDPractice --> PerformanceReview
+PerformanceReview -- No --> ProvideFeedback
+ProvideFeedback --> RepeatPractice
+RepeatPractice --> [[Skill Practice Module]]
+PerformanceReview -- Yes --> FinalAssessment
+
+end
+
+%% Phase 4: Evaluation and Certification
+subgraph Evaluation_and_Certification [Evaluation and Certification Phase]
+
+FinalAssessment[Conduct final written and skills exam]
+ExamResult{Did the participant pass?}
+IssueCertificate[Generate CPR certificate]
+RemediationPlan[Assign remediation training]
+UpdateRecords[/Update certification status/]
+
+FinalAssessment --> ExamResult
+ExamResult -- Pass --> IssueCertificate
+ExamResult -- Fail --> RemediationPlan
+RemediationPlan --> RepeatPractice
+IssueCertificate --> UpdateRecords
+UpdateRecords -->|Save record| DB
+
+end
+
+IssueCertificate --> End
+RemediationPlan --> End
+End --> Empty

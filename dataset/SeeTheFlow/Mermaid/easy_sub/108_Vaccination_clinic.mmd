@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Clinic Day Begins])
+End([Vaccination Process Completed])
+EmptyEnd([ ])
+
+Database[(Immunization Registry Database)]
+
+Start --> Arrival
+
+subgraph Registration Phase
+Arrival[Client arrives at vaccination clinic]
+CheckAppt{Appointment scheduled?}
+WalkIn[/Capture walk-in details/]
+VerifyID[/Verify identity and insurance/]
+ConsentForm[Provide consent information]
+ConsentSigned{Consent signed?}
+CreateRecord[[Create or update patient record]]
+Arrival --> CheckAppt
+CheckAppt -- No --> WalkIn
+CheckAppt -- Yes --> VerifyID
+WalkIn --> VerifyID
+VerifyID --> ConsentForm
+ConsentForm --> ConsentSigned
+ConsentSigned -- No --> EmptyEnd
+ConsentSigned -- Yes --> CreateRecord
+end
+
+CreateRecord --> Database
+Database --> Screening
+
+subgraph Clinical Assessment
+Screening[Conduct medical screening questionnaire]
+AllergyCheck{Any contraindications?}
+ConsultProvider[[Clinical review by nurse or physician]]
+Eligible[Client eligible for vaccination]
+Screening --> AllergyCheck
+AllergyCheck -- Yes --> ConsultProvider
+AllergyCheck -- No --> Eligible
+ConsultProvider -- Cleared --> Eligible
+ConsultProvider -- Not cleared --> EmptyEnd
+end
+
+Eligible --> VaccinePrep
+
+subgraph Vaccine Administration
+VaccinePrep[Prepare correct vaccine dose]
+VerifyVaccine[/Verify vaccine type and expiration/]
+Administer[Administer vaccine injection]
+RecordLot[/Document lot number and site/]
+Observe[Monitor patient for adverse reaction]
+Reaction{Adverse reaction observed?}
+EmergencyCare[[Initiate emergency response protocol]]
+VaccinePrep --> VerifyVaccine
+VerifyVaccine --> Administer
+Administer --> RecordLot
+RecordLot --> Database
+RecordLot --> Observe
+Observe --> Reaction
+Reaction -- Yes --> EmergencyCare
+Reaction -- No --> Discharge
+EmergencyCare --> Discharge
+end
+
+Discharge[Provide aftercare instructions and vaccination card]
+Discharge --> ScheduleNext
+
+ScheduleNext{Additional dose required?}
+ScheduleNext -- Yes --> BookNext[/Schedule follow-up appointment/]
+ScheduleNext -- No --> End
+BookNext --> End

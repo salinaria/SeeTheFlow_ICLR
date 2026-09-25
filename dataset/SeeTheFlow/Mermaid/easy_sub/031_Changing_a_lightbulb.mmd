@@ -1,0 +1,61 @@
+flowchart TD
+
+Start([Start])
+End([Light restored])
+T0([ ])
+
+Start --> T0
+T0 --> CheckNeed{Is the lightbulb burned out?}
+
+CheckNeed -- No --> End
+CheckNeed -- Yes --> PrepStart
+
+subgraph Preparation Phase
+PrepStart[Confirm the light switch is off]
+PowerOff{Is power safely off?}
+CutBreaker[Turn off circuit breaker]
+GatherTools[/Collect ladder and replacement bulb/]
+CheckBulbType[Verify correct bulb type and wattage]
+RetrieveBulb[(Spare Bulb Storage)]
+end
+
+PrepStart --> PowerOff
+PowerOff -- No --> CutBreaker
+PowerOff -- Yes --> GatherTools
+CutBreaker --> GatherTools
+GatherTools --> CheckBulbType
+CheckBulbType --> RetrieveBulb
+
+subgraph Removal Phase
+PositionLadder[Place ladder securely under fixture]
+ClimbUp[Ascend ladder carefully]
+TestStability{Is ladder stable?}
+AdjustLadder[Reposition ladder]
+RemoveBulb[[Unscrew existing bulb]]
+DisposeBulb[/Place old bulb in disposal container/]
+end
+
+RetrieveBulb --> PositionLadder
+PositionLadder --> ClimbUp
+ClimbUp --> TestStability
+TestStability -- No --> AdjustLadder
+AdjustLadder --> ClimbUp
+TestStability -- Yes --> RemoveBulb
+RemoveBulb --> DisposeBulb
+
+subgraph Installation and Testing
+InstallBulb[[Screw in new bulb firmly]]
+DescendLadder[Climb down ladder]
+RestorePower[Turn power back on]
+TestLight{Does the light turn on?}
+Troubleshoot[Inspect fixture and connections]
+end
+
+DisposeBulb --> InstallBulb
+InstallBulb --> DescendLadder
+DescendLadder --> RestorePower
+RestorePower --> TestLight
+TestLight -- Yes --> End
+TestLight -- No --> Troubleshoot
+Troubleshoot -- Retry --> InstallBulb
+Troubleshoot -- Unresolved --> End

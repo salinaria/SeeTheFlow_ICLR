@@ -1,0 +1,59 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+ConfigDB[(ConfigDB)]
+LogsDB[(LogsDB)]
+
+Start --> ReqGather
+
+subgraph Planning Phase
+    ReqGather[ReqGather]
+    ScopeDefine[ScopeDefine]
+    BudgetCheck{BudgetCheck}
+    RiskAssess[RiskAssess]
+    DesignApprove{DesignApprove}
+end
+
+subgraph Design and Procurement
+    TopologyDesign[TopologyDesign]
+    IPPlan[IPPlan]
+    HardwareSelect[HardwareSelect]
+    VendorQuote[/VendorQuote/]
+    PurchaseOrder[[PurchaseOrder]]
+    InventoryUpdate[InventoryUpdate]
+end
+
+subgraph Implementation and Validation
+    InstallHardware[InstallHardware]
+    ConfigureDevices[[ConfigureDevices]]
+    ApplySecurity[ApplySecurity]
+    ConnectivityTest{ConnectivityTest}
+    PerformanceTest[PerformanceTest]
+    UserAcceptance[/UserAcceptance/]
+end
+
+ReqGather --> ScopeDefine
+ScopeDefine --> BudgetCheck
+BudgetCheck -- No --> Abort
+BudgetCheck -- Yes --> RiskAssess
+RiskAssess --> TopologyDesign
+TopologyDesign --> IPPlan
+IPPlan --> DesignApprove
+DesignApprove -- Rejected --> TopologyDesign
+DesignApprove -- Approved --> HardwareSelect
+HardwareSelect --> VendorQuote
+VendorQuote --> PurchaseOrder
+PurchaseOrder -- Confirmed --> InventoryUpdate
+InventoryUpdate --> InstallHardware
+InstallHardware --> ConfigureDevices
+ConfigureDevices -- Save configs --> ConfigDB
+ConfigureDevices --> ApplySecurity
+ApplySecurity --> ConnectivityTest
+ConnectivityTest -- No --> ConfigureDevices
+ConnectivityTest -- Yes --> PerformanceTest
+PerformanceTest --> UserAcceptance
+UserAcceptance -- Issues found --> ApplySecurity
+UserAcceptance -- Accepted --> LogsDB
+LogsDB --> End

@@ -1,0 +1,18 @@
+flowchart TD
+    Start(["Start"]) --> GatherMaterials["Gather Materials"]
+    GatherMaterials --> DrillingHoles["Drilling Holes for LEDs"]
+    DrillingHoles --> DrillingDecision{"Drilling on foil side?"}
+    DrillingDecision --> |"Yes"| HolesDrilledCorrectly[/"Holes drilled correctly."/]
+    DrillingDecision --> |"No"| RedoDrilling["Redo drilling on correct side"]
+    RedoDrilling --> HolesDrilledCorrectly
+    HolesDrilledCorrectly --> MountLEDs["Mount LEDs and Resistors"]
+    MountLEDs --> AssembleLamp["Assemble the Lamp Structure"]
+    AssembleLamp --> ConstructBase["Construct the Base"]
+    ConstructBase --> AttachCounterweights["Attach Counterweights"]
+    AttachCounterweights --> FinalAssembly["Final Assembly"]
+    FinalAssembly --> TestLamp["Test the Lamp"]
+    TestLamp --> LampLightDecision{"Does the lamp light up?"}
+    LampLightDecision --> |"Yes"| FunctioningCorrectly[/"The USB powered LED CD lamp is functioning correctly."/]
+    LampLightDecision --> |"No"| TroubleshootConnections["Troubleshoot the connections and wiring"]
+    TroubleshootConnections --> FunctioningCorrectly
+    FunctioningCorrectly --> End(["End"])

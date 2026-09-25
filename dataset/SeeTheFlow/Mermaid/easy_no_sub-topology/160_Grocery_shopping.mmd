@@ -1,0 +1,42 @@
+flowchart TD
+    Start([Start])
+    End([End])
+    Empty([Empty])
+    CreateList[CreateList]
+    CheckPantry[CheckPantry]
+    BudgetCheck{BudgetCheck}
+    SetBudget[SetBudget]
+    ChooseStore{ChooseStore}
+    CompareStores[[CompareStores]]
+    TravelStore[TravelStore]
+    GetCart[GetCart]
+    LocateItems[[LocateItems]]
+    ItemAvailable{ItemAvailable}
+    AddCart[AddCart]
+    SubstituteItem[SubstituteItem]
+    UpdateInventory[(UpdateInventory)]
+    ScanItems[/ScanItems/]
+    PaymentProcess[/PaymentProcess/]
+    PaymentApproved{PaymentApproved}
+    BagGroceries[BagGroceries]
+
+    Start -- Begin --> CreateList
+    CreateList --> CheckPantry
+    CheckPantry --> BudgetCheck
+    BudgetCheck -- No --> SetBudget
+    SetBudget --> BudgetCheck
+    BudgetCheck -- Yes --> ChooseStore
+    ChooseStore -- Compare options --> CompareStores
+    CompareStores -- Best option selected --> TravelStore
+    TravelStore --> GetCart
+    GetCart --> LocateItems
+    LocateItems --> ItemAvailable
+    ItemAvailable -- Yes --> AddCart
+    ItemAvailable -- No --> SubstituteItem
+    SubstituteItem --> AddCart
+    AddCart --> ScanItems
+    ScanItems --> PaymentProcess
+    PaymentProcess -- Submit payment --> PaymentApproved
+    PaymentApproved -- Approved --> BagGroceries
+    PaymentApproved -- Declined --> PaymentProcess
+    BagGroceries --> End

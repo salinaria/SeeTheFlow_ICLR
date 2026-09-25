@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Begin Gym Workout])
+End([Workout Complete])
+Transition1([ ])
+Transition2([ ])
+DB[(Workout Log Database)]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Preparation Phase
+A1[Arrive at gym facility]
+A2[/Scan membership card/]
+A3{Membership valid?}
+A4[Resolve access issue at front desk]
+A5[Enter training area]
+A6[Store belongings in locker]
+A7[/Fill water bottle/]
+A8[Review today's workout plan]
+A9[(Training History Records)]
+A10[[Load Personalized Program]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A3 -- Yes --> A5
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A10
+A10 --> A9
+A9 --> Transition2
+
+Transition2 --> B1
+
+subgraph Warm-Up Routine
+B1[Start light cardio warm-up]
+B2{Heart rate elevated?}
+B3[Increase treadmill intensity gradually]
+B4[Perform dynamic stretching movements]
+B5[[Mobility Drill Sequence]]
+B6[/Hydrate briefly/]
+end
+
+B1 --> B2
+B2 -- No --> B3
+B2 -- Yes --> B4
+B3 --> B2
+B4 --> B5
+B5 --> B6
+B6 --> C1
+
+subgraph Strength Training
+C1[Select first exercise]
+C2[/Adjust equipment settings/]
+C3[Perform set with proper form]
+C4{Maintain correct technique?}
+C5[Reduce weight to prevent injury]
+C6[Complete planned repetitions]
+C7{More sets remaining?}
+C8[/Rest for 60 to 90 seconds/]
+C9[[Log Set Performance]]
+C10[(Performance Metrics)]
+end
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C4 -- Yes --> C6
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> C9
+C8 --> C3
+C9 --> C10
+C10 --> D1
+
+D1[Begin cool-down process]
+D2[/Slow walking or cycling/]
+D3[Static stretching for major muscles]
+D4{Feeling excessive fatigue?}
+D5[Consult trainer for guidance]
+D6[Wipe down equipment]
+D7[/Update workout summary/]
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -- Yes --> D5
+D4 -- No --> D6
+D5 --> D6
+D6 --> D7
+D7 -- Save --> DB
+DB --> End

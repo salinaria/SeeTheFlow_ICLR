@@ -1,0 +1,64 @@
+graph BT
+    N0([start])
+    N1[(Social Engagement Activities)]
+    N2(Fall Prevention)
+    N3[Financial Management Assistance]
+    N4(Palliative Care)
+    N5{Occupational Therapy}
+    N6{Mobility Support}
+    N7[Physical Therapy]
+    N8([end])
+    S0(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Community Resource Connection
+        nest0_0[(Recreational Activities Planning)]
+        nest0_1(Pain Management)
+        nest0_2(Family Communication)
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 -.-> N5
+    N5 -.-> |yes| N6
+    N6 -.-> |yes| N7
+    N7 -.-> N8
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    N1 --> nest0_0
+    nest0_2 --> |yes| N4
+    N5 --> S0
+    S0 -.-> N8
+    S0 --> |no| N7
+    N3 -.-> M0
+    N0 --> M0
+    M0 --> N6
+    N3 --> |yes| M1
+    N1 --> M1
+    M1 --> N5
+    style S0 fill:#FFF8E1,stroke:#FFD54F
+    style M0 fill:#EDF5F3,stroke:#A1D7CD
+    style M1 fill:#FFF8E1,stroke:#FFD54F
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#4DB6AC,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FFD54F,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#FFD54F,stroke-width:2px,fill:none;

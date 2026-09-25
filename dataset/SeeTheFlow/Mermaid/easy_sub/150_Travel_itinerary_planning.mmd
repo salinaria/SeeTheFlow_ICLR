@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start Travel Planning])
+End([Trip Confirmed])
+Abort([ ])
+TravelDB[(Travel Data Repository)]
+UserProfile[(User Preferences Database)]
+
+Start --> CollectRequirements
+CollectRequirements --> CheckFlexibility
+CheckFlexibility -- Flexible --> ExploreOptions
+CheckFlexibility -- Fixed dates --> LockDates
+
+subgraph Research and Preparation
+CollectRequirements[/Gather traveler goals, budget, and dates/]
+CheckFlexibility{Are travel dates flexible?}
+ExploreOptions[Search destinations and experiences]
+LockDates[Confirm fixed travel dates]
+ReviewAdvisories[Check visa and health advisories]
+EstimateBudget[Calculate preliminary budget]
+ReviewAdvisories --> EstimateBudget
+EstimateBudget --> CompareBudget
+end
+
+CompareBudget{Within budget range?}
+CompareBudget -- No --> AdjustPlan
+CompareBudget -- Yes --> SelectTransport
+
+AdjustPlan[Revise destination or travel dates]
+AdjustPlan --> ExploreOptions
+
+subgraph Booking and Reservations
+SelectTransport[Choose flights or main transport]
+BookTransport[[Process flight booking]]
+ReserveStay[Select accommodation]
+BookStay[[Confirm accommodation booking]]
+AddExtras[Arrange tours and local transport]
+IssueTickets[/Receive booking confirmations/]
+SelectTransport --> BookTransport
+BookTransport -- Success --> ReserveStay
+ReserveStay --> BookStay
+BookStay -- Confirmed --> AddExtras
+AddExtras --> IssueTickets
+end
+
+IssueTickets --> ValidateDocuments
+BookTransport -- Failure --> AdjustPlan
+BookStay -- Failure --> AdjustPlan
+
+subgraph Finalization and Documentation
+ValidateDocuments{All required documents ready?}
+PrepareItinerary[Compile detailed daily itinerary]
+ShareItinerary[/Send itinerary to traveler/]
+ArrangeInsurance[[Purchase travel insurance]]
+ValidateDocuments -- Missing documents --> ArrangeInsurance
+ArrangeInsurance --> PrepareItinerary
+ValidateDocuments -- Complete --> PrepareItinerary
+PrepareItinerary --> ShareItinerary
+end
+
+ShareItinerary --> UpdateRecords
+UpdateRecords[Store itinerary in system]
+UpdateRecords --> TravelDB
+TravelDB --> End
+UserProfile --> CollectRequirements
+ShareItinerary --> Abort

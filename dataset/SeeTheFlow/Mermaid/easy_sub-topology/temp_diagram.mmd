@@ -1,0 +1,62 @@
+flowchart TD
+Start([Start])
+End([End])
+Empty([Empty])
+DB[(DB)]
+Archive[(Archive)]
+Start -->|e| A1
+A1 -->|e| DB
+DB --> A2
+A5 --> Archive
+Archive --> End
+subgraph Pre_Onboarding_Preparation
+A1[A1]
+A2[A2]
+A3[/A3/]
+A4{A4}
+A5[A5]
+A6[[A6]]
+A7{A7}
+A2 -->|e| A3
+A3 --> A4
+A4 -- No -->|e| A2
+A4 -- Yes --> A6
+A6 --> A7
+A7 -- Cleared --> A5
+A7 -- Issue found --> Empty
+end
+subgraph First_Day_Orientation
+B1([B1])
+B2[B2]
+B3[/B3/]
+B4[B4]
+B5{B5}
+B6[B6]
+B7[B7]
+A5 -->|e| B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No -->|e| B4
+B5 -- Yes --> B6
+B6 --> B7
+end
+subgraph System_and_Benefits_Setup
+C1[C1]
+C2[[C2]]
+C3{C3}
+C4[C4]
+C5[/C5/]
+C6[C6]
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Error -->|e| C2
+C3 -- Success --> C4
+C4 --> C5
+C5 --> C6
+C6 -->|e| DB
+end
+C6 -->|e| End
+Empty --> End

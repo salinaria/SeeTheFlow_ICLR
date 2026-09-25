@@ -1,0 +1,83 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Customer Enters Mall])
+End([Customer Leaves Food Court])
+FeedbackDB[(Customer Feedback Database)]
+InventoryDB[(Vendor Inventory Database)]
+CleanExit([ ])
+
+Start --> BrowseArea
+
+%% Subgraph 1: Customer Journey
+subgraph Customer_Experience_Phase
+BrowseArea[Browse food court options]
+MenuView[/View menus and promotions/]
+DecisionChoice{Choose a vendor?}
+QueueJoin[Join vendor queue]
+AltBrowse[Continue browsing]
+OrderPlace[Place food order]
+PaymentProcess[/Process payment/]
+PaymentDecision{Payment successful?}
+ReceiveBuzzer[Receive buzzer or receipt]
+FindSeat[Search for seating]
+SeatDecision{Seat available?}
+ShareTable[Share table or wait]
+EnjoyMeal[Enjoy meal]
+DisposeWaste[Dispose trash at station]
+ProvideFeedback[/Submit rating or feedback/]
+end
+
+BrowseArea --> MenuView
+MenuView --> DecisionChoice
+DecisionChoice -- Yes --> QueueJoin
+DecisionChoice -- No --> AltBrowse
+AltBrowse --> BrowseArea
+QueueJoin --> OrderPlace
+OrderPlace --> PaymentProcess
+PaymentProcess --> PaymentDecision
+PaymentDecision -- Approved --> ReceiveBuzzer
+PaymentDecision -- Declined --> OrderPlace
+ReceiveBuzzer --> FindSeat
+FindSeat --> SeatDecision
+SeatDecision -- Available --> EnjoyMeal
+SeatDecision -- Not available --> ShareTable
+ShareTable --> EnjoyMeal
+EnjoyMeal --> DisposeWaste
+DisposeWaste --> ProvideFeedback
+ProvideFeedback -->|Store data| FeedbackDB
+DisposeWaste --> CleanExit
+
+%% Subgraph 2: Vendor Operations
+subgraph Vendor_Operations_Phase
+OrderReceive[Vendor receives order]
+CheckInventory[[Verify ingredient availability]]
+InventoryDecision{Ingredients in stock?}
+PrepareFood[Prepare and assemble meal]
+ReadyNotify[/Notify customer order is ready/]
+RestockRequest[Trigger restock request]
+end
+
+OrderPlace -->|Order details| OrderReceive
+OrderReceive --> CheckInventory
+CheckInventory --> InventoryDecision
+InventoryDecision -- Yes --> PrepareFood
+InventoryDecision -- No --> RestockRequest
+RestockRequest -->|Update levels| InventoryDB
+PrepareFood --> ReadyNotify
+ReadyNotify -->|Alert sent| ReceiveBuzzer
+
+%% Subgraph 3: Facility Management
+subgraph Facility_Management
+CleanTables[Clean and sanitize tables]
+WasteCollect[Collect and sort waste]
+MonitorSeating[[Monitor seating capacity]]
+end
+
+DisposeWaste --> WasteCollect
+EnjoyMeal -->|After dining| CleanTables
+FindSeat --> MonitorSeating
+MonitorSeating --> SeatDecision
+
+ProvideFeedback --> End
+CleanExit --> End

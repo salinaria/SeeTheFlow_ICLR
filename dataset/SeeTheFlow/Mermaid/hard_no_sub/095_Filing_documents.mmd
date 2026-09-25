@@ -1,0 +1,103 @@
+flowchart TD
+    A([Start Filing Process])
+    B[/Receive document submission/]
+    C[Log receipt in intake register]
+    D{Is submission complete?}
+    E[Notify submitter of missing items]
+    F([ ])
+    G[/Collect missing information/]
+    H[Validate document format]
+    I{Format compliant?}
+    J[Return document for correction]
+    K[Assign document ID]
+    L[(Document Repository)]
+    M[Create metadata record]
+    N{Confidential content?}
+    O[Apply security classification]
+    P[Standard classification]
+    Q[Determine retention category]
+    R{Retention schedule defined?}
+    S[Consult records policy manual]
+    T[[Legal review procedure]]
+    U{Legal approval granted?}
+    V[Escalate to legal counsel]
+    W[Approve for filing]
+    X[/Scan physical document/]
+    Y{Is document physical?}
+    Z[Upload digital file]
+    AA[(Backup Archive)]
+    AB[Verify upload integrity]
+    AC{Upload successful?}
+    AD[Retry upload]
+    AE[Update index database]
+    AF[(Index Database)]
+    AG[Generate confirmation receipt]
+    AH[/Send confirmation to submitter/]
+    AI{Acknowledgment received?}
+    AJ[Follow up with submitter]
+    AK[Close filing case]
+    AL([End Process])
+    AM[Audit trail entry]
+    AN[(Audit Log)]
+    AO{Audit complete?}
+    AP[Initiate audit review]
+    AQ[[Records retention scheduler]]
+    AR[Schedule disposal review]
+    AS{Disposal due?}
+    AT[Authorize secure destruction]
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F --> G
+    G --> H
+    D -- Yes --> H
+    H --> I
+    I -- No --> J
+    J --> F
+    I -- Yes --> K
+    K --> M
+    M --> L
+    L --> N
+    N -- Yes --> O
+    N -- No --> P
+    O --> Q
+    P --> Q
+    Q --> R
+    R -- No --> S
+    S --> T
+    R -- Yes --> T
+    T --> U
+    U -- No --> V
+    V --> T
+    U -- Yes --> W
+    W --> Y
+    Y -- Yes --> X
+    Y -- No --> Z
+    X --> Z
+    Z --> AB
+    AB --> AC
+    AC -- No --> AD
+    AD --> Z
+    AC -- Yes --> AA
+    AA --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AH
+    AH --> AI
+    AI -- No --> AJ
+    AJ --> AH
+    AI -- Yes --> AM
+    AM --> AN
+    AN --> AO
+    AO -- No --> AP
+    AP --> AN
+    AO -- Yes --> AQ
+    AQ --> AR
+    AR --> AS
+    AS -- Yes --> AT
+    AS -- No --> AK
+    AT --> AK
+    AK --> AL

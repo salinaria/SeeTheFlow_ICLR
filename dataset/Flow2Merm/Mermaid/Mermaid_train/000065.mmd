@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input: arr, low, high"/]
+    B --> C{"Is high < low?"}
+    C -->|"Yes"| D[/"Return arr[0]"/]
+    D --> Z(["End"])
+    C -->|"No"| E{"Is high == low?"}
+    E -->|"Yes"| F[/"Return arr[low]"/]
+    F --> Z
+    E -->|"No"| G["mid = low + (high - low) // 2"]
+    G --> H{"Is mid < high and arr[mid + 1] < arr[mid]?"}
+    H -->|"Yes"| I[/"Return arr[mid]"/]
+    I --> Z
+    H -->|"No"| J{"Is mid > low and arr[mid] < arr[mid - 1]?"}
+    J -->|"Yes"| K[/"Return arr[mid - 1]"/]
+    K --> Z
+    J -->|"No"| L{"Is arr[low] > arr[mid]?"}
+    L -->|"Yes"| M["Return find_Max(arr, low, mid - 1)"]
+    M --> Z
+    L -->|"No"| N["Return find_Max(arr, mid + 1, high)"]
+    N --> Z

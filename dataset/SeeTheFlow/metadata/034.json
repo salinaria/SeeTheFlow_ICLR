@@ -1,0 +1,72 @@
+{
+  "index": 34,
+  "context": "Babysitting",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Babysitting Request Initiated])\n    B[/Parent submits date, time, and child details/]\n    C[Review job requirements and expectations]\n    D{Is babysitter available?}\n    E[Confirm availability with parent]\n    F[Offer alternative schedule]\n    G{Parent accepts alternative?}\n    H([ ])\n    I[[Conduct pre-job briefing]]\n    J[/Collect emergency contacts and house rules/]\n    K[(Family Information Database)]\n    L[Arrive at home on scheduled time]\n    M[Discuss child's routine and special needs]\n    N{Are there special medical or dietary needs?}\n    O[[Follow specialized care instructions]]\n    P[Engage child in safe activities]\n    Q[Prepare meals or snacks as required]\n    R{Any incidents or issues?}\n    S[[Execute emergency protocol]]\n    T[/Document activities and observations/]\n    U[(Babysitting Log Records)]\n    V[Provide summary report to parent]\n    W([Babysitting Service Completed])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    F --> G\n    G -- Yes --> E\n    G -- No --> W\n    E --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> P\n    O --> P\n    P --> Q\n    Q --> R\n    R -- Yes --> S\n    R -- No --> T\n    S --> T\n    T --> U\n    U --> V\n    V --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nA([Babysitting Request Received])\nB[/Parent shares date, time, and child details/]\nC{Is babysitter available?}\nD[(Family Information Database)]\nE([Service Completed])\nF([ ])\nG([Process Closed])\n\nA --> B\nB --> C\nC -- No --> G\nC -- Yes --> D\nD --> F\n\n%% Preparation Phase\nsubgraph Preparation Phase\nP1[Review child profile and special instructions]\nP2[/Confirm schedule and expectations with parent/]\nP3{Are there allergies or medical needs?}\nP4[Prepare emergency contacts list]\nP5[[Pack activity kit and essentials]]\nP6[Travel to family home]\nend\n\nF --> P1\nP1 --> P2\nP2 --> P3\nP3 -- Yes --> P4\nP3 -- No --> P5\nP4 --> P5\nP5 --> P6\n\n%% Active Babysitting Phase\nsubgraph Childcare and Supervision\nC1[Warm greeting and build rapport with child]\nC2[/Review house rules and routines/]\nC3[Engage in age-appropriate activities]\nC4{Is it mealtime?}\nC5[Prepare and serve meal or snack]\nC6{Any behavioral issues?}\nC7[[Apply positive discipline strategy]]\nC8[Follow bedtime routine]\nC9[/Send status update to parent/]\nend\n\nP6 -- Arrival --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C6\nC5 --> C6\nC6 -- Yes --> C7\nC6 -- No --> C8\nC7 --> C8\nC8 --> C9\n\n%% Closing Phase\nsubgraph Wrap-Up and Handover\nW1[Document activities and notable events]\nW2[/Discuss summary with parent upon return/]\nW3{Any incidents to report?}\nW4[[Complete incident report form]]\nW5[Receive payment and confirm next booking]\nend\n\nC9 --> W1\nW1 --> W2\nW2 --> W3\nW3 -- Yes --> W4\nW3 -- No --> W5\nW4 --> W5\nW5 -- Payment confirmed --> E\nE --> G",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 31,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Babysitting Engagement])\n    B[/Receive babysitting request from parent/]\n    C[Log request details]\n    D{Available on requested date?}\n    E[Decline request politely]\n    F([ ])\n    G[Confirm availability with parent]\n    H[/Discuss number of children, ages, and special needs/]\n    I[Review safety requirements]\n    J{Comfortable with responsibilities?}\n    K[Refer to another sitter]\n    L([ ])\n    M[Agree on schedule and rate]\n    N[/Collect emergency contacts and house rules/]\n    O[(Client Information Database)]\n    P[Prepare activity plan and supplies]\n    Q[Travel to client location]\n    R{Arrive on time?}\n    S[Notify parent about delay]\n    T[Greeting and onboarding]\n    U[[Review Emergency Procedures]]\n    V[Supervise children]\n    W[/Provide meals and snacks as instructed/]\n    X{Any behavioral issues?}\n    Y[Apply positive discipline techniques]\n    Z{Medical emergency?}\n    AA[Administer first aid]\n    AB[Contact parents and emergency services]\n    AC[Document incident details]\n    AD[Engage children in planned activities]\n    AE[Clean up and prepare children for bedtime]\n    AF[/Provide end-of-session summary to parent/]\n    AG[Receive payment]\n    AH[(Payment Records)]\n    AI([End Engagement])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F --> AI\n    D -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> K\n    K --> L\n    L --> AI\n    J -- Yes --> M\n    M --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- No --> S\n    S --> T\n    R -- Yes --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X -- Yes --> Y\n    Y --> Z\n    X -- No --> AD\n    Z -- Yes --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AF\n    Z -- No --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AG -- Record payment --> AH\n    AH --> AI",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Babysitting Request Received])\nEnd([Service Closed])\nArchive[(Babysitting Records Database)]\nPaymentDB[(Payment Records)]\nTransition1([ ])\nTransition2([ ])\n\nStart --> Transition1\nTransition1 --> Inquiry[/Parent submits date, time, and child details/]\nInquiry -- Store request --> Archive\n\n%% Planning Phase\nsubgraph Planning Phase\n    A1[Review child information and special needs]\n    A2{Is babysitter available?}\n    A3[Confirm availability]\n    A4[Propose alternative schedule]\n    A5[/Send confirmation message to parent/]\n    A6[/Receive parental approval/]\n    A7{Approved?}\nend\n\nInquiry --> A1\nA1 --> A2\nA2 -- Yes --> A3\nA2 -- No --> A4\nA3 --> A5\nA4 --> A5\nA5 --> A6\nA6 --> A7\nA7 -- Yes --> Transition2\nA7 -- No --> End\n\n%% Preparation Phase\nsubgraph Preparation Phase\n    B1[Prepare activity plan based on child's age]\n    B2[Pack necessary supplies and emergency contacts]\n    B3[[Review safety guidelines]]\n    B4[/Travel to child's home/]\n    B5{Arrived on time?}\n    B6[Notify parent about delay]\n    B7[Start babysitting session]\nend\n\nTransition2 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 -- Yes --> B7\nB5 -- No --> B6\nB6 --> B7\n\n%% Active Babysitting Phase\nsubgraph Active Care Phase\n    C1[Engage child in planned activities]\n    C2[/Prepare snacks or meals as instructed/]\n    C3{Any behavioral issues?}\n    C4[Apply positive guidance techniques]\n    C5{Emergency situation?}\n    C6[[Call emergency services]]\n    C7[/Inform parents immediately/]\n    C8[Follow bedtime routine if required]\n    C9[Document key events and observations]\nend\n\nB7 --> C1\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- No --> C8\nC4 --> C5\nC5 -- Yes --> C6\nC5 -- No --> C8\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 -- Log details --> Archive\n\n%% Closing Phase\nsubgraph Closing and Payment\n    D1[/Provide summary report to parents/]\n    D2{Payment method}\n    D3[/Receive cash payment/]\n    D4[/Process digital payment/]\n    D5[[Issue receipt]]\n    D6[Confirm next booking if needed]\nend\n\nC9 --> D1\nD1 --> D2\nD2 -- Cash --> D3\nD2 -- Digital --> D4\nD3 --> D5\nD4 --> D5\nD5 -- Record transaction --> PaymentDB\nD5 --> D6\nD6 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 42,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Babysitting Process])\n    B([ ])\n    C[Receive babysitting request from parents]\n    D[/Collect child details and schedule/]\n    E{Availability confirmed?}\n    F[Decline request politely]\n    G[Confirm booking with parents]\n    H[/Send confirmation message/]\n    I[(Client Records)]\n    J[Update booking calendar]\n    K[[Pre-Visit Preparation]]\n    L[Review child profile and special needs]\n    M[Pack activity kit and essentials]\n    N{Transportation arranged?}\n    O[Arrange transport to client home]\n    P[Travel to client location]\n    Q([Arrival Transition])\n    R[Meet parents and children]\n    S[/Gather emergency contacts and rules/]\n    T[(Emergency Contacts DB)]\n    U{Special instructions provided?}\n    V[Clarify dietary and medical needs]\n    W[Supervise children actively]\n    X[Engage in educational activities]\n    Y[Prepare snacks or meals]\n    Z{Allergy concerns?}\n    AA[Follow allergy protocol]\n    AB[Monitor bedtime routine]\n    AC{Child asleep?}\n    AD[Continue calming activities]\n    AE[House tidy up]\n    AF[/Send status update to parents/]\n    AG{Emergency occurs?}\n    AH[[Emergency Response Procedure]]\n    AI[Contact parents immediately]\n    AJ[Call emergency services]\n    AK[Document incident details]\n    AL[(Incident Log)]\n    AM[Parents return home]\n    AN[Provide verbal summary]\n    AO[/Issue payment request/]\n    AP[(Payment Records)]\n    AQ{Payment received?}\n    AR[Send payment reminder]\n    AS[Confirm receipt and thank parents]\n    AT([End Babysitting Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    E -- Yes --> G\n    F --> AT\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N -- No --> O\n    N -- Yes --> P\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- Yes --> V\n    U -- No --> W\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    Z -- No --> AB\n    AA --> AB\n    AB --> AC\n    AC -- No --> AD\n    AC -- Yes --> AE\n    AD --> AB\n    AE --> AF\n    AF --> AG\n    AG -- Yes --> AH\n    AG -- No --> AM\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AP\n    AP --> AQ\n    AQ -- No --> AR\n    AQ -- Yes --> AS\n    AR --> AS\n    AS --> AT",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 52,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Babysitting Request Received])\nInquiry[/Parent inquiry details/]\nProfileDB[(Family Profiles Database)]\nAvailabilityDB[(Sitter Availability DB)]\nMatchEngine[[Match Sitter to Family]]\nConfirmBooking{Booking confirmed?}\nDecline([Booking Closed])\nPrepTransition([ ])\n\nStart --> Inquiry\nInquiry --> ProfileDB\nInquiry --> AvailabilityDB\nProfileDB --> MatchEngine\nAvailabilityDB --> MatchEngine\nMatchEngine --> ConfirmBooking\nConfirmBooking -- No --> Decline\nConfirmBooking -- Yes --> PrepTransition\n\nsubgraph Preparation Phase\nA1[Review child information and special needs]\nA2[Check emergency contacts]\nA3[Discuss house rules and routines]\nA4{Medical conditions?}\nA5[/Collect medication instructions/]\nA6[Confirm arrival time]\nA7[Pack activity kit]\nA8[[Risk Assessment Checklist]]\nA9{Transportation required?}\nA10[Verify car seat safety]\nA11([ ])\nend\n\nPrepTransition --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- Yes --> A5\nA4 -- No --> A6\nA5 --> A6\nA6 --> A7\nA7 --> A8\nA8 --> A9\nA9 -- Yes --> A10\nA9 -- No --> A11\nA10 --> A11\n\nsubgraph Active Care Phase\nB1[Arrive at family home]\nB2[/Parent provides verbal briefing/]\nB3[Observe child mood and health]\nB4{Child comfortable?}\nB5[Engage with calming activity]\nB6[Start planned activities]\nB7[Prepare meals or snacks]\nB8{Allergies present?}\nB9[Follow dietary restrictions]\nB10[Outdoor play supervision]\nB11{Behavior issue occurs?}\nB12[Apply positive discipline]\nB13[[Emergency Protocol]]\nB14{Emergency situation?}\nB15[/Call emergency services/]\nB16[Update parents with status]\nB17([ ])\nend\n\nA11 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB8 -- No --> B10\nB9 --> B10\nB10 --> B11\nB11 -- Yes --> B12\nB11 -- No --> B14\nB12 --> B14\nB14 -- Yes --> B13\nB14 -- No --> B16\nB13 --> B15\nB15 --> B16\nB16 --> B17\n\nsubgraph Closing Phase\nC1[Prepare child for bedtime]\nC2[Clean play areas]\nC3[/Document activities and incidents/]\nC4{Parents returned?}\nC5[Provide detailed handover summary]\nC6[Collect payment]\nC7[[Feedback Collection]]\nC8([ ])\nend\n\nB17 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- No --> C1\nC4 -- Yes --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\n\nPaymentSystem[(Payment Processing System)]\nEnd([Service Completed])\n\nC6 --> PaymentSystem\nPaymentSystem -- Success --> C7\nPaymentSystem -- Failure --> C6\nC8 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 55,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,42 @@
+flowchart TD
+S([S])
+A1[A1]
+A2[A2]
+DB1[(DB1)]
+IO1[/IO1/]
+P1[P1]
+SR1[[SR1]]
+P2[P2]
+D1{D1}
+IO2[/IO2/]
+P3[P3]
+D2{D2}
+P4[P4]
+DB2[(DB2)]
+D3{D3}
+P5[P5]
+IO3[/IO3/]
+E([E])
+Tempty([Tempty])
+
+S -- Trigger --> A1
+A1 -- Agenda ready --> A2
+A2 --> DB1
+DB1 -- Metrics loaded --> IO1
+IO1 --> P1
+P1 -- Meeting started --> SR1
+SR1 --> P2
+P2 --> D1
+D1 -- Yes --> IO2
+D1 -- No --> D3
+IO2 --> P3
+P3 --> D2
+D2 -- Escalate --> P4
+D2 -- Log only --> DB2
+P4 --> DB2
+DB2 --> D3
+D3 -- Within time --> P5
+D3 -- Exceeds time --> DB2
+P5 --> IO3
+IO3 -- Summary shared --> E
+E --> Tempty

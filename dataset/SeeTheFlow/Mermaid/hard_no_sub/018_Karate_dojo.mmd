@@ -1,0 +1,87 @@
+flowchart TD
+A([Prospective Student Enters Dojo Website])
+B[/View class schedules and programs/]
+C{Is the visitor a new student?}
+D[Create member profile]
+E[Log in to existing account]
+F[(Student Database)]
+G[[Validate credentials]]
+H{Credentials valid?}
+I([ ])
+J[Display error message]
+K[Complete registration form with personal details]
+L[/Submit medical information/]
+M{Medical clearance provided?}
+N[Request medical certificate upload]
+O[(Medical Records Database)]
+P[Approve membership eligibility]
+Q[Assign membership ID]
+R[(Membership Database)]
+S[Select preferred training program]
+T{Is there available capacity?}
+U[Add student to waiting list]
+V[(Class Capacity Database)]
+W[Confirm enrollment in selected class]
+X[/Send confirmation email/]
+Y[[Process membership payment]]
+Z{Payment successful?}
+AA[Notify payment failure]
+AB[(Payment Records)]
+AC[Issue digital receipt]
+AD([Student Attends First Class])
+AE[Instructor records attendance]
+AF[(Attendance Database)]
+AG{Is belt grading scheduled?}
+AH[Register student for grading exam]
+AI[[Conduct belt examination]]
+AJ{Did the student pass?}
+AK[Update belt rank]
+AL[Provide performance feedback]
+AM[(Belt Rank Database)]
+AN([Membership Active])
+AO([End Process])
+
+A --> B
+B --> C
+C -- Yes --> D
+C -- No --> E
+D --> K
+K --> L
+L --> M
+M -- No --> N
+M -- Yes --> O
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+E --> G
+G --> H
+H -- Yes --> S
+H -- No --> J
+J --> I
+I --> G
+S --> T
+T -- No Slots --> U
+T -- Available --> W
+U --> V
+W --> Y
+Y -- Success --> AB
+Y -- Failure --> AA
+AA --> I
+AB --> AC
+AC --> X
+X --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- Yes --> AH
+AG -- No --> AN
+AH --> AI
+AI --> AJ
+AJ -- Pass --> AK
+AJ -- Fail --> AL
+AK --> AM
+AM --> AN
+AL --> AN
+AN --> AO

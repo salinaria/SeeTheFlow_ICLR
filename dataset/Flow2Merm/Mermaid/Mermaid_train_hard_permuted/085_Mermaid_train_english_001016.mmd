@@ -1,0 +1,38 @@
+flowchart TD
+    A(["Research Private Health Plans"]) --> B["Explore Medicare Options"]
+    B --> C{"Explore other health coverage options"}
+    C -->|No| D["Former employer offers coverage?"]
+    C -->|Yes| I["Retiree opts for private health plan"]
+    D --> E[/"Retiree enrolled in Medicaid"/]
+    E --> F{"Retiree finds suitable plan?"}
+    F -->|No| G[/"Retiree enrolled in VA healthcare services"/]
+    F -->|Yes| I
+    G --> H(["Compare health plans from national insurers"])
+    I --> J[/"Gather retiree's health and budget information"/]
+    J --> K{"Costs and coverage acceptable?"}
+    K -->|No| L[/"Retiree opts for employer-provided coverage"/]
+    K -->|Yes| M[/"Retiree is a veteran?"/]
+    L --> N[/"Determine retiree's income level for Medicaid"/]
+    M --> O(["Compare health plans from national insurers"])
+    N --> O
+    I --> P["Apply for VA healthcare services"]
+    P --> Q[/"Evaluate Employer-Provided Health Benefits"/]
+    Q --> R["Retiree enrolled in Medicare"]
+    R --> S[/"Check retiree's age for Medicare eligibility"/]
+    S --> T{"Assess Employer-Provided Coverage Terms"}
+    T -->|No| U[/"Apply for Medicare"/]
+    T -->|Yes| V["Set reminder to apply during eligibility period"]
+    U --> H
+    V --> W[/"Retiree within 6 months of turning 65?"/]
+    W --> X{"List of plans suitable for retiree"}
+    X -->|No| Y[/"Check retiree's veteran status"/]
+    X -->|Yes| Z["Apply for Medicaid"]
+    Y --> AA[/"Consider Medicaid"/]
+    Z --> AB[/"Explore VA Healthcare Services"/]
+    AB --> AC{"Start"}
+    AC -->|No| AD[/"Gather information on premiums and expenses"/]
+    AC -->|Yes| AE[/"End"/]
+    AD --> AF[/"Retiree has low income?"/]
+    AA --> H
+    AE --> H
+    AF --> H

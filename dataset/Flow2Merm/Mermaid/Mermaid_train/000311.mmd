@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B["Access Control Panel"]
+    B --> C["Open Folder Options"]
+    C --> D["Modify Hidden Files and Folders Settings"]
+    D --> E{"Check if the folder is a system folder"}
+    E -->|Yes| F["Uncheck 'Hide protected operating system files (Recommended)'"]
+    E -->|No| G["Navigate to the Folder's Location"]
+    F --> G
+    G --> H{"Unsure of the folder's location?"}
+    H -->|Yes| I["Use search function to find folder"]
+    H -->|No| J["Proceed with manual navigation"]
+    I --> K["Select the desired folder from the list"]
+    K --> L["Change Folder Properties"]
+    J --> L
+    L --> M["Unhide the Folder"]
+    M --> N{"Revert Hidden Files Settings?"}
+    N -->|Yes| O["Re-enable 'Hide protected operating system files (Recommended)'"]
+    N -->|No| P(["End"])
+    O --> P

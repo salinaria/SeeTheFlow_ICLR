@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Customer decides to visit pharmacy])
+End([Visit completed])
+Void([ ])
+
+CustomerDB[(Customer Records Database)]
+InventoryDB[(Medication Inventory Database)]
+InsuranceDB[(Insurance Provider System)]
+
+Start --> Entrance
+
+subgraph Arrival and Registration
+Entrance[Enter pharmacy]
+Queue[Wait in queue]
+Request[/Present prescription or request OTC product/]
+HasPrescription{Prescription available?}
+ProfileCheck[Search customer profile]
+NewProfile[Create new customer profile]
+UpdateDB[[Update customer record]]
+end
+
+subgraph Prescription Processing
+ValidateRx[Validate prescription details]
+LegalCheck{Legally compliant?}
+StockCheck[Check medication stock]
+InStock{Item in stock?}
+ReserveStock[[Reserve inventory item]]
+OrderMed[Place supplier order]
+end
+
+subgraph Payment and Dispensing
+InsuranceCheck{Insurance coverage applicable?}
+VerifyInsurance[/Submit insurance claim/]
+ClaimApproved{Claim approved?}
+ProcessPayment[Process payment]
+Cashier[/Collect payment/]
+PrepareMed[[Prepare and label medication]]
+Counsel[Provide usage counseling]
+end
+
+Entrance --> Queue
+Queue --> Request
+Request --> HasPrescription
+HasPrescription -- Yes --> ValidateRx
+HasPrescription -- No --> ProfileCheck
+ProfileCheck --> CustomerDB
+ProfileCheck -->|Profile found| UpdateDB
+ProfileCheck -->|New customer| NewProfile
+NewProfile --> UpdateDB
+UpdateDB --> ValidateRx
+
+ValidateRx --> LegalCheck
+LegalCheck -- Valid --> StockCheck
+LegalCheck -- Invalid --> Void
+StockCheck --> InventoryDB
+StockCheck --> InStock
+InStock -- Yes --> ReserveStock
+InStock -- No --> OrderMed
+OrderMed -->|Notify customer| End
+ReserveStock --> InsuranceCheck
+
+InsuranceCheck -- Yes --> VerifyInsurance
+InsuranceCheck -- No --> ProcessPayment
+VerifyInsurance --> InsuranceDB
+VerifyInsurance --> ClaimApproved
+ClaimApproved -- Approved --> ProcessPayment
+ClaimApproved -- Rejected --> Cashier
+ProcessPayment --> Cashier
+Cashier --> PrepareMed
+PrepareMed --> Counsel
+Counsel --> End

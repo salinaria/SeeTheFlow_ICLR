@@ -1,0 +1,48 @@
+flowchart TD
+Start([Start])
+CustomerEntry[/CustomerEntry/]
+Browse[Browse]
+Assist{Assist}
+StaffHelp[[StaffHelp]]
+SelectItem[SelectItem]
+CheckStock{CheckStock}
+InventoryDB[(InventoryDB)]
+OfferAlt[OfferAlt]
+AddCart[AddCart]
+MoreShopping{MoreShopping}
+Checkout([Checkout])
+ScanItems[ScanItems]
+POSSystem[(POSSystem)]
+PaymentProcess[/PaymentProcess/]
+PaymentOK{PaymentOK}
+HandleDecline[HandleDecline]
+PrintReceipt[[PrintReceipt]]
+UpdateInventory[UpdateInventory]
+End([End])
+Void([Void])
+
+Start -- Opening hours --> CustomerEntry
+CustomerEntry --> Browse
+Browse --> Assist
+Assist -- Yes --> StaffHelp
+Assist -- No --> SelectItem
+StaffHelp --> SelectItem
+SelectItem --> CheckStock
+CheckStock -- Available --> AddCart
+CheckStock -- Not available --> OfferAlt
+OfferAlt --> InventoryDB
+InventoryDB --> OfferAlt
+OfferAlt -- Customer agrees --> AddCart
+AddCart --> MoreShopping
+MoreShopping -- Yes --> Browse
+MoreShopping -- No --> Checkout
+Checkout -- Items ready --> ScanItems
+ScanItems --> POSSystem
+POSSystem --> PaymentProcess
+PaymentProcess --> PaymentOK
+PaymentOK -- Approved --> PrintReceipt
+PaymentOK -- Declined --> HandleDecline
+HandleDecline --> PaymentProcess
+PrintReceipt --> UpdateInventory
+UpdateInventory -- Records updated --> End
+End --> Void

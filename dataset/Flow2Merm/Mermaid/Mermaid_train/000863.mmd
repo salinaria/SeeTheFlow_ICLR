@@ -1,0 +1,8 @@
+flowchart TD
+    A(["Start"]) --> B["Define css function with parameters self, css_path, and dom"]
+    B --> C{"Is dom None?"}
+    C -->|"Yes"| D["Set dom to self.browser"]
+    C -->|"No"| E["Prepare to call expect function with dom.find_by_css and args=[css_path]"]
+    D --> E
+    E --> F["Output the result of expect function call"]
+    F --> G(["End"])

@@ -1,0 +1,77 @@
+flowchart TD
+    A([Start watching TV])
+    B[Enter the living room and assess comfort]
+    C{Is the room lighting comfortable?}
+    D[Adjust curtains or blinds]
+    E[Turn on or dim the lights]
+    F([ ])
+    G[Locate the remote control]
+    H{Is the remote available?}
+    I[Search common surfaces and cushions]
+    J[Use TV manual buttons]
+    K[[Troubleshoot Remote]]
+    L[/Insert or replace batteries/]
+    M{Remote working?}
+    N[Power on the television]
+    O{TV powers on?}
+    P[[Check Power Connection]]
+    Q[/Inspect power cable and outlet/]
+    R[(Channel Database)]
+    S[Open streaming or cable menu]
+    T{Select content source?}
+    U[Browse channels]
+    V[Open streaming application]
+    W[/Login credentials input/]
+    X{Login successful?}
+    Y[[Reset Password Process]]
+    Z[Adjust volume level]
+    AA{Volume appropriate?}
+    AB[Fine tune audio settings]
+    AC[Sit back on the sofa]
+    AD[Enjoy the selected program]
+    AE{Need subtitles?}
+    AF[Enable subtitle settings]
+    AG([End session])
+
+    A --> B
+    B --> C
+    C -- Too bright --> D
+    C -- Too dark --> E
+    C -- Comfortable --> F
+    D --> F
+    E --> F
+    F --> G
+    G --> H
+    H -- Not found --> I
+    H -- Found --> N
+    I --> J
+    J --> N
+    I -- Still missing --> K
+    K --> L
+    L --> M
+    M -- Yes --> N
+    M -- No --> J
+    N --> O
+    O -- No --> P
+    P --> Q
+    Q --> N
+    O -- Yes --> S
+    S --> T
+    T -- Cable --> U
+    T -- Streaming --> V
+    U --> R
+    R --> Z
+    V --> W
+    W --> X
+    X -- Failed --> Y
+    Y --> W
+    X -- Success --> Z
+    Z --> AA
+    AA -- Too loud or low --> AB
+    AB --> AC
+    AA -- Good --> AC
+    AC --> AE
+    AE -- Yes --> AF
+    AE -- No --> AD
+    AF --> AD
+    AD --> AG

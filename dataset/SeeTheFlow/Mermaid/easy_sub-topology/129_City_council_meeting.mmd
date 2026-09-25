@@ -1,0 +1,63 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+
+CityRecords[(CityRecords)]
+PublicArchive[(PublicArchive)]
+
+Start --> Notice[/Notice/]
+Notice -- Legal requirement --> CityRecords
+Notice --> AgendaPrep
+
+subgraph PreMeeting Preparation
+    AgendaPrep[AgendaPrep]
+    CollectReports[/CollectReports/]
+    LegalReview[[LegalReview]]
+    FinalizeAgenda[FinalizeAgenda]
+    AgendaApproved{AgendaApproved}
+end
+
+AgendaPrep --> CollectReports
+CollectReports --> LegalReview
+LegalReview --> AgendaApproved
+AgendaApproved -- Yes --> FinalizeAgenda
+AgendaApproved -- No --> AgendaPrep
+
+FinalizeAgenda --> CallToOrder
+
+subgraph Opening Procedures
+    CallToOrder[CallToOrder]
+    RollCall[/RollCall/]
+    QuorumCheck{QuorumCheck}
+    ApproveMinutes[ApproveMinutes]
+end
+
+CallToOrder --> RollCall
+RollCall --> QuorumCheck
+QuorumCheck -- Yes --> ApproveMinutes
+QuorumCheck -- No --> Empty
+Empty -- Reschedule --> End
+
+ApproveMinutes --> PublicComment
+
+subgraph Deliberation and Decisions
+    PublicComment[/PublicComment/]
+    PresentItems[PresentItems]
+    CouncilDiscussion[CouncilDiscussion]
+    Vote{Vote}
+    AssignActions[[AssignActions]]
+end
+
+PublicComment --> PresentItems
+PresentItems --> CouncilDiscussion
+CouncilDiscussion --> Vote
+Vote -- Approved --> AssignActions
+Vote -- Rejected --> PresentItems
+
+AssignActions --> UpdateRecords[UpdateRecords]
+UpdateRecords -- Store minutes --> CityRecords
+UpdateRecords --> PublishDecisions[/PublishDecisions/]
+PublishDecisions -- Archive copy --> PublicArchive
+PublishDecisions --> End

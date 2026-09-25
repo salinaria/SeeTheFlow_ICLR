@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B["Initialize the '_or' function with parameters 'ctx' and '*logical'"]
+    B --> C["Begin iterating through each argument in the 'logical'"]
+    C --> D{"Check if the current argument 'arg' is 'True' in 'ctx'"}
+    D -->|"Yes"| E[/"Output 'True'"/]
+    E --> F(["End"])
+    D -->|"No"| G["Continue to the next argument"]
+    G --> H{"All arguments checked?"}
+    H -->|"No"| C
+    H -->|"Yes"| I[/"Output 'False'"/]
+    I --> F

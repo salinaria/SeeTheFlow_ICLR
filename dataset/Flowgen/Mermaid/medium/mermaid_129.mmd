@@ -1,0 +1,94 @@
+graph RL
+    N0([Rainwater Harvesting])
+    N1[/Watershed Management/]
+    N2([Reservoir Operation])
+    N3(Irrigation Management)
+    N4([Aquifer Recharge])
+    N5[(Flood Control)]
+    N6[(Wastewater Collection)]
+    N7(Water Rights Management)
+    N8([Water Conservation Planning])
+    N9(Water Infrastructure Maintenance)
+    N10(Drought Management)
+    N11(Wastewater Treatment)
+    N12[Water Meter Reading]
+    N13([Transboundary Water Management])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    subgraph Water Distribution
+        nest0_0{Greywater Recycling}
+        nest0_1([Billing and Revenue Management])
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 -.-> |distributes| N7
+    N7 --> N8
+    N8 -.-> |conserves| N9
+    N9 --> |maintains| N10
+    N10 -.-> N11
+    N11 --> N12
+    N12 -.-> N13
+    nest0_0 --> nest0_1
+    N5 -.-> nest0_0
+    nest0_1 -.-> |tests| N5
+    N4 --> S0
+    S0 -.-> N9
+    S0 -.-> N13
+    S0 -.-> N12
+    N8 --> S1
+    S1 -.-> |designs| N10
+    S1 -.-> N13
+    N6 -.-> |irrigates| M0
+    N3 --> |collects| M0
+    M0 --> N9
+    style N0 fill:#FFFDE7,stroke:#FFF176
+    style N1 fill:#F5F5F5,stroke:#BDBDBD
+    style N2 fill:#FFFDE7,stroke:#FFF176
+    style N3 fill:#F5F5F5,stroke:#BDBDBD
+    style N4 fill:#FFFDE7,stroke:#FFF176
+    style N5 fill:#FFFDE7,stroke:#FFF176
+    style N6 fill:#F5F5F5,stroke:#BDBDBD
+    style N7 fill:#EFEBE9,stroke:#A1887F
+    style N8 fill:#FFFDE7,stroke:#FFF176
+    style N9 fill:#F5F5F5,stroke:#BDBDBD
+    style N10 fill:#F5F5F5,stroke:#BDBDBD
+    style N11 fill:#FFFDE7,stroke:#FFF176
+    style N12 fill:#FFFDE7,stroke:#FFF176
+    style N13 fill:#FFFDE7,stroke:#FFF176
+    style S0 fill:#F5F5F5,stroke:#BDBDBD
+    style S1 fill:#F5F5F5,stroke:#BDBDBD
+    style M0 fill:#FFFDE7,stroke:#FFF176
+    style nest0_0 fill:#FFFDE7,stroke:#FFF176
+    style nest0_1 fill:#F5F5F5,stroke:#BDBDBD
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#A1887F,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FFF176,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#BDBDBD,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#A1887F,stroke-width:2px,fill:none;

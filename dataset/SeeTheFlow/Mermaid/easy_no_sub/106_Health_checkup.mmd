@@ -1,0 +1,46 @@
+flowchart TD
+    A([Start Health Checkup])
+    B[Patient arrives at the clinic and approaches reception]
+    C[/Collect personal and insurance information/]
+    D[(Patient Records Database)]
+    E[Verify identity]
+    F{Is patient registered?}
+    G[Create new patient profile in the system]
+    H[Retrieve medical history]
+    I[[Conduct preliminary assessment]]
+    J[/Measure vital signs/]
+    K{Are vital signs within normal range?}
+    L[Alert physician for immediate review]
+    M[Doctor performs physical examination]
+    N[/Order laboratory tests/]
+    O[(Laboratory System)]
+    P[[Analyze test results]]
+    Q{Are test results abnormal?}
+    R[Provide medical advice and treatment plan]
+    S[Schedule follow-up appointment]
+    T([End Health Checkup])
+    U([ ])
+
+    A --> B
+    B --> C
+    C -- Store data --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    F -- Yes --> H
+    G --> H
+    H -- History retrieved --> I
+    I --> J
+    J --> K
+    K -- No --> L
+    K -- Yes --> M
+    L --> M
+    M --> N
+    N -- Send samples --> O
+    O --> P
+    P --> Q
+    Q -- Yes --> R
+    Q -- No issues detected --> S
+    R --> S
+    S --> T
+    T --> U

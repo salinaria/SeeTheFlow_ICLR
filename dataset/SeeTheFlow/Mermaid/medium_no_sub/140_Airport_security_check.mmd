@@ -1,0 +1,65 @@
+flowchart TD
+A([Passenger arrives at security checkpoint])
+B[Join security queue]
+C{Is the checkpoint open?}
+D[Wait until lane opens]
+E[/Present boarding pass and ID/]
+F{Are documents valid?}
+G[Resolve documentation issue with airline]
+H([ ])
+I[Place carry-on items on conveyor belt]
+J[Remove electronics and liquids]
+K[Remove shoes, belt, and metal items]
+L[/Walk through body scanner/]
+M{Did scanner detect anomaly?}
+N[Proceed to collect belongings]
+O[Perform secondary pat-down screening]
+P{Is prohibited item suspected?}
+Q[Conduct manual bag inspection]
+R[(Security incident database)]
+S[Confiscate prohibited item]
+T[[Notify airport security supervisor]]
+U{Is passenger cleared after inspection?}
+V[Return items to passenger]
+W[Escort passenger to holding area]
+X([Passenger cleared for departure])
+Y([Passenger denied clearance])
+Z[[Log screening result]]
+AA[(Flight manifest database)]
+AB[/Update passenger status/]
+AC[Repack belongings and prepare to leave]
+
+A --> B
+B --> C
+C -- No --> D
+D --> C
+C -- Yes --> E
+E --> F
+F -- No --> G
+G --> H
+F -- Yes --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M -- No --> N
+M -- Yes --> O
+O --> P
+P -- Yes --> Q
+P -- No --> U
+Q --> R
+Q --> S
+S --> T
+T --> U
+U -- Yes --> V
+U -- No --> W
+V --> Z
+W --> Z
+Z --> AB
+AB --> AA
+V --> AC
+AC --> X
+W --> Y
+N --> V
+R --> T
+S --> Z

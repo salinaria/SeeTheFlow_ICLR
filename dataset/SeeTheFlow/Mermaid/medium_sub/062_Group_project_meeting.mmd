@@ -1,0 +1,85 @@
+flowchart TD
+
+Start([Project meeting scheduled])
+CalendarDB[(Shared Calendar System)]
+End([Meeting concluded])
+ArchiveDB[(Project Documentation Repository)]
+Transition([ ])
+
+Start -->|Trigger| CalendarDB
+CalendarDB -->|Notification sent| Transition
+Transition --> A1
+
+subgraph Preparation Phase
+A1[Review project objectives and milestones]
+A2[/Collect agenda items from members/]
+A3{Is agenda complete?}
+A4[Send reminder for missing inputs]
+A5[Finalize meeting agenda document]
+A6[/Distribute agenda to participants/]
+A7[[Prepare presentation materials]]
+A8[Confirm attendance]
+A9{Quorum confirmed?}
+A10[Reschedule meeting]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A2
+A3 -- Yes --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- No --> A10
+A10 --> End
+A9 -- Yes --> B1
+
+subgraph Meeting Execution
+B1[Open the session and restate objectives]
+B2[/Present current progress updates/]
+B3[Discuss blockers and risks]
+B4{Are there critical issues?}
+B5[Brainstorm solutions collaboratively]
+B6[[Assign action items]]
+B7[Review timeline and milestones]
+B8{Scope change required?}
+B9[Document proposed scope adjustments]
+B10[Validate decisions with team]
+B11[/Record key decisions in minutes/]
+end
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B5 --> B6
+B4 -- No --> B7
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B9 --> B10
+B8 -- No --> B10
+B10 --> B11
+B11 --> C1
+
+subgraph Closure and Follow Up
+C1[Summarize agreements and responsibilities]
+C2[/Confirm deadlines with owners/]
+C3{All questions resolved?}
+C4[Clarify open concerns]
+C5[Approve final meeting minutes]
+C6[[Distribute follow up summary]]
+C7[Update project tracking tools]
+end
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C3
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -->|Save records| ArchiveDB
+ArchiveDB -->|Archived| End

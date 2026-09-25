@@ -1,0 +1,45 @@
+flowchart TD
+A([Project meeting begins])
+B([ ])
+C[Clarify meeting objectives and expected outcomes]
+D{Is the quorum present?}
+E[/Share agenda and scope/]
+F[Reschedule session and notify members]
+G[[Review project status reports]]
+H{Are deliverables on track?}
+I[/Document risks and mitigation actions/]
+J[Assign corrective tasks to owners]
+K[Facilitate open discussion and idea exchange]
+L{Any resource or timeline gaps identified?}
+M[Escalate constraints to sponsor]
+N[(Project documentation repository)]
+O{Do all members agree on next steps?}
+P[Summarize decisions and responsibilities]
+Q[Revise action plan based on feedback]
+R[/Distribute meeting minutes and action list/]
+S[(Central knowledge base)]
+T([Meeting closed])
+
+A -- Initiate --> B
+B -- Meeting scheduled --> C
+C -- Agenda drafted --> D
+D -- Yes --> E
+D -- No --> F
+E --> G
+F --> G
+G --> H
+H -- Approved --> I
+H -- Rework --> J
+J --> G
+I --> K
+K --> L
+L -- Gaps found --> M
+L -- No gaps --> N
+M --> K
+N --> O
+O -- Confirmed --> P
+O -- Changes requested --> Q
+Q --> K
+P --> R
+R -- Archived --> S
+S --> T

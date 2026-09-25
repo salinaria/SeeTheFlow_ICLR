@@ -1,0 +1,95 @@
+flowchart TD
+A1([Start Visa Application])
+A2[Access official visa portal]
+A3[/Create user account/]
+A4[Verify email address]
+A5{Email verified?}
+A6[Activate applicant profile]
+A7([ ])
+A8[Select visa category]
+A9{Correct visa type selected?}
+A10[Review visa requirements]
+A11[/Download checklist/]
+A12[Prepare supporting documents]
+A13[[Document validation procedure]]
+A14{All documents complete?}
+A15[Collect missing documents]
+A16[/Fill online application form/]
+A17{Form validation errors?}
+A18[Correct application errors]
+A19[(Applicant Database)]
+A20[Save application draft]
+A21[Upload required documents]
+A22{Files meet format rules?}
+A23[Reformat or resize files]
+A24[Submit visa application]
+A25[(Visa Processing System)]
+A26[/Pay visa fee/]
+A27{Payment successful?}
+A28[Retry payment]
+A29[(Payment Gateway)]
+A30[Schedule biometric appointment]
+A31[/Receive appointment confirmation/]
+A32[Attend biometric session]
+A33[(Biometric Database)]
+A34[Background check process]
+A35{Background check cleared?}
+A36[Administrative review]
+A37{Interview required?}
+A38[Schedule visa interview]
+A39[Attend visa interview]
+A40{Visa approved?}
+A41[Issue visa and notify applicant]
+A42[Send refusal notice with reasons]
+A43([End Process])
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A6
+A5 -- No --> A7
+A7 --> A3
+A6 --> A8
+A8 --> A9
+A9 -- Yes --> A10
+A9 -- No --> A8
+A10 --> A11
+A11 --> A12
+A12 --> A13
+A13 --> A14
+A14 -- No --> A15
+A15 --> A12
+A14 -- Yes --> A16
+A16 --> A17
+A17 -- Errors found --> A18
+A18 --> A16
+A17 -- No errors --> A19
+A19 --> A20
+A20 --> A21
+A21 --> A22
+A22 -- No --> A23
+A23 --> A21
+A22 -- Yes --> A24
+A24 --> A25
+A25 --> A26
+A26 --> A29
+A29 --> A27
+A27 -- No --> A28
+A28 --> A26
+A27 -- Yes --> A30
+A30 --> A31
+A31 --> A32
+A32 --> A33
+A33 --> A34
+A34 --> A35
+A35 -- No --> A36
+A35 -- Yes --> A37
+A37 -- Yes --> A38
+A38 --> A39
+A39 --> A40
+A37 -- No --> A40
+A40 -- Approved --> A41
+A40 -- Rejected --> A42
+A41 --> A43
+A42 --> A43

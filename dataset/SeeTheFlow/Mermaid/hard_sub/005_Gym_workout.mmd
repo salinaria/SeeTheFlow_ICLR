@@ -1,0 +1,129 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Workout Day Begins])
+End([Session Complete])
+Transition1([ ])
+UserProfile[(Member Database)]
+ProgressLog[(Workout Logs)]
+MusicPlaylist[/Select playlist/]
+HydrationReminder[/Hydration status/]
+ExitGym([Leave Gym Facility])
+
+Start --> CheckSchedule
+CheckSchedule[/Review today's plan/]
+CheckSchedule -->|Plan found| EnterGym
+CheckSchedule -->|No plan| CreatePlan
+
+CreatePlan[[Design workout routine]]
+CreatePlan --> EnterGym
+
+EnterGym[Scan membership card]
+EnterGym -->|Access granted| LockerRoom
+EnterGym -->|Access denied| ExitGym
+
+LockerRoom[Store belongings securely]
+LockerRoom --> Transition1
+Transition1 --> WarmupStart
+
+subgraph Preparation Phase
+WarmupStart([Begin Warm-up])
+DynamicStretch[Perform dynamic stretches]
+LightCardio[Light treadmill jog]
+MobilityDrills[Hip and shoulder mobility]
+CheckHydration{Properly hydrated?}
+DrinkWater[Drink water]
+WarmupComplete([Warm-up complete])
+
+WarmupStart --> DynamicStretch
+DynamicStretch --> LightCardio
+LightCardio --> MobilityDrills
+MobilityDrills --> CheckHydration
+CheckHydration -->|No| DrinkWater
+DrinkWater --> WarmupComplete
+CheckHydration -->|Yes| WarmupComplete
+end
+
+WarmupComplete --> LoadProfile
+LoadProfile[/Retrieve training history/]
+LoadProfile --> UserProfile
+UserProfile --> PlanReview
+
+subgraph Strength Training Phase
+PlanReview[Review target muscle groups]
+SelectExercise[[Select primary lift]]
+CheckEquipment{Equipment available?}
+WaitEquipment[Wait or adjust plan]
+AdjustExercise[[Modify exercise selection]]
+SetupWeights[Load appropriate weight]
+PerformSet[Execute controlled repetitions]
+LogReps[/Record reps and weight/]
+RestTimer[Start rest timer]
+NextSet{More sets remaining?}
+StrengthComplete([Strength block done])
+
+PlanReview --> SelectExercise
+SelectExercise --> CheckEquipment
+CheckEquipment -->|No| WaitEquipment
+WaitEquipment --> AdjustExercise
+AdjustExercise --> SetupWeights
+CheckEquipment -->|Yes| SetupWeights
+SetupWeights --> PerformSet
+PerformSet --> LogReps
+LogReps --> RestTimer
+RestTimer --> NextSet
+NextSet -->|Yes| PerformSet
+NextSet -->|No| StrengthComplete
+end
+
+StrengthComplete --> CardioDecision
+
+subgraph Conditioning Phase
+CardioDecision{Include cardio today?}
+ChooseMachine[[Select cardio machine]]
+StartCardio[Begin interval session]
+MonitorHeart[/Monitor heart rate/]
+TargetZone{Within target zone?}
+AdjustIntensity[Increase or decrease speed]
+ContinueCardio[Maintain steady pace]
+CardioComplete([Cardio finished])
+
+CardioDecision -->|Yes| ChooseMachine
+ChooseMachine --> StartCardio
+StartCardio --> MonitorHeart
+MonitorHeart --> TargetZone
+TargetZone -->|No| AdjustIntensity
+AdjustIntensity --> ContinueCardio
+TargetZone -->|Yes| ContinueCardio
+ContinueCardio --> CardioComplete
+CardioDecision -->|No| CardioComplete
+end
+
+CardioComplete --> CoolDown
+
+subgraph Recovery Phase
+CoolDown([Start cool down])
+SlowWalk[Gradually lower heart rate]
+StaticStretch[Hold static stretches]
+BreathingExercise[Practice deep breathing]
+RecoveryCheck{Any pain or discomfort?}
+InjuryProtocol[[Initiate recovery protocol]]
+RecoveryComplete([Recovery done])
+
+CoolDown --> SlowWalk
+SlowWalk --> StaticStretch
+StaticStretch --> BreathingExercise
+BreathingExercise --> RecoveryCheck
+RecoveryCheck -->|Yes| InjuryProtocol
+InjuryProtocol --> RecoveryComplete
+RecoveryCheck -->|No| RecoveryComplete
+end
+
+RecoveryComplete --> SaveProgress
+SaveProgress[/Update workout log/]
+SaveProgress --> ProgressLog
+ProgressLog --> HydrationReminder
+HydrationReminder --> Shower
+Shower[Shower and change clothes]
+Shower --> ExitGym
+ExitGym --> End

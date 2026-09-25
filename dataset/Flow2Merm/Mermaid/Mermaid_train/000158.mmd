@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B["Take all numbers to be added"]
+    B --> C{"Does the number have a decimal point?"}
+    C -->|Yes| D["Proceed to next number"]
+    C -->|No| E["Add a decimal point and append zeros"]
+    E --> D
+    D --> F["Write numbers in column, aligning decimals"]
+    F --> G{"Do all numbers have same number of digits after decimal?"}
+    G -->|Yes| H["Proceed to addition"]
+    G -->|No| I["Add zeros for alignment"]
+    I --> H
+    H --> J["Add the numbers column by column"]
+    J --> K["Carry over any values as in normal addition"]
+    K --> L[/"Write down the sum with aligned decimal"/]
+    L --> M{"Is the sum to be represented as currency?"}
+    M -->|Yes| N["Ensure two digits after the decimal"]
+    M -->|No| O["Proceed without formatting"]
+    N --> O
+    O --> P[/"Present the final sum, formatted if necessary"/]
+    P --> Q(["End"])

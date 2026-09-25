@@ -1,0 +1,74 @@
+flowchart TD
+    Start([Start])
+    PlanReview[PlanReview]
+    SafetyCommittee[[SafetyCommittee]]
+    RiskAssessment[RiskAssessment]
+    ApprovePlan{ApprovePlan}
+    RevisePlan[RevisePlan]
+    NotifyStaff[/NotifyStaff/]
+    TrainingSession[TrainingSession]
+    AttendanceLog[(AttendanceLog)]
+    EquipmentCheck[EquipmentCheck]
+    EquipOK{EquipOK}
+    FixIssues[FixIssues]
+    EmergencyServicesNotify[/EmergencyServicesNotify/]
+    DrillSchedule[(DrillSchedule)]
+    AnnounceDrill[AnnounceDrill]
+    ConductDrill[[ConductDrill]]
+    AlarmTrigger[AlarmTrigger]
+    Evacuate[Evacuate]
+    AssemblyPoint[AssemblyPoint]
+    Headcount[Headcount]
+    MissingPersons{MissingPersons}
+    SearchRescue[SearchRescue]
+    MedicalAid[MedicalAid]
+    DrillComplete[DrillComplete]
+    CollectFeedback[CollectFeedback]
+    FeedbackForms[/FeedbackForms/]
+    IncidentReport[IncidentReport]
+    UpdateProcedures[UpdateProcedures]
+    ManagementReview[[ManagementReview]]
+    LessonsLearned[LessonsLearned]
+    ContinuousImprove[ContinuousImprove]
+    ArchiveRecords[ArchiveRecords]
+    Database[(Database)]
+    End([End])
+    BufferEmpty([BufferEmpty])
+
+    Start -- Initiate --> PlanReview
+    PlanReview -- Assign team --> SafetyCommittee
+    SafetyCommittee -- Assess hazards --> RiskAssessment
+    RiskAssessment -- Plan adequate? --> ApprovePlan
+    ApprovePlan -- Approved --> NotifyStaff
+    ApprovePlan -- Not approved --> RevisePlan
+    RevisePlan --> SafetyCommittee
+    NotifyStaff -- Notification sent --> TrainingSession
+    TrainingSession --> AttendanceLog
+    AttendanceLog -- Logged --> EquipmentCheck
+    EquipmentCheck --> EquipOK
+    EquipOK -- Yes --> EmergencyServicesNotify
+    EquipOK -- No --> FixIssues
+    FixIssues -- Resolved --> EquipmentCheck
+    EmergencyServicesNotify -- Authorities informed --> DrillSchedule
+    DrillSchedule -- Date confirmed --> AnnounceDrill
+    AnnounceDrill --> ConductDrill
+    ConductDrill -- Drill day --> AlarmTrigger
+    AlarmTrigger --> Evacuate
+    Evacuate --> AssemblyPoint
+    AssemblyPoint --> Headcount
+    Headcount --> MissingPersons
+    MissingPersons -- Yes --> SearchRescue
+    SearchRescue --> MedicalAid
+    MedicalAid --> DrillComplete
+    MissingPersons -- No --> DrillComplete
+    DrillComplete -- Drill finished --> CollectFeedback
+    CollectFeedback --> FeedbackForms
+    FeedbackForms --> IncidentReport
+    IncidentReport -- Findings logged --> UpdateProcedures
+    UpdateProcedures --> ManagementReview
+    ManagementReview -- Reviewed --> LessonsLearned
+    LessonsLearned -- Insights captured --> ContinuousImprove
+    ContinuousImprove --> ArchiveRecords
+    ArchiveRecords --> Database
+    Database -- Records stored --> End
+    End --> BufferEmpty

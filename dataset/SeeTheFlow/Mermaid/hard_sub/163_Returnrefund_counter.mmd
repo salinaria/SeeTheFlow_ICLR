@@ -1,0 +1,93 @@
+flowchart TD
+
+Start([Customer approaches return counter])
+End([Return case closed])
+Void([ ])
+InventoryDB[(Inventory System)]
+PaymentGateway[(Payment Gateway)]
+CRM[(Customer Database)]
+PolicyDB[(Return Policy Repository)]
+
+Start --> Greet
+Greet[Welcome customer and ask for receipt]
+Greet --> ReceiveItem
+
+ReceiveItem[/Receive item and receipt/]
+ReceiveItem --> LogRequest
+LogRequest[Create return ticket]
+LogRequest --> CRM
+CRM -->|Fetch profile| VerifyPurchase
+
+subgraph Intake_and_Verification [Intake and Verification]
+VerifyPurchase{Proof of purchase available?}
+VerifyPurchase -- Yes --> ValidateReceipt
+VerifyPurchase -- No --> OfferLookup
+OfferLookup[Search transaction by card or phone]
+OfferLookup --> CRM
+CRM --> ReceiptFound
+ReceiptFound{Transaction located?}
+ReceiptFound -- Yes --> ValidateReceipt
+ReceiptFound -- No --> DenyReturn
+ValidateReceipt[Check receipt authenticity]
+ValidateReceipt --> PolicyCheck
+PolicyCheck{Within return window?}
+PolicyCheck -- Yes --> InspectItem
+PolicyCheck -- No --> EscalateExpired
+DenyReturn[Politely decline return]
+EscalateExpired[[Manager approval required]]
+EscalateExpired --> ManagerDecision
+ManagerDecision{Approve exception?}
+ManagerDecision -- Yes --> InspectItem
+ManagerDecision -- No --> DenyReturn
+end
+
+subgraph Inspection_and_Eligibility [Inspection and Eligibility]
+InspectItem[Inspect physical condition]
+InspectItem --> ConditionOK
+ConditionOK{Item in resellable state?}
+ConditionOK -- Yes --> CheckAccessories
+ConditionOK -- No --> DamageAssessment
+CheckAccessories[Verify tags and accessories]
+CheckAccessories --> Eligible
+Eligible{Meets policy criteria?}
+Eligible -- Yes --> DetermineRefund
+Eligible -- No --> DenyReturn
+DamageAssessment[Assess damage severity]
+DamageAssessment --> RestockingFee
+RestockingFee{Apply restocking fee?}
+RestockingFee -- Yes --> DetermineRefund
+RestockingFee -- No --> DenyReturn
+end
+
+subgraph Refund_Processing [Refund Processing]
+DetermineRefund[Select refund method]
+DetermineRefund --> OriginalMethod
+OriginalMethod{Refund to original payment?}
+OriginalMethod -- Yes --> ProcessCard
+OriginalMethod -- No --> OfferStoreCredit
+ProcessCard[[Execute card refund]]
+ProcessCard --> PaymentGateway
+PaymentGateway -->|Approved| UpdateRecords
+PaymentGateway -->|Declined| HandleFailure
+OfferStoreCredit[Issue store credit]
+OfferStoreCredit --> UpdateRecords
+HandleFailure[Resolve payment error]
+HandleFailure --> EscalateFinance
+EscalateFinance[[Finance team intervention]]
+EscalateFinance --> UpdateRecords
+UpdateRecords[Update return ticket status]
+UpdateRecords --> InventoryUpdate
+InventoryUpdate[/Restock or mark as damaged/]
+InventoryUpdate --> InventoryDB
+InventoryDB --> NotifyCustomer
+NotifyCustomer[/Send confirmation to customer/]
+end
+
+DetermineRefund -->|Store credit chosen| OfferStoreCredit
+DenyReturn --> NotifyDenial
+NotifyDenial[/Explain reason for denial/]
+NotifyDenial --> End
+NotifyCustomer -->|Confirmation sent| End
+UpdateRecords --> CRM
+PolicyCheck -->|Policy reference| PolicyDB
+Void --> End

@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B["Begin the function definition for '_long_from_raw'"]
+    B --> C[/"Accept the input parameter 'thehash'"/]
+    C --> D["Initialize 'hashnum' to 0"]
+    D --> E{"Loop over each byte 'h' in 'thehash'?"}
+    E -->|"Yes"| F["Left shift 'hashnum' by 8 bits"]
+    F --> G["Convert the byte 'h' to its ordinal value"]
+    G --> H["Bitwise OR 'hashnum' with the ordinal value of 'h'"]
+    H --> E
+    E -->|"No"| I[/"Return the accumulated long integer 'hashnum'"/]
+    I --> J(["End"])

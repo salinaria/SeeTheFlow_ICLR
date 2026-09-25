@@ -1,0 +1,112 @@
+flowchart TD
+
+Start([Begin Night Routine])
+End([Sleep Cycle Complete])
+Transition1([ ])
+Transition2([ ])
+SleepLog[(Sleep Log Database)]
+
+Start --> Transition1
+Transition1 --> A1
+
+subgraph Preparation Phase
+A1[Enter bedroom and close the door]
+A2{Is the room temperature comfortable?}
+A3[Adjust thermostat settings]
+A4[Turn off main lights]
+A5[/Check time on clock/]
+A6{Is it bedtime?}
+A7[Finish remaining tasks]
+A8[Change into sleepwear]
+A9[Brush teeth and wash face]
+A10[[Evening Hygiene Routine]]
+A11[Set alarm for morning]
+A12[/Review next day schedule/]
+end
+
+subgraph Environment Optimization
+B1[Inspect bed condition]
+B2{Are sheets clean?}
+B3[Replace or straighten sheets]
+B4[Arrange pillows properly]
+B5[Dim bedside lamp]
+B6[Close curtains or blinds]
+B7{Is there noise disturbance?}
+B8[Activate white noise machine]
+B9[[Security Check Routine]]
+B10[Lock windows and doors]
+B11[/Check humidity level/]
+B12{Is humidity acceptable?}
+B13[Activate humidifier or dehumidifier]
+end
+
+subgraph Sleep Initiation
+C1[Lie down on the bed]
+C2[Adopt comfortable position]
+C3{Is mind calm?}
+C4[Practice deep breathing]
+C5[[Meditation Subroutine]]
+C6[Reduce screen exposure]
+C7{Feeling sleepy?}
+C8[Close eyes gently]
+C9[/Monitor heart rate/]
+C10{Any discomfort detected?}
+C11[Adjust blanket or posture]
+C12[Drift into light sleep]
+C13[Enter deep sleep stage]
+C14[REM cycle begins]
+C15[Body restoration process]
+end
+
+A1 --> A2
+A2 -- No --> A3
+A2 -- Yes --> A4
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 -- No --> A7
+A6 -- Yes --> A8
+A7 --> A8
+A8 --> A10
+A10 --> A9
+A9 --> A11
+A11 --> A12
+A12 --> B1
+
+B1 --> B2
+B2 -- No --> B3
+B2 -- Yes --> B4
+B3 --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B9
+B8 --> B9
+B9 --> B10
+B10 --> B11
+B11 --> B12
+B12 -- No --> B13
+B12 -- Yes --> C1
+B13 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C3 -- Yes --> C7
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C4
+C7 -- Yes --> C8
+C8 --> C9
+C9 --> C10
+C10 -- Yes --> C11
+C10 -- No --> C12
+C11 --> C2
+C12 --> C13
+C13 --> C14
+C14 --> C15
+C15 -->|Log metrics| SleepLog
+SleepLog --> Transition2
+Transition2 --> End

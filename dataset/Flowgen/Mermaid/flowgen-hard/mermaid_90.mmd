@@ -1,0 +1,101 @@
+graph BT
+    N0([start])
+    N1[(Ingredient Traceability)]
+    N2([Service Delivery])
+    N3{Recipe Development}
+    N4(Beverage Production)
+    N5{Nutrition Analysis}
+    N6(Sustainable Sourcing)
+    N7[[Restaurant Management]]
+    N8[(Distribution)]
+    N9[[Food Waste Management System]]
+    N10{Customer Order Taking}
+    N11[Ingredient Sourcing]
+    N12[/Food Preparation/]
+    N13[Allergen Management]
+    N14([end])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Delivery Service Coordination
+        nest0_0[(Restaurant Reservation System)]
+        nest0_1[(Food Packaging Design)]
+    end
+    subgraph Food Safety Inspection
+        nest1_0(Storage Solutions)
+        nest1_1[[Menu Planning]]
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 --> N5
+    N5 --> |no| N6
+    N6 -.-> N7
+    N7 --> |no| N8
+    N8 -.-> N9
+    N9 -.-> N10
+    N10 -.-> N11
+    N11 -.-> N12
+    N12 --> N13
+    N13 --> N14
+    nest0_0 -.-> nest0_1
+    N8 --> nest0_0
+    nest0_1 -.-> N12
+    nest1_0 -.-> nest1_1
+    N3 -.-> nest1_0
+    nest1_1 --> N1
+    N11 -.-> S0
+    S0 -.-> N13
+    S0 -.-> |no| N14
+    N1 --> S1
+    S1 --> N13
+    S1 --> |no| N7
+    N8 --> M0
+    N5 -.-> M0
+    N3 --> M0
+    M0 --> N13
+    N6 -.-> |no| M1
+    N3 -.-> M1
+    N0 --> |no| M1
+    M1 -.-> N8
+    style S0 fill:#E8EAF6,stroke:#5C6BC0
+    style S1 fill:#FDFCEB,stroke:#EAEFA5
+    style M0 fill:#EDE7F6,stroke:#7E57C2
+    style M1 fill:#FDFCEB,stroke:#EAEFA5
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#7E57C2,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#EAEFA5,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#EAEFA5,stroke-width:2px,fill:none;

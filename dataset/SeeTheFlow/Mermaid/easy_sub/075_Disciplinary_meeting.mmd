@@ -1,0 +1,65 @@
+flowchart TD
+
+START([Disciplinary issue reported])
+TRIGGER[/Complaint received from employee or manager/]
+DB[(Employee Records Database)]
+EXTEND([Case Closed])
+VOID([ ])
+
+START --> TRIGGER
+TRIGGER --> DB
+DB -- Retrieve employee file --> VOID
+
+subgraph Case_Review_Phase ["Preliminary Review Phase"]
+    A1[Review allegation details and supporting evidence]
+    A2{Is there sufficient evidence?}
+    A3[Close case due to insufficient evidence]
+    A4[Appoint investigating officer]
+    A5[/Notify employee of investigation/]
+end
+
+VOID --> A1
+A1 --> A2
+A2 -- No --> A3
+A2 -- Yes --> A4
+A4 --> A5
+
+subgraph Investigation_Phase ["Investigation and Hearing Preparation"]
+    B1[Collect witness statements and documents]
+    B2[[Conduct formal investigation procedure]] 
+    B3[/Prepare investigation report/]
+    B4{Is disciplinary meeting required?}
+    B5[Issue written warning]
+end
+
+A5 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+
+subgraph Disciplinary_Meeting ["Disciplinary Meeting and Decision"]
+    C1[Schedule disciplinary meeting]
+    C2[/Send formal meeting invitation/]
+    C3[Hold disciplinary meeting with employee]
+    C4{Did misconduct occur?}
+    C5[Determine appropriate sanction]
+    C6[/Communicate decision in writing/]
+    C7{Appeal submitted?}
+    C8[[Conduct appeal review]]
+end
+
+B4 -- Yes --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> EXTEND
+C4 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Yes --> C8
+C7 -- No --> EXTEND
+C8 -- Final decision --> EXTEND
+
+A3 --> EXTEND
+B5 --> EXTEND

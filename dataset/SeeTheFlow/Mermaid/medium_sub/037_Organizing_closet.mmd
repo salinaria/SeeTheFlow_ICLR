@@ -1,0 +1,81 @@
+flowchart TD
+
+Start([Start Closet Organization])
+Trigger[/Motivation to declutter/]
+InventoryDB[(Clothing Inventory Log)]
+End([Organized Closet Achieved])
+Exit([ ])
+ReviewCycle[[Quarterly Review Routine]]
+
+Start --> Trigger
+Trigger -- Begin process --> A1
+End --> ReviewCycle
+ReviewCycle -- Schedule next session --> Exit
+
+subgraph Preparation Phase
+A1[Assess current closet condition]
+A2[/Take everything out of closet/]
+A3[Create sorting zones]
+A4{Is closet fully emptied?}
+A5[Remove remaining items]
+A6[Clean shelves and rods thoroughly]
+A7[/Gather storage supplies/]
+A8[[Plan layout structure]]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A4
+A4 -- Yes --> A6
+A6 --> A7
+A7 --> A8
+end
+
+subgraph Sorting and Decision Phase
+B1[Sort items by category]
+B2{Does item fit well?}
+B3{Is item damaged?}
+B4{Used in last year?}
+B5[Create keep pile]
+B6[Create donate pile]
+B7[Create discard pile]
+B8[/Record kept items/]
+B9[(Donation Bag Storage)]
+
+A8 --> B1
+B1 --> B2
+B2 -- Yes --> B4
+B2 -- No --> B6
+B4 -- Yes --> B5
+B4 -- No --> B6
+B3 -- Yes --> B7
+B3 -- No --> B5
+B5 --> B8
+B6 --> B9
+B7 --> B9
+end
+
+subgraph Reorganization Phase
+C1[Group clothes by type]
+C2[Arrange by color]
+C3{Need additional storage?}
+C4[/Install bins or dividers/]
+C5[Place frequently used items at eye level]
+C6[Store seasonal items on upper shelves]
+C7[[Label sections clearly]]
+C8[Return items neatly to closet]
+
+B8 --> InventoryDB
+InventoryDB --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+end
+
+C8 -- Closet organized --> End

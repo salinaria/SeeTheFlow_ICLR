@@ -1,0 +1,74 @@
+flowchart TD
+    A([Vaccination Clinic Opens])
+    B([ ])
+    C[/Patient arrives at reception/]
+    D[Verify appointment in system]
+    E{Appointment scheduled?}
+    F[Register walk-in patient]
+    G[/Collect identification and insurance/]
+    H[Create patient record]
+    I[(Patient Database)]
+    J[Retrieve medical history]
+    K{Eligibility confirmed?}
+    L[Consult clinician for review]
+    M[[Medical Assessment]]
+    N{Contraindications present?}
+    O[Provide medical advice and defer vaccination]
+    P[Obtain informed consent]
+    Q[/Signed consent form/]
+    R[(Consent Records)]
+    S[Prepare vaccine dose]
+    T[(Vaccine Inventory)]
+    U{Vaccine available?}
+    V[Update inventory stock]
+    W[[Administer Vaccine]]
+    X[Record vaccination details]
+    Y[(Immunization Registry)]
+    Z[Monitor patient for adverse reaction]
+    AA{Adverse reaction observed?}
+    AB[Initiate emergency response protocol]
+    AC[[Emergency Care Procedure]]
+    AD[Provide aftercare instructions]
+    AE[/Issue vaccination certificate/]
+    AF[(Reporting Database)]
+    AG[Submit regulatory report]
+    AH([Clinic Visit Completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> G
+    E -- No --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- No --> L
+    K -- Yes --> P
+    L --> M
+    M --> N
+    N -- Yes --> O
+    N -- No --> P
+    O --> AH
+    P --> Q
+    Q --> R
+    R --> S
+    S --> U
+    U -- No --> AH
+    U -- Yes --> V
+    V --> T
+    T --> W
+    W --> X
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA -- Yes --> AB
+    AA -- No --> AD
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE --> AG
+    AG --> AF
+    AF --> AH

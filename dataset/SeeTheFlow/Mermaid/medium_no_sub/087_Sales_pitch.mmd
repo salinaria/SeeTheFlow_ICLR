@@ -1,0 +1,71 @@
+flowchart TD
+    A([Start Sales Pitch]) 
+    B[Research the target company and stakeholders thoroughly]
+    C[/Gather prospect data/]
+    D[(CRM Database)]
+    E[Define value proposition]
+    F{Is target qualified?}
+    G[Disqualify and archive lead]
+    H[(Lead Archive)]
+    I[Schedule discovery meeting]
+    J[/Send meeting invitation/]
+    K{Meeting confirmed?}
+    L[Follow up for confirmation]
+    M([ ])
+    N[Conduct discovery conversation]
+    O[/Capture client pain points/]
+    P[(Opportunity Records)]
+    Q{Is there a clear need?}
+    R[Refine qualification notes]
+    S[Prepare tailored solution proposal]
+    T[[Build ROI Analysis]]
+    U[/Draft pricing options/]
+    V[Present sales pitch]
+    W{Client interested?}
+    X[Handle objections professionally]
+    Y{Objections resolved?}
+    Z[Request commitment]
+    AA{Deal closed?}
+    AB[(Closed Deals Database)]
+    AC[Initiate onboarding process]
+    AD([End Process])
+    AE[Schedule follow-up sequence]
+    AF[[Review Loss Reasons]]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    G --> H
+    H --> AD
+    F -- Yes --> I
+    I --> J
+    J --> K
+    K -- No --> L
+    L --> M
+    M --> I
+    K -- Yes --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- No --> R
+    R --> AE
+    AE --> AD
+    Q -- Yes --> S
+    S --> T
+    T --> U
+    U --> V
+    V --> W
+    W -- No --> AE
+    W -- Yes --> X
+    X --> Y
+    Y -- No --> AE
+    Y -- Yes --> Z
+    Z --> AA
+    AA -- Yes --> AB
+    AB --> AC
+    AC --> AD
+    AA -- No --> AF
+    AF --> AE

@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+NoticeDB[(NoticeDB)]
+Exit([Exit])
+
+Start --> NoticeDB
+NoticeDB -->|e| PrepNotice
+
+subgraph Pre-Hearing Preparation
+    PrepNotice[PrepNotice]
+    LegalReview[[LegalReview]]
+    PublishNotice[/PublishNotice/]
+    CollectRSVP[/CollectRSVP/]
+    AgendaFinalize[AgendaFinalize]
+    QuorumCheck{QuorumCheck}
+end
+
+PrepNotice --> LegalReview
+LegalReview -->|e| PublishNotice
+LegalReview -->|e| PrepNotice
+PublishNotice --> NoticeDB
+PublishNotice --> CollectRSVP
+CollectRSVP --> AgendaFinalize
+AgendaFinalize --> QuorumCheck
+QuorumCheck -->|e| OpenSession
+QuorumCheck -->|e| Reschedule
+
+Reschedule[Reschedule]
+Reschedule --> PublishNotice
+
+subgraph Hearing Session
+    OpenSession[OpenSession]
+    OpeningStatement[OpeningStatement]
+    SpeakerQueue[SpeakerQueue]
+    TimeControl{TimeControl}
+    RecordTestimony[/RecordTestimony/]
+    EvidenceReview[[EvidenceReview]]
+end
+
+OpenSession --> OpeningStatement
+OpeningStatement --> SpeakerQueue
+SpeakerQueue --> TimeControl
+TimeControl -->|e| RecordTestimony
+TimeControl -->|e| SpeakerQueue
+RecordTestimony --> EvidenceReview
+
+subgraph Post-Hearing Actions
+    CloseComments[CloseComments]
+    Deliberation[Deliberation]
+    DecisionPoint{DecisionPoint}
+    RequestInfo[/RequestInfo/]
+    DraftDecision[DraftDecision]
+    ApproveDecision[[ApproveDecision]]
+    PublishOutcome[/PublishOutcome/]
+end
+
+EvidenceReview --> CloseComments
+CloseComments --> Deliberation
+Deliberation --> DecisionPoint
+DecisionPoint -->|e| RequestInfo
+RequestInfo --> Deliberation
+DecisionPoint -->|e| DraftDecision
+DraftDecision --> ApproveDecision
+ApproveDecision -->|e| PublishOutcome
+PublishOutcome --> Archive
+Archive --> End
+End --> Exit

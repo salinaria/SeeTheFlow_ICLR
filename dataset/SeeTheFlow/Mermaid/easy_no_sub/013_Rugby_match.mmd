@@ -1,0 +1,46 @@
+flowchart TD
+A([Stadium Gates Open]) 
+B([ ])
+C[/Ticket Verification/]
+D{Valid ticket?}
+E[Grant stadium access]
+F[Redirect to ticket resolution desk]
+G[(Ticketing Database)]
+H[Teams warm up on the field]
+I[[Pre-match Briefing]]
+J[Kickoff]
+K{Foul committed?}
+L[Award penalty or scrum]
+M[Play Advantage]
+N{Try scored?}
+O[Convert try attempt]
+P[/Update Scoreboard/]
+Q[(Match Statistics Database)]
+R[Half-time break activities]
+S{Second half completed?}
+T[Full-time whistle]
+U([Match Ends])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+C -- Record scan --> G
+E --> H
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> K
+O --> P
+P -- Update data --> Q
+P --> R
+R --> S
+S -- No --> J
+S -- Yes --> T
+T --> U

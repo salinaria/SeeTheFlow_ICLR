@@ -1,0 +1,72 @@
+{
+  "index": 40,
+  "context": "Birthday party",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Birthday Celebration Begins])\nB([ ])\nC[Define party vision and desired experience]\nD[Budget Planning]\nE[/Gather guest preferences and RSVPs/]\nF[(Guest List Database)]\nG{Is budget sufficient?}\nH[Adjust scope or secure additional funds]\nI[Confirm Venue]\nJ[[Book entertainment and catering services]]\nK{Indoor or outdoor setting?}\nL[Arrange backup plan for weather changes]\nM[Send Invitations]\nN[/Receive RSVPs and dietary needs/]\nO[(Supplies Inventory)]\nP[Purchase decorations, cake, and supplies]\nQ[Setup Venue]\nR[Host engages guests and coordinates activities]\nS{Any issues during event?}\nT[Resolve issues promptly and communicate updates]\nU([Birthday Celebration Concludes])\n\nA --> B\nB -- Initiate planning --> C\nC --> D\nD -- Collect data --> E\nE --> F\nF -- Review budget --> G\nG -- No --> H\nH --> D\nG -- Yes --> I\nI --> K\nK -- Outdoor --> L\nK -- Indoor --> J\nL --> J\nJ --> M\nM -- Invitations sent --> N\nN --> O\nO -- Stock check --> P\nP -- Supplies ready --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nT --> R\nS -- No --> U",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Birthday Celebration Idea])\nTrigger[/Birthday date approaching/]\nBudgetDB[(Party Budget Database)]\nEnd([Memorable Celebration Completed])\nVoid([ ])\n\nStart --> Trigger\nTrigger -->|Check funds| BudgetDB\nBudgetDB -->|Budget confirmed| PlanTheme\nBudgetDB -->|Insufficient funds| AdjustBudget\nAdjustBudget --> BudgetDB\n\nsubgraph Planning Phase\nPlanTheme[Select party theme and style]\nGuestList[Create guest list]\nSelectVenue[Choose venue location]\nBookVenue[[Reserve venue booking]]\nSetDate{Is preferred date available?}\nSendInvites[/Send invitations to guests/]\nTrackRSVP[(RSVP Tracking List)]\nAdjustBudget[Revise budget allocation]\nPlanTheme --> GuestList\nGuestList --> SelectVenue\nSelectVenue --> SetDate\nSetDate -- Yes --> BookVenue\nSetDate -- No --> SelectVenue\nBookVenue --> SendInvites\nSendInvites --> TrackRSVP\nend\n\nTrackRSVP -->|Monitor responses| ConfirmCount{Minimum guests confirmed?}\n\nsubgraph Preparation Phase\nOrderCake[Order birthday cake]\nArrangeCatering[[Coordinate catering service]]\nPlanGames[Plan entertainment activities]\nBuyDecor[Purchase decorations]\nSetupVenue[Decorate and set up venue]\nConfirmCount -- Yes --> OrderCake\nConfirmCount -- No --> SendInvites\nOrderCake --> ArrangeCatering\nArrangeCatering --> PlanGames\nPlanGames --> BuyDecor\nBuyDecor --> SetupVenue\nend\n\nSetupVenue --> Void\nVoid --> WelcomeGuests\n\nsubgraph Event Execution\nWelcomeGuests[Welcome guests warmly]\nRunActivities[Host games and activities]\nServeFood[Serve food and drinks]\nCakeMoment[Celebrate cake cutting moment]\nCaptureMemories[/Take photos and videos/]\nThankGuests[Thank guests for attending]\nWelcomeGuests --> RunActivities\nRunActivities --> ServeFood\nServeFood --> CakeMoment\nCakeMoment --> CaptureMemories\nCaptureMemories --> ThankGuests\nend\n\nThankGuests -->|Event concluded| End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Birthday Celebration Begins])\nB([ ])\nC[Define party vision and objectives]\nD[Set Budget]\nE{Budget approved?}\nF[Adjust cost estimates]\nG[(Guest Database)]\nH[Create guest list]\nI{Venue required?}\nJ[Research and compare venues]\nK[Book Venue]\nL[Plan at home setup]\nM[[Vendor Coordination]]\nN[Select catering service]\nO[Choose entertainment options]\nP{Theme selected?}\nQ[Design theme concept and colors]\nR[/Send invitations/]\nS[/Track RSVPs/]\nT{Minimum guests confirmed?}\nU[Revise guest outreach]\nV[Order decorations]\nW[Arrange seating layout]\nX[Confirm menu and cake design]\nY[[Entertainment Setup]]\nZ[Prepare contingency plan]\nAA{Weather suitable?}\nAB[Activate backup location]\nAC[Host birthday activities]\nAD[/Collect gifts and messages/]\nAE[Process payments]\nAF[(Expense Records)]\nAG[Send thank you notes]\nAH([Celebration Closed])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> D\nE -- Yes --> G\nG --> H\nH --> I\nI -- Yes --> J\nI -- No --> L\nJ --> K\nK --> M\nL --> M\nM --> N\nM --> O\nN --> P\nO --> P\nP -- No theme yet --> Q\nQ --> R\nP -- Theme confirmed --> R\nR --> S\nS --> T\nT -- Not enough --> U\nU --> R\nT -- Enough guests --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- Bad weather --> AB\nAA -- Good weather --> AC\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG --> AH",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Birthday Party Planning Begins])\nEnd([Celebration Completed])\nTransition([ ])\nGuestDB[(Guest List Database)]\nBudgetDB[(Budget Tracker)]\nFeedbackDB[(Feedback Records)]\n\nStart --> ThemeDecision\nThemeDecision{Choose a party theme?}\nThemeDecision -- Yes --> DefineTheme\nThemeDecision -- No --> DefaultTheme\nDefineTheme[Define party theme and style]\nDefaultTheme[Use classic birthday theme]\nDefineTheme --> Transition\nDefaultTheme --> Transition\nTransition --> SetDate\n\nsubgraph Planning Phase\nSetDate[Select date and time]\nCreateBudget[Estimate total budget]\nUpdateBudget[/Record initial budget allocation/]\nSelectVenue{Is venue required?}\nBookVenue[Reserve venue location]\nHomeSetup[Prepare home for party]\nHireVendors[[Coordinate vendors and services]]\nSendInvites[Send invitations to guests]\nTrackRSVP[/Collect RSVP responses/]\nConfirmGuests[Finalize guest count]\nend\n\nTransition --> SetDate\nSetDate --> CreateBudget\nCreateBudget --> UpdateBudget\nUpdateBudget --> BudgetDB\nCreateBudget --> SelectVenue\nSelectVenue -- External venue --> BookVenue\nSelectVenue -- Home party --> HomeSetup\nBookVenue --> HireVendors\nHomeSetup --> HireVendors\nHireVendors --> SendInvites\nSendInvites --> TrackRSVP\nTrackRSVP --> GuestDB\nTrackRSVP --> ConfirmGuests\n\nsubgraph Preparation Phase\nPlanActivities[Design games and entertainment]\nOrderCake[Order birthday cake]\nArrangeCatering[Arrange food and beverages]\nBuyDecorations[Purchase decorations and supplies]\nSetupDecor[Decorate venue space]\nConfirmLogistics[[Confirm vendors and delivery times]]\nPreparePlaylist[Create music playlist]\nend\n\nConfirmGuests --> PlanActivities\nConfirmGuests --> OrderCake\nConfirmGuests --> ArrangeCatering\nPlanActivities --> BuyDecorations\nBuyDecorations --> SetupDecor\nOrderCake --> ConfirmLogistics\nArrangeCatering --> ConfirmLogistics\nHireVendors --> ConfirmLogistics\nConfirmLogistics --> PreparePlaylist\n\nsubgraph Event Day Phase\nGuestArrival([ ])\nWelcomeGuests[Welcome and greet guests]\nRunGames[Host games and activities]\nServeFood[Serve food and drinks]\nCakeCeremony[Conduct cake cutting ceremony]\nOpenGifts[Open birthday gifts]\nCaptureMoments[/Take photos and videos/]\nend\n\nPreparePlaylist --> GuestArrival\nGuestArrival --> WelcomeGuests\nWelcomeGuests --> RunGames\nRunGames --> ServeFood\nServeFood --> CakeCeremony\nCakeCeremony --> OpenGifts\nOpenGifts --> CaptureMoments\n\nCaptureMoments --> Cleanup\nCleanup[Clean and restore venue]\nCleanup --> CollectFeedback\nCollectFeedback[/Gather guest feedback/]\nCollectFeedback --> FeedbackDB\nCollectFeedback -- Completed --> End\nCleanup -- Issues found --> BudgetReview\nBudgetReview[[Review final expenses]]\nBudgetReview --> BudgetDB\nBudgetReview --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Birthday Party Planning Starts])\n    B([ ])\n    C[Define overall budget and funding sources]\n    D[/Draft preliminary guest list/]\n    E{Is venue required?}\n    F[Research available venues]\n    G[Book selected venue]\n    H[Confirm home location setup]\n    I[/Send invitations to guests/]\n    J[(RSVP Tracking Database)]\n    K{Have all RSVPs been received?}\n    L[Follow up with pending guests]\n    M[Finalize headcount]\n    N{Select party theme?}\n    O[Choose theme and color palette]\n    P[Order themed decorations]\n    Q{Hire professional caterer?}\n    R[[Engage catering service]]\n    S[Plan homemade menu]\n    T{Dietary restrictions identified?}\n    U[Adjust menu for dietary needs]\n    V{Provide entertainment?}\n    W[[Book entertainer or performer]]\n    X[Plan interactive games]\n    Y[Purchase party supplies]\n    Z[/Order birthday cake/]\n    AA{Custom cake design approved?}\n    AB[Confirm cake details with bakery]\n    AC[Create event schedule timeline]\n    AD{Is outdoor weather acceptable?}\n    AE[Activate backup indoor plan]\n    AF[Prepare venue layout]\n    AG[Decorate party space]\n    AH{Have vendors arrived?}\n    AI[Resolve vendor coordination issues]\n    AJ([ ])\n    AK[Welcome guests and manage check-in]\n    AL[Run games and entertainment]\n    AM[Serve food and beverages]\n    AN[Conduct cake cutting ceremony]\n    AO[/Open gifts and record presents/]\n    AP[Clean up venue and return rentals]\n    AQ([Birthday Party Completed])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- Yes --> F\n    E -- No --> H\n    F --> G\n    G --> I\n    H --> I\n    I --> J\n    J --> K\n    K -- No --> L\n    L --> J\n    K -- Yes --> M\n    M --> N\n    N -- Theme selected --> O\n    O --> P\n    P --> Q\n    Q -- Yes --> R\n    Q -- No --> S\n    R --> T\n    S --> T\n    T -- Yes --> U\n    T -- No --> V\n    U --> V\n    V -- Hire entertainer --> W\n    V -- Plan internally --> X\n    W --> Y\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- Approved --> AB\n    AA -- Changes required --> Z\n    AB --> AC\n    AC --> AD\n    AD -- No --> AE\n    AD -- Yes --> AF\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH -- No --> AI\n    AI --> AH\n    AH -- Yes --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AP\n    AP --> AQ",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Birthday Party Planning Begins])\nEnd([Celebration Closed Successfully])\nTransition1([ ])\nArchiveDB[(Event Archive Database)]\nGuestDB[(Guest List Database)]\nBudgetDB[(Budget Tracker Database)]\n\nStart --> Transition1\nTransition1 --> Vision\n\nVision[Define the purpose and theme of the celebration]\nVision --> BudgetCheck{Is there a predefined budget?}\n\nBudgetCheck -- Yes --> LoadBudget[/Retrieve allocated funds/]\nBudgetCheck -- No --> SetBudget[Establish total spending limit]\n\nLoadBudget --> BudgetDB\nSetBudget --> BudgetDB\nBudgetDB --> GuestEstimate[Estimate expected guest count]\n\nGuestEstimate --> GuestDB\nGuestDB --> VenueDecision{Is venue required?}\n\nsubgraph Planning Phase\nThemeSelect[Choose party theme and style]\nDateSelect[Select suitable date and time]\nVenueSearch[Research available venues]\nVenueBook[[Confirm and reserve venue]]\nHomePrep[Prepare home for hosting]\nVendorList[Create vendor shortlist]\nSendSaveDate[/Send save-the-date notifications/]\nTrackRSVP[/Collect RSVP responses/]\nRSVPReview{Are most guests attending?}\nAdjustPlan[Adjust arrangements based on responses]\nend\n\nVenueDecision -- External venue --> VenueSearch\nVenueDecision -- Home party --> HomePrep\n\nVenueSearch --> VenueBook\nVenueBook --> ThemeSelect\nHomePrep --> ThemeSelect\n\nThemeSelect --> DateSelect\nDateSelect --> SendSaveDate\nSendSaveDate --> TrackRSVP\nTrackRSVP --> GuestDB\nTrackRSVP --> RSVPReview\nRSVPReview -- Low attendance --> AdjustPlan\nRSVPReview -- Good attendance --> VendorList\nAdjustPlan --> VendorList\n\nsubgraph Preparation Phase\nCateringChoice[Select catering service or menu]\nCakeOrder[[Order custom birthday cake]]\nDecorPlan[Design decoration layout]\nBuyDecor[/Purchase decorations and supplies/]\nEntertainmentBook[[Book entertainer or activities]]\nMusicSetup[Prepare music playlist and equipment]\nGiftRegistry[/Share gift preferences/]\nLogisticsPlan[Plan seating and activity flow]\nConfirmVendors{All vendors confirmed?}\nFollowUp[Follow up with pending vendors]\nend\n\nVendorList --> CateringChoice\nCateringChoice --> CakeOrder\nCakeOrder --> DecorPlan\nDecorPlan --> BuyDecor\nBuyDecor --> EntertainmentBook\nEntertainmentBook --> MusicSetup\nMusicSetup --> LogisticsPlan\nLogisticsPlan --> ConfirmVendors\nConfirmVendors -- No --> FollowUp\nFollowUp --> ConfirmVendors\nConfirmVendors -- Yes --> GiftRegistry\n\nsubgraph Event Day Execution\nSetupVenue[Set up decorations and seating]\nVendorArrival[/Vendors arrive and set up/]\nGuestArrival[/Welcome guests at entrance/]\nHostActivities[Coordinate games and activities]\nServeFood[Serve meals and refreshments]\nCakeMoment[Lead birthday cake ceremony]\nCaptureMemories[/Take photos and videos/]\nIssueCheck{Any issues during event?}\nResolveIssue[Resolve issues promptly]\nClosingSpeech[Thank guests for attending]\nCleanup[Clean venue and pack materials]\nend\n\nGiftRegistry --> SetupVenue\nSetupVenue --> VendorArrival\nVendorArrival --> GuestArrival\nGuestArrival --> HostActivities\nHostActivities --> ServeFood\nServeFood --> CakeMoment\nCakeMoment --> CaptureMemories\nCaptureMemories --> IssueCheck\nIssueCheck -- Yes --> ResolveIssue\nResolveIssue --> HostActivities\nIssueCheck -- No --> ClosingSpeech\nClosingSpeech --> Cleanup\nCleanup --> ArchiveDB\nArchiveDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 48,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

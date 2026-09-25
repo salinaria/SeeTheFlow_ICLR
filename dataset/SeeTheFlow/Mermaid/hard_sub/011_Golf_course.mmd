@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition1([ ])
+CourseDB[(Course Management Database)]
+
+Start --> MarketResearch
+MarketResearch[/Conduct market research and demand analysis/]
+MarketResearch --> FeasibilityDecision
+FeasibilityDecision{Is the project financially viable?}
+FeasibilityDecision -- No --> End
+FeasibilityDecision -- Yes --> Investors
+Investors[Engage investors and stakeholders]
+Investors --> FundingDecision
+FundingDecision{Secure funding commitments?}
+FundingDecision -- No --> End
+FundingDecision -- Yes --> LandSearch
+LandSearch[Identify and evaluate potential land]
+LandSearch --> LandDecision
+LandDecision{Suitable land acquired?}
+LandDecision -- No --> LandSearch
+LandDecision -- Yes --> Transition1
+Transition1 --> MasterPlanning
+
+subgraph Planning_and_Development [Planning and Development]
+MasterPlanning[Develop comprehensive master plan]
+EnvironmentalStudy[/Perform environmental impact assessment/]
+ZoningApproval[Obtain zoning and regulatory approvals]
+ArchitectSelection[Select golf course architect]
+DetailedDesign[Create detailed course layout and routing]
+ClubhouseDesign[Design clubhouse and facilities]
+BudgetPlan[[Prepare detailed budget and timeline]]
+VendorSelection[Select contractors and suppliers]
+PlanningGate{All approvals secured?}
+
+MasterPlanning --> EnvironmentalStudy
+EnvironmentalStudy --> ZoningApproval
+ZoningApproval --> ArchitectSelection
+ArchitectSelection --> DetailedDesign
+DetailedDesign --> ClubhouseDesign
+ClubhouseDesign --> BudgetPlan
+BudgetPlan --> VendorSelection
+VendorSelection --> PlanningGate
+PlanningGate -- No --> MasterPlanning
+end
+
+PlanningGate -- Yes --> SitePreparation
+
+subgraph Course_Construction [Course Construction]
+SitePreparation[Clear land and shape terrain]
+IrrigationInstall[Install irrigation and drainage systems]
+GreensConstruction[Construct greens and tees]
+FairwayShaping[Shape fairways and bunkers]
+GrassSelection[Select appropriate turfgrass]
+Seeding[Seed and grow turf]
+ClubhouseBuild[Construct clubhouse building]
+CartPaths[Build cart paths and signage]
+Inspection{Pass quality and safety inspections?}
+
+SitePreparation --> IrrigationInstall
+IrrigationInstall --> GreensConstruction
+GreensConstruction --> FairwayShaping
+FairwayShaping --> GrassSelection
+GrassSelection --> Seeding
+Seeding --> ClubhouseBuild
+ClubhouseBuild --> CartPaths
+CartPaths --> Inspection
+Inspection -- No --> SitePreparation
+end
+
+Inspection -- Yes --> PreOpening
+
+subgraph Golf_Operations_and_Guest_Services [Golf Operations and Guest Services]
+PreOpening[Plan soft opening and trial rounds]
+StaffHiring[Recruit and train staff]
+MembershipSales[/Launch membership and marketing campaigns/]
+TeeTimeSystem[[Configure tee time booking system]]
+ProShopSetup[Stock and organize pro shop]
+FoodBeverageSetup[Set up restaurant and bar operations]
+OpeningDay([ ])
+DailyOperations[Manage daily tee sheet and player flow]
+CustomerService[Deliver high quality guest experience]
+RevenueTracking[/Record sales and green fee transactions/]
+OperationsReview{Performance targets achieved?}
+
+PreOpening --> StaffHiring
+StaffHiring --> MembershipSales
+MembershipSales --> TeeTimeSystem
+TeeTimeSystem --> ProShopSetup
+ProShopSetup --> FoodBeverageSetup
+FoodBeverageSetup --> OpeningDay
+OpeningDay --> DailyOperations
+DailyOperations --> CustomerService
+CustomerService --> RevenueTracking
+RevenueTracking --> OperationsReview
+OperationsReview -- No --> DailyOperations
+end
+
+OperationsReview -- Yes --> MaintenanceProgram
+
+subgraph Maintenance_and_Continuous_Improvement [Maintenance and Continuous Improvement]
+MaintenanceProgram[Execute routine turf maintenance]
+IrrigationMonitoring[/Monitor water usage and system efficiency/]
+EquipmentManagement[Maintain machinery and tools]
+SafetyChecks[Conduct regular safety inspections]
+MemberFeedback[/Collect member and visitor feedback/]
+ImprovementPlan[[Implement course and service enhancements]]
+SeasonalPrep[Prepare course for seasonal changes]
+AuditReview{Annual audit and strategy review complete?}
+
+MaintenanceProgram --> IrrigationMonitoring
+IrrigationMonitoring --> EquipmentManagement
+EquipmentManagement --> SafetyChecks
+SafetyChecks --> MemberFeedback
+MemberFeedback --> ImprovementPlan
+ImprovementPlan --> SeasonalPrep
+SeasonalPrep --> AuditReview
+AuditReview -- No --> MaintenanceProgram
+end
+
+AuditReview -- Yes --> CourseDB
+DailyOperations --> CourseDB
+RevenueTracking --> CourseDB
+CourseDB --> End

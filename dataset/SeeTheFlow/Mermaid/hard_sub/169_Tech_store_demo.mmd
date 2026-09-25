@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Customer Enters Store])
+End([Demo Completed])
+EmptyEnd([ ])
+
+CustomerDB[(Customer Data)]
+InventoryDB[(Inventory System)]
+FeedbackDB[(Feedback Records)]
+
+Start --> EntranceScan
+EntranceScan[/Capture entry via smart sensor/]
+EntranceScan -- Data logged --> CustomerDB
+EntranceScan --> WelcomeDesk
+
+WelcomeDesk[Associate greets the customer warmly]
+WelcomeDesk --> NeedsCheck
+
+NeedsCheck{Is the customer interested in a demo?}
+NeedsCheck -- Yes --> DemoRegistration
+NeedsCheck -- No --> CasualBrowse
+NeedsCheck -- Unsure --> OfferAssistance
+
+CasualBrowse[Customer explores products independently]
+CasualBrowse --> FloorSupport
+
+OfferAssistance[Provide quick overview of featured products]
+OfferAssistance --> DemoRegistration
+
+FloorSupport[[On-floor assistance subroutine]]
+FloorSupport --> NeedsCheck
+
+subgraph Demo Preparation Phase
+DemoRegistration[/Collect customer preferences/]
+DemoRegistration --> CRMUpdate
+CRMUpdate[Update CRM profile with interests]
+CRMUpdate -- Sync --> CustomerDB
+CRMUpdate --> ProductMatch
+
+ProductMatch[Match suitable demo device]
+ProductMatch --> InventoryCheck
+
+InventoryCheck{Device available in stock?}
+InventoryCheck -- Yes --> ReserveUnit
+InventoryCheck -- No --> BackorderOption
+
+ReserveUnit[Reserve selected demo unit]
+ReserveUnit -- Update stock --> InventoryDB
+ReserveUnit --> PrepStation
+
+BackorderOption[Offer alternative model or schedule later demo]
+BackorderOption --> ScheduleLater
+
+ScheduleLater[/Book future demo appointment/]
+ScheduleLater --> ConfirmationNotice
+end
+
+subgraph Live Demo Execution
+PrepStation[Prepare demo station and sanitize device]
+PrepStation --> DeviceSetup
+
+DeviceSetup[[Technical setup procedure]]
+DeviceSetup --> ConnectivityTest
+
+ConnectivityTest{All systems functioning?}
+ConnectivityTest -- Pass --> StartDemo
+ConnectivityTest -- Fail --> Troubleshoot
+
+Troubleshoot[Resolve connectivity or configuration issues]
+Troubleshoot -- Retry --> ConnectivityTest
+
+StartDemo[Begin interactive product demonstration]
+StartDemo --> FeatureShowcase
+
+FeatureShowcase[Highlight key features and benefits]
+FeatureShowcase --> CustomerInteraction
+
+CustomerInteraction[/Allow hands-on experience/]
+CustomerInteraction --> QuestionPrompt
+
+QuestionPrompt{Customer has questions?}
+QuestionPrompt -- Yes --> ProvideAnswers
+QuestionPrompt -- No --> ValueSummary
+
+ProvideAnswers[Deliver clear and concise explanations]
+ProvideAnswers --> ValueSummary
+
+ValueSummary[Summarize value proposition]
+ValueSummary --> PurchaseInterest
+end
+
+subgraph Post-Demo Engagement
+PurchaseInterest{Is the customer ready to purchase?}
+PurchaseInterest -- Yes --> CheckoutProcess
+PurchaseInterest -- No --> FollowUpOffer
+
+CheckoutProcess[[Sales transaction process]]
+CheckoutProcess --> PaymentGateway
+
+PaymentGateway[/Process payment securely/]
+PaymentGateway -- Record sale --> InventoryDB
+PaymentGateway --> ReceiptIssue
+
+ReceiptIssue[Issue digital or printed receipt]
+ReceiptIssue --> ThankCustomer
+
+FollowUpOffer[Provide promotional offer and next steps]
+FollowUpOffer --> CaptureFeedback
+
+CaptureFeedback[/Collect customer feedback/]
+CaptureFeedback -- Store --> FeedbackDB
+CaptureFeedback --> ThankCustomer
+
+ThankCustomer[Express appreciation and invite return visit]
+ThankCustomer --> End
+end
+
+ConfirmationNotice[Send confirmation email or SMS]
+ConfirmationNotice --> End
+
+End --> EmptyEnd

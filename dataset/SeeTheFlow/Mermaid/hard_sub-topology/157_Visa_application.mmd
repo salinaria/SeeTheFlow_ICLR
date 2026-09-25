@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Start])
+End([End])
+RejectEnd([RejectEnd])
+Withdrawn([Withdrawn])
+VisaDB[(VisaDB)]
+PaymentGateway[(PaymentGateway)]
+NotificationSystem[[NotificationSystem]]
+
+Start --> ApplicantIntent{ApplicantIntent}
+
+ApplicantIntent -- Tourism --> SelectTourist[SelectTourist]
+ApplicantIntent -- Business --> SelectBusiness[SelectBusiness]
+ApplicantIntent -- Study --> SelectStudy[SelectStudy]
+ApplicantIntent -- Other --> SelectOther[SelectOther]
+
+SelectTourist --> CreateAccount
+SelectBusiness --> CreateAccount
+SelectStudy --> CreateAccount
+SelectOther --> CreateAccount
+
+subgraph Phase 1 - Account and Application Setup
+CreateAccount[CreateAccount]
+VerifyEmail[/VerifyEmail/]
+LoginPortal[LoginPortal]
+StartForm[StartForm]
+FillPersonal[FillPersonal]
+FillTravel[FillTravel]
+UploadDocs[/UploadDocs/]
+SaveDraft[SaveDraft]
+ReviewForm[ReviewForm]
+SubmitForm[SubmitForm]
+IncompleteCheck{IncompleteCheck}
+ReturnToEdit[ReturnToEdit]
+EndSub1([EndSub1])
+end
+
+CreateAccount --> VerifyEmail -- Verified --> LoginPortal
+LoginPortal --> StartForm
+StartForm --> FillPersonal
+FillPersonal --> FillTravel
+FillTravel --> UploadDocs
+UploadDocs --> SaveDraft
+SaveDraft --> ReviewForm
+ReviewForm --> SubmitForm
+SubmitForm --> IncompleteCheck
+IncompleteCheck -- No --> ReturnToEdit
+ReturnToEdit --> FillPersonal
+IncompleteCheck -- Yes --> VisaDB
+EndSub1 --> VisaDB
+
+subgraph Phase 2 - Payment and Biometrics
+FeeCalculation[FeeCalculation]
+DisplayFee[/DisplayFee/]
+MakePayment[MakePayment]
+PaymentStatus{PaymentStatus}
+RetryPayment[RetryPayment]
+ScheduleBiometrics[ScheduleBiometrics]
+AttendBiometrics[AttendBiometrics]
+CaptureBiometrics[/CaptureBiometrics/]
+BiometricCheck{BiometricCheck}
+Reschedule[Reschedule]
+EndSub2([EndSub2])
+end
+
+VisaDB --> FeeCalculation
+FeeCalculation --> DisplayFee
+DisplayFee --> MakePayment
+MakePayment --> PaymentGateway
+PaymentGateway -- Response --> PaymentStatus
+PaymentStatus -- No --> RetryPayment
+RetryPayment --> MakePayment
+PaymentStatus -- Yes --> ScheduleBiometrics
+ScheduleBiometrics --> AttendBiometrics
+AttendBiometrics --> CaptureBiometrics
+CaptureBiometrics --> BiometricCheck
+BiometricCheck -- No --> Reschedule
+Reschedule --> ScheduleBiometrics
+BiometricCheck -- Yes --> VisaDB
+EndSub2 --> VisaDB
+
+subgraph Phase 3 - Review and Decision
+AssignOfficer[AssignOfficer]
+PreliminaryReview[PreliminaryReview]
+BackgroundCheck[[BackgroundCheck]]
+SecurityDB[(SecurityDB)]
+EligibilityCheck{EligibilityCheck}
+RequestMoreInfo[RequestMoreInfo]
+ReceiveInfo[/ReceiveInfo/]
+FinalAssessment[FinalAssessment]
+DecisionNode{DecisionNode}
+GenerateVisa[GenerateVisa]
+RecordRefusal[RecordRefusal]
+ArchiveCase[ArchiveCase]
+EndSub3([EndSub3])
+end
+
+VisaDB --> AssignOfficer
+AssignOfficer --> PreliminaryReview
+PreliminaryReview --> BackgroundCheck
+BackgroundCheck --> SecurityDB
+SecurityDB -- Report --> EligibilityCheck
+EligibilityCheck -- No --> RequestMoreInfo
+RequestMoreInfo --> NotificationSystem
+NotificationSystem -- Applicant responds --> ReceiveInfo
+ReceiveInfo --> PreliminaryReview
+EligibilityCheck -- Yes --> FinalAssessment
+FinalAssessment --> DecisionNode
+DecisionNode -- Approved --> GenerateVisa
+DecisionNode -- Refused --> RecordRefusal
+GenerateVisa --> ArchiveCase
+RecordRefusal --> ArchiveCase
+ArchiveCase --> VisaDB
+
+GenerateVisa -- Notify approval --> NotificationSystem
+RecordRefusal -- Notify refusal --> NotificationSystem
+NotificationSystem --> End
+RecordRefusal --> RejectEnd
+Start -- Applicant withdraws --> Withdrawn
+Withdrawn --> ArchiveCase

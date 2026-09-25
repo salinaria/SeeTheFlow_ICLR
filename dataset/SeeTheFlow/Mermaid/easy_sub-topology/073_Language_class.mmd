@@ -1,0 +1,74 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+LMS[(LMS)]
+MaterialsDB[(MaterialsDB)]
+Transition([Transition])
+
+Start --> Transition
+Transition --> A1
+
+%% Preparation Phase
+subgraph Preparation Phase
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[[A5]]
+A6[A6]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A5
+A3 -- Yes --> A6
+A5 --> A6
+A6 -->|e| B1
+A6 -->|e| A5
+
+%% Instruction Phase
+subgraph Instruction and Practice
+B1[B1]
+B2{B2}
+B3[B3]
+B4[B4]
+B5[/B5/]
+B6[B6]
+B7[[B7]]
+B8{B8}
+end
+
+B1 --> B2
+B2 -- Yes --> B3
+B2 -- No --> B4
+B3 --> B5
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B3
+B8 -- Yes --> C1
+
+%% Assessment and Closure
+subgraph Assessment and Closure
+C1[C1]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[[C5]]
+C6[C6]
+end
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C1
+C3 -- Yes --> C5
+C5 --> C6
+C6 -->|e| LMS
+C6 --> MaterialsDB
+LMS --> End
+MaterialsDB --> End

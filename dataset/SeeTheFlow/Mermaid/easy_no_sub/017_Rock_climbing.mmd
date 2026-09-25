@@ -1,0 +1,47 @@
+flowchart TD
+    ST([Start Rock Climbing Journey])
+    TR1([ ])
+    A1[Assess personal fitness and experience level]
+    D1{Is climber medically fit?}
+    A2[Consult healthcare professional]
+    DB1[(Medical Records)]
+    A3[Select climbing type: indoor, outdoor, bouldering]
+    IO1[/Review weather and route information/]
+    D2{Weather and conditions safe?}
+    A4[Reserve gym slot or obtain permits]
+    DB2[(Route Database)]
+    SR1[[Conduct safety briefing and partner check]]
+    A5[Inspect harness, ropes, carabiners]
+    D3{Equipment in good condition?}
+    A6[Replace or repair faulty gear]
+    A7[Warm up and stretch major muscle groups]
+    A8[Begin ascent following planned route]
+    D4{Reach anchor or top safely?}
+    A9[Execute controlled descent or rappel]
+    A10[Log climb details and performance notes]
+    END([End Climbing Session])
+
+    ST --> TR1
+    TR1 --> A1
+    A1 --> D1
+    D1 -- No --> A2
+    A2 --> DB1
+    DB1 -- Updated --> D1
+    D1 -- Yes --> A3
+    A3 --> IO1
+    IO1 --> D2
+    D2 -- Switch to indoor --> A4
+    D2 -- Yes --> A4
+    A4 --> DB2
+    DB2 -- Route Selected --> SR1
+    SR1 --> A5
+    A5 --> D3
+    D3 -- No --> A6
+    A6 -- Reinspect --> A5
+    D3 -- Yes --> A7
+    A7 --> A8
+    A8 --> D4
+    D4 -- Controlled Descent --> A9
+    D4 -- Yes --> A9
+    A9 --> A10
+    A10 --> END

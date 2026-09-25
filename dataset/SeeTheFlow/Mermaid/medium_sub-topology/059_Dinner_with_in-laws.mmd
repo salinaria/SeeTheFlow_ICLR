@@ -1,0 +1,91 @@
+flowchart TD
+
+%% خارج المجموعات
+Start([Start])
+End([End])
+Blank1([Blank1])
+FamilyDB[(FamilyDB)]
+FollowUp[[FollowUp]]
+
+%% المجموعة 1: التحضير قبل العشاء
+subgraph Preparation Phase
+A1[/A1/]
+A2{A2}
+A3[A3]
+A4[A4]
+A5[[A5]]
+A6[A6]
+A7{A7}
+A8[A8]
+A9[A9]
+A10[A10]
+A11[A11]
+A12[A12]
+end
+
+%% المجموعة 2: الوصول والتفاعل
+subgraph Arrival and Engagement
+B1([B1])
+B2[B2]
+B3[/B3/]
+B4{B4}
+B5[B5]
+B6[B6]
+B7[[B7]]
+B8{B8}
+B9[B9]
+B10[B10]
+B11[B11]
+end
+
+%% المجموعة 3: إغلاق الأمسية
+subgraph Closing and Follow Up
+C1[C1]
+C2{C2}
+C3[C3]
+C4[C4]
+C5[/C5/]
+C6[C6]
+C7[C7]
+end
+
+%% الاتصالات
+Start --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A4
+A3 --> A5
+A5 --> A6
+A6 --> A7
+A7 -- Yes --> A8
+A7 -- No --> A10
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 --> Blank1
+Blank1 --> B1
+A6 -- Update --> FamilyDB
+FamilyDB --> A8
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B6
+B5 --> B7
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B11
+B9 --> B10
+B10 --> B11
+B11 --> C1
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C4
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 -- Appreciation message --> FollowUp
+FollowUp --> End

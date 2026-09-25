@@ -1,0 +1,111 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Idle([Idle])
+UserDB[(UserDB)]
+ContentDB[(ContentDB)]
+AdDB[(AdDB)]
+AnalyticsDB[(AnalyticsDB)]
+
+Start --> OpenApp
+OpenApp[OpenApp]
+
+OpenApp --> NetworkCheck
+NetworkCheck{NetworkCheck}
+
+NetworkCheck -- No --> ErrorScreen
+ErrorScreen[ErrorScreen]
+ErrorScreen --> End
+
+NetworkCheck -- Yes --> AuthCheck
+
+%% Access Phase
+subgraph Access Phase
+AuthCheck{AuthCheck}
+Login[/Login/]
+ValidateLogin[[ValidateLogin]]
+LoadProfile[LoadProfile]
+GuestMode[GuestMode]
+HomeFeed[HomeFeed]
+end
+
+AuthCheck -- No --> Login
+Login --> ValidateLogin
+ValidateLogin -- Success --> LoadProfile
+ValidateLogin -- Failure --> Login
+AuthCheck -- Yes --> LoadProfile
+LoadProfile --> UserDB
+UserDB --> HomeFeed
+AuthCheck -- Skip --> GuestMode
+GuestMode --> HomeFeed
+
+HomeFeed --> ContentDB
+
+%% Discovery Phase
+subgraph Discovery Phase
+SearchAction[/SearchAction/]
+SearchResults[SearchResults]
+SelectVideo{SelectVideo}
+OpenVideo[OpenVideo]
+Recommendations[Recommendations]
+FilterOptions[FilterOptions]
+end
+
+HomeFeed --> SearchAction
+SearchAction --> SearchResults
+SearchResults --> FilterOptions
+FilterOptions --> SelectVideo
+HomeFeed --> Recommendations
+Recommendations --> SelectVideo
+SelectVideo -- Yes --> OpenVideo
+SelectVideo -- No --> End
+
+%% Playback Phase
+subgraph Playback Phase
+LoadPlayer[[LoadPlayer]]
+RequestStream[/RequestStream/]
+AdCheck{AdCheck}
+PlayAd[PlayAd]
+StartStream[StartStream]
+Buffering[Buffering]
+PlaybackControls[PlaybackControls]
+WatchTime[WatchTime]
+end
+
+OpenVideo --> LoadPlayer
+LoadPlayer --> RequestStream
+RequestStream --> ContentDB
+RequestStream --> AdCheck
+AdCheck -- Yes --> PlayAd
+PlayAd --> AdDB
+PlayAd --> StartStream
+AdCheck -- No --> StartStream
+StartStream --> Buffering
+Buffering --> PlaybackControls
+PlaybackControls --> WatchTime
+WatchTime --> AnalyticsDB
+
+%% Interaction Phase
+subgraph Interaction Phase
+LikeVideo[LikeVideo]
+CommentVideo[/CommentVideo/]
+SubscribeChannel[SubscribeChannel]
+ShareVideo[/ShareVideo/]
+SaveToPlaylist[SaveToPlaylist]
+end
+
+PlaybackControls --> LikeVideo
+PlaybackControls --> CommentVideo
+PlaybackControls --> SubscribeChannel
+PlaybackControls --> ShareVideo
+PlaybackControls --> SaveToPlaylist
+
+LikeVideo --> AnalyticsDB
+CommentVideo --> AnalyticsDB
+SubscribeChannel --> UserDB
+SaveToPlaylist --> UserDB
+
+PlaybackControls -- Close player --> End
+End --> Idle

@@ -1,0 +1,85 @@
+flowchart TD
+    Start([Start])
+    UserIntent[/UserIntent/]
+    InputData[/InputData/]
+    ValidateInput[ValidateInput]
+    InputValid{InputValid}
+    RequestClarify[RequestClarify]
+    ClarifiedInput[/ClarifiedInput/]
+    CheckAuth[CheckAuth]
+    AuthValid{AuthValid}
+    LoginProcess[[LoginProcess]]
+    AuthDB[(AuthDB)]
+    LoadProfile[LoadProfile]
+    ProfileDB[(ProfileDB)]
+    SelectMode[SelectMode]
+    ModeDecision{ModeDecision}
+    ChatMode[ChatMode]
+    TaskMode[TaskMode]
+    CreativeMode[CreativeMode]
+    RetrieveKnowledge[RetrieveKnowledge]
+    KnowledgeDB[(KnowledgeDB)]
+    GenerateResponse[GenerateResponse]
+    CallTools[[CallTools]]
+    ToolAPI[(ToolAPI)]
+    AnalyzeResults[AnalyzeResults]
+    DraftOutput[DraftOutput]
+    QualityCheck[QualityCheck]
+    QualityOK{QualityOK}
+    ReviseOutput[ReviseOutput]
+    SafetyCheck[SafetyCheck]
+    SafeDecision{SafeDecision}
+    LogInteraction[LogInteraction]
+    InteractionDB[(InteractionDB)]
+    DeliverResponse[/DeliverResponse/]
+    FeedbackInput[/FeedbackInput/]
+    FeedbackDecision{FeedbackDecision}
+    StoreFeedback[StoreFeedback]
+    End([End])
+    EmptyEnd([EmptyEnd])
+
+    Start --> UserIntent
+    UserIntent --> InputData
+    InputData --> ValidateInput
+    ValidateInput --> InputValid
+    InputValid -- No --> RequestClarify
+    RequestClarify --> ClarifiedInput
+    ClarifiedInput -- Resubmit --> ValidateInput
+    InputValid -- Yes --> CheckAuth
+    CheckAuth --> AuthValid
+    AuthValid -- No --> LoginProcess
+    LoginProcess --> AuthDB
+    AuthDB -- Verified --> LoadProfile
+    AuthValid -- Yes --> LoadProfile
+    LoadProfile --> ProfileDB
+    ProfileDB --> SelectMode
+    SelectMode --> ModeDecision
+    ModeDecision -- Chat --> ChatMode
+    ModeDecision -- Task --> TaskMode
+    ModeDecision -- Creative --> CreativeMode
+    ChatMode --> RetrieveKnowledge
+    TaskMode --> CallTools
+    CreativeMode --> RetrieveKnowledge
+    RetrieveKnowledge --> KnowledgeDB
+    KnowledgeDB -- Data retrieved --> GenerateResponse
+    CallTools --> ToolAPI
+    ToolAPI -- Results --> AnalyzeResults
+    AnalyzeResults --> GenerateResponse
+    GenerateResponse --> DraftOutput
+    DraftOutput --> QualityCheck
+    QualityCheck --> QualityOK
+    QualityOK -- No --> ReviseOutput
+    ReviseOutput --> DraftOutput
+    QualityOK -- Yes --> SafetyCheck
+    SafetyCheck --> SafeDecision
+    SafeDecision -- No --> ReviseOutput
+    SafeDecision -- Yes --> LogInteraction
+    LogInteraction --> InteractionDB
+    InteractionDB --> DeliverResponse
+    DeliverResponse --> FeedbackInput
+    FeedbackInput --> FeedbackDecision
+    FeedbackDecision -- Yes --> StoreFeedback
+    StoreFeedback --> InteractionDB
+    FeedbackDecision -- No --> End
+    InteractionDB --> End
+    End --> EmptyEnd

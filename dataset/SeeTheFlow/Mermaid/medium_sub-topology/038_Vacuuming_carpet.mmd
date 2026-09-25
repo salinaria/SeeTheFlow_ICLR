@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+LogDB[(LogDB)]
+
+Start --> Transition
+Transition --> CheckSchedule
+CheckSchedule{CheckSchedule}
+CheckSchedule -- No --> End
+CheckSchedule -- Yes --> InspectArea
+
+InspectArea[/InspectArea/]
+InspectArea --> RemoveObstacles
+RemoveObstacles[RemoveObstacles]
+RemoveObstacles --> StoreItems[/StoreItems/]
+StoreItems --> CheckDebris
+
+subgraph Preparation Phase
+CheckDebris{CheckDebris}
+CheckDebris -- Yes --> PickDebris
+CheckDebris -- No --> CheckVacuum
+PickDebris[PickDebris]
+PickDebris --> DisposeDebris[/DisposeDebris/]
+DisposeDebris --> CheckVacuum
+CheckVacuum{CheckVacuum}
+CheckVacuum -- No --> RetrieveVacuum
+CheckVacuum -- Yes --> InspectVacuum
+RetrieveVacuum[RetrieveVacuum]
+RetrieveVacuum --> InspectVacuum
+InspectVacuum[InspectVacuum]
+InspectVacuum --> BagFull
+BagFull{BagFull}
+BagFull -- Yes --> EmptyBin
+BagFull -- No --> PlugIn
+EmptyBin[EmptyBin]
+EmptyBin --> PlugIn
+PlugIn[PlugIn]
+end
+
+PlugIn --> AdjustSettings
+AdjustSettings[AdjustSettings]
+AdjustSettings --> BeginVacuum
+
+subgraph Vacuuming Operation
+BeginVacuum([BeginVacuum])
+BeginVacuum --> VacuumSection
+VacuumSection[VacuumSection]
+VacuumSection --> EdgeCheck
+EdgeCheck{EdgeCheck}
+EdgeCheck -- No --> UseAttachment
+EdgeCheck -- Yes --> SectionComplete
+UseAttachment[[UseAttachment]]
+UseAttachment --> VacuumEdges[VacuumEdges]
+VacuumEdges --> SectionComplete
+SectionComplete{SectionComplete}
+SectionComplete -- No --> VacuumSection
+SectionComplete -- Yes --> PowerOff
+PowerOff[PowerOff]
+end
+
+PowerOff --> Unplug
+Unplug[Unplug]
+Unplug --> CordWrap
+CordWrap[CordWrap]
+CordWrap --> ReturnItems
+
+subgraph Post Cleaning and Storage
+ReturnItems[ReturnItems]
+ReturnItems --> InspectResult
+InspectResult[/InspectResult/]
+InspectResult --> RecleanDecision
+RecleanDecision{RecleanDecision}
+RecleanDecision -- Yes --> VacuumSection
+RecleanDecision -- No --> StoreVacuum
+StoreVacuum[StoreVacuum]
+StoreVacuum --> LogCompletion
+LogCompletion[/LogCompletion/]
+LogCompletion --> LogDB
+end
+
+LogDB --> End

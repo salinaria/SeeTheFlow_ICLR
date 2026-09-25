@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Match Day Begins])
+End([Match Concluded])
+Transition1([ ])
+Transition2([ ])
+
+ScheduleDB[(Tournament Schedule Database)]
+ScoreDB[(Official Scoring Database)]
+VideoArchive[(Video Review Archive)]
+
+Start --> CheckSchedule
+CheckSchedule[/Retrieve scheduled bout details/]
+CheckSchedule --> ScheduleDB
+ScheduleDB --> VerifyFencers
+
+VerifyFencers[Confirm fencer identities and rankings]
+VerifyFencers --> EquipmentCheck
+EquipmentCheck[Inspect weapons, body cords, and uniforms]
+EquipmentCheck --> SafetyDecision
+
+SafetyDecision{All equipment safe and compliant?}
+SafetyDecision -- No --> ResolveEquipment
+SafetyDecision -- Yes --> AssignReferee
+
+ResolveEquipment[Resolve equipment issues]
+ResolveEquipment --> Reinspect
+Reinspect[[Reinspection Procedure]]
+Reinspect --> SafetyDecision
+
+AssignReferee[Assign referee and judges]
+AssignReferee --> Transition1
+Transition1 --> OnGuardCall
+
+subgraph Pre-Bout Procedures
+OnGuardCall[Referee calls fencers to piste]
+Salute[Players salute opponent and referee]
+ConnectScoring[Connect body cords to scoring system]
+TestLights[/Test scoring lights and signals/]
+ReadyCheck{Both fencers ready?}
+StartCommand[Referee announces "Fence"]
+OnGuardCall --> Salute
+Salute --> ConnectScoring
+ConnectScoring --> TestLights
+TestLights --> ReadyCheck
+ReadyCheck -- No --> DelayStart
+ReadyCheck -- Yes --> StartCommand
+DelayStart[Allow brief preparation time]
+DelayStart --> ReadyCheck
+end
+
+StartCommand --> BoutTimer
+BoutTimer[[Start Bout Timer]]
+BoutTimer --> Exchange
+
+subgraph Active Bout Phase
+Exchange[Engage in fencing exchange]
+DetectTouch{Was a valid touch scored?}
+AwardPoint[Assign point to scoring fencer]
+NoTouch[No point awarded]
+Simultaneous{Simultaneous action?}
+ReviewPriority[[Apply right-of-way analysis]]
+UpdateScore[/Update scoreboard display/]
+CheckVictory{Has a fencer reached target score?}
+CheckTime{Has regulation time expired?}
+Exchange --> DetectTouch
+DetectTouch -- Yes --> Simultaneous
+DetectTouch -- No --> NoTouch
+Simultaneous -- Yes --> ReviewPriority
+Simultaneous -- No --> AwardPoint
+ReviewPriority --> AwardPoint
+AwardPoint --> UpdateScore
+NoTouch --> Exchange
+UpdateScore --> ScoreDB
+ScoreDB --> CheckVictory
+CheckVictory -- No --> CheckTime
+CheckVictory -- Yes --> DeclareWinner
+CheckTime -- No --> Exchange
+CheckTime -- Yes --> PriorityMinute
+end
+
+subgraph Special Situations
+PriorityMinute[Conduct priority minute if tied]
+AssignPriority[/Randomly assign priority/]
+SuddenDeath{Touch scored in priority minute?}
+VideoAppeal{Coach requests video review?}
+VideoReview[[Video Review Process]]
+OverturnDecision[Modify or confirm call]
+PriorityMinute --> AssignPriority
+AssignPriority --> SuddenDeath
+SuddenDeath -- Yes --> AwardPoint
+SuddenDeath -- No --> DeclareWinner
+AwardPoint --> VideoAppeal
+VideoAppeal -- Yes --> VideoReview
+VideoAppeal -- No --> CheckVictory
+VideoReview --> VideoArchive
+VideoReview --> OverturnDecision
+OverturnDecision --> UpdateScore
+end
+
+DeclareWinner[Referee declares winner]
+DeclareWinner --> RecordResult
+RecordResult[/Record final result officially/]
+RecordResult --> ScoreDB
+RecordResult --> Transition2
+Transition2 --> SaluteEnd
+
+SaluteEnd[Final salute between fencers]
+SaluteEnd --> End

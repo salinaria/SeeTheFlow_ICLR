@@ -1,0 +1,51 @@
+flowchart TD
+A([Graduation Ceremony Begins])
+B[/Guest arrivals and check-in/]
+C[Verify registration list]
+D{Is graduate confirmed?}
+E[[Resolve registration issues]]
+F[(Student Records Database)]
+G[Issue seating assignments]
+H([ ])
+I[Prepare academic procession lineup]
+J[/Distribute programs and name cards/]
+K{All participants ready?}
+L[Start formal procession]
+M[Opening remarks by host]
+N[[Keynote speech routine]]
+O{Technical issues detected?}
+P[Activate contingency plan]
+Q[Present graduates on stage]
+R[/Announce each graduate name/]
+S[Award diplomas and handshake]
+T[(Diploma Inventory)]
+U{All graduates presented?}
+V[Closing remarks and acknowledgments]
+W([Ceremony Concludes])
+
+A -- Arrival window opens --> B
+B -- Check records --> C
+C --> D
+D -- Yes --> G
+D -- No --> E
+E --> F
+F -- Data updated --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K -- Ready --> L
+K -- Not ready --> I
+L -- Ceremony agenda --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+P --> Q
+Q --> R
+R --> S
+S --> T
+T -- Inventory confirmed --> U
+U -- No --> Q
+U -- Yes --> V
+V --> W

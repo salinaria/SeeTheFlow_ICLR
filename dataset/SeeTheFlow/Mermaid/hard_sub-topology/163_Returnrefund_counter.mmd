@@ -1,0 +1,93 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+InventoryDB[(InventoryDB)]
+PaymentGateway[(PaymentGateway)]
+CRM[(CRM)]
+PolicyDB[(PolicyDB)]
+
+Start --> Greet
+Greet[Greet]
+Greet --> ReceiveItem
+
+ReceiveItem[/ReceiveItem/]
+ReceiveItem --> LogRequest
+LogRequest[LogRequest]
+LogRequest --> CRM
+CRM -->|e| VerifyPurchase
+
+subgraph Intake_and_Verification [Intake_and_Verification]
+VerifyPurchase{VerifyPurchase}
+VerifyPurchase -- Yes --> ValidateReceipt
+VerifyPurchase -- No --> OfferLookup
+OfferLookup[OfferLookup]
+OfferLookup --> CRM
+CRM --> ReceiptFound
+ReceiptFound{ReceiptFound}
+ReceiptFound -- Yes --> ValidateReceipt
+ReceiptFound -- No --> DenyReturn
+ValidateReceipt[ValidateReceipt]
+ValidateReceipt --> PolicyCheck
+PolicyCheck{PolicyCheck}
+PolicyCheck -- Yes --> InspectItem
+PolicyCheck -- No --> EscalateExpired
+DenyReturn[DenyReturn]
+EscalateExpired[[EscalateExpired]]
+EscalateExpired --> ManagerDecision
+ManagerDecision{ManagerDecision}
+ManagerDecision -- Yes --> InspectItem
+ManagerDecision -- No --> DenyReturn
+end
+
+subgraph Inspection_and_Eligibility [Inspection_and_Eligibility]
+InspectItem[InspectItem]
+InspectItem --> ConditionOK
+ConditionOK{ConditionOK}
+ConditionOK -- Yes --> CheckAccessories
+ConditionOK -- No --> DamageAssessment
+CheckAccessories[CheckAccessories]
+CheckAccessories --> Eligible
+Eligible{Eligible}
+Eligible -- Yes --> DetermineRefund
+Eligible -- No --> DenyReturn
+DamageAssessment[DamageAssessment]
+DamageAssessment --> RestockingFee
+RestockingFee{RestockingFee}
+RestockingFee -- Yes --> DetermineRefund
+RestockingFee -- No --> DenyReturn
+end
+
+subgraph Refund_Processing [Refund_Processing]
+DetermineRefund[DetermineRefund]
+DetermineRefund --> OriginalMethod
+OriginalMethod{OriginalMethod}
+OriginalMethod -- Yes --> ProcessCard
+OriginalMethod -- No --> OfferStoreCredit
+ProcessCard[[ProcessCard]]
+ProcessCard --> PaymentGateway
+PaymentGateway -->|e| UpdateRecords
+PaymentGateway -->|e| HandleFailure
+OfferStoreCredit[OfferStoreCredit]
+OfferStoreCredit --> UpdateRecords
+HandleFailure[HandleFailure]
+HandleFailure --> EscalateFinance
+EscalateFinance[[EscalateFinance]]
+EscalateFinance --> UpdateRecords
+UpdateRecords[UpdateRecords]
+UpdateRecords --> InventoryUpdate
+InventoryUpdate[/InventoryUpdate/]
+InventoryUpdate --> InventoryDB
+InventoryDB --> NotifyCustomer
+NotifyCustomer[/NotifyCustomer/]
+end
+
+DetermineRefund -->|e| OfferStoreCredit
+DenyReturn --> NotifyDenial
+NotifyDenial[/NotifyDenial/]
+NotifyDenial --> End
+NotifyCustomer -->|e| End
+UpdateRecords --> CRM
+PolicyCheck -->|e| PolicyDB
+Void --> End

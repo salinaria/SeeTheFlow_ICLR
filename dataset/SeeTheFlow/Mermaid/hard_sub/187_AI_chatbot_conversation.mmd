@@ -1,0 +1,117 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Conversation begins])
+End([Conversation closed])
+Abort([ ])
+UserDevice[/User sends message from device/]
+Internet[/Secure network transmission/]
+ChatbotPlatform[Chatbot platform entry point]
+ConversationDB[(Conversation History DB)]
+UserProfileDB[(User Profile DB)]
+AnalyticsDB[(Analytics Store)]
+ModelRegistry[(Model Registry)]
+
+Start --> UserDevice
+UserDevice -- Message payload --> Internet
+Internet --> ChatbotPlatform
+ChatbotPlatform --> ConversationDB
+ChatbotPlatform --> UserProfileDB
+
+%% Subgraph 1: User Interaction Layer
+subgraph User_Interaction_Layer [User Interaction Layer]
+UI1[Receive raw user input]
+UI2[/Capture text or voice data/]
+UI3[Validate request format]
+UI4{Is input valid?}
+UI5[Request clarification from user]
+UI6[Normalize text]
+UI7[Language detection]
+UI8{Supported language?}
+UI9[Translate to system language]
+UI10[[Log interaction event]]
+end
+
+ChatbotPlatform --> UI1
+UI1 --> UI2
+UI2 --> UI3
+UI3 --> UI4
+UI4 -- No --> UI5
+UI4 -- Yes --> UI6
+UI6 --> UI7
+UI7 --> UI8
+UI8 -- No --> UI9
+UI8 -- Yes --> UI10
+UI9 --> UI10
+UI5 -- User responds --> UI1
+
+%% Subgraph 2: Natural Language Understanding
+subgraph Natural_Language_Understanding [Natural Language Understanding]
+NLU1[Preprocess tokens]
+NLU2[Remove stop words]
+NLU3[Intent classification]
+NLU4{Intent confidence high?}
+NLU5[Fallback intent]
+NLU6[Entity extraction]
+NLU7{Entities complete?}
+NLU8[Prompt for missing entities]
+NLU9[[Call NLU model]]
+NLU10[Context enrichment from history]
+NLU11[/Fetch previous messages/]
+end
+
+UI10 --> NLU1
+NLU1 --> NLU2
+NLU2 --> NLU9
+NLU9 --> NLU3
+NLU3 --> NLU4
+NLU4 -- No --> NLU5
+NLU4 -- Yes --> NLU6
+NLU6 --> NLU7
+NLU7 -- No --> NLU8
+NLU7 -- Yes --> NLU10
+NLU10 --> NLU11
+NLU11 --> ConversationDB
+NLU8 -- User provides data --> UI1
+
+%% Subgraph 3: Response Generation and Delivery
+subgraph Response_Generation_and_Delivery [Response Generation and Delivery]
+RG1[Select response strategy]
+RG2{Is external data required?}
+RG3[[Call external API]]
+RG4[/Receive API result/]
+RG5[Compose response draft]
+RG6[[Generate reply with language model]]
+RG7{Toxicity detected?}
+RG8[Apply content filter]
+RG9[Personalize tone based on profile]
+RG10[/Format final message/]
+RG11[Send response to user]
+RG12[[Store conversation record]]
+end
+
+NLU10 --> RG1
+RG1 --> RG2
+RG2 -- Yes --> RG3
+RG2 -- No --> RG5
+RG3 --> RG4
+RG4 --> RG5
+RG5 --> RG6
+RG6 --> RG7
+RG7 -- Yes --> RG8
+RG7 -- No --> RG9
+RG8 --> RG9
+RG9 --> RG10
+RG10 --> RG11
+RG11 --> RG12
+RG12 --> ConversationDB
+
+RG6 --> ModelRegistry
+RG3 -- Data error --> RG5
+
+RG11 -- Delivered --> End
+RG7 -- Severe violation --> Abort
+
+RG12 --> AnalyticsDB
+End --> AnalyticsDB
+Abort --> AnalyticsDB

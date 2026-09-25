@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start Car Buying Journey])
+End([Purchase Completed])
+Abort([ ])
+MarketDB[(Market Listings Database)]
+
+Start --> Needs
+
+Needs[Define your budget and transportation needs]
+Needs --> Research
+
+Research[/Research vehicle options online and offline/]
+Research --> MarketDB
+MarketDB --> Shortlist
+
+Shortlist[Create shortlist]
+Shortlist --> DealerVisit
+
+subgraph Vehicle_Selection_Phase [Vehicle Selection Phase]
+
+DealerVisit[Visit dealerships or contact private sellers]
+DealerVisit --> TestDrive
+
+TestDrive[[Conduct test drive routine]]
+TestDrive --> ConditionCheck
+
+ConditionCheck{Is the vehicle condition acceptable?}
+
+ConditionCheck -- No --> RejectCar
+RejectCar[Reject vehicle and continue search]
+RejectCar --> Research
+
+ConditionCheck -- Yes --> PriceEval
+
+PriceEval[Evaluate asking price]
+PriceEval --> MarketCompare
+
+MarketCompare[/Compare price with market data/]
+MarketCompare --> DecisionOffer
+
+DecisionOffer{Proceed with negotiation?}
+
+DecisionOffer -- No --> Research
+DecisionOffer -- Yes --> Negotiate
+
+Negotiate[[Negotiate price and terms]]
+Negotiate --> Agreement
+
+Agreement{Agreement reached?}
+
+Agreement -- No --> Research
+Agreement -- Yes --> FinancePrep
+
+end
+
+subgraph Financing_and_Payment [Financing and Payment]
+
+FinancePrep[Select payment method]
+FinancePrep --> LoanCheck
+
+LoanCheck{Need financing?}
+
+LoanCheck -- Yes --> LoanApply
+LoanApply[/Submit loan application/]
+LoanApply --> LoanApproval
+
+LoanApproval{Loan approved?}
+LoanApproval -- No --> Abort
+LoanApproval -- Yes --> PaymentProcess
+
+LoanCheck -- No --> PaymentProcess
+
+PaymentProcess[[Process payment]]
+PaymentProcess --> Receipt
+
+Receipt[/Receive payment confirmation and receipt/]
+
+end
+
+subgraph Ownership_Transfer [Ownership and Registration]
+
+OwnershipDocs[Prepare ownership documents]
+Receipt --> OwnershipDocs
+
+OwnershipDocs --> Registration
+
+Registration[[Register vehicle with authorities]]
+Registration --> Insurance
+
+Insurance[/Obtain insurance policy/]
+Insurance --> Delivery
+
+Delivery[Take possession of the vehicle]
+
+end
+
+Delivery -- Completed --> End

@@ -1,0 +1,47 @@
+flowchart TD
+    A([Start Repair Process])
+    B([ ])
+    C[/Observe the sink issue and collect initial details/]
+    D[Turn off water supply valves]
+    E{Is water leaking actively?}
+    F[Place bucket under sink]
+    G[Inspect supply lines]
+    H[/Document visible damage or corrosion/]
+    I{Clog or leak?}
+    J[[Clear Drain Assembly]]
+    K[[Repair Leak Point]]
+    L[Remove P-trap]
+    M[Check washers and seals]
+    N{Damaged components found?}
+    O[Replace faulty parts]
+    P[(Spare Parts Inventory)]
+    Q[Reassemble plumbing connections]
+    R[Turn water supply back on]
+    S{Any leaks after test?}
+    T[Dry and clean workspace]
+    U([Repair Completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> G
+    F --> G
+    G --> H
+    H --> I
+    I -- Clog --> J
+    I -- Leak --> K
+    J --> L
+    L --> M
+    K --> M
+    M --> N
+    N -- Yes --> O
+    N -- No --> Q
+    O -- Retrieve parts --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S -- Yes --> M
+    S -- No --> T
+    T --> U

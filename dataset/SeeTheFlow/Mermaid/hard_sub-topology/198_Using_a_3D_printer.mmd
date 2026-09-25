@@ -1,0 +1,137 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+Idle([Idle])
+
+ModelDB[(ModelDB)]
+MaterialDB[(MaterialDB)]
+LogDB[(LogDB)]
+
+Start --> A1
+Idle --> A1
+
+subgraph Design_and_Preparation [Design_and_Preparation]
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6{A6}
+A7[A7]
+A8[/A8/]
+A9[[A9]]
+A10[A10]
+end
+
+subgraph Slicing_and_Setup [Slicing_and_Setup]
+B1[/B1/]
+B2[B2]
+B3[/B3/]
+B4{B4}
+B5[B5]
+B6[B6]
+B7[B7]
+B8[B8]
+B9{B9}
+B10[B10]
+B11[[B11]]
+B12[/B12/]
+end
+
+subgraph Printing_Process [Printing_Process]
+C1[C1]
+C2[C2]
+C3{C3}
+C4[C4]
+C5{C5}
+C6[C6]
+C7[/C7/]
+C8{C8}
+C9[C9]
+C10[C10]
+C11{C11}
+C12[C12]
+C13[[C13]]
+C14[C14]
+C15[C15]
+end
+
+subgraph Post_Processing [Post_Processing]
+D1[D1]
+D2[D2]
+D3[D3]
+D4{D4}
+D5[D5]
+D6[D6]
+D7[/D7/]
+D8{D8}
+D9[D9]
+D10[D10]
+end
+
+A1 --> A2
+A2 --> ModelDB
+ModelDB --> A3
+A3 -- No --> A4
+A4 --> A9
+A9 --> A3
+A3 -- Yes --> A5
+A5 --> A6
+A6 -- No --> A7
+A7 --> A6
+A6 -- Yes --> A8
+A8 --> A10
+A10 --> B1
+
+B1 --> B2
+B2 --> B3
+B3 --> MaterialDB
+MaterialDB --> B4
+B4 -- No --> Abort
+B4 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B9
+B9 -- Yes --> B8
+B9 -- No --> B10
+B8 --> B10
+B10 --> B11
+B11 --> B12
+B12 --> C1
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C2
+C3 -- Yes --> C4
+C4 --> C5
+C5 -- No --> C4
+C5 -- Yes --> C6
+C6 --> C7
+C7 --> C8
+C8 -- No --> C9
+C9 --> C7
+C8 -- Yes --> C10
+C10 --> C11
+C11 -- Yes --> C12
+C12 --> C13
+C13 --> C10
+C11 -- No --> C14
+C14 --> C15
+
+C15 --> D1
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 -- No --> D5
+D5 --> D4
+D4 -- Yes --> D6
+D6 --> D7
+D7 --> D8
+D8 -- No --> Abort
+D8 -- Yes --> D9
+D9 --> D10
+D10 --> LogDB
+LogDB --> End
+Abort --> LogDB

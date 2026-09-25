@@ -1,0 +1,122 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+C([C])
+DB1[(DB1)]
+DB2[(DB2)]
+DB3[(DB3)]
+SYS[[SYS]]
+
+A -->|e| B
+B --> SYS
+C -->|e| DB2
+
+subgraph Planning Phase
+P1[P1]
+P2[P2]
+P3[P3]
+P4{P4}
+P5[P5]
+P6[P6]
+P7[/P7/]
+P8[[P8]]
+P9[P9]
+P10{P10}
+P11[P11]
+P12[/P12/]
+end
+
+A --> P1
+P1 --> P2
+P2 --> P3
+P3 --> P4
+P4 -- No --> P5
+P5 --> P3
+P4 -- Yes --> P6
+P6 --> P7
+P7 --> P8
+P8 --> P9
+P9 --> P10
+P10 -- No --> P11
+P11 --> P10
+P10 -- Yes --> P12
+P12 -->|e| DB1
+
+subgraph Team Registration
+R1[/R1/]
+R2[R2]
+R3{R3}
+R4[R4]
+R5[R5]
+R6[/R6/]
+R7{R7}
+R8[R8]
+R9[R9]
+R10[[R10]]
+end
+
+DB1 --> R1
+R1 --> R2
+R2 --> R3
+R3 -- No --> R4
+R4 --> R2
+R3 -- Yes --> R5
+R5 --> R6
+R6 --> R7
+R7 -- No --> R8
+R8 --> R6
+R7 -- Yes --> R9
+R9 --> R10
+R10 -->|e| DB1
+
+subgraph Match Operations
+M1[M1]
+M2[/M2/]
+M3[M3]
+M4[M4]
+M5{M5}
+M6[M6]
+M7([M7])
+M8[M8]
+M9[M9]
+M10{M10}
+M11[M11]
+M12[/M12/]
+M13[[M13]]
+M14[M14]
+M15{M15}
+M16[M16]
+M17[M17]
+M18[M18]
+end
+
+DB1 -->|e| M1
+M1 --> M2
+M2 --> M3
+M3 --> M4
+M4 --> M5
+M5 -- No --> M6
+M6 --> M4
+M5 -- Yes --> M7
+M7 --> M8
+M8 --> M9
+M9 --> M10
+M10 -- No --> M11
+M11 --> M9
+M10 -- Yes --> M12
+M12 --> M13
+M13 -->|e| DB2
+DB2 --> M14
+M14 --> M15
+M15 -- Yes --> M16
+M15 -- No --> M18
+M16 --> M1
+M17 --> M18
+M18 -->|e| C
+
+R6 -->|e| DB3
+P11 -->|e| DB3
+SYS -->|e| P1
+SYS -->|e| M1

@@ -1,0 +1,48 @@
+flowchart TD
+    A([Cybersecurity Incident Detected])
+    B[/Security alert from monitoring systems/]
+    C[Validate the authenticity of the alert]
+    D{False positive?}
+    E[Close the incident and document findings]
+    F([ ])
+    G[Escalate to incident response team]
+    H[(Incident Record Database)]
+    I[[Activate Incident Response Plan]]
+    J[Contain the affected systems]
+    K{Systems isolated successfully?}
+    L[/Collect forensic images and logs/]
+    M[(Evidence Repository)]
+    N[Eradicate malware and remove persistence]
+    O[Patch vulnerabilities and reset credentials]
+    P[Restore systems to production]
+    Q{Recovery successful?}
+    R[/Notify executives and stakeholders/]
+    S[Submit regulatory breach report]
+    T[[Conduct lessons learned review]]
+    U[Update security controls and monitoring rules]
+    V([Incident Closed])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> G
+    E --> F
+    F --> V
+    G --> H
+    G --> I
+    I --> J
+    J --> K
+    K -- No --> J
+    K -- Yes --> L
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- No --> N
+    Q -- Yes --> R
+    R --> S
+    S --> T
+    T --> U
+    U --> V

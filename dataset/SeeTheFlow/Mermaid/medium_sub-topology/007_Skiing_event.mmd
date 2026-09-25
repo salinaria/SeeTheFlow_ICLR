@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Start])
+Transition([Transition])
+End([End])
+WeatherDB[(WeatherDB)]
+ResultsDB[(ResultsDB)]
+LiveFeed[/LiveFeed/]
+
+Start --> Transition
+Transition --> REG1
+Transition --> Weather1
+Results3 --> End
+Media3 --> LiveFeed
+
+subgraph Registration and Accreditation
+REG1[REG1]
+REG2[/REG2/]
+REG3[REG3]
+REG4{REG4}
+REG5[REG5]
+REG6[REG6]
+REG7[[REG7]]
+REG8[(REG8)]
+REG1 --> REG2
+REG2 --> REG3
+REG3 --> REG4
+REG4 -- No --> REG5
+REG5 --> REG2
+REG4 -- Yes --> REG6
+REG6 --> REG7
+REG7 --> REG8
+end
+
+subgraph Course Preparation and Safety
+Course1[Course1]
+Course2[Course2]
+Course3[Course3]
+Course4[/Course4/]
+Course5{Course5}
+Course6[Course6]
+Course7[Course7]
+Course8[[Course8]]
+Course1 --> Course2
+Course2 --> Course3
+Course3 --> Course8
+Course4 --> Course5
+Course5 -- No --> Course6
+Course5 -- Yes --> Course7
+Course7 --> Course8
+Weather1 --> Course4
+end
+
+subgraph Competition Execution
+Race1[Race1]
+Race2{Race2}
+Race3[Race3]
+Race4[Race4]
+Race5[/Race5/]
+Race6{Race6}
+Race7[Race7]
+Race8[Race8]
+Race9[[Race9]]
+Race10[(Race10)]
+Race1 --> Race2
+Race2 -- No --> Race3
+Race2 -- Yes --> Race3
+Race3 --> Race4
+Race4 --> Race5
+Race5 --> Race6
+Race6 -- Yes --> Race7
+Race6 -- No --> Race8
+Race7 --> Race8
+Race8 --> Race9
+Race5 --> Race10
+end
+
+subgraph Results and Media
+Results1[Results1]
+Results2{Results2}
+Results3[Results3]
+Results4[/Results4/]
+Media1[Media1]
+Media2[Media2]
+Media3[Media3]
+Results1 --> Results2
+Results2 -- Yes --> Results1
+Results2 -- No --> Results3
+Results3 --> Results4
+Results4 --> Media1
+Media1 --> Media2
+Media2 --> Media3
+end
+
+REG8 --> Race1
+Course8 -- Approved --> Race1
+Race9 --> Results1
+Results3 --> ResultsDB
+Course4 --> WeatherDB
+Race9 -- Live update --> LiveFeed
+Media3 --> End

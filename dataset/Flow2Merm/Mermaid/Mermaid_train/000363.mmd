@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input N"/]
+    B --> C["Initialize a to 0"]
+    C --> D["Initialize b to 1"]
+    D --> E["Initialize c to 2"]
+    E --> F{"Is N equal to 1?"}
+    F -->|Yes| G[/"Return a"/]
+    G --> H(["End"])
+    F -->|No| I{"Is N equal to 2?"}
+    I -->|Yes| J[/"Return b"/]
+    J --> H
+    I -->|No| K{"Is N equal to 3?"}
+    K -->|Yes| L[/"Return c"/]
+    L --> H
+    K -->|No| M["Begin loop from 4 to N"]
+    M --> N["Calculate d as a + b + c"]
+    N --> O["Assign b to a"]
+    O --> P["Assign c to b"]
+    P --> Q["Assign d to c"]
+    Q --> R{"Is i less than N?"}
+    R -->|Yes| N
+    R -->|No| S[/"Return d"/]
+    S --> H

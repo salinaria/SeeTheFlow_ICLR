@@ -1,0 +1,79 @@
+flowchart TD
+
+A([Start Filing Process])
+B[Identify legal issue and desired remedy]
+C{Is there a valid legal claim?}
+D[Conduct preliminary legal research]
+E[/Collect relevant facts and documents/]
+F[(Evidence Repository)]
+G[Evaluate statute of limitations]
+H{Is the claim timely?}
+I[Consult with an attorney]
+J[[Legal Case Assessment]]
+K{Proceed with representation?}
+L[Draft complaint document]
+M[/Prepare supporting exhibits/]
+N[(Court Rules Database)]
+O[Review jurisdiction and venue]
+P{Is the court appropriate?}
+Q[Calculate filing fees]
+R[/Prepare civil cover sheet/]
+S[File complaint with court clerk]
+T[(Court Case Management System)]
+U{Was filing accepted?}
+V[Correct filing deficiencies]
+W[Receive stamped summons]
+X[/Arrange service of process/]
+Y{Was service successful?}
+Z[File proof of service]
+AA[(Service Records)]
+AB{Did defendant respond on time?}
+AC[Review defendant answer]
+AD[Prepare motion for default]
+AE{Court grants default?}
+AF[Proceed to discovery phase]
+AG([Case Ready for Pretrial])
+AH([End Process])
+AI([ ])
+
+A --> B
+B --> C
+C -- Yes --> D
+C -- No --> AH
+D --> E
+E --> F
+F --> G
+G --> H
+H -- Yes --> I
+H -- No --> AH
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> AH
+L --> M
+M --> O
+O --> P
+P -- Yes --> Q
+P -- No --> O
+Q --> R
+R --> S
+S --> T
+T --> U
+U -- Accepted --> W
+U -- Rejected --> V
+V --> S
+W --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> X
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AD
+AD --> AE
+AE -- Granted --> AF
+AE -- Denied --> AC
+AC --> AF
+AF --> AG
+AG --> AH
+AH --> AI

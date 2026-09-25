@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition1([ ])
+Transition2([ ])
+CentralDatabase[(Match Records Database)]
+BroadcastSystem[(Live Broadcast Archive)]
+
+Start --> TicketScan
+TicketScan[/Spectators scan tickets/]
+TicketScan -->|Validated| SecurityCheck
+SecurityCheck[Conduct security screening]
+SecurityCheck -->|Cleared| LockerPrep
+LockerPrep[Players prepare in locker rooms]
+LockerPrep --> EquipmentCheck
+EquipmentCheck[Verify rackets and gear]
+EquipmentCheck --> WarmUp
+WarmUp[On-court warm-up session]
+WarmUp --> CoinToss
+CoinToss{Coin toss decision}
+CoinToss -->|Winner chooses serve| Transition1
+CoinToss -->|Winner chooses receive| Transition1
+
+WeatherCheck{Weather conditions acceptable?}
+Transition1 --> WeatherCheck
+WeatherCheck -->|No| DelayMatch
+WeatherCheck -->|Yes| SetStart
+DelayMatch[Delay match and notify officials]
+DelayMatch -->|Resume play| SetStart
+
+subgraph Pre-Match Preparation
+    TicketScan
+    SecurityCheck
+    LockerPrep
+    EquipmentCheck
+    WarmUp
+    CoinToss
+end
+
+subgraph Match Play
+    SetStart[Begin new set]
+    ServeGame[Player initiates service game]
+    FaultDecision{Fault on serve?}
+    SecondServe[Execute second serve]
+    DoubleFault[Point awarded to opponent]
+    Rally[Players exchange groundstrokes]
+    PointWon[Point concluded]
+    ScoreUpdate[/Update scoreboard/]
+    GamePointDecision{Game point reached?}
+    GameWon[Game awarded]
+    SetPointDecision{Set point situation?}
+    SetWon[Set awarded]
+    Tiebreak[[Tiebreak procedure]]
+    MedicalTimeout[[Medical timeout review]]
+    ChallengeReview{Player challenges call?}
+    HawkEyeSystem[[Hawk-Eye review]]
+    MatchPointDecision{Match point reached?}
+    MatchWon[Match concluded]
+end
+
+subgraph Post-Match Activities
+    PostHandshake[Players shake hands at net]
+    StatsUpload[/Upload match statistics/]
+    PressConference[Conduct press conference]
+end
+
+SetStart --> ServeGame
+ServeGame --> FaultDecision
+FaultDecision -->|Yes| SecondServe
+FaultDecision -->|No| Rally
+SecondServe -->|Fault again| DoubleFault
+SecondServe -->|Successful| Rally
+DoubleFault --> ScoreUpdate
+Rally --> PointWon
+PointWon --> ScoreUpdate
+ScoreUpdate --> GamePointDecision
+GamePointDecision -->|No| ServeGame
+GamePointDecision -->|Yes| GameWon
+GameWon --> SetPointDecision
+SetPointDecision -->|No| ServeGame
+SetPointDecision -->|Yes| SetWon
+SetWon -->|Tied sets| Tiebreak
+SetWon -->|Sets remaining| SetStart
+Tiebreak --> MatchPointDecision
+ServeGame --> ChallengeReview
+ChallengeReview -->|Yes| HawkEyeSystem
+ChallengeReview -->|No| Rally
+HawkEyeSystem -->|Call upheld| Rally
+HawkEyeSystem -->|Call overturned| ScoreUpdate
+ServeGame --> MedicalTimeout
+MedicalTimeout -->|Resume play| ServeGame
+MatchPointDecision -->|No| ServeGame
+MatchPointDecision -->|Yes| MatchWon
+MatchWon --> Transition2
+
+Transition2 --> PostHandshake
+PostHandshake --> StatsUpload
+StatsUpload --> CentralDatabase
+StatsUpload --> BroadcastSystem
+StatsUpload --> PressConference
+PressConference --> End

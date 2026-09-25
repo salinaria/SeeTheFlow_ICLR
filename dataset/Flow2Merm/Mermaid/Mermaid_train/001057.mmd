@@ -1,0 +1,25 @@
+flowchart TD
+    A(["Start"]) --> B["Assess Hair Condition"]
+    B --> C{"Scalp irritated or abrasions?"}
+    C -->|"Yes"| D1[/"Do not proceed with perm or relaxer."/]
+    C -->|"No"| D2["Consider Recent Hair History"]
+    D1 --> E1(["End"])
+    D2 --> F{"Braids or extensions recently removed?"}
+    F -->|"Yes"| G["Wait for Scalp Recovery"]
+    F -->|"No"| H["Choose Chemical Treatment"]
+    G --> I["Scalp has recovered"] --> H
+    H --> J{"Choice is a perm?"}
+    J -->|"Yes"| K1["Perm procedure selected"]
+    J -->|"No"| K2{"Choice is a relaxer?"}
+    K1 --> L["Apply Chemical Treatment"]
+    K2 -->|"Yes"| M["Relaxer procedure selected"]
+    K2 -->|"No"| N[/"No chemical treatment selected."/] --> O(["End"])
+    L --> M --> P["Chemically styled hair"] --> Q["Evaluate Hair Dyeing"]
+    Q --> R{"Hair dyeing desired?"}
+    R -->|"Yes"| S{"At least 3 days since chemical styling?"}
+    R -->|"No"| T[/"No hair dyeing required."/] --> U["Consider Alternative Coloring Methods"]
+    S -->|"Yes"| V{"No more than 7 days since chemical styling?"}
+    S -->|"No"| W[/"Wait until it has been at least three days."/] --> U
+    V -->|"Yes"| X["Consult with Stylist"] --> Y["Stylist's recommendation"] --> U
+    V -->|"No"| Z[/"Wait to reach the appropriate time frame."/] --> U
+    U --> AA["Hair styled with clip-in weaves for color"] --> AB["Final Hair Care Advice"] --> AC[/"Provide guidance to avoid additional hair treatments that may increase the risk of damage."/] --> AD(["End"])

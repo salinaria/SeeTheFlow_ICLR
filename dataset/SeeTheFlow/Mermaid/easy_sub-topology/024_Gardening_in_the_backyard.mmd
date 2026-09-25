@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+Empty([Empty])
+MotivationCheck{MotivationCheck}
+WeatherMonitor{WeatherMonitor}
+PlantDatabase[(PlantDatabase)]
+ToolShed[(ToolShed)]
+End([End])
+
+Start --> Empty
+Empty --> MotivationCheck
+MotivationCheck -- Yes --> AssessSpace
+MotivationCheck -- No --> End
+WeatherMonitor -- Favorable --> SowSeeds
+WeatherMonitor -- Unfavorable --> InstallIrrigation
+PlantSelection -- Reference --> PlantDatabase
+BuySupplies -- Check availability --> ToolShed
+HarvestProduce --> CompostWaste
+CompostWaste --> End
+
+subgraph Planning Phase
+AssessSpace[AssessSpace]
+SoilTest[/SoilTest/]
+SunlightCheck{SunlightCheck}
+DesignLayout[DesignLayout]
+PlantSelection[PlantSelection]
+
+AssessSpace --> SoilTest
+SoilTest --> SunlightCheck
+SunlightCheck -- Adequate --> DesignLayout
+SunlightCheck -- Limited --> PlantSelection
+DesignLayout --> PlantSelection
+end
+
+subgraph Preparation Phase
+ClearArea[ClearArea]
+ImproveSoil[ImproveSoil]
+InstallIrrigation[InstallIrrigation]
+BuySupplies[/BuySupplies/]
+HireHelp[[HireHelp]]
+
+PlantSelection --> ClearArea
+ClearArea --> ImproveSoil
+ImproveSoil --> InstallIrrigation
+InstallIrrigation --> BuySupplies
+BuySupplies --> HireHelp
+HireHelp -- Guidance received --> WeatherMonitor
+end
+
+subgraph Planting and Care Phase
+SowSeeds[SowSeeds]
+TransplantSeedlings[TransplantSeedlings]
+WaterInitial[WaterInitial]
+MulchBeds[MulchBeds]
+PestDecision{PestDecision}
+ApplyTreatment[[ApplyTreatment]]
+HealthyDecision{HealthyDecision}
+HarvestProduce[HarvestProduce]
+CompostWaste[CompostWaste]
+
+SowSeeds --> TransplantSeedlings
+TransplantSeedlings --> WaterInitial
+WaterInitial --> MulchBeds
+MulchBeds --> PestDecision
+PestDecision -- Yes --> ApplyTreatment
+PestDecision -- No --> HealthyDecision
+ApplyTreatment --> HealthyDecision
+HealthyDecision -- Thriving --> HarvestProduce
+HealthyDecision -- Issues detected --> HireHelp
+end

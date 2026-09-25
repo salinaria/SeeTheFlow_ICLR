@@ -1,0 +1,53 @@
+flowchart TD
+    A([Start Printer Troubleshooting])
+    B[User reports printer malfunction]
+    C{Is the printer powered on?}
+    D[Connect printer to power source]
+    E[/Verify wall outlet voltage/]
+    F[Inspect power and USB cables]
+    G{Cable damaged?}
+    H[Replace faulty cable]
+    I[Restart the printer device]
+    J{Printer shows ready status?}
+    K[Clear pending print jobs]
+    L[(Print Queue Database)]
+    M[/Send test print command/]
+    N{Did the test page print correctly?}
+    O[[Install or Update Printer Drivers]]
+    P[(Driver Repository)]
+    Q[Check ink or toner levels]
+    R{Ink or toner low?}
+    S[Replace ink or toner cartridge]
+    T{Hardware fault suspected?}
+    U[/Contact authorized service center/]
+    V([Issue Resolved])
+    W([ ])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    C -- Yes --> F
+    D --> E
+    E -- Power confirmed --> F
+    F --> G
+    G -- Yes --> H
+    G -- No --> I
+    H --> I
+    I --> J
+    J -- No --> K
+    J -- Yes --> M
+    K --> L
+    L --> M
+    M --> N
+    N -- Yes --> V
+    N -- No --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- Yes --> S
+    R -- No --> T
+    S --> M
+    T -- Yes --> U
+    T -- No --> O
+    U --> W
+    V --> W

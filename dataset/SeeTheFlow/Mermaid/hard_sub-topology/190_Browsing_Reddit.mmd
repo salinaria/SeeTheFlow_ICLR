@@ -1,0 +1,145 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+
+UserDB[(UserDB)]
+ContentDB[(ContentDB)]
+AdDB[(AdDB)]
+CDN[(CDN)]
+
+Start --> Landing
+Landing[Landing]
+Landing -->|e| CDN
+CDN -->|e| Landing
+Landing --> HomeChoice{HomeChoice}
+
+HomeChoice -->|e| PublicFeed
+HomeChoice -->|e| PersonalizedFeed
+
+PublicFeed[PublicFeed]
+PersonalizedFeed[PersonalizedFeed]
+
+PublicFeed --> BrowseAction
+PersonalizedFeed --> BrowseAction
+
+BrowseAction[BrowseAction]
+BrowseAction --> ContentDB
+ContentDB -->|e| BrowseAction
+
+BrowseAction --> SelectPost{SelectPost}
+SelectPost -->|e| ViewPost
+SelectPost -->|e| ContinueScroll
+
+ContinueScroll[ContinueScroll]
+ContinueScroll --> BrowseAction
+
+ViewPost[[ViewPost]]
+ViewPost --> LoadComments
+LoadComments[LoadComments]
+LoadComments -->|e| ContentDB
+ContentDB -->|e| LoadComments
+LoadComments --> DisplayPost
+DisplayPost[DisplayPost]
+
+DisplayPost --> PostAction{PostAction}
+PostAction -->|e| Upvote
+PostAction -->|e| Comment
+PostAction -->|e| Share
+PostAction -->|e| Save
+PostAction -->|e| BrowseAction
+
+Upvote[Upvote]
+Upvote -->|e| ContentDB
+Upvote --> DisplayPost
+
+Comment[/Comment/]
+Comment --> ValidateComment{ValidateComment}
+ValidateComment -->|e| StoreComment
+ValidateComment -->|e| CommentError
+StoreComment[StoreComment]
+StoreComment --> ContentDB
+StoreComment --> DisplayPost
+CommentError[CommentError]
+CommentError --> DisplayPost
+
+Share[Share]
+Share -->|e| DisplayPost
+
+Save[Save]
+Save -->|e| UserDB
+Save --> DisplayPost
+
+subgraph Account_Access [Account_Access]
+LoginPage[LoginPage]
+EnterCredentials[/EnterCredentials/]
+ValidateUser{ValidateUser}
+CreateSession[CreateSession]
+AuthError[AuthError]
+RegisterPage[RegisterPage]
+SubmitRegistration[/SubmitRegistration/]
+CreateAccount[CreateAccount]
+EndSession[EndSession]
+end
+
+HomeChoice -->|e| LoginPage
+LoginPage --> EnterCredentials
+EnterCredentials --> ValidateUser
+ValidateUser -->|e| CreateSession
+ValidateUser -->|e| AuthError
+CreateSession --> UserDB
+CreateSession --> PersonalizedFeed
+AuthError --> LoginPage
+
+HomeChoice -->|e| RegisterPage
+RegisterPage --> SubmitRegistration
+SubmitRegistration --> CreateAccount
+CreateAccount --> UserDB
+CreateAccount --> CreateSession
+
+PersonalizedFeed --> EndSession
+EndSession -->|e| UserDB
+EndSession --> PublicFeed
+
+subgraph Community_Exploration [Community_Exploration]
+SearchBar[/SearchBar/]
+ProcessSearch[ProcessSearch]
+SearchResults[SearchResults]
+SelectSubreddit{SelectSubreddit}
+SubredditPage[[SubredditPage]]
+FilterPosts[FilterPosts]
+JoinCommunity{JoinCommunity}
+JoinAction[JoinAction]
+end
+
+BrowseAction --> SearchBar
+SearchBar --> ProcessSearch
+ProcessSearch -->|e| ContentDB
+ProcessSearch --> SearchResults
+SearchResults --> SelectSubreddit
+SelectSubreddit -->|e| SubredditPage
+SelectSubreddit -->|e| BrowseAction
+
+SubredditPage --> FilterPosts
+FilterPosts -->|e| ContentDB
+FilterPosts --> SubredditPage
+
+SubredditPage --> JoinCommunity
+JoinCommunity -->|e| JoinAction
+JoinCommunity -->|e| SubredditPage
+JoinAction --> UserDB
+JoinAction --> SubredditPage
+
+BrowseAction --> AdTrigger{AdTrigger}
+AdTrigger -->|e| LoadAd
+AdTrigger -->|e| BrowseAction
+LoadAd[LoadAd]
+LoadAd --> AdDB
+AdDB -->|e| LoadAd
+LoadAd --> BrowseAction
+
+BrowseAction --> ExitChoice{ExitChoice}
+ExitChoice -->|e| End
+ExitChoice -->|e| Idle
+Idle --> BrowseAction

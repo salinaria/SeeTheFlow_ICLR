@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Start"]) --> B[/"Enter number 'num'"/]
+    B --> C["Set 'sum' to 0"]
+    C --> D["Set 'i' to 1"]
+    E{"i < num"} -->|Yes| F{"num % i == 0"}
+    D --> E
+    F -->|Yes| G["sum = sum + i"]
+    F -->|No| H["Increment 'i' by 1"]
+    G --> H
+    H --> E
+    E -->|No| I{"sum == num"}
+    I -->|Yes| J[/"Perfect Number"/]
+    I -->|No| K[/"Not a Perfect Number"/]
+    J --> L(["End"])
+    K --> L

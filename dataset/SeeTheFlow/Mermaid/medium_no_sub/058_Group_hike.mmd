@@ -1,0 +1,77 @@
+flowchart TD
+A([Group Hike Request Initiated])
+B[/Collect participant registrations/]
+C[Validate participant details]
+D{Minimum group size met?}
+E[Announce hike cancellation]
+F([ ])
+G[Select suitable hiking trail]
+H[/Check weather forecast/]
+I{Weather conditions safe?}
+J[Reschedule hike date]
+K[Notify participants about new date]
+L[(Participant Database)]
+M[Update attendance list]
+N[Assign hike leader and sweep]
+O[[Conduct risk assessment]]
+P{Risks acceptable?}
+Q[Adjust route plan]
+R[Prepare safety briefing materials]
+S[/Send equipment checklist to group/]
+T[Arrange transportation logistics]
+U{Transportation confirmed?}
+V[Book alternative transport]
+W[Gather at meeting point]
+X[Conduct safety briefing]
+Y{All participants present?}
+Z[Contact missing participants]
+AA[Start hike]
+AB[Monitor group pace and health]
+AC{Emergency occurs?}
+AD[[Activate emergency response]]
+AE[Document incident report]
+AF[Complete hike and cool down]
+AG[/Collect participant feedback/]
+AH[(Hike Records Archive)]
+AI([Hike Closed Successfully])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> AI
+D -- Yes --> G
+G --> H
+H --> I
+I -- Unsafe --> J
+J --> K
+K --> H
+I -- Safe --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+Q --> O
+P -- Yes --> R
+R --> S
+S --> T
+T --> U
+U -- No --> V
+V --> T
+U -- Yes --> W
+W --> X
+X --> Y
+Y -- No --> Z
+Z --> W
+Y -- Yes --> AA
+AA --> AB
+AB --> AC
+AC -- Yes --> AD
+AD --> AE
+AE --> AF
+AC -- No --> AF
+AF --> AG
+AG --> AH
+AH --> AI

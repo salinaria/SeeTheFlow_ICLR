@@ -1,0 +1,86 @@
+flowchart TD
+A([Patient Arrives at Hospital]) 
+B[/Collect patient identification and insurance details/]
+C[Create medical record]
+D[(Hospital Information System)]
+E[Perform initial clinical assessment]
+F{Is surgery required?}
+G[Provide alternative treatment plan]
+H([Patient Discharged])
+I[Schedule surgical procedure]
+J[/Obtain informed consent/]
+K{Consent signed?}
+L[Cancel surgery process]
+M([ ])
+N[Preoperative evaluation]
+O[/Order laboratory tests/]
+P[(Laboratory Database)]
+Q[Review test results]
+R{Are results within safe limits?}
+S[Optimize patient condition]
+T[[Anesthesia Preoperative Assessment]]
+U[Prepare operating room]
+V[Verify surgical instruments and equipment]
+W[/Transfer patient to operating room/]
+X[Administer anesthesia]
+Y{Patient stable under anesthesia?}
+Z[Perform surgical procedure]
+AA[Monitor vital signs continuously]
+AB{Any intraoperative complications?}
+AC[Manage complications]
+AD[[Surgical Closure Procedure]]
+AE[/Transfer patient to recovery room/]
+AF[Post anesthesia monitoring]
+AG{Stable for ward transfer?}
+AH[Transfer to surgical ward]
+AI[Postoperative care and medication]
+AJ[/Update electronic health record/]
+AK[(Clinical Records Database)]
+AL{Ready for discharge?}
+AM[Provide discharge instructions]
+AN([Surgery Process Completed])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+G --> H
+F -- Yes --> I
+I --> J
+J --> K
+K -- No --> L
+L --> M
+K -- Yes --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R -- No --> S
+S --> T
+R -- Yes --> T
+T --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y -- No --> AC
+Y -- Yes --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> AD
+AC --> AD
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- No --> AF
+AG -- Yes --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL -- No --> AI
+AL -- Yes --> AM
+AM --> AN

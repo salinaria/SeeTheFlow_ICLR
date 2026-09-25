@@ -1,0 +1,110 @@
+flowchart TD
+Start([Start])
+Empty1([Empty1])
+DefineVision[DefineVision]
+ApproveConcept{ApproveConcept}
+ReviseConcept[ReviseConcept]
+ConceptApproved[ConceptApproved]
+BudgetPlan[BudgetPlan]
+BudgetDB[(BudgetDB)]
+BudgetApproved{BudgetApproved}
+AdjustBudget[AdjustBudget]
+FormCommittee[FormCommittee]
+AssignRoles[AssignRoles]
+CreateTimeline[CreateTimeline]
+VenueResearch[VenueResearch]
+VenueSelected{VenueSelected}
+NegotiateVenue[NegotiateVenue]
+SignContract[SignContract]
+SponsorOutreach[SponsorOutreach]
+SponsorsSecured{SponsorsSecured}
+FollowUpSponsors[FollowUpSponsors]
+MarketingPlan[[MarketingPlan]]
+LaunchCampaign[LaunchCampaign]
+TicketSales[/TicketSales/]
+SalesMonitor[SalesMonitor]
+SalesOnTrack{SalesOnTrack}
+IntensifyMarketing[IntensifyMarketing]
+VolunteerRecruitment[VolunteerRecruitment]
+VolunteersConfirmed{VolunteersConfirmed}
+TrainingSession[TrainingSession]
+ProgramDesign[[ProgramDesign]]
+ConfirmSpeakers[ConfirmSpeakers]
+LogisticsPlan[LogisticsPlan]
+VendorBooking[VendorBooking]
+PermitsCheck{PermitsCheck}
+ApplyPermits[ApplyPermits]
+PermitsApproved{PermitsApproved}
+DonationSystem[/DonationSystem/]
+PaymentGateway[(PaymentGateway)]
+RiskAssessment[RiskAssessment]
+RiskMitigated{RiskMitigated}
+ContingencyPlan[ContingencyPlan]
+EventDayPrep[EventDayPrep]
+EventExecution[EventExecution]
+CollectDonations[/CollectDonations/]
+DonorDB[(DonorDB)]
+ReconcileAccounts[ReconcileAccounts]
+ImpactReport[ImpactReport]
+ThankYouNotes[ThankYouNotes]
+ArchiveData[ArchiveData]
+End([End])
+
+Start --> Empty1
+Empty1 --> DefineVision
+DefineVision --> ApproveConcept
+ApproveConcept -- No --> ReviseConcept
+ReviseConcept --> DefineVision
+ApproveConcept -- Yes --> ConceptApproved
+ConceptApproved --> BudgetPlan
+BudgetPlan --> BudgetDB
+BudgetPlan --> BudgetApproved
+BudgetApproved -- No --> AdjustBudget
+AdjustBudget --> BudgetPlan
+BudgetApproved -- Yes --> FormCommittee
+FormCommittee --> AssignRoles
+AssignRoles --> CreateTimeline
+CreateTimeline --> VenueResearch
+VenueResearch --> VenueSelected
+VenueSelected -- No --> VenueResearch
+VenueSelected -- Yes --> NegotiateVenue
+NegotiateVenue --> SignContract
+SignContract --> SponsorOutreach
+SponsorOutreach --> SponsorsSecured
+SponsorsSecured -- No --> FollowUpSponsors
+FollowUpSponsors --> SponsorOutreach
+SponsorsSecured -- Yes --> MarketingPlan
+MarketingPlan --> LaunchCampaign
+LaunchCampaign --> TicketSales
+TicketSales --> SalesMonitor
+SalesMonitor --> SalesOnTrack
+SalesOnTrack -- No --> IntensifyMarketing
+IntensifyMarketing --> LaunchCampaign
+SalesOnTrack -- Yes --> VolunteerRecruitment
+VolunteerRecruitment --> VolunteersConfirmed
+VolunteersConfirmed -- No --> VolunteerRecruitment
+VolunteersConfirmed -- Yes --> TrainingSession
+TrainingSession --> ProgramDesign
+ProgramDesign --> ConfirmSpeakers
+ConfirmSpeakers --> LogisticsPlan
+LogisticsPlan --> VendorBooking
+VendorBooking --> PermitsCheck
+PermitsCheck -- Yes --> ApplyPermits
+ApplyPermits --> PermitsApproved
+PermitsApproved -- No --> ApplyPermits
+PermitsCheck -- No --> DonationSystem
+PermitsApproved -- Yes --> DonationSystem
+DonationSystem --> PaymentGateway
+DonationSystem --> RiskAssessment
+RiskAssessment --> RiskMitigated
+RiskMitigated -- No --> ContingencyPlan
+ContingencyPlan --> RiskAssessment
+RiskMitigated -- Yes --> EventDayPrep
+EventDayPrep --> EventExecution
+EventExecution --> CollectDonations
+CollectDonations --> DonorDB
+CollectDonations --> ReconcileAccounts
+ReconcileAccounts --> ImpactReport
+ImpactReport --> ThankYouNotes
+ThankYouNotes --> ArchiveData
+ArchiveData --> End

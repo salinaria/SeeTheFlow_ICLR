@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+UserDB[(UserDB)]
+ContentDB[(ContentDB)]
+ProgressDB[(ProgressDB)]
+ModelAPI[[ModelAPI]]
+
+Start --> Login
+Login[/Login/]
+Login -->|e| AuthCheck
+AuthCheck{AuthCheck}
+AuthCheck -- Yes --> LoadProfile
+AuthCheck -- No --> AuthError
+AuthError[AuthError]
+AuthError --> Login
+
+LoadProfile[LoadProfile]
+LoadProfile --> UserDB
+UserDB -->|e| InitSession
+InitSession[InitSession]
+InitSession --> GoalInput
+
+subgraph Onboarding and Goal Setting
+GoalInput[/GoalInput/]
+GoalInput --> AnalyzeGoal
+AnalyzeGoal[[AnalyzeGoal]]
+AnalyzeGoal --> GoalClear
+GoalClear{GoalClear}
+GoalClear -- No --> ClarifyPrompt
+ClarifyPrompt[ClarifyPrompt]
+ClarifyPrompt --> GoalInput
+GoalClear -- Yes --> SetObjectives
+SetObjectives[SetObjectives]
+SetObjectives --> SelectLevel
+SelectLevel{SelectLevel}
+SelectLevel -- Yes --> Diagnostic
+SelectLevel -- No --> PlanPath
+Diagnostic[[Diagnostic]]
+Diagnostic --> EvaluateDiagnostic
+EvaluateDiagnostic[EvaluateDiagnostic]
+EvaluateDiagnostic --> PlanPath
+PlanPath[PlanPath]
+end
+
+PlanPath --> ContentDB
+ContentDB -->|e| PresentPlan
+PresentPlan[/PresentPlan/]
+PresentPlan -->|e| BeginModule
+
+subgraph Learning Cycle
+BeginModule([BeginModule])
+BeginModule --> PresentContent
+PresentContent[/PresentContent/]
+PresentContent --> CheckUnderstanding
+CheckUnderstanding{CheckUnderstanding}
+CheckUnderstanding -- No --> ProvideExplanation
+ProvideExplanation[[ProvideExplanation]]
+ProvideExplanation --> PresentContent
+CheckUnderstanding -- Yes --> PracticeTask
+PracticeTask[PracticeTask]
+PracticeTask --> SubmitWork
+SubmitWork[/SubmitWork/]
+SubmitWork --> EvaluateWork
+EvaluateWork[[EvaluateWork]]
+EvaluateWork --> FeedbackDecision
+FeedbackDecision{FeedbackDecision}
+FeedbackDecision -- No --> TargetedFeedback
+TargetedFeedback[TargetedFeedback]
+TargetedFeedback --> RetryTask
+RetryTask[RetryTask]
+RetryTask --> SubmitWork
+FeedbackDecision -- Yes --> RecordProgress
+RecordProgress[RecordProgress]
+end
+
+RecordProgress --> ProgressDB
+ProgressDB -->|e| ModuleComplete
+ModuleComplete{ModuleComplete}
+ModuleComplete -- Yes --> BeginModule
+ModuleComplete -- No --> FinalAssessment
+
+subgraph Assessment and Reflection
+FinalAssessment[[FinalAssessment]]
+FinalAssessment --> TakeAssessment
+TakeAssessment[/TakeAssessment/]
+TakeAssessment --> GradeAssessment
+GradeAssessment[[GradeAssessment]]
+GradeAssessment --> PassedCheck
+PassedCheck{PassedCheck}
+PassedCheck -- No --> RecommendReview
+RecommendReview[RecommendReview]
+RecommendReview --> BeginModule
+PassedCheck -- Yes --> GenerateSummary
+GenerateSummary[GenerateSummary]
+GenerateSummary --> ReflectPrompt
+ReflectPrompt[/ReflectPrompt/]
+ReflectPrompt --> CaptureReflection
+CaptureReflection[CaptureReflection]
+end
+
+CaptureReflection --> ProgressDB
+GenerateSummary --> PresentSummary
+PresentSummary[/PresentSummary/]
+PresentSummary --> End
+End --> Idle

@@ -1,0 +1,97 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B{B}
+C([C])
+Z([Z])
+DB[(DB)]
+EMS[[EMS]]
+SUP[[SUP]]
+
+A --> B
+B -- No --> C
+C --> EMS
+B -- Yes --> D
+
+subgraph Scene_Management [Scene_Management]
+D[D]
+E[E]
+F[F]
+G{G}
+H[H]
+I[I]
+J[/J/]
+K[K]
+L[L]
+end
+
+D --> E
+E --> F
+F --> G
+G -- Yes --> H
+H --> I
+G -- No --> I
+I --> J
+J --> K
+K --> L
+L --> M
+
+subgraph Primary_Assessment [Primary_Assessment]
+M[M]
+N{N}
+O[O]
+P[P]
+Q{Q}
+R[R]
+S{S}
+T[T]
+U[/U/]
+V[[V]]
+W[W]
+end
+
+M --> N
+N -- No --> O
+N -- Yes --> X
+O --> P
+P --> Q
+Q -- No --> T
+Q -- Yes --> R
+R --> S
+S -- No --> T
+S -- Yes --> W
+T --> U
+U --> V
+V --> EMS
+W --> X
+
+subgraph Secondary_Care [Secondary_Care]
+X[X]
+Y[/Y/]
+AA[AA]
+AB{AB}
+AC[AC]
+AD[AD]
+AE[AE]
+AF{AF}
+AG[[AG]]
+AH[AH]
+AI[AI]
+end
+
+X --> Y
+Y --> AA
+AA --> AB
+AB -- Yes --> AC
+AC --> AD
+AB -- No --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AG --> EMS
+AF -- No --> AH
+AH --> AI
+AI --> DB
+EMS --> DB
+DB --> Z

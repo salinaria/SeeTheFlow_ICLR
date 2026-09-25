@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+MatchDB[(Match Statistics Database)]
+
+Start --> Transition
+Transition --> Arrival[/Players arrive and check equipment/]
+Arrival --> Warmup
+
+subgraph PreMatch Phase
+Warmup[Pre-match warm-up rally]
+CoinToss[Conduct coin toss]
+DecisionServe{Who serves first?}
+AssignServe[Assign first server]
+AssignReceive[Assign first receiver]
+ScoreReset[Initialize score to zero]
+
+Warmup --> CoinToss
+CoinToss --> DecisionServe
+DecisionServe -- Player A --> AssignServe
+DecisionServe -- Player B --> AssignReceive
+AssignServe --> ScoreReset
+AssignReceive --> ScoreReset
+end
+
+ScoreReset --> ServeStart
+
+subgraph Rally Execution
+ServeStart[Legal serve attempt]
+ServeCheck{Was the serve legal?}
+FaultCall[Call service fault]
+RallyPlay[Ball exchanged across net]
+PointEnd{Point decided?}
+AwardPoint[Update player score]
+NetEdge[/Ball contacts net or edge/]
+
+ServeStart --> ServeCheck
+ServeCheck -- No --> FaultCall
+ServeCheck -- Yes --> RallyPlay
+FaultCall --> AwardPoint
+RallyPlay --> NetEdge
+NetEdge --> PointEnd
+PointEnd -- Yes --> AwardPoint
+PointEnd -- No --> RallyPlay
+end
+
+AwardPoint --> MatchDB
+AwardPoint --> GameCheck
+
+subgraph Game Progression
+GameCheck{Has a player reached 11 with 2 point lead?}
+DeuceCheck{Is the score tied at 10-10?}
+ContinuePlay[Switch server every two points]
+DeclareGame[Announce game winner]
+MatchCheck{Match winner determined?}
+DeclareMatch[Announce match winner]
+
+GameCheck -- No --> DeuceCheck
+DeuceCheck -- Yes --> ContinuePlay
+DeuceCheck -- No --> ContinuePlay
+ContinuePlay --> ServeStart
+GameCheck -- Yes --> DeclareGame
+DeclareGame --> MatchCheck
+MatchCheck -- No --> ScoreReset
+MatchCheck -- Yes --> DeclareMatch
+end
+
+DeclareMatch --> [[Umpire Review Routine]]
+[[Umpire Review Routine]] --> End

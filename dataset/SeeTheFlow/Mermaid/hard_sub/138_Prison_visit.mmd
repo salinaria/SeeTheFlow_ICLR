@@ -1,0 +1,140 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Visit Intent Initiated])
+END([Visit Completed])
+ABORT([Visit Terminated])
+PRISON_DB[(Prison Management Database)]
+SECURITY_DB[(Security Watchlist Database)]
+NOTIFY[/Send Notifications/]
+LOG[(Audit Log Records)]
+
+START --> A1
+END --> LOG
+ABORT --> LOG
+
+subgraph Pre-Visit Authorization
+A1[Visitor reviews prison visitation policy]
+A2[/Submit visit request form/]
+A3[Verify visitor identity]
+A4{Is visitor registered?}
+A5[Create visitor profile]
+A6[Background check process]
+A7{Cleared by security?}
+A8[Schedule visit date and time]
+A9[/Send confirmation email/]
+A10[[Appeal background decision]]
+A11([ ])
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 --> A6
+A6 --> SECURITY_DB
+SECURITY_DB --> A7
+A7 -- No --> A10
+A7 -- Yes --> A8
+A8 --> A9
+A9 --> PRISON_DB
+A10 -- Approved --> A8
+A10 -- Rejected --> ABORT
+A9 --> A11
+end
+
+subgraph Arrival and Security Screening
+B1[Visitor arrives at prison facility]
+B2[/Present identification at gate/]
+B3[Check appointment in system]
+B4{Valid appointment?}
+B5[Escort to security screening]
+B6[Personal belongings inspection]
+B7{Prohibited items found?}
+B8[Confiscate unauthorized items]
+B9[Visitor locker assignment]
+B10[Metal detector scan]
+B11{Alarm triggered?}
+B12[Secondary manual search]
+B13{Cleared after search?}
+B14([ ])
+
+A11 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> PRISON_DB
+PRISON_DB --> B4
+B4 -- No --> ABORT
+B4 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B9
+B8 --> B9
+B9 --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> C1
+B12 --> B13
+B13 -- No --> ABORT
+B13 -- Yes --> C1
+end
+
+subgraph Visit Execution and Monitoring
+C1[Escort visitor to designated visiting area]
+C2[/Visitor check-in confirmation/]
+C3[Notify inmate of visitor arrival]
+C4[[Inmate movement coordination]]
+C5[Supervised visitation session]
+C6{Any rule violation observed?}
+C7[Issue warning to visitor and inmate]
+C8{Serious breach?}
+C9[Terminate visit immediately]
+C10[Document incident report]
+C11[Standard visit duration completed]
+C12{Time expired?}
+C13[Escort inmate back to housing unit]
+C14[Escort visitor to exit processing]
+C15([ ])
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C11
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C11
+C9 --> C10
+C10 --> LOG
+C9 --> ABORT
+C11 --> C12
+C12 -- No --> C5
+C12 -- Yes --> C13
+C13 --> C14
+C14 --> C15
+end
+
+C15 --> D1
+subgraph Exit and Post-Visit Processing
+D1[Return personal belongings]
+D2[/Visitor signs exit log/]
+D3[Collect visitor feedback]
+D4[Update visitation records]
+D5{Follow-up required?}
+D6[Schedule next eligible visit]
+D7([ ])
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> PRISON_DB
+D4 --> D5
+D5 -- Yes --> D6
+D5 -- No --> END
+D6 --> NOTIFY
+NOTIFY --> END
+D2 --> D7
+end

@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Arrest Triggered])
+End([Case Handover or Release])
+Void([ ])
+
+WarrantDB[(Warrant Database)]
+CustodyDB[(Custody Records)]
+
+Start --> Report[/Receive complaint or observe incident/]
+Report --> Assess{Is there probable cause?}
+Assess -- No --> Void
+Void --> End
+Assess -- Yes --> Dispatch[Notify dispatch and request backup]
+Dispatch --> WarrantCheck[/Run warrant and identity check/]
+WarrantCheck --> WarrantDB
+WarrantDB --> Confirm{Active warrant found?}
+
+subgraph Pre-Arrest Assessment
+RightsReview[Review legal grounds for arrest]
+RiskEval[Evaluate threat and flight risk]
+SupervisorNotify[[Notify supervising officer]]
+Confirm -- Yes --> RightsReview
+Confirm -- No --> RightsReview
+RightsReview --> RiskEval
+RiskEval --> SupervisorNotify
+end
+
+SupervisorNotify --> Approach[Approach suspect safely]
+
+subgraph Arrest Execution
+Identify[Identify as law enforcement officer]
+Inform[Inform suspect of reason for arrest]
+Compliance{Is suspect compliant?}
+Restrain[Apply restraints]
+Force[[Use of force protocol]]
+Search[Conduct safety search]
+Seize[/Secure evidence and personal property/]
+Identify --> Inform
+Inform --> Compliance
+Compliance -- Yes --> Restrain
+Compliance -- No --> Force
+Force --> Restrain
+Restrain --> Search
+Search --> Seize
+end
+
+Approach --> Identify
+
+subgraph Post-Arrest Processing
+Transport[Transport to detention facility]
+Booking[/Collect biometrics and personal data/]
+Medical{Medical attention required?}
+MedicalCare[[Provide medical evaluation]]
+Statement[Document arrest report]
+UpdateDB[/Update custody records/]
+Transport --> Booking
+Booking --> Medical
+Medical -- Yes --> MedicalCare
+Medical -- No --> Statement
+MedicalCare --> Statement
+Statement --> UpdateDB
+UpdateDB --> CustodyDB
+end
+
+Seize --> Transport
+CustodyDB --> End
+Booking -- Data verified --> Statement
+Search -- Contraband found --> Seize
+RiskEval -- High risk --> Dispatch

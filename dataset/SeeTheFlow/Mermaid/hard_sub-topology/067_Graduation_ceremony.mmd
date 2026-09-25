@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+ArchiveDB[(ArchiveDB)]
+MediaDB[(MediaDB)]
+
+Start --> RegistrationOpen
+Start -- Academic calendar confirmed --> PlanningKickoff
+
+subgraph Pre_Ceremony_Planning
+PlanningKickoff[PlanningKickoff]
+CommitteeFormed[CommitteeFormed]
+BudgetDraft[/BudgetDraft/]
+BudgetApprove{BudgetApprove}
+VenueBooking[VenueBooking]
+VendorSelection[VendorSelection]
+SecurityPlan[[SecurityPlan]]
+RehearsalSchedule[RehearsalSchedule]
+GuestListCompile[GuestListCompile]
+CommencementDB[(CommencementDB)]
+EligibilityCheck[[EligibilityCheck]]
+EligibilityApproved{EligibilityApproved}
+SendInvitations[/SendInvitations/]
+TicketDistribution[/TicketDistribution/]
+ProgramDesign[ProgramDesign]
+
+PlanningKickoff --> CommitteeFormed
+CommitteeFormed --> BudgetDraft
+BudgetDraft --> BudgetApprove
+BudgetApprove -- Yes --> VenueBooking
+BudgetApprove -- No revision required --> BudgetDraft
+VenueBooking --> VendorSelection
+VendorSelection --> SecurityPlan
+SecurityPlan --> RehearsalSchedule
+RehearsalSchedule --> GuestListCompile
+GuestListCompile --> SendInvitations
+SendInvitations --> TicketDistribution
+CommitteeFormed --> EligibilityCheck
+EligibilityCheck --> CommencementDB
+EligibilityCheck --> EligibilityApproved
+EligibilityApproved -- Yes --> ProgramDesign
+EligibilityApproved -- No pending credits --> EligibilityCheck
+ProgramDesign --> Transition1
+end
+
+subgraph Ceremony_Day_Operations
+CheckInDesk[/CheckInDesk/]
+RegaliaDistribution[RegaliaDistribution]
+LineUpOrganize[LineUpOrganize]
+ProcessionStart[ProcessionStart]
+OpeningSpeech[OpeningSpeech]
+KeynoteAddress[KeynoteAddress]
+AwardPresentation[AwardPresentation]
+NameAnnouncement[/NameAnnouncement/]
+DiplomaHandover[DiplomaHandover]
+PhotoCapture[[PhotoCapture]]
+AttendanceConfirm{AttendanceConfirm}
+SpecialPerformance[SpecialPerformance]
+ClosingSpeech[ClosingSpeech]
+Recessional[Recessional]
+
+Transition1 --> CheckInDesk
+CheckInDesk --> RegaliaDistribution
+RegaliaDistribution --> LineUpOrganize
+LineUpOrganize --> ProcessionStart
+ProcessionStart --> OpeningSpeech
+OpeningSpeech --> KeynoteAddress
+KeynoteAddress --> AwardPresentation
+AwardPresentation --> NameAnnouncement
+NameAnnouncement --> DiplomaHandover
+DiplomaHandover --> PhotoCapture
+PhotoCapture --> AttendanceConfirm
+AttendanceConfirm -- Yes --> SpecialPerformance
+AttendanceConfirm -- No missing graduate --> NameAnnouncement
+SpecialPerformance --> ClosingSpeech
+ClosingSpeech --> Recessional
+Recessional --> Transition2
+end
+
+subgraph Post_Ceremony_Activities
+VenueClearance[VenueClearance]
+ReturnRegalia[/ReturnRegalia/]
+FeedbackSurvey[/FeedbackSurvey/]
+MediaPublish[MediaPublish]
+CertificateMailing[CertificateMailing]
+FinancialReconcile[[FinancialReconcile]]
+ReportPrepare[ReportPrepare]
+ArchiveRecords[ArchiveRecords]
+
+Transition2 --> VenueClearance
+VenueClearance --> ReturnRegalia
+ReturnRegalia --> FinancialReconcile
+FinancialReconcile --> ReportPrepare
+ReportPrepare --> ArchiveRecords
+ArchiveRecords --> ArchiveDB
+MediaPublish --> MediaDB
+Recessional -- Event concluded --> FeedbackSurvey
+FeedbackSurvey --> MediaPublish
+DIPDecision{DIPDecision}
+CertificateMailing --> DIPDecision
+DIPDecision -- Yes --> CertificateMailing
+DIPDecision -- No delay --> ArchiveRecords
+end
+
+ArchiveRecords --> End
+MediaPublish --> End

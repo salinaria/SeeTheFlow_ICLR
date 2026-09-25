@@ -1,0 +1,117 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive([Archive])
+RegDB[(RegDB)]
+PolicyDB[(PolicyDB)]
+LessonsDB[(LessonsDB)]
+
+Start --> PlanTrigger{PlanTrigger}
+PlanTrigger -- Scheduled --> DefineScope
+PlanTrigger -- Incident-driven --> DefineScope
+PlanTrigger -- Compliance update --> ReviewRegulations
+
+ReviewRegulations[/ReviewRegulations/]
+ReviewRegulations --> RegDB
+RegDB --> DefineScope
+
+subgraph Planning Phase
+DefineScope[DefineScope]
+RiskAssess[RiskAssess]
+IdentifyScenarios[IdentifyScenarios]
+StakeholderList[StakeholderList]
+BudgetApproval{BudgetApproval}
+ReviseBudget[ReviseBudget]
+ApprovePlan[[ApprovePlan]]
+SetDate[SetDate]
+NotifyLeaders[/NotifyLeaders/]
+EndPlanning([EndPlanning])
+end
+
+DefineScope --> RiskAssess
+RiskAssess --> IdentifyScenarios
+IdentifyScenarios --> StakeholderList
+StakeholderList --> BudgetApproval
+BudgetApproval -- No --> ReviseBudget
+ReviseBudget --> BudgetApproval
+BudgetApproval -- Yes --> ApprovePlan
+ApprovePlan --> SetDate
+SetDate --> NotifyLeaders
+NotifyLeaders --> EndPlanning
+
+subgraph Preparation and Communication
+DevelopMaterials[DevelopMaterials]
+AssignRoles[AssignRoles]
+TrainWardens[[TrainWardens]]
+PrepareEquipment[PrepareEquipment]
+CommsPlan[CommsPlan]
+SendNotice[/SendNotice/]
+ConfirmAttendance{ConfirmAttendance}
+EscalateGaps[EscalateGaps]
+ReadyCheck([ReadyCheck])
+end
+
+EndPlanning --> DevelopMaterials
+DevelopMaterials --> AssignRoles
+AssignRoles --> TrainWardens
+TrainWardens --> PrepareEquipment
+PrepareEquipment --> CommsPlan
+CommsPlan --> SendNotice
+SendNotice --> ConfirmAttendance
+ConfirmAttendance -- No --> EscalateGaps
+EscalateGaps --> ConfirmAttendance
+ConfirmAttendance -- Yes --> ReadyCheck
+
+subgraph Drill Execution
+ActivateAlarm[ActivateAlarm]
+ObserveResponse[ObserveResponse]
+EvacuateStaff[EvacuateStaff]
+AccountHeadcount[/AccountHeadcount/]
+MissingPersons{MissingPersons}
+SearchProcedure[SearchProcedure]
+SimulateScenario[SimulateScenario]
+EngageFirstAid[[EngageFirstAid]]
+TimeTracking[/TimeTracking/]
+EndDrill([EndDrill])
+end
+
+ReadyCheck --> ActivateAlarm
+ActivateAlarm --> ObserveResponse
+ObserveResponse --> EvacuateStaff
+EvacuateStaff --> AccountHeadcount
+AccountHeadcount --> MissingPersons
+MissingPersons -- Yes --> SearchProcedure
+SearchProcedure --> AccountHeadcount
+MissingPersons -- No --> SimulateScenario
+SimulateScenario --> EngageFirstAid
+EngageFirstAid --> TimeTracking
+TimeTracking --> EndDrill
+
+subgraph Post-Drill Review
+CollectFeedback[/CollectFeedback/]
+AnalyzePerformance[AnalyzePerformance]
+CompareStandards{CompareStandards}
+DocumentFindings[DocumentFindings]
+CreateActionPlan[CreateActionPlan]
+AssignImprovements[AssignImprovements]
+UpdatePolicies[[UpdatePolicies]]
+ReportManagement[/ReportManagement/]
+CloseReview([CloseReview])
+end
+
+EndDrill --> CollectFeedback
+CollectFeedback --> AnalyzePerformance
+AnalyzePerformance --> CompareStandards
+CompareStandards -- No --> DocumentFindings
+CompareStandards -- Yes --> DocumentFindings
+DocumentFindings --> CreateActionPlan
+CreateActionPlan --> AssignImprovements
+AssignImprovements --> UpdatePolicies
+UpdatePolicies --> ReportManagement
+ReportManagement --> CloseReview
+
+CloseReview --> LessonsDB
+LessonsDB --> PolicyDB
+PolicyDB --> Archive
+Archive --> End

@@ -1,0 +1,45 @@
+flowchart TD
+    A([Start Installation]) 
+    B[Open the device app store]
+    C[/Search for the desired application/]
+    D{Is the app available?}
+    E[Select the application from results]
+    F[/Review app details and permissions/]
+    G{Are permissions acceptable?}
+    H[Tap the Install button]
+    I[[Authenticate Account]]
+    J{Is authentication successful?}
+    K[/Download application package/]
+    L[(App Store Server)]
+    M{Is download complete?}
+    N[Install app files on device]
+    O[[Run security scan]]
+    P{Did installation succeed?}
+    Q[Launch the installed app]
+    R([Installation Complete])
+    S[Display error message]
+    T([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> S
+    E --> F
+    F --> G
+    G -- Accept --> H
+    G -- Decline --> T
+    H --> I
+    I --> J
+    J -- Success --> K
+    J -- Failure --> S
+    K --> L
+    L -- Package Sent --> M
+    M -- Yes --> N
+    M -- No --> S
+    N --> O
+    O --> P
+    P -- Success --> Q
+    P -- Error --> S
+    Q --> R
+    S --> T

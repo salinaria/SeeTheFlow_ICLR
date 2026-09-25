@@ -1,0 +1,56 @@
+flowchart TD
+START([Stadiums])
+ETRANS([ ])
+Book[/Customer booking request/]
+CheckAvail{Ice slot available?}
+OfferAlt[Provide alternative time slots]
+ConfirmPay[/Process payment details/]
+PayDB[(Payment Records)]
+IssueTicket[Issue digital ticket]
+EntryScan[/Scan ticket at entrance/]
+Validate{Ticket valid?}
+Deny[Refuse entry and notify customer]
+AccessGate[Open access gate]
+LockerAssign[Assign locker and rental skates]
+RentalDB[(Inventory Database)]
+SafetyBrief[[Conduct safety briefing]]
+IcePrep[Resurface and inspect ice]
+TempCheck{Ice temperature within range?}
+AdjustTemp[Adjust refrigeration system]
+SessionStart[Begin skating session]
+Monitor[Monitor skaters and safety]
+Incident{Accident reported?}
+FirstAid[[Provide first aid procedure]]
+Report[/Log incident report/]
+CleanUp[Clean and close session]
+Feedback[/Collect customer feedback/]
+END([Stadiums])
+
+START --> ETRANS
+ETRANS --> Book
+Book --> CheckAvail
+CheckAvail -- No --> OfferAlt
+OfferAlt --> Book
+CheckAvail -- Yes --> ConfirmPay
+ConfirmPay --> PayDB
+PayDB -- Payment confirmed --> IssueTicket
+IssueTicket --> EntryScan
+EntryScan --> Validate
+Validate -- Invalid --> Deny
+Validate -- Valid --> AccessGate
+AccessGate --> LockerAssign
+LockerAssign --> RentalDB
+RentalDB --> SafetyBrief
+SafetyBrief --> IcePrep
+IcePrep --> TempCheck
+TempCheck -- No --> AdjustTemp
+AdjustTemp --> TempCheck
+TempCheck -- Yes --> SessionStart
+SessionStart --> Monitor
+Monitor --> Incident
+Incident -- Yes --> FirstAid
+FirstAid --> Report
+Report --> Monitor
+Incident -- No --> CleanUp
+CleanUp --> Feedback
+Feedback --> END

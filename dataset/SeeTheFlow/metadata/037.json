@@ -1,0 +1,72 @@
+{
+  "index": 37,
+  "context": "Organizing closet",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start])\n    B([ ])\n    C[/Gather all clothing items from closet/]\n    D[Empty the entire closet space]\n    E{Is closet completely cleared?}\n    F[Remove remaining items]\n    G[Proceed to sorting phase]\n    H[[Categorize items by type]]\n    I{Are there damaged or worn items?}\n    J[Set aside damaged clothing]\n    K[/Decide keep, donate, or discard/]\n    L{Keep item?}\n    M[Place in keep pile]\n    N[Move to donation box]\n    O[Discard responsibly]\n    P[(Inventory List)]\n    Q[Clean shelves and rods thoroughly]\n    R{Need storage solutions?}\n    S[[Install bins, dividers, or hangers]]\n    T[Arrange clothes by category and frequency]\n    U[/Update inventory records/]\n    V([Organized Closet Achieved])\n    W([ ])\n\n    A --> B\n    B --> C\n    C -- Items collected --> D\n    D --> E\n    E -- No --> F\n    F --> E\n    E -- Yes --> G\n    G --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> K\n    J --> K\n    K --> L\n    L -- Yes --> M\n    L -- Donate --> N\n    L -- Discard --> O\n    M --> P\n    N --> P\n    O --> P\n    P --> Q\n    Q --> R\n    R -- Yes --> S\n    R -- No --> T\n    S --> T\n    T --> U\n    U --> W\n    W --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Organizing Closet])\nEnd([Organized Closet Achieved])\nTransition([ ])\nInventoryDB[(Inventory List)]\nDonationCenter[(Donation Log)]\n\nStart --> AssessSpace\nAssessSpace -->|Space reviewed| Transition\nTransition --> SortItems\n\nsubgraph Preparation Phase\n    AssessSpace[Evaluate current closet space and layout]\n    GatherSupplies[Collect boxes, bins, and cleaning supplies]\n    SetGoals[/Define organization goals and preferences/]\nend\n\nsubgraph Sorting and Decision Phase\n    SortItems[Remove all items from closet]\n    Categorize[Group items by type and usage]\n    KeepDecision{Is the item frequently used?}\n    ConditionCheck{Is the item damaged or worn out?}\n    DonateItems[Place suitable items in donation box]\n    DiscardItems[Dispose of unusable items responsibly]\n    KeepItems[Set aside items to keep]\nend\n\nsubgraph Arrangement Phase\n    CleanCloset[Clean shelves, rods, and floor thoroughly]\n    PlanLayout[[Design functional storage layout]]\n    InstallOrganizers[Install shelves, dividers, and hooks]\n    ArrangeClothes[Hang and fold clothes neatly]\n    StoreAccessories[Organize shoes and accessories]\n    UpdateInventory[/Record kept items in inventory list/]\nend\n\nAssessSpace --> GatherSupplies\nGatherSupplies --> SetGoals\nSetGoals -->|Goals defined| SortItems\n\nSortItems --> Categorize\nCategorize --> KeepDecision\nKeepDecision -- Yes --> KeepItems\nKeepDecision -- No --> ConditionCheck\nConditionCheck -- Yes --> DonateItems\nConditionCheck -- No --> DiscardItems\n\nDonateItems -->|Log donation| DonationCenter\nDiscardItems --> CleanCloset\nKeepItems --> CleanCloset\nDonationCenter --> CleanCloset\n\nCleanCloset --> PlanLayout\nPlanLayout --> InstallOrganizers\nInstallOrganizers --> ArrangeClothes\nArrangeClothes --> StoreAccessories\nStoreAccessories --> UpdateInventory\nUpdateInventory --> InventoryDB\nInventoryDB -->|Inventory updated| End",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 23,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start Organizing Project])\n    Empty1([ ])\n    AssessSpace[Evaluate available closet space and constraints]\n    InventoryData[/Capture list of all clothing and accessories/]\n    CurrentInventoryDB[(Current Inventory)]\n    Empty2([ ])\n    SortByCategory[Group items by type and usage]\n    KeepDecision{Is the item worth keeping?}\n    DonateSell[Route items to donation or resale process]\n    RepairClean[Clean or repair selected items]\n    DiscardItems[Dispose of unusable items responsibly]\n    StoragePlanDoc[/Draft storage layout plan/]\n    DefineZones[Define zones for clothing categories]\n    AllocateShelves[Assign shelves and hanging areas]\n    InstallOrganizers[Install bins, dividers, and hooks]\n    OrganizerInventoryDB[(Organizer Assets)]\n    Empty3([ ])\n    ArrangeByFrequency[Place frequently used items at eye level]\n    FoldHangProcess[[Standard folding and hanging procedure]]\n    LabelSections[Create clear section labels]\n    LabelPrinterIO[/Print physical labels/]\n    QualityCheckDecision{Does the layout support easy access?}\n    ReorganizeAdjust[Adjust layout based on accessibility review]\n    MaintenanceSchedule[Create recurring maintenance routine]\n    CalendarDB[(Maintenance Calendar)]\n    SeasonalReview[Conduct seasonal wardrobe review]\n    TriggerSeasonDecision{Is season changing?}\n    RotateItems[Rotate seasonal items]\n    UpdateInventoryDB[(Updated Inventory)]\n    BackupDataSubroutine[[Backup inventory records]] \n    EndEmpty([ ])\n    End([Organized Closet Achieved])\n\n    Start --> Empty1\n    Empty1 --> AssessSpace\n    AssessSpace -- Space assessed --> InventoryData\n    InventoryData --> CurrentInventoryDB\n    CurrentInventoryDB -- Data stored --> Empty2\n    Empty2 --> SortByCategory\n    SortByCategory --> KeepDecision\n    KeepDecision -- Yes --> RepairClean\n    KeepDecision -- No --> DonateSell\n    DonateSell --> DiscardItems\n    RepairClean --> StoragePlanDoc\n    DiscardItems --> StoragePlanDoc\n    StoragePlanDoc -- Plan approved --> DefineZones\n    DefineZones --> AllocateShelves\n    AllocateShelves --> InstallOrganizers\n    InstallOrganizers --> OrganizerInventoryDB\n    OrganizerInventoryDB -- Assets logged --> Empty3\n    Empty3 --> ArrangeByFrequency\n    ArrangeByFrequency --> FoldHangProcess\n    FoldHangProcess -- Items prepared --> LabelSections\n    LabelSections --> LabelPrinterIO\n    LabelPrinterIO -- Labels printed --> QualityCheckDecision\n    QualityCheckDecision -- No --> ReorganizeAdjust\n    ReorganizeAdjust --> ArrangeByFrequency\n    QualityCheckDecision -- Yes --> MaintenanceSchedule\n    MaintenanceSchedule --> CalendarDB\n    CalendarDB -- Reminder set --> SeasonalReview\n    SeasonalReview --> TriggerSeasonDecision\n    TriggerSeasonDecision -- Yes --> RotateItems\n    TriggerSeasonDecision -- No --> EndEmpty\n    RotateItems --> UpdateInventoryDB\n    UpdateInventoryDB --> BackupDataSubroutine\n    BackupDataSubroutine -- Backup complete --> EndEmpty\n    EndEmpty --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Closet Organization])\nTrigger[/Motivation to declutter/]\nInventoryDB[(Clothing Inventory Log)]\nEnd([Organized Closet Achieved])\nExit([ ])\nReviewCycle[[Quarterly Review Routine]]\n\nStart --> Trigger\nTrigger -- Begin process --> A1\nEnd --> ReviewCycle\nReviewCycle -- Schedule next session --> Exit\n\nsubgraph Preparation Phase\nA1[Assess current closet condition]\nA2[/Take everything out of closet/]\nA3[Create sorting zones]\nA4{Is closet fully emptied?}\nA5[Remove remaining items]\nA6[Clean shelves and rods thoroughly]\nA7[/Gather storage supplies/]\nA8[[Plan layout structure]]\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A4\nA4 -- Yes --> A6\nA6 --> A7\nA7 --> A8\nend\n\nsubgraph Sorting and Decision Phase\nB1[Sort items by category]\nB2{Does item fit well?}\nB3{Is item damaged?}\nB4{Used in last year?}\nB5[Create keep pile]\nB6[Create donate pile]\nB7[Create discard pile]\nB8[/Record kept items/]\nB9[(Donation Bag Storage)]\n\nA8 --> B1\nB1 --> B2\nB2 -- Yes --> B4\nB2 -- No --> B6\nB4 -- Yes --> B5\nB4 -- No --> B6\nB3 -- Yes --> B7\nB3 -- No --> B5\nB5 --> B8\nB6 --> B9\nB7 --> B9\nend\n\nsubgraph Reorganization Phase\nC1[Group clothes by type]\nC2[Arrange by color]\nC3{Need additional storage?}\nC4[/Install bins or dividers/]\nC5[Place frequently used items at eye level]\nC6[Store seasonal items on upper shelves]\nC7[[Label sections clearly]]\nC8[Return items neatly to closet]\n\nB8 --> InventoryDB\nInventoryDB --> C1\nC1 --> C2\nC2 --> C3\nC3 -- Yes --> C4\nC3 -- No --> C5\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\nend\n\nC8 -- Closet organized --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 31,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Closet Organization])\n    B[/Assess current closet condition/]\n    C[Remove all items from closet]\n    D([ ])\n    E[Sort items into categories]\n    F{Is item damaged or unused?}\n    G[Place in donate pile]\n    H[Place in repair pile]\n    I[Return item to keep pile]\n    J[/Capture inventory details/]\n    K[(Closet Inventory Database)]\n    L[Measure closet dimensions]\n    M[/Record measurements/]\n    N[(Storage Plan Database)]\n    O{Is storage space sufficient?}\n    P[Design new storage layout]\n    Q[[Consult professional organizer]]\n    R[Purchase storage containers]\n    S[/Receive purchased items/]\n    T{All supplies available?}\n    U[Install shelves and rods]\n    V[Clean closet interior thoroughly]\n    W[Allow surfaces to dry completely]\n    X[Group clothing by type]\n    Y[Organize shoes by frequency]\n    Z[Arrange accessories in bins]\n    AA{Seasonal items present?}\n    AB[Move off-season items to storage]\n    AC[(External Storage Record)]\n    AD[Label all containers clearly]\n    AE[/Update inventory system/]\n    AF{Is closet visually balanced?}\n    AG[Adjust spacing and alignment]\n    AH[Perform final inspection]\n    AI{Meets organization standards?}\n    AJ[Schedule maintenance reminder]\n    AK[(Maintenance Schedule Database)]\n    AL([Closet Organized Successfully])\n    AM([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- Yes --> G\n    F -- Repairable --> H\n    F -- No --> I\n    G --> J\n    H --> J\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O -- No --> P\n    O -- Yes --> V\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T -- No --> R\n    T -- Yes --> U\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- Yes --> AB\n    AA -- No --> AD\n    AB --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF -- No --> AG\n    AF -- Yes --> AH\n    AG --> AH\n    AH --> AI\n    AI -- No --> X\n    AI -- Yes --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 45,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Organizing Project])\nEnd([Closet Fully Organized])\nTransition([ ])\n\nInventoryDB[(Inventory Log)]\nDonationDB[(Donation Record)]\nScheduleDB[(Maintenance Schedule)]\n\nStart --> Transition\nTransition --> AssessSpace\n\nAssessSpace[Evaluate closet space and constraints]\nAssessSpace -->|Log details| InventoryDB\nInventoryDB --> DefineGoals\n\nDefineGoals[Define organization goals]\nDefineGoals --> IsTimeAvailable{Is sufficient time available?}\n\nIsTimeAvailable -->|No| ScheduleSession\nIsTimeAvailable -->|Yes| EmptyCloset\n\nScheduleSession[Plan dedicated organizing session]\nScheduleSession --> ScheduleDB\nScheduleDB --> EmptyCloset\n\nsubgraph Preparation Phase\nEmptyCloset[Remove all items from closet]\nEmptyCloset --> CreateZones\n\nCreateZones[Designate sorting zones]\nCreateZones --> GatherSupplies\n\nGatherSupplies[Collect boxes, bags, labels]\nGatherSupplies --> CheckDamage{Any visible damage in closet?}\n\nCheckDamage -->|Yes| RepairCloset\nCheckDamage -->|No| StartSorting\n\nRepairCloset[Fix shelves or rods]\nRepairCloset --> StartSorting\n\nStartSorting[[Sorting Subroutine]]\nStartSorting --> CategorizeItems\n\nCategorizeItems[Group similar items together]\nCategorizeItems --> IdentifySeasonal\n\nIdentifySeasonal[Separate seasonal clothing]\nIdentifySeasonal --> IdentifyFrequency\n\nIdentifyFrequency[Mark frequently used items]\nIdentifyFrequency --> DecisionKeep{Keep this item?}\n\nDecisionKeep -->|Yes| KeepPile\nDecisionKeep -->|No| DecisionDonate\n\nKeepPile[Place in keep pile]\nKeepPile --> ContinueSorting\n\nDecisionDonate{Donate or discard?}\nDecisionDonate -->|Donate| DonationPile\nDecisionDonate -->|Discard| TrashPile\n\nDonationPile[/Prepare donation bag/]\nDonationPile --> DonationDB\nTrashPile[/Place item in trash bag/]\nTrashPile --> ContinueSorting\n\nContinueSorting{More items to review?}\nContinueSorting -->|Yes| CategorizeItems\nContinueSorting -->|No| EndSorting\n\nEndSorting([ ])\nend\n\nEndSorting --> StoragePlan\n\nsubgraph Organization Phase\nStoragePlan[Design storage layout]\nStoragePlan --> AllocateZones\n\nAllocateZones[Assign shelves and sections]\nAllocateZones --> InstallOrganizers\n\nInstallOrganizers[Install bins, dividers, hooks]\nInstallOrganizers --> PlaceFrequent\n\nPlaceFrequent[Store frequently used items at eye level]\nPlaceFrequent --> PlaceSeasonal\n\nPlaceSeasonal[Store seasonal items higher or lower]\nPlaceSeasonal --> LabelSections\n\nLabelSections[/Label shelves and bins/]\nLabelSections --> UpdateInventory\n\nUpdateInventory[Update inventory list]\nUpdateInventory --> InventoryDB\n\nInventoryDB --> QualityCheck\n\nQualityCheck{Is layout functional and accessible?}\nQualityCheck -->|No| AdjustLayout\nQualityCheck -->|Yes| CleanUp\n\nAdjustLayout[Refine placement for better flow]\nAdjustLayout --> PlaceFrequent\n\nCleanUp[Clean closet floor and surfaces]\nCleanUp --> MaintenancePlan\nend\n\nMaintenancePlan[[Maintenance Routine]]\nMaintenancePlan --> ScheduleReview\n\nScheduleReview[Schedule monthly review]\nScheduleReview --> ScheduleDB\nScheduleDB --> FinalReview\n\nFinalReview{Everything organized and documented?}\nFinalReview -->|No| AdjustLayout\nFinalReview -->|Yes| End\n\nEnd -->([ ])",
+      "validation": {
+        "ok": true,
+        "nodes": 39,
+        "edges": 47,
+        "subgraphs": 2,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

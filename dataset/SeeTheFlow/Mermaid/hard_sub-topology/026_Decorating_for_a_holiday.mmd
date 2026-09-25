@@ -1,0 +1,130 @@
+flowchart TD
+
+%% Global Triggers and Endpoints
+A([A]) 
+B[/B/]
+C[(C)]
+D([D])
+E([E])
+F([F])
+
+A -->|e| B
+B --> C
+C -->|e| G
+
+%% Planning Phase
+subgraph Planning Phase
+G[G]
+H{H}
+I[I]
+J[/J/]
+K[K]
+L[L]
+M[[M]] 
+N{N}
+O[O]
+P[P]
+Q[/Q/]
+R[R]
+S{S}
+T[T]
+end
+
+G --> H
+H -- No --> I
+H -- Yes --> K
+I -->|e| K
+K --> L
+L --> M
+M --> N
+N -- No --> O
+O -->|e| M
+N -- Yes --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+T -->|e| P
+S -- No --> E
+
+%% Procurement Phase
+subgraph Procurement and Preparation
+U[U]
+V[/V/]
+W{W}
+X[X]
+Y[Y]
+Z[/Z/]
+AA{AA}
+AB[AB]
+AC[(AC)]
+AD[AD]
+AE{AE}
+AF[AF]
+AG{AG}
+AH[AH]
+AI[AI]
+end
+
+E --> U
+U --> V
+V --> W
+W -- Yes --> X
+W -- No --> Y
+Y --> Z
+Z --> AA
+AA -- No --> Y
+AA -- Yes --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AD
+AE -- Yes --> AF
+AF --> AG
+AG -- No --> AH
+AH -->|e| AE
+AG -- Yes --> AI
+X --> AI
+
+%% Setup and Installation
+subgraph Setup and Installation
+AJ[[AJ]]
+AK[AK]
+AL[AL]
+AM[AM]
+AN{AN}
+AO[AO]
+AP[AP]
+AQ[AQ]
+AR[AR]
+AS{AS}
+AT[AT]
+AU[AU]
+AV{AV}
+AW[AW]
+AX[AX]
+end
+
+AI --> AJ
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AN
+AN -- No --> AO
+AN -- Yes --> AP
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS -- No --> AU
+AS -- Yes --> AT
+AT --> AU
+AU --> AV
+AV -- No --> AW
+AW -->|e| AU
+AV -- Yes --> AX
+
+%% Closure
+AX -->|e| D
+D --> E
+E --> F

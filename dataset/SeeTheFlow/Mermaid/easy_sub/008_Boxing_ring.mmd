@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+RulesDB[(Regulatory Records)]
+ScoreDB[(Official Score Database)]
+
+Start --> CheckEvent
+CheckEvent{Event sanctioned?}
+CheckEvent -- Yes --> SetupRing
+CheckEvent -- No --> End
+
+SetupRing[Prepare boxing ring structure]
+SetupRing --> InspectRing
+InspectRing{Safety inspection passed?}
+InspectRing -- Approved --> RegisterFighters
+InspectRing -- Failed --> SetupRing
+
+RegisterFighters[/Collect fighter registrations/]
+RegisterFighters --> MedicalCheck
+MedicalCheck{Medical clearance granted?}
+MedicalCheck -- Yes --> WeighIn
+MedicalCheck -- No --> End
+
+WeighIn[/Official weigh-in results/]
+WeighIn --> StoreRecords
+StoreRecords --> RulesDB
+RulesDB --> Transition
+
+subgraph Pre_Fight_Preparation
+CornerAssign[Assign red and blue corners]
+RefBrief[[Conduct referee briefing]]
+GearCheck[Inspect gloves and protective gear]
+FightReady{Both fighters ready?}
+CornerAssign --> RefBrief
+RefBrief --> GearCheck
+GearCheck --> FightReady
+FightReady -- Ready --> RingWalk
+FightReady -- Not ready --> GearCheck
+end
+
+Transition --> CornerAssign
+
+subgraph Live_Bout_Management
+RingWalk[Ring walk and introductions]
+StartRound[[Initiate round timer]]
+MonitorAction[Referee monitors exchanges]
+Knockdown{Knockdown occurs?}
+Count[/Referee count/]
+ScoreRound[Judges score the round]
+RingWalk --> StartRound
+StartRound --> MonitorAction
+MonitorAction --> Knockdown
+Knockdown -- Yes --> Count
+Knockdown -- No --> ScoreRound
+Count --> MonitorAction
+MonitorAction -- Round ends --> ScoreRound
+ScoreRound --> ScoreDB
+end
+
+subgraph Post_Fight_Process
+FinalBell[Final bell sounds]
+CollectCards[/Collect judges scorecards/]
+Decision{Winner determined?}
+Announce[[Announce official decision]]
+MedicalReview[Post-fight medical review]
+FinalBell --> CollectCards
+CollectCards --> Decision
+Decision -- Yes --> Announce
+Decision -- Draw --> Announce
+Announce --> MedicalReview
+end
+
+ScoreDB --> FinalBell
+MedicalReview --> End

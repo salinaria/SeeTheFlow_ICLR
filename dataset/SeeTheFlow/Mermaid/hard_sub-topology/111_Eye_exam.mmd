@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+
+EHR[(EHR)]
+BillingDB[(BillingDB)]
+DeviceCalibration[[DeviceCalibration]]
+PhysicianReview[[PhysicianReview]]
+
+Start --> CheckIn
+
+subgraph Reception and Administrative Intake
+CheckIn[CheckIn]
+VerifyID[/VerifyID/]
+NewPatient{NewPatient}
+CreateRecord[CreateRecord]
+RetrieveRecord[RetrieveRecord]
+ConsentForm[/ConsentForm/]
+UpdateHistory[UpdateHistory]
+PaymentPreAuth[/PaymentPreAuth/]
+QueuePatient[QueuePatient]
+end
+
+CheckIn --> VerifyID
+VerifyID --> NewPatient
+NewPatient -- Yes --> CreateRecord
+NewPatient -- No --> RetrieveRecord
+CreateRecord --> EHR
+RetrieveRecord --> EHR
+CreateRecord --> ConsentForm
+RetrieveRecord --> ConsentForm
+ConsentForm --> UpdateHistory
+UpdateHistory --> PaymentPreAuth
+PaymentPreAuth -- Approved --> QueuePatient
+PaymentPreAuth -- Denied --> BillingIssue
+BillingIssue[BillingIssue]
+BillingIssue --> PaymentPreAuth
+
+QueuePatient --> DeviceCalibration
+
+subgraph Pre-Examination Assessment
+CallPatient[CallPatient]
+MeasureVA[MeasureVA]
+AutoRefraction[AutoRefraction]
+IOPTest[IOPTest]
+ColorVision[ColorVision]
+StereoTest[StereoTest]
+PrelimFindings[/PrelimFindings/]
+AbnormalIOP{AbnormalIOP}
+FlagUrgent[FlagUrgent]
+end
+
+DeviceCalibration -- Completed --> CallPatient
+QueuePatient -- Ready --> CallPatient
+CallPatient --> MeasureVA
+MeasureVA --> AutoRefraction
+AutoRefraction --> IOPTest
+IOPTest --> ColorVision
+ColorVision --> StereoTest
+StereoTest --> PrelimFindings
+IOPTest --> AbnormalIOP
+AbnormalIOP -- Yes --> FlagUrgent
+AbnormalIOP -- No --> PrelimFindings
+FlagUrgent --> PhysicianReview
+
+subgraph Comprehensive Eye Examination
+EscortRoom[EscortRoom]
+SubjectiveRefraction[SubjectiveRefraction]
+SlitLamp[SlitLamp]
+PupilDilation{PupilDilation}
+DilatePupils[DilatePupils]
+WaitDilation[WaitDilation]
+Fundoscopy[Fundoscopy]
+VisualField[VisualField]
+ImagingNeeded{ImagingNeeded}
+OCTScan[OCTScan]
+FundusPhoto[FundusPhoto]
+Diagnosis[Diagnosis]
+TreatmentPlan[TreatmentPlan]
+PatientEducation[/PatientEducation/]
+end
+
+PrelimFindings --> EscortRoom
+FlagUrgent -- Immediate --> EscortRoom
+EscortRoom --> SubjectiveRefraction
+SubjectiveRefraction --> SlitLamp
+SlitLamp --> PupilDilation
+PupilDilation -- Yes --> DilatePupils
+PupilDilation -- No --> Fundoscopy
+DilatePupils --> WaitDilation
+WaitDilation --> Fundoscopy
+Fundoscopy --> VisualField
+VisualField --> ImagingNeeded
+ImagingNeeded -- Yes --> OCTScan
+ImagingNeeded -- No --> Diagnosis
+OCTScan --> FundusPhoto
+FundusPhoto --> Diagnosis
+Diagnosis --> TreatmentPlan
+TreatmentPlan --> PatientEducation
+PatientEducation --> PhysicianReview
+
+PhysicianReview -- Signed --> EHR
+PhysicianReview --> GeneratePrescription
+GeneratePrescription[/GeneratePrescription/]
+GeneratePrescription --> BillingProcess
+
+subgraph Checkout and Follow-Up
+BillingProcess[BillingProcess]
+ScheduleFollowUp[/ScheduleFollowUp/]
+ProvideDocuments[ProvideDocuments]
+CloseVisit[CloseVisit]
+end
+
+BillingProcess --> BillingDB
+BillingProcess --> ScheduleFollowUp
+ScheduleFollowUp --> ProvideDocuments
+ProvideDocuments --> CloseVisit
+CloseVisit --> End
+End --> ExitEmpty

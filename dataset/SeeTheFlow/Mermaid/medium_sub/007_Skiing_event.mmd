@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Stadiums])
+Transition([ ])
+End([Stadiums])
+WeatherDB[(Weather Database)]
+ResultsDB[(Results Archive)]
+LiveFeed[/Broadcast Signal/]
+
+Start --> Transition
+Transition --> REG1
+Transition --> Weather1
+Results3 --> End
+Media3 --> LiveFeed
+
+subgraph Registration and Accreditation
+REG1[Open athlete registration portal]
+REG2[/Collect personal and medical data/]
+REG3[Verify eligibility criteria]
+REG4{Documents complete?}
+REG5[Request missing information]
+REG6[Approve athlete entry]
+REG7[[Issue accreditation badge]]
+REG8[(Participant Database)]
+REG1 --> REG2
+REG2 --> REG3
+REG3 --> REG4
+REG4 -- No --> REG5
+REG5 --> REG2
+REG4 -- Yes --> REG6
+REG6 --> REG7
+REG7 --> REG8
+end
+
+subgraph Course Preparation and Safety
+Course1[Design ski course layout]
+Course2[Mark gates and boundaries]
+Course3[Install timing sensors]
+Course4[/Retrieve weather forecast/]
+Course5{Weather conditions safe?}
+Course6[Delay or reschedule event]
+Course7[Prepare medical stations]
+Course8[[Conduct safety inspection]]
+Course1 --> Course2
+Course2 --> Course3
+Course3 --> Course8
+Course4 --> Course5
+Course5 -- No --> Course6
+Course5 -- Yes --> Course7
+Course7 --> Course8
+Weather1 --> Course4
+end
+
+subgraph Competition Execution
+Race1[Conduct pre-race briefing]
+Race2{Athlete ready at start gate?}
+Race3[Authorize start countdown]
+Race4[Monitor descent performance]
+Race5[/Capture time and penalties/]
+Race6{Incident detected?}
+Race7[Dispatch rescue team]
+Race8[Validate final time]
+Race9[[Publish provisional results]]
+Race10[(Timing System Database)]
+Race1 --> Race2
+Race2 -- No --> Race3
+Race2 -- Yes --> Race3
+Race3 --> Race4
+Race4 --> Race5
+Race5 --> Race6
+Race6 -- Yes --> Race7
+Race6 -- No --> Race8
+Race7 --> Race8
+Race8 --> Race9
+Race5 --> Race10
+end
+
+subgraph Results and Media
+Results1[Review official results]
+Results2{Protest submitted?}
+Results3[Confirm final rankings]
+Results4[/Distribute results to media/]
+Media1[Prepare award ceremony]
+Media2[Present medals to winners]
+Media3[Close event operations]
+Results1 --> Results2
+Results2 -- Yes --> Results1
+Results2 -- No --> Results3
+Results3 --> Results4
+Results4 --> Media1
+Media1 --> Media2
+Media2 --> Media3
+end
+
+REG8 --> Race1
+Course8 -- Approved --> Race1
+Race9 --> Results1
+Results3 --> ResultsDB
+Course4 --> WeatherDB
+Race9 -- Live update --> LiveFeed
+Media3 --> End

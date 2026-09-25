@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Project idea emerges])
+Intake[/Gather business requirements and goals/]
+Approval{Scope approved?}
+End([Website live and monitored])
+Abort([ ])
+Hosting[(Hosting Server)]
+Repo[(Source Code Repository)]
+
+Start --> Intake
+Intake --> Approval
+Approval -- No --> Abort
+Approval -- Yes --> Hosting
+
+subgraph Planning and Strategy
+    Research[Conduct market and user research]
+    Personas[Define target audience personas]
+    Sitemap[Create sitemap structure]
+    Features{Complex features required?}
+    Backlog[[Create prioritized product backlog]]
+end
+
+Intake --> Research
+Research --> Personas
+Personas --> Sitemap
+Sitemap --> Features
+Features -- Yes --> Backlog
+Features -- No --> Backlog
+
+subgraph Design and Content
+    Wireframes[Design wireframes for key pages]
+    UIUX[Create high fidelity UI design]
+    ContentPlan[Develop content strategy]
+    Assets[/Collect media and brand assets/]
+    DesignReview{Design approved?}
+end
+
+Backlog --> Wireframes
+Wireframes --> UIUX
+UIUX --> DesignReview
+DesignReview -- Revisions needed --> Wireframes
+DesignReview -- Approved --> ContentPlan
+ContentPlan --> Assets
+
+subgraph Development and Testing
+    SetupEnv[Setup development environment]
+    Frontend[Implement frontend components]
+    Backend[Develop backend services]
+    Database[(Application Database)]
+    Integrations[[Integrate third party services]]
+    Testing{All tests pass?}
+end
+
+Assets --> SetupEnv
+SetupEnv --> Repo
+Repo --> Frontend
+Repo --> Backend
+Backend --> Database
+Frontend --> Integrations
+Backend --> Integrations
+Integrations --> Testing
+Testing -- No --> Frontend
+Testing -- Yes --> Hosting
+
+Hosting --> End

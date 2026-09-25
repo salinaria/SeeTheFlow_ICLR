@@ -1,0 +1,136 @@
+flowchart TD
+    Start([Start])
+    End([End])
+    EmptyArchive([EmptyArchive])
+    RIS[(RIS)]
+    PACS[(PACS)]
+    BillingDB[(BillingDB)]
+    QualityRegistry[(QualityRegistry)]
+
+    OrderReceived[/OrderReceived/]
+    CheckOrder[CheckOrder]
+    OrderComplete{OrderComplete}
+    ClarifyOrder[ClarifyOrder]
+    ScheduleExam[ScheduleExam]
+    NotifyPatient[/NotifyPatient/]
+    PatientArrives([PatientArrives])
+    ArchiveLongTerm[ArchiveLongTerm]
+
+    Start --> OrderReceived
+    OrderReceived --> CheckOrder
+    CheckOrder --> OrderComplete
+    OrderComplete -- No --> ClarifyOrder
+    ClarifyOrder --> CheckOrder
+    OrderComplete -- Yes --> ScheduleExam
+    ScheduleExam --> NotifyPatient
+    NotifyPatient --> PatientArrives
+    OrderReceived --> RIS
+    SignReport --> RIS
+    SubmitBilling --> BillingDB
+    UpdateRegistry --> QualityRegistry
+    ArchiveLongTerm --> PACS
+    ArchiveLongTerm --> EmptyArchive
+    EmptyArchive --> End
+
+    subgraph Patient_Preparation_Phase
+        RegisterPatient[RegisterPatient]
+        VerifyIdentity[VerifyIdentity]
+        ConsentForm[/ConsentForm/]
+        ConsentSigned{ConsentSigned}
+        AssessContra[AssessContra]
+        ContraClear{ContraClear}
+        IVAccess[IVAccess]
+        PrepComplete[[PrepComplete]]
+    end
+
+    PatientArrives --> RegisterPatient
+    RegisterPatient --> VerifyIdentity
+    VerifyIdentity --> ConsentForm
+    ConsentForm --> ConsentSigned
+    ConsentSigned -- No --> End
+    ConsentSigned -- Yes --> AssessContra
+    AssessContra --> ContraClear
+    ContraClear -- Yes --> ClarifyOrder
+    ContraClear -- No --> IVAccess
+    IVAccess --> PrepComplete
+    PrepComplete --> SelectModality
+
+    subgraph Image_Acquisition_Phase
+        SelectModality[SelectModality]
+        CalibrateScanner[CalibrateScanner]
+        PositionPatient[PositionPatient]
+        SetProtocol[SetProtocol]
+        SafetyChecklist[[SafetyChecklist]]
+        RadiationNeeded{RadiationNeeded}
+        ApplyProtection[ApplyProtection]
+        InjectContrast[InjectContrast]
+        MonitorPatient[MonitorPatient]
+        AcquireImages[AcquireImages]
+        ImageQualityOK{ImageQualityOK}
+        RepeatScan[RepeatScan]
+        SendToPACS[/SendToPACS/]
+    end
+
+    SelectModality --> CalibrateScanner
+    CalibrateScanner --> PositionPatient
+    PositionPatient --> SetProtocol
+    SetProtocol --> SafetyChecklist
+    SafetyChecklist --> RadiationNeeded
+    RadiationNeeded -- Yes --> ApplyProtection
+    RadiationNeeded -- No --> InjectContrast
+    ApplyProtection --> InjectContrast
+    InjectContrast --> MonitorPatient
+    MonitorPatient --> AcquireImages
+    AcquireImages --> ImageQualityOK
+    ImageQualityOK -- No --> RepeatScan
+    RepeatScan --> AcquireImages
+    ImageQualityOK -- Yes --> SendToPACS
+    SendToPACS --> PACS
+    SendToPACS --> RadiologistAssign
+
+    subgraph Interpretation_and_Diagnosis
+        RadiologistAssign[RadiologistAssign]
+        RetrieveImages[RetrieveImages]
+        ReviewImages[ReviewImages]
+        AdditionalViews{AdditionalViews}
+        CorrelateHistory[CorrelateHistory]
+        DictateFindings[/DictateFindings/]
+        CriticalFinding{CriticalFinding}
+        NotifyPhysician[NotifyPhysician]
+        FinalizeReport[FinalizeReport]
+        SignReport[SignReport]
+    end
+
+    RadiologistAssign --> RetrieveImages
+    RetrieveImages --> PACS
+    RetrieveImages --> ReviewImages
+    ReviewImages --> AdditionalViews
+    AdditionalViews -- Yes --> RepeatScan
+    AdditionalViews -- No --> CorrelateHistory
+    CorrelateHistory --> DictateFindings
+    DictateFindings --> CriticalFinding
+    CriticalFinding -- Yes --> NotifyPhysician
+    NotifyPhysician --> FinalizeReport
+    CriticalFinding -- No --> FinalizeReport
+    FinalizeReport --> SignReport
+    SignReport --> GenerateStructuredReport
+
+    subgraph Post_Processing_and_Reporting
+        3DReconstruction[3DReconstruction]
+        AIAnalysis[[AIAnalysis]]
+        ValidateAI{ValidateAI}
+        GenerateStructuredReport[GenerateStructuredReport]
+        CodeProcedure[CodeProcedure]
+        SubmitBilling[/SubmitBilling/]
+        UpdateRegistry[UpdateRegistry]
+    end
+
+    ReviewImages --> 3DReconstruction
+    3DReconstruction --> AIAnalysis
+    AIAnalysis --> ValidateAI
+    ValidateAI -- No --> ReviewImages
+    ValidateAI -- Yes --> GenerateStructuredReport
+    GenerateStructuredReport --> CodeProcedure
+    CodeProcedure --> SubmitBilling
+    SubmitBilling --> UpdateRegistry
+    SignReport --> ArchiveLongTerm

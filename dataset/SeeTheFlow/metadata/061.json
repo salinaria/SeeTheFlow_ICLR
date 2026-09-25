@@ -1,0 +1,72 @@
+{
+  "index": 61,
+  "context": "Taking an exam",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    ST([Start Exam Day])\n    ET1([ ])\n    A1[Arrive at examination center early and locate assigned room]\n    A2[ID Check]\n    D1{Is identification valid?}\n    A3[Resolve identification issue with staff immediately]\n    END1([End Process])\n    A4[Store personal belongings in designated area]\n    IO1[/Receive question paper and answer sheet/]\n    DB1[(Candidate Records)]\n    A5[Read instructions carefully before starting]\n    A6[Time Setup]\n    D2{Understand all instructions?}\n    A7[Ask proctor for clarification]\n    SR1[[Follow official exam protocol]]\n    A8[Answer questions methodically and manage time effectively]\n    D3{Time remaining?}\n    A9[Review and correct answers thoroughly]\n    IO2[/Submit completed answer sheet/]\n    DB2[(Exam Submissions)]\n    END2([Exam Completed])\n\n    ST --> ET1\n    ET1 --> A1\n    A1 -- Upon arrival --> A2\n    A2 --> D1\n    D1 -- Yes --> A4\n    D1 -- No --> A3\n    A3 --> END1\n    A4 --> IO1\n    IO1 --> DB1\n    DB1 -- Record verified --> A5\n    A5 --> A6\n    A6 --> D2\n    D2 -- No --> A7\n    A7 --> SR1\n    SR1 -- Guidance provided --> A8\n    D2 -- Yes --> A8\n    A8 -- Progress check --> D3\n    D3 -- Yes --> A9\n    D3 -- No --> IO2\n    A9 --> IO2\n    IO2 -- Store submission --> DB2\n    DB2 --> END2",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Nodes\nStart([Begin Exam Process])\nEnd([Exam Completed])\nBuffer([ ])\nResultsDB[(Results Database)]\nQuestionBank[(Question Bank Database)]\n\nStart --> Buffer\nBuffer --> IDCheck\n\n%% Preparation Phase\nsubgraph Preparation Phase\nIDCheck[/Verify candidate identity/]\nEligibility{Eligible to sit exam?}\nRegisterIssue[Resolve registration issue]\nSeatAssign[Assign seat and materials]\nInstructions[[Provide exam instructions]]\nReadyCheck{Ready to begin?}\nEndPrep([ ])\nend\n\nIDCheck --> Eligibility\nEligibility -- No --> RegisterIssue\nRegisterIssue --> Eligibility\nEligibility -- Yes --> SeatAssign\nSeatAssign --> Instructions\nInstructions --> ReadyCheck\nReadyCheck -- Not ready --> Instructions\nReadyCheck -- Ready --> EndPrep\n\n%% Exam Execution Phase\nsubgraph Exam Execution\nLoadPaper[[Load exam paper]]\nDistribute[Distribute question paper]\nReadTime[Read instructions carefully]\nQuestions[/Answer questions/]\nTimeCheck{Time remaining?}\nReview[Review responses]\nSubmit{Submit exam now?}\nAutoSubmit[Automatic submission]\nEndExec([ ])\nend\n\nEndPrep --> LoadPaper\nLoadPaper -- Fetch questions --> QuestionBank\nLoadPaper --> Distribute\nDistribute --> ReadTime\nReadTime --> Questions\nQuestions --> TimeCheck\nTimeCheck -- Yes --> Questions\nTimeCheck -- No --> Review\nReview --> Submit\nSubmit -- Yes --> EndExec\nSubmit -- No --> Questions\nTimeCheck -- Time expired --> AutoSubmit\nAutoSubmit --> EndExec\n\n%% Evaluation Phase\nsubgraph Evaluation and Closure\nCollect[Collect answer sheets]\nGrade[[Grade responses]]\nScoreCalc[Calculate final score]\nPassCheck{Pass exam?}\nNotify[/Send result notification/]\nArchive[Archive exam record]\nEndPhase([ ])\nend\n\nEndExec --> Collect\nCollect --> Grade\nGrade --> ScoreCalc\nScoreCalc --> PassCheck\nPassCheck -- Pass --> Notify\nPassCheck -- Fail --> Notify\nNotify --> ResultsDB\nResultsDB --> Archive\nArchive --> EndPhase\n\nEndPhase --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 33,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Exam Process])\n    B[Review the exam schedule and location details]\n    C[Registration Check]\n    D{Are you registered?}\n    E[Contact administration to resolve registration]\n    F([ ])\n    G[Prepare required materials and documents]\n    H[Pack essentials]\n    I[Travel to exam center]\n    J[Arrive at venue early]\n    K[Present identification to proctor]\n    L{ID Valid?}\n    M[Resolve identification issue with staff]\n    N[Store personal belongings in assigned area]\n    O[Enter examination room]\n    P[/Seating Assignment/]\n    Q[Locate assigned seat]\n    R[Listen carefully to instructions from proctor]\n    S{Rules understood?}\n    T[Request clarification from proctor]\n    U[/Receive exam paper or login credentials/]\n    V[Read all instructions thoroughly before answering]\n    W[Time Planning]\n    X([ ])\n    Y[Answer questions methodically]\n    Z{Time remaining?}\n    AA[Adjust pace based on remaining time]\n    AB[Review answers and correct mistakes]\n    AC[/Submit completed exam/]\n    AD[(Submission Records)]\n    AE[Leave examination room quietly]\n    AF([End])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> C\n    D -- Yes --> F\n    F --> G\n    G --> H\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L -- No --> M\n    M --> K\n    L -- Yes --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R --> S\n    S -- No --> T\n    T --> R\n    S -- Yes --> U\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z -- Yes --> AA\n    AA --> Y\n    Z -- No --> AB\n    AB --> AC\n    AC -- Confirm --> AD\n    AD --> AE\n    AE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Begin Exam Journey])\nEnd([Exam Process Completed])\nTransition([ ])\nResultsDB[(Results Database)]\nPolicyDB[(Exam Policy Database)]\n\nStart --> CheckSchedule\nCheckSchedule[/Review exam schedule and location/]\nCheckSchedule -->|Confirmed| PrepareMaterials\nCheckSchedule -->|Not clear| ContactOffice\nContactOffice[[Contact exam office]]\nContactOffice --> CheckSchedule\n\nPrepareMaterials[Gather required materials]\nPrepareMaterials --> ReviewPolicies\nReviewPolicies[/Read exam rules and allowed items/]\nReviewPolicies --> PolicyDB\nPolicyDB -->|Policies verified| TravelCenter\nTravelCenter[Travel to exam center]\nTravelCenter --> ArriveCenter\nArriveCenter[Arrive at test venue]\nArriveCenter --> Transition\n\nsubgraph Pre-Exam Procedures\nCheckIn[Complete check-in process]\nVerifyID{Valid identification provided?}\nStoreItems[Store prohibited items securely]\nSeatAssignment[Receive seat assignment]\nReadInstructions[/Listen to supervisor instructions/]\nClarifyDoubts[[Ask for clarification if needed]]\nReadyState[Candidate ready at desk]\nend\n\nTransition --> CheckIn\nCheckIn --> VerifyID\nVerifyID -->|Yes| StoreItems\nVerifyID -->|No| ResolveIssue\nResolveIssue[[Resolve identification issue]]\nResolveIssue --> VerifyID\nStoreItems --> SeatAssignment\nSeatAssignment --> ReadInstructions\nReadInstructions -->|Questions| ClarifyDoubts\nReadInstructions -->|Understood| ReadyState\nClarifyDoubts --> ReadyState\n\nsubgraph During the Exam\nDistributePaper[Exam paper distributed]\nStartTimer[Timer started]\nReadQuestions[/Read all questions carefully/]\nPlanAnswers[Plan answer strategy]\nAnswerQuestions[Write answers clearly]\nTimeCheck{Time remaining sufficient?}\nReviewAnswers[Review and refine responses]\nHandleIssue[[Report technical issue]]\nSubmitExam[Submit answer sheet]\nend\n\nReadyState --> DistributePaper\nDistributePaper --> StartTimer\nStartTimer --> ReadQuestions\nReadQuestions --> PlanAnswers\nPlanAnswers --> AnswerQuestions\nAnswerQuestions --> TimeCheck\nTimeCheck -->|Yes| ContinueAnswering\nTimeCheck -->|No| ReviewAnswers\nContinueAnswering[Continue answering questions]\nContinueAnswering --> AnswerQuestions\nAnswerQuestions -->|Issue detected| HandleIssue\nHandleIssue --> AnswerQuestions\nReviewAnswers --> SubmitExam\n\nsubgraph Post-Exam Activities\nCollectPapers[Supervisor collects papers]\nConfirmSubmission[/Confirm submission recorded/]\nExitHall[Exit examination hall]\nProcessing[[Grade exam papers]]\nPublishResults[Publish results online]\nend\n\nSubmitExam --> CollectPapers\nCollectPapers --> ConfirmSubmission\nConfirmSubmission --> ExitHall\nExitHall --> Processing\nProcessing --> ResultsDB\nResultsDB --> PublishResults\nPublishResults -->|Notification sent| End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 38,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Exam Process Begins])\nB([ ])\nC[Review exam schedule and location]\nD[/Receive exam confirmation email/]\nE[(Exam Registration Database)]\nF{Is registration confirmed?}\nG[Resolve registration issue]\nH[[Contact administration office]] \nI{Issue resolved?}\nJ([End Process])\nK[Prepare study materials]\nL[Create revision plan]\nM[[Attend review session]]\nN[Revise key concepts thoroughly]\nO{Feeling prepared?}\nP[Focus on weak areas]\nQ[Pack required materials]\nR[/Admit card and ID/]\nS{All materials ready?}\nT[Add missing items]\nU([ ])\nV[Travel to exam venue]\nW{Arrived on time?}\nX[Inform supervisor about delay]\nY{Late entry allowed?}\nZ([Exam Terminated])\nAA[Enter examination hall]\nAB[/Submit ID for verification/]\nAC[(Attendance Record System)]\nAD{Identity verified?}\nAE[Resolve identity issue]\nAF{Issue cleared?}\nAG([Entry Denied])\nAH[Locate assigned seat]\nAI[Listen to instructions carefully]\nAJ[/Receive question paper/]\nAK[Read instructions thoroughly]\nAL{Understand all instructions?}\nAM[Ask invigilator for clarification]\nAN[Start answering questions]\nAO{Time remaining sufficient?}\nAP[Review difficult questions]\nAQ[Complete remaining answers]\nAR{All questions attempted?}\nAS[Review answers carefully]\nAT[Correct identified mistakes]\nAU[/Submit answer sheet/]\nAV[(Exam Submission Log)]\nAW{Submission accepted?}\nAX[Resolve submission issue]\nAY([Exam Completed Successfully])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> K\nG --> H\nH --> I\nI -- No --> J\nI -- Yes --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nO -- Yes --> Q\nP --> N\nQ --> R\nR --> S\nS -- No --> T\nS -- Yes --> U\nT --> Q\nU --> V\nV --> W\nW -- No --> X\nW -- Yes --> AA\nX --> Y\nY -- No --> Z\nY -- Yes --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAD -- Yes --> AH\nAE --> AF\nAF -- No --> AG\nAF -- Yes --> AH\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL -- No --> AM\nAL -- Yes --> AN\nAM --> AN\nAN --> AO\nAO -- No --> AQ\nAO -- Yes --> AP\nAP --> AQ\nAQ --> AR\nAR -- No --> AQ\nAR -- Yes --> AS\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW\nAW -- No --> AX\nAW -- Yes --> AY\nAX --> AU",
+      "validation": {
+        "ok": true,
+        "nodes": 51,
+        "edges": 59,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% مستقل nodes\nStart([Begin Exam Journey])\nEnd([Exam Process Completed])\nSystemDB[(Exam Management Database)]\nResultsDB[(Results Repository)]\nTransition1([ ])\nTransition2([ ])\n\nStart --> Transition1\nTransition1 --> A1\n\nsubgraph Preparation Phase\nA1[Review exam schedule and requirements]\nA2[/Receive exam confirmation email/]\nA3[Gather required materials]\nA4{All materials ready?}\nA5[Acquire missing materials]\nA6[Verify exam location or login link]\nA7{Online exam?}\nA8[Arrange quiet workspace]\nA9[Plan travel to test center]\nA10[[Identity Verification Procedure]]\nA11[/Upload or present identification/]\nA12{ID valid?}\nA13[Resolve identification issues]\nA14[Read exam rules carefully]\nA15[Agree to academic integrity policy]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A3\nA4 -- Yes --> A6\nA6 --> A7\nA7 -- Yes --> A8\nA7 -- No --> A9\nA8 --> A10\nA9 --> A10\nA10 --> A11\nA11 --> A12\nA12 -- No --> A13\nA13 --> A11\nA12 -- Yes --> A14\nA14 --> A15\nA15 --> Transition2\n\nsubgraph Exam Execution Phase\nB1[Log into exam system or enter hall]\nB2{Access granted?}\nB3[Contact technical or on site support]\nB4[[System Authentication Check]]\nB5[Read all instructions thoroughly]\nB6[Start answering questions]\nB7{Understand the question?}\nB8[Re read and analyze question]\nB9[Select or write answer]\nB10[/Save response/]\nB11{More questions remaining?}\nB12[Review flagged questions]\nB13{Time remaining?}\nB14[Submit final answers]\nB15[/Receive submission confirmation/]\nend\n\nTransition2 --> B1\nB1 --> B2\nB2 -- No --> B3\nB3 --> B4\nB4 --> B1\nB2 -- Yes --> B5\nB5 --> B6\nB6 --> B7\nB7 -- No --> B8\nB8 --> B9\nB7 -- Yes --> B9\nB9 --> B10\nB10 --> SystemDB\nSystemDB --> B11\nB11 -- Yes --> B6\nB11 -- No --> B12\nB12 --> B13\nB13 -- Yes --> B6\nB13 -- No --> B14\nB14 --> B15\n\nsubgraph Post Exam Phase\nC1[Log out from system or leave hall]\nC2[Complete optional feedback form]\nC3[/Receive score notification/]\nC4{Passed exam?}\nC5[Celebrate achievement]\nC6[Review performance report]\nC7[Identify improvement areas]\nC8[[Schedule Retake Procedure]]\nC9[/Register for retake/]\nend\n\nB15 --> C1\nC1 --> C2\nC2 --> ResultsDB\nResultsDB --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C6\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> SystemDB\nC5 --> End\nC9 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 53,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

@@ -1,0 +1,134 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Pause([Pause])
+MainDB[(MainDB)]
+ArchiveDB[(ArchiveDB)]
+NotifySystem[[NotifySystem]]
+PaymentGateway[[PaymentGateway]]
+
+Start --> Pause
+Pause --> IntakeForm[/IntakeForm/]
+IntakeForm -- Data captured --> MainDB
+
+subgraph Member_Onboarding [Member_Onboarding]
+
+A1[A1]
+A2{A2}
+A3[A3]
+A4[A4]
+A5{A5}
+A6[A6]
+A7[A7]
+A8[A8]
+A9[A9]
+A10[A10]
+A11[A11]
+A12[A12]
+
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A12
+A3 --> A4
+A4 --> PaymentGateway
+PaymentGateway -- Success --> A5
+PaymentGateway -- Failure --> A5
+A5 -- Yes --> A6
+A5 -- No --> A4
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 --> A11
+A11 -- Store data --> MainDB
+A6 --> A12
+A12 --> MainDB
+
+end
+
+subgraph Book_Selection [Book_Selection]
+
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[/B6/]
+B7[B7]
+B8{B8}
+B9[B9]
+B10[B10]
+B11[B11]
+B12[B12]
+B13[B13]
+B14[B14]
+
+B1 --> B2
+B2 -- Save suggestions --> MainDB
+B2 --> B3
+B3 --> B4
+B4 -- Yes --> B5
+B4 -- No --> B1
+B5 --> B6
+B6 -- Record vote --> MainDB
+B6 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 --> B10
+B10 --> NotifySystem
+B10 --> B11
+B11 --> B12
+B12 --> B13
+B13 -- Update system --> MainDB
+B10 --> B14
+
+end
+
+subgraph Discussion_and_Activities [Discussion_and_Activities]
+
+C1[C1]
+C2[/C2/]
+C3[C3]
+C4{C4}
+C5[C5]
+C6[C6]
+C7[C7]
+C8[/C8/]
+C9[C9]
+C10{C10}
+C11[C11]
+C12[C12]
+C13[C13]
+C14[C14]
+C15{C15}
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C1
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Store notes --> ArchiveDB
+C3 --> C9
+C9 --> C10
+C10 -- Yes --> C12
+C10 -- No --> C11
+C11 --> C12
+C12 --> C13
+C13 --> C14
+C14 --> C15
+C15 -- Yes --> B1
+C15 -- No --> End
+
+end
+
+MainDB --> B1
+A7 -- Access granted --> B1
+B13 --> C1
+ArchiveDB --> C7
+NotifySystem --> C2
+End --> ArchiveDB

@@ -1,0 +1,114 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitEmpty([ExitEmpty])
+CentralDB[(CentralDB)]
+InventoryDB[(InventoryDB)]
+
+Start --> CampaignCheck{CampaignCheck}
+CampaignCheck -- Yes --> CampaignInfo[/CampaignInfo/]
+CampaignCheck -- No --> ScheduleVisit[/ScheduleVisit/]
+CampaignInfo --> CreateIntent[CreateIntent]
+ScheduleVisit --> CreateIntent
+CreateIntent --> CentralDB
+
+subgraph Donor_Recruitment_and_Appointment [Donor_Recruitment_and_Appointment]
+DR1[DR1]
+DR2[/DR2/]
+DR3{DR3}
+DR4[DR4]
+DR5[DR5]
+DR6[(DR6)]
+DR7[[DR7]]
+DR8[DR8]
+DR9[/DR9/]
+end
+
+CreateIntent --> DR1
+DR1 --> DR2
+DR2 --> DR3
+DR3 -- No --> DR4
+DR3 -- Yes --> DR5
+DR5 --> DR6
+DR6 --> DR7
+DR7 -- Verified --> DR8
+DR8 --> DR9
+DR9 --> CheckIn
+
+subgraph Registration_and_Screening [Registration_and_Screening]
+CheckIn[CheckIn]
+RS1[/RS1/]
+RS2[[RS2]]
+RS3[RS3]
+RS4{RS4}
+RS5{RS5}
+RS6[RS6]
+RS7[RS7]
+RS8[(RS8)]
+RS9[/RS9/]
+end
+
+CheckIn --> RS1
+RS1 --> RS2
+RS2 --> RS3
+RS3 --> RS4
+RS4 -- No --> RS6
+RS4 -- Yes --> RS5
+RS5 -- Yes --> RS6
+RS5 -- No --> RS7
+RS7 --> RS8
+RS6 --> RS8
+RS7 --> RS9
+RS9 --> CollectionPrep
+
+subgraph Blood_Collection [Blood_Collection]
+CollectionPrep[CollectionPrep]
+BC1[[BC1]]
+BC2[/BC2/]
+BC3{BC3}
+BC4[BC4]
+BC5[BC5]
+BC6[/BC6/]
+BC7[(BC7)]
+BC8[BC8]
+BC9[BC9]
+end
+
+CollectionPrep --> BC1
+BC1 --> BC2
+BC2 --> BC3
+BC3 -- Yes --> BC4
+BC3 -- No --> BC5
+BC4 --> BC8
+BC5 --> BC6
+BC6 --> BC7
+BC7 --> CentralDB
+BC5 --> BC8
+BC8 --> BC9
+BC9 --> LabTransport
+
+subgraph Testing_and_Processing [Testing_and_Processing]
+LabTransport[/LabTransport/]
+TP1[[TP1]]
+TP2{TP2}
+TP3[TP3]
+TP4[TP4]
+TP5[/TP5/]
+TP6[(TP6)]
+TP7[TP7]
+end
+
+LabTransport --> TP1
+TP1 --> TP2
+TP2 -- No --> TP3
+TP2 -- Yes --> TP4
+TP3 --> TP6
+TP4 --> TP5
+TP5 --> TP6
+TP6 --> InventoryDB
+TP6 --> TP7
+TP7 --> End
+
+RS6 -- Deferred --> ExitEmpty
+BC4 -- Critical --> ExitEmpty

@@ -1,0 +1,132 @@
+graph RL
+    N0([end])
+    N1([Meteorological Station Maintenance])
+    N2[Numerical Weather Prediction]
+    N3[Tropical Cyclone Analysis]
+    N4([Ocean_Atmosphere Interaction Study])
+    N5(Radar Imaging)
+    N6[Satellite Meteorology]
+    N7[[Weather Forecasting]]
+    N8[Hurricane Trajectory Modeling]
+    N9(Temperature Monitoring)
+    N10([Climate Change Impact Study])
+    N11[(Lightning Detection)]
+    N12[/Fire Weather Forecasting/]
+    N13([Precipitation Measurement])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Seasonal Outlook Preparation
+        nest0_0[(Boundary Layer Study)]
+        nest0_1(Nowcasting)
+        nest0_2[/Mesoscale Meteorology/]
+        nest0_3(Meteorological Instrument Calibration)
+    end
+    subgraph Severe Weather Warning
+        nest1_0[Agricultural Weather Advisory]
+        nest1_1[[Aviation Weather Briefing]]
+        nest1_2(Cloud Observation)
+    end
+    N0 -.-> |detects| N1
+    N1 --> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 -.-> N5
+    N5 --> N6
+    N6 -.-> N7
+    N7 -.-> N8
+    N8 -.-> N9
+    N9 --> N10
+    N10 --> N11
+    N11 -.-> N12
+    N12 --> |predicts| N13
+    nest0_0 -.-> nest0_1
+    nest0_1 --> nest0_2
+    nest0_2 --> nest0_3
+    N12 --> nest0_0
+    nest0_3 -.-> N9
+    nest1_0 --> nest1_1
+    nest1_1 --> nest1_2
+    N5 -.-> nest1_0
+    nest1_2 --> N2
+    N7 -.-> S0
+    S0 --> N12
+    S0 --> |integrates| N11
+    S0 --> N13
+    S0 -.-> N9
+    N9 --> S1
+    S1 -.-> N11
+    S1 --> N12
+    N5 -.-> M0
+    N1 --> M0
+    N9 -.-> M0
+    M0 --> N11
+    N5 -.-> M1
+    N8 -.-> M1
+    N6 -.-> M1
+    M1 -.-> N10
+    style N0 fill:#F5F5DC,stroke:#BCB88A
+    style N1 fill:#FFCCBC,stroke:#FF5722
+    style N2 fill:#F5F5DC,stroke:#BCB88A
+    style N3 fill:#EDF5F3,stroke:#A1D7CD
+    style N4 fill:#EDF5F3,stroke:#A1D7CD
+    style N5 fill:#EDF5F3,stroke:#A1D7CD
+    style N6 fill:#EDF5F3,stroke:#A1D7CD
+    style N7 fill:#FFCCBC,stroke:#FF5722
+    style N8 fill:#FFCCBC,stroke:#FF5722
+    style N9 fill:#FFCCBC,stroke:#FF5722
+    style N10 fill:#F5F5DC,stroke:#BCB88A
+    style N11 fill:#FFCCBC,stroke:#FF5722
+    style N12 fill:#EDF5F3,stroke:#A1D7CD
+    style N13 fill:#F5F5DC,stroke:#BCB88A
+    style S0 fill:#F5F5DC,stroke:#BCB88A
+    style S1 fill:#FFCCBC,stroke:#FF5722
+    style M0 fill:#EDF5F3,stroke:#A1D7CD
+    style M1 fill:#FFCCBC,stroke:#FF5722
+    style nest0_0 fill:#EDF5F3,stroke:#A1D7CD
+    style nest0_1 fill:#F5F5DC,stroke:#BCB88A
+    style nest0_2 fill:#FFCCBC,stroke:#FF5722
+    style nest0_3 fill:#EDF5F3,stroke:#A1D7CD
+    style nest1_0 fill:#EDF5F3,stroke:#A1D7CD
+    style nest1_1 fill:#EDF5F3,stroke:#A1D7CD
+    style nest1_2 fill:#FFCCBC,stroke:#FF5722
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FF5722,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FF5722,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FF5722,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FF5722,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#FF5722,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#BCB88A,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#A1D7CD,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#FF5722,stroke-width:2px,fill:none;

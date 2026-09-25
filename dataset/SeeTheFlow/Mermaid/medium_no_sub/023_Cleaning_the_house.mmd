@@ -1,0 +1,65 @@
+flowchart TD
+    Start([Start House Cleaning])
+    Empty1([ ])
+    GatherSupplies[Gather all necessary cleaning supplies and tools]
+    CheckInventory[/Review available cleaning products/]
+    SuppliesEnough{Are supplies sufficient?}
+    PurchaseSupplies[Purchase missing cleaning items]
+    UpdateInventory[(Inventory Records)]
+    PrepareEquipment[[Prepare and test cleaning equipment]]
+    Empty2([ ])
+    DeclutterRooms[Remove visible clutter from each room]
+    SortItems[Sort items into keep, donate, or discard]
+    ItemsToDiscard{Items to discard?}
+    TrashBin[/Dispose items in trash bin/]
+    DonateBox[/Place reusable items in donation box/]
+    OrganizeStorage[Organize remaining items into storage spaces]
+    DustSurfaces[Wipe and dust all surfaces thoroughly]
+    CleanWindows[Clean interior windows and mirrors]
+    VacuumCarpets[Vacuum carpets and rugs]
+    MopFloors[Wash and mop hard floors]
+    KitchenClean[Deep clean kitchen appliances and counters]
+    BathroomClean[Sanitize bathroom fixtures and tiles]
+    BedroomsClean[Refresh bedrooms and change linens]
+    LivingAreasClean[Clean and reset living areas]
+    InspectWork{Is the house cleaned to standard?}
+    RecleanAreas[Reclean areas that do not meet expectations]
+    LaundryProcess[[Run laundry for cleaning cloths and linens]]
+    WashingMachine[(Laundry Machine)]
+    DisposeWaste[Take out trash and recycling]
+    FinalWalkthrough[/Conduct final walkthrough inspection/]
+    End([Cleaning Complete])
+
+    Start --> Empty1
+    Empty1 --> GatherSupplies
+    GatherSupplies --> CheckInventory
+    CheckInventory --> SuppliesEnough
+    SuppliesEnough -- No --> PurchaseSupplies
+    PurchaseSupplies --> UpdateInventory
+    UpdateInventory -- Recorded --> PrepareEquipment
+    SuppliesEnough -- Yes --> PrepareEquipment
+    PrepareEquipment --> Empty2
+    Empty2 --> DeclutterRooms
+    DeclutterRooms --> SortItems
+    SortItems --> ItemsToDiscard
+    ItemsToDiscard -- Yes --> TrashBin
+    ItemsToDiscard -- Donate --> DonateBox
+    ItemsToDiscard -- No --> OrganizeStorage
+    TrashBin --> OrganizeStorage
+    DonateBox --> OrganizeStorage
+    OrganizeStorage --> DustSurfaces
+    DustSurfaces --> CleanWindows
+    CleanWindows --> VacuumCarpets
+    VacuumCarpets --> MopFloors
+    MopFloors --> KitchenClean
+    KitchenClean --> BathroomClean
+    BathroomClean --> BedroomsClean
+    BedroomsClean --> LivingAreasClean
+    LivingAreasClean --> LaundryProcess
+    LaundryProcess -- Start Cycle --> WashingMachine
+    WashingMachine -- Finished --> DisposeWaste
+    DisposeWaste --> FinalWalkthrough
+    FinalWalkthrough --> InspectWork
+    InspectWork -- No --> RecleanAreas
+    RecleanAreas --> FinalWalkthrough
+    InspectWork -- Yes --> End

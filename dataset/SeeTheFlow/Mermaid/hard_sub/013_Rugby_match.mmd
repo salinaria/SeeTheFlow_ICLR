@@ -1,0 +1,151 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Stadium Gates Open])
+B([Match Concludes])
+C[(Official Match Record Database)]
+D[(Player Statistics Database)]
+E[/Live Broadcast Feed/]
+F([ ])
+G([ ])
+
+A -->|Crowd arrives| H
+B -->|Archive results| C
+B -->|Update player data| D
+B --> F
+F --> G
+
+%% Pre-Match Operations
+subgraph PreMatch["Pre-Match Preparation Phase"]
+H[Teams arrive at stadium]
+I[/Medical clearance reports/]
+J{All players fit to play?}
+K[Adjust starting lineup]
+L[Confirm matchday squad]
+M[[Conduct warm-up session]]
+N[Inspect pitch conditions]
+O{Pitch safe for play?}
+P[Ground staff maintenance]
+Q[Referee briefing with captains]
+R[/Coin toss result/]
+S{Home team wins toss?}
+T[Select kickoff direction]
+U[Select ball possession]
+V[National anthems performed]
+W([ ])
+end
+
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+K --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+O -- Yes --> Q
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> U
+T --> V
+U --> V
+V --> W
+W -->|Kickoff ready| X
+
+%% First Half Gameplay
+subgraph FirstHalf["First Half Gameplay"]
+X[Kickoff]
+Y[Secure possession]
+Z{Ball retained?}
+AA[Open play phase]
+AB[Defensive line set]
+AC{Foul committed?}
+AD[Referee awards penalty]
+AE[Kick for touch]
+AF[Lineout formed]
+AG[Scrum engagement]
+AH{Try scored?}
+AI[Attempt conversion kick]
+AJ[/Scoreboard update/]
+AK[[TMO review process]]
+AL{Conversion successful?}
+AM[Restart with drop kick]
+AN([ ])
+end
+
+X --> Y
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AB
+AA --> AC
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> AH
+AD --> AE
+AE --> AF
+AF --> AA
+AD --> AG
+AG --> AA
+AH -- Yes --> AK
+AH -- No --> AA
+AK -->|Valid try| AI
+AI --> AL
+AL -- Yes --> AJ
+AL -- No --> AJ
+AJ --> AM
+AM --> AN
+AN -->|Half-time whistle| AO
+
+%% Half-Time Interval
+subgraph HalfTime["Half-Time Management"]
+AO[Half-time break]
+AP[/Performance statistics review/]
+AQ[Coaching adjustments discussed]
+AR{Substitutions required?}
+AS[Execute player substitutions]
+AT[[Medical assessment subroutine]]
+AU([ ])
+end
+
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AU
+AS --> AT
+AT --> AU
+AU -->|Second half begins| AV
+
+%% Second Half Gameplay
+subgraph SecondHalf["Second Half Gameplay"]
+AV[Second half kickoff]
+AW[Territorial kicking strategy]
+AX{Turnover won?}
+AY[Counter-attack launched]
+AZ[Structured defensive press]
+BA{Yellow or red card issued?}
+BB[Player sent to sin bin]
+BC[/Card recorded in system/]
+BD{Final whistle blown?}
+BE[Confirm final score]
+end
+
+AV --> AW
+AW --> AX
+AX -- Yes --> AY
+AX -- No --> AZ
+AY --> BA
+AZ --> BA
+BA -- Yes --> BB
+BA -- No --> BD
+BB --> BC
+BC --> BD
+BD -- No --> AW
+BD -- Yes --> BE
+BE -->|Match ends| B
+
+E -->|Live coverage continues| B
+C -->|Store historical data| D

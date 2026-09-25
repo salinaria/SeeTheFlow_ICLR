@@ -1,0 +1,111 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Archive[(Archive)]
+Website[/Website/]
+EmailSystem[/EmailSystem/]
+BudgetDB[(BudgetDB)]
+EmptyEnd([EmptyEnd])
+
+Start --> Announcement
+Announcement[Announcement]
+Announcement -- Publish --> Website
+Announcement --> OpenRegistration
+
+OpenRegistration[OpenRegistration]
+OpenRegistration --> RegistrationForm
+RegistrationForm[/RegistrationForm/]
+RegistrationForm --> ValidateForm
+ValidateForm{ValidateForm}
+ValidateForm -- No --> RequestCorrection
+RequestCorrection[RequestCorrection]
+RequestCorrection --> RegistrationForm
+ValidateForm -- Yes --> StoreApplication
+StoreApplication[(StoreApplication)]
+StoreApplication --> SendConfirmation
+SendConfirmation[/SendConfirmation/]
+SendConfirmation --> EmailSystem
+EmailSystem --> PlanningKickoff
+
+subgraph Planning Phase
+Kickoff[[Kickoff]]
+DefineTheme[DefineTheme]
+SetBudget[SetBudget]
+ApproveBudget{ApproveBudget}
+ReviseBudget[ReviseBudget]
+BookVenue[BookVenue]
+ArrangeLogistics[ArrangeLogistics]
+ConfirmVendors{ConfirmVendors}
+NegotiateVendors[NegotiateVendors]
+FinalizeSchedule[FinalizeSchedule]
+end
+
+PlanningKickoff --> Kickoff
+Kickoff --> DefineTheme
+DefineTheme --> SetBudget
+SetBudget --> BudgetDB
+SetBudget --> ApproveBudget
+ApproveBudget -- No --> ReviseBudget
+ReviseBudget --> SetBudget
+ApproveBudget -- Yes --> BookVenue
+BookVenue --> ArrangeLogistics
+ArrangeLogistics --> ConfirmVendors
+ConfirmVendors -- No --> NegotiateVendors
+NegotiateVendors --> ConfirmVendors
+ConfirmVendors -- Yes --> FinalizeSchedule
+
+subgraph Participant Preparation
+AssignMentors[AssignMentors]
+ConductWorkshops[ConductWorkshops]
+SafetyGuidelines[/SafetyGuidelines/]
+ProjectDevelopment[ProjectDevelopment]
+ProgressReview{ProgressReview}
+ProvideFeedback[ProvideFeedback]
+FinalizeProject[FinalizeProject]
+SubmitAbstract[/SubmitAbstract/]
+end
+
+FinalizeSchedule --> AssignMentors
+AssignMentors --> ConductWorkshops
+ConductWorkshops --> SafetyGuidelines
+SafetyGuidelines --> ProjectDevelopment
+ProjectDevelopment --> ProgressReview
+ProgressReview -- No --> ProvideFeedback
+ProvideFeedback --> ProjectDevelopment
+ProgressReview -- Yes --> FinalizeProject
+FinalizeProject --> SubmitAbstract
+SubmitAbstract --> StoreAbstracts
+StoreAbstracts[(StoreAbstracts)]
+
+subgraph Event Day Operations
+SetupBooths[SetupBooths]
+ParticipantCheckIn[/ParticipantCheckIn/]
+JudgeBriefing[[JudgeBriefing]]
+ProjectEvaluation[ProjectEvaluation]
+ScoreEntry[/ScoreEntry/]
+ScoreValidation{ScoreValidation}
+ResolveDiscrepancy[ResolveDiscrepancy]
+AudienceVoting[/AudienceVoting/]
+AwardCalculation[AwardCalculation]
+AwardCeremony([AwardCeremony])
+end
+
+StoreAbstracts --> SetupBooths
+SetupBooths --> ParticipantCheckIn
+ParticipantCheckIn --> JudgeBriefing
+JudgeBriefing --> ProjectEvaluation
+ProjectEvaluation --> ScoreEntry
+ScoreEntry --> ScoreValidation
+ScoreValidation -- No --> ResolveDiscrepancy
+ResolveDiscrepancy --> ScoreEntry
+ScoreValidation -- Yes --> AwardCalculation
+AudienceVoting --> AwardCalculation
+AwardCalculation --> AwardCeremony
+
+AwardCeremony -- Announce winners --> Website
+AwardCeremony --> FeedbackCollection
+FeedbackCollection[/FeedbackCollection/]
+FeedbackCollection --> Archive
+Archive --> End
+End --> EmptyEnd

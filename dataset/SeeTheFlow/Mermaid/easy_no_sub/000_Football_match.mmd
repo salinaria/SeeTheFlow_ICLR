@@ -1,0 +1,59 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[/Match schedule and venue details/]
+D[Teams arrive at stadium]
+E[[Pre-match coordination meeting]]
+F[Warm-up routines]
+G{Referee fitness check complete?}
+H[Resolve referee issues]
+I[(Player registration database)]
+J[Verify player eligibility]
+K{All players eligible?}
+L[Adjust team lineup]
+M[Kickoff]
+N[First half play]
+O{Foul committed?}
+P[Issue card or free kick]
+Q[Halftime break]
+R[Second half play]
+S{Match tied after regular time?}
+T[[Extra time procedure]]
+U{Winner determined?}
+V[Penalty shootout]
+W[/Final score recorded/]
+X[(Match statistics database)]
+Y[Publish results to media]
+Z([ ])
+
+A --> B
+B --> C
+C -- Confirmed --> D
+D --> E
+E --> F
+F --> G
+G -- No --> H
+H --> G
+G -- Yes --> I
+I --> J
+J --> K
+K -- No --> L
+L --> M
+K -- Yes --> M
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> N
+P --> N
+N --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> W
+T --> U
+U -- No winner --> V
+U -- Winner decided --> W
+V --> W
+W --> X
+X --> Y
+Y --> Z

@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+CartDB[(CartDB)]
+UserDB[(UserDB)]
+OrderDB[(OrderDB)]
+PaymentGateway[(PaymentGateway)]
+InventoryDB[(InventoryDB)]
+EmailService[[EmailService]]
+Exit([Exit])
+Abort([Abort])
+Cancel([Cancel])
+
+Start --> CartReview
+Start --> CartDB
+
+subgraph Cart_Review_and_Validation
+CartReview[CartReview]
+CartDisplay[/CartDisplay/]
+UpdateQty[UpdateQty]
+RemoveItem[RemoveItem]
+CartDecision{CartDecision}
+Recalculate[Recalculate]
+ApplyCoupon[/ApplyCoupon/]
+ValidateCoupon[[ValidateCoupon]]
+CouponValid{CouponValid}
+ShowError[/ShowError/]
+
+CartReview --> CartDisplay
+CartDisplay --> UpdateQty
+CartDisplay --> RemoveItem
+UpdateQty --> Recalculate
+RemoveItem --> Recalculate
+Recalculate --> CartDecision
+CartDecision -- No --> ShowError
+ShowError --> CartDisplay
+CartDecision -- Yes --> ApplyCoupon
+ApplyCoupon --> ValidateCoupon
+ValidateCoupon --> CouponValid
+CouponValid -- No --> ShowError
+CouponValid -- Yes --> ShippingInfo
+end
+
+subgraph Customer_and_Shipping
+ShippingInfo[/ShippingInfo/]
+BillingInfo[/BillingInfo/]
+UseSameAddress{UseSameAddress}
+CopyAddress[CopyAddress]
+ValidateAddress[[ValidateAddress]]
+AddressValid{AddressValid}
+AddressError[/AddressError/]
+SelectShipping[SelectShipping]
+ShippingCost[ShippingCost]
+
+ShippingInfo --> ValidateAddress
+ValidateAddress --> AddressValid
+AddressValid -- No --> AddressError
+AddressError --> ShippingInfo
+AddressValid -- Yes --> UseSameAddress
+UseSameAddress -- Yes --> CopyAddress
+CopyAddress --> SelectShipping
+UseSameAddress -- No --> BillingInfo
+BillingInfo --> SelectShipping
+SelectShipping --> ShippingCost
+ShippingCost --> PaymentStep
+end
+
+subgraph Payment_Process
+PaymentStep[PaymentStep]
+PaymentMethod{PaymentMethod}
+EnterCard[/EnterCard/]
+Tokenize[[Tokenize]]
+FraudCheck[[FraudCheck]]
+FraudClear{FraudClear}
+PaymentRequest[PaymentRequest]
+PaymentStatus{PaymentStatus}
+PaymentError[/PaymentError/]
+RetryDecision{RetryDecision}
+
+PaymentStep --> PaymentMethod
+PaymentMethod -- Card --> EnterCard
+EnterCard --> Tokenize
+Tokenize --> FraudCheck
+FraudCheck --> FraudClear
+FraudClear -- No --> PaymentError
+FraudClear -- Yes --> PaymentRequest
+PaymentRequest --> PaymentGateway
+PaymentGateway --> PaymentStatus
+PaymentStatus -- No --> PaymentError
+PaymentError --> RetryDecision
+RetryDecision -- Yes --> PaymentMethod
+RetryDecision -- No --> Cancel
+PaymentStatus -- Yes --> CreateOrder
+end
+
+CreateOrder[CreateOrder]
+ReserveInventory[[ReserveInventory]]
+UpdateInventory[UpdateInventory]
+GenerateInvoice[[GenerateInvoice]]
+SaveOrder[SaveOrder]
+SendEmail[SendEmail]
+ShowConfirmation[/ShowConfirmation/]
+
+CreateOrder --> OrderDB
+CreateOrder --> ReserveInventory
+ReserveInventory --> InventoryDB
+ReserveInventory --> UpdateInventory
+UpdateInventory --> SaveOrder
+SaveOrder --> OrderDB
+SaveOrder --> GenerateInvoice
+GenerateInvoice --> SendEmail
+SendEmail --> EmailService
+EmailService --> ShowConfirmation
+ShowConfirmation --> Exit
+
+CartDecision -- Out of stock --> Abort
+Cancel --> Abort
+Abort --> EndEmpty([EndEmpty])
+
+UserDB --> ShippingInfo
+CartDB --> CartReview
+PaymentStatus -- Approved --> CreateOrder

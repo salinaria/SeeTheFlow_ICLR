@@ -1,0 +1,54 @@
+flowchart TD
+    A([Start Workout Session])
+    B([ ])
+    C{Active membership valid?}
+    D[Purchase day pass at front desk]
+    E[/Scan membership card/]
+    F[(Member Database)]
+    G{Access granted?}
+    H[Enter locker room]
+    I[/Store belongings in locker/]
+    J[[Perform dynamic warm-up routine]]
+    K{Hydration level adequate?}
+    L[Drink water and reassess]
+    M[(Workout Plan Repository)]
+    N[Select training routine]
+    O[[Execute exercise sets and reps]]
+    P{Maintain proper form?}
+    Q[Adjust posture and reduce weight]
+    R[/Log completed set in app/]
+    S{Any pain or injury detected?}
+    T[Seek trainer assistance]
+    U[[Complete cooldown and stretching]]
+    V[Shower and change clothes]
+    W([ ])
+    X([End Session])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    C -- Yes --> E
+    D --> E
+    E --> F
+    F --> G
+    G -- Approved --> H
+    G -- Denied --> D
+    H --> I
+    I --> J
+    J --> K
+    K -- No --> L
+    K -- Yes --> M
+    L --> K
+    M --> N
+    N --> O
+    O --> P
+    P -- No --> Q
+    P -- Yes --> R
+    Q --> R
+    R --> S
+    S -- Yes --> T
+    S -- No --> U
+    T --> U
+    U --> V
+    V --> W
+    W --> X

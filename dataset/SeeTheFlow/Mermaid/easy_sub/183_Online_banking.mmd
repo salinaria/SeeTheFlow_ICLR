@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([User opens online banking portal])
+End([Session terminated])
+EmptyStart([ ])
+EmptyEnd([ ])
+
+CoreBanking[(Core Banking Database)]
+AuditLogs[(Audit Logs Database)]
+
+Start --> EmptyStart
+EmptyStart --> LP
+
+subgraph Authentication Phase
+LP[/Enter username and password/]
+ValidateInput[Validate input format]
+AuthService[[Authentication Service]]
+CheckCreds{Are credentials valid?}
+SendOTP[/Send one time password/]
+VerifyOTP[/Enter and verify OTP/]
+OTPDecision{Is OTP correct?}
+AuthFail[Display authentication error]
+LockAccount[Lock account after multiple failures]
+end
+
+LP --> ValidateInput
+ValidateInput --> AuthService
+AuthService --> CheckCreds
+CheckCreds -- No --> AuthFail
+AuthFail --> LockAccount
+CheckCreds -- Yes --> SendOTP
+SendOTP --> VerifyOTP
+VerifyOTP --> OTPDecision
+OTPDecision -- No --> AuthFail
+OTPDecision -- Yes --> Dashboard
+
+subgraph Account Services
+Dashboard[User dashboard overview]
+SelectService{Select banking service}
+ViewBalance[[Retrieve account balance]]
+TransactionHistory[[Fetch transaction history]]
+InitiateTransfer[Create fund transfer request]
+end
+
+Dashboard --> SelectService
+SelectService -- View Balance --> ViewBalance
+SelectService -- View History --> TransactionHistory
+SelectService -- Transfer Funds --> InitiateTransfer
+
+ViewBalance --> CoreBanking
+TransactionHistory --> CoreBanking
+
+subgraph Transaction Processing
+EnterDetails[/Provide beneficiary and amount/]
+ValidateFunds{Sufficient balance available?}
+ProcessTransfer[[Execute transfer transaction]]
+UpdateLedger[Update account ledger]
+GenerateReceipt[/Generate digital receipt/]
+TransferFail[Notify insufficient funds]
+end
+
+InitiateTransfer --> EnterDetails
+EnterDetails --> ValidateFunds
+ValidateFunds -- No --> TransferFail
+ValidateFunds -- Yes --> ProcessTransfer
+ProcessTransfer --> CoreBanking
+ProcessTransfer --> UpdateLedger
+UpdateLedger --> GenerateReceipt
+GenerateReceipt --> AuditLogs
+
+TransferFail --> Dashboard
+GenerateReceipt --> Dashboard
+
+Dashboard --> End
+End --> EmptyEnd

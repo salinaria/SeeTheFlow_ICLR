@@ -1,0 +1,31 @@
+flowchart TD
+    A(["Start"]) --> B["Define the function find_Max_Len_Even with one parameter str."]
+    B --> C[/"Initialize n as the length of the string str."/]
+    C --> D[/"Initialize i as 0."/]
+    D --> E[/"Initialize currlen as 0."/]
+    E --> F[/"Initialize maxlen as 0."/]
+    F --> G[/"Initialize st as -1."/]
+    G --> H{"i < n?"}
+    H -->|"Yes"| I{"Is str[i] equal to ' '? "}
+    I -->|"Yes"| J{"Is currlen % 2 equal to 0?"}
+    J -->|"Yes"| K{"Is maxlen < currlen?"}
+    K -->|"Yes"| L["Set maxlen to currlen."]
+    L --> M["Set st to i - currlen."]
+    M --> N["Set currlen to 0."]
+    N --> H
+    K -->|"No"| N
+    J -->|"No"| N
+    I -->|"No"| O["Increment currlen by 1."]
+    O --> P["Increment i by 1."]
+    P --> H
+    H -->|"No"| Q{"Is currlen % 2 equal to 0?"}
+    Q -->|"Yes"| R{"Is maxlen < currlen?"}
+    R -->|"Yes"| S["Set maxlen to currlen."]
+    S --> T["Set st to i - currlen."]
+    T --> U
+    R -->|"No"| U
+    Q -->|"No"| U{"Is st equal to -1?"}
+    U -->|"Yes"| V[/"Return '-1'."/]
+    V --> W(["End"])
+    U -->|"No"| X[/"Return the substring of str from st to st + maxlen."/]
+    X --> W

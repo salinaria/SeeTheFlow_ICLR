@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Sales Opportunity Identified])
+End([Deal Closed])
+Exit([ ])
+CRM[(CRM Database)]
+ProposalDB[(Proposal Repository)]
+
+Start --> LeadCapture
+
+LeadCapture[/Capture prospect information from inbound or outbound source/]
+LeadCapture --> CRM
+CRM --> Qualify
+
+subgraph Preparation Phase
+    Qualify{Is the prospect qualified?}
+    Research[Research client industry and pain points]
+    StakeholderMap[Identify decision makers]
+    DiscoveryCall[[Conduct structured discovery call]]
+    NeedsDoc[/Document explicit and implicit needs/]
+end
+
+Qualify -- Yes --> Research
+Qualify -- No --> Exit
+Research --> StakeholderMap
+StakeholderMap --> DiscoveryCall
+DiscoveryCall --> NeedsDoc
+
+subgraph Pitch Development
+    ValueProp[Craft tailored value proposition]
+    BuildDeck[Prepare persuasive presentation deck]
+    ProposalDraft[[Create customized proposal]]
+    PricingModel[Develop pricing strategy]
+    ProposalReview{Internal approval granted?}
+end
+
+NeedsDoc --> ValueProp
+ValueProp --> BuildDeck
+BuildDeck --> ProposalDraft
+ProposalDraft --> PricingModel
+PricingModel --> ProposalReview
+ProposalReview -- Approved --> ProposalDB
+ProposalReview -- Rework --> ProposalDraft
+
+subgraph Delivery and Negotiation
+    ScheduleMeeting[Schedule sales presentation]
+    DeliverPitch[Present solution with clear outcomes]
+    HandleObjections{Are there objections?}
+    ClarifyConcerns[Address concerns with evidence and examples]
+    NegotiateTerms[[Negotiate pricing and contract terms]]
+    VerbalCommitment[/Receive verbal agreement/]
+end
+
+ProposalDB --> ScheduleMeeting
+ScheduleMeeting --> DeliverPitch
+DeliverPitch --> HandleObjections
+HandleObjections -- Yes --> ClarifyConcerns
+HandleObjections -- No --> NegotiateTerms
+ClarifyConcerns --> NegotiateTerms
+NegotiateTerms --> VerbalCommitment
+VerbalCommitment -- Confirmed --> End
+VerbalCommitment -- Delayed --> CRM

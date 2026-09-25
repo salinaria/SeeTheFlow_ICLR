@@ -1,0 +1,46 @@
+flowchart TD
+    Start([Start])
+    GatherReq[GatherReq]
+    AnalyzeReq[AnalyzeReq]
+    RequirementsDoc[/RequirementsDoc/]
+    Feasible{Feasible}
+    DesignArch[DesignArch]
+    ReviewArch[[ReviewArch]]
+    ArchApproved{ArchApproved}
+    SetupEnv[SetupEnv]
+    Repo[(Repo)]
+    ImplementFeature[ImplementFeature]
+    CodeModule[[CodeModule]]
+    RunTests[RunTests]
+    TestsPass{TestsPass}
+    DebugIssue[DebugIssue]
+    RefactorCode[RefactorCode]
+    CodeReview[[CodeReview]]
+    ReviewApproved{ReviewApproved}
+    DeployBuild[/DeployBuild/]
+    EndSuccess([EndSuccess])
+    EndAbort([EndAbort])
+
+    Start --> GatherReq
+    GatherReq -- Requirements captured --> AnalyzeReq
+    AnalyzeReq --> RequirementsDoc
+    RequirementsDoc -- Reviewed --> Feasible
+    Feasible -- Yes --> DesignArch
+    Feasible -- No --> EndAbort
+    DesignArch --> ReviewArch
+    ReviewArch --> ArchApproved
+    ArchApproved -- Approved --> SetupEnv
+    ArchApproved -- Rework needed --> DesignArch
+    SetupEnv --> Repo
+    Repo -- Branch created --> ImplementFeature
+    ImplementFeature --> CodeModule
+    CodeModule --> RunTests
+    RunTests --> TestsPass
+    TestsPass -- No --> DebugIssue
+    DebugIssue --> RefactorCode
+    RefactorCode -- Improved --> RunTests
+    TestsPass -- Yes --> CodeReview
+    CodeReview --> ReviewApproved
+    ReviewApproved -- Changes requested --> RefactorCode
+    ReviewApproved -- Approved --> DeployBuild
+    DeployBuild --> EndSuccess

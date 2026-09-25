@@ -1,0 +1,98 @@
+flowchart TD
+A([Start Consultation Process])
+B[/Client requests appointment/]
+C[Register client profile in system]
+D[(Client Database)]
+E{Is client new?}
+F[Create new client record]
+G[Retrieve existing record]
+H[[Schedule Appointment Module]]
+I[/Send confirmation email/]
+J([ ])
+K[Client attends consultation session]
+L{Completed intake forms?}
+M[/Provide intake questionnaire/]
+N[Collect medical history and lifestyle details]
+O[(Health Records Database)]
+P[Measure weight, height, BMI]
+Q[Assess dietary habits]
+R[Evaluate physical activity level]
+S{Any medical conditions reported?}
+T[[Request physician clearance]]
+U{Clearance received?}
+V[Proceed with caution notes]
+W([End Consultation - Referred Out])
+X[Set nutrition goals collaboratively]
+Y{Are goals realistic?}
+Z[Refine goals with client]
+AA[Design personalized meal plan]
+AB[[Calorie and Macro Calculator]]
+AC[/Generate meal plan document/]
+AD[Explain plan and recommendations clearly]
+AE{Client understands plan?}
+AF[Clarify dietary guidelines]
+AG[Provide educational materials]
+AH[/Schedule follow-up appointment/]
+AI[(Appointment Database)]
+AJ{Requires supplementation?}
+AK[Recommend appropriate supplements]
+AL[Document supplement protocol]
+AM[(Supplement Log Database)]
+AN[Discuss behavior change strategies]
+AO{Client ready for commitment?}
+AP[Address motivational barriers]
+AQ[Confirm action plan]
+AR([Consultation Complete])
+AS([End Process])
+
+A --> B
+B --> C
+C --> D
+C --> E
+E -- Yes --> F
+E -- No --> G
+F --> D
+G --> H
+F --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L -- No --> M
+M --> N
+L -- Yes --> N
+N --> O
+N --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> X
+T --> U
+U -- No --> W
+U -- Yes --> V
+V --> X
+X --> Y
+Y -- No --> Z
+Z --> X
+Y -- Yes --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AF
+AF --> AD
+AE -- Yes --> AG
+AG --> AJ
+AJ -- Yes --> AK
+AJ -- No --> AN
+AK --> AL
+AL --> AM
+AN --> AO
+AO -- No --> AP
+AP --> AN
+AO -- Yes --> AQ
+AQ --> AH
+AH --> AI
+AI --> AR
+AR --> AS

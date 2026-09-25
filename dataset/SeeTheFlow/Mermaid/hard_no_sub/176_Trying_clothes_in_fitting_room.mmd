@@ -1,0 +1,83 @@
+flowchart TD
+    A([Customer enters store])
+    B[Browse clothing racks]
+    C[/Check garment size tag/]
+    D{Size available?}
+    E[Select desired items]
+    F[Request assistance from staff]
+    G[[Check stock availability]] 
+    H[(Inventory database)]
+    I{Item found in stockroom?}
+    J[Receive item from staff]
+    K[Proceed to fitting room area]
+    L[/Wait for fitting room assignment/]
+    M{Fitting room available?}
+    N[Stand in queue]
+    O([ ])
+    P[Enter fitting room]
+    Q[Close and lock door]
+    R[Hang clothes on hooks]
+    S[Remove current clothing]
+    T[Try on first garment]
+    U{Fit acceptable?}
+    V[Check comfort and movement]
+    W{Style satisfactory?}
+    X[Look at mirror reflection]
+    Y{Need different size?}
+    Z[Put on next item]
+    AA[Place rejected item aside]
+    AB[[Request alternate size]]
+    AC[Receive new size item]
+    AD{All items tried?}
+    AE[Change back into original clothes]
+    AF[Collect selected items]
+    AG[Open fitting room door]
+    AH[Return unwanted items]
+    AI[/Provide feedback to staff/]
+    AJ[Proceed to checkout]
+    AK([Purchase completed])
+    AL([Exit store])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- Yes --> E
+    D -- No --> F
+    F --> G
+    G --> H
+    H --> I
+    I -- Yes --> J
+    I -- No --> B
+    E --> K
+    J --> K
+    K --> L
+    L --> M
+    M -- No --> N
+    N --> M
+    M -- Yes --> P
+    P --> Q
+    Q --> R
+    R --> S
+    S --> T
+    T --> U
+    U -- Yes --> V
+    U -- No --> AA
+    V --> W
+    W -- Yes --> X
+    W -- No --> AA
+    X --> Y
+    Y -- Yes --> AB
+    Y -- No --> Z
+    AB --> AC
+    AC --> T
+    Z --> AD
+    AA --> AD
+    AD -- No --> T
+    AD -- Yes --> AE
+    AE --> AF
+    AF --> AG
+    AG --> AH
+    AH --> AI
+    AI --> AJ
+    AJ --> AK
+    AK --> AL

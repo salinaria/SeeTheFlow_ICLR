@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive the `test_list` which is a list of tuples."/]
+    B --> C["Create an empty list called `res`"]
+    C --> D{"Iterate over each tuple (`sub`) in `test_list`"}
+    D -->|Loop Start| E{"Is `res` not empty AND `res[-1][0]` == `sub[0]`?"}
+    E -->|"Yes"| F["Extend the last list in `res` with `sub[1:]`"]
+    F --> G["Convert `sub` to a list and append it to `res`"]
+    E -->|"No"| G
+    G --> H{"All tuples processed?"}
+    H -->|"No"| D
+    H -->|"Yes"| I["Use `map` to convert each list in `res` into a tuple"]
+    I --> J[/"Return the modified list `res` as the result."/]
+    J --> K(["End"])

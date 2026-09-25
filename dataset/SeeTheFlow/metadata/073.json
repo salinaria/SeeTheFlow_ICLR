@@ -1,0 +1,72 @@
+{
+  "index": 73,
+  "context": "Language class",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Language Class Begins])\nB([ ])\nC[/Student registration forms collected/]\nD[Verify enrollment eligibility]\nE{Seats available?}\nF[Place student on waiting list]\nG[(Student database)]\nH[Confirm enrollment and assign ID]\nI[[Prepare learning materials]]\nJ[Arrange classroom seating and equipment]\nK{Placement test required?}\nL[/Administer diagnostic assessment/]\nM[Evaluate proficiency level]\nN{Meets minimum level?}\nO[Provide foundation workshop]\nP[Assign to appropriate group]\nQ[Conduct interactive lesson]\nR[/Collect participation and attendance data/]\nS[(Performance records)]\nT{Learning objectives achieved?}\nU[Schedule feedback session with student]\nV([End of language class])\n\nA --> B\nB -- Registration --> C\nC -- Submitted --> D\nD --> E\nE -- No --> F\nF --> G\nG --> V\nE -- Yes --> H\nH --> G\nH -- Materials ready --> I\nI --> J\nJ --> K\nK -- Yes --> L\nL --> M\nM --> N\nN -- No --> O\nO --> P\nN -- Yes --> P\nK -- No --> P\nP -- Group assigned --> Q\nQ --> R\nR --> S\nS -- Review --> T\nT -- No --> U\nU --> Q\nT -- Yes --> V",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Start Language Class])\nEnd([End of Session])\nLMS[(Learning Management System)]\nMaterialsDB[(Course Materials Database)]\nTransition([ ])\n\nStart --> Transition\nTransition --> A1\n\n%% Preparation Phase\nsubgraph Preparation Phase\nA1[Review lesson objectives and agenda]\nA2[/Load attendance sheet/]\nA3{Are all materials ready?}\nA4[Prepare slides and handouts]\nA5[[Initialize classroom technology]]\nA6[Short tech check]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A5\nA3 -- Yes --> A6\nA5 --> A6\nA6 -->|Ready| B1\nA6 -->|Technical issue| A5\n\n%% Instruction Phase\nsubgraph Instruction and Practice\nB1[Welcome students and outline goals]\nB2{Is this a new topic?}\nB3[Introduce new vocabulary and grammar]\nB4[Review previous material]\nB5[/Display examples and model sentences/]\nB6[Guided practice in pairs]\nB7[[Facilitate pronunciation drill]]\nB8{Do students demonstrate understanding?}\nend\n\nB1 --> B2\nB2 -- Yes --> B3\nB2 -- No --> B4\nB3 --> B5\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- No --> B3\nB8 -- Yes --> C1\n\n%% Assessment and Closure\nsubgraph Assessment and Closure\nC1[Independent practice activity]\nC2[/Collect student responses/]\nC3{Are learning objectives met?}\nC4[Provide corrective feedback]\nC5[[Assign homework task]]\nC6[Summarize key language points]\nend\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C1\nC3 -- Yes --> C5\nC5 --> C6\nC6 -->|Upload results| LMS\nC6 --> MaterialsDB\nLMS --> End\nMaterialsDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Language Class Begins])\n    B([ ])\n    C[Instructor prepares lesson plan and materials]\n    D[/Collect student attendance/]\n    E{Are all students present?}\n    F[Address absences and update records]\n    G[(Student Database)]\n    H[Warm-up conversation activity]\n    I{Do students engage actively?}\n    J[Encourage participation with prompts]\n    K[Adjust teaching approach]\n    L[[Deliver Grammar Module]]\n    M[Explain grammar concept with examples]\n    N[/Display slides and examples/]\n    O{Do students understand the concept?}\n    P[Provide additional clarification]\n    Q[Share real-world usage examples]\n    R[[Facilitate Group Practice]]\n    S[Students complete speaking exercises]\n    T[/Collect exercise responses/]\n    U{Are responses correct?}\n    V[Provide corrective feedback]\n    W[Highlight common mistakes]\n    X[(Progress Records)]\n    Y[Assign short assessment quiz]\n    Z[/Submit quiz answers/]\n    AA{Did students pass the quiz?}\n    AB[Offer remediation session]\n    AC[Assign homework tasks]\n    AD[[Evaluate Homework Submissions]]\n    AE[(Performance Database)]\n    AF([Class Ends])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    E -- Yes --> H\n    G --> H\n    H --> I\n    I -- No --> J\n    I -- Yes --> L\n    J --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O -- No --> P\n    O -- Yes --> R\n    P --> Q\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- No --> V\n    U -- Yes --> Y\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- No --> AB\n    AA -- Yes --> AC\n    AB --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Language Class Begins])\nEnd([Class Session Complete])\nTransition([ ])\n\nLMS[(Learning Management System)]\nContentDB[(Content Repository)]\nAttendanceDB[(Attendance Records)]\n\nStart --> Transition\nTransition --> CheckSchedule\nCheckSchedule{Is class scheduled today?}\nCheckSchedule -- Yes --> PrepareRoom\nCheckSchedule -- No --> End\n\nPrepareRoom[Prepare classroom and equipment]\nPrepareRoom --> LoadMaterials\nLoadMaterials[/Retrieve lesson materials/]\nLoadMaterials --> LMS\nLMS --> ContentDB\nContentDB --> ReviewPlan\nReviewPlan[Review lesson objectives and outcomes]\n\nsubgraph Pre-Class Preparation\nTeacherArrival[Instructor arrives early]\nSetupTech[Set up projector and audio system]\nPrintHandouts[Print worksheets and activities]\nAttendanceSheet[Download attendance list]\nTeacherArrival --> SetupTech\nSetupTech --> PrintHandouts\nPrintHandouts --> AttendanceSheet\nAttendanceSheet --> ReviewPlan\nend\n\nReviewPlan --> WelcomeStudents\nWelcomeStudents[Welcome students and open session]\nWelcomeStudents --> TakeAttendance\nTakeAttendance[/Record attendance/]\nTakeAttendance --> AttendanceDB\nTakeAttendance --> IceBreaker\n\nsubgraph Instruction Phase\nIceBreaker[Conduct speaking warm-up activity]\nPresentTopic[Introduce new language topic]\nExplainRules[Explain grammar and usage clearly]\nCheckUnderstanding{Do students understand concept?}\nProvideExamples[Provide contextual examples]\nGuidedPractice[[Facilitate guided practice]]\nMonitorStudents[Monitor student participation]\nFeedbackLoop[Give corrective feedback]\nIceBreaker --> PresentTopic\nPresentTopic --> ExplainRules\nExplainRules --> CheckUnderstanding\nCheckUnderstanding -- No --> ProvideExamples\nProvideExamples --> ExplainRules\nCheckUnderstanding -- Yes --> GuidedPractice\nGuidedPractice --> MonitorStudents\nMonitorStudents --> FeedbackLoop\nFeedbackLoop --> GuidedPractice\nend\n\nGuidedPractice --> IndependentTask\nIndependentTask[Assign independent exercise]\nIndependentTask --> CollectResponses\nCollectResponses[/Collect student answers/]\nCollectResponses --> EvaluateWork\nEvaluateWork[[Assess student performance]]\nEvaluateWork --> PerformanceCheck\nPerformanceCheck{Performance satisfactory?}\nPerformanceCheck -- Yes --> Enrichment\nPerformanceCheck -- No --> RemedialSupport\n\nsubgraph Support Activities\nEnrichment[Provide enrichment activities]\nRemedialSupport[Offer targeted remediation]\nPeerDiscussion[Organize peer discussion]\nShortQuiz[Conduct short formative quiz]\nEnrichment --> PeerDiscussion\nRemedialSupport --> PeerDiscussion\nPeerDiscussion --> ShortQuiz\nend\n\nShortQuiz --> RecordResults\nRecordResults[/Upload quiz results/]\nRecordResults --> LMS\nLMS --> AttendanceDB\n\nRecordResults --> SummarizeLesson\nSummarizeLesson[Summarize key language points]\nSummarizeLesson --> AssignHomework\nAssignHomework[/Assign homework tasks/]\nAssignHomework --> ContentDB\nAssignHomework --> CloseSession\nCloseSession[Provide closing remarks and next steps]\nCloseSession --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 36,
+        "edges": 42,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Language Class Process])\n    B([ ])\n    C[Define course vision and outcomes]\n    D[(Curriculum Database)]\n    E[Review learning objectives]\n    F{Objectives clearly defined?}\n    G[Refine objectives with standards alignment]\n    H[Approve objectives]\n    I[Create class schedule]\n    J{Room available?}\n    K[Book classroom]\n    L[Resolve scheduling conflict]\n    M[/Send enrollment notification to students/]\n    N[(Enrollment Records)]\n    O{Materials ready?}\n    P[Prepare teaching materials]\n    Q[/Upload resources to learning platform/]\n    R[Conduct interactive language session]\n    S[/Collect attendance sheet/]\n    T[Record attendance in system]\n    U{Student engagement high?}\n    V[Facilitate discussion and practice]\n    W[Adjust teaching pace]\n    X[Assign homework tasks]\n    Y[(Homework Portal)]\n    Z[Collect assignments]\n    AA[Grade submissions]\n    AB[(Grades Database)]\n    AC[Provide detailed feedback]\n    AD{Performance meets expectations?}\n    AE[Offer additional support session]\n    AF[Provide advanced enrichment activities]\n    AG[Administer midterm exam]\n    AH[Enter midterm scores]\n    AI[/Send progress report to parents/]\n    AJ[/Gather course evaluation feedback/]\n    AK[Analyze feedback data]\n    AL[[Develop improvement plan]] \n    AM[Update curriculum content]\n    AN[(Archive Records)]\n    AO([ ])\n    AP([End Language Class Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> H\n    F -- Yes --> H\n    H --> I\n    I --> J\n    J -- Yes --> K\n    J -- No --> L\n    L --> I\n    K --> M\n    M --> N\n    N --> O\n    O -- No --> P\n    P --> Q\n    O -- Yes --> R\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- Yes --> V\n    U -- No --> W\n    V --> X\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA --> AB\n    AB --> AC\n    AC --> AD\n    AD -- No --> AE\n    AD -- Yes --> AF\n    AE --> AG\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL\n    AL --> AM\n    AM --> AN\n    AN --> AO\n    AO --> AP",
+      "validation": {
+        "ok": true,
+        "nodes": 42,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Language Class Begins])\nEnd([Class Session Closed])\nBreak([ ])\nLMS[(Learning Management System)]\nContentDB[(Content Repository)]\nAttendanceDB[(Attendance Records)]\nReportDB[(Progress Reports Database)]\n\nStart --> Break\nBreak --> A1\n\n%% Planning and Preparation Subgraph\nsubgraph Planning and Preparation\nA1[Review curriculum objectives]\nA2[Define lesson goals]\nA3[Select target language skills]\nA4[/Upload lesson materials/]\nA5[[Prepare multimedia resources]]\nA6[Design classroom activities]\nA7{Are materials complete?}\nA8[Revise missing components]\nA9[Confirm readiness]\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -->|Store files| ContentDB\nContentDB --> A5\nA5 --> A6\nA6 --> A7\nA7 -- No --> A8\nA8 --> A4\nA7 -- Yes --> A9\nend\n\nA9 -->|Notify class| B1\n\n%% Classroom Delivery Subgraph\nsubgraph Classroom Delivery\nB1[Welcome students and introduce topic]\nB2[/Record attendance/]\nB3{All students present?}\nB4[Follow up on absentees]\nB5[Present vocabulary and grammar]\nB6[[Play audio conversation]]\nB7[Guide pronunciation practice]\nB8{Do students understand?}\nB9[Clarify difficult points]\nB10[Facilitate group discussion]\nB11[Monitor participation]\nB12[/Collect quick feedback/]\n\nB1 --> B2\nB2 -->|Save record| AttendanceDB\nAttendanceDB --> B3\nB3 -- No --> B4\nB3 -- Yes --> B5\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- No --> B9\nB9 --> B7\nB8 -- Yes --> B10\nB10 --> B11\nB11 --> B12\nend\n\nB12 -->|Feedback received| C1\n\n%% Practice and Assessment Subgraph\nsubgraph Practice and Assessment\nC1[Assign speaking exercise]\nC2[Students perform dialogues]\nC3{Performance satisfactory?}\nC4[Provide corrective feedback]\nC5[Assign written task]\nC6[/Submit assignments/]\nC7[[Grade submissions]]\nC8{Pass criteria met?}\nC9[Offer remediation session]\nC10[Record scores]\nC11[Generate progress report]\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC4 --> C2\nC3 -- Yes --> C5\nC5 --> C6\nC6 -->|Upload| LMS\nLMS --> C7\nC7 --> C8\nC8 -- No --> C9\nC9 --> C5\nC8 -- Yes --> C10\nC10 -->|Store grades| ReportDB\nReportDB --> C11\nend\n\nC11 -->|Share summary| D1\n\n%% Closing Phase Subgraph\nsubgraph Closing and Reflection\nD1[Summarize key learning points]\nD2[Answer final questions]\nD3[Assign homework]\nD4[/Post resources online/]\nD5{Next session scheduled?}\nD6[Send reminder notification]\nD7[Encourage self study]\n\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 -->|Update LMS| LMS\nLMS --> D5\nD5 -- Yes --> D6\nD5 -- No --> D7\nD6 --> D7\nend\n\nD7 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 46,
+        "edges": 52,
+        "subgraphs": 8,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

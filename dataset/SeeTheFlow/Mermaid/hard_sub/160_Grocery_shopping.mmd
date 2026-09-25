@@ -1,0 +1,135 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start Grocery Shopping])
+END([Shopping Completed])
+ABORT([ ])
+INVDB[(Inventory Database)]
+COUPONDB[(Coupon Database)]
+PAYMENTGW[(Payment Gateway)]
+RECEIPTDB[(Receipt Archive)]
+
+START --> NEED{Is food supply low?}
+NEED -- Yes --> PLAN
+NEED -- No --> END
+
+%% Planning Phase
+subgraph Planning Phase
+PLAN[Assess pantry and fridge]
+LIST[/Create shopping list/]
+CHECKRECIPES{Planning specific meals?}
+ADDRECIPES[Add recipe ingredients]
+BUDGET[/Set budget limit/]
+CHECKBUDGET{Budget defined?}
+SAVEDLIST[(Saved Shopping Lists DB)]
+LOADLIST[Load previous list]
+FINALIZELIST[Finalize list]
+ENDSUB1([ ])
+end
+
+PLAN --> LIST
+LIST --> CHECKRECIPES
+CHECKRECIPES -- Yes --> ADDRECIPES
+CHECKRECIPES -- No --> BUDGET
+ADDRECIPES --> BUDGET
+BUDGET --> CHECKBUDGET
+CHECKBUDGET -- No --> BUDGET
+CHECKBUDGET -- Yes --> LOADLIST
+LOADLIST --> SAVEDLIST
+SAVEDLIST --> FINALIZELIST
+FINALIZELIST --> ENDSUB1
+ENDSUB1 --> STORESELECT
+
+%% Store Selection Phase
+subgraph Store Selection
+STORESELECT[Choose grocery store]
+CHECKSTORE{Store open?}
+ALTSTORE[Select alternative store]
+PREPAREBAGS[Bring reusable bags]
+TRAVEL[Travel to store]
+ARRIVE([Arrive at store])
+GETCART[Take cart or basket]
+ENDSUB2([ ])
+end
+
+STORESELECT --> CHECKSTORE
+CHECKSTORE -- No --> ALTSTORE
+ALTSTORE --> STORESELECT
+CHECKSTORE -- Yes --> PREPAREBAGS
+PREPAREBAGS --> TRAVEL
+TRAVEL --> ARRIVE
+ARRIVE --> GETCART
+GETCART --> ENDSUB2
+ENDSUB2 --> SHOPSTART
+
+%% In-Store Shopping Phase
+subgraph In-Store Shopping
+SHOPSTART[Begin shopping process]
+NAVIGATE[Follow store layout]
+FINDITEM{Item available?}
+CHECKINV[[Check stock system]]
+ADDToCART[Place item in cart]
+SUBSTITUTE{Accept substitute?}
+SKIPITEM[Skip item]
+PRICECHECK[/Scan price/]
+COMPARE{Within budget?}
+REMOVEITEM[Remove item from cart]
+COUPONCHECK[[Validate coupons]]
+APPLYCOUPON[Apply discount]
+ENDSUB3([ ])
+end
+
+SHOPSTART --> NAVIGATE
+NAVIGATE --> FINDITEM
+FINDITEM -- No --> CHECKINV
+CHECKINV --> INVDB
+INVDB --> SUBSTITUTE
+SUBSTITUTE -- Yes --> ADDToCART
+SUBSTITUTE -- No --> SKIPITEM
+FINDITEM -- Yes --> PRICECHECK
+PRICECHECK --> COMPARE
+COMPARE -- No --> REMOVEITEM
+COMPARE -- Yes --> COUPONCHECK
+COUPONCHECK --> COUPONDB
+COUPONDB --> APPLYCOUPON
+APPLYCOUPON --> ADDToCART
+ADDToCART --> NAVIGATE
+REMOVEITEM --> NAVIGATE
+SKIPITEM --> NAVIGATE
+NAVIGATE --> ENDSUB3
+
+ENDSUB3 --> CHECKOUT
+
+%% Checkout Phase
+subgraph Checkout and Payment
+CHECKOUT[Proceed to checkout]
+QUEUE{Long queue?}
+SELFCHECK[Use self-checkout]
+CASHIER[Wait for cashier]
+SCANITEMS[/Scan all items/]
+PAYMENT[[Process payment]]
+PAYMENTOK{Payment approved?}
+RETRY[Retry payment]
+PRINTREC[Print receipt]
+STOREDB[Store receipt digitally]
+EXITSTORE([Exit store])
+end
+
+CHECKOUT --> QUEUE
+QUEUE -- Yes --> SELFCHECK
+QUEUE -- No --> CASHIER
+SELFCHECK --> SCANITEMS
+CASHIER --> SCANITEMS
+SCANITEMS --> PAYMENT
+PAYMENT --> PAYMENTGW
+PAYMENTGW --> PAYMENTOK
+PAYMENTOK -- No --> RETRY
+RETRY --> PAYMENT
+PAYMENTOK -- Yes --> PRINTREC
+PRINTREC --> STOREDB
+STOREDB --> RECEIPTDB
+RECEIPTDB --> EXITSTORE
+EXITSTORE --> END
+
+RETRY -- Failed --> ABORT
+ABORT --> END

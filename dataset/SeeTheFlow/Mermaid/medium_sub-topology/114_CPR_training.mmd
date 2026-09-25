@@ -1,0 +1,106 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Empty([Empty])
+DB[(DB)]
+
+Start --> IntakeForm
+Start --> PreAssessment
+
+%% Phase 1: Enrollment and Preparation
+subgraph Enrollment_and_Preparation [Enrollment_and_Preparation]
+
+IntakeForm[/IntakeForm/]
+VerifyEligibility{VerifyEligibility}
+ProvideSchedule[ProvideSchedule]
+PreAssessment[PreAssessment]
+BaselineScore[/BaselineScore/]
+IssueManual[IssueManual]
+ConfirmSeat[ConfirmSeat]
+
+IntakeForm --> VerifyEligibility
+VerifyEligibility -- Yes --> ProvideSchedule
+VerifyEligibility -- No --> Empty
+ProvideSchedule --> ConfirmSeat
+ConfirmSeat --> IssueManual
+PreAssessment --> BaselineScore
+BaselineScore -->|e| DB
+
+end
+
+ProvideSchedule --> TheoryIntro
+
+%% Phase 2: Theoretical Instruction
+subgraph Theoretical_Instruction [Theoretical_Instruction]
+
+TheoryIntro[TheoryIntro]
+CardiacAnatomy[CardiacAnatomy]
+ChainSurvival[ChainSurvival]
+SceneSafety{SceneSafety}
+CallEMS[CallEMS]
+CPRSteps[CPRSteps]
+AEDTheory[AEDTheory]
+KnowledgeCheck{KnowledgeCheck}
+
+TheoryIntro --> CardiacAnatomy
+CardiacAnatomy --> ChainSurvival
+ChainSurvival --> SceneSafety
+SceneSafety -- Yes --> CallEMS
+SceneSafety -- No --> CallEMS
+CallEMS --> CPRSteps
+CPRSteps --> AEDTheory
+AEDTheory --> KnowledgeCheck
+KnowledgeCheck -- No --> TheoryIntro
+KnowledgeCheck -- Yes --> SkillsDemo
+
+end
+
+%% Phase 3: Practical Skills Development
+subgraph Practical_Skills_Development [Practical_Skills_Development]
+
+SkillsDemo[SkillsDemo]
+[[Skill Practice Module]]
+HandPlacement[HandPlacement]
+CompressionRate[CompressionRate]
+RescueBreaths[RescueBreaths]
+AEDPractice[AEDPractice]
+PerformanceReview{PerformanceReview}
+ProvideFeedback[ProvideFeedback]
+RepeatPractice[RepeatPractice]
+
+SkillsDemo --> [[Skill Practice Module]]
+[[Skill Practice Module]] --> HandPlacement
+HandPlacement --> CompressionRate
+CompressionRate --> RescueBreaths
+RescueBreaths --> AEDPractice
+AEDPractice --> PerformanceReview
+PerformanceReview -- No --> ProvideFeedback
+ProvideFeedback --> RepeatPractice
+RepeatPractice --> [[Skill Practice Module]]
+PerformanceReview -- Yes --> FinalAssessment
+
+end
+
+%% Phase 4: Evaluation and Certification
+subgraph Evaluation_and_Certification [Evaluation_and_Certification]
+
+FinalAssessment[FinalAssessment]
+ExamResult{ExamResult}
+IssueCertificate[IssueCertificate]
+RemediationPlan[RemediationPlan]
+UpdateRecords[/UpdateRecords/]
+
+FinalAssessment --> ExamResult
+ExamResult -- Pass --> IssueCertificate
+ExamResult -- Fail --> RemediationPlan
+RemediationPlan --> RepeatPractice
+IssueCertificate --> UpdateRecords
+UpdateRecords -->|e| DB
+
+end
+
+IssueCertificate --> End
+RemediationPlan --> End
+End --> Empty

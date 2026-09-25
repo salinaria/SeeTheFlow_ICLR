@@ -1,0 +1,66 @@
+flowchart TD
+
+Start([Start Discount Request])
+End([End Process])
+Abort([ ])
+CRM[(Customer Records Database)]
+
+Start --> A1
+A1 --> A2
+A2 -- Profile Found --> CRM
+A2 -- Not Found --> A3
+A3 --> Abort
+
+subgraph Preparation Phase
+A1[Customer expresses interest in a discount]
+A2{Existing customer?}
+A3[Collect basic customer information]
+A4[/Gather pricing and competitor data/]
+A5[Review internal discount policy]
+A6[[Calculate allowable discount range]]
+end
+
+CRM --> A4
+A4 --> A5
+A5 --> A6
+
+subgraph Negotiation Phase
+B1[Present value before mentioning price reduction]
+B2{Customer insists on discount?}
+B3[Ask for justification and volume commitment]
+B4[/Receive customer counteroffer/]
+B5{Is counteroffer within allowable range?}
+B6[Propose adjusted offer within policy]
+B7[Politely decline and restate value]
+end
+
+A6 --> B1
+B1 --> B2
+B2 -- No --> C1
+B2 -- Yes --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Within Range --> B6
+B5 -- Exceeds Limit --> B7
+
+subgraph Approval and Closure
+C1[Confirm standard pricing agreement]
+C2{Additional approval required?}
+C3[[Submit discount for manager approval]]
+C4{Manager approved?}
+C5[Finalize discounted agreement]
+C6[Communicate rejection and alternatives]
+C7[/Update agreement in system/]
+end
+
+B6 --> C2
+B7 --> C1
+C1 --> C7
+C2 -- No --> C5
+C2 -- Yes --> C3
+C3 --> C4
+C4 -- Approved --> C5
+C4 -- Rejected --> C6
+C5 --> C7
+C6 --> End
+C7 -- Deal Closed --> End

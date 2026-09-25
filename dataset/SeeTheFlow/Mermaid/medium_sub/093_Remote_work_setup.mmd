@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Remote work request received])
+End([Remote work fully operational])
+Void([ ])
+
+PolicyDB[(Remote Work Policy Repository)]
+TicketDB[(IT Service Management System)]
+
+Start --> HRNotify[Notify HR and direct manager]
+HRNotify --> PolicyCheck{Is employee eligible under policy?}
+PolicyCheck -- No --> DenyAccess[Inform employee of ineligibility]
+DenyAccess --> End
+PolicyCheck -- Yes --> CreateTicket[Log remote setup ticket]
+CreateTicket --> TicketDB
+CreateTicket --> AssignIT[Assign IT support engineer]
+
+subgraph Preparation Phase
+ManagerApproval[Manager reviews role requirements]
+RiskAssessment[Conduct security risk assessment]
+AssetCheck[Check hardware inventory]
+AgreementForm[/Remote work agreement form/]
+EmployeeSign[Employee signs agreement]
+ManagerApproval --> RiskAssessment
+RiskAssessment -->|Approved| AssetCheck
+RiskAssessment -->|High risk| EscalateSecurity[Escalate to security officer]
+EscalateSecurity --> RiskAssessment
+AssetCheck -->|Device available| AgreementForm
+AssetCheck -->|No device| ProcureDevice[Initiate device procurement]
+ProcureDevice --> AssetCheck
+AgreementForm --> EmployeeSign
+end
+
+AssignIT --> ManagerApproval
+EmployeeSign --> UpdatePolicyDB[Update employee remote status]
+UpdatePolicyDB --> PolicyDB
+
+subgraph Technical Setup
+ProvisionDevice[Provision laptop with standard image]
+ConfigureVPN[Configure VPN access]
+CreateAccounts[Create required system accounts]
+AccessMatrix{Are special permissions required?}
+GrantAccess[Grant role based access]
+MFASetup[Enable multi factor authentication]
+SecurityTraining[[Security awareness training module]]
+TestConnection[Test remote connectivity]
+IssueFound{Any connectivity issues?}
+ResolveIssue[Resolve technical issue]
+ProvisionDevice --> ConfigureVPN
+ConfigureVPN --> CreateAccounts
+CreateAccounts --> AccessMatrix
+AccessMatrix -- No --> GrantAccess
+AccessMatrix -- Yes --> SpecialApproval[Obtain special access approval]
+SpecialApproval --> GrantAccess
+GrantAccess --> MFASetup
+MFASetup --> SecurityTraining
+SecurityTraining --> TestConnection
+TestConnection --> IssueFound
+IssueFound -- Yes --> ResolveIssue
+ResolveIssue --> TestConnection
+end
+
+UpdatePolicyDB --> ProvisionDevice
+
+subgraph Enablement and Support
+ShipDevice[/Ship device to employee address/]
+ConfirmReceipt[Confirm device receipt]
+OrientationSession[Conduct remote work orientation session]
+ProvideGuidelines[/Share communication and productivity guidelines/]
+ScheduleCheckIn[Schedule first week check in]
+PerformanceReview{Is performance satisfactory?}
+CoachingPlan[Create performance improvement plan]
+ShipDevice --> ConfirmReceipt
+ConfirmReceipt --> OrientationSession
+OrientationSession --> ProvideGuidelines
+ProvideGuidelines --> ScheduleCheckIn
+ScheduleCheckIn --> PerformanceReview
+PerformanceReview -- No --> CoachingPlan
+CoachingPlan --> ScheduleCheckIn
+end
+
+TestConnection -- Successful --> ShipDevice
+PerformanceReview -- Yes --> End
+End --> Void

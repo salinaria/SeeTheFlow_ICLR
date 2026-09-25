@@ -1,0 +1,48 @@
+flowchart TD
+A([Arrest Process Begins])
+B[Officer observes suspicious activity in public area]
+C{Probable cause established?}
+D[Insufficient grounds]
+E[Approach suspect and identify as law enforcement]
+F[Identity Check]
+G[/Request identification documents/]
+H{Valid ID provided?}
+I[Detain for verification]
+J[[Run warrant check procedure]] 
+K[(Criminal Records Database)]
+L{Active warrant found?}
+M[Inform suspect of reason for arrest]
+N[Miranda Warning]
+O[/Read rights and confirm understanding/]
+P{Suspect resists?}
+Q[Apply reasonable restraint techniques]
+R[Handcuff and search for weapons]
+S[(Evidence Log)]
+T[[Transport to detention facility]]
+U([Booking and custody transfer complete])
+V([ ])
+
+A --> B
+B --> C
+C -- No --> D
+D --> V
+C -- Yes --> E
+E --> F
+F --> G
+G --> H
+H -- No --> I
+H -- Yes --> J
+I --> J
+J --> K
+K --> L
+L -- No warrant --> V
+L -- Warrant confirmed --> M
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> R
+R --> S
+S -- Evidence recorded --> T
+T --> U

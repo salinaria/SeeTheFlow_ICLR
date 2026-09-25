@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Empty([Empty])
+BeansDB[(BeansDB)]
+
+Start --> TriggerCheck
+TriggerCheck{TriggerCheck}
+TriggerCheck -- Yes --> ChooseDrink
+TriggerCheck -- No --> End
+
+subgraph Preparation Phase
+    ChooseDrink[/ChooseDrink/]
+    CheckSupplies[CheckSupplies]
+    SuppliesOK{SuppliesOK}
+    RefillWater[RefillWater]
+    RefillBeans[RefillBeans]
+    GrindBeans[[GrindBeans]]
+end
+
+ChooseDrink --> CheckSupplies
+CheckSupplies --> SuppliesOK
+SuppliesOK -- No water --> RefillWater
+SuppliesOK -- No beans --> RefillBeans
+RefillWater --> CheckSupplies
+RefillBeans --> CheckSupplies
+SuppliesOK -- All good --> GrindBeans
+RefillBeans --> BeansDB
+BeansDB --> GrindBeans
+
+subgraph Brewing Process
+    HeatWater[HeatWater]
+    BrewCoffee[[BrewCoffee]]
+    PourCup[/PourCup/]
+    QualityCheck{QualityCheck}
+    AdjustSettings[AdjustSettings]
+end
+
+GrindBeans --> HeatWater
+HeatWater --> BrewCoffee
+BrewCoffee --> PourCup
+PourCup --> QualityCheck
+QualityCheck -- No --> AdjustSettings
+AdjustSettings --> BrewCoffee
+QualityCheck -- Yes --> EnjoyMoment
+
+subgraph Break Experience
+    EnjoyMoment[EnjoyMoment]
+    RelaxMind[RelaxMind]
+    Socialize{Socialize}
+    ChatColleagues[ChatColleagues]
+    ReturnWork[ReturnWork]
+end
+
+EnjoyMoment --> RelaxMind
+RelaxMind --> Socialize
+Socialize -- Yes --> ChatColleagues
+Socialize -- No --> ReturnWork
+ChatColleagues --> ReturnWork
+ReturnWork --> Empty
+Empty --> End

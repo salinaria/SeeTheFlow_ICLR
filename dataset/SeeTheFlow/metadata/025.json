@@ -1,0 +1,72 @@
+{
+  "index": 25,
+  "context": "Doing laundry",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Laundry Process])\n    B[Collect dirty clothes from hampers and rooms]\n    C{Sort by color and fabric type?}\n    D[Separate whites, colors, and delicates]\n    E[Single mixed load]\n    F{Stains detected?}\n    G[Apply stain remover and gently scrub]\n    H[Proceed without pretreatment]\n    I[/Load washer with sorted clothes/]\n    J[/Add detergent and optional softener/]\n    K{Select correct wash cycle?}\n    L[Choose temperature and cycle settings]\n    M[[Run Washing Cycle]] \n    N([ ])\n    O{Wash completed successfully?}\n    P[Inspect garments for cleanliness]\n    Q{Items still dirty?}\n    R[Rewash selected items]\n    S[/Transfer clothes to dryer or rack/]\n    T[[Run Drying Cycle]]\n    U[(Maintenance Log)]\n    V[Clean lint filter and washer drum]\n    W([Laundry Completed])\n\n    A --> B\n    B --> C\n    C -- Yes --> D\n    C -- No --> E\n    D --> F\n    E --> F\n    F -- Yes --> G\n    F -- No --> H\n    G --> I\n    H --> I\n    I --> J\n    J --> K\n    K -- Confirmed --> L\n    K -- Default --> L\n    L --> M\n    M --> N\n    N --> O\n    O -- Yes --> P\n    O -- Error --> M\n    P --> Q\n    Q -- Yes --> R\n    Q -- No --> S\n    R --> M\n    S --> T\n    T --> V\n    V --> U\n    U --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Laundry Needed]) \nTransition([ ]) \nEnd([Clean Clothes Ready])\nDetergentDB[(Detergent and Supplies Storage)]\n\nStart --> Transition\nTransition --> SortDecision\n\nsubgraph Preparation Phase\n    SortDecision{Are clothes sorted by color and fabric?}\n    SortClothes[Separate lights, darks, and delicates]\n    CheckLabels[Review care labels carefully]\n    EmptyPockets[Inspect and empty all pockets]\n    Pretreat[Apply stain remover to visible stains]\nend\n\nsubgraph Washing Cycle\n    LoadMachine[Place clothes evenly into washer]\n    AddDetergent[/Measure and add detergent/]\n    SelectProgram{Select appropriate wash program?}\n    ChooseTemp[Set water temperature]\n    ChooseCycle[Cycle Selection]\n    StartMachine[[Start Washing Program]]\n    WaitCycle[Wait for cycle completion]\nend\n\nsubgraph Drying and Finishing\n    UnloadWasher[Remove clothes promptly]\n    DryDecision{Machine dry allowed?}\n    LoadDryer[Place items into dryer]\n    AirDry[Hang clothes to air dry]\n    StartDryer[[Run Drying Cycle]]\n    FoldClothes[Fold or hang garments neatly]\n    StoreClothes[Return clothes to closet]\nend\n\nSortDecision -- No --> SortClothes\nSortDecision -- Yes --> CheckLabels\nSortClothes --> CheckLabels\nCheckLabels --> EmptyPockets\nEmptyPockets --> Pretreat\nPretreat --> LoadMachine\n\nLoadMachine --> AddDetergent\nAddDetergent --> SelectProgram\nSelectProgram -- Yes --> ChooseTemp\nSelectProgram -- No --> ChooseCycle\nChooseTemp --> StartMachine\nChooseCycle --> StartMachine\nStartMachine -- Cycle running --> WaitCycle\nWaitCycle --> UnloadWasher\n\nUnloadWasher --> DryDecision\nDryDecision -- Yes --> LoadDryer\nDryDecision -- No --> AirDry\nLoadDryer --> StartDryer\nStartDryer -- Dry complete --> FoldClothes\nAirDry -- Fully dry --> FoldClothes\nFoldClothes --> StoreClothes\nStoreClothes --> End\n\nAddDetergent -- Refill if low --> DetergentDB\nDetergentDB -- Supplies available --> AddDetergent",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 26,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Laundry Process])\n    B([ ])\n    C[Gather all dirty clothes from rooms]\n    D[/Collect laundry baskets/]\n    E[Check care labels on garments]\n    F{Sort by color and fabric?}\n    G[Separate whites]\n    H[Separate colors]\n    I[Separate delicates]\n    J[Load sorted items into basket]\n    K[/Measure required detergent amount/]\n    L[(Detergent Inventory)]\n    M{Enough detergent available?}\n    N[Add detergent to dispenser]\n    O[[Purchase Detergent]]\n    P[Select wash program]\n    Q{Choose appropriate temperature?}\n    R[Set cold wash]\n    S[Set warm wash]\n    T[Set hot wash]\n    U[Load clothes into washing machine]\n    V[Close machine door securely]\n    W[Power on machine]\n    X[[Start Wash Cycle]]\n    Y[Monitor cycle progress]\n    Z{Cycle complete?}\n    AA[Unload washing machine]\n    AB[Inspect clothes for stains]\n    AC{Stains remain?}\n    AD[[Apply stain treatment]]\n    AE{Machine dry suitable?}\n    AF[Transfer clothes to dryer]\n    AG[Hang clothes to air dry]\n    AH[Clean lint filter]\n    AI[Fold dry clothes neatly]\n    AJ[/Update laundry log/]\n    AK[(Household Storage)]\n    AL[Store clothes in closets and drawers]\n    AM([ ])\n    AN([End Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- Yes --> G\n    F -- Yes --> H\n    F -- Yes --> I\n    G --> J\n    H --> J\n    I --> J\n    J --> K\n    K --> M\n    L --> M\n    M -- No --> O\n    O --> L\n    M -- Yes --> N\n    N --> P\n    P --> Q\n    Q -- Cold --> R\n    Q -- Warm --> S\n    Q -- Hot --> T\n    R --> U\n    S --> U\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z -- No --> Y\n    Z -- Yes --> AA\n    AA --> AB\n    AB --> AC\n    AC -- Yes --> AD\n    AD --> U\n    AC -- No --> AE\n    AE -- Yes --> AF\n    AE -- No --> AG\n    AF --> AH\n    AH --> AI\n    AG --> AI\n    AI --> AJ\n    AJ --> AL\n    AL --> AK\n    AK --> AM\n    AM --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Laundry Needed])\nClothesHamper[/Collect clothes from hampers/]\nEnd([Clean Clothes Stored])\nTransition([ ])\n\nDetergentDB[(Detergent Inventory)]\nMachineStatusDB[(Machine Status Log)]\n\nStart --> ClothesHamper\nClothesHamper --> Transition\nTransition --> SortColor\n\nsubgraph Preparation Phase\nSortColor[Sort by color]\nSortFabric[Sort by fabric type]\nCheckPockets[Inspect and empty pockets]\nCloseZippers[Close zippers and buttons]\nPretreat[[Apply stain treatment]]\nLoadBasket[/Place sorted piles into baskets/]\n\nSortColor --> SortFabric\nSortFabric --> CheckPockets\nCheckPockets --> CloseZippers\nCloseZippers --> Pretreat\nPretreat -- Stains treated --> LoadBasket\nend\n\nLoadBasket --> CheckMachine\n\nsubgraph Machine Setup\nCheckMachine{Is washing machine available?}\nWaitTurn[Wait until machine is free]\nOpenDoor[Open washer door]\nLoadDrum[Load clothes into drum]\nAddDetergent[/Add measured detergent/]\nSelectProgram[Choose wash program]\nSetTemperature[Adjust temperature]\nSetSpin[Adjust spin speed]\n\nCheckMachine -- No --> WaitTurn\nWaitTurn --> CheckMachine\nCheckMachine -- Yes --> OpenDoor\nOpenDoor --> LoadDrum\nLoadDrum --> AddDetergent\nAddDetergent -- Sufficient stock --> SelectProgram\nAddDetergent -- Low stock --> DetergentDB\nSelectProgram --> SetTemperature\nSetTemperature --> SetSpin\nend\n\nDetergentDB --> SelectProgram\n\nSetSpin --> StartWash\n\nsubgraph Washing and Drying\nStartWash[[Run wash cycle]]\nMonitorCycle[Monitor cycle progress]\nCycleComplete{Cycle finished successfully?}\nHandleError[Resolve washing error]\nUnloadWasher[Remove wet clothes]\nLoadDryer[Transfer clothes to dryer]\nCleanLint[Clean lint filter]\nStartDry[[Run drying cycle]]\nDryComplete{Clothes completely dry?}\nExtraDry[Run additional dry time]\nFoldClothes[Fold and organize clothes]\n\nStartWash --> MonitorCycle\nMonitorCycle --> CycleComplete\nCycleComplete -- No --> HandleError\nHandleError --> StartWash\nCycleComplete -- Yes --> UnloadWasher\nUnloadWasher --> LoadDryer\nLoadDryer --> CleanLint\nCleanLint --> StartDry\nStartDry --> DryComplete\nDryComplete -- No --> ExtraDry\nExtraDry --> StartDry\nDryComplete -- Yes --> FoldClothes\nend\n\nFoldClothes --> StoreClothes[/Store in closets and drawers/]\nStoreClothes --> MachineStatusDB\nMachineStatusDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 35,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Laundry Process])\nB[/Collect dirty clothes from all rooms/]\nC[Inspect pockets and remove items]\nD{Any delicate fabrics detected?}\nE[Separate delicate garments]\nF[Group regular fabrics]\nG{Are there stains present?}\nH[Apply stain remover treatment]\nI[[Pre-treat Stains Subroutine]]\nJ[/Read care labels carefully/]\nK{Special washing instructions?}\nL[Adjust washing method accordingly]\nM[Sort by color groups]\nN{Separate whites and colors?}\nO[Create whites pile]\nP[Create colors pile]\nQ[(Detergent Inventory)]\nR{Detergent available?}\nS[/Add recommended detergent amount/]\nT[Refill detergent supply]\nU[[Refill Supplies Procedure]]\nV[Open washing machine door]\nW[/Load clothes evenly into drum/]\nX{Is load balanced?}\nY[Redistribute clothes evenly]\nZ[Select wash cycle settings]\nAA[/Set water temperature/]\nAB{Energy saving mode enabled?}\nAC[Activate eco mode]\nAD[Start washing machine]\nAE([ ])\nAF[Monitor washing progress]\nAG{Any error codes displayed?}\nAH[[Troubleshoot Error Routine]]\nAI[Wait until cycle completes]\nAJ([ ])\nAK[Remove wet clothes promptly]\nAL{Dryer safe fabrics?}\nAM[Load clothes into dryer]\nAN[/Select drying temperature/]\nAO[Start dryer cycle]\nAP[Hang delicate items to air dry]\nAQ[Prepare drying rack]\nAR[(Maintenance Log)]\nAS[Clean lint filter]\nAT{Lint filter clean?}\nAU[Dispose of collected lint]\nAV[Fold dry clothes neatly]\nAW[/Organize clothes by owner/]\nAX[Iron wrinkled garments if needed]\nAY[[Ironing Procedure]]\nAZ[Store clothes in closets and drawers]\nBA([Laundry Completed])\n\nA --> B\nB --> C\nC --> D\nD -- Yes --> E\nD -- No --> F\nE --> G\nF --> G\nG -- Yes --> H\nG -- No --> J\nH --> I\nI --> J\nJ --> K\nK -- Yes --> L\nK -- No --> M\nL --> M\nM --> N\nN -- Yes --> O\nN -- No --> P\nO --> Q\nP --> Q\nQ --> R\nR -- No --> T\nR -- Yes --> S\nT --> U\nU --> S\nS --> V\nV --> W\nW --> X\nX -- No --> Y\nX -- Yes --> Z\nY --> Z\nZ --> AA\nAA --> AB\nAB -- Yes --> AC\nAB -- No --> AD\nAC --> AD\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- Error --> AH\nAG -- Clear --> AI\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL -- Yes --> AM\nAL -- No --> AP\nAM --> AN\nAN --> AO\nAO --> AS\nAP --> AQ\nAQ --> AS\nAS --> AT\nAT -- No --> AU\nAT -- Yes --> AV\nAU --> AV\nAV --> AW\nAW --> AX\nAX -- Required --> AY\nAX -- Not Required --> AZ\nAY --> AZ\nAZ --> AR\nAR --> BA",
+      "validation": {
+        "ok": true,
+        "nodes": 53,
+        "edges": 63,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Laundry Needed])\nTrigger[/Notice dirty clothes accumulating/]\nDecisionLoad{Is there enough laundry for a full load?}\nSmallLoadAction[Wash a small priority load]\nWaitMore[Wait for more clothes]\nEnd([Laundry Complete])\nTransition1([ ])\n\nStart --> Trigger\nTrigger --> DecisionLoad\nDecisionLoad -- Yes --> Transition1\nDecisionLoad -- No --> WaitMore\nWaitMore --> End\nTransition1 --> SortStart\n\nsubgraph Preparation Phase\nSortStart[Sort clothes by color and fabric]\nCheckLabels[Read care labels carefully]\nRemoveItems[Empty all pockets]\nCloseZippers[Close zippers and fasten buttons]\nPretreat[Apply stain remover to visible stains]\nStainDecision{Are there stubborn stains?}\nSoakClothes[Soak heavily soiled items]\nLoadBasket[Place sorted clothes into laundry basket]\nMeasureLoad[/Estimate load size/]\nConsultManual[[Review washing machine manual]]\nDetergentDB[(Detergent Guidelines Database)]\nend\n\nSortStart --> CheckLabels\nCheckLabels --> RemoveItems\nRemoveItems --> CloseZippers\nCloseZippers --> Pretreat\nPretreat --> StainDecision\nStainDecision -- Yes --> SoakClothes\nStainDecision -- No --> LoadBasket\nSoakClothes --> LoadBasket\nLoadBasket --> MeasureLoad\nMeasureLoad --> ConsultManual\nConsultManual --> DetergentDB\nDetergentDB -- Recommended amount --> MachinePrep\n\nsubgraph Washing Phase\nMachinePrep[Open washing machine lid or door]\nAddClothes[Load clothes evenly into drum]\nAddDetergent[/Add measured detergent/]\nAddSoftener[/Add fabric softener if desired/]\nSelectCycle[Select appropriate wash cycle]\nSelectTemp[Choose water temperature]\nCycleDecision{Delicate or heavy duty?}\nAdjustSettings[Adjust spin speed and duration]\nStartMachine[Press start button]\nWashProcess[[Automated wash cycle runs]]\nErrorCheck{Did an error occur?}\nResolveError[Resolve machine error]\nDrainWater[Water drains from drum]\nSpinCycle[High speed spin cycle]\nend\n\nMachinePrep --> AddClothes\nAddClothes --> AddDetergent\nAddDetergent --> AddSoftener\nAddSoftener --> SelectCycle\nSelectCycle --> SelectTemp\nSelectTemp --> CycleDecision\nCycleDecision -- Delicate --> AdjustSettings\nCycleDecision -- Heavy --> AdjustSettings\nAdjustSettings --> StartMachine\nStartMachine -- Cycle started --> WashProcess\nWashProcess --> ErrorCheck\nErrorCheck -- Yes --> ResolveError\nErrorCheck -- No --> DrainWater\nResolveError --> DrainWater\nDrainWater --> SpinCycle\nSpinCycle --> TransferDecision\n\nTransferDecision{Dryer safe?}\n\nsubgraph Drying Phase\nMoveToDryer[Transfer clothes to dryer]\nCleanLint[Clean lint filter]\nSelectDryCycle[Select drying cycle]\nStartDryer[Start dryer]\nDryProcess[[Automated drying cycle]]\nAirDry[Hang clothes on drying rack]\nCheckDryness{Are clothes completely dry?}\nFoldClothes[Fold and organize clothes]\nIronClothes[Iron wrinkled garments]\nStoreClothes[Place clothes in closet or drawers]\nend\n\nTransferDecision -- Yes --> MoveToDryer\nTransferDecision -- No --> AirDry\nMoveToDryer --> CleanLint\nCleanLint --> SelectDryCycle\nSelectDryCycle --> StartDryer\nStartDryer --> DryProcess\nDryProcess --> CheckDryness\nAirDry --> CheckDryness\nCheckDryness -- No --> StartDryer\nCheckDryness -- Yes --> FoldClothes\nFoldClothes --> IronClothes\nIronClothes --> StoreClothes\nStoreClothes --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 47,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

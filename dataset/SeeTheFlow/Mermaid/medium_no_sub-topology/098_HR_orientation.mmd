@@ -1,0 +1,72 @@
+flowchart TD
+Start([Start])
+ReceiveOffer[ReceiveOffer]
+OfferAccepted{OfferAccepted}
+CreateRecord[CreateRecord]
+CandidateDB[(CandidateDB)]
+SendWelcomeEmail[SendWelcomeEmail]
+ScheduleOrientation[ScheduleOrientation]
+OrientationCalendarDB[(OrientationCalendarDB)]
+PrepareDocuments[PrepareDocuments]
+DocsComplete{DocsComplete}
+RequestMissingDocs[RequestMissingDocs]
+VerifyIdentity[VerifyIdentity]
+BackgroundCheck[BackgroundCheck]
+BackgroundClear{BackgroundClear}
+ITSetup[ITSetup]
+CreateAccounts[CreateAccounts]
+AccountsDB[(AccountsDB)]
+PrepareWorkspace[PrepareWorkspace]
+AssignBuddy[AssignBuddy]
+ConductOrientationSession[ConductOrientationSession]
+PresentPolicies[PresentPolicies]
+PolicyAck{PolicyAck}
+CollectAcknowledgment[/CollectAcknowledgment/]
+EnrollBenefits[EnrollBenefits]
+BenefitsDB[(BenefitsDB)]
+ProvideTrainingPlan[ProvideTrainingPlan]
+TrainingModule[[TrainingModule]]
+TrainingComplete{TrainingComplete}
+CollectFeedback[CollectFeedback]
+FeedbackForm[/FeedbackForm/]
+HRReview[HRReview]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> ReceiveOffer
+ReceiveOffer --> OfferAccepted
+OfferAccepted -- Yes --> CreateRecord
+OfferAccepted -- No --> End
+CreateRecord -- Record saved --> CandidateDB
+CreateRecord --> SendWelcomeEmail
+SendWelcomeEmail -- Invitation sent --> ScheduleOrientation
+ScheduleOrientation -- Session booked --> OrientationCalendarDB
+ScheduleOrientation --> PrepareDocuments
+PrepareDocuments --> DocsComplete
+DocsComplete -- Complete --> VerifyIdentity
+DocsComplete -- Missing --> RequestMissingDocs
+RequestMissingDocs -- Submitted --> VerifyIdentity
+VerifyIdentity -- Verified --> BackgroundCheck
+BackgroundCheck --> BackgroundClear
+BackgroundClear -- Cleared --> ITSetup
+BackgroundClear -- Issue --> HRReview
+ITSetup -- Initiated --> CreateAccounts
+CreateAccounts --> AccountsDB
+ITSetup --> PrepareWorkspace
+PrepareWorkspace --> AssignBuddy
+AssignBuddy -- Buddy assigned --> ConductOrientationSession
+ConductOrientationSession --> PresentPolicies
+PresentPolicies --> PolicyAck
+PolicyAck -- Agreed --> CollectAcknowledgment
+PolicyAck -- Questions --> HRReview
+CollectAcknowledgment --> EnrollBenefits
+EnrollBenefits -- Enrollment completed --> BenefitsDB
+EnrollBenefits --> ProvideTrainingPlan
+ProvideTrainingPlan --> TrainingModule
+TrainingModule --> TrainingComplete
+TrainingComplete -- Yes --> CollectFeedback
+TrainingComplete -- No --> ProvideTrainingPlan
+CollectFeedback -- Feedback requested --> FeedbackForm
+FeedbackForm --> HRReview
+HRReview --> End
+End --> EmptyEnd

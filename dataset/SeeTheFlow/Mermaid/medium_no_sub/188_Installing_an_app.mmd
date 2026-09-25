@@ -1,0 +1,68 @@
+flowchart TD
+    A([Start])
+    B[Power on the device]
+    C{Device connected to the internet?}
+    D[Connect to WiFi or mobile network]
+    E[/Enter network credentials/]
+    F[(Network configuration database)]
+    G[Open app store application]
+    H[[Authenticate user account]] 
+    I{User already signed in?}
+    J[/Enter account email and password/]
+    K[(User account database)]
+    L[Search for the desired app]
+    M[/Type app name in search bar/]
+    N{App found in results?}
+    O[Select the app from results]
+    P[/View app details and permissions/]
+    Q{Permissions acceptable?}
+    R[Tap install button]
+    S[[Process payment if required]]
+    T{Payment successful?}
+    U[(Payment gateway)]
+    V[Download application package]
+    W[(App store server repository)]
+    X{Download completed successfully?}
+    Y[Install application files]
+    Z[[Run security scan]]
+    AA{Installation successful?}
+    AB[Launch installed app]
+    AC[/Display welcome screen/]
+    AD([End])
+    AE([ ])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    D --> E
+    E --> F
+    F --> G
+    C -- Yes --> G
+    G --> I
+    I -- No --> J
+    J --> K
+    K -- Authenticated --> L
+    I -- Yes --> L
+    L --> M
+    M --> N
+    N -- No --> AE
+    N -- Yes --> O
+    O --> P
+    P --> Q
+    Q -- No --> AE
+    Q -- Yes --> R
+    R --> S
+    S --> T
+    T -- No --> U
+    U --> S
+    T -- Yes --> V
+    V --> W
+    W --> X
+    X -- No --> V
+    X -- Yes --> Y
+    Y --> Z
+    Z --> AA
+    AA -- No --> AE
+    AA -- Yes --> AB
+    AB --> AC
+    AC --> AD

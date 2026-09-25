@@ -1,0 +1,48 @@
+flowchart TD
+    A([Patient arrives for eye examination])
+    B[Reception verifies identity and appointment details]
+    C[/Collect medical and vision history/]
+    D[(Patient Records Database)]
+    E{Is patient new?}
+    F[Create new patient record]
+    G[Retrieve existing record]
+    H[[Preliminary Vision Assessment]]
+    I[Measure visual acuity using eye chart]
+    J[Check intraocular pressure]
+    K{Are abnormal findings detected?}
+    L[[Comprehensive Eye Examination]]
+    M[Perform slit lamp examination]
+    N[Conduct retinal imaging]
+    O[/Capture diagnostic images/]
+    P[(Imaging Archive)]
+    Q{Need corrective lenses?}
+    R[Determine prescription]
+    S[Discuss treatment plan with patient]
+    T[/Provide prescription or referral/]
+    U([ ])
+    V([Examination process completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- Yes --> F
+    E -- No --> G
+    F --> H
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -- Yes --> L
+    K -- No --> Q
+    L --> M
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+    Q -- Yes --> R
+    Q -- No --> S
+    R --> S
+    S --> T
+    T --> U
+    U --> V

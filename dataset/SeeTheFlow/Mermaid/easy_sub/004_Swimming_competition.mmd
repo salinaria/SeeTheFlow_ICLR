@@ -1,0 +1,72 @@
+flowchart TD
+    Start([Stadiums])
+    End([Stadiums])
+    Transition([ ])
+    ResultsDB[(Results Database)]
+    RecordsDB[(Records Archive)]
+
+    Start --> RegistrationOpen
+
+    subgraph Registration and Seeding
+        RegistrationOpen[Open athlete registration portal]
+        CollectEntries[/Receive entry forms and seed times/]
+        ValidateEntries{Are entries complete and valid?}
+        ConfirmAthletes[Confirm eligible swimmers]
+        RejectEntries[Notify teams about rejected entries]
+        CreateHeats[[Generate heat sheets]]
+    end
+
+    RegistrationOpen --> CollectEntries
+    CollectEntries --> ValidateEntries
+    ValidateEntries -- Yes --> ConfirmAthletes
+    ValidateEntries -- No --> RejectEntries
+    RejectEntries --> CollectEntries
+    ConfirmAthletes --> CreateHeats
+    CreateHeats -- Heat list ready --> Transition
+
+    Transition --> WarmUp
+
+    subgraph Pre-Race Preparation
+        WarmUp[Swimmers perform warm-up routines]
+        LaneAssignment[Assign lanes based on seeding]
+        OfficialsBrief[Conduct officials briefing]
+        EquipmentCheck{Is timing system operational?}
+        FixIssues[Resolve technical problems]
+    end
+
+    WarmUp --> LaneAssignment
+    LaneAssignment --> OfficialsBrief
+    OfficialsBrief --> EquipmentCheck
+    EquipmentCheck -- No --> FixIssues
+    FixIssues --> EquipmentCheck
+    EquipmentCheck -- Yes --> ReadyToStart
+
+    subgraph Race Execution
+        ReadyToStart[Call swimmers to starting blocks]
+        StartSignal[Start signal issued]
+        MonitorRace[Officials monitor strokes and turns]
+        FalseStart{False start detected?}
+        RestartRace[Restart the race]
+        FinishRace[Swimmers touch the wall]
+        CaptureTimes[/Capture official times/]
+    end
+
+    ReadyToStart --> StartSignal
+    StartSignal --> MonitorRace
+    MonitorRace --> FalseStart
+    FalseStart -- Yes --> RestartRace
+    RestartRace --> ReadyToStart
+    FalseStart -- No --> FinishRace
+    FinishRace --> CaptureTimes
+    CaptureTimes -- Store results --> ResultsDB
+
+    ResultsDB --> VerifyRecords{Is a new record achieved?}
+    VerifyRecords -- Yes --> RecordsDB
+    VerifyRecords -- No --> PublishResults
+
+    PublishResults[Publish official results]
+    AwardCeremony[[Conduct medal ceremony]]
+
+    RecordsDB --> PublishResults
+    PublishResults --> AwardCeremony
+    AwardCeremony --> End

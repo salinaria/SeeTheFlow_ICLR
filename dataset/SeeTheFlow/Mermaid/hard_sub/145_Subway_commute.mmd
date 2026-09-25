@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Commute begins])
+Weather[/Check weather update/]
+TransitDB[(Transit Schedule Database)]
+End([Arrive at destination])
+Abort([ ])
+Feedback[/Submit commute feedback/]
+
+Start --> Weather
+Weather -- Severe weather --> Abort
+Weather -- Clear conditions --> PlanRoute
+Abort --> End
+
+subgraph Pre-Trip Preparation
+PlanRoute[Review route options]
+CheckBalance[/Check transit card balance/]
+BalanceOK{Sufficient balance?}
+ReloadCard[Add funds to transit card]
+PackItems[Prepare essentials for commute]
+LockHome[Secure home before leaving]
+WalkToStation[Walk to station entrance]
+BikeToStation[Cycle to station]
+ChooseMode{Select travel mode to station}
+TravelTime[/Estimated travel time/]
+TransitApp[[Open transit mobile app]]
+ServiceAlert[/Check service alerts/]
+end
+
+PlanRoute --> TransitApp
+TransitApp --> ServiceAlert
+ServiceAlert -- Disruption found --> PlanRoute
+ServiceAlert -- No issues --> CheckBalance
+CheckBalance --> BalanceOK
+BalanceOK -- No --> ReloadCard
+ReloadCard --> BalanceOK
+BalanceOK -- Yes --> PackItems
+PackItems --> LockHome
+LockHome --> ChooseMode
+ChooseMode -- Walk --> WalkToStation
+ChooseMode -- Bike --> BikeToStation
+WalkToStation --> TravelTime
+BikeToStation --> TravelTime
+TravelTime --> StationEntry
+
+subgraph Station Entry and Boarding
+StationEntry[Enter station premises]
+SecurityCheck{Security screening required?}
+PassSecurity[Complete security screening]
+TapIn[/Tap card at gate/]
+GateAccess{Gate opens successfully?}
+SeekHelp[Contact station staff]
+PlatformSignage[Follow platform signage]
+WaitTrain[Wait for arriving train]
+CrowdLevel{Is platform crowded?}
+AdjustPosition[Move to less crowded area]
+TrainArrives([Train arrives])
+BoardTrain[Board the train]
+FindSeat{Seat available?}
+StandRide[Stand and hold handrail]
+SitRide[Take available seat]
+end
+
+StationEntry --> SecurityCheck
+SecurityCheck -- Yes --> PassSecurity
+SecurityCheck -- No --> TapIn
+PassSecurity --> TapIn
+TapIn --> GateAccess
+GateAccess -- Error --> SeekHelp
+SeekHelp --> TapIn
+GateAccess -- Success --> PlatformSignage
+PlatformSignage --> WaitTrain
+WaitTrain --> CrowdLevel
+CrowdLevel -- Yes --> AdjustPosition
+CrowdLevel -- No --> TrainArrives
+AdjustPosition --> TrainArrives
+TrainArrives --> BoardTrain
+BoardTrain --> FindSeat
+FindSeat -- No --> StandRide
+FindSeat -- Yes --> SitRide
+
+subgraph In-Transit and Arrival
+MonitorStops[[Monitor upcoming stations]]
+ArrivalAlert[/Audio arrival announcement/]
+PrepareExit[Move toward door before stop]
+ExitTrain[Disembark from train]
+FollowExitSigns[Follow station exit signs]
+TapOut[/Tap card at exit gate/]
+FareCheck{Fare deducted correctly?}
+ReportIssue[Report fare issue]
+LeaveStation[Exit station to street]
+WalkToWork[Walk to workplace]
+end
+
+StandRide --> MonitorStops
+SitRide --> MonitorStops
+MonitorStops --> ArrivalAlert
+ArrivalAlert --> PrepareExit
+PrepareExit --> ExitTrain
+ExitTrain --> FollowExitSigns
+FollowExitSigns --> TapOut
+TapOut --> FareCheck
+FareCheck -- No --> ReportIssue
+ReportIssue --> TransitDB
+FareCheck -- Yes --> LeaveStation
+LeaveStation --> WalkToWork
+WalkToWork --> End
+End --> Feedback

@@ -1,0 +1,91 @@
+flowchart TD
+
+Start([Book Club Cycle Begins])
+Trigger([ ])
+End([Club Cycle Closed])
+GlobalDB[(Member Database)]
+ArchiveDB[(Reading Archive)]
+FeedbackDB[(Feedback Repository)]
+
+Start --> Trigger
+Trigger --> GlobalDB
+ArchiveDB --> PlanningStart
+FeedbackDB --> PlanningStart
+
+subgraph Planning and Preparation
+PlanningStart([Define vision and goals for the season])
+CollectSuggestions[/Collect book suggestions from members/]
+ReviewArchive[Review previously read titles]
+CheckAvailability{Is the book available?}
+SelectBook[Select monthly book]
+ConfirmTheme[[Confirm thematic alignment]]
+ScheduleSessions[Create reading schedule]
+AnnounceSelection[/Announce selected book to members/]
+PlanningComplete([Planning phase completed])
+
+PlanningStart --> CollectSuggestions
+CollectSuggestions -- Store ideas --> ArchiveDB
+CollectSuggestions --> ReviewArchive
+ReviewArchive --> CheckAvailability
+CheckAvailability -- Yes --> SelectBook
+CheckAvailability -- No --> CollectSuggestions
+SelectBook --> ConfirmTheme
+ConfirmTheme -- Approved --> ScheduleSessions
+ScheduleSessions --> AnnounceSelection
+AnnounceSelection --> PlanningComplete
+end
+
+subgraph Membership and Communication
+MemberStart([Manage member participation])
+OpenRegistration[/Open registration form/]
+ValidateMember{Is membership valid?}
+AddToDatabase[Add or update member record]
+SendWelcomeEmail[/Send welcome package/]
+CreateDiscussionChannel[Create online discussion space]
+AssignRoles[[Assign facilitator and note taker]]
+MembershipReady([Membership setup complete])
+
+PlanningComplete --> MemberStart
+MemberStart --> OpenRegistration
+OpenRegistration --> ValidateMember
+ValidateMember -- Valid --> AddToDatabase
+ValidateMember -- Invalid --> OpenRegistration
+AddToDatabase --> GlobalDB
+AddToDatabase --> SendWelcomeEmail
+SendWelcomeEmail --> CreateDiscussionChannel
+CreateDiscussionChannel --> AssignRoles
+AssignRoles --> MembershipReady
+end
+
+subgraph Reading and Discussion Sessions
+SessionStart([Begin reading cycle])
+DistributeBook[/Distribute physical or digital copies/]
+TrackProgress[Monitor reading progress]
+MidpointCheck{Are members on track?}
+SendReminder[/Send reminder message/]
+HostMeeting[[Facilitate discussion meeting]]
+CaptureInsights[/Document key insights and quotes/]
+CollectFeedback[/Collect session feedback/]
+EvaluateSession{Was the session effective?}
+PlanImprovements[Plan improvements for next session]
+SessionComplete([Session concluded])
+
+MembershipReady --> SessionStart
+SessionStart --> DistributeBook
+DistributeBook --> TrackProgress
+TrackProgress --> MidpointCheck
+MidpointCheck -- No --> SendReminder
+MidpointCheck -- Yes --> HostMeeting
+SendReminder --> HostMeeting
+HostMeeting --> CaptureInsights
+CaptureInsights --> CollectFeedback
+CollectFeedback --> FeedbackDB
+CollectFeedback --> EvaluateSession
+EvaluateSession -- Yes --> SessionComplete
+EvaluateSession -- No --> PlanImprovements
+PlanImprovements --> SessionComplete
+end
+
+SessionComplete --> ArchiveDB
+SessionComplete --> End
+End --> ([ ])

@@ -1,0 +1,138 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+GlobalDB[(GlobalDB)]
+ModerationDB[(ModerationDB)]
+NotificationService[[NotificationService]]
+EmptyA([EmptyA])
+EmptyB([EmptyB])
+
+Start --> EmptyA
+EmptyA --> LoginCheck
+End --> EmptyB
+
+%% Authentication and Session Setup
+subgraph Authentication and Session Management
+LoginCheck{LoginCheck}
+EnterCredentials[/EnterCredentials/]
+ValidateCredentials[[ValidateCredentials]]
+AuthSuccess[AuthSuccess]
+AuthFail[AuthFail]
+CreateSession[[CreateSession]]
+LoadProfile[/LoadProfile/]
+PresenceOnline[PresenceOnline]
+SessionTimeout{SessionTimeout}
+RefreshToken[[RefreshToken]]
+LogoutUser[LogoutUser]
+
+LoginCheck -- No --> EnterCredentials
+LoginCheck -- Yes --> CreateSession
+EnterCredentials --> ValidateCredentials
+ValidateCredentials -- Success --> AuthSuccess
+ValidateCredentials -- Failure --> AuthFail
+AuthSuccess --> CreateSession
+CreateSession --> LoadProfile
+LoadProfile --> PresenceOnline
+PresenceOnline --> SessionTimeout
+SessionTimeout -- Yes --> RefreshToken
+SessionTimeout -- No --> OpenChatUI
+RefreshToken --> CreateSession
+SessionTimeout -- Logout --> LogoutUser
+end
+
+%% Chat Interface and Messaging
+subgraph Real Time Chat Operations
+OpenChatUI[OpenChatUI]
+SelectChannel{SelectChannel}
+GlobalChannel[GlobalChannel]
+TeamChannel[TeamChannel]
+PrivateMessage[PrivateMessage]
+InputMessage[/InputMessage/]
+AttachMedia[/AttachMedia/]
+SendMessage[SendMessage]
+MessageQueue[[MessageQueue]]
+ValidateContent[[ValidateContent]]
+ContentClean{ContentClean}
+RejectMessage[RejectMessage]
+EncryptMessage[[EncryptMessage]]
+StoreMessage[StoreMessage]
+BroadcastMessage[[BroadcastMessage]]
+ReceiveMessage[/ReceiveMessage/]
+TypingIndicator[TypingIndicator]
+UserMute{UserMute}
+ApplyMute[ApplyMute]
+LeaveChannel[LeaveChannel]
+SwitchChannel[SwitchChannel]
+
+OpenChatUI --> SelectChannel
+SelectChannel -- Global --> GlobalChannel
+SelectChannel -- Team --> TeamChannel
+SelectChannel -- Private --> PrivateMessage
+GlobalChannel --> InputMessage
+TeamChannel --> InputMessage
+PrivateMessage --> InputMessage
+InputMessage --> AttachMedia
+AttachMedia --> SendMessage
+SendMessage --> UserMute
+UserMute -- Yes --> ApplyMute
+UserMute -- No --> MessageQueue
+ApplyMute --> InputMessage
+MessageQueue --> ValidateContent
+ValidateContent --> ContentClean
+ContentClean -- No --> RejectMessage
+ContentClean -- Yes --> EncryptMessage
+RejectMessage --> InputMessage
+EncryptMessage --> StoreMessage
+StoreMessage --> GlobalDB
+StoreMessage --> BroadcastMessage
+BroadcastMessage --> ReceiveMessage
+ReceiveMessage --> TypingIndicator
+ReceiveMessage --> LeaveChannel
+LeaveChannel --> SwitchChannel
+SwitchChannel --> SelectChannel
+end
+
+%% Moderation and Safety
+subgraph Moderation and Safety Controls
+AutoModeration[[AutoModeration]]
+ReportUser[/ReportUser/]
+FlagContent[FlagContent]
+ReviewQueue[[ReviewQueue]]
+ModeratorDecision{ModeratorDecision}
+IssueWarning[IssueWarning]
+TemporaryBan[TemporaryBan]
+PermanentBan[PermanentBan]
+LogAction[LogAction]
+AppealRequest[/AppealRequest/]
+AppealReview[[AppealReview]]
+AppealDecision{AppealDecision}
+RestoreAccess[RestoreAccess]
+
+ValidateContent --> AutoModeration
+AutoModeration -- Flagged --> FlagContent
+FlagContent --> ReviewQueue
+ReportUser --> ReviewQueue
+ReviewQueue --> ModeratorDecision
+ModeratorDecision -- Yes --> IssueWarning
+ModeratorDecision -- Severe --> TemporaryBan
+ModeratorDecision -- Extreme --> PermanentBan
+IssueWarning --> LogAction
+TemporaryBan --> LogAction
+PermanentBan --> LogAction
+LogAction --> ModerationDB
+TemporaryBan --> LogoutUser
+PermanentBan --> LogoutUser
+ModeratorDecision -- No --> BroadcastMessage
+AppealRequest --> AppealReview
+AppealReview --> AppealDecision
+AppealDecision -- Yes --> RestoreAccess
+AppealDecision -- No --> LogAction
+RestoreAccess --> CreateSession
+end
+
+%% Notifications and Presence Updates
+BroadcastMessage --> NotificationService
+NotificationService --> ReceiveMessage
+LogoutUser --> End

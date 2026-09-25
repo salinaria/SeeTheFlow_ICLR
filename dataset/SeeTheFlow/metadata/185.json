@@ -1,0 +1,72 @@
+{
+  "index": 185,
+  "context": "Watching YouTube",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Watching Session])\n    B[Launch YouTube application]\n    C{User authenticated?}\n    D[/Enter login credentials/]\n    E[(User Accounts DB)]\n    F[[Authenticate User]]\n    G{Authentication successful?}\n    H[Display personalized home feed]\n    I[Search or browse content]\n    J[/Enter search keywords/]\n    K[(Video Metadata DB)]\n    L{Video selected?}\n    M[[Initialize video player]]\n    N[Buffer video stream]\n    O{Playback stable?}\n    P[Watch selected video]\n    Q[Like, comment, or subscribe]\n    R[[Generate recommendations]]\n    S[/Refresh recommendations feed/]\n    T([End Session])\n    U([ ])\n\n    A --> B\n    B --> C\n    C -- No --> D\n    D --> F\n    F --> E\n    E --> G\n    G -- Yes --> H\n    G -- No --> U\n    U --> T\n    C -- Yes --> H\n    H --> I\n    I -- Search --> J\n    J --> K\n    K --> L\n    I -- Browse --> L\n    L -- Yes --> M\n    L -- No --> H\n    M --> N\n    N --> O\n    O -- Yes --> P\n    O -- No --> N\n    P --> Q\n    Q --> R\n    R --> S\n    S --> H\n    P -- Exit --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Open YouTube App or Website])\nEnd([Leave Platform])\nIdle([ ])\n\nUserDB[(User Account Database)]\nVideoDB[(Video Content Database)]\nAdDB[(Advertising Database)]\n\nStart --> HomeLoad\nHomeLoad --> LoginCheck\nLoginCheck -- Not Logged In --> ShowLogin\nLoginCheck -- Logged In --> LoadHomeFeed\nShowLogin --> SubmitCreds\nSubmitCreds --> AuthProcess\nAuthProcess -- Success --> LoadHomeFeed\nAuthProcess -- Failure --> ShowError\nShowError --> LoginCheck\n\nsubgraph Access and Authentication\nHomeLoad[Initialize application and load homepage shell]\nLoginCheck{User authenticated?}\nShowLogin[/Display login form/]\nSubmitCreds[/Enter email and password/]\nAuthProcess[[Validate credentials]]\nShowError[Show authentication error message]\nend\n\nSubmitCreds --> UserDB\nAuthProcess --> UserDB\nLoadHomeFeed --> RecommendationEngine\n\nsubgraph Browsing and Discovery\nLoadHomeFeed[Render personalized home feed]\nRecommendationEngine[[Generate recommendations]]\nSearchAction[/Enter search query/]\nSearchResults[Display matching videos]\nSelectVideo{Select a video to watch?}\nend\n\nRecommendationEngine --> VideoDB\nRecommendationEngine --> LoadHomeFeed\nLoadHomeFeed --> SearchAction\nSearchAction -- Query Submitted --> SearchResults\nSearchResults --> VideoDB\nSearchResults --> SelectVideo\nLoadHomeFeed --> SelectVideo\n\nsubgraph Playback and Interaction\nOpenVideo[Open video watch page]\nLoadPlayer[[Initialize video player]]\nPlayVideo[Stream video content]\nAdCheck{Ad required?}\nPlayAd[Play advertisement]\nUserInteract[/Like, comment, share, or subscribe/]\nSaveHistory[[Update watch history]]\nend\n\nSelectVideo -- Yes --> OpenVideo\nSelectVideo -- No --> SearchAction\nOpenVideo --> LoadPlayer\nLoadPlayer --> AdCheck\nAdCheck -- Yes --> PlayAd\nAdCheck -- No --> PlayVideo\nPlayAd --> AdDB\nPlayAd --> PlayVideo\nPlayVideo --> VideoDB\nPlayVideo --> UserInteract\nUserInteract --> SaveHistory\nSaveHistory --> UserDB\nPlayVideo --> ExitDecision\nUserInteract --> ExitDecision\n\nExitDecision{Continue watching?}\nExitDecision -- Watch Next --> LoadHomeFeed\nExitDecision -- Close App --> End\nEnd --> Idle",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 36,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Watching Session])\n    B[Open YouTube application or website]\n    C[/Enter URL or tap app icon/]\n    D{Is user logged in?}\n    E[Prompt user to sign in]\n    F[/Enter email and password/]\n    G{Credentials valid?}\n    H[Display authentication error message]\n    I[Load personalized homepage]\n    J[(User Profile Database)]\n    K[(Video Content Database)]\n    L[/Homepage recommendations displayed/]\n    M{Search or browse?}\n    N[/Enter search keywords/]\n    O[Browse categories or recommendations]\n    P[[Search Engine Module]]\n    Q[/Show search results/]\n    R{Select a video?}\n    S[Open selected video page]\n    T[/Video metadata and description/]\n    U{Play video?}\n    V[[Video Streaming Service]]\n    W[/Buffering video stream/]\n    X[Play video content]\n    Y{Adjust settings?}\n    Z[Change quality, captions, or speed]\n    AA{Like, comment, or share?}\n    AB[Submit like or comment]\n    AC[(Engagement Database)]\n    AD{Video finished?}\n    AE[Show end screen recommendations]\n    AF{Autoplay enabled?}\n    AG[Load next recommended video]\n    AH([End Session])\n    AI([ ])\n\n    A --> B\n    B -- Launch platform --> C\n    C --> D\n    D -- No --> E\n    D -- Yes --> I\n    E --> F\n    F --> G\n    G -- Invalid --> H\n    G -- Valid --> I\n    I -- Retrieve profile --> J\n    I --> L\n    L --> M\n    M -- Search --> N\n    M -- Browse --> O\n    N --> P\n    P -- Query database --> K\n    P --> Q\n    O --> R\n    Q --> R\n    R -- Yes --> S\n    R -- No --> AI\n    S --> T\n    S --> U\n    U -- Play --> V\n    U -- Cancel --> AH\n    V --> W\n    W --> X\n    X --> Y\n    Y -- Yes --> Z\n    Y -- No --> AA\n    Z --> X\n    X --> AA\n    AA -- Engage --> AB\n    AA -- Skip --> AD\n    AB --> AC\n    AC --> AD\n    AD -- Finished --> AE\n    AD -- Exit early --> AH\n    AE --> AF\n    AF -- Yes --> AG\n    AF -- No --> AH\n    AG --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 42,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Launch YouTube])\nEnd([Exit Application])\nIdle([ ])\nUserDB[(User Account Database)]\nContentDB[(Video Content Database)]\nAdDB[(Advertising Database)]\nAnalyticsDB[(Analytics Data Store)]\n\nStart --> OpenApp\nOpenApp[Initialize application environment]\n\nOpenApp --> NetworkCheck\nNetworkCheck{Internet connection available?}\n\nNetworkCheck -- No --> ErrorScreen\nErrorScreen[Display connectivity error message]\nErrorScreen --> End\n\nNetworkCheck -- Yes --> AuthCheck\n\n%% Access Phase\nsubgraph Access Phase\nAuthCheck{User authenticated?}\nLogin[/Enter email and password/]\nValidateLogin[[Validate credentials]]\nLoadProfile[Load user profile and preferences]\nGuestMode[Continue as guest]\nHomeFeed[Render personalized home feed]\nend\n\nAuthCheck -- No --> Login\nLogin --> ValidateLogin\nValidateLogin -- Success --> LoadProfile\nValidateLogin -- Failure --> Login\nAuthCheck -- Yes --> LoadProfile\nLoadProfile --> UserDB\nUserDB --> HomeFeed\nAuthCheck -- Skip --> GuestMode\nGuestMode --> HomeFeed\n\nHomeFeed --> ContentDB\n\n%% Discovery Phase\nsubgraph Discovery Phase\nSearchAction[/Type keywords in search bar/]\nSearchResults[Display matching videos]\nSelectVideo{Select a video?}\nOpenVideo[Open video watch page]\nRecommendations[Show recommended videos]\nFilterOptions[Apply filters and sorting]\nend\n\nHomeFeed --> SearchAction\nSearchAction --> SearchResults\nSearchResults --> FilterOptions\nFilterOptions --> SelectVideo\nHomeFeed --> Recommendations\nRecommendations --> SelectVideo\nSelectVideo -- Yes --> OpenVideo\nSelectVideo -- No --> End\n\n%% Playback Phase\nsubgraph Playback Phase\nLoadPlayer[[Initialize video player]]\nRequestStream[/Request video stream/]\nAdCheck{Ad required?}\nPlayAd[Play advertisement]\nStartStream[Start video playback]\nBuffering[Buffer video data]\nPlaybackControls[Use play pause seek controls]\nWatchTime[Track watch duration]\nend\n\nOpenVideo --> LoadPlayer\nLoadPlayer --> RequestStream\nRequestStream --> ContentDB\nRequestStream --> AdCheck\nAdCheck -- Yes --> PlayAd\nPlayAd --> AdDB\nPlayAd --> StartStream\nAdCheck -- No --> StartStream\nStartStream --> Buffering\nBuffering --> PlaybackControls\nPlaybackControls --> WatchTime\nWatchTime --> AnalyticsDB\n\n%% Interaction Phase\nsubgraph Interaction Phase\nLikeVideo[Like the video]\nCommentVideo[/Write a public comment/]\nSubscribeChannel[Subscribe to channel]\nShareVideo[/Share link externally/]\nSaveToPlaylist[Save to playlist]\nend\n\nPlaybackControls --> LikeVideo\nPlaybackControls --> CommentVideo\nPlaybackControls --> SubscribeChannel\nPlaybackControls --> ShareVideo\nPlaybackControls --> SaveToPlaylist\n\nLikeVideo --> AnalyticsDB\nCommentVideo --> AnalyticsDB\nSubscribeChannel --> UserDB\nSaveToPlaylist --> UserDB\n\nPlaybackControls -- Close player --> End\nEnd --> Idle",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 46,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Watching Session])\nB[Power on the device]\nC{Is the device connected to power?}\nD[/Check battery level/]\nE[Connect charger]\nF[Open web browser or YouTube app]\nG{Is internet available?}\nH[/Check network settings/]\nI[Connect to WiFi or mobile data]\nJ[(User Account Database)]\nK{Is the user signed in?}\nL[Enter login credentials]\nM[[Authenticate User]]\nN{Authentication successful?}\nO[Display login error message]\nP[Load YouTube Home Page]\nQ[(Video Metadata Database)]\nR[/Display personalized recommendations/]\nS{Search for a specific video?}\nT[/Enter search keywords/]\nU[[Search Engine Process]]\nV[Show search results]\nW{Select a video from results?}\nX[Open selected video page]\nY[/Load video stream data/]\nZ[(Content Delivery Network)]\nAA[[Initialize Video Player]]\nAB{Is autoplay enabled?}\nAC[Start video playback]\nAD[/Adjust video quality settings/]\nAE{Buffering detected?}\nAF[Display buffering indicator]\nAG[[Adaptive Bitrate Adjustment]]\nAH{User interacts with controls?}\nAI[Pause or resume playback]\nAJ[Adjust volume or captions]\nAK{User likes or comments?}\nAL[/Submit like or comment/]\nAM[(Engagement Database)]\nAN{Video finished?}\nAO{Autoplay next video?}\nAP[Load next recommended video]\nAQ([End Watching Session])\nAR([ ])\n\nA --> B\nB --> C\nC -- No --> D\nD --> E\nE --> F\nC -- Yes --> F\nF --> G\nG -- No --> H\nH --> I\nI --> F\nG -- Yes --> K\nK -- No --> L\nL --> M\nM --> N\nN -- No --> O\nO --> L\nN -- Yes --> P\nK -- Yes --> P\nP --> Q\nQ --> R\nR --> S\nS -- Yes --> T\nT --> U\nU --> V\nV --> W\nS -- No --> W\nW -- Yes --> X\nW -- No --> R\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB -- Enabled --> AC\nAB -- Disabled --> AC\nAC --> AD\nAD --> AE\nAE -- Yes --> AF\nAF --> AG\nAG --> AC\nAE -- No --> AH\nAH -- Yes --> AI\nAI --> AH\nAH -- No --> AK\nAK -- Yes --> AL\nAL --> AM\nAM --> AN\nAK -- No --> AN\nAN -- Yes --> AO\nAN -- No --> AQ\nAO -- Yes --> AP\nAP --> X\nAO -- No --> AQ\nAQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 53,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([Open YouTube App or Website])\nEnd([Session Ends])\nAbort([ ])\nCDN[(Content Delivery Network)]\nUserDB[(User Account Database)]\nVideoDB[(Video Metadata Database)]\nAdDB[(Advertising Database)]\n\nStart --> A1\nA20 --> End\nA18 -- Exit platform --> End\nA5 -- System error --> Abort\n\n%% Authentication and Initialization\nsubgraph Authentication and Setup\nA1[Load homepage interface]\nA2[/Enter login credentials/]\nA3{Is user authenticated?}\nA4[Validate credentials against database]\nA5[Display login error message]\nA6[[Initialize user session]]\nA7[Load personalized recommendations]\nA8[Continue as guest]\nA9[(User Preferences Database)]\nend\n\nA1 --> A3\nA3 -- Yes --> A6\nA3 -- No --> A2\nA2 --> A4\nA4 -- Success --> A6\nA4 -- Failure --> A5\nA6 --> A7\nA7 --> A9\nA3 -- Skip login --> A8\nA8 --> A7\nA4 --> UserDB\n\n%% Browsing and Discovery\nsubgraph Browsing and Discovery\nB1[User explores homepage feed]\nB2{Search for specific content?}\nB3[/Enter search query/]\nB4[Submit search request]\nB5[[Fetch search results]]\nB6[(Search Index Database)]\nB7[Display list of videos]\nB8{Apply filters or sorting?}\nB9[Refine results]\nB10[Select a video thumbnail]\nB11[Open video watch page]\nend\n\nA7 --> B1\nB1 --> B2\nB2 -- Yes --> B3\nB2 -- No --> B10\nB3 --> B4\nB4 --> B5\nB5 --> B6\nB5 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB8 -- No --> B10\nB9 --> B7\nB10 --> B11\n\n%% Video Playback and Interaction\nsubgraph Video Playback and Interaction\nC1[[Request video stream]]\nC2[(Video Metadata Database)]\nC3[Load video player]\nC4[/Buffer video data/]\nC5{Ad required before playback?}\nC6[[Serve advertisement]]\nC7[Play video content]\nC8{User interacts with player?}\nC9[Pause or resume playback]\nC10[Adjust volume or quality]\nC11[Enable captions]\nC12[Like or dislike video]\nC13[Write a comment]\nC14[[Submit comment]]\nC15[Share video link]\nC16[Add to playlist]\nC17{Video finished?}\nC18[Autoplay next video]\nC19{Autoplay enabled?}\nC20[Return to homepage]\nend\n\nB11 --> C1\nC1 --> CDN\nC1 --> C2\nC1 --> C3\nC3 --> C4\nC4 --> C5\nC5 -- Yes --> C6\nC5 -- No --> C7\nC6 --> AdDB\nC6 --> C7\nC7 --> C8\nC8 -- Pause/Resume --> C9\nC8 -- Adjust settings --> C10\nC8 -- Captions --> C11\nC8 -- Reaction --> C12\nC8 -- Comment --> C13\nC13 --> C14\nC8 -- Share --> C15\nC8 -- Save --> C16\nC7 --> C17\nC17 -- Yes --> C19\nC17 -- No --> C8\nC19 -- Enabled --> C18\nC19 -- Disabled --> C20\nC18 --> C1\nC20 --> A7\n\nC12 --> UserDB\nC14 --> UserDB\nC16 --> UserDB",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 57,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

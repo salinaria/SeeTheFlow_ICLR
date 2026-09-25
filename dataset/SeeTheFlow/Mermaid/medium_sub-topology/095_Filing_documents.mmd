@@ -1,0 +1,86 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B{B}
+C[/C/]
+D[(D)]
+E([E])
+F([F])
+G[(G)]
+
+A --> B
+B -- Yes --> C
+B -- No --> F
+F --> A
+C --> H
+
+%% Phase 1: Document Intake and Validation
+subgraph Intake and Validation
+H[H]
+I[I]
+J{J}
+K[K]
+L[L]
+M{M}
+N[N]
+O[/O/]
+P[[P]]
+end
+
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+K --> C
+L --> M
+M -- Failed --> N
+M -- Passed --> P
+P --> O
+
+%% Phase 2: Classification and Indexing
+subgraph Classification and Indexing
+Q[Q]
+R{R}
+S[S]
+T[T]
+U[U]
+V[/V/]
+W[[W]]
+end
+
+O --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> T
+S --> T
+T --> U
+U --> W
+W --> V
+
+%% Phase 3: Storage and Confirmation
+subgraph Storage and Confirmation
+X[X]
+Y{Y}
+Z[Z]
+AA[/AA/]
+AB[AB]
+AC[[AC]]
+end
+
+V --> X
+X --> Y
+Y -- Error --> S
+Y -- Success --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> D
+
+%% Cross-cutting and Logging
+I -- Log ID creation --> G
+N -- Log rejection --> G
+X -- Log storage event --> G
+AB -- Update audit trail --> G
+D --> E
+E --> F

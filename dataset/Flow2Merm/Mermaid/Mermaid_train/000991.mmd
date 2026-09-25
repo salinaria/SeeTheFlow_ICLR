@@ -1,0 +1,25 @@
+flowchart TD
+    A(["Start"]) --> B["Define the function 'merge(a, b)'"]
+    B --> I["Initialize 'c' as an empty list '[]'"]
+    I --> L{"WHILE 'len(a) != 0' AND 'len(b) != 0' DO"}
+    L --> |"Yes"| M{"IF 'a[0] < b[0]' THEN"}
+    M --> |"Yes"| N["Append 'a[0]' to 'c'"]
+    N --> O["Remove the first element from 'a'"]
+    O --> L
+    M --> |"No"| P["Append 'b[0]' to 'c'"]
+    P --> Q["Remove the first element from 'b'"]
+    Q --> L
+    L --> |"No"| R{"IF 'len(a) == 0' THEN"}
+    R --> |"Yes"| S["Append all elements of 'b' to 'c'"]
+    R --> |"No"| T["Append all elements of 'a' to 'c'"]
+    T --> U["Return 'c'"]
+    S --> U
+    U --> V(["End of 'merge' function definition"])
+    V --> W["Define the function 'merge_sort(x)'"]
+    W --> X{"IF 'len(x) == 0' OR 'len(x) == 1' THEN"}
+    X --> |"Yes"| Y["Return 'x'"]
+    X --> |"No"| Z["Calculate 'middle' as 'len(x) // 2'"]
+    Z --> AA["Assign 'a' to 'merge_sort(x[:middle])'"]
+    AA --> AB["Assign 'b' to 'merge_sort(x[middle:])'"]
+    AB --> AC["Return the result of 'merge(a, b)'"]
+    AC --> AD(["End of 'merge_sort' function definition"])

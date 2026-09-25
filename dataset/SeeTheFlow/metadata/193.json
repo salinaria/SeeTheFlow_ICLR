@@ -1,0 +1,72 @@
+{
+  "index": 193,
+  "context": "Setting up a network",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Network Setup Initiated])\n    B[Define business and technical requirements]\n    C[/Gather site survey data/]\n    D[Assess bandwidth and capacity needs]\n    E{Is existing infrastructure adequate?}\n    F[Design logical network topology]\n    G[[Develop detailed network architecture]]\n    H[/Select hardware and software vendors/]\n    I[(Configuration Repository)]\n    J[Procure routers, switches, and firewalls]\n    K{Equipment delivered and verified?}\n    L[Install and rack physical devices]\n    M[Configure IP addressing and VLANs]\n    N[[Implement security policies and firewall rules]]\n    O{Connectivity tests successful?}\n    P[/User acceptance testing feedback/]\n    Q[(Network Monitoring Database)]\n    R[Enable monitoring and alerting tools]\n    S([Network Operational])\n    T([ ])\n\n    A --> B\n    B -- Requirements documented --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    E -- Yes --> G\n    F --> G\n    G -- Architecture approved --> H\n    H --> J\n    J --> K\n    K -- No --> H\n    K -- Yes --> L\n    L --> M\n    M -- Configurations saved --> I\n    M --> N\n    N --> O\n    O -- No --> M\n    O -- Yes --> P\n    P -- Approved --> R\n    R --> Q\n    Q --> S\n    S --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 20,
+        "edges": 22,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Initiate Network Setup])\nEnd([Network Operational])\nAbort([ ])\nConfigDB[(Configuration Repository)]\nLogsDB[(Network Logs Database)]\n\nStart --> ReqGather\n\nsubgraph Planning Phase\n    ReqGather[Gather business and technical requirements]\n    ScopeDefine[Define scope and network objectives]\n    BudgetCheck{Budget approved?}\n    RiskAssess[Perform risk assessment]\n    DesignApprove{Design approved by stakeholders?}\nend\n\nsubgraph Design and Procurement\n    TopologyDesign[Create logical and physical topology]\n    IPPlan[IP addressing scheme]\n    HardwareSelect[Select routers, switches, firewalls]\n    VendorQuote[/Request vendor quotations/]\n    PurchaseOrder[[Issue purchase order]]\n    InventoryUpdate[Update asset inventory]\nend\n\nsubgraph Implementation and Validation\n    InstallHardware[Install and rack equipment]\n    ConfigureDevices[[Configure network devices]]\n    ApplySecurity[Apply security policies and ACLs]\n    ConnectivityTest{Connectivity verified?}\n    PerformanceTest[Run performance and load tests]\n    UserAcceptance[/Collect user acceptance feedback/]\nend\n\nReqGather --> ScopeDefine\nScopeDefine --> BudgetCheck\nBudgetCheck -- No --> Abort\nBudgetCheck -- Yes --> RiskAssess\nRiskAssess --> TopologyDesign\nTopologyDesign --> IPPlan\nIPPlan --> DesignApprove\nDesignApprove -- Rejected --> TopologyDesign\nDesignApprove -- Approved --> HardwareSelect\nHardwareSelect --> VendorQuote\nVendorQuote --> PurchaseOrder\nPurchaseOrder -- Confirmed --> InventoryUpdate\nInventoryUpdate --> InstallHardware\nInstallHardware --> ConfigureDevices\nConfigureDevices -- Save configs --> ConfigDB\nConfigureDevices --> ApplySecurity\nApplySecurity --> ConnectivityTest\nConnectivityTest -- No --> ConfigureDevices\nConnectivityTest -- Yes --> PerformanceTest\nPerformanceTest --> UserAcceptance\nUserAcceptance -- Issues found --> ApplySecurity\nUserAcceptance -- Accepted --> LogsDB\nLogsDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 22,
+        "edges": 24,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Network Setup Initiated])\n    B([ ])\n    C[Define business and technical requirements]\n    D[/Gather user and system inputs/]\n    E{Requirements approved?}\n    F[Revise requirements document]\n    G[Identify network scope]\n    H[Assess site readiness and constraints]\n    I{Site ready?}\n    J[Prepare physical environment]\n    K[Select topology model]\n    L{Cloud or On-Prem?}\n    M[Design cloud architecture]\n    N[Design on-prem infrastructure]\n    O[[Create detailed network design]]\n    P[/Review design with stakeholders/]\n    Q{Design approved?}\n    R[Update architecture diagrams]\n    S[Procure hardware and licenses]\n    T[(Asset Inventory Database)]\n    U[Install network devices]\n    V[Configure IP addressing and VLANs]\n    W[Implement routing protocols]\n    X[Apply firewall and security policies]\n    Y[[Run connectivity and performance tests]]\n    Z{Tests successful?}\n    AA[Resolve configuration issues]\n    AB[/Document configurations and credentials/]\n    AC[(Configuration Repository)]\n    AD[Train support team]\n    AE([Network Operational])\n    AF([ ])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> C\n    E -- Yes --> G\n    G --> H\n    H --> I\n    I -- No --> J\n    J --> H\n    I -- Yes --> K\n    K --> L\n    L -- Cloud --> M\n    L -- On-Prem --> N\n    M --> O\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> R\n    R --> O\n    Q -- Yes --> S\n    S --> T\n    T --> U\n    U --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z -- No --> AA\n    AA --> V\n    Z -- Yes --> AB\n    AB --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 36,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Network Setup Request Received])\nEnd([Operational Network Delivered])\nEmptyEnd([ ])\n\nReqDB[(Requirements Repository)]\nConfigDB[(Configuration Database)]\nLogDB[(Network Logs Archive)]\n\nStart --> A1\n\nsubgraph Planning and Requirements\nA1[Gather business and technical requirements]\nA2[/Collect user count, locations, bandwidth needs/]\nA3{Scope approved?}\nA4[Revise requirements with stakeholders]\nA5[Define network topology model]\nA6[[Create high level network design document]]\nA7[Risk assessment]\nend\n\nsubgraph Design and Procurement\nB1[Select hardware and software vendors]\nB2{Budget sufficient?}\nB3[Adjust design to meet budget]\nB4[/Request quotes from suppliers/]\nB5[Evaluate proposals]\nB6[[Approve bill of materials]]\nB7[Order equipment]\nB8[(Asset Inventory Database)]\nend\n\nsubgraph Implementation and Configuration\nC1[Receive and inspect equipment]\nC2{All components delivered?}\nC3[Report missing items]\nC4[Install racks, cabling, and power]\nC5[Configure core switches and routers]\nC6[Assign IP addressing scheme]\nC7[Implement firewall and security policies]\nC8[[Deploy network monitoring tools]]\nC9{Configuration validated?}\nC10[Perform corrective configuration]\nC11[/Conduct connectivity and performance tests/]\nC12[User acceptance testing]\nC13{Tests successful?}\nC14[Resolve defects and retest]\nend\n\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA4 --> A1\nA3 -- Yes --> A5\nA5 --> A6\nA6 --> A7\nA7 --> ReqDB\nReqDB --> B1\n\nB1 --> B2\nB2 -- No --> B3\nB3 --> A5\nB2 -- Yes --> B4\nB4 --> B5\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 --> C1\n\nC1 --> C2\nC2 -- No --> C3\nC3 --> B7\nC2 -- Yes --> C4\nC4 --> C5\nC5 --> C6\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 -- No --> C10\nC10 --> C5\nC9 -- Yes --> C11\nC11 --> C12\nC12 --> C13\nC13 -- No --> C14\nC14 --> C11\nC13 -- Yes --> ConfigDB\nConfigDB --> LogDB\nLogDB --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 35,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Network Setup])\nB[Define network objectives and business requirements]\nC[/Collect user and application requirements/]\nD[Identify compliance and security constraints]\nE{Are requirements approved?}\nF[Revise requirements documentation]\nG[[Stakeholder review process]] \nH[Create high-level network design]\nI[Select topology model]\nJ[LAN/WAN Design]\nK[IP Addressing Plan]\nL[Select hardware vendors]\nM{Budget approved?}\nN[Adjust hardware specifications]\nO[Procure network devices]\nP[/Receive and inspect equipment/]\nQ[(Asset Inventory Database)]\nR[Update asset records]\nS[Prepare data center environment]\nT{Power and cooling sufficient?}\nU[Upgrade facilities infrastructure]\nV[Install racks and cabling]\nW[Cable Management]\nX[Deploy core switches]\nY[Install access switches]\nZ[Configure routers]\nAA[Firewall Setup]\nAB[[Configure VLANs and routing protocols]]\nAC[/Upload firmware updates/]\nAD{Firmware verified?}\nAE[Rollback firmware]\nAF[Apply security policies]\nAG[Implement monitoring tools]\nAH[(Monitoring System Database)]\nAI[Configure backup solutions]\nAJ[[Disaster recovery configuration]]\nAK{Connectivity test successful?}\nAL[Diagnose connectivity issues]\nAM[Resolve configuration errors]\nAN[/Perform performance testing/]\nAO{Performance acceptable?}\nAP[Optimize configurations]\nAQ[User acceptance testing]\nAR{UAT approved?}\nAS[Address user feedback]\nAT[Finalize documentation]\nAU([ ])\nAV([Network Operational])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- No --> F\nF --> G\nG -- Reviewed --> B\nE -- Yes --> H\nH --> I\nI --> J\nJ --> K\nK --> L\nL --> M\nM -- No --> N\nN --> L\nM -- Yes --> O\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT -- No --> U\nU --> S\nT -- Yes --> V\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA --> AB\nAB --> AC\nAC --> AD\nAD -- No --> AE\nAE --> AC\nAD -- Yes --> AF\nAF --> AG\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK -- No --> AL\nAL --> AM\nAM --> AK\nAK -- Yes --> AN\nAN --> AO\nAO -- No --> AP\nAP --> AN\nAO -- Yes --> AQ\nAQ --> AR\nAR -- No --> AS\nAS --> AQ\nAR -- Yes --> AT\nAT --> AU\nAU --> AV",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 54,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nSTART([Network Setup Initiated])\nEND([Network Operational])\nEXIT([ ])\nREQDB[(Requirements Repository)]\nCFGDB[(Configuration Database)]\nMONDB[(Monitoring Logs Database)]\n\nSTART --> A1\nA30 --> END\nEND --> EXIT\n\nsubgraph Planning and Requirements\nA1[Identify business and technical objectives]\nA2[/Collect stakeholder requirements/]\nA3[Define network scope]\nA4{Is scope clearly defined?}\nA5[Refine requirements with stakeholders]\nA6[Create high level network design]\nA7[[Conduct risk assessment workshop]]\nA8{Risks acceptable?}\nA9[Mitigate identified risks]\nA10[/Document approved requirements/]\nend\n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- No --> A5\nA5 --> A3\nA4 -- Yes --> A6\nA6 --> A7\nA7 --> A8\nA8 -- No --> A9\nA9 --> A7\nA8 -- Yes --> A10\nA2 --> REQDB\nA10 -- Store --> REQDB\n\nsubgraph Detailed Design\nA11[Develop detailed topology diagram]\nA12[IP addressing plan]\nA13[Select routing protocols]\nA14{Need redundancy?}\nA15[Design failover mechanisms]\nA16[Security architecture design]\nA17[[Review compliance requirements]]\nA18{Compliance approved?}\nA19[Adjust security controls]\nA20[/Finalize detailed design documents/]\nend\n\nA10 --> A11\nA11 --> A12\nA12 --> A13\nA13 --> A14\nA14 -- Yes --> A15\nA14 -- No --> A16\nA15 --> A16\nA16 --> A17\nA17 --> A18\nA18 -- No --> A19\nA19 --> A17\nA18 -- Yes --> A20\nA20 -- Save --> CFGDB\n\nsubgraph Implementation and Configuration\nA21[Procure networking hardware]\nA22[/Receive and inspect equipment/]\nA23[Install physical devices]\nA24[Configure core switches]\nA25[Configure routers]\nA26[Apply security policies]\nA27[[Deploy firewall ruleset]]\nA28{Configuration errors detected?}\nA29[Correct configuration issues]\nA30[Perform initial connectivity test]\nend\n\nA20 --> A21\nA21 --> A22\nA22 -- Verified --> A23\nA23 --> A24\nA24 --> A25\nA25 --> A26\nA26 --> A27\nA27 --> A28\nA28 -- Yes --> A29\nA29 --> A24\nA28 -- No --> A30\nA24 --> CFGDB\nA25 --> CFGDB\nA26 --> CFGDB\n\nsubgraph Testing and Validation\nA31[Execute functional testing]\nA32[Run performance benchmarks]\nA33{Performance acceptable?}\nA34[Optimize configurations]\nA35[Conduct security penetration testing]\nA36{Vulnerabilities found?}\nA37[Remediate vulnerabilities]\nA38[/User acceptance testing/]\nA39{User approval received?}\nend\n\nA30 --> A31\nA31 --> A32\nA32 --> A33\nA33 -- No --> A34\nA34 --> A32\nA33 -- Yes --> A35\nA35 --> A36\nA36 -- Yes --> A37\nA37 --> A35\nA36 -- No --> A38\nA38 --> A39\nA39 -- No --> A31\nA39 -- Yes --> END\n\nEND --> MONDB",
+      "validation": {
+        "ok": true,
+        "nodes": 45,
+        "edges": 57,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

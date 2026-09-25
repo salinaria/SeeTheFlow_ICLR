@@ -1,0 +1,64 @@
+flowchart TD
+A([Start Notary Signing Process])
+B[Client requests notarization service]
+C[/Receive documents and identification/]
+D{Are documents complete?}
+E[Request missing documents]
+F([ ])
+G[Create appointment record]
+H[(Client Records Database)]
+I[Schedule signing appointment]
+J[/Send appointment confirmation/]
+K{Client confirms appointment?}
+L[Reschedule appointment]
+M[Prepare notarial certificate]
+N[[Verify Identity Procedure]] 
+O{Is identification valid?}
+P[Reject notarization request]
+Q([End Process])
+R[Review document for compliance]
+S{Document compliant with law?}
+T[Explain issues to client]
+U[Collect signatures from parties]
+V[/Capture signature and thumbprint/]
+W[(Audit Log Database)]
+X[Affix notary seal and signature]
+Y[Collect notary fee]
+Z[/Issue receipt to client/]
+AA[[Record Notarial Act]]
+AB[(Notarial Register Database)]
+AC[Securely archive documents]
+AD([Signing Completed])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> C
+D -- Yes --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K -- No --> L
+L --> I
+K -- Yes --> M
+M --> N
+N --> O
+O -- No --> P
+P --> Q
+O -- Yes --> R
+R --> S
+S -- No --> T
+T --> Q
+S -- Yes --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD

@@ -1,0 +1,151 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([A])
+B([B])
+C[(C)]
+D[(D)]
+E[/E/]
+F([F])
+G([G])
+
+A -->|e| H
+B -->|e| C
+B -->|e| D
+B --> F
+F --> G
+
+%% Pre-Match Operations
+subgraph PreMatch[PreMatch]
+H[H]
+I[/I/]
+J{J}
+K[K]
+L[L]
+M[[M]]
+N[N]
+O{O}
+P[P]
+Q[Q]
+R[/R/]
+S{S}
+T[T]
+U[U]
+V[V]
+W([W])
+end
+
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+K --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+O -- Yes --> Q
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> U
+T --> V
+U --> V
+V --> W
+W -->|e| X
+
+%% First Half Gameplay
+subgraph FirstHalf[FirstHalf]
+X[X]
+Y[Y]
+Z{Z}
+AA[AA]
+AB[AB]
+AC{AC}
+AD[AD]
+AE[AE]
+AF[AF]
+AG[AG]
+AH{AH}
+AI[AI]
+AJ[/AJ/]
+AK[[AK]]
+AL{AL}
+AM[AM]
+AN([AN])
+end
+
+X --> Y
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> AB
+AA --> AC
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> AH
+AD --> AE
+AE --> AF
+AF --> AA
+AD --> AG
+AG --> AA
+AH -- Yes --> AK
+AH -- No --> AA
+AK -->|e| AI
+AI --> AL
+AL -- Yes --> AJ
+AL -- No --> AJ
+AJ --> AM
+AM --> AN
+AN -->|e| AO
+
+%% Half-Time Interval
+subgraph HalfTime[HalfTime]
+AO[AO]
+AP[/AP/]
+AQ[AQ]
+AR{AR}
+AS[AS]
+AT[[AT]]
+AU([AU])
+end
+
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AU
+AS --> AT
+AT --> AU
+AU -->|e| AV
+
+%% Second Half Gameplay
+subgraph SecondHalf[SecondHalf]
+AV[AV]
+AW[AW]
+AX{AX}
+AY[AY]
+AZ[AZ]
+BA{BA}
+BB[BB]
+BC[/BC/]
+BD{BD}
+BE[BE]
+end
+
+AV --> AW
+AW --> AX
+AX -- Yes --> AY
+AX -- No --> AZ
+AY --> BA
+AZ --> BA
+BA -- Yes --> BB
+BA -- No --> BD
+BB --> BC
+BC --> BD
+BD -- No --> AW
+BD -- Yes --> BE
+BE -->|e| B
+
+E -->|e| B
+C -->|e| D

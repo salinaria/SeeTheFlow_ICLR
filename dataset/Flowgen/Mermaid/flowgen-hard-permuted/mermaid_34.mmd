@@ -1,0 +1,123 @@
+graph RL
+    N0([Museum Visit])
+    N1[Adventure Sports Booking]
+    N2(Feedback Collection)
+    N3(Cruise Ship Boarding)
+    N4[Spa Appointment]
+    N5[(Lost and Found Service)]
+    N6(Booking Modification)
+    N7([Visa Application])
+    N8[start]
+    N9[Itinerary Planning]
+    N10(Flight Booking)
+    N11(Passport Renewal Assistance)
+    N12[(Cultural Immersion Program)]
+    N13[Trip Sharing]
+    N14([Restaurant Reservation])
+    N15(Historical Site Exploration)
+    N16(Tour Guide Assignment)
+    N17([Local Transport])
+    S0(( ))
+    S1(( ))
+    S2(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Concert Ticketing
+        nest0_0{Rental Car Pickup}
+        nest0_1{end}
+        nest0_2[[Travel Insurance]]
+    end
+    subgraph Tourist Information Desk
+        nest1_0[Emergency Assistance]
+        nest1_1(Sightseeing Scheduling)
+    end
+    N0 -.-> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> |yes| N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 -.-> N7
+    N7 --> N8
+    N8 -.-> N9
+    N9 -.-> N10
+    N10 --> N11
+    N11 --> N12
+    N12 --> N13
+    N13 --> N14
+    N14 --> N15
+    N15 -.-> N16
+    N16 --> |no| N17
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    N8 -.-> |yes| nest0_0
+    nest0_2 --> N13
+    nest1_0 -.-> |yes| nest1_1
+    N15 -.-> nest1_0
+    nest1_1 --> N15
+    N0 --> S0
+    S0 -.-> N17
+    S0 -.-> N4
+    S0 -.-> |no| N15
+    N4 --> S1
+    S1 --> N10
+    S1 --> |no| N6
+    N0 --> S2
+    S2 -.-> N15
+    S2 --> N4
+    S2 --> N5
+    N8 -.-> M0
+    N3 -.-> M0
+    N4 --> M0
+    M0 --> N12
+    N7 -.-> M1
+    N0 -.-> |no| M1
+    M1 --> N10
+    style S0 fill:#FFFDE7,stroke:#FBC02D
+    style S1 fill:#FFF9D4,stroke:#FFE69C
+    style S2 fill:#FFF9D4,stroke:#FFE69C
+    style M0 fill:#E4E0DF,stroke:#BDAFA8
+    style M1 fill:#FFF9D4,stroke:#FFE69C
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FBC02D,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FBC02D,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#FBC02D,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FBC02D,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#FBC02D,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#FBC02D,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#FBC02D,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 38 stroke:#FFE69C,stroke-width:2px,fill:none;
+    linkStyle 39 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 40 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 41 stroke:#FBC02D,stroke-width:2px,fill:none;

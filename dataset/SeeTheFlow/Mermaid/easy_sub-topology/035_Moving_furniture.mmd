@@ -1,0 +1,68 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+ClientDB[(ClientDB)]
+InventoryDB[(InventoryDB)]
+
+Start --> InquiryForm
+InquiryForm[/InquiryForm/]
+InquiryForm -->|e| ClientDB
+ClientDB --> ReviewRequest
+
+subgraph Planning Phase
+    ReviewRequest[ReviewRequest]
+    SiteSurvey[[SiteSurvey]]
+    VolumeCalc[VolumeCalc]
+    SpecialItems{SpecialItems}
+    QuotePrep[QuotePrep]
+    SendQuote[/SendQuote/]
+end
+
+ReviewRequest --> SiteSurvey
+SiteSurvey --> VolumeCalc
+VolumeCalc --> SpecialItems
+SpecialItems -- Yes --> NoteSpecial[NoteSpecial]
+SpecialItems -- No --> QuotePrep
+NoteSpecial --> QuotePrep
+QuotePrep --> SendQuote
+
+SendQuote -->|e| ScheduleMove
+SendQuote -->|e| End
+
+subgraph Preparation Phase
+    ScheduleMove[ScheduleMove]
+    AssignCrew[AssignCrew]
+    PackItems[[PackItems]]
+    UpdateInventory[/UpdateInventory/]
+    LoadTruck[LoadTruck]
+end
+
+ScheduleMove --> AssignCrew
+AssignCrew --> PackItems
+PackItems --> UpdateInventory
+UpdateInventory -->|e| InventoryDB
+InventoryDB --> LoadTruck
+
+subgraph Execution Phase
+    Transport[Transport]
+    AccessCheck{AccessCheck}
+    ResolveIssue[ResolveIssue]
+    UnloadTruck[UnloadTruck]
+    PlaceFurniture[[PlaceFurniture]]
+    ClientReview[/ClientReview/]
+end
+
+LoadTruck --> Transition
+Transition --> Transport
+Transport --> AccessCheck
+AccessCheck -- Yes --> ResolveIssue
+ResolveIssue --> UnloadTruck
+AccessCheck -- No --> UnloadTruck
+UnloadTruck --> PlaceFurniture
+PlaceFurniture --> ClientReview
+ClientReview -->|e| End
+ClientReview -->|e| ClaimProcess[ClaimProcess]
+ClaimProcess --> End

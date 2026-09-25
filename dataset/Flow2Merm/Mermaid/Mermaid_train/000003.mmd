@@ -1,0 +1,31 @@
+flowchart TD
+    A(["Start Identify Baby's Cry"]) --> B["Observe baby"]
+    B --> C{"Dirty diaper?"}
+    C -->|Yes| D["Change diaper"]
+    D --> E["Pacifying process"]
+    C -->|No| F{"Hungry?"}
+    F -->|Yes| G["Prepare bottle"]
+    G --> E
+    F -->|No| H{"Illness?"}
+    H -->|Yes| I["Consult pediatrician"]
+    I --> E
+    H -->|No| J{"Room temperature discomfort?"}
+    J -->|Yes| K["Adjust temperature"]
+    K --> E
+    J -->|No| L["Check other discomforts"]
+    L --> M["Baby's Cry Reason Identified"]
+    M --> N(["Start Locate Pacifier"]) 
+    N --> O("Recall pacifier locations")
+    O --> P["Search locations"]
+    P --> Q["Pacifier Found"]
+    Q --> R(["Start Insert Pacifier"])
+    R --> S{"Wailing loudly?"}
+    S -->|Yes| T["Gently insert pacifier"]
+    S -->|No| U["Wait for baby to open mouth"]
+    U --> V["Gently insert pacifier"]
+    V --> W{"Accepts pacifier?"}
+    W -->|Yes| X(["End Pacifying successful"])
+    W -->|No| Y["Baby pushes pacifier out"]
+    Y --> Z["Repeat pacifying process"]
+    Z --> A
+    T --> W

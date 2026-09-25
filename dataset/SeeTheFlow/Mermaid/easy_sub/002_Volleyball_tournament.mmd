@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Stadiums])
+Transition1([ ])
+End([Stadiums])
+CentralDB[(Tournament Database)]
+PublicPortal[/Public Registration Portal/]
+
+Start --> Transition1
+Transition1 --> PlanKickoff
+End --> CentralDB
+
+subgraph Planning Phase
+    PlanKickoff[Organizing committee defines objectives and scope]
+    BudgetApproval{Budget approved?}
+    SecureVenue[Reserve courts and confirm event dates]
+    SponsorDeals[[Negotiate sponsorship agreements]]
+    SetupSystems[Configure scoring and scheduling systems]
+end
+
+PlanKickoff --> BudgetApproval
+BudgetApproval -- Yes --> SecureVenue
+BudgetApproval -- No --> PlanKickoff
+SecureVenue --> SponsorDeals
+SponsorDeals --> SetupSystems
+SetupSystems --> CentralDB
+
+subgraph Registration Phase
+    OpenRegistration[Open team registration]
+    CollectForms[/Teams submit player rosters/]
+    VerifyEligibility{Players eligible?}
+    ConfirmTeams[Confirm participating teams]
+    RejectNotice[Notify teams of rejection]
+end
+
+SetupSystems --> OpenRegistration
+OpenRegistration -- Online --> PublicPortal
+PublicPortal --> CollectForms
+CollectForms --> VerifyEligibility
+VerifyEligibility -- Yes --> ConfirmTeams
+VerifyEligibility -- No --> RejectNotice
+ConfirmTeams --> CentralDB
+RejectNotice --> PublicPortal
+
+subgraph Competition Phase
+    GenerateSchedule[[Auto-generate match fixtures]]
+    PublishSchedule[/Publish match schedule/]
+    ConductMatch[Teams compete on assigned court]
+    RecordScores[/Referees submit match results/]
+    UpdateStandings[Update rankings table]
+    KnockoutCheck{Knockout stage reached?}
+end
+
+CentralDB --> GenerateSchedule
+GenerateSchedule --> PublishSchedule
+PublishSchedule --> ConductMatch
+ConductMatch --> RecordScores
+RecordScores --> UpdateStandings
+UpdateStandings --> KnockoutCheck
+KnockoutCheck -- No --> ConductMatch
+KnockoutCheck -- Yes --> FinalMatch[Conduct championship match]
+
+FinalMatch --> AwardCeremony[[Host awards ceremony]]
+AwardCeremony --> End

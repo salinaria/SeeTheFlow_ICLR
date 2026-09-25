@@ -1,0 +1,86 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+EmptyEnd([EmptyEnd])
+
+UserNotify[/UserNotify/]
+AuditLog[(AuditLog)]
+BackupStore[(BackupStore)]
+PackageRepo[(PackageRepo)]
+
+Start --> CheckTrigger
+CheckTrigger{CheckTrigger}
+CheckTrigger -- Scheduled --> ValidateWindow
+CheckTrigger -- Manual --> ApproveManual
+
+ApproveManual[ApproveManual]
+ApproveManual -- Approved --> ValidateWindow
+ApproveManual -- Rejected --> Abort
+
+ValidateWindow[ValidateWindow]
+ValidateWindow -- Valid --> NotifyUsers
+ValidateWindow -- Conflict --> Reschedule
+
+Reschedule[Reschedule]
+Reschedule --> EmptyEnd
+
+NotifyUsers --> UserNotify
+UserNotify --> BackupInit
+
+subgraph Preparation Phase
+BackupInit[BackupInit]
+BackupInit --> BackupData
+BackupData[/BackupData/]
+BackupData --> VerifyBackup
+VerifyBackup{VerifyBackup}
+VerifyBackup -- Yes --> DownloadPkg
+VerifyBackup -- No --> AbortPrep
+AbortPrep[AbortPrep]
+end
+
+AbortPrep --> AuditLog
+
+DownloadPkg --> PackageRepo
+DownloadPkg[DownloadPkg]
+PackageRepo --> VerifyPkg
+
+VerifyPkg{VerifyPkg}
+VerifyPkg -- Valid --> Staging
+VerifyPkg -- Invalid --> Abort
+
+subgraph Deployment Phase
+Staging[Staging]
+Staging --> RunTests
+RunTests[[RunTests]]
+RunTests --> TestResult
+TestResult{TestResult}
+TestResult -- Yes --> ProdDeploy
+TestResult -- No --> RollbackStage
+RollbackStage[RollbackStage]
+end
+
+RollbackStage --> AuditLog
+
+ProdDeploy[ProdDeploy]
+ProdDeploy --> Monitor
+
+subgraph Validation and Closure
+Monitor[Monitor]
+Monitor --> HealthCheck
+HealthCheck{HealthCheck}
+HealthCheck -- Stable --> LogSuccess
+HealthCheck -- Issues detected --> RollbackProd
+RollbackProd[[RollbackProd]]
+RollbackProd --> RestoreBackup
+RestoreBackup[/RestoreBackup/]
+RestoreBackup --> AuditFailure
+AuditFailure[AuditFailure]
+AuditFailure --> Abort
+LogSuccess[LogSuccess]
+end
+
+LogSuccess --> AuditLog
+AuditLog --> End
+Abort --> AuditLog

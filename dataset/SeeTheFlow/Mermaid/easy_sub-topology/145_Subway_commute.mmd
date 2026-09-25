@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Buffer([Buffer])
+
+WeatherDB[(WeatherDB)]
+CardDB[(CardDB)]
+
+Start --> CheckSchedule
+Start --> WeatherDB
+
+CheckSchedule[/CheckSchedule/]
+WeatherDB -- Service status --> CheckSchedule
+
+CheckSchedule -->|e| PlanAlternate
+CheckSchedule -->|e| LeaveHome
+
+PlanAlternate[PlanAlternate]
+PlanAlternate --> LeaveHome
+
+LeaveHome[LeaveHome]
+LeaveHome --> StationEntrance
+
+subgraph Station_Access [Station_Access]
+    StationEntrance[StationEntrance]
+    TicketDecision{TicketDecision}
+    BuyTicket[/BuyTicket/]
+    TapIn[TapIn]
+    AccessGranted{AccessGranted}
+    SeekHelp[[SeekHelp]]
+end
+
+StationEntrance --> TicketDecision
+TicketDecision -- No --> BuyTicket
+TicketDecision -- Yes --> TapIn
+BuyTicket --> CardDB
+CardDB -- Payment approved --> TapIn
+TapIn --> AccessGranted
+AccessGranted -- Yes --> ProceedPlatform
+AccessGranted -- Error --> SeekHelp
+SeekHelp --> TapIn
+
+subgraph Platform_Waiting [Platform_Waiting]
+    ProceedPlatform[ProceedPlatform]
+    CheckDirection{CheckDirection}
+    ChangePlatform[ChangePlatform]
+    WaitTrain[WaitTrain]
+    TrainArrives([TrainArrives])
+    BoardTrain[BoardTrain]
+end
+
+ProceedPlatform --> CheckDirection
+CheckDirection -- No --> ChangePlatform
+CheckDirection -- Yes --> WaitTrain
+ChangePlatform --> WaitTrain
+WaitTrain -->|e| TrainArrives
+TrainArrives --> BoardTrain
+
+subgraph Onboard_Travel [Onboard_Travel]
+    RideTrain[RideTrain]
+    MonitorStops[/MonitorStops/]
+    DestinationReached{DestinationReached}
+    PrepareExit[PrepareExit]
+end
+
+BoardTrain --> RideTrain
+RideTrain --> MonitorStops
+MonitorStops --> DestinationReached
+DestinationReached -- No --> RideTrain
+DestinationReached -- Yes --> PrepareExit
+
+PrepareExit --> ExitTrain
+ExitTrain[ExitTrain]
+ExitTrain --> TapOut
+TapOut[TapOut]
+TapOut --> End
+End --> Buffer

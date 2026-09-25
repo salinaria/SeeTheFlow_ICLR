@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([Abort])
+Archive[(Archive)]
+BudgetDB[(BudgetDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> IdeaNote[/IdeaNote/]
+IdeaNote --> BudgetDB
+BudgetDB --> BudgetCheck{BudgetCheck}
+
+BudgetCheck -- No --> Abort
+BudgetCheck -- Yes --> PlanKickoff[PlanKickoff]
+
+PlanKickoff --> sub1A
+
+subgraph sub1A [sub1A]
+    Vision[Vision]
+    Scope[Scope]
+    GuestList[GuestList]
+    VenueSearch[VenueSearch]
+    VenueDecision{VenueDecision}
+    BookVenue[BookVenue]
+    CateringSelect[CateringSelect]
+    MenuTasting[MenuTasting]
+    Entertainment[Entertainment]
+    Agenda[Agenda]
+    RiskPlan[RiskPlan]
+    Approvals[[Approvals]]
+    ContractSign[ContractSign]
+    Deposit[Deposit]
+    SaveContracts[(SaveContracts)]
+end
+
+PlanKickoff --> Vision
+Vision --> Scope
+Scope --> GuestList
+GuestList --> VenueSearch
+VenueSearch --> VenueDecision
+VenueDecision -- No --> VenueSearch
+VenueDecision -- Yes --> BookVenue
+BookVenue --> CateringSelect
+CateringSelect --> MenuTasting
+MenuTasting --> Entertainment
+Entertainment --> Agenda
+Agenda --> RiskPlan
+RiskPlan --> Approvals
+Approvals -- Approved --> ContractSign
+Approvals -- Revisions required --> Vision
+ContractSign --> Deposit
+Deposit --> SaveContracts
+Deposit --> BudgetDB
+
+subgraph sub2A [sub2A]
+    InviteDesign[InviteDesign]
+    SendInvites[/SendInvites/]
+    RSVPTrack[RSVPTrack]
+    RSVPDecision{RSVPDecision}
+    Reminder[/Reminder/]
+    SeatingPlan[SeatingPlan]
+    Logistics[Logistics]
+    Equipment[Equipment]
+    Decor[Decor]
+    StaffBrief[StaffBrief]
+    FinalChecklist[[FinalChecklist]]
+end
+
+Deposit --> InviteDesign
+InviteDesign --> SendInvites
+SendInvites --> RSVPTrack
+RSVPTrack --> RSVPDecision
+RSVPDecision -- No --> Reminder
+Reminder --> RSVPTrack
+RSVPDecision -- Yes --> SeatingPlan
+SeatingPlan --> Logistics
+Logistics --> Equipment
+Equipment --> Decor
+Decor --> StaffBrief
+StaffBrief --> FinalChecklist
+FinalChecklist -- Complete --> sub3A
+FinalChecklist -- Issues found --> Logistics
+
+subgraph sub3A [sub3A]
+    Setup[Setup]
+    VendorArrival[/VendorArrival/]
+    SoundCheck[SoundCheck]
+    GuestArrival[/GuestArrival/]
+    WelcomeSpeech[WelcomeSpeech]
+    Activities[Activities]
+    MonitorEvent[MonitorEvent]
+    IssueDecision{IssueDecision}
+    ResolveIssue[ResolveIssue]
+    DinnerService[DinnerService]
+    Awards[Awards]
+    ClosingSpeech[ClosingSpeech]
+    Teardown[Teardown]
+end
+
+FinalChecklist --> Setup
+Setup --> VendorArrival
+VendorArrival --> SoundCheck
+SoundCheck --> GuestArrival
+GuestArrival --> WelcomeSpeech
+WelcomeSpeech --> Activities
+Activities --> MonitorEvent
+MonitorEvent --> IssueDecision
+IssueDecision -- Yes --> ResolveIssue
+ResolveIssue --> MonitorEvent
+IssueDecision -- No --> DinnerService
+DinnerService --> Awards
+Awards --> ClosingSpeech
+ClosingSpeech --> Teardown
+
+Teardown --> FeedbackForm[/FeedbackForm/]
+FeedbackForm --> CollectFeedback[CollectFeedback]
+CollectFeedback --> FeedbackDB
+CollectFeedback --> ReviewMeeting[ReviewMeeting]
+ReviewMeeting --> BudgetReview[BudgetReview]
+BudgetReview --> BudgetDB
+BudgetReview --> Archive
+Archive --> End

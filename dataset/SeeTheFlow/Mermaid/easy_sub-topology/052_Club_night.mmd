@@ -1,0 +1,80 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+Archive[(Archive)]
+
+Start --> EntranceCheck
+Start --> StaffingPrep
+
+subgraph Pre-Event Preparation
+    StaffingPrep[StaffingPrep]
+    TechSetup[TechSetup]
+    InventoryCheck[InventoryCheck]
+    PromoPush[/PromoPush/]
+    TicketDB[(TicketDB)]
+    TechRun[[TechRun]]
+end
+
+StaffingPrep --> TechSetup
+TechSetup --> TechRun
+TechRun -- Success --> InventoryCheck
+InventoryCheck --> PromoPush
+PromoPush --> TicketDB
+
+subgraph Guest Arrival and Entry
+    EntranceCheck[EntranceCheck]
+    TicketScan[/TicketScan/]
+    ValidTicket{ValidTicket}
+    SecurityCheck[SecurityCheck]
+    WristbandIssue[WristbandIssue]
+    DenyEntry[DenyEntry]
+end
+
+EntranceCheck --> TicketScan
+TicketScan --> ValidTicket
+ValidTicket -- Yes --> SecurityCheck
+ValidTicket -- No --> DenyEntry
+SecurityCheck --> WristbandIssue
+DenyEntry --> Transition
+
+subgraph Live Operations
+    OpenFloor[OpenFloor]
+    DJStart[[DJStart]]
+    MonitorCrowd[MonitorCrowd]
+    Incident{Incident}
+    ResolveIssue[ResolveIssue]
+    BarService[BarService]
+    RestockBar{RestockBar}
+    RefillInventory[RefillInventory]
+end
+
+WristbandIssue --> OpenFloor
+OpenFloor --> DJStart
+DJStart --> MonitorCrowd
+MonitorCrowd --> Incident
+Incident -- Yes --> ResolveIssue
+Incident -- No --> BarService
+BarService --> RestockBar
+RestockBar -- Yes --> RefillInventory
+RestockBar -- No --> MonitorCrowd
+ResolveIssue --> MonitorCrowd
+
+subgraph Closing Procedures
+    LastCall[LastCall]
+    MusicFade[MusicFade]
+    ClearFloor[ClearFloor]
+    CashReconcile[CashReconcile]
+    Cleanup[Cleanup]
+    Report[[Report]]
+end
+
+MonitorCrowd -- Closing time --> LastCall
+LastCall --> MusicFade
+MusicFade --> ClearFloor
+ClearFloor --> CashReconcile
+CashReconcile --> Cleanup
+Cleanup --> Report
+Report --> Archive
+Archive --> End

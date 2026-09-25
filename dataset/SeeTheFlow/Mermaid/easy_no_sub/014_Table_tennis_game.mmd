@@ -1,0 +1,51 @@
+flowchart TD
+    A([Stadiums])
+    B([ ])
+    C[/Player registration details/]
+    D[(Player Database)]
+    E[Verify equipment and attire comply with regulations]
+    F{Equipment compliant?}
+    G[[Umpire inspection routine]]
+    H[Warm up and practice rallies]
+    I{Coin toss result?}
+    J[Assign initial server]
+    K[Initialize scoreboard to zero]
+    L[(Score Database)]
+    M[Serve the ball diagonally across the table]
+    N{Legal serve?}
+    O[Award point to receiver]
+    P[Continue rally with alternating returns]
+    Q{Point decided?}
+    R[Update score and announce result]
+    S{Game won?}
+    T[Switch server every two points]
+    U[Prepare for next game]
+    V([Stadiums])
+
+    A --> B
+    B --> C
+    C -- Store data --> D
+    D --> E
+    E --> F
+    F -- No --> G
+    F -- Yes --> H
+    G --> H
+    H --> I
+    I -- Winner serves --> J
+    I -- Loser serves --> J
+    J --> K
+    K -- Sync --> L
+    L --> M
+    M --> N
+    N -- Fault --> O
+    N -- Valid --> P
+    O --> R
+    P --> Q
+    Q -- Yes --> R
+    Q -- No --> P
+    R -- Update database --> L
+    R --> S
+    S -- No --> T
+    S -- Yes --> U
+    T --> M
+    U --> V

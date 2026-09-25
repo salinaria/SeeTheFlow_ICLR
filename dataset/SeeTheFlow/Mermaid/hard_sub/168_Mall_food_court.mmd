@@ -1,0 +1,127 @@
+flowchart TD
+
+Start([Customer Enters Mall])
+End([Customer Leaves Food Court])
+Idle([ ])
+
+TrafficDB[(Foot Traffic Database)]
+SalesDB[(Sales Database)]
+FeedbackDB[(Feedback Repository)]
+
+Start --> EntranceDecision
+EntranceDecision{Hungry or Browsing?}
+EntranceDecision -- Hungry --> ExploreOptions
+EntranceDecision -- Browsing --> WindowShop
+
+WindowShop[Walk around seating area]
+WindowShop --> ExploreOptions
+
+subgraph Customer_Journey [Customer Ordering Journey]
+
+ExploreOptions[Review available food brands]
+MenuBoards[/Digital menu boards display items/]
+QueueCheck{Is there a queue?}
+JoinQueue[Stand in line]
+BrowseMenu[Check menu details]
+PlaceOrder[Place order at counter]
+OrderCustomization{Any customization?}
+AddNotes[/Specify preferences or allergies/]
+PaymentProcess[[Process payment]]
+PaymentMethod{Select payment method}
+CashPayment[Accept cash]
+CardPayment[Process card transaction]
+DigitalPayment[Scan QR or tap wallet]
+PaymentSuccess{Payment approved?}
+RetryPayment[Retry transaction]
+ReceiveReceipt[/Issue receipt/]
+OrderSent[Send order to kitchen]
+WaitArea[Move to pickup zone]
+
+ExploreOptions --> MenuBoards
+MenuBoards --> QueueCheck
+QueueCheck -- Yes --> JoinQueue
+QueueCheck -- No --> BrowseMenu
+JoinQueue --> BrowseMenu
+BrowseMenu --> PlaceOrder
+PlaceOrder --> OrderCustomization
+OrderCustomization -- Yes --> AddNotes
+OrderCustomization -- No --> PaymentProcess
+AddNotes --> PaymentProcess
+PaymentProcess --> PaymentMethod
+PaymentMethod -- Cash --> CashPayment
+PaymentMethod -- Card --> CardPayment
+PaymentMethod -- Digital --> DigitalPayment
+CashPayment --> PaymentSuccess
+CardPayment --> PaymentSuccess
+DigitalPayment --> PaymentSuccess
+PaymentSuccess -- No --> RetryPayment
+RetryPayment --> PaymentMethod
+PaymentSuccess -- Yes --> ReceiveReceipt
+ReceiveReceipt --> OrderSent
+OrderSent --> WaitArea
+
+end
+
+subgraph Kitchen_Operations [Kitchen and Fulfillment]
+
+KitchenDisplay[/Order appears on kitchen screen/]
+InventoryCheck{Ingredients available?}
+RestockRequest[Notify inventory team]
+PrepareFood[Cook and assemble items]
+QualityCheck{Quality standards met?}
+ReprepareItem[Reprepare order]
+PackOrder[Pack and label order]
+MarkReady[Update status to ready]
+CallCustomer[/Announce order number/]
+
+WaitArea --> KitchenDisplay
+KitchenDisplay --> InventoryCheck
+InventoryCheck -- No --> RestockRequest
+RestockRequest --> PrepareFood
+InventoryCheck -- Yes --> PrepareFood
+PrepareFood --> QualityCheck
+QualityCheck -- No --> ReprepareItem
+ReprepareItem --> PrepareFood
+QualityCheck -- Yes --> PackOrder
+PackOrder --> MarkReady
+MarkReady --> CallCustomer
+
+end
+
+subgraph Dining_and_Post_Service [Dining and Support]
+
+PickupOrder[Collect order from counter]
+SeatingDecision{Dine in or take away?}
+FindTable[Search for available table]
+NoTable{Table available?}
+WaitForTable[Wait for cleaning]
+TakeAway[Exit with packaged food]
+EatMeal[Consume meal]
+IssueCheck{Any issue with order?}
+CustomerSupport[[Handle complaint]]
+ProvideFeedback[/Submit rating or feedback/]
+CleanTable[Clear and sanitize table]
+
+CallCustomer --> PickupOrder
+PickupOrder --> SeatingDecision
+SeatingDecision -- Dine in --> FindTable
+SeatingDecision -- Take away --> TakeAway
+FindTable --> NoTable
+NoTable -- No --> WaitForTable
+WaitForTable --> FindTable
+NoTable -- Yes --> EatMeal
+EatMeal --> IssueCheck
+IssueCheck -- Yes --> CustomerSupport
+IssueCheck -- No --> ProvideFeedback
+CustomerSupport --> ProvideFeedback
+ProvideFeedback --> CleanTable
+CleanTable --> End
+TakeAway --> End
+
+end
+
+OrderSent --> SalesDB
+Start --> TrafficDB
+ProvideFeedback --> FeedbackDB
+MarkReady --> SalesDB
+End --> Idle

@@ -1,0 +1,65 @@
+flowchart TD
+A([Competition Day Begins]) 
+B[Open venue and prepare facilities]
+C[/Receive team registrations/]
+D[(Athlete Database)]
+E[Verify athlete eligibility]
+F{Eligibility valid?}
+G[Reject registration and notify team]
+H[Confirm entry in system]
+I([ ])
+J[Generate heat schedule]
+K[(Event Schedule DB)]
+L[Publish start lists online]
+M[/Distribute heat sheets to officials/]
+N[[Conduct officials briefing]]
+O[Inspect pool and timing systems]
+P{Pool ready?}
+Q[Resolve technical issues]
+R[Call swimmers to marshalling area]
+S{All swimmers present?}
+T[Announce missing swimmer]
+U[Start race procedure]
+V[Record race times]
+W[(Results Database)]
+X[Validate times and check disqualifications]
+Y{Any disqualification?}
+Z[Update official results]
+AA[/Display results on scoreboard/]
+AB[[Conduct medal ceremony]]
+AC[Archive competition data]
+AD([Competition Ends])
+
+A --> B
+B -- Registration Open --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> H
+G --> I
+H --> I
+I --> J
+J --> K
+K -- Schedule Stored --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+Q --> O
+P -- Yes --> R
+R --> S
+S -- No --> T
+T --> U
+S -- Yes --> U
+U --> V
+V --> W
+W -- Times Saved --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> Z
+Z --> AA
+AA --> AB
+AB -- Ceremony Complete --> AC
+AC --> AD

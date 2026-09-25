@@ -1,0 +1,85 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+DB[(DB)]
+Transition([Transition])
+
+Start --> Trigger
+Trigger -- Insights gathered --> Transition
+Transition --> A1
+
+subgraph Planning and Approvals
+A1[A1]
+A2[A2]
+A3[/A3/]
+A4{A4}
+A5[A5]
+A6[A6]
+A7{A7}
+A8[A8]
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A2
+A4 -- Yes --> A6
+A6 --> A7
+A7 -- No --> A8
+A8 --> A6
+end
+
+subgraph Logistics and Vendors
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[(B5)]
+B6[B6]
+B7[[B7]]
+
+A7 -- Approved --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B1
+B3 -- Yes --> B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B5 --> DB
+end
+
+subgraph Marketing and Community Engagement
+C1[C1]
+C2[/C2/]
+C3[C3]
+C4{C4}
+C5[C5]
+C6[C6]
+
+B7 --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- No --> C5
+C5 --> C1
+C4 -- Yes --> C6
+end
+
+Execution[Execution]
+Monitor[/Monitor/]
+D1{D1}
+D2[D2]
+D3[D3]
+Close[Close]
+End([End])
+
+C6 --> Execution
+Execution --> Monitor
+Monitor --> D1
+D1 -- Yes --> D2
+D2 --> D3
+D1 -- No --> D3
+D3 --> Close
+Close --> End

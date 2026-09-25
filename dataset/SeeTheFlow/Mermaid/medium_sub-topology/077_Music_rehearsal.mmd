@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+Archive[(Archive)]
+NotesDB[(NotesDB)]
+
+Start --> Transition
+Transition --> CheckSchedule
+Archive -->|e| ReviewSetlist
+NotesDB -->|e| ReviewSetlist
+
+subgraph Preparation Phase
+    CheckSchedule{CheckSchedule}
+    ConfirmAttendance[ConfirmAttendance]
+    ReviewSetlist[ReviewSetlist]
+    DistributeCharts[/DistributeCharts/]
+    SetupSpace[SetupSpace]
+    ArrangeEquipment[ArrangeEquipment]
+    SoundCheck[[SoundCheck]]
+    Warmup[[Warmup]]
+end
+
+CheckSchedule -->|e| ConfirmAttendance
+CheckSchedule -->|e| End
+ConfirmAttendance --> ReviewSetlist
+ReviewSetlist --> DistributeCharts
+DistributeCharts --> SetupSpace
+SetupSpace --> ArrangeEquipment
+ArrangeEquipment --> SoundCheck
+SoundCheck -->|e| Warmup
+SoundCheck -->|e| ArrangeEquipment
+Warmup --> SessionReady{SessionReady}
+
+subgraph Practice Phase
+    SessionReady
+    PlayThrough[PlayThrough]
+    TimingCheck{TimingCheck}
+    SectionPractice[SectionPractice]
+    TechniqueAdjust[TechniqueAdjust]
+    CreativeInput[/CreativeInput/]
+    UpdateArrangement[UpdateArrangement]
+    RecordRun[/RecordRun/]
+    PlaybackReview[PlaybackReview]
+end
+
+SessionReady -->|e| PlayThrough
+SessionReady -->|e| Warmup
+PlayThrough --> TimingCheck
+TimingCheck -->|e| SectionPractice
+TimingCheck -->|e| RecordRun
+SectionPractice --> TechniqueAdjust
+TechniqueAdjust --> PlayThrough
+RecordRun --> PlaybackReview
+PlaybackReview --> CreativeInput
+CreativeInput --> UpdateArrangement
+UpdateArrangement -->|e| PlayThrough
+
+subgraph Evaluation Phase
+    PerformanceAssessment{PerformanceAssessment}
+    DocumentNotes[DocumentNotes]
+    AssignPractice[AssignPractice]
+    ScheduleNext[ScheduleNext]
+    BackupFiles[/BackupFiles/]
+end
+
+PlaybackReview --> PerformanceAssessment
+PerformanceAssessment -->|e| SectionPractice
+PerformanceAssessment -->|e| DocumentNotes
+DocumentNotes --> AssignPractice
+AssignPractice --> ScheduleNext
+ScheduleNext --> BackupFiles
+BackupFiles -->|e| NotesDB
+BackupFiles --> Archive
+BackupFiles --> End

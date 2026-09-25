@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Passenger reports missing luggage])
+GlobalDB[(Central Baggage Tracking Database)]
+PolicyDB[(Airline Policy Repository)]
+End([Claim Closed])
+EmptyEnd([ ])
+
+Start --> CheckInDesk
+
+subgraph Reporting Phase
+CheckInDesk[Receive lost luggage report]
+CollectDetails[/Capture passenger and flight details/]
+IssueRef[Generate claim reference number]
+ProvideAck[/Provide acknowledgment receipt/]
+VerifyDocs{Are travel documents valid?}
+RequestDocs[Request additional documentation]
+EscalateDesk[[Escalate to baggage service supervisor]]
+end
+
+CheckInDesk --> CollectDetails
+CollectDetails --> VerifyDocs
+VerifyDocs -- Yes --> IssueRef
+VerifyDocs -- No --> RequestDocs
+RequestDocs --> VerifyDocs
+IssueRef --> ProvideAck
+ProvideAck --> EscalateDesk
+
+subgraph Investigation Phase
+OpenCase[Open baggage tracing case]
+LogSystem[/Log case in tracking system/]
+SearchInternal[Search internal baggage system]
+MatchFound{Bag match found?}
+NotifyRecovery[/Notify passenger of recovery/]
+ArrangeDelivery[Arrange courier delivery]
+UpdateStatus[Update case status]
+NoMatch[Mark as not yet located]
+EscalateSearch[[Initiate extended tracing procedure]]
+end
+
+EscalateDesk --> OpenCase
+OpenCase --> LogSystem
+LogSystem --> GlobalDB
+LogSystem --> SearchInternal
+SearchInternal --> MatchFound
+MatchFound -- Yes --> NotifyRecovery
+NotifyRecovery --> ArrangeDelivery
+ArrangeDelivery --> UpdateStatus
+UpdateStatus --> End
+MatchFound -- No --> NoMatch
+NoMatch --> EscalateSearch
+EscalateSearch --> GlobalDB
+
+subgraph Compensation Phase
+TimeCheck{Has search period expired?}
+OfferComp[Calculate compensation amount]
+PolicyCheck[/Review airline compensation policy/]
+ApprovePay{Is compensation approved?}
+ProcessPayment[Process payment transaction]
+NotifyDenial[/Send denial explanation to passenger/]
+CloseCase[Close claim in system]
+end
+
+EscalateSearch --> TimeCheck
+TimeCheck -- No --> SearchInternal
+TimeCheck -- Yes --> OfferComp
+OfferComp --> PolicyCheck
+PolicyCheck --> PolicyDB
+PolicyCheck --> ApprovePay
+ApprovePay -- Approved --> ProcessPayment
+ApprovePay -- Rejected --> NotifyDenial
+ProcessPayment --> CloseCase
+NotifyDenial --> CloseCase
+CloseCase --> End
+
+End --> EmptyEnd

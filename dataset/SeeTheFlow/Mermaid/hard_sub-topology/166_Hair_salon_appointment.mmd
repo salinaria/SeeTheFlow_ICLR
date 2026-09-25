@@ -1,0 +1,132 @@
+flowchart TD
+
+Start([Start])
+End([End])
+CancelEnd([CancelEnd])
+CustomerDB[(CustomerDB)]
+ScheduleDB[(ScheduleDB)]
+PaymentDB[(PaymentDB)]
+
+Start --> ChooseChannel{ChooseChannel}
+ChooseChannel -- Online --> WebsiteVisit[/WebsiteVisit/]
+ChooseChannel -- Phone --> CallSalon[/CallSalon/]
+ChooseChannel -- Walk-in --> WalkInInquiry[/WalkInInquiry/]
+
+WebsiteVisit --> OnlineAccountCheck{OnlineAccountCheck}
+OnlineAccountCheck -- Yes --> LoginAccount[/LoginAccount/]
+OnlineAccountCheck -- No --> RegisterAccount[/RegisterAccount/]
+RegisterAccount --> SaveCustomer
+LoginAccount --> SaveCustomer
+SaveCustomer[SaveCustomer] --> CustomerDB
+
+CallSalon --> ReceptionCreateProfile[ReceptionCreateProfile]
+ReceptionCreateProfile --> CustomerDB
+WalkInInquiry --> FrontDeskGreeting[FrontDeskGreeting]
+FrontDeskGreeting --> ReceptionCreateProfile
+
+subgraph Booking Management
+ServiceMenu[ServiceMenu]
+SelectService{SelectService}
+SelectStylist{SelectStylist}
+CheckAvailability[[CheckAvailability]]
+ViewTimeSlots[/ViewTimeSlots/]
+SelectTime{SelectTime}
+ProposeAlternative[ProposeAlternative]
+ConfirmDetails[ConfirmDetails]
+CreateAppointment[CreateAppointment]
+SendConfirmation[/SendConfirmation/]
+ReminderSetup[ReminderSetup]
+end
+
+CustomerDB --> ServiceMenu
+ServiceMenu --> SelectService
+SelectService -- Service chosen --> SelectStylist
+SelectStylist -- Specific stylist --> CheckAvailability
+SelectStylist -- No preference --> CheckAvailability
+CheckAvailability --> ScheduleDB
+CheckAvailability -- Available --> ViewTimeSlots
+CheckAvailability -- Not available --> ProposeAlternative
+ProposeAlternative --> SelectTime
+ViewTimeSlots --> SelectTime
+SelectTime -- Time confirmed --> ConfirmDetails
+SelectTime -- No suitable time --> ProposeAlternative
+ConfirmDetails --> CreateAppointment
+CreateAppointment --> ScheduleDB
+CreateAppointment --> SendConfirmation
+SendConfirmation --> ReminderSetup
+ReminderSetup --> PreVisitWait[PreVisitWait]
+
+PreVisitWait --> ReminderTrigger{ReminderTrigger}
+ReminderTrigger -- 24 hours before --> SendReminder[/SendReminder/]
+ReminderTrigger -- Client cancels --> CancelProcess
+SendReminder --> AppointmentDay
+
+CancelProcess[CancelProcess] --> ScheduleDB
+CancelProcess --> End
+
+subgraph Salon Visit
+AppointmentDay[AppointmentDay]
+CheckIn[/CheckIn/]
+VerifyBooking{VerifyBooking}
+HandleNoShow[HandleNoShow]
+WaitingArea[WaitingArea]
+PrepareStation[PrepareStation]
+StylistConsult[[StylistConsult]]
+ConfirmService{ConfirmService}
+ModifyService[ModifyService]
+end
+
+AppointmentDay --> CheckIn
+CheckIn --> VerifyBooking
+VerifyBooking -- Yes --> WaitingArea
+VerifyBooking -- No --> HandleNoShow
+HandleNoShow --> End
+WaitingArea --> PrepareStation
+PrepareStation --> StylistConsult
+StylistConsult --> ConfirmService
+ConfirmService -- Modify --> ModifyService
+ModifyService --> StylistConsult
+ConfirmService -- Approved --> ServiceExecution
+
+subgraph Service Execution
+ServiceExecution[ServiceExecution]
+WashHair[WashHair]
+CutHair[CutHair]
+ColorProcess[ColorProcess]
+StyleHair[StyleHair]
+QualityCheck{QualityCheck}
+Adjustments[Adjustments]
+end
+
+ServiceExecution --> WashHair
+WashHair --> CutHair
+CutHair --> ColorProcess
+ColorProcess --> StyleHair
+StyleHair --> QualityCheck
+QualityCheck -- No --> Adjustments
+Adjustments --> StyleHair
+QualityCheck -- Yes --> PaymentProcess
+
+subgraph Payment and Closure
+PaymentProcess[PaymentProcess]
+PresentBill[/PresentBill/]
+SelectPayment{SelectPayment}
+ProcessCard[[ProcessCard]]
+AcceptCash[AcceptCash]
+IssueReceipt[/IssueReceipt/]
+UpdateRecords[UpdateRecords]
+RequestFeedback[/RequestFeedback/]
+end
+
+PaymentProcess --> PresentBill
+PresentBill --> SelectPayment
+SelectPayment -- Card --> ProcessCard
+SelectPayment -- Cash --> AcceptCash
+ProcessCard -- Approved --> IssueReceipt
+ProcessCard -- Declined --> SelectPayment
+AcceptCash --> IssueReceipt
+IssueReceipt --> UpdateRecords
+UpdateRecords --> PaymentDB
+UpdateRecords --> ScheduleDB
+IssueReceipt --> RequestFeedback
+RequestFeedback --> End

@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+InventoryDB[(InventoryDB)]
+End([End])
+Exit([Exit])
+
+Start --> Trigger
+Trigger -- Store request --> InventoryDB
+InventoryDB --> PlanMove
+
+subgraph Planning Phase
+    PlanMove[PlanMove]
+    SurveyHome[SurveyHome]
+    EstimateVolume[EstimateVolume]
+    SpecialItems{SpecialItems}
+    CreatePlan[CreatePlan]
+    CostEstimate[/CostEstimate/]
+    ClientApproval{ClientApproval}
+    ScheduleDate[ScheduleDate]
+    AssignCrew[[AssignCrew]]
+end
+
+PlanMove --> SurveyHome
+SurveyHome --> EstimateVolume
+EstimateVolume --> SpecialItems
+SpecialItems -- Yes --> CreatePlan
+SpecialItems -- No --> CreatePlan
+CreatePlan --> CostEstimate
+CostEstimate --> ClientApproval
+ClientApproval -- Approved --> ScheduleDate
+ClientApproval -- Rejected --> End
+ScheduleDate --> AssignCrew
+AssignCrew --> PackingPrep
+
+subgraph Packing and Preparation
+    PackingPrep[PackingPrep]
+    LabelBoxes[LabelBoxes]
+    Disassemble[[Disassemble]]
+    ProtectItems[ProtectItems]
+    InventoryCheck[/InventoryCheck/]
+    AccessCheck{AccessCheck}
+    ConfirmElevator[ConfirmElevator]
+    ParkingPermit[ParkingPermit]
+end
+
+PackingPrep --> LabelBoxes
+LabelBoxes --> Disassemble
+Disassemble --> ProtectItems
+ProtectItems --> InventoryCheck
+InventoryCheck --> InventoryDB
+InventoryCheck --> AccessCheck
+AccessCheck -- Yes --> ConfirmElevator
+AccessCheck -- No --> ParkingPermit
+ConfirmElevator --> LoadTruck
+ParkingPermit --> LoadTruck
+
+subgraph Transportation and Delivery
+    LoadTruck[LoadTruck]
+    SecureLoad[SecureLoad]
+    Transport[Transport]
+    TrafficCheck{TrafficCheck}
+    NotifyClient[/NotifyClient/]
+    ArriveSite[ArriveSite]
+    UnloadTruck[UnloadTruck]
+    Reassemble[[Reassemble]]
+    PlaceItems[PlaceItems]
+    FinalWalkthrough[FinalWalkthrough]
+    DamageCheck{DamageCheck}
+    IssueReport[/IssueReport/]
+end
+
+LoadTruck --> SecureLoad
+SecureLoad --> Transport
+Transport --> TrafficCheck
+TrafficCheck -- Yes --> NotifyClient
+TrafficCheck -- No --> ArriveSite
+NotifyClient --> ArriveSite
+ArriveSite --> UnloadTruck
+UnloadTruck --> Reassemble
+Reassemble --> PlaceItems
+PlaceItems --> FinalWalkthrough
+FinalWalkthrough --> DamageCheck
+DamageCheck -- Yes --> IssueReport
+DamageCheck -- No --> End
+IssueReport --> End
+
+End --> Exit

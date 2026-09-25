@@ -1,0 +1,74 @@
+flowchart TD
+    Start([Start Coffee Break])
+    DecideNeed[Feeling the need for a short coffee break]
+    CheckSchedule[Review calendar and workload]
+    IsTimeAvailable{Is there enough time available?}
+    NotifyTeam[/Notify nearby colleagues about temporary absence/]
+    WalkToKitchen[Go to office kitchen]
+    CheckMachineStatus[[Prepare Beverage Machine]]
+    MachineWorking{Is the coffee machine operational?}
+    FillWater[Refill water tank]
+    RefillBeans[Refill coffee beans]
+    PowerOnMachine[Power on machine]
+    HeatUp[Machine heating cycle]
+    SelectBeverage[/Select beverage option/]
+    ChooseType{Coffee or tea?}
+    BrewCoffee[Start coffee brewing cycle]
+    PrepareTea[Steep tea bag in hot water]
+    DispenseCup[Place cup and dispense drink]
+    AddCondiments[Add sugar or milk]
+    NeedSnack{Add a snack?}
+    SelectSnack[/Choose snack item/]
+    CheckPaymentMethod[Verify payment method]
+    PaymentRequired{Is payment required?}
+    ProcessPayment[Process payment]
+    PaymentSystem[(Payment Database)]
+    RecordTransaction[Log transaction record]
+    TakeBreakArea[Move to break area]
+    EnjoyBeverage[Enjoy drink and relax briefly]
+    CleanUpDecision{Is cleanup required?}
+    DisposeWaste[Dispose of trash]
+    WashCup[Wash or rinse cup]
+    ReturnToWork[Return to workstation]
+    LogBreak[/Record break time in system/]
+    End([End Coffee Break])
+    Empty([ ])
+
+    Start --> DecideNeed
+    DecideNeed --> CheckSchedule
+    CheckSchedule --> IsTimeAvailable
+    IsTimeAvailable -- No --> Empty
+    IsTimeAvailable -- Yes --> NotifyTeam
+    NotifyTeam --> WalkToKitchen
+    WalkToKitchen --> CheckMachineStatus
+    CheckMachineStatus --> MachineWorking
+    MachineWorking -- No --> FillWater
+    FillWater --> RefillBeans
+    RefillBeans --> PowerOnMachine
+    PowerOnMachine --> HeatUp
+    HeatUp --> SelectBeverage
+    MachineWorking -- Yes --> SelectBeverage
+    SelectBeverage --> ChooseType
+    ChooseType -- Coffee --> BrewCoffee
+    ChooseType -- Tea --> PrepareTea
+    BrewCoffee --> DispenseCup
+    PrepareTea --> DispenseCup
+    DispenseCup --> AddCondiments
+    AddCondiments --> NeedSnack
+    NeedSnack -- Yes --> SelectSnack
+    NeedSnack -- No --> CheckPaymentMethod
+    SelectSnack --> CheckPaymentMethod
+    CheckPaymentMethod --> PaymentRequired
+    PaymentRequired -- Yes --> ProcessPayment
+    PaymentRequired -- No --> TakeBreakArea
+    ProcessPayment --> PaymentSystem
+    PaymentSystem --> RecordTransaction
+    RecordTransaction --> TakeBreakArea
+    TakeBreakArea --> EnjoyBeverage
+    EnjoyBeverage --> CleanUpDecision
+    CleanUpDecision -- Yes --> DisposeWaste
+    DisposeWaste --> WashCup
+    WashCup --> ReturnToWork
+    CleanUpDecision -- No --> ReturnToWork
+    ReturnToWork --> LogBreak
+    LogBreak --> End

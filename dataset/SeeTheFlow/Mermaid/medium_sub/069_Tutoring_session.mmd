@@ -1,0 +1,84 @@
+flowchart TD
+
+Start([Tutoring Session Requested])
+End([Session Closed])
+Transition([ ])
+StudentDB[(Student Records Database)]
+SessionLog[(Session Logs Database)]
+
+Start --> Transition
+Transition --> IntakeForm[/Student submits tutoring request form/]
+IntakeForm -->|Data saved| StudentDB
+StudentDB --> CheckAvailability{Tutor available?}
+
+subgraph Pre-Session Preparation
+A1[Review student profile and goals]
+A2[Define learning objectives]
+A3[[Prepare customized lesson plan]]
+A4[/Send session confirmation email/]
+A5{Materials ready?}
+A6[Upload learning resources]
+A7[Schedule session time]
+end
+
+CheckAvailability -->|Yes| A1
+CheckAvailability -->|No| Reschedule[Offer alternative time slots]
+Reschedule -->|Confirmed| A7
+Reschedule -->|Declined| End
+
+A1 --> A2
+A2 --> A3
+A3 --> A5
+A5 -->|No| A6
+A6 --> A4
+A5 -->|Yes| A4
+A4 --> A7
+A7 --> SessionStart([Session Begins])
+
+subgraph Live Tutoring Session
+B1[Welcome student and build rapport]
+B2[Review previous assignments]
+B3{Homework completed?}
+B4[Discuss challenges]
+B5[Provide corrective feedback]
+B6[[Deliver core lesson content]]
+B7[/Share examples and exercises/]
+B8{Student understanding clear?}
+B9[Clarify concepts with examples]
+B10[Assign practice problems]
+B11[Summarize key takeaways]
+end
+
+SessionStart --> B1
+B1 --> B2
+B2 --> B3
+B3 -->|Yes| B6
+B3 -->|No| B4
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -->|No| B9
+B9 --> B8
+B8 -->|Yes| B10
+B10 --> B11
+B11 --> SessionWrap([ ])
+
+subgraph Post-Session Follow-Up
+C1[/Collect student feedback form/]
+C2{Feedback positive?}
+C3[Adjust teaching strategy]
+C4[[Update progress notes]]
+C5[/Send session summary email/]
+C6[Recommend next session]
+end
+
+SessionWrap --> C1
+C1 --> C2
+C2 -->|No| C3
+C2 -->|Yes| C4
+C3 --> C4
+C4 -->|Log update| SessionLog
+SessionLog --> C5
+C5 --> C6
+C6 --> End

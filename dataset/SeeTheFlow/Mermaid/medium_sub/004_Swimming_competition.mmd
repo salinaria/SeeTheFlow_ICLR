@@ -1,0 +1,117 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Stadiums])
+End([Stadiums])
+Transition([ ])
+AthleteDB[(Athlete Database)])
+ResultsDB[(Official Results Database)])
+
+Start --> Transition
+Transition --> RegOpen
+
+%% Registration Phase
+subgraph Registration Phase
+RegOpen[Open athlete registration portal]
+AthleteForm[/Collect athlete personal data/]
+ValidateDocs{Are documents valid?}
+FeeProcess[/Process entry fee payment/]
+ConfirmEntry[Confirm athlete participation]
+RejectEntry[Notify rejection and request correction]
+CloseRegistration[Close registration window]
+
+RegOpen --> AthleteForm
+AthleteForm --> ValidateDocs
+ValidateDocs -- Yes --> FeeProcess
+ValidateDocs -- No --> RejectEntry
+RejectEntry --> AthleteForm
+FeeProcess -- Payment Success --> ConfirmEntry
+FeeProcess -- Payment Failed --> RejectEntry
+ConfirmEntry --> CloseRegistration
+end
+
+CloseRegistration --> AthleteDB
+AthleteDB --> SetupSchedule
+
+%% Event Setup Phase
+subgraph Event Preparation
+SetupSchedule[Create event schedule]
+AssignHeats[Assign swimmers to heats]
+PreparePool[Inspect and prepare pool facility]
+SetupTiming[[Initialize electronic timing system]]
+SafetyCheck{Safety inspection passed?}
+FixIssues[Resolve safety issues]
+PublishHeatList[/Publish heat sheets/]
+
+SetupSchedule --> AssignHeats
+AssignHeats --> PublishHeatList
+SetupSchedule --> PreparePool
+PreparePool --> SafetyCheck
+SafetyCheck -- No --> FixIssues
+FixIssues --> SafetyCheck
+SafetyCheck -- Yes --> SetupTiming
+end
+
+PublishHeatList --> MarshalAthletes
+SetupTiming --> MarshalAthletes
+
+%% Race Execution Phase
+subgraph Race Execution
+MarshalAthletes[Call swimmers to marshalling area]
+LaneAssignment[Confirm lane assignments]
+PreRaceBrief[Provide pre-race instructions]
+ReadyCheck{All swimmers ready?}
+DelayStart[Delay start and resolve issues]
+StartSignal[Trigger official start signal]
+SwimRace[Swimmers compete in race]
+MonitorTurns[Judges monitor turns and strokes]
+FalseStart{False start detected?}
+RecallRace[Recall and restart heat]
+FinishRace[Record finish times automatically]
+Disqualify{Any rule violations?}
+ApplyDQ[Apply disqualification]
+ApproveResults[Approve heat results]
+
+MarshalAthletes --> LaneAssignment
+LaneAssignment --> PreRaceBrief
+PreRaceBrief --> ReadyCheck
+ReadyCheck -- No --> DelayStart
+DelayStart --> ReadyCheck
+ReadyCheck -- Yes --> StartSignal
+StartSignal --> SwimRace
+SwimRace --> MonitorTurns
+SwimRace --> FinishRace
+MonitorTurns --> Disqualify
+StartSignal --> FalseStart
+FalseStart -- Yes --> RecallRace
+RecallRace --> StartSignal
+FalseStart -- No --> SwimRace
+FinishRace --> Disqualify
+Disqualify -- Yes --> ApplyDQ
+Disqualify -- No --> ApproveResults
+ApplyDQ --> ApproveResults
+end
+
+ApproveResults --> ResultsDB
+ResultsDB --> ReviewResults
+
+%% Post-Competition Phase
+subgraph Post Competition
+ReviewResults[Review and validate final times]
+ProtestWindow[/Open protest submission window/]
+ProtestReceived{Any protests submitted?}
+EvaluateProtest[[Conduct protest review procedure]]
+UpdateResults[Update results if required]
+FinalizeResults[Finalize official standings]
+AwardCeremony[Conduct medal ceremony]
+
+ReviewResults --> ProtestWindow
+ProtestWindow --> ProtestReceived
+ProtestReceived -- Yes --> EvaluateProtest
+EvaluateProtest --> UpdateResults
+UpdateResults --> FinalizeResults
+ProtestReceived -- No --> FinalizeResults
+FinalizeResults --> AwardCeremony
+end
+
+AwardCeremony --> End

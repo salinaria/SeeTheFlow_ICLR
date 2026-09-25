@@ -1,0 +1,106 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+DecisionLoad{DecisionLoad}
+SmallLoadAction[SmallLoadAction]
+WaitMore[WaitMore]
+End([End])
+Transition1([Transition1])
+
+Start --> Trigger
+Trigger --> DecisionLoad
+DecisionLoad -- Yes --> Transition1
+DecisionLoad -- No --> WaitMore
+WaitMore --> End
+Transition1 --> SortStart
+
+subgraph Preparation Phase
+SortStart[SortStart]
+CheckLabels[CheckLabels]
+RemoveItems[RemoveItems]
+CloseZippers[CloseZippers]
+Pretreat[Pretreat]
+StainDecision{StainDecision}
+SoakClothes[SoakClothes]
+LoadBasket[LoadBasket]
+MeasureLoad[/MeasureLoad/]
+ConsultManual[[ConsultManual]]
+DetergentDB[(DetergentDB)]
+end
+
+SortStart --> CheckLabels
+CheckLabels --> RemoveItems
+RemoveItems --> CloseZippers
+CloseZippers --> Pretreat
+Pretreat --> StainDecision
+StainDecision -- Yes --> SoakClothes
+StainDecision -- No --> LoadBasket
+SoakClothes --> LoadBasket
+LoadBasket --> MeasureLoad
+MeasureLoad --> ConsultManual
+ConsultManual --> DetergentDB
+DetergentDB -- Recommended amount --> MachinePrep
+
+subgraph Washing Phase
+MachinePrep[MachinePrep]
+AddClothes[AddClothes]
+AddDetergent[/AddDetergent/]
+AddSoftener[/AddSoftener/]
+SelectCycle[SelectCycle]
+SelectTemp[SelectTemp]
+CycleDecision{CycleDecision}
+AdjustSettings[AdjustSettings]
+StartMachine[StartMachine]
+WashProcess[[WashProcess]]
+ErrorCheck{ErrorCheck}
+ResolveError[ResolveError]
+DrainWater[DrainWater]
+SpinCycle[SpinCycle]
+end
+
+MachinePrep --> AddClothes
+AddClothes --> AddDetergent
+AddDetergent --> AddSoftener
+AddSoftener --> SelectCycle
+SelectCycle --> SelectTemp
+SelectTemp --> CycleDecision
+CycleDecision -- Delicate --> AdjustSettings
+CycleDecision -- Heavy --> AdjustSettings
+AdjustSettings --> StartMachine
+StartMachine -- Cycle started --> WashProcess
+WashProcess --> ErrorCheck
+ErrorCheck -- Yes --> ResolveError
+ErrorCheck -- No --> DrainWater
+ResolveError --> DrainWater
+DrainWater --> SpinCycle
+SpinCycle --> TransferDecision
+
+TransferDecision{TransferDecision}
+
+subgraph Drying Phase
+MoveToDryer[MoveToDryer]
+CleanLint[CleanLint]
+SelectDryCycle[SelectDryCycle]
+StartDryer[StartDryer]
+DryProcess[[DryProcess]]
+AirDry[AirDry]
+CheckDryness{CheckDryness}
+FoldClothes[FoldClothes]
+IronClothes[IronClothes]
+StoreClothes[StoreClothes]
+end
+
+TransferDecision -- Yes --> MoveToDryer
+TransferDecision -- No --> AirDry
+MoveToDryer --> CleanLint
+CleanLint --> SelectDryCycle
+SelectDryCycle --> StartDryer
+StartDryer --> DryProcess
+DryProcess --> CheckDryness
+AirDry --> CheckDryness
+CheckDryness -- No --> StartDryer
+CheckDryness -- Yes --> FoldClothes
+FoldClothes --> IronClothes
+IronClothes --> StoreClothes
+StoreClothes --> End

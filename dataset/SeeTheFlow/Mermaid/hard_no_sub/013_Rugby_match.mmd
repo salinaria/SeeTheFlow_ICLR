@@ -1,0 +1,105 @@
+flowchart TD
+A([Stadiums])
+B[Pre-match planning and logistics coordination]
+C[/Collect team sheets and player data/]
+D[(Player Registration Database)]
+E[Teams arrive at the venue]
+F[Inspect equipment and field conditions]
+G{Is equipment compliant?}
+H[Resolve compliance issues]
+I[Referee and captain briefing]
+J[Coin Toss]
+K{Kick-off choice?}
+L[National Anthems]
+M([ ])
+N[First Half Kick-off]
+O[Offensive Phase]
+P[Defensive Line Setup]
+Q[Tackle Event]
+R{Ruck formed?}
+S[Open Play Continuation]
+T[Scrum Setup]
+U[Lineout Setup]
+V{Advantage rule applies?}
+W[Penalty Awarded]
+X[Try Scored]
+Y[Conversion Attempt]
+Z[/Update live scoreboard/]
+AA[(Match Statistics Database)]
+AB{Injury detected?}
+AC[[Medical Assessment Procedure]]
+AD[Substitution Process]
+AE{Foul play observed?}
+AF{Card required?}
+AG[Yellow Card Issued]
+AH[Red Card Issued]
+AI[[TMO Review]]
+AJ[Half-time Whistle]
+AK[Coaches review strategy and performance]
+AL[Second Half Kick-off]
+AM{Is score tied at full time?}
+AN[Extra Time Play]
+AO[Final Whistle]
+AP[Compile official match report]
+AQ[/Distribute match statistics/]
+AR[Media Interviews and Press Conference]
+AS([ ])
+AT([Stadiums])
+
+A --> B
+B --> C -- Submit data -->
+C --> D -- Store -->
+D --> E -- Confirm registration -->
+E --> F
+F --> G
+G -- No --> H
+H --> F -- Recheck -->
+G -- Yes --> I
+I --> J
+J --> K
+K -- Home kick --> L
+K -- Away kick --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> T
+T --> S -- Ball out -->
+S --> V
+V -- Yes --> S
+V -- No --> W
+W --> U -- Touch -->
+U --> S
+S --> X -- Breakthrough -->
+X --> Y
+Y --> Z -- Successful -->
+Z --> AA -- Record score -->
+S --> AB
+AB -- Yes --> AC
+AC --> AD -- Fit to continue -->
+AD --> S
+AB -- No --> AE
+AE -- Yes --> AF
+AE -- No --> S
+AF -- Yellow --> AG
+AF -- Red --> AH
+AG --> S
+AH --> S
+AE --> AI -- Review -->
+AI --> AF -- Recommendation -->
+S --> AJ -- End first half -->
+AJ --> AK
+AK --> AL -- Restart -->
+AL --> O
+AL --> AM -- Full time -->
+AM -- Yes --> AN
+AN --> AO -- Extra time complete -->
+AM -- No --> AO
+AO --> AP
+AP --> AQ -- Publish -->
+AQ --> AR
+AR --> AS
+AS --> AT

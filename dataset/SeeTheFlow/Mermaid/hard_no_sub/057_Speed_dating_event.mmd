@@ -1,0 +1,105 @@
+flowchart TD
+A([Event Concept Approved])
+B[Define target audience and age range]
+C[Select event format and rotation style]
+D[/Estimate budget and ticket price/]
+E[(Budget Database)]
+F{Budget approved?}
+G[Adjust scope and costs]
+H([ ])
+I[Secure venue and date]
+J[/Sign venue contract/]
+K[(Venue Records)]
+L{Venue confirmed?}
+M[Search alternative venue]
+N[Recruit participants]
+O[/Open online registration form/]
+P[(Participant Database)]
+Q{Minimum registrations reached?}
+R[Launch marketing campaign]
+S[[Run social media ads]]
+T[Send reminder emails]
+U{Capacity reached?}
+V[Close registrations]
+W[Create seating and rotation plan]
+X[[Generate match cards]]
+Y[Prepare name badges]
+Z[Arrange check-in desk]
+AA([Event Day Begins])
+AB[/Check in participants/]
+AC{Participant verified?}
+AD[Resolve registration issue]
+AE[Provide welcome briefing]
+AF[Start first dating round]
+AG[Manage timed rotations]
+AH{All rounds completed?}
+AI[Facilitate short break]
+AJ[Collect match selections]
+AK[(Match Results Database)]
+AL[[Process mutual matches]]
+AM{Matches found?}
+AN[Send match notifications]
+AO[Send thank you message]
+AP[Gather feedback survey]
+AQ[/Collect feedback responses/]
+AR[(Feedback Database)]
+AS[Analyze event performance]
+AT{Improvements required?}
+AU[Update process documentation]
+AV([Event Closed])
+
+A --> B
+B --> C
+C --> D
+D -- Store --> E
+E --> F
+F -- No --> G
+G --> D
+F -- Yes --> H
+H --> I
+I --> J
+J -- Record --> K
+K --> L
+L -- No --> M
+M --> I
+L -- Yes --> N
+N --> O
+O -- Save data --> P
+P --> Q
+Q -- No --> R
+R --> S
+S --> T
+T --> Q
+Q -- Yes --> U
+U -- No --> R
+U -- Yes --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AD --> AB
+AC -- Yes --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH -- No --> AI
+AI --> AG
+AH -- Yes --> AJ
+AJ -- Store --> AK
+AK --> AL
+AL --> AM
+AM -- Yes --> AN
+AM -- No --> AO
+AN --> AP
+AO --> AP
+AP --> AQ
+AQ -- Save --> AR
+AR --> AS
+AS --> AT
+AT -- Yes --> AU
+AT -- No --> AV
+AU --> AV

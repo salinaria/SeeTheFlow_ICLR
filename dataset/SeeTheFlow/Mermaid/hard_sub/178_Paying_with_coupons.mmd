@@ -1,0 +1,99 @@
+flowchart TD
+
+Start([Customer begins checkout])
+End([Payment completed successfully])
+Abort([Order closed without coupon])
+EmptyEnd([ ])
+
+CouponDB[(Coupon Database)]
+OrderDB[(Order Database)]
+PaymentGateway[(Payment Gateway)]
+AuditLog[(Audit Log Storage)]
+
+Start --> CartReview
+
+subgraph Coupon_Selection_and_Entry
+    CartReview[Review cart and proceed to payment]
+    PromptCoupon[/Prompt user to enter coupon code/]
+    EnterCode[/Customer enters coupon code/]
+    ValidateFormat[Validate coupon format]
+    FormatDecision{Is format valid?}
+    ShowFormatError[Display invalid format message]
+    RetryEntry{Customer retries entry?}
+    NormalizeCode[[Normalize and sanitize code]]
+end
+
+CartReview --> PromptCoupon
+PromptCoupon --> EnterCode
+EnterCode --> ValidateFormat
+ValidateFormat --> FormatDecision
+FormatDecision -- No --> ShowFormatError
+ShowFormatError --> RetryEntry
+RetryEntry -- Yes --> EnterCode
+RetryEntry -- No --> Abort
+FormatDecision -- Yes --> NormalizeCode
+
+subgraph Coupon_Validation
+    CheckExistence[Check coupon existence in system]
+    ExistsDecision{Coupon exists?}
+    FetchCoupon[[Retrieve coupon record]]
+    CheckExpiration[Verify expiration date]
+    ExpiredDecision{Is coupon expired?}
+    CheckUsageLimit[Check global usage limit]
+    UsageLimitDecision{Usage limit exceeded?}
+    CheckUserEligibility[Validate customer eligibility]
+    EligibilityDecision{Customer eligible?}
+    CheckMinAmount[Verify minimum order amount]
+    MinAmountDecision{Minimum met?}
+end
+
+NormalizeCode --> CheckExistence
+CheckExistence --> ExistsDecision
+ExistsDecision -- No --> Abort
+ExistsDecision -- Yes --> FetchCoupon
+FetchCoupon --> CouponDB
+FetchCoupon --> CheckExpiration
+CheckExpiration --> ExpiredDecision
+ExpiredDecision -- Yes --> Abort
+ExpiredDecision -- No --> CheckUsageLimit
+CheckUsageLimit --> UsageLimitDecision
+UsageLimitDecision -- Yes --> Abort
+UsageLimitDecision -- No --> CheckUserEligibility
+CheckUserEligibility --> EligibilityDecision
+EligibilityDecision -- No --> Abort
+EligibilityDecision -- Yes --> CheckMinAmount
+CheckMinAmount --> MinAmountDecision
+MinAmountDecision -- No --> Abort
+
+subgraph Discount_Application_and_Payment
+    CalculateDiscount[Calculate discount value]
+    ApplyDiscount[[Apply discount to order]]
+    UpdateTotals[Recalculate order totals]
+    ShowUpdatedTotal[/Display updated total to customer/]
+    ConfirmPayment{Customer confirms payment?}
+    ProcessPayment[Process payment transaction]
+    PaymentResult{Payment successful?}
+    RecordOrder[[Persist order with coupon]]
+    IncrementUsage[Increment coupon usage counter]
+    SendReceipt[/Send receipt with coupon details/]
+end
+
+MinAmountDecision -- Yes --> CalculateDiscount
+CalculateDiscount --> ApplyDiscount
+ApplyDiscount --> UpdateTotals
+UpdateTotals --> ShowUpdatedTotal
+ShowUpdatedTotal --> ConfirmPayment
+ConfirmPayment -- No --> Abort
+ConfirmPayment -- Yes --> ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentResult
+PaymentResult -- Failure --> Abort
+PaymentResult -- Success --> RecordOrder
+RecordOrder --> OrderDB
+RecordOrder --> IncrementUsage
+IncrementUsage --> CouponDB
+IncrementUsage --> SendReceipt
+SendReceipt --> End
+
+RecordOrder --> AuditLog
+Abort --> EmptyEnd

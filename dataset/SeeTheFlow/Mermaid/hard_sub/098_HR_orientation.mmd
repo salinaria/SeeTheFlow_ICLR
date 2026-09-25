@@ -1,0 +1,94 @@
+flowchart TD
+
+Start([Orientation Triggered])
+End([Orientation Completed])
+Archive[(HR Records Database)]
+ITSystem[(IT Access Repository)]
+PayrollDB[(Payroll System)]
+Exit([ ])
+
+Start --> -- New hire confirmed --> OfferSigned{Has offer letter been signed?}
+OfferSigned -- No --> FollowUpOffer[Send reminder to candidate]
+FollowUpOffer --> OfferSigned
+OfferSigned -- Yes --> CreateProfile[Create employee profile in HRIS]
+CreateProfile --> Archive
+Archive --> NotifyHR[Notify HR team about onboarding start]
+
+subgraph PreBoarding Phase
+    SendWelcomeEmail[/Send welcome email package/]
+    CollectDocuments[/Collect required documents/]
+    DocumentsComplete{All documents received?}
+    VerifyIdentity[Verify identity and eligibility]
+    BackgroundCheck[[Conduct background verification]]
+    BackgroundClear{Background check cleared?}
+    PrepareContract[Prepare employment contract]
+    SignContract[/Obtain signed contract/]
+    ScheduleOrientation[Schedule orientation session]
+    AssignBuddy[Assign onboarding buddy]
+end
+
+NotifyHR --> SendWelcomeEmail
+SendWelcomeEmail --> CollectDocuments
+CollectDocuments --> DocumentsComplete
+DocumentsComplete -- No --> ReminderDocs[Send document reminder]
+ReminderDocs --> CollectDocuments
+DocumentsComplete -- Yes --> VerifyIdentity
+VerifyIdentity --> BackgroundCheck
+BackgroundCheck --> BackgroundClear
+BackgroundClear -- No --> EscalateIssue[Escalate hiring concern]
+EscalateIssue --> Exit
+BackgroundClear -- Yes --> PrepareContract
+PrepareContract --> SignContract
+SignContract --> ScheduleOrientation
+ScheduleOrientation --> AssignBuddy
+
+subgraph First Day Activities
+    WelcomeSession[Conduct welcome presentation]
+    OfficeTour[Provide office or virtual tour]
+    IssueBadge[Issue ID badge]
+    ITSetup[[Provision IT equipment and accounts]]
+    SystemAccess{System access working?}
+    FixAccess[Resolve access issues]
+    PolicyReview[Review company policies]
+    SafetyTraining[[Deliver mandatory safety training]]
+    ComplianceForm[/Collect compliance acknowledgments/]
+end
+
+AssignBuddy --> WelcomeSession
+WelcomeSession --> OfficeTour
+OfficeTour --> IssueBadge
+IssueBadge --> ITSetup
+ITSetup --> ITSystem
+ITSetup --> SystemAccess
+SystemAccess -- No --> FixAccess
+FixAccess --> -- Retry --> SystemAccess
+SystemAccess -- Yes --> PolicyReview
+PolicyReview --> SafetyTraining
+SafetyTraining --> ComplianceForm
+
+subgraph Integration and Follow Up
+    RoleTraining[[Initiate role specific training]]
+    SetObjectives[Define first month objectives]
+    ManagerCheckIn[Manager conducts initial check in]
+    FeedbackSurvey[/Send onboarding feedback survey/]
+    SurveyCompleted{Survey completed?}
+    ReminderSurvey[Send survey reminder]
+    ConfirmPayroll[Confirm payroll enrollment]
+    BenefitsEnrollment[/Process benefits enrollment/]
+    UpdateRecords[Update employee master record]
+end
+
+ComplianceForm --> RoleTraining
+RoleTraining --> SetObjectives
+SetObjectives --> ManagerCheckIn
+ManagerCheckIn --> FeedbackSurvey
+FeedbackSurvey --> SurveyCompleted
+SurveyCompleted -- No --> ReminderSurvey
+ReminderSurvey --> FeedbackSurvey
+SurveyCompleted -- Yes --> ConfirmPayroll
+ConfirmPayroll --> PayrollDB
+ConfirmPayroll --> BenefitsEnrollment
+BenefitsEnrollment --> UpdateRecords
+UpdateRecords --> Archive
+UpdateRecords --> -- All tasks closed --> End
+End --> Exit

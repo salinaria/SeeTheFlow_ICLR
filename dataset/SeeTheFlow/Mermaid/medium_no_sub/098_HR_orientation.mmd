@@ -1,0 +1,72 @@
+flowchart TD
+Start([Start HR Orientation])
+ReceiveOffer[Receive signed job offer from candidate]
+OfferAccepted{Offer accepted?}
+CreateRecord[Create employee profile in HR system]
+CandidateDB[(Candidate Database)]
+SendWelcomeEmail[Send welcome email with orientation details]
+ScheduleOrientation[Schedule orientation session]
+OrientationCalendarDB[(Orientation Calendar)]
+PrepareDocuments[Prepare employment documents and forms]
+DocsComplete{All documents complete?}
+RequestMissingDocs[Request missing documents from employee]
+VerifyIdentity[Verify identity and eligibility to work]
+BackgroundCheck[Initiate background screening]
+BackgroundClear{Background check cleared?}
+ITSetup[Initiate IT setup process]
+CreateAccounts[Provision system and email accounts]
+AccountsDB[(Accounts Repository)]
+PrepareWorkspace[Prepare workstation and equipment]
+AssignBuddy[Assign onboarding buddy]
+ConductOrientationSession[Conduct HR orientation session]
+PresentPolicies[Present company policies and culture]
+PolicyAck{Policies acknowledged?}
+CollectAcknowledgment[/Collect signed policy acknowledgment/]
+EnrollBenefits[Enroll employee in benefits programs]
+BenefitsDB[(Benefits Administration System)]
+ProvideTrainingPlan[Provide role-specific training plan]
+TrainingModule[[Deliver mandatory training modules]]
+TrainingComplete{Training completed?}
+CollectFeedback[Collect new hire feedback]
+FeedbackForm[/New hire feedback form/]
+HRReview[HR reviews onboarding progress and issues]
+End([Orientation process completed])
+EmptyEnd([ ])
+
+Start --> ReceiveOffer
+ReceiveOffer --> OfferAccepted
+OfferAccepted -- Yes --> CreateRecord
+OfferAccepted -- No --> End
+CreateRecord -- Record saved --> CandidateDB
+CreateRecord --> SendWelcomeEmail
+SendWelcomeEmail -- Invitation sent --> ScheduleOrientation
+ScheduleOrientation -- Session booked --> OrientationCalendarDB
+ScheduleOrientation --> PrepareDocuments
+PrepareDocuments --> DocsComplete
+DocsComplete -- Complete --> VerifyIdentity
+DocsComplete -- Missing --> RequestMissingDocs
+RequestMissingDocs -- Submitted --> VerifyIdentity
+VerifyIdentity -- Verified --> BackgroundCheck
+BackgroundCheck --> BackgroundClear
+BackgroundClear -- Cleared --> ITSetup
+BackgroundClear -- Issue --> HRReview
+ITSetup -- Initiated --> CreateAccounts
+CreateAccounts --> AccountsDB
+ITSetup --> PrepareWorkspace
+PrepareWorkspace --> AssignBuddy
+AssignBuddy -- Buddy assigned --> ConductOrientationSession
+ConductOrientationSession --> PresentPolicies
+PresentPolicies --> PolicyAck
+PolicyAck -- Agreed --> CollectAcknowledgment
+PolicyAck -- Questions --> HRReview
+CollectAcknowledgment --> EnrollBenefits
+EnrollBenefits -- Enrollment completed --> BenefitsDB
+EnrollBenefits --> ProvideTrainingPlan
+ProvideTrainingPlan --> TrainingModule
+TrainingModule --> TrainingComplete
+TrainingComplete -- Yes --> CollectFeedback
+TrainingComplete -- No --> ProvideTrainingPlan
+CollectFeedback -- Feedback requested --> FeedbackForm
+FeedbackForm --> HRReview
+HRReview --> End
+End --> EmptyEnd

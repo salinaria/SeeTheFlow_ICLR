@@ -1,0 +1,65 @@
+flowchart TD
+
+Start([School Reunion Initiative Begins])
+Vision[Define the purpose and expected outcomes]
+BudgetDB[(Budget and Alumni Database)]
+End([Reunion Successfully Concluded])
+Archive[(Event Archive Repository)]
+Transition([ ])
+
+Start --> Vision
+Vision -- Approved by committee --> BudgetDB
+BudgetDB --> Transition
+
+subgraph Planning Phase
+    P1[Form organizing committee and assign roles]
+    P2{Is budget sufficient?}
+    P3[Adjust sponsorship and fundraising strategy]
+    P4[/Collect alumni contact information/]
+    P5[[Secure venue and catering services]]
+    P6[Confirm date and time]
+end
+
+Transition --> P1
+P1 --> P2
+P2 -- No --> P3
+P3 --> P2
+P2 -- Yes --> P4
+P4 --> P5
+P5 --> P6
+
+subgraph Promotion and Registration
+    M1[Design invitation and branding materials]
+    M2[/Send invitations via email and social media/]
+    M3{Are RSVPs meeting expectations?}
+    M4[Launch reminder campaign]
+    M5[(RSVP Tracking Database)]
+    M6[[Provide online registration form]]
+end
+
+P6 --> M1
+M1 --> M2
+M2 --> M6
+M6 -- Registration submitted --> M5
+M5 --> M3
+M3 -- No --> M4
+M4 --> M2
+M3 -- Yes --> E1
+
+subgraph Event Execution
+    E1[Prepare venue setup and technical equipment]
+    E2[Welcome guests and manage check-in desk]
+    E3[/Capture photos and videos during event/]
+    E4{Any issues during event?}
+    E5[Resolve logistics or technical problems]
+    E6[Host speeches, awards, and networking]
+end
+
+E1 --> E2
+E2 --> E3
+E3 --> E4
+E4 -- Yes --> E5
+E5 --> E6
+E4 -- No --> E6
+E6 --> Archive
+Archive -- Documentation stored --> End

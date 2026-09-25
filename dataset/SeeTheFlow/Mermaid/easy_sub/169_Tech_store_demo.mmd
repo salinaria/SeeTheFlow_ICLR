@@ -1,0 +1,62 @@
+flowchart TD
+
+Start([Customer enters store])
+End([Demo completed])
+Exit([ ])
+CRM[(Customer Database)]
+InventoryDB[(Inventory System)]
+
+Start --> WelcomeDesk
+
+subgraph Customer_Engagement_Phase
+WelcomeDesk[Welcome customer and identify interest]
+CustomerProfile[/Capture customer preferences/]
+CheckExisting{Existing customer?}
+RetrieveData[[Fetch customer history]]
+CreateProfile[Create new customer profile]
+WelcomeDesk --> CustomerProfile
+CustomerProfile --> CheckExisting
+CheckExisting -- Yes --> RetrieveData
+CheckExisting -- No --> CreateProfile
+RetrieveData --> NeedsAnalysis
+CreateProfile --> NeedsAnalysis
+NeedsAnalysis[Understand product needs and budget]
+end
+
+subgraph Product_Demonstration_Phase
+SelectProduct[Select suitable product model]
+CheckStock{Product in stock?}
+StockCheck[[Verify inventory availability]]
+OfferAlternative[Suggest alternative model]
+DemoSetup[Prepare product demo station]
+LiveDemo[Show features and benefits in action]
+CustomerQuestions[/Answer technical questions/]
+SelectProduct --> CheckStock
+CheckStock -- Verify --> StockCheck
+StockCheck -- Available --> DemoSetup
+StockCheck -- Unavailable --> OfferAlternative
+OfferAlternative --> SelectProduct
+DemoSetup --> LiveDemo
+LiveDemo --> CustomerQuestions
+end
+
+subgraph Closing_and_Followup
+InterestDecision{Customer interested?}
+CreateQuote[[Generate pricing proposal]]
+ProcessOrder[Initiate purchase process]
+ScheduleFollowUp[Arrange follow-up communication]
+Feedback[/Collect customer feedback/]
+InterestDecision -- Yes --> CreateQuote
+CreateQuote --> ProcessOrder
+InterestDecision -- No --> ScheduleFollowUp
+ProcessOrder --> Feedback
+ScheduleFollowUp --> Feedback
+end
+
+NeedsAnalysis --> SelectProduct
+CustomerQuestions --> InterestDecision
+ProcessOrder -- Update --> CRM
+CreateProfile -- Save --> CRM
+StockCheck -- Update --> InventoryDB
+Feedback --> End
+End --> Exit

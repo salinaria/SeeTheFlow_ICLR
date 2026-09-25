@@ -1,0 +1,115 @@
+flowchart TD
+
+A([User opens gaming platform])
+B([ ])
+C[Load chat interface]
+D{User authenticated?}
+E[/Enter login credentials/]
+F[Validate credentials]
+G{Credentials valid?}
+H[Display login error message]
+I[(User Accounts Database)]
+J[Create secure session]
+K[Initialize chat services]
+L[[Load friend list module]]
+M[[Load global chat module]]
+N[Display available chat rooms]
+O{Join existing room?}
+P[/Select chat room/]
+Q[Create new chat room]
+R[/Enter room details/]
+S[(Chat Rooms Database)]
+T[Connect to chat server]
+U{Connection successful?}
+V[Show connection error]
+W[Load message history]
+X[(Message History Database)]
+Y[Render chat window]
+Z[/User types message/]
+AA{Message contains prohibited content?}
+AB[Filter message content]
+AC[Block message and notify user]
+AD[Encrypt message payload]
+AE[Send message to server]
+AF{Server acknowledgment received?}
+AG[Retry sending message]
+AH[Broadcast message to participants]
+AI[Receive incoming messages]
+AJ[Display incoming message]
+AK{User sends media file?}
+AL[/Upload media file/]
+AM[Scan file for malware]
+AN{File safe?}
+AO[Reject file upload]
+AP[Store media file]
+AQ[(Media Storage Database)]
+AR[Notify participants of new media]
+AS{User reports abuse?}
+AT[/Submit abuse report/]
+AU[Log abuse report]
+AV[(Moderation Database)]
+AW[[Moderation review process]]
+AX{Moderator action required?}
+AY[Apply user sanctions]
+AZ([User exits chat])
+BA[Terminate session])
+BB([End session])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> G
+G -- No --> H
+G -- Yes --> J
+F --> I
+J --> K
+K --> L
+K --> M
+L --> N
+M --> N
+N --> O
+O -- Yes --> P
+O -- No --> Q
+Q --> R
+R --> S
+P --> T
+S --> T
+T --> U
+U -- No --> V
+U -- Yes --> W
+W --> X
+W --> Y
+Y --> Z
+Z --> AA
+AA -- Yes --> AB
+AB --> AC
+AA -- No --> AD
+AD --> AE
+AE --> AF
+AF -- No --> AG
+AF -- Yes --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AS
+AL --> AM
+AM --> AN
+AN -- No --> AO
+AN -- Yes --> AP
+AP --> AQ
+AP --> AR
+AR --> AS
+AS -- Yes --> AT
+AS -- No --> AZ
+AT --> AU
+AU --> AV
+AV --> AW
+AW --> AX
+AX -- Yes --> AY
+AX -- No --> AZ
+AY --> AZ
+AZ --> BA
+BA --> BB

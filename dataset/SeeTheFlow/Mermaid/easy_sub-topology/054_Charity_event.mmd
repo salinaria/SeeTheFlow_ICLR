@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+
+DonorDB[(DonorDB)]
+FinanceDB[(FinanceDB)]
+
+Start --> Transition1
+Transition1 --> Vision
+
+Vision[Vision]
+
+subgraph Planning Phase
+    BudgetPlan[BudgetPlan]
+    SelectDate[SelectDate]
+    FormTeam[FormTeam]
+    RiskPlan[[RiskPlan]]
+    ApproveBudget{ApproveBudget}
+end
+
+subgraph Fundraising and Marketing
+    SponsorOutreach[SponsorOutreach]
+    SponsorDecision{SponsorDecision}
+    MarketingLaunch[MarketingLaunch]
+    TicketSales[/TicketSales/]
+    TrackDonations[/TrackDonations/]
+end
+
+subgraph Event Execution
+    SetupVenue[SetupVenue]
+    VolunteerBrief[VolunteerBrief]
+    RunProgram[RunProgram]
+    CollectFunds[/CollectFunds/]
+    IssueResolution{IssueResolution}
+end
+
+Vision --> BudgetPlan
+BudgetPlan --> ApproveBudget
+ApproveBudget -- Yes --> SelectDate
+ApproveBudget -- No --> BudgetPlan
+SelectDate --> FormTeam
+FormTeam --> RiskPlan
+RiskPlan --> SponsorOutreach
+
+SponsorOutreach --> SponsorDecision
+SponsorDecision -- Yes --> MarketingLaunch
+SponsorDecision -- No --> SponsorOutreach
+MarketingLaunch --> TicketSales
+TicketSales --> TrackDonations
+TrackDonations --> DonorDB
+TrackDonations --> SetupVenue
+
+SetupVenue --> VolunteerBrief
+VolunteerBrief --> RunProgram
+RunProgram --> IssueResolution
+IssueResolution -- No --> CollectFunds
+IssueResolution -- Yes --> RiskPlan
+CollectFunds --> FinanceDB
+
+FinanceDB --> Report[Report]
+DonorDB --> Report
+Report --> End

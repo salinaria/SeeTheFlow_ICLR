@@ -1,0 +1,72 @@
+{
+  "index": 198,
+  "context": "Using a 3D printer",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start 3D Printing Process])\n    B[Prepare the 3D model in CAD software]\n    C[/Import or create STL file/]\n    D{Is the model manifold and error free?}\n    E[[Repair mesh in slicer or CAD tool]]\n    F[Slice model into layers]\n    G[/Select printer profile and material/]\n    H{Are print settings optimized?}\n    I[Adjust temperature, speed, and infill]\n    J[(Material and profile database)]\n    K[Preheat printer and build plate]\n    L{Is the build plate leveled?}\n    M[Level the build plate]\n    N[Load filament into extruder]\n    O([ ])\n    P[Start the print job]\n    Q{Is print adhering properly?}\n    R[Monitor print progress]\n    S[[Pause or adjust during print]]\n    T{Did the print complete successfully?}\n    U[Remove printed object]\n    V[Post process the part]\n    W([End Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    D -- Yes --> F\n    F --> G\n    G --> H\n    H -- No --> I\n    I --> H\n    H -- Yes --> J\n    J --> K\n    K --> L\n    L -- No --> M\n    M --> L\n    L -- Yes --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q -- No --> S\n    S --> R\n    Q -- Yes --> R\n    R --> T\n    T -- No --> S\n    T -- Yes --> U\n    U --> V\n    V --> W",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start 3D Printing Process])\nEnd([Print Completed Successfully])\nAbort([ ])\nDesignDB[(Model Repository)]\n\nStart -->|User initiates job| ImportFile\nImportFile --> ValidateModel\nValidateModel -->|Valid file| SliceModel\nValidateModel -->|Corrupted file| Abort\n\nsubgraph Design Preparation\nImportFile[/Import 3D model file/]\nValidateModel[Verify geometry and file integrity]\nRepairModel[[Run mesh repair routine]]\nSliceModel[Slice model into layers]\nExportGcode[/Generate G-code output/]\nend\n\nSliceModel -->|Geometry issues detected| RepairModel\nRepairModel --> ValidateModel\nSliceModel -->|Slicing complete| ExportGcode\nExportGcode --> DesignDB\n\nsubgraph Printer Setup\nPowerOn[Power on the 3D printer]\nLoadFilament[Load filament spool]\nLevelBed[[Execute auto bed leveling]]\nPreheat[Preheat nozzle and build plate]\nCheckSettings{Are temperature and material settings correct?}\nend\n\nDesignDB -->|Retrieve G-code| PowerOn\nPowerOn --> LoadFilament\nLoadFilament --> LevelBed\nLevelBed --> Preheat\nPreheat --> CheckSettings\nCheckSettings -->|No| AdjustSettings\nCheckSettings -->|Yes| StartPrint\n\nAdjustSettings[Adjust printer configuration]\nAdjustSettings --> Preheat\n\nsubgraph Printing and Monitoring\nStartPrint[Start print job]\nExtrude[Extrude filament layer by layer]\nMonitor[/Monitor progress and print quality/]\nIssueDetected{Is a printing issue detected?}\nPausePrint[Pause and troubleshoot issue]\nResumePrint[Resume printing process]\nend\n\nStartPrint --> Extrude\nExtrude --> Monitor\nMonitor --> IssueDetected\nIssueDetected -->|Yes| PausePrint\nIssueDetected -->|No| ContinuePrint\nPausePrint -->|Issue resolved| ResumePrint\nResumePrint --> Extrude\n\nContinuePrint[Continue printing]\nContinuePrint -->|Until finished| CompletePrint\nExtrude -->|All layers printed| CompletePrint\n\nCompletePrint[Finalize print and cool down]\nCompletePrint -->|Cooling finished| RemoveObject\nRemoveObject[Carefully remove printed object]\nRemoveObject --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 27,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start 3D Printing Process])\n    B[Define object requirements and intended use]\n    C[/Import or create 3D model file/]\n    D{Is the model watertight and manifold?}\n    E[Repair geometry errors in modeling software]\n    F[[Run mesh validation tool]]\n    G[(Model File Repository)]\n    H[Select appropriate filament type]\n    I[Material Selection]\n    J{Is the filament compatible with printer?}\n    K[Load filament spool onto holder]\n    L[Preheat nozzle and print bed]\n    M[/Configure slicer settings/]\n    N[[Slice model into G-code]]\n    O[(G-code Storage)]\n    P{Are slicing settings optimized?}\n    Q[Adjust layer height, infill, and supports]\n    R[Transfer G-code to printer]\n    S([ ])\n    T[Level the print bed carefully]\n    U{Is bed leveling accurate?}\n    V[Calibrate Z-offset]\n    W[Start print job]\n    X{Is extrusion consistent?}\n    Y[Clean nozzle and check feeder]\n    Z[Monitor print progress and quality]\n    AA{Did print complete successfully?}\n    AB[Remove printed object from bed]\n    AC[Post-process: remove supports and sand surface]\n    AD([End Process])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- No --> E\n    E --> F\n    F -- Valid --> G\n    D -- Yes --> G\n    G --> H\n    H --> I\n    I --> J\n    J -- No --> H\n    J -- Yes --> K\n    K --> L\n    L --> M\n    M --> N\n    N --> O\n    O --> P\n    P -- No --> Q\n    Q --> M\n    P -- Yes --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- No --> V\n    V --> T\n    U -- Yes --> W\n    W --> X\n    X -- No --> Y\n    Y --> W\n    X -- Yes --> Z\n    Z --> AA\n    AA -- No --> Y\n    AA -- Yes --> AB\n    AB --> AC\n    AC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 35,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start 3D Printing Process])\nEnd([Print Completed Successfully])\nAbort([Print Job Terminated])\nBlank([ ])\n\nDesignDB[(Model Repository)]\nMaterialDB[(Material Profiles Database)]\n\nStart --> LoadModel\nStart --> DesignDB\nDesignDB --> LoadModel\n\nLoadModel[/Import 3D model file/]\nCheckFile{Is file format supported?}\nConvertFile[[Convert to compatible format]]\nSliceModel[Slice Model]\nReviewSettings[Review slicing parameters]\nExportGcode[/Generate G-code/]\nSaveGcode[(G-code Storage)]\n\nsubgraph Design_and_Preparation [Design and File Preparation]\n    LoadModel\n    CheckFile\n    ConvertFile\n    SliceModel\n    ReviewSettings\n    ExportGcode\nend\n\nLoadModel --> CheckFile\nCheckFile -- No --> ConvertFile\nConvertFile --> SliceModel\nCheckFile -- Yes --> SliceModel\nSliceModel --> ReviewSettings\nReviewSettings -- Approved --> ExportGcode\nExportGcode --> SaveGcode\n\nsubgraph Printer_Setup [Printer Setup and Calibration]\n    PowerOn[Power on printer]\n    SelfTest[Run self-diagnostic]\n    TestOK{Diagnostic passed?}\n    LoadFilament[Load filament spool]\n    SelectMaterial[/Select material profile/]\n    BedLevel[Level print bed]\n    Preheat[Preheat nozzle and bed]\nend\n\nSaveGcode --> PowerOn\nPowerOn --> SelfTest\nSelfTest --> TestOK\nTestOK -- No --> Abort\nTestOK -- Yes --> LoadFilament\nLoadFilament --> SelectMaterial\nSelectMaterial --> MaterialDB\nMaterialDB --> BedLevel\nBedLevel --> Preheat\n\nsubgraph Printing_Process [Printing and Monitoring]\n    StartPrint[[Start print job]]\n    Extrude[Extrude filament]\n    LayerBuild[Build layers sequentially]\n    MonitorPrint[Monitor print quality]\n    IssueDetected{Any print issue detected?}\n    PausePrint[[Pause and adjust settings]]\n    ResumePrint[[Resume print job]]\nend\n\nPreheat --> StartPrint\nStartPrint --> Extrude\nExtrude --> LayerBuild\nLayerBuild --> MonitorPrint\nMonitorPrint --> IssueDetected\nIssueDetected -- Yes --> PausePrint\nPausePrint --> ResumePrint\nResumePrint --> LayerBuild\nIssueDetected -- No --> Cooling\n\nCooling[Cool down components]\nRemovePart[Remove printed object]\nPostProcess[Post-processing and cleanup]\nQualityCheck{Does part meet specifications?}\nStorePart[/Store or deliver part/]\nRecycleMaterial[Recycle waste material]\n\nLayerBuild -- Final layer --> Cooling\nCooling --> RemovePart\nRemovePart --> PostProcess\nPostProcess --> QualityCheck\nQualityCheck -- Yes --> StorePart\nQualityCheck -- No --> RecycleMaterial\nRecycleMaterial --> Abort\nStorePart --> End\nEnd --> Blank",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 37,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA1([Start 3D Printing Workflow])\nA2([ ])\nB1[Define the object requirements and constraints]\nB2[/Collect design specifications/]\nB3{Is a 3D model already available?}\nB4[Create 3D model in CAD software]\nB5[[Import Existing STL File]]\nB6{Does the model meet design standards?}\nB7[Refine geometry and fix dimensions]\nB8[Validate wall thickness and tolerances]\nB9[[Run Mesh Repair Utility]]\nB10{Are there mesh errors?}\nB11[Repair non manifold edges]\nB12[Export final STL file]\nB13{Select appropriate material?}\nB14[PLA]\nB15[ABS or PETG]\nB16{Is the printer compatible with material?}\nB17[Adjust printer hardware components]\nB18[Load filament spool]\nB19{Is filament loaded correctly?}\nB20[Preheat printer nozzle and bed]\nB21[/Set temperature parameters/]\nB22{Are temperatures stable?}\nB23[Level the print bed manually]\nB24[[Run Auto Bed Leveling]]\nB25{Is bed leveling accurate?}\nB26[Clean build surface]\nB27[Apply adhesion aid if required]\nB28{Is the STL file sliced?}\nB29[[Slice Model in Slicer Software]]\nB30[/Generate G-code file/]\nB31[(Printer Configuration Database)]\nB32[Transfer G-code to printer]\nB33{Is file transfer successful?}\nB34[Start print job]\nB35[Monitor initial layers carefully]\nA3([End Print Process])\n\nA1 --> A2\nA2 --> B1\nB1 -- Specifications gathered --> B2\nB2 --> B3\nB3 -- No --> B4\nB3 -- Yes --> B5\nB4 --> B6\nB5 --> B6\nB6 -- No --> B7\nB6 -- Yes --> B8\nB7 --> B8\nB8 --> B9\nB9 --> B10\nB10 -- Yes --> B11\nB10 -- No --> B12\nB11 --> B12\nB12 --> B13\nB13 -- PLA --> B14\nB13 -- ABS or PETG --> B15\nB14 --> B16\nB15 --> B16\nB16 -- No --> B17\nB16 -- Yes --> B18\nB17 --> B18\nB18 --> B19\nB19 -- No --> B18\nB19 -- Yes --> B20\nB20 --> B21\nB21 --> B22\nB22 -- No --> B20\nB22 -- Yes --> B23\nB23 --> B24\nB24 --> B25\nB25 -- No --> B23\nB25 -- Yes --> B26\nB26 --> B27\nB27 --> B28\nB28 -- No --> B29\nB28 -- Yes --> B32\nB29 --> B30\nB30 --> B31\nB31 --> B32\nB32 --> B33\nB33 -- No --> B32\nB33 -- Yes --> B34\nB34 --> B35\nB35 -- Print completed successfully --> A3",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 47,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start 3D Printing Process])\nEnd([End Process])\nAbort([Print Job Terminated])\nIdle([ ])\n\nModelDB[(Model Repository)]\nMaterialDB[(Material Profiles Database)]\nLogDB[(Print Log Database)]\n\nStart --> A1\nIdle --> A1\n\nsubgraph Design_and_Preparation [Design and File Preparation]\nA1[Define print objective and requirements]\nA2[/Import or create 3D model/]\nA3{Is model watertight?}\nA4[Repair mesh errors]\nA5[Scale and orient model]\nA6{Correct orientation selected?}\nA7[Optimize part orientation]\nA8[/Export STL or 3MF file/]\nA9[[Run automated mesh analysis]]\nA10[Confirm final geometry]\nend\n\nsubgraph Slicing_and_Setup [Slicing and Printer Setup]\nB1[/Load model into slicer software/]\nB2[Select printer profile]\nB3[/Choose material type/]\nB4{Material available?}\nB5[Load filament or resin]\nB6[Configure layer height]\nB7[Set infill density]\nB8[Generate support structures]\nB9{Supports required?}\nB10[Preview toolpath simulation]\nB11[[Generate G-code file]]\nB12[/Transfer file to printer/]\nend\n\nsubgraph Printing_Process [Printing and Monitoring]\nC1[Power on 3D printer]\nC2[Preheat nozzle and bed]\nC3{Target temperature reached?}\nC4[Calibrate build plate]\nC5{Bed leveled correctly?}\nC6[Start print job]\nC7[/Extrude first layer/]\nC8{First layer adhesion good?}\nC9[Adjust bed leveling]\nC10[Continue layer-by-layer deposition]\nC11{Printing error detected?}\nC12[Pause and inspect issue]\nC13[[Resume print routine]]\nC14[Complete final layer]\nC15[Cool down printer]\nend\n\nsubgraph Post_Processing [Post-Processing and Documentation]\nD1[Remove printed part]\nD2[Detach support material]\nD3[Perform surface finishing]\nD4{Surface quality acceptable?}\nD5[Sand or refine surface]\nD6[Apply primer or paint if required]\nD7[/Inspect dimensional accuracy/]\nD8{Meets specifications?}\nD9[Approve finished part]\nD10[Document print results]\nend\n\nA1 --> A2\nA2 --> ModelDB\nModelDB --> A3\nA3 -- No --> A4\nA4 --> A9\nA9 --> A3\nA3 -- Yes --> A5\nA5 --> A6\nA6 -- No --> A7\nA7 --> A6\nA6 -- Yes --> A8\nA8 --> A10\nA10 --> B1\n\nB1 --> B2\nB2 --> B3\nB3 --> MaterialDB\nMaterialDB --> B4\nB4 -- No --> Abort\nB4 -- Yes --> B5\nB5 --> B6\nB6 --> B7\nB7 --> B9\nB9 -- Yes --> B8\nB9 -- No --> B10\nB8 --> B10\nB10 --> B11\nB11 --> B12\nB12 --> C1\n\nC1 --> C2\nC2 --> C3\nC3 -- No --> C2\nC3 -- Yes --> C4\nC4 --> C5\nC5 -- No --> C4\nC5 -- Yes --> C6\nC6 --> C7\nC7 --> C8\nC8 -- No --> C9\nC9 --> C7\nC8 -- Yes --> C10\nC10 --> C11\nC11 -- Yes --> C12\nC12 --> C13\nC13 --> C10\nC11 -- No --> C14\nC14 --> C15\n\nC15 --> D1\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 -- No --> D5\nD5 --> D4\nD4 -- Yes --> D6\nD6 --> D7\nD7 --> D8\nD8 -- No --> Abort\nD8 -- Yes --> D9\nD9 --> D10\nD10 --> LogDB\nLogDB --> End\nAbort --> LogDB",
+      "validation": {
+        "ok": true,
+        "nodes": 54,
+        "edges": 63,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

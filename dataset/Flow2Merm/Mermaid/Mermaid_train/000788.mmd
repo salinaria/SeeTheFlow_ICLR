@@ -1,0 +1,26 @@
+flowchart TD
+    A(["Start Account Sharing"]) --> B["Identify willing account owner"]
+    B --> C{"Owner willing to share?"}
+    C -->|"Yes"| D["Understand owner's responsibility"]
+    C -->|"No"| Z1(["End - Cannot Share"])
+    D --> E{"Available profile slot?"}
+    E -->|"Yes"| F["Acknowledge 2 simultaneous streams"]
+    E -->|"No"| Z2(["End - Cannot Share"])
+    F --> G{"Same household?"}
+    G -->|"Yes"| H[/"Shared account access"/]
+    G -->|"No"| I{"Prohibited by local laws?"}
+    I -->|"Yes"| Z3(["End - Cannot Share"])
+    I -->|"No"| H
+    H --> Z4(["End Account Sharing"])
+
+    A2(["Start Netflix Tagger Job"]) --> J["Desire to be a Netflix tagger"]
+    J --> K["Check jobs.netflix.com"]
+    J --> L["Follow @NetflixJobs on Twitter"]
+    K --> M{"Tagger job opening?"}
+    M -->|"Yes"| N["Apply for tagger position"]
+    M -->|"No"| M
+    N --> O{"Hired as a tagger?"}
+    O -->|"Yes"| P["Begin work as tagger"]
+    O -->|"No"| M
+    P --> Q[/"Employment as Netflix tagger"/]
+    Q --> Z5(["End Job Process"])

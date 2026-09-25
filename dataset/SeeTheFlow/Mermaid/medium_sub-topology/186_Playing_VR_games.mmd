@@ -1,0 +1,107 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Exit([Exit])
+
+CloudDB[(CloudDB)]
+StoreDB[(StoreDB)]
+
+Start --> CheckSpace
+CheckSpace{CheckSpace}
+CheckSpace -- No --> ClearArea[ClearArea]
+ClearArea --> CheckSpace
+CheckSpace -- Yes --> PowerOn
+
+PowerOn[PowerOn]
+PowerOn --> CheckBattery{CheckBattery}
+CheckBattery -- No --> ChargeHeadset[ChargeHeadset]
+ChargeHeadset --> PowerOn
+CheckBattery -- Yes --> ConnectSystem
+
+ConnectSystem[ConnectSystem]
+ConnectSystem --> LoadProfile[/LoadProfile/]
+LoadProfile --> CloudDB
+CloudDB --> SyncData[SyncData]
+SyncData --> MainMenu
+
+subgraph Setup and Configuration
+CalibrateRoom[[CalibrateRoom]]
+AdjustStraps[AdjustStraps]
+PairControllers[PairControllers]
+AudioSetup[AudioSetup]
+GraphicsSettings[GraphicsSettings]
+BoundarySet[/BoundarySet/]
+TrackingCheck{TrackingCheck}
+Recalibrate[Recalibrate]
+
+MainMenu[MainMenu]
+MainMenu --> CalibrateRoom
+CalibrateRoom --> BoundarySet
+BoundarySet --> TrackingCheck
+TrackingCheck -- No --> Recalibrate
+Recalibrate --> CalibrateRoom
+TrackingCheck -- Yes --> AdjustStraps
+AdjustStraps --> PairControllers
+PairControllers --> AudioSetup
+AudioSetup --> GraphicsSettings
+end
+
+GraphicsSettings --> SelectGame
+
+subgraph Game Selection and Launch
+BrowseStore[BrowseStore]
+GameLibrary[/GameLibrary/]
+SelectGame[SelectGame]
+PurchaseCheck{PurchaseCheck}
+PurchaseGame[PurchaseGame]
+DownloadGame[[DownloadGame]]
+LaunchGame[LaunchGame]
+StoreDB[(StoreDB)]
+
+SelectGame --> PurchaseCheck
+PurchaseCheck -- No --> BrowseStore
+BrowseStore --> StoreDB
+StoreDB --> PurchaseGame
+PurchaseGame -- Success --> DownloadGame
+DownloadGame --> LaunchGame
+PurchaseCheck -- Yes --> GameLibrary
+GameLibrary --> LaunchGame
+end
+
+LaunchGame --> GameplayStart
+
+subgraph Active Gameplay
+GameplayStart([GameplayStart])
+TutorialCheck{TutorialCheck}
+RunTutorial[[RunTutorial]]
+PlaySession[PlaySession]
+PlayerInput[/PlayerInput/]
+GameEngine[[GameEngine]]
+RenderWorld[RenderWorld]
+MultiplayerCheck{MultiplayerCheck}
+ConnectServer[/ConnectServer/]
+NetworkDB[(NetworkDB)]
+SaveProgress[SaveProgress]
+PauseMenu[PauseMenu]
+ExitDecision{ExitDecision}
+
+GameplayStart --> TutorialCheck
+TutorialCheck -- Yes --> RunTutorial
+RunTutorial --> PlaySession
+TutorialCheck -- No --> PlaySession
+PlaySession --> PlayerInput
+PlayerInput --> GameEngine
+GameEngine --> RenderWorld
+RenderWorld --> MultiplayerCheck
+MultiplayerCheck -- Yes --> ConnectServer
+ConnectServer --> NetworkDB
+NetworkDB --> SaveProgress
+MultiplayerCheck -- No --> SaveProgress
+SaveProgress --> PauseMenu
+PauseMenu --> ExitDecision
+end
+
+ExitDecision -- No --> PlaySession
+ExitDecision -- Yes --> End
+End --> Exit

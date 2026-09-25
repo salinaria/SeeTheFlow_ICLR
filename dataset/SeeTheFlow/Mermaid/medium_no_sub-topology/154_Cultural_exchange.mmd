@@ -1,0 +1,65 @@
+flowchart TD
+Start([Start])
+StakeholderMeeting[StakeholderMeeting]
+NeedsAssessment[NeedsAssessment]
+SharedValuesAligned{SharedValuesAligned}
+CulturalResearch[CulturalResearch]
+CommunitySurvey[/CommunitySurvey/]
+PartnerDatabase[(PartnerDatabase)]
+ProgramDesign[ProgramDesign]
+FundingSecured{FundingSecured}
+FundingProposal[/FundingProposal/]
+SponsorsDB[(SponsorsDB)]
+CurriculumDev[[CurriculumDev]] 
+LogisticsPlan[LogisticsPlan]
+VenueBooking[/VenueBooking/]
+RiskAssessment[RiskAssessment]
+RisksAcceptable{RisksAcceptable}
+MitigationPlan[MitigationPlan]
+MarketingCampaign[MarketingCampaign]
+MediaOutreach[/MediaOutreach/]
+RegistrationPortal[/RegistrationPortal/]
+ParticipantDB[(ParticipantDB)]
+OrientationSession[OrientationSession]
+ExchangeActivities[ExchangeActivities]
+FeedbackCollection[/FeedbackCollection/]
+ImpactAnalysis[[ImpactAnalysis]] 
+ReportArchive[(ReportArchive)]
+PartnershipSustained{PartnershipSustained}
+LongTermCollab[LongTermCollab]
+End([End])
+Empty([Empty])
+
+Start --> StakeholderMeeting
+StakeholderMeeting -- Vision defined --> NeedsAssessment
+NeedsAssessment --> SharedValuesAligned
+SharedValuesAligned -- Yes --> CulturalResearch
+SharedValuesAligned -- No --> StakeholderMeeting
+CulturalResearch --> CommunitySurvey
+CommunitySurvey -- Insights recorded --> PartnerDatabase
+PartnerDatabase --> ProgramDesign
+ProgramDesign --> FundingSecured
+FundingSecured -- No --> FundingProposal
+FundingProposal -- Submitted --> SponsorsDB
+SponsorsDB -- Funding confirmed --> FundingSecured
+FundingSecured -- Yes --> CurriculumDev
+CurriculumDev --> LogisticsPlan
+LogisticsPlan -- Resources identified --> VenueBooking
+VenueBooking --> RiskAssessment
+RiskAssessment --> RisksAcceptable
+RisksAcceptable -- No --> MitigationPlan
+MitigationPlan -- Controls applied --> RiskAssessment
+RisksAcceptable -- Yes --> MarketingCampaign
+MarketingCampaign --> MediaOutreach
+MediaOutreach -- Campaign launched --> RegistrationPortal
+RegistrationPortal --> ParticipantDB
+ParticipantDB -- Enrollment verified --> OrientationSession
+OrientationSession --> ExchangeActivities
+ExchangeActivities -- Experiences documented --> FeedbackCollection
+FeedbackCollection --> ImpactAnalysis
+ImpactAnalysis -- Findings generated --> ReportArchive
+ReportArchive --> PartnershipSustained
+PartnershipSustained -- Yes --> LongTermCollab
+PartnershipSustained -- No --> End
+LongTermCollab -- Agreements signed --> End
+End --> Empty

@@ -1,0 +1,90 @@
+flowchart TD
+    Start([Consultation Request Received])
+    ReferralReceived[/Referral or self-booking details/]
+    AppointmentScheduled[Schedule appointment in calendar]
+    ClientDB[(Client Records Database)]
+    InsuranceCheck[Verify insurance coverage]
+    CoverageDecision{Coverage confirmed?}
+    PreVisitQuestionnaire[/Send pre-visit nutrition questionnaire/]
+    QuestionnaireDB[(Questionnaire Responses DB)]
+    ReminderSent[Send appointment reminder]
+    NoShowDecision{Client attends session?}
+    EmptyEnd([ ])
+    
+    subgraph Initial_Assessment["Initial Assessment Phase"]
+        CheckIn[Client check-in at reception]
+        ConsentForm[/Obtain signed consent forms/]
+        CollectVitals[Measure weight, height, vitals]
+        MedicalHistory[Review medical history in detail]
+        DietaryRecall[Conduct 24-hour dietary recall]
+        LifestyleAssessment[Assess lifestyle and activity patterns]
+        GoalsDiscussion[Discuss health goals and expectations]
+        RiskFlagDecision{Any medical risk flags?}
+        PhysicianReferral[Refer client to physician]
+    end
+
+    subgraph Analysis_and_Planning["Analysis and Care Planning"]
+        AnalyzeData[Analyze collected assessment data]
+        CalculateNeeds[Calculate energy and nutrient needs]
+        IdentifyDeficiencies[Identify nutrient gaps]
+        PlanDraft[Develop personalized meal plan]
+        EvidenceCheck[[Evidence-based guideline review]]
+        PlanApprovedDecision{Plan clinically appropriate?}
+        RevisePlan[Revise nutrition plan]
+    end
+
+    subgraph Implementation_and_Monitoring["Implementation and Monitoring"]
+        PresentPlan[Present plan and recommendations]
+        EducationSession[Provide tailored nutrition education]
+        ProvideMaterials[/Share meal plan and resources/]
+        SetFollowUp[Schedule follow-up session]
+        FollowUpVisit[Conduct follow-up consultation]
+        ProgressDecision{Progress toward goals?}
+        AdjustPlan[Adjust plan based on feedback]
+        MaintenancePlan[Transition to maintenance strategy]
+    end
+
+    EndConsultation([Consultation Closed])
+
+    Start --> ReferralReceived
+    ReferralReceived --> AppointmentScheduled
+    AppointmentScheduled --> ClientDB
+    ClientDB --> InsuranceCheck
+    InsuranceCheck --> CoverageDecision
+    CoverageDecision -- Yes --> PreVisitQuestionnaire
+    CoverageDecision -- No --> AppointmentScheduled
+    PreVisitQuestionnaire --> QuestionnaireDB
+    QuestionnaireDB --> ReminderSent
+    ReminderSent --> NoShowDecision
+    NoShowDecision -- No --> EmptyEnd
+    NoShowDecision -- Yes --> CheckIn
+
+    CheckIn --> ConsentForm
+    ConsentForm --> CollectVitals
+    CollectVitals --> MedicalHistory
+    MedicalHistory --> DietaryRecall
+    DietaryRecall --> LifestyleAssessment
+    LifestyleAssessment --> GoalsDiscussion
+    GoalsDiscussion --> RiskFlagDecision
+    RiskFlagDecision -- Yes --> PhysicianReferral
+    RiskFlagDecision -- No --> AnalyzeData
+    PhysicianReferral --> EndConsultation
+
+    AnalyzeData --> CalculateNeeds
+    CalculateNeeds --> IdentifyDeficiencies
+    IdentifyDeficiencies --> PlanDraft
+    PlanDraft --> EvidenceCheck
+    EvidenceCheck --> PlanApprovedDecision
+    PlanApprovedDecision -- No --> RevisePlan
+    RevisePlan --> PlanDraft
+    PlanApprovedDecision -- Yes --> PresentPlan
+
+    PresentPlan --> EducationSession
+    EducationSession --> ProvideMaterials
+    ProvideMaterials --> SetFollowUp
+    SetFollowUp --> FollowUpVisit
+    FollowUpVisit --> ProgressDecision
+    ProgressDecision -- On track --> MaintenancePlan
+    ProgressDecision -- Needs adjustment --> AdjustPlan
+    AdjustPlan --> SetFollowUp
+    MaintenancePlan --> EndConsultation

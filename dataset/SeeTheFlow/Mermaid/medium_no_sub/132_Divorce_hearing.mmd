@@ -1,0 +1,84 @@
+flowchart TD
+A([Divorce process begins]) 
+B[/Petition for divorce is filed with the court/]
+C[(Case management database)]
+D[Case registered]
+E[Schedule initial hearing date]
+F[/Send legal notice to respondent/]
+G{Was service successful?}
+H[Attempt alternative service methods]
+I[Service confirmed]
+J[[Pre-hearing motions review]]
+K{Is mediation required?}
+L[[Conduct mediation session]]
+M{Was agreement reached?}
+N[Draft settlement agreement]
+O[/Submit settlement to court/]
+P{Judge approves settlement?}
+Q([ ])
+R[Prepare for contested trial]
+S[Exchange evidence and disclosures]
+T[(Financial disclosure records)]
+U[Witness list preparation]
+V[Issue subpoenas]
+W([Hearing day commences])
+X[Opening statements presented]
+Y[Petitioner testimony]
+Z[Respondent testimony]
+AA[Cross-examination phase]
+AB{Custody determination needed?}
+AC[Evaluate child best interests]
+AD{Property division disputed?}
+AE[Assess marital assets]
+AF{Spousal or child support requested?}
+AG[Calculate support obligations]
+AH[Closing arguments]
+AI[[Judicial deliberation]]
+AJ[Final judgment issued]
+AK[/Update civil registry and records/]
+AL([Case closed])
+
+A --> B
+B -->|File accepted| C
+C --> D
+D --> E
+E --> F
+F --> G
+G -->|No| H
+H --> F
+G -->|Yes| I
+I --> J
+J --> K
+K -->|Yes| L
+K -->|No| R
+L --> M
+M -->|Yes| N
+M -->|No| R
+N --> O
+O --> P
+P -->|Approved| AJ
+P -->|Rejected| Q
+Q --> R
+R --> S
+S --> T
+S --> U
+U --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -->|Yes| AC
+AB -->|No| AD
+AC --> AD
+AD -->|Yes| AE
+AD -->|No| AF
+AE --> AF
+AF -->|Yes| AG
+AF -->|No| AH
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK --> AL

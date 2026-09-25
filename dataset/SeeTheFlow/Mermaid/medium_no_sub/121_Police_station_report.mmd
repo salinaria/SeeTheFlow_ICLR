@@ -1,0 +1,68 @@
+flowchart TD
+A([Citizen arrives at police station]) 
+B[/Receive complaint details from citizen/] 
+C[Log basic information in intake form] 
+D{Is this an emergency situation?} 
+E[Dispatch immediate response team] 
+F[[Activate emergency protocol]] 
+G([ ]) 
+H[Assign duty officer] 
+I[/Collect identification documents/] 
+J{Are documents valid?} 
+K[Verify identity in national database] 
+L[(National Records Database)] 
+M[Request additional identification] 
+N{Identity confirmed?} 
+O[Open case file] 
+P[(Case Management System)] 
+Q[Generate case number] 
+R[/Provide case number to complainant/] 
+S[Take detailed statement] 
+T[[Record audio or written testimony]] 
+U{Is evidence submitted?} 
+V[/Receive physical or digital evidence/] 
+W[(Evidence Storage System)] 
+X[Secure evidence in locker] 
+Y[Preliminary legal review] 
+Z{Is further investigation required?} 
+AA[Assign investigator] 
+AB[[Notify investigative unit]] 
+AC[Close case with report] 
+AD[/Issue copy of report to citizen/] 
+AE([Case process completed]) 
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> H
+E --> F
+F --> G
+G --> H
+H --> I
+I --> J
+J -- Valid --> K
+J -- Invalid --> M
+K --> L
+L --> N
+M --> N
+N -- Confirmed --> O
+N -- Not Confirmed --> M
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> T
+T --> U
+U -- Yes --> V
+U -- No --> Y
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z -- Investigation Needed --> AA
+Z -- No Further Action --> AC
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE

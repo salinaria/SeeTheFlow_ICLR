@@ -1,0 +1,101 @@
+flowchart TD
+A([Patient arrives at clinic])
+B[/Collect patient identification and insurance information/]
+C[Verify appointment in scheduling system]
+D{Is appointment confirmed?}
+E[Resolve scheduling discrepancy]
+F([ ])
+G[Patient check-in complete]
+H[Review medical history form]
+I[/Record vital signs/]
+J[Assess current pain level]
+K{Is pain level severe?}
+L[Notify supervising therapist immediately]
+M[Proceed to physical assessment]
+N[Evaluate range of motion]
+O[Measure muscle strength]
+P[Assess balance and coordination]
+Q[/Document assessment findings/]
+R[(Electronic Health Record)]
+S{Is updated physician referral required?}
+T[Request updated referral]
+U[Continue with existing referral]
+V[[Develop individualized treatment plan]] 
+W{Does patient agree with plan?}
+X[Modify plan based on feedback]
+Y[Obtain informed consent]
+Z([Treatment session begins])
+AA[Prepare therapy equipment]
+AB[Guide patient through warm-up exercises]
+AC[Administer manual therapy techniques]
+AD[Supervise therapeutic exercises]
+AE{Is patient tolerating exercises well?}
+AF[Adjust exercise intensity]
+AG[Provide rest and hydration break]
+AH[/Record session progress notes/]
+AI{Are treatment goals met for today?}
+AJ[Introduce advanced functional training]
+AK[Educate patient on home exercise program]
+AL[/Print or email home instructions/]
+AM[Schedule next appointment]
+AN[(Billing System)]
+AO[/Submit billing codes/]
+AP{Insurance approval required?}
+AQ[Send claim to insurer]
+AR[Collect copayment]
+AS[Update patient account balance]
+AT([Session completed successfully])
+AU([ ])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+D -- Yes --> G
+E --> C
+G --> H
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> M
+M --> N
+N --> O
+O --> P
+P --> Q
+Q --> R
+R --> S
+S -- Yes --> T
+S -- No --> U
+T --> V
+U --> V
+V --> W
+W -- No --> X
+W -- Yes --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> AE
+AE -- No --> AF
+AE -- Yes --> AG
+AF --> AH
+AG --> AH
+AH --> AI
+AI -- Yes --> AJ
+AI -- No --> AK
+AJ --> AK
+AK --> AL
+AL --> AM
+AM --> AO
+AO --> AN
+AN --> AP
+AP -- Yes --> AQ
+AP -- No --> AR
+AQ --> AS
+AR --> AS
+AS --> AT
+AT --> AU

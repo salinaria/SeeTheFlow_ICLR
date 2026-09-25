@@ -1,0 +1,145 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+Empty1([Empty1])
+End([End])
+
+DonorDB[(DonorDB)]
+BudgetDB[(BudgetDB)]
+RegDB[(RegDB)]
+ReportArchive[(ReportArchive)]
+
+Start --> Trigger
+Trigger --> Empty1
+Empty1 --> Vision
+
+subgraph Planning Phase
+Vision[Vision]
+Committee[Committee]
+Roles[Roles]
+Feasibility{Feasibility}
+RevisePlan[RevisePlan]
+ApproveConcept[ApproveConcept]
+BudgetDraft[BudgetDraft]
+SponsorTargets[SponsorTargets]
+RiskPlan[RiskPlan]
+LegalCheck[LegalCheck]
+VenueSearch[VenueSearch]
+VenueConfirm[VenueConfirm]
+ContractSign[[ContractSign]]
+PlanApproved([PlanApproved])
+
+Vision --> Committee
+Committee --> Roles
+Roles --> Feasibility
+Feasibility -- No --> RevisePlan
+RevisePlan --> Vision
+Feasibility -- Yes --> ApproveConcept
+ApproveConcept --> BudgetDraft
+BudgetDraft --> SponsorTargets
+SponsorTargets --> RiskPlan
+RiskPlan --> LegalCheck
+LegalCheck --> VenueSearch
+VenueSearch --> VenueConfirm
+VenueConfirm -- Available --> ContractSign
+VenueConfirm -- Not Available --> VenueSearch
+ContractSign --> PlanApproved
+end
+
+PlanApproved --> BudgetDB
+
+subgraph Funding and Marketing
+SponsorshipOutreach[SponsorshipOutreach]
+SponsorDecision{SponsorDecision}
+RecordSponsor[/RecordSponsor/]
+CrowdfundingLaunch[CrowdfundingLaunch]
+MarketingPlan[MarketingPlan]
+ContentCreate[ContentCreate]
+MediaOutreach[MediaOutreach]
+TicketSetup[TicketSetup]
+RegistrationOpen[/RegistrationOpen/]
+MonitorSales[MonitorSales]
+AdjustCampaign{AdjustCampaign}
+BoostMarketing[BoostMarketing]
+VolunteerRecruit[VolunteerRecruit]
+VolunteerTrain[[VolunteerTrain]]
+ReadyForEvent([ReadyForEvent])
+
+SponsorshipOutreach --> SponsorDecision
+SponsorDecision -- Yes --> RecordSponsor
+RecordSponsor --> DonorDB
+SponsorDecision -- No --> SponsorshipOutreach
+SponsorshipOutreach --> CrowdfundingLaunch
+CrowdfundingLaunch --> MarketingPlan
+MarketingPlan --> ContentCreate
+ContentCreate --> MediaOutreach
+MediaOutreach --> TicketSetup
+TicketSetup --> RegistrationOpen
+RegistrationOpen --> RegDB
+RegistrationOpen --> MonitorSales
+MonitorSales --> AdjustCampaign
+AdjustCampaign -- Yes --> BoostMarketing
+BoostMarketing --> MonitorSales
+AdjustCampaign -- No --> VolunteerRecruit
+VolunteerRecruit --> VolunteerTrain
+VolunteerTrain --> ReadyForEvent
+end
+
+ReadyForEvent --> EventDay
+
+subgraph Event Execution
+EventDay([EventDay])
+Setup[Setup]
+VendorCheck[VendorCheck]
+TechSetup[TechSetup]
+GuestArrival[/GuestArrival/]
+OpeningSpeech[OpeningSpeech]
+ProgramFlow[ProgramFlow]
+DonationDrive[DonationDrive]
+IssueCheck{IssueCheck}
+ResolveIssue[ResolveIssue]
+Auction[[Auction]]
+CloseProgram[CloseProgram]
+CollectFunds[/CollectFunds/]
+EventComplete([EventComplete])
+
+EventDay --> Setup
+Setup --> VendorCheck
+VendorCheck --> TechSetup
+TechSetup --> GuestArrival
+GuestArrival --> OpeningSpeech
+OpeningSpeech --> ProgramFlow
+ProgramFlow --> DonationDrive
+DonationDrive --> IssueCheck
+IssueCheck -- Yes --> ResolveIssue
+ResolveIssue --> ProgramFlow
+IssueCheck -- No --> Auction
+Auction --> CloseProgram
+CloseProgram --> CollectFunds
+CollectFunds --> EventComplete
+end
+
+EventComplete --> BudgetDB
+CollectFunds --> DonorDB
+EventComplete --> Feedback
+
+Feedback[/Feedback/]
+SurveyReview[SurveyReview]
+ImpactCalc[ImpactCalc]
+CompareGoal{CompareGoal}
+ReportCreate[[ReportCreate]]
+ArchiveReport[ArchiveReport]
+CelebrateSuccess[CelebrateSuccess]
+ImprovePlan[ImprovePlan]
+
+Feedback --> SurveyReview
+SurveyReview --> ImpactCalc
+ImpactCalc --> CompareGoal
+CompareGoal -- Yes --> CelebrateSuccess
+CompareGoal -- No --> ImprovePlan
+CelebrateSuccess --> ReportCreate
+ImprovePlan --> ReportCreate
+ReportCreate --> ReportArchive
+ReportCreate --> ArchiveReport
+ArchiveReport --> End

@@ -1,0 +1,45 @@
+flowchart TD
+    ST([ST])
+    ET1([ET1])
+    A1[A1]
+    A2[A2]
+    D1{D1}
+    A3[A3]
+    END1([END1])
+    A4[A4]
+    IO1[/IO1/]
+    DB1[(DB1)]
+    A5[A5]
+    A6[A6]
+    D2{D2}
+    A7[A7]
+    SR1[[SR1]]
+    A8[A8]
+    D3{D3}
+    A9[A9]
+    IO2[/IO2/]
+    DB2[(DB2)]
+    END2([END2])
+
+    ST --> ET1
+    ET1 --> A1
+    A1 -- Upon arrival --> A2
+    A2 --> D1
+    D1 -- Yes --> A4
+    D1 -- No --> A3
+    A3 --> END1
+    A4 --> IO1
+    IO1 --> DB1
+    DB1 -- Record verified --> A5
+    A5 --> A6
+    A6 --> D2
+    D2 -- No --> A7
+    A7 --> SR1
+    SR1 -- Guidance provided --> A8
+    D2 -- Yes --> A8
+    A8 -- Progress check --> D3
+    D3 -- Yes --> A9
+    D3 -- No --> IO2
+    A9 --> IO2
+    IO2 -- Store submission --> DB2
+    DB2 --> END2

@@ -1,0 +1,84 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Match scheduling confirmed]
+D[/Ticket Sales Data/]
+E[(Fan Database)]
+F[Teams Arrive]
+G[Players warm up on the pitch]
+H{Weather conditions safe?}
+I[Delay kickoff and inform spectators]
+J[/Weather Update Notice/]
+K[Security Check]
+L{Security clearance approved?}
+M[Resolve security issues immediately]
+N[Lineups Finalized]
+O[/Official Team Sheet/]
+P[[Referee Briefing]]
+Q[Coin Toss]
+R{Home team wins toss?}
+S[Select kickoff direction]
+T[Kickoff]
+U[First Half Play]
+V{Foul committed?}
+W[Issue Card]
+X{Serious injury?}
+Y[Medical Assistance]
+Z[Half Time]
+AA[Second Half Play]
+AB{Goal scored?}
+AC[/Scoreboard Update/]
+AD[(Match Statistics Database)]
+AE[[VAR Review]]
+AF{Offside confirmed?}
+AG[Disallow Goal]
+AH[Full Time Whistle]
+AI[/Match Report/]
+AJ[(League Records)]
+AK([Stadiums])
+
+A --> B
+B --> C
+C -- Upload --> D
+D --> E
+E -- Confirmed --> F
+F --> G
+G --> H
+H -- No --> I
+I --> J
+J --> H
+H -- Yes --> K
+K --> L
+L -- No --> M
+M --> K
+L -- Yes --> N
+N -- Publish --> O
+O --> P
+P --> Q
+Q --> R
+R -- Yes --> S
+R -- No --> T
+S --> T
+T --> U
+U --> V
+V -- Yes --> W
+V -- No --> X
+W --> X
+X -- Yes --> Y
+X -- No --> AB
+Y --> U
+U --> Z
+Z --> AA
+AA --> AB
+AB -- Yes --> AC
+AB -- No --> U
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- Yes --> AG
+AF -- No --> U
+AG --> U
+AA --> AH
+AH -- Generate --> AI
+AI --> AJ
+AJ --> AK

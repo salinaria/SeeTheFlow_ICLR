@@ -1,0 +1,122 @@
+flowchart TD
+
+Start([Start])
+Trigger[/Trigger/]
+DB[(DB)]
+Transition1([Transition1])
+End([End])
+
+Start --> Trigger
+Trigger --> DB
+DB --> Transition1
+
+subgraph Planning and Assessment
+A1[A1]
+A2[/A2/]
+A3{A3}
+A4[A4]
+A5[A5]
+A6[/A6/]
+A7[A7]
+A8{A8}
+A9[A9]
+A10[[A10]]
+A11[/A11/]
+A12{A12}
+A13[A13]
+A14([A14])
+end
+
+Transition1 --> A1
+A1 --> A2
+A2 --> A3
+A3 -- Yes --> A4
+A3 -- No --> A5
+A4 --> A6
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- Yes --> A9
+A8 -- No --> A10
+A9 --> A10
+A10 --> A11
+A11 --> A12
+A12 -- No --> A13
+A13 --> A11
+A12 -- Yes --> A14
+
+subgraph Preparation and Packing
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[(B4)]
+B5[B5]
+B6[B6]
+B7[B7]
+B8[[B8]]
+B9[B9]
+B10{B10}
+B11[B11]
+B12([B12])
+end
+
+A14 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B2
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 --> B9
+B9 --> B10
+B10 -- No --> B9
+B10 -- Yes --> B11
+B11 --> B12
+
+subgraph Moving Day Operations
+C1([C1])
+C2[C2]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[C6]
+C7[C7]
+C8{C8}
+C9[C9]
+C10{C10}
+C11[C11]
+C12[C12]
+C13[C13]
+C14{C14}
+C15[/C15/]
+C16[[C16]]
+C17[C17]
+C18([C18])
+end
+
+B12 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 -- No --> C6
+C8 -- Yes --> C9
+C9 --> C10
+C10 -- Yes --> C11
+C10 -- No --> C12
+C11 --> C12
+C12 --> C13
+C13 --> C14
+C14 -- Yes --> C15
+C14 -- No --> C16
+C15 --> C16
+C16 --> C17
+C17 --> C18
+
+C18 --> End

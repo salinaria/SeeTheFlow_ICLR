@@ -1,0 +1,59 @@
+flowchart TD
+
+Start([Start])
+CalendarDB[(CalendarDB)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> CalendarDB
+CalendarDB -->|e| PrepCheck
+
+subgraph Preparation Phase
+    PrepCheck{PrepCheck}
+    SendReminder[/SendReminder/]
+    WaitParticipants[WaitParticipants]
+    OpenBoard[[OpenBoard]]
+    ReviewAgenda[ReviewAgenda]
+end
+
+PrepCheck -- No --> SendReminder
+SendReminder --> WaitParticipants
+WaitParticipants -->|e| PrepCheck
+PrepCheck -- Yes --> OpenBoard
+OpenBoard --> ReviewAgenda
+
+ReviewAgenda --> UpdatesStart
+
+subgraph Team Updates Round
+    UpdatesStart[UpdatesStart]
+    MemberUpdate[/MemberUpdate/]
+    CaptureNotes[CaptureNotes]
+    BlockerCheck{BlockerCheck}
+    LogBlocker[(LogBlocker)]
+    ContinueRound[ContinueRound]
+end
+
+UpdatesStart --> MemberUpdate
+MemberUpdate --> CaptureNotes
+CaptureNotes --> BlockerCheck
+BlockerCheck -- Yes --> LogBlocker
+LogBlocker -->|e| ContinueRound
+BlockerCheck -- No --> ContinueRound
+ContinueRound -->|e| MemberUpdate
+ContinueRound -->|e| ReviewBlockers
+
+subgraph Alignment and Closure
+    ReviewBlockers[ReviewBlockers]
+    AssignOwner{AssignOwner}
+    AssignAction[AssignAction]
+    ConfirmCommitments[/ConfirmCommitments/]
+    SummarizeMeeting[[SummarizeMeeting]]
+end
+
+ReviewBlockers --> AssignOwner
+AssignOwner -- No --> AssignAction
+AssignAction --> AssignOwner
+AssignOwner -- Yes --> ConfirmCommitments
+ConfirmCommitments --> SummarizeMeeting
+SummarizeMeeting -->|e| End
+End --> EmptyEnd

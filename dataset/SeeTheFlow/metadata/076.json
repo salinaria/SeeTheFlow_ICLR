@@ -1,0 +1,74 @@
+{
+  "index": 76,
+  "context": "Art class",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nStart([Start Art Class])\nIntro[Welcome students and outline creative objectives]\nAttendance[/Record attendance and note special needs/]\nMaterials[Check art supplies and workspace readiness]\nSupplyCheck{Are essential materials available?}\nAltPlan[Implement alternative material plan]\nSetup[Arrange seating and distribute materials]\nTransition([ ])\nDemo[[Demonstrate core techniques and safety guidance]]\nClarify[Provide additional explanation and examples]\nGuided[Guide students through initial practice strokes]\nCreate[Students create individual artwork]\nTimeCheck{Is there enough time to refine work?}\nRefine[Encourage refinement and detail enhancement]\nCritiquePrep[Prepare artwork for peer review display]\nCritique[Facilitate constructive group critique session]\nPortfolio[(Art Portfolio Database)]\nCleanup[[Clean Brushes Routine]]\nEnd([End Art Class])\n\nStart --> Intro\nIntro -- Attendance confirmed --> Attendance\nAttendance --> Materials\nMaterials -- Supplies missing --> SupplyCheck\nSupplyCheck -- Available --> Setup\nSupplyCheck -- Out of stock --> AltPlan\nAltPlan --> Setup\nSetup --> Transition\nTransition --> Demo\nDemo -- Students attentive --> Guided\nDemo -- Need clarification --> Clarify\nClarify --> Guided\nGuided --> Create\nCreate -- Review progress --> TimeCheck\nTimeCheck -- Yes --> Refine\nTimeCheck -- No --> Cleanup\nRefine --> CritiquePrep\nCritiquePrep --> Critique\nCritique -- Feedback recorded --> Portfolio\nPortfolio --> Cleanup\nCleanup -- Area spotless --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 19,
+        "edges": 21,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Art Class Begins])\nEnd([Class Concludes])\nTransition([ ])\nArtPortfolio[(Student Portfolio Database)]\n\nStart --> Transition\nTransition --> Attendance[/Students check in and gather materials/]\n\nsubgraph Preparation Phase\nA1[Welcome students and introduce objectives]\nA2[/Distribute art supplies/]\nA3{Are all materials available?}\nA4[Provide missing materials]\nA5[Adjust lesson plan]\nA6[[Safety Guidelines Review]]\nend\n\nAttendance --> A1\nA1 --> A2\nA2 --> A3\nA3 -- No --> A4\nA3 -- Yes --> A6\nA4 --> A6\nA6 --> A5\n\nsubgraph Instruction Phase\nB1[Demonstrate core techniques]\nB2[/Show visual examples/]\nB3[Students begin artwork]\nB4{Need individual assistance?}\nB5[Provide one-on-one guidance]\nB6[Encourage creative exploration]\nend\n\nA5 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- Yes --> B5\nB4 -- No --> B6\nB5 --> B6\nB6 --> C1\n\nsubgraph Reflection and Closure\nC1[Artwork cleanup]\nC2[/Collect completed pieces/]\nC3[[Critique Session]]\nC4{Time remaining?}\nC5[Assign optional improvements]\nC6[Summarize key artistic concepts]\nend\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C6\nC5 --> C6\nC6 -- Store results --> ArtPortfolio\nArtPortfolio --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 23,
+        "edges": 25,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Art Class Begins]) \nB([ ]) \nC[Welcome students and outline today's creative objectives]\nD[/Collect student attendance/]\nE[(Student Records)]\nF{Are all required materials available?}\nG[Distribute missing supplies to students]\nH[Confirm readiness to begin]\nI[[Demonstrate Core Technique]] \nJ[Explain safety guidelines clearly]\nK{Do students understand safety rules?}\nL[Clarify safety procedures with examples]\nM[Start warm-up sketching activity]\nN[/Play soft background music/]\nO[(Class Materials Inventory)]\nP[Students experiment with selected medium]\nQ{Is anyone struggling with the technique?}\nR[Provide one-on-one guidance]\nS[[Showcase Example Artwork]]\nT[Encourage peer feedback session]\nU{Is time remaining for refinement?}\nV[Students refine and add details to artwork]\nW[Prepare workspace for cleanup]\nX[Clean brushes and organize materials]\nY[/Collect finished artwork/]\nZ[(Artwork Portfolio Database)]\nAA[Reflect on techniques learned today]\nAB{Are learning objectives achieved?}\nAC[Assign optional practice project]\nAD([Art Class Concludes])\n\nA --> B\nB --> C\nC -- Attendance check --> D\nD --> E\nE --> F\nF -- No --> G\nF -- Yes --> H\nG --> H\nH --> I\nI -- Safety reminder --> J\nJ --> K\nK -- No --> L\nK -- Yes --> M\nL --> M\nM -- Background ambiance --> N\nN --> P\nP --> Q\nQ -- Yes --> R\nQ -- No --> S\nR --> S\nS -- Inspire students --> T\nT --> U\nU -- Yes --> V\nU -- No --> W\nV --> W\nW -- Organize supplies --> X\nX --> O\nO --> Y\nY -- Store records --> Z\nZ --> AA\nAA --> AB\nAB -- Not fully --> AC\nAB -- Achieved --> AD\nAC --> AD",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Art Class Begins])\nEnd([Class Concludes])\nTransition1([ ])\nArchive[(Artwork Archive Database)]\n\nStart --> Transition1\nTransition1 --> A1\n\nsubgraph Preparation Phase\nA1[Welcome students and introduce the theme]\nA2[/Display agenda and objectives/]\nA3[Check materials availability]\nA4{Are all supplies ready?}\nA5[Distribute art kits]\nA6[Arrange seating for collaboration]\nA7[[Review safety guidelines]] \n\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 -- Yes --> A5\nA4 -- No --> A3\nA5 --> A6\nA6 --> A7\nend\n\nsubgraph Instruction Phase\nB1[Explain artistic concept with examples]\nB2[/Show reference images/]\nB3[Demonstrate core techniques]\nB4{Do students understand the concept?}\nB5[Clarify questions with live demo]\nB6[[Technique Practice Routine]]\nB7[Provide individual guidance]\nB8{Is additional support required?}\n\nA7 --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 -- No --> B5\nB4 -- Yes --> B6\nB5 --> B6\nB6 --> B7\nB7 --> B8\nB8 -- Yes --> B5\nend\n\nsubgraph Creation and Review Phase\nC1[Students begin creating artwork]\nC2[/Collect progress feedback/]\nC3{Is progress satisfactory?}\nC4[Offer constructive critique]\nC5[Encourage creative adjustments]\nC6[[Peer Review Session]]\nC7[Finalize artwork]\nC8[/Submit finished pieces/]\nC9[(Class Portfolio Database)]\nC10{Time remaining?}\n\nB8 -- No --> C1\nC1 --> C2\nC2 --> C3\nC3 -- No --> C4\nC3 -- Yes --> C6\nC4 --> C5\nC5 --> C1\nC6 --> C7\nC7 --> C8\nC8 --> C9\nC9 --> C10\nC10 -- Yes --> C1\nend\n\nC10 -- No --> D1\n\nD1[Lead reflection discussion]\nD2[/Gather student feedback forms/]\nD3[Summarize key learning outcomes]\nD4[[Cleanup Procedure]]\nD5{Materials returned?}\n\nD1 --> D2\nD2 --> D3\nD3 --> D4\nD4 --> D5\nD5 -- No --> D4\nD5 -- Yes --> Archive\nArchive --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 34,
+        "edges": 39,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n    A([Art Class Begins])\n    B([ ])\n    C[Review lesson plan and objectives for the session]\n    D[Check Supplies]\n    E{Are materials sufficient?}\n    F[Create purchase request for missing items]\n    G{Approval granted?}\n    H[(Inventory Records)]\n    I[Prepare the classroom environment]\n    J[Setup Stations]\n    K[Deliver safety briefing and studio norms]\n    L[/Record Attendance/]\n    M{Late arrival?}\n    N[Provide required materials to students]\n    O[Demonstrate technique with live example]\n    P[/Display sample artworks/]\n    Q[Facilitate questions and clarifications]\n    R[[Project Assignment Brief]]\n    S[Students begin creating artwork]\n    T[Monitor Progress]\n    U[Provide formative feedback to individuals]\n    V{Behavior issue observed?}\n    W[Redirect student to expectations]\n    X[/Document Incident/]\n    Y[Conduct midpoint critique session]\n    Z[Peer Review]\n    AA{Adjust work based on critique?}\n    AB[Revise artwork with improvements]\n    AC[Announce cleanup procedures clearly]\n    AD[Clean Stations]\n    AE[Store completed artworks safely]\n    AF[(Artwork Portfolio Database)]\n    AG[Lead reflective discussion about learning outcomes]\n    AH[/Collect written reflections/]\n    AI[[Apply Grading Rubric]]\n    AJ[Update Grades]\n    AK([ ])\n    AL([Art Class Ends])\n\n    A --> B\n    B --> C\n    C --> D\n    D --> E\n    E -- No --> F\n    F --> G\n    G -- Yes --> H\n    G -- No --> C\n    E -- Yes --> I\n    H --> I\n    I --> J\n    J --> K\n    K --> L\n    L --> M\n    M -- Yes --> N\n    M -- No --> N\n    N --> O\n    O --> P\n    P --> Q\n    Q --> R\n    R -- Brief delivered --> S\n    S --> T\n    T --> U\n    U --> V\n    V -- Yes --> W\n    W --> X\n    X --> T\n    V -- No --> Y\n    Y --> Z\n    Z --> AA\n    AA -- Yes --> AB\n    AB --> T\n    AA -- No --> AC\n    T -- Session complete --> AC\n    AC --> AD\n    AD --> AE\n    AE --> AF\n    AF --> AG\n    AG --> AH\n    AH --> AI\n    AI --> AJ\n    AJ --> AK\n    AK --> AL",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 43,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Art Class Begins])\nEnd([Class Concludes])\nPause([ ])\nArchive[(Art Portfolio Database)]\n\nStart --> CheckMaterials\nStart -- Attendance confirmed --> GreetStudents\n\nCheckMaterials{Materials available?}\nCheckMaterials -- No --> RequestSupplies\nCheckMaterials -- Yes --> PrepareStudio\n\nRequestSupplies[/Request missing supplies/]\nRequestSupplies --> Pause\nPause --> PrepareStudio\n\nPrepareStudio[Arrange tables, easels, and tools]\nGreetStudents[Welcome students and outline expectations]\nGreetStudents --> IntroduceTheme\nPrepareStudio --> IntroduceTheme\n\nIntroduceTheme[Present today's artistic theme]\nIntroduceTheme --> ShowExamples\nShowExamples[/Display reference artworks/]\nShowExamples --> ExplainTechniques\n\nExplainTechniques[Demonstrate key techniques]\nExplainTechniques --> SafetyBrief\nSafetyBrief[Review safety and cleanup rules]\nSafetyBrief --> Questions\n\nQuestions{Any student questions?}\nQuestions -- Yes --> ClarifyConcepts\nQuestions -- No --> DistributeMaterials\n\nClarifyConcepts[Provide detailed clarifications]\nClarifyConcepts --> DistributeMaterials\n\nDistributeMaterials[/Hand out art supplies/]\nDistributeMaterials --> CreativePhase\n\nsubgraph Creative Development Phase\nBrainstorm[Students sketch initial ideas]\nDrafting[Create first draft artwork]\nInstructorFeedback[[Provide one-on-one guidance]]\nPeerReview[Students exchange feedback]\nReviseWork[Refine composition and technique]\nTechniqueSupport[[Demonstrate advanced methods]]\nMaterialRefill[/Provide extra materials/]\nProgressCheck{Is progress satisfactory?}\nend\n\nCreativePhase([ ])\nCreativePhase --> Brainstorm\nBrainstorm --> Drafting\nDrafting --> ProgressCheck\nProgressCheck -- No --> InstructorFeedback\nProgressCheck -- Yes --> PeerReview\nInstructorFeedback --> TechniqueSupport\nTechniqueSupport --> ReviseWork\nPeerReview --> ReviseWork\nReviseWork --> MaterialRefill\nMaterialRefill --> Drafting\n\nsubgraph Assessment and Reflection\nFinalizeArtwork[Complete final touches]\nSelfAssessment[/Students reflect on their work/]\nGroupCritique[Facilitate group discussion]\nEvaluateCriteria[[Assess using rubric criteria]]\nRecordGrades[/Enter evaluation results/]\nend\n\nReviseWork --> FinalizeArtwork\nFinalizeArtwork --> SelfAssessment\nSelfAssessment --> GroupCritique\nGroupCritique --> EvaluateCriteria\nEvaluateCriteria --> RecordGrades\nRecordGrades --> Archive\nArchive --> Cleanup\n\nCleanup[Organize and clean workspace]\nCleanup --> ClosingDiscussion\nClosingDiscussion[Summarize key learning points]\nClosingDiscussion --> End",
+      "validation": {
+        "ok": false,
+        "nodes": 31,
+        "edges": 35,
+        "subgraphs": 2,
+        "issues": [
+          "Nodes: 31/35"
+        ]
+      },
+      "attempt": 1
+    }
+  }
+}

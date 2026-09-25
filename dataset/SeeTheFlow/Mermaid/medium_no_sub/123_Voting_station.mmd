@@ -1,0 +1,71 @@
+flowchart TD
+
+A([Stadiums])
+B[Open polling station and verify setup readiness]
+C[/Receive voter identification document/]
+D{Is voter on registry?}
+E[(Voter Registry Database)]
+F[Update voter log]
+G{Valid identification presented?}
+H[Request additional identification]
+I{Identity confirmed?}
+J[Issue ballot paper]
+K[/Provide voting instructions/]
+L[[Assist voter with accessibility needs]]
+M{Accessibility assistance required?}
+N[Direct voter to private booth]
+O[Mark ballot in secrecy]
+P[/Insert ballot into ballot box/]
+Q[(Ballot Box Storage)]
+R[Record participation]
+S{Ballot spoiled?}
+T[Void spoiled ballot]
+U[Issue replacement ballot]
+V[Close polling station at official time]
+W[Seal ballot boxes securely]
+X[[Transport ballots to counting center]]
+Y[(Counting Center Database)]
+Z[Count and validate ballots]
+AA{Discrepancy detected?}
+AB[Initiate recount procedure]
+AC[/Publish preliminary results/]
+AD[Archive materials securely]
+AE([ ])
+AF([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> F
+D -- No --> E
+E --> D
+F --> G
+G -- No --> H
+H --> I
+I -- Yes --> J
+I -- No --> AE
+G -- Yes --> J
+J --> K
+K --> M
+M -- Yes --> L
+M -- No --> N
+L --> N
+N --> O
+O --> S
+S -- No --> P
+S -- Yes --> T
+T --> U
+U --> J
+P --> Q
+Q --> R
+R --> V
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z --> AA
+AA -- Yes --> AB
+AA -- No --> AC
+AB --> AC
+AC --> AD
+AD --> AF

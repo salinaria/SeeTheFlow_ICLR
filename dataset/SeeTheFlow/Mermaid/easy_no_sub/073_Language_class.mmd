@@ -1,0 +1,50 @@
+flowchart TD
+A([Language Class Begins])
+B([ ])
+C[/Student registration forms collected/]
+D[Verify enrollment eligibility]
+E{Seats available?}
+F[Place student on waiting list]
+G[(Student database)]
+H[Confirm enrollment and assign ID]
+I[[Prepare learning materials]]
+J[Arrange classroom seating and equipment]
+K{Placement test required?}
+L[/Administer diagnostic assessment/]
+M[Evaluate proficiency level]
+N{Meets minimum level?}
+O[Provide foundation workshop]
+P[Assign to appropriate group]
+Q[Conduct interactive lesson]
+R[/Collect participation and attendance data/]
+S[(Performance records)]
+T{Learning objectives achieved?}
+U[Schedule feedback session with student]
+V([End of language class])
+
+A --> B
+B -- Registration --> C
+C -- Submitted --> D
+D --> E
+E -- No --> F
+F --> G
+G --> V
+E -- Yes --> H
+H --> G
+H -- Materials ready --> I
+I --> J
+J --> K
+K -- Yes --> L
+L --> M
+M --> N
+N -- No --> O
+O --> P
+N -- Yes --> P
+K -- No --> P
+P -- Group assigned --> Q
+Q --> R
+R --> S
+S -- Review --> T
+T -- No --> U
+U --> Q
+T -- Yes --> V

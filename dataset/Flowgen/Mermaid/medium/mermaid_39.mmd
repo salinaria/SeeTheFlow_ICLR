@@ -1,0 +1,80 @@
+graph RL
+    N0([Loan Pre_Approval])
+    N1[Open House Event]
+    N2[[Property Listing]]
+    N3[Property Management]
+    N4(Zoning Compliance)
+    N5[/Closing Meeting/]
+    N6[/Price Negotiation/]
+    N7{Tax Assessment}
+    N8[[HOA Management]]
+    N9([Escrow Setup])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    subgraph Virtual Tour Creation
+        nest0_0[/Market Trend Analysis/]
+        nest0_1[(Tenant Screening)]
+        nest0_2[Mortgage Application Assistance]
+    end
+    N0 -.-> |evaluates| N1
+    N1 -.-> |closes| N2
+    N2 --> N3
+    N3 --> |buys| N4
+    N4 --> N5
+    N5 -.-> N6
+    N6 --> |invests| N7
+    N7 --> |finances| N8
+    N8 --> N9
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    N7 --> |approves| nest0_0
+    nest0_2 --> N4
+    N2 --> S0
+    S0 --> N9
+    S0 -.-> N4
+    N0 -.-> S1
+    S1 -.-> |surveys| N3
+    S1 -.-> N2
+    N1 --> |secures| M0
+    N0 -.-> |finalizes| M0
+    M0 -.-> N7
+    style N0 fill:#F0F4C3,stroke:#AED581
+    style N1 fill:#F0F4C3,stroke:#AED581
+    style N2 fill:#FFECB3,stroke:#FFC107
+    style N3 fill:#FFECB3,stroke:#FFC107
+    style N4 fill:#F0F4C3,stroke:#AED581
+    style N5 fill:#F0F4C3,stroke:#AED581
+    style N6 fill:#FFECB3,stroke:#FFC107
+    style N7 fill:#FFECB3,stroke:#FFC107
+    style N8 fill:#FFECB3,stroke:#FFC107
+    style N9 fill:#F0F4C3,stroke:#AED581
+    style S0 fill:#FCE4EC,stroke:#F06292
+    style S1 fill:#FCE4EC,stroke:#F06292
+    style M0 fill:#F0F4C3,stroke:#AED581
+    style nest0_0 fill:#FFECB3,stroke:#FFC107
+    style nest0_1 fill:#FFECB3,stroke:#FFC107
+    style nest0_2 fill:#FFECB3,stroke:#FFC107
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#F06292,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#F06292,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#F06292,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#F06292,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#AED581,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#F06292,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#FFC107,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#F06292,stroke-width:2px,fill:none;

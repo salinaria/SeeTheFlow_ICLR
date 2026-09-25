@@ -1,0 +1,150 @@
+graph RL
+    N0([Continuous Delivery])
+    N1{Static Code Analysis}
+    N2[/Configuration Management/]
+    N3([Feedback Loops])
+    N4{Security in DevOps}
+    N5([Infrastructure Provisioning])
+    N6[Monitoring and Logging]
+    N7(Automated Rollbacks)
+    N8([Microservices Architecture])
+    N9(Dynamic Application Security Testing)
+    N10[Cost Optimization in Cloud DevOps]
+    N11[Container Orchestration]
+    N12(Serverless Deployment)
+    N13([Collaboration Tools])
+    N14([Release Management])
+    N15[(Immutable Infrastructure)]
+    N16[(Cloud Native Development)]
+    N17[(Version Control)]
+    N18{end}
+    N19([Blue_Green Deployments])
+    S0(( ))
+    S1(( ))
+    S2(( ))
+    M0(( ))
+    M1(( ))
+    subgraph Rollback Strategies
+        nest0_0[[Chaos Engineering]]
+        nest0_1(Environment Management)
+    end
+    subgraph Site Reliability Engineering Principles
+        nest1_0{Code Quality Checks}
+        nest1_1[/Alerting and Incident Response/]
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 --> N3
+    N3 -.-> N4
+    N4 -.-> N5
+    N5 --> |uses GitOps| N6
+    N6 --> N7
+    N7 -.-> N8
+    N8 --> N9
+    N9 -.-> N10
+    N10 -.-> N11
+    N11 --> N12
+    N12 -.-> N13
+    N13 -.-> N14
+    N14 --> N15
+    N15 -.-> |collects metrics| N16
+    N16 --> N17
+    N17 --> N18
+    N18 --> N19
+    nest0_0 --> nest0_1
+    N17 -.-> nest0_0
+    nest0_1 --> N14
+    nest1_0 -.-> nest1_1
+    N10 -.-> nest1_0
+    nest1_1 -.-> N10
+    N7 --> S0
+    S0 --> N15
+    S0 -.-> |automates tests| N11
+    N6 --> S1
+    S1 -.-> N12
+    S1 --> N18
+    S1 --> N13
+    N6 --> S2
+    S2 --> N17
+    S2 --> N12
+    S2 --> N13
+    S2 --> |gathers feedback| N9
+    N6 -.-> |manages feature flags| M0
+    N8 --> M0
+    M0 --> N13
+    N10 --> |monitors applications| M1
+    N5 -.-> |sends alerts| M1
+    M1 -.-> N12
+    style N0 fill:#F8FDD3,stroke:#D3EB9F
+    style N1 fill:#F8FDD3,stroke:#D3EB9F
+    style N2 fill:#F8FDD3,stroke:#D3EB9F
+    style N3 fill:#F8FDD3,stroke:#D3EB9F
+    style N4 fill:#FFF3E0,stroke:#FFA726
+    style N5 fill:#FFF3E0,stroke:#FFA726
+    style N6 fill:#E8F0EA,stroke:#92C79A
+    style N7 fill:#E8F0EA,stroke:#92C79A
+    style N8 fill:#FFF3E0,stroke:#FFA726
+    style N9 fill:#FFF3E0,stroke:#FFA726
+    style N10 fill:#F8FDD3,stroke:#D3EB9F
+    style N11 fill:#E8F0EA,stroke:#92C79A
+    style N12 fill:#FFF3E0,stroke:#FFA726
+    style N13 fill:#FFF3E0,stroke:#FFA726
+    style N14 fill:#FFF3E0,stroke:#FFA726
+    style N15 fill:#F8FDD3,stroke:#D3EB9F
+    style N16 fill:#E8F0EA,stroke:#92C79A
+    style N17 fill:#FFF3E0,stroke:#FFA726
+    style N18 fill:#F8FDD3,stroke:#D3EB9F
+    style N19 fill:#E8F0EA,stroke:#92C79A
+    style S0 fill:#FFF3E0,stroke:#FFA726
+    style S1 fill:#E8F0EA,stroke:#92C79A
+    style S2 fill:#E8F0EA,stroke:#92C79A
+    style M0 fill:#F8FDD3,stroke:#D3EB9F
+    style M1 fill:#FFF3E0,stroke:#FFA726
+    style nest0_0 fill:#F8FDD3,stroke:#D3EB9F
+    style nest0_1 fill:#E8F0EA,stroke:#92C79A
+    style nest1_0 fill:#E8F0EA,stroke:#92C79A
+    style nest1_1 fill:#E8F0EA,stroke:#92C79A
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#FFA726,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#FFA726,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FFA726,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#FFA726,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#FFA726,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 24 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 25 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 26 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 27 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 28 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 29 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 30 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 31 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 32 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 33 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 34 stroke:#FFA726,stroke-width:2px,fill:none;
+    linkStyle 35 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 36 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 37 stroke:#FFA726,stroke-width:2px,fill:none;
+    linkStyle 38 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 39 stroke:#D3EB9F,stroke-width:2px,fill:none;
+    linkStyle 40 stroke:#92C79A,stroke-width:2px,fill:none;
+    linkStyle 41 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 42 stroke:#92C79A,stroke-width:2px,fill:none;

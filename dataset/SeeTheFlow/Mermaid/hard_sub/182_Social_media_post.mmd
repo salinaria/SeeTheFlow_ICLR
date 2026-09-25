@@ -1,0 +1,111 @@
+flowchart TD
+
+%% Global Nodes Outside Subgraphs
+START([User initiates social media post])
+END([Post lifecycle completed])
+ABORT([ ])
+ANALYTICS_DB[(Analytics Database)]
+CONTENT_DB[(Content Repository)]
+NOTIFY_SYS[[Notification Service]]
+SCHED_SERVICE[[Scheduling Service]]
+
+START --> DRAFT
+START -->|User cancels| ABORT
+
+%% Content Creation Phase
+subgraph Content_Creation_Phase [Content Creation and Editing]
+
+DRAFT[Open post editor interface]
+INPUT[/Enter text, hashtags, and mentions/]
+UPLOAD[/Upload media files/]
+MEDIA_CHECK{Is media attached?}
+FORMAT[Apply formatting and tagging]
+SAVE_DRAFT[Save draft locally]
+AUTO_SAVE[[Auto-save routine]]
+SPELL_CHECK[[Grammar and spell check]]
+PREVIEW[Preview post layout]
+CONTENT_READY{Is content ready for review?}
+
+DRAFT --> INPUT
+INPUT --> UPLOAD
+UPLOAD --> MEDIA_CHECK
+MEDIA_CHECK -- Yes --> FORMAT
+MEDIA_CHECK -- No --> FORMAT
+FORMAT --> SPELL_CHECK
+SPELL_CHECK --> PREVIEW
+PREVIEW --> CONTENT_READY
+CONTENT_READY -- No --> SAVE_DRAFT
+SAVE_DRAFT --> AUTO_SAVE
+AUTO_SAVE --> INPUT
+CONTENT_READY -- Yes --> REVIEW
+
+end
+
+%% Review and Approval Phase
+subgraph Review_and_Approval_Phase [Review and Approval Workflow]
+
+REVIEW[Submit post for review]
+EDITOR_NOTIFY[/Notify assigned reviewer/]
+REVIEW_DECISION{Is post approved?}
+FEEDBACK[/Reviewer provides feedback/]
+REVISE[Revise content based on feedback]
+COMPLIANCE[[Compliance validation]]
+LEGAL_CHECK{Requires legal approval?}
+LEGAL_APPROVE[Legal team approval]
+REJECTED[Mark post as rejected]
+
+REVIEW --> EDITOR_NOTIFY
+EDITOR_NOTIFY --> REVIEW_DECISION
+REVIEW_DECISION -- Approved --> COMPLIANCE
+REVIEW_DECISION -- Rejected --> FEEDBACK
+FEEDBACK --> REVISE
+REVISE --> REVIEW
+COMPLIANCE --> LEGAL_CHECK
+LEGAL_CHECK -- Yes --> LEGAL_APPROVE
+LEGAL_CHECK -- No --> SCHEDULE_DECISION
+LEGAL_APPROVE --> SCHEDULE_DECISION
+REVIEW_DECISION -- Final rejection --> REJECTED
+REJECTED --> ABORT
+
+end
+
+%% Publishing Phase
+subgraph Publishing_and_Distribution_Phase [Publishing and Distribution]
+
+SCHEDULE_DECISION{Publish immediately?}
+SCHEDULE_TIME[/Select date and time/]
+QUEUE_POST[Queue post for publishing]
+PUBLISH_NOW[Publish instantly]
+API_CALL[[Platform API call]]
+API_RESPONSE{API response successful?}
+ERROR_HANDLE[Log publishing error]
+RETRY{Retry publishing?}
+CONFIRMATION[/Receive publish confirmation/]
+STORE_CONTENT[Store published content]
+UPDATE_STATUS[Update post status to live]
+TRIGGER_NOTIFY[Trigger follower notifications]
+COLLECT_METRICS[Collect engagement metrics]
+
+SCHEDULE_DECISION -- Yes --> PUBLISH_NOW
+SCHEDULE_DECISION -- No --> SCHEDULE_TIME
+SCHEDULE_TIME --> SCHED_SERVICE
+SCHED_SERVICE --> QUEUE_POST
+QUEUE_POST --> API_CALL
+PUBLISH_NOW --> API_CALL
+API_CALL --> API_RESPONSE
+API_RESPONSE -- Success --> CONFIRMATION
+API_RESPONSE -- Failure --> ERROR_HANDLE
+ERROR_HANDLE --> RETRY
+RETRY -- Yes --> API_CALL
+RETRY -- No --> ABORT
+CONFIRMATION --> STORE_CONTENT
+STORE_CONTENT --> CONTENT_DB
+STORE_CONTENT --> UPDATE_STATUS
+UPDATE_STATUS --> TRIGGER_NOTIFY
+TRIGGER_NOTIFY --> NOTIFY_SYS
+UPDATE_STATUS --> COLLECT_METRICS
+COLLECT_METRICS --> ANALYTICS_DB
+
+end
+
+COLLECT_METRICS -->|Lifecycle complete| END

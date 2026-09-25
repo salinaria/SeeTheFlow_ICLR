@@ -1,0 +1,47 @@
+flowchart TD
+    START([Save Electricity]) --> INPUT1[/Ability to conserve electricity/]
+    INPUT1 --> INPUT2[/Lower water and electricity bills/]
+    INPUT2 --> INPUT3[/"Consider carpooling"/]
+    INPUT3 --> INPUT4[/"Use a bicycle"/]
+    INPUT4 --> INPUT5[/Use environmentally friendly transport/]
+    
+    INPUT5 --> PROCESS1A[Positive environmental impact]
+    PROCESS1A --> OUTPUT1[/"Create mason jar luminaries"/]
+    
+    OUTPUT1 --> DECISION1A{"Use less HVAC"}
+    DECISION1A -->|"No"| USE_BIKE[Reduced carbon footprint]
+    USE_BIKE --> OUTPUT2[/"Wash car with bucket"/]
+    DECISION1A -->|"Yes"| DECISION1B{Conserve Water}
+    
+    DECISION1B -->|"No"| USE_PUBLIC["Turn off appliances"]
+    USE_PUBLIC --> OUTPUT2
+    DECISION1B -->|"Yes"| CARPOOL["Turn off lights"]
+    CARPOOL --> OUTPUT2
+    
+    OUTPUT2 --> DECISION2A{"End"}
+    DECISION2A -->|"No"| SAVE_WATER_WHILE_BRUSHING["Within biking distance?"]
+    SAVE_WATER_WHILE_BRUSHING --> OUTPUT3[/Commitment to reduce emissions/]
+    DECISION2A -->|"Yes"| SHORT_SHOWER["Switch to low-energy appliances"]
+    SHORT_SHOWER --> GREY_WATER_SYSTEM["Turn off water"]
+    GREY_WATER_SYSTEM --> RECYCLE_HOUSE_WATER["Use energy-saving bulbs"]
+    RECYCLE_HOUSE_WATER --> WASH_CAR_BUCKET["Public transportation available?"]
+    WASH_CAR_BUCKET --> OUTPUT3
+    
+    OUTPUT3 --> DECISION3A{"Invest in carbon offsets"}
+    DECISION3A -->|"No"| TURN_OFF_LIGHTS["Leaving a room?"]
+    TURN_OFF_LIGHTS --> OUTPUT4[/"Install grey water system"/]
+    DECISION3A -->|"Yes"| DECISION3B{Contribution to GHG reduction}
+    
+    DECISION3B -->|"No"| USE_LESS_HVAC["Recycle water for garden"]
+    USE_LESS_HVAC --> OUTPUT4
+    DECISION3B -->|"Yes"| TURN_OFF_APPLIANCES[Access to public transport or carpooling]
+    TURN_OFF_APPLIANCES --> ENERGY_SAVING_BULBS["Start"]
+    ENERGY_SAVING_BULBS --> MASON_JAR_LUMINARIES["Take shorter showers"]
+    MASON_JAR_LUMINARIES --> LOW_ENERGY_APPLIANCES["Brushing teeth or washing hands?"]
+    LOW_ENERGY_APPLIANCES --> OUTPUT4
+    
+    OUTPUT4 --> OUTPUT5[/Awareness of water usage habits/]
+    OUTPUT5 --> OUTPUT6[/"Is it summer or winter?"/]
+    OUTPUT6 --> OUTPUT7[/"Take public transportation"/]
+    
+    OUTPUT7 --> END([Bicycle or human-powered transport])

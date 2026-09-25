@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start])
+End([End])
+EmptyEnd([EmptyEnd])
+
+EHR[(EHR)]
+Notify[/Notify/]
+
+Start --> Arrival
+
+subgraph Triage_and_Registration [Triage_and_Registration]
+Arrival[Arrival]
+Register[/Register/]
+CreateRecord[[CreateRecord]]
+TriageAssess[TriageAssess]
+Priority{Priority}
+Arrival --> Register
+Register --> CreateRecord
+CreateRecord --> TriageAssess
+TriageAssess --> Priority
+end
+
+CreateRecord -- Record updated --> EHR
+
+Priority -- Yes --> Resuscitation
+Priority -- No --> WaitArea
+
+subgraph Immediate_Care [Immediate_Care]
+Resuscitation[[Resuscitation]]
+Stabilize[Stabilize]
+CriticalTests[/CriticalTests/]
+Resuscitation --> Stabilize
+Stabilize --> CriticalTests
+CriticalTests --> EHR
+end
+
+subgraph Standard_Evaluation [Standard_Evaluation]
+WaitArea[WaitArea]
+PrimaryEval[PrimaryEval]
+Diagnostics[/Diagnostics/]
+Results[(Results)]
+ReviewResults[ReviewResults]
+Diagnosis{Diagnosis}
+WaitArea --> PrimaryEval
+PrimaryEval --> Diagnostics
+Diagnostics --> Results
+Results --> ReviewResults
+ReviewResults --> Diagnosis
+end
+
+CriticalTests -- Results ready --> ReviewResults
+
+Diagnosis -- Yes --> AdmitProcess
+Diagnosis -- No --> DischargeProcess
+
+AdmitProcess[[AdmitProcess]]
+DischargeProcess[[DischargeProcess]]
+
+AdmitProcess --> Notify
+Notify --> End
+
+DischargeProcess --> Prescriptions
+Prescriptions[/Prescriptions/]
+Prescriptions --> End
+
+End --> EmptyEnd

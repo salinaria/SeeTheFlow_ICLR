@@ -1,0 +1,92 @@
+flowchart TD
+    A([Start Notary Signing Process])
+    B[/Receive notarization request from client/]
+    C[Capture client inquiry details in system]
+    D[[Create and open notary case file]]
+    E[Run conflict of interest check]
+    F{Conflict detected?}
+    G[Notify client of conflict and decline service]
+    H([End Process])
+    I[Schedule signing appointment]
+    J[/Send appointment confirmation to client/]
+    K[/Receive required documents from client/]
+    L[Verify identity documents]
+    M{ID valid and compliant?}
+    N[/Request additional identification documents/]
+    O[Update case file with verified ID]
+    P[Draft notarial deed or agreement]
+    Q[[Conduct internal legal review]]
+    R{Changes required?}
+    S[Revise document per legal feedback]
+    T[Approve final draft for signing]
+    U[/Prepare fee statement and cost breakdown/]
+    V{Client agrees to fees?}
+    W[Clarify fees and adjust statement if needed]
+    X[/Collect payment from client/]
+    Y[(Record payment in accounting system)]
+    Z[/Issue payment receipt/]
+    AA[Arrange required witnesses]
+    AB{Witnesses present?}
+    AC[Reschedule signing appointment]
+    AD([ ])
+    AE[Begin formal signing meeting]
+    AF[Explain document contents and implications]
+    AG{Client understands and consents?}
+    AH[Provide additional clarification]
+    AI[Obtain signatures from all parties]
+    AJ[Affix notary seal and signature]
+    AK[/Scan signed documents/]
+    AL[(Store digital copy in document database)]
+    AM[/Issue certified copies/]
+    AN[/Deliver copies to client and stakeholders/]
+    AO[Update public registry if applicable]
+    AP[(Archive physical file in records storage)]
+    AQ([End Notary Signing])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- Yes --> G
+    G --> H
+    F -- No --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M -- No --> N
+    N --> K
+    M -- Yes --> O
+    O --> P
+    P --> Q
+    Q --> R
+    R -- Yes --> S
+    S --> P
+    R -- No --> T
+    T --> U
+    U --> V
+    V -- No --> W
+    W --> U
+    V -- Yes --> X
+    X --> Y
+    Y --> Z
+    Z --> AA
+    AA --> AB
+    AB -- No --> AC
+    AC --> AD
+    AD --> I
+    AB -- Yes --> AE
+    AE --> AF
+    AF --> AG
+    AG -- No --> AH
+    AH --> AF
+    AG -- Yes --> AI
+    AI --> AJ
+    AJ --> AK
+    AK --> AL
+    AL --> AM
+    AM --> AN
+    AN --> AO
+    AO --> AP
+    AP --> AQ

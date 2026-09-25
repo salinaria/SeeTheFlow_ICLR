@@ -1,0 +1,74 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start Language Class])
+End([End of Session])
+LMS[(Learning Management System)]
+MaterialsDB[(Course Materials Database)]
+Transition([ ])
+
+Start --> Transition
+Transition --> A1
+
+%% Preparation Phase
+subgraph Preparation Phase
+A1[Review lesson objectives and agenda]
+A2[/Load attendance sheet/]
+A3{Are all materials ready?}
+A4[Prepare slides and handouts]
+A5[[Initialize classroom technology]]
+A6[Short tech check]
+end
+
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A5
+A3 -- Yes --> A6
+A5 --> A6
+A6 -->|Ready| B1
+A6 -->|Technical issue| A5
+
+%% Instruction Phase
+subgraph Instruction and Practice
+B1[Welcome students and outline goals]
+B2{Is this a new topic?}
+B3[Introduce new vocabulary and grammar]
+B4[Review previous material]
+B5[/Display examples and model sentences/]
+B6[Guided practice in pairs]
+B7[[Facilitate pronunciation drill]]
+B8{Do students demonstrate understanding?}
+end
+
+B1 --> B2
+B2 -- Yes --> B3
+B2 -- No --> B4
+B3 --> B5
+B4 --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B3
+B8 -- Yes --> C1
+
+%% Assessment and Closure
+subgraph Assessment and Closure
+C1[Independent practice activity]
+C2[/Collect student responses/]
+C3{Are learning objectives met?}
+C4[Provide corrective feedback]
+C5[[Assign homework task]]
+C6[Summarize key language points]
+end
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C1
+C3 -- Yes --> C5
+C5 --> C6
+C6 -->|Upload results| LMS
+C6 --> MaterialsDB
+LMS --> End
+MaterialsDB --> End

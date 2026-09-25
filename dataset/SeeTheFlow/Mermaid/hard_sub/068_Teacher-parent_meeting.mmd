@@ -1,0 +1,116 @@
+flowchart TD
+
+Start([Meeting Cycle Triggered])
+End([Meeting Process Closed])
+Archive[(School Records Database)]
+FeedbackDB[(Feedback Repository)]
+Transition1([ ])
+
+Start --> CheckSchedule
+
+CheckSchedule{Is meeting scheduled?}
+CheckSchedule -- No --> PlanMeeting
+CheckSchedule -- Yes --> RetrieveDetails
+
+PlanMeeting[Coordinate proposed dates with parents]
+PlanMeeting --> ConfirmSlot
+ConfirmSlot{Parent confirms availability?}
+ConfirmSlot -- No --> Reschedule
+ConfirmSlot -- Yes --> CreateCalendarEvent
+Reschedule[Offer alternative time slots]
+Reschedule --> ConfirmSlot
+CreateCalendarEvent[Add meeting to shared calendar]
+CreateCalendarEvent --> NotifyParticipants
+
+RetrieveDetails[Access scheduled meeting details]
+RetrieveDetails --> NotifyParticipants
+
+NotifyParticipants[/Send confirmation email to parents/]
+NotifyParticipants --> PreparePhase
+
+subgraph Preparation Phase
+PrepReviewRecords[Review student academic records]
+PrepCheckAttendance[Check attendance patterns]
+PrepGatherWork[Collect recent assignments and tests]
+PrepBehaviorNotes[Compile behavior observations]
+PrepStrengths[Identify strengths and achievements]
+PrepConcerns[Identify concerns and improvement areas]
+PrepAgenda[Draft structured meeting agenda]
+PrepMaterials[/Print reports and supporting documents/]
+PrepReviewRecords --> PrepCheckAttendance
+PrepCheckAttendance --> PrepGatherWork
+PrepGatherWork --> PrepBehaviorNotes
+PrepBehaviorNotes --> PrepStrengths
+PrepStrengths --> PrepConcerns
+PrepConcerns --> PrepAgenda
+PrepAgenda --> PrepMaterials
+end
+
+PreparePhase --> PrepReviewRecords
+PrepMaterials --> Transition1
+
+Transition1 --> ConductMeeting
+
+subgraph Meeting Discussion
+ConductMeeting[Welcome parents and set expectations]
+DiscussPerformance[Explain academic performance clearly]
+DiscussBehavior[Discuss classroom behavior and participation]
+ShareSamples[/Present work samples and data charts/]
+InviteParentInput[Invite parents to share observations]
+AddressConcerns{Are there major concerns?}
+ClarifyIssues[Clarify misunderstandings with examples]
+EscalateSupport[[Initiate additional support services]]
+AgreeGoals[Agree on improvement goals]
+DefineActions[Define action steps for teacher and parents]
+ScheduleFollowUp{Is follow up meeting required?}
+ConductMeeting --> DiscussPerformance
+DiscussPerformance --> DiscussBehavior
+DiscussBehavior --> ShareSamples
+ShareSamples --> InviteParentInput
+InviteParentInput --> AddressConcerns
+AddressConcerns -- Yes --> ClarifyIssues
+AddressConcerns -- No --> AgreeGoals
+ClarifyIssues --> EscalateSupport
+EscalateSupport --> AgreeGoals
+AgreeGoals --> DefineActions
+DefineActions --> ScheduleFollowUp
+end
+
+ConductMeeting --> DiscussPerformance
+
+ScheduleFollowUp -- Yes --> SetFollowUpDate
+ScheduleFollowUp -- No --> SummarizeMeeting
+
+SetFollowUpDate[Schedule follow up meeting]
+SetFollowUpDate --> SummarizeMeeting
+
+SummarizeMeeting[Summarize key points and commitments]
+SummarizeMeeting --> CollectSignatures
+
+CollectSignatures[/Obtain acknowledgment from parents/]
+CollectSignatures --> PostMeeting
+
+subgraph Post Meeting Activities
+DocumentMinutes[Document detailed meeting notes]
+UpdateStudentFile[Update student digital profile]
+SendRecapEmail[/Send recap email with action plan/]
+MonitorProgress[Monitor student progress regularly]
+EvaluateImpact{Is progress satisfactory?}
+AdjustPlan[Adjust intervention strategies]
+CloseActions[Close completed action items]
+DocumentMinutes --> UpdateStudentFile
+UpdateStudentFile --> SendRecapEmail
+SendRecapEmail --> MonitorProgress
+MonitorProgress --> EvaluateImpact
+EvaluateImpact -- No --> AdjustPlan
+EvaluateImpact -- Yes --> CloseActions
+AdjustPlan --> MonitorProgress
+CloseActions --> Archive
+end
+
+PostMeeting --> DocumentMinutes
+Archive --> FeedbackRequest
+
+FeedbackRequest[/Request parent feedback survey/]
+FeedbackRequest --> FeedbackDB
+FeedbackDB --> End

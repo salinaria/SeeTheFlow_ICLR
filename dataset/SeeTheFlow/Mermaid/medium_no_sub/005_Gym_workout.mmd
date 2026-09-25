@@ -1,0 +1,76 @@
+flowchart TD
+A([Start Workout Day])
+B[/Check gym schedule and availability/]
+C{Gym open?}
+D([ ])
+E[Travel to gym location]
+F[/Scan membership card/]
+G{Membership valid?}
+H[Update membership status]
+I[(Member Database)]
+J[[Resolve access issue]]
+K([ ])
+L[Enter locker room]
+M[Store belongings securely]
+N[/Review training plan/]
+O[(Workout History DB)]
+P{Specific goal today?}
+Q[Select strength program]
+R[Select cardio routine]
+S[[Dynamic warm-up routine]]
+T[Prepare equipment and area]
+U{Equipment available?}
+V[Wait or modify exercise]
+W[Perform main workout sets]
+X[/Log reps and weights/]
+Y{Proper form maintained?}
+Z[[Consult trainer guidance]]
+AA[Adjust technique and load]
+AB{Energy level adequate?}
+AC[Continue planned sets]
+AD[Reduce intensity]
+AE[[Cool-down and stretching]]
+AF[/Hydrate and record notes/]
+AG[(Progress Database)]
+AH[Shower and change]
+AI([End Workout])
+A --> B
+B -- Schedule confirmed --> C
+C -- Yes --> D
+C -- No --> AI
+D --> E
+E --> F
+F -- Access attempt --> G
+G -- Valid --> K
+G -- Invalid --> H
+H --> I
+I --> J
+J -- Resolved --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P -- Strength focus --> Q
+P -- Cardio focus --> R
+Q --> S
+R --> S
+S --> T
+T --> U
+U -- Available --> W
+U -- Not available --> V
+V --> W
+W --> X
+X --> Y
+Y -- Yes --> AB
+Y -- No --> Z
+Z --> AA
+AA --> AB
+AB -- Strong --> AC
+AB -- Fatigued --> AD
+AC --> AE
+AD --> AE
+AE --> AF
+AF --> AG
+AG --> AH
+AH --> AI

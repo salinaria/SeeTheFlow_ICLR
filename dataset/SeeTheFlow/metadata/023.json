@@ -1,0 +1,72 @@
+{
+  "index": 23,
+  "context": "Cleaning the house",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Cleaning Routine])\n    B([ ])\n    C[Assess the overall condition of the house]\n    D{Are cleaning supplies sufficient?}\n    E[Gather essential tools and products]\n    F[(Supply Inventory)]\n    G{Any critical items missing?}\n    H[/Purchase required supplies/]\n    I([ ])\n    J[Declutter all visible surfaces]\n    K{Laundry required?}\n    L[Start washing machine]\n    M[[Deep clean appliances]]\n    N[Perform thorough dusting in all rooms]\n    O{Floors carpeted?}\n    P[Vacuum carpets and rugs]\n    Q[Mop hard floors with disinfectant]\n    R[Clean kitchen surfaces and sink]\n    S[Sanitize bathroom fixtures]\n    T[Remove trash and replace liners]\n    U{Final inspection satisfactory?}\n    V[Complete minor touch-ups]\n    W[/Store tools and leftover supplies/]\n    X([Cleaning Complete])\n\n    A --> B\n    B --> C\n    C --> D\n    D -- Yes --> E\n    D -- No --> F\n    F --> G\n    G -- Yes --> H\n    G -- No --> E\n    H --> I\n    E --> I\n    I --> J\n    J --> K\n    K -- Yes --> L\n    K -- No --> M\n    L --> M\n    M --> N\n    N --> O\n    O -- Yes --> P\n    O -- No --> Q\n    P --> R\n    Q --> R\n    R --> S\n    S --> T\n    T --> U\n    U -- No --> V\n    V --> W\n    U -- Yes --> W\n    W --> X",
+      "validation": {
+        "ok": true,
+        "nodes": 24,
+        "edges": 28,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Cleaning Routine])\nEnd([Cleaning Complete])\nTransition([ ])\nSuppliesDB[(Cleaning Supplies Inventory)]\n\nStart --> Plan\nStart -- Check availability --> SuppliesDB\nSuppliesDB -- In stock --> Gather\nSuppliesDB -- Low stock --> Restock\nRestock[/Purchase or restock supplies/] --> Gather\n\nPlan[Assess the entire house condition]\nPlan -->|Create checklist| Checklist[/Room cleaning checklist/]\nChecklist --> Gather[Collect tools and materials]\n\nGather --> Transition\nTransition --> DeclutterStart\n\nsubgraph Preparation Phase\nDeclutterStart[Remove visible clutter from all rooms]\nSortItems{Are there items to discard?}\nTrash[/Dispose of trash properly/]\nOrganize[Return misplaced items to storage]\nDeclutterStart --> SortItems\nSortItems -- Yes --> Trash\nSortItems -- No --> Organize\nTrash --> Organize\nOrganize --> PrepComplete[[Preparation complete]]\nend\n\nPrepComplete --> RoomClean\n\nsubgraph Room Cleaning Phase\nRoomClean[Clean each room systematically]\nDust[Wipe and dust all surfaces]\nVacuum[Vacuum carpets and rugs]\nMop[Mop hard floors thoroughly]\nSanitize[/Disinfect high touch areas/]\nInspect{Is the room clean?}\nReclean[Repeat cleaning where necessary]\n\nRoomClean --> Dust\nDust --> Vacuum\nVacuum --> Mop\nMop --> Sanitize\nSanitize --> Inspect\nInspect -- No --> Reclean\nReclean --> Dust\nInspect -- Yes --> RoomDone[[Room finalized]]\nend\n\nRoomDone --> WasteCheck\n\nsubgraph Finishing Phase\nWasteCheck{Is waste bin full?}\nEmptyBin[Empty household trash bins]\nAirOut[Open windows for ventilation]\nFinalReview[Conduct final walkthrough inspection]\n\nWasteCheck -- Yes --> EmptyBin\nWasteCheck -- No --> AirOut\nEmptyBin --> AirOut\nAirOut --> FinalReview\nFinalReview -->|All tasks done| FinishTransition([ ])\nend\n\nFinishTransition --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start House Cleaning])\n    Empty1([ ])\n    GatherSupplies[Gather all necessary cleaning supplies and tools]\n    CheckInventory[/Review available cleaning products/]\n    SuppliesEnough{Are supplies sufficient?}\n    PurchaseSupplies[Purchase missing cleaning items]\n    UpdateInventory[(Inventory Records)]\n    PrepareEquipment[[Prepare and test cleaning equipment]]\n    Empty2([ ])\n    DeclutterRooms[Remove visible clutter from each room]\n    SortItems[Sort items into keep, donate, or discard]\n    ItemsToDiscard{Items to discard?}\n    TrashBin[/Dispose items in trash bin/]\n    DonateBox[/Place reusable items in donation box/]\n    OrganizeStorage[Organize remaining items into storage spaces]\n    DustSurfaces[Wipe and dust all surfaces thoroughly]\n    CleanWindows[Clean interior windows and mirrors]\n    VacuumCarpets[Vacuum carpets and rugs]\n    MopFloors[Wash and mop hard floors]\n    KitchenClean[Deep clean kitchen appliances and counters]\n    BathroomClean[Sanitize bathroom fixtures and tiles]\n    BedroomsClean[Refresh bedrooms and change linens]\n    LivingAreasClean[Clean and reset living areas]\n    InspectWork{Is the house cleaned to standard?}\n    RecleanAreas[Reclean areas that do not meet expectations]\n    LaundryProcess[[Run laundry for cleaning cloths and linens]]\n    WashingMachine[(Laundry Machine)]\n    DisposeWaste[Take out trash and recycling]\n    FinalWalkthrough[/Conduct final walkthrough inspection/]\n    End([Cleaning Complete])\n\n    Start --> Empty1\n    Empty1 --> GatherSupplies\n    GatherSupplies --> CheckInventory\n    CheckInventory --> SuppliesEnough\n    SuppliesEnough -- No --> PurchaseSupplies\n    PurchaseSupplies --> UpdateInventory\n    UpdateInventory -- Recorded --> PrepareEquipment\n    SuppliesEnough -- Yes --> PrepareEquipment\n    PrepareEquipment --> Empty2\n    Empty2 --> DeclutterRooms\n    DeclutterRooms --> SortItems\n    SortItems --> ItemsToDiscard\n    ItemsToDiscard -- Yes --> TrashBin\n    ItemsToDiscard -- Donate --> DonateBox\n    ItemsToDiscard -- No --> OrganizeStorage\n    TrashBin --> OrganizeStorage\n    DonateBox --> OrganizeStorage\n    OrganizeStorage --> DustSurfaces\n    DustSurfaces --> CleanWindows\n    CleanWindows --> VacuumCarpets\n    VacuumCarpets --> MopFloors\n    MopFloors --> KitchenClean\n    KitchenClean --> BathroomClean\n    BathroomClean --> BedroomsClean\n    BedroomsClean --> LivingAreasClean\n    LivingAreasClean --> LaundryProcess\n    LaundryProcess -- Start Cycle --> WashingMachine\n    WashingMachine -- Finished --> DisposeWaste\n    DisposeWaste --> FinalWalkthrough\n    FinalWalkthrough --> InspectWork\n    InspectWork -- No --> RecleanAreas\n    RecleanAreas --> FinalWalkthrough\n    InspectWork -- Yes --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 33,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Cleaning Routine])\nEnd([Cleaning Complete])\nPause([ ])\nSuppliesDB[(Cleaning Supplies Inventory)]\nChecklistDB[(Cleaning Checklist Log)]\n\nStart --> SuppliesDB\nSuppliesDB -->|Check stock| CheckSupplies{Are supplies available?}\nCheckSupplies -- No --> BuySupplies[/Purchase missing items/]\nBuySupplies --> SuppliesDB\nCheckSupplies -- Yes --> Pause\nPause --> ReviewPlan[/Review cleaning checklist/]\nReviewPlan --> ChecklistDB\nChecklistDB --> EnterHome[Enter cleaning mode]\n\nsubgraph Preparation Phase\nPrepDeclutter[Remove visible clutter]\nSortItems[Sort items by category]\nLaundryLoad[[Run laundry cycle]]\nTrashBag[/Collect trash into bags/]\nCheckTools{Are tools ready?}\nAssembleTools[Gather vacuum and mop]\nVentilate[Open windows for airflow]\nend\n\nEnterHome --> PrepDeclutter\nPrepDeclutter --> SortItems\nSortItems --> LaundryLoad\nLaundryLoad --> TrashBag\nTrashBag --> CheckTools\nCheckTools -- No --> AssembleTools\nAssembleTools --> Ventilate\nCheckTools -- Yes --> Ventilate\n\nsubgraph Room Cleaning Phase\nSelectRoom{Select next room}\nDustSurfaces[Wipe and dust surfaces thoroughly]\nCleanWindows[Clean windows and mirrors]\nVacuumFloor[[Vacuum carpets and rugs]]\nMopFloor[[Mop hard floors]]\nInspectRoom{Room cleaned properly?}\nend\n\nVentilate --> SelectRoom\nSelectRoom -- Living Room --> DustSurfaces\nSelectRoom -- Bedroom --> DustSurfaces\nSelectRoom -- Kitchen --> DustSurfaces\nDustSurfaces --> CleanWindows\nCleanWindows --> VacuumFloor\nVacuumFloor --> MopFloor\nMopFloor --> InspectRoom\nInspectRoom -- No --> DustSurfaces\nInspectRoom -- Yes --> UpdateLog[/Mark room as cleaned/]\nUpdateLog --> ChecklistDB\nInspectRoom -->|Next room| SelectRoom\n\nsubgraph Finishing Phase\nDisposeTrash[Take trash outside]\nFoldLaundry[Fold and store laundry]\nSanitizeTools[[Clean and store equipment]]\nFinalCheck{Final inspection passed?}\nend\n\nSelectRoom -->|All rooms done| DisposeTrash\nDisposeTrash --> FoldLaundry\nFoldLaundry --> SanitizeTools\nSanitizeTools --> FinalCheck\nFinalCheck -- No --> SelectRoom\nFinalCheck -- Yes --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 34,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Start Cleaning Routine])\nB[/Review cleaning checklist/]\nC[Gather cleaning supplies]\nD{Are supplies sufficient?}\nE[Purchase missing items]\nF[(Supply Inventory)]\nG[[Prepare Cleaning Equipment]]\nH[Declutter all rooms]\nI{Is trash present?}\nJ[Collect and bag trash]\nK[/Dispose garbage outside/]\nL([ ])\nM[Open windows for ventilation]\nN[Organize cleaning sequence]\nO[Start with high surfaces]\nP[Dust ceiling fans]\nQ[Wipe light fixtures carefully]\nR{Are surfaces stained?}\nS[Apply stain remover]\nT[Wipe walls and corners]\nU[Clean windows and mirrors]\nV[[Vacuum Carpets]]\nW{Hard floors present?}\nX[Prepare mop and bucket]\nY[Fill bucket with solution]\nZ[ ] \nAA[Mop hard floors thoroughly]\nAB[Disinfect high-touch areas]\nAC[/Sanitize switches and handles/]\nAD[Clean kitchen surfaces]\nAE{Dishes pending?}\nAF[Wash dishes]\nAG[Load dishwasher]\nAH[(Cleaning Log)]\nAI[Scrub bathroom tiles]\nAJ[Disinfect toilet and sink]\nAK{Laundry to wash?}\nAL[Start laundry cycle]\nAM[Fold clean clothes]\nAN[Inspect all rooms]\nAO{Meets cleanliness standard?}\nAP[Perform touch-up cleaning]\nAQ[/Update cleaning log/]\nAR([Cleaning Completed])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nF --> G\nD -- Yes --> G\nG --> H\nH --> I\nI -- Yes --> J\nJ --> K\nK --> L\nI -- No --> L\nL --> M\nM --> N\nN --> O\nO --> P\nP --> Q\nQ --> R\nR -- Yes --> S\nS --> T\nR -- No --> T\nT --> U\nU --> V\nV --> W\nW -- Yes --> X\nX --> Y\nY --> Z\nZ --> AA\nW -- No --> AB\nAA --> AB\nAB --> AC\nAC --> AD\nAD --> AE\nAE -- Hand wash --> AF\nAE -- Use dishwasher --> AG\nAF --> AH\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK -- Yes --> AL\nAL --> AM\nAK -- No --> AN\nAM --> AN\nAN --> AO\nAO -- No --> AP\nAP --> AQ\nAO -- Yes --> AQ\nAQ --> AR",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 50,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% مستقل nodes\nStart([Start Cleaning Routine])\nTrigger[/Cleaning request received/]\nSuppliesDB[(Cleaning Supplies Inventory)]\nChecklistDB[(Cleaning Checklist Database)]\nEnd([House is Clean and Organized])\nPause([ ])\nReview{Is the entire house clean?}\nLog[/Update cleaning log/]\n\nStart --> Trigger\nTrigger --> Pause\nPause --> Plan\nSuppliesDB -->|Check stock| Gather\nChecklistDB -->|Load tasks| Plan\nReview -- Yes --> End\nReview -- No --> Plan\nEnd --> Log\n\n%% Planning Phase\nsubgraph Planning Phase\nPlan[Create a structured cleaning plan]\nAssess[Walk through the house and assess condition]\nPriority{High priority areas?}\nGather[Gather cleaning tools and supplies]\nRestock[Purchase or restock supplies]\nSchedule[Define cleaning schedule]\nDelegate{Are helpers available?}\nAssign[Assign tasks to household members]\nPrepare[[Prepare cleaning equipment]]\nReady([ ])\nend\n\nPause --> Plan\nPlan --> Assess\nAssess --> Priority\nPriority -- Yes --> Schedule\nPriority -- No --> Schedule\nSchedule --> Delegate\nDelegate -- Yes --> Assign\nDelegate -- No --> Gather\nAssign --> Gather\nGather -->|Missing items| Restock\nRestock --> Prepare\nGather -->|All items ready| Prepare\nPrepare --> Ready\n\n%% Room Cleaning Phase\nsubgraph Room Cleaning Phase\nRoomSelect{Select next room}\nDeclutter[Remove visible clutter]\nTrash[/Dispose of trash/]\nDust[Perform dusting of surfaces]\nWipe[Wipe surfaces with cleaner]\nVacuum[Vacuum carpets and rugs]\nMop[Mop hard floors thoroughly]\nWindows[Clean windows and mirrors]\nDisinfect[Disinfect high touch areas]\nInspect{Room clean?}\nCompleteRoom([ ])\nend\n\nReady --> RoomSelect\nRoomSelect --> Declutter\nDeclutter --> Trash\nTrash --> Dust\nDust --> Wipe\nWipe --> Vacuum\nVacuum --> Mop\nMop --> Windows\nWindows --> Disinfect\nDisinfect --> Inspect\nInspect -- Yes --> CompleteRoom\nInspect -- No --> Dust\nCompleteRoom -->|Next room| RoomSelect\nCompleteRoom -->|All rooms done| Finalize\n\n%% Finishing Phase\nsubgraph Finishing Phase\nFinalize[Return supplies to storage]\nLaundry[[Run and fold laundry]]\nRefresh[/Replace linens and towels/]\nAir[Ventilate rooms for freshness]\nDispose[Take out garbage bins]\nFinalCheck[Perform final walkthrough]\nSatisfaction{Meets quality standard?}\nTouchUp[Handle remaining touch ups]\nCloseOut([ ])\nend\n\nRoomSelect -- No rooms left --> Finalize\nFinalize --> Laundry\nLaundry --> Refresh\nRefresh --> Air\nAir --> Dispose\nDispose --> FinalCheck\nFinalCheck --> Satisfaction\nSatisfaction -- Yes --> CloseOut\nSatisfaction -- No --> TouchUp\nTouchUp --> FinalCheck\nCloseOut --> Review",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 46,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

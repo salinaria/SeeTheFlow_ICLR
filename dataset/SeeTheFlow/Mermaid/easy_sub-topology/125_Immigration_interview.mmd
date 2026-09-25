@@ -1,0 +1,58 @@
+flowchart TD
+
+Start([Start])
+EndApproved([EndApproved])
+EndDenied([EndDenied])
+ExitEmpty([ExitEmpty])
+ImmDB[(ImmDB)]
+SecurityDB[(SecurityDB)]
+
+Start --> Checkin
+
+subgraph Pre-Interview Preparation
+    Checkin[Checkin]
+    VerifyID[/VerifyID/]
+    Biometrics[Biometrics]
+    UploadDocs[[UploadDocs]]
+    Completeness{Completeness}
+end
+
+Checkin --> VerifyID
+VerifyID --> Biometrics
+Biometrics --> UploadDocs
+UploadDocs --> Completeness
+Completeness -- No --> ExitEmpty
+Completeness -- Yes --> ImmDB
+
+subgraph Security and Background Review
+    BackgroundCheck[[BackgroundCheck]]
+    SecurityScreen[/SecurityScreen/]
+    SecurityClearance{SecurityClearance}
+end
+
+ImmDB --> BackgroundCheck
+BackgroundCheck --> SecurityScreen
+SecurityScreen --> SecurityDB
+SecurityDB --> SecurityClearance
+SecurityClearance -- Yes --> EndDenied
+SecurityClearance -- No --> InterviewStart
+
+subgraph Interview Assessment
+    InterviewStart[InterviewStart]
+    AssessCredibility{AssessCredibility}
+    EvaluateEligibility[EvaluateEligibility]
+    AdditionalDocs[/AdditionalDocs/]
+    FinalReview[[FinalReview]]
+end
+
+InterviewStart --> AssessCredibility
+AssessCredibility -- No --> AdditionalDocs
+AssessCredibility -- Yes --> EvaluateEligibility
+AdditionalDocs --> FinalReview
+EvaluateEligibility --> FinalReview
+FinalReview --> Decision
+
+Decision{Decision}
+FinalReview --> Decision
+Decision -- Yes --> EndApproved
+Decision -- No --> EndDenied

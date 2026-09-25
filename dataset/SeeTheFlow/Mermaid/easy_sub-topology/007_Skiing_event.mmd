@@ -1,0 +1,76 @@
+flowchart TD
+
+Start([Start])
+WeatherDB[(WeatherDB)]
+ResultsDB[(ResultsDB)]
+Transition1([Transition1])
+
+Start --> Transition1
+Transition1 --> CheckWeather
+
+CheckWeather[/CheckWeather/]
+CheckWeather --> WeatherDB
+CheckWeather -- Forecast received --> WeatherDecision{WeatherDecision}
+
+WeatherDecision -- No --> DelayEvent[DelayEvent]
+DelayEvent --> End([End])
+
+WeatherDecision -- Yes --> RegistrationOpen
+
+subgraph Registration and Preparation
+    RegistrationOpen[RegistrationOpen]
+    VerifyDocs{VerifyDocs}
+    CollectFees[/CollectFees/]
+    AssignBib[AssignBib]
+    UpdateRoster[[UpdateRoster]]
+    EquipmentCheck[EquipmentCheck]
+    GearDecision{GearDecision}
+end
+
+RegistrationOpen --> VerifyDocs
+VerifyDocs -- Approved --> CollectFees
+VerifyDocs -- Rejected --> DenyEntry[DenyEntry]
+DenyEntry --> RegistrationOpen
+CollectFees --> AssignBib
+AssignBib --> UpdateRoster
+UpdateRoster --> EquipmentCheck
+EquipmentCheck --> GearDecision
+GearDecision -- No --> FixGear[FixGear]
+FixGear --> EquipmentCheck
+GearDecision -- Yes --> ReadyQueue[ReadyQueue]
+
+subgraph Competition Phase
+    CoursePrep[CoursePrep]
+    SafetyBrief[[SafetyBrief]]
+    StartRun([StartRun])
+    RaceRun[RaceRun]
+    RecordTime[/RecordTime/]
+    TimeValid{TimeValid}
+end
+
+RegistrationOpen --> CoursePrep
+CoursePrep --> SafetyBrief
+SafetyBrief --> StartRun
+ReadyQueue --> StartRun
+StartRun --> RaceRun
+RaceRun --> RecordTime
+RecordTime -- Data captured --> TimeValid
+TimeValid -- No --> ManualReview[ManualReview]
+ManualReview --> RecordTime
+TimeValid -- Yes --> StoreResults
+
+StoreResults[StoreResults]
+StoreResults --> ResultsDB
+StoreResults --> RankAthletes[RankAthletes]
+
+subgraph Closing and Awards
+    VerifyResults[[VerifyResults]]
+    AwardCeremony[AwardCeremony]
+    PublishResults[/PublishResults/]
+end
+
+RankAthletes --> VerifyResults
+VerifyResults -- Confirmed --> AwardCeremony
+VerifyResults -- Dispute --> ManualReview
+AwardCeremony --> PublishResults
+PublishResults --> End

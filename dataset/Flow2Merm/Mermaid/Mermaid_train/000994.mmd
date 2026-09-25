@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Start"]) --> B["Select Stick 1"]
+    B --> C["Secure Stick 1"]
+    C --> D{"Is Stick 1 Secure?"}
+    D -->|"Yes"| E["Select Stick 2"]
+    D -->|"No"| C
+    E --> F["Position Observer"]
+    F --> G["Align Sticks with Star"]
+    G --> H{"Are Sticks Aligned with Star?"}
+    H -->|"Yes"| I["Wait for Star Movement"]
+    H -->|"No"| G
+    I --> J["Observe Star Movement"]
+    J --> K{"Determine Direction Based on Star Movement"}
+    K -->|"Star Moves Up"| L[/"Facing East"/]
+    K -->|"Star Moves Down"| M[/"Facing West"/]
+    K -->|"Star Moves Right"| N[/"Facing South"/]
+    K -->|"Star Moves Left"| O[/"Facing North"/]
+    K -->|"Star Moves Diagonally"| P[/"Output Intercardinal Direction"/]
+    L --> Q(["End"])
+    M --> Q
+    N --> Q
+    O --> Q
+    P --> Q

@@ -1,0 +1,66 @@
+flowchart TD
+    Start([Start])
+    End([End])
+    EmptyEnd([EmptyEnd])
+    AudienceDB[(AudienceDB)]
+    MetricsDB[(MetricsDB)]
+    Archive[(Archive)]
+
+    Start --> CP1
+
+    subgraph Content_Planning_Phase
+        CP1[CP1]
+        CP2[/CP2/]
+        CP3[CP3]
+        CP4{CP4}
+        CP5[[CP5]]
+        CP6[CP6]
+    end
+
+    subgraph Creation_and_Review
+        CR1[CR1]
+        CR2[/CR2/]
+        CR3[[CR3]]
+        CR4{CR4}
+        CR5[CR5]
+        CR6[CR6]
+    end
+
+    subgraph Publishing_and_Engagement
+        PE1[PE1]
+        PE2[PE2]
+        PE3[/PE3/]
+        PE4[PE4]
+        PE5{PE5}
+        PE6[PE6]
+        PE7[[PE7]]
+    end
+
+    CP1 --> CP2
+    CP2 -- Pull data --> AudienceDB
+    AudienceDB -- Insights --> CP3
+    CP3 --> CP4
+    CP4 -- Yes --> CP5
+    CP4 -- No --> CP6
+    CP5 --> CP6
+    CP6 --> CR1
+
+    CR1 --> CR2
+    CR2 --> CR3
+    CR3 --> CR4
+    CR4 -- No --> CR5
+    CR5 --> CR1
+    CR4 -- Yes --> CR6
+    CR6 --> PE1
+
+    PE1 -- Scheduled --> PE2
+    PE2 --> PE3
+    PE2 --> PE4
+    PE4 --> PE5
+    PE5 -- Yes --> PE6
+    PE5 -- No --> PE7
+    PE6 --> PE7
+    PE7 -- Store metrics --> MetricsDB
+    MetricsDB -- Report --> Archive
+    Archive --> End
+    End --> EmptyEnd

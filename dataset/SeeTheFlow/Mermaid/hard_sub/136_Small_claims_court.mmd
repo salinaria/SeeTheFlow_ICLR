@@ -1,0 +1,153 @@
+flowchart TD
+
+Start([Case Initiated])
+End([Case Closed])
+Void([ ])
+ArchiveDB[(Court Records Database)]
+PaymentDB[(Payment Ledger)]
+EnforcementDB[(Judgment Enforcement Registry)]
+
+Start --> IntakeForm
+End --> ArchiveDB
+
+subgraph Pre-Filing Preparation
+IntakeForm[/Claim form submitted by plaintiff/]
+ReviewDocs[Clerk reviews submission]
+CompleteCheck{Is the claim complete?}
+ReturnCorrection[Return filing for correction]
+AcceptFiling[Accept filing]
+CaseID[Generate case number]
+RecordCase[(Register case in system)]
+FeePayment[/Collect filing fee/]
+FeeDecision{Fee paid?}
+FeeWaiver[[Evaluate fee waiver request]]
+WaiverDecision{Waiver approved?}
+RejectCase[Reject filing]
+NotifyPlaintiff[/Notify plaintiff of status/]
+
+IntakeForm --> ReviewDocs
+ReviewDocs --> CompleteCheck
+CompleteCheck -- No --> ReturnCorrection
+ReturnCorrection --> NotifyPlaintiff
+CompleteCheck -- Yes --> AcceptFiling
+AcceptFiling --> CaseID
+CaseID --> RecordCase
+RecordCase --> FeePayment
+FeePayment --> FeeDecision
+FeeDecision -- No --> FeeWaiver
+FeeWaiver --> WaiverDecision
+WaiverDecision -- Denied --> RejectCase
+RejectCase --> NotifyPlaintiff
+WaiverDecision -- Approved --> NotifyPlaintiff
+FeeDecision -- Yes --> NotifyPlaintiff
+end
+
+NotifyPlaintiff --> ServiceProcess
+
+subgraph Service of Process
+ServiceProcess[Prepare service documents]
+SelectMethod{Select service method}
+PersonalService[Arrange personal service]
+MailService[Send certified mail]
+ServiceAttempt[/Attempt service on defendant/]
+ServiceSuccess{Was service successful?}
+RetryService[Retry or alternative service]
+AffidavitService[/File proof of service/]
+
+ServiceProcess --> SelectMethod
+SelectMethod -- Personal --> PersonalService
+SelectMethod -- Mail --> MailService
+PersonalService --> ServiceAttempt
+MailService --> ServiceAttempt
+ServiceAttempt --> ServiceSuccess
+ServiceSuccess -- No --> RetryService
+RetryService --> ServiceAttempt
+ServiceSuccess -- Yes --> AffidavitService
+end
+
+AffidavitService --> PreHearing
+
+subgraph Pre-Hearing Management
+PreHearing[Schedule hearing date]
+NotifyDefendant[/Send hearing notice/]
+ResponseReceived{Did defendant respond?}
+Counterclaim[[Process counterclaim]]
+MediationOption{Offer mediation?}
+ConductMediation[[Facilitate mediation session]]
+SettlementReached{Settlement reached?}
+RecordSettlement[/Document settlement agreement/]
+PrepareTrial[Prepare for trial]
+ExchangeEvidence[/Exchange evidence/]
+
+PreHearing --> NotifyDefendant
+NotifyDefendant --> ResponseReceived
+ResponseReceived -- Yes --> Counterclaim
+ResponseReceived -- No --> PrepareTrial
+Counterclaim --> MediationOption
+MediationOption -- Yes --> ConductMediation
+ConductMediation --> SettlementReached
+SettlementReached -- Yes --> RecordSettlement
+SettlementReached -- No --> PrepareTrial
+MediationOption -- No --> PrepareTrial
+PrepareTrial --> ExchangeEvidence
+end
+
+RecordSettlement --> End
+ExchangeEvidence --> HearingPhase
+
+subgraph Court Hearing
+HearingPhase[Conduct small claims hearing]
+PlaintiffPresent{Plaintiff present?}
+DefendantPresent{Defendant present?}
+DismissCase[Dismiss case]
+DefaultJudgment[Enter default judgment]
+HearArguments[Hear testimony and review evidence]
+Deliberate[Judge deliberates]
+IssueJudgment[/Issue written judgment/]
+UpdateRecord[Update court record]
+
+HearingPhase --> PlaintiffPresent
+PlaintiffPresent -- No --> DismissCase
+DismissCase --> End
+PlaintiffPresent -- Yes --> DefendantPresent
+DefendantPresent -- No --> DefaultJudgment
+DefaultJudgment --> IssueJudgment
+DefendantPresent -- Yes --> HearArguments
+HearArguments --> Deliberate
+Deliberate --> IssueJudgment
+IssueJudgment --> UpdateRecord
+end
+
+UpdateRecord --> ArchiveDB
+IssueJudgment --> PostJudgment
+
+subgraph Post-Judgment Actions
+PostJudgment[Notify parties of judgment]
+AppealFiled{Appeal filed?}
+ProcessAppeal[[Transfer to appellate court]]
+PaymentDue[/Request payment from debtor/]
+PaymentReceived{Payment received?}
+CloseSatisfied[Mark judgment satisfied]
+InitiateEnforcement[Begin enforcement process]
+Garnishment[[Wage garnishment order]]
+Lien[[File property lien]]
+EnforcementComplete{Enforcement successful?}
+
+PostJudgment --> AppealFiled
+AppealFiled -- Yes --> ProcessAppeal
+ProcessAppeal --> End
+AppealFiled -- No --> PaymentDue
+PaymentDue --> PaymentReceived
+PaymentReceived -- Yes --> CloseSatisfied
+CloseSatisfied --> PaymentDB
+PaymentReceived -- No --> InitiateEnforcement
+InitiateEnforcement --> Garnishment
+InitiateEnforcement --> Lien
+Garnishment --> EnforcementComplete
+Lien --> EnforcementComplete
+EnforcementComplete -- Yes --> CloseSatisfied
+EnforcementComplete -- No --> Void
+end
+
+CloseSatisfied --> EnforcementDB
+EnforcementDB --> End

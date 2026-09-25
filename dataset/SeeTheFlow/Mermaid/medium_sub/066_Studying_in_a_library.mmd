@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Arrive at Library])
+Trigger[/Library Operating Hours/]
+CatalogDB[(Library Catalog Database)]
+Exit([Leave Library])
+Transition([ ])
+
+Start --> Trigger
+Trigger -- Open --> EnterBuilding
+Trigger -- Closed --> Exit
+
+EnterBuilding[Enter the building and greet staff]
+EnterBuilding --> Transition
+Transition --> LockerDecision
+
+LockerDecision{Carrying prohibited items?}
+LockerDecision -- Yes --> StoreItems
+LockerDecision -- No --> FindSeat
+
+StoreItems[Place belongings in locker]
+StoreItems --> FindSeat
+
+subgraph Preparation Phase
+FindSeat[Select a suitable study area]
+CheckNoise{Is noise level acceptable?}
+AdjustLocation[Move to quieter area]
+SetupDesk[Organize desk and materials]
+ConnectWifi[/Connect to library WiFi/]
+AccessPortal[[Access Learning Portal]]
+OpenMaterials[Open books and notes]
+ReadyState[Study setup complete]
+
+FindSeat --> CheckNoise
+CheckNoise -- No --> AdjustLocation
+AdjustLocation --> FindSeat
+CheckNoise -- Yes --> SetupDesk
+SetupDesk --> ConnectWifi
+ConnectWifi --> AccessPortal
+AccessPortal --> OpenMaterials
+OpenMaterials --> ReadyState
+end
+
+ReadyState --> StudyPlan
+
+subgraph Study Session
+StudyPlan[Create a focused study plan]
+SelectTask{Priority task identified?}
+ReviewSyllabus[/Review syllabus objectives/]
+DeepWork[Engage in focused study session]
+TakeNotes[Write summary notes]
+ShortBreak[Take short restorative break]
+TimerCheck{Break time over?}
+ResumeWork[Resume study session]
+HelpDecision{Need assistance?}
+ConsultLibrarian[Ask librarian for support]
+SearchCatalog[/Search catalog for resources/]
+RetrieveBook[Retrieve book from shelf]
+LogProgress[/Log completed topics/]
+
+StudyPlan --> SelectTask
+SelectTask -- No --> ReviewSyllabus
+ReviewSyllabus --> SelectTask
+SelectTask -- Yes --> DeepWork
+DeepWork --> TakeNotes
+TakeNotes --> ShortBreak
+ShortBreak --> TimerCheck
+TimerCheck -- No --> ShortBreak
+TimerCheck -- Yes --> ResumeWork
+ResumeWork --> HelpDecision
+HelpDecision -- Yes --> ConsultLibrarian
+ConsultLibrarian --> SearchCatalog
+SearchCatalog --> CatalogDB
+CatalogDB --> RetrieveBook
+RetrieveBook --> DeepWork
+HelpDecision -- No --> LogProgress
+LogProgress --> DeepWork
+end
+
+DeepWork --> CompletionCheck
+
+CompletionCheck{Study goals achieved?}
+CompletionCheck -- No --> StudyPlan
+CompletionCheck -- Yes --> PackUp
+
+subgraph Closure
+PackUp[Pack materials neatly]
+ReturnBooks[Return borrowed books]
+Logout[[Logout from Learning Portal]]
+CollectItems[Collect items from locker]
+ProvideFeedback[/Submit library feedback form/]
+end
+
+PackUp --> ReturnBooks
+ReturnBooks --> Logout
+Logout --> CollectItems
+CollectItems --> ProvideFeedback
+ProvideFeedback --> Exit

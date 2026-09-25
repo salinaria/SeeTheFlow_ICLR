@@ -1,0 +1,48 @@
+flowchart TD
+
+Start([Start])
+A[A]
+B[B]
+C[/C/]
+D[D]
+E[E]
+F[/F/]
+G{G}
+H[H]
+I[(I)]
+J[J]
+K{K}
+L[L]
+M[/M/]
+N[[N]] 
+O{O}
+P[P]
+Q[Q]
+R[R]
+Empty([Empty])
+End([End])
+
+Start --> A
+A -- Proposal ready --> B
+B -- Approved --> C
+B -- Rejected --> D
+D --> End
+C -- Data compiled --> E
+E --> F
+F -- Availability request sent --> G
+G -- Confirmed --> H
+G -- Changes needed --> E
+H --> I
+I --> J
+J --> K
+K -- Enough funds --> L
+K -- Shortfall --> M
+M --> K
+L -- Vendors secured --> N
+N --> O
+O -- On schedule --> P
+O -- Delays --> Q
+Q --> O
+P --> Empty
+Empty --> R
+R --> End

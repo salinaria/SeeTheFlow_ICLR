@@ -1,0 +1,49 @@
+flowchart TD
+    Start([Start])
+    Receive[Receive]
+    Create[Create]
+    EmployeeDB[(EmployeeDB)]
+    Prepare[Prepare]
+    Send[Send]
+    BackgroundDecision{BackgroundDecision}
+    Conduct[[Conduct]]
+    VendorDB[(VendorDB)]
+    BackgroundCleared{BackgroundCleared}
+    ITRequest[/ITRequest/]
+    Provision[Provision]
+    SystemsDB[(SystemsDB)]
+    Equipment[Equipment]
+    Workspace[Workspace]
+    Schedule[Schedule]
+    TrainerDecision{TrainerDecision}
+    ConductOrientation[ConductOrientation]
+    CollectPolicies[/CollectPolicies/]
+    StoreDocs[(StoreDocs)]
+    Probation[Probation]
+    End([End])
+    EmptyEnd([EmptyEnd])
+
+    Start -- Trigger --> Receive
+    Receive -- Accepted --> Create
+    Create --> EmployeeDB
+    Create --> Prepare
+    Prepare -- Completed --> Send
+    Send --> BackgroundDecision
+    BackgroundDecision -- Required --> Conduct
+    BackgroundDecision -- Not Required --> ITRequest
+    Conduct --> VendorDB
+    Conduct --> BackgroundCleared
+    BackgroundCleared -- Pass --> ITRequest
+    BackgroundCleared -- Fail --> EmptyEnd
+    ITRequest --> Provision
+    Provision --> SystemsDB
+    Provision -- Assets ready --> Equipment
+    Equipment --> Workspace
+    Workspace --> Schedule
+    Schedule --> TrainerDecision
+    TrainerDecision -- Assigned --> ConductOrientation
+    TrainerDecision -- Unavailable --> Schedule
+    ConductOrientation --> CollectPolicies
+    CollectPolicies --> StoreDocs
+    StoreDocs -- Archived --> Probation
+    Probation -- Completed --> End

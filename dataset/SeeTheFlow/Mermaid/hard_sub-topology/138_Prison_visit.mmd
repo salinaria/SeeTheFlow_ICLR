@@ -1,0 +1,140 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([START])
+END([END])
+ABORT([ABORT])
+PRISON_DB[(PRISON_DB)]
+SECURITY_DB[(SECURITY_DB)]
+NOTIFY[/NOTIFY/]
+LOG[(LOG)]
+
+START --> A1
+END --> LOG
+ABORT --> LOG
+
+subgraph Pre-Visit Authorization
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+A7{A7}
+A8[A8]
+A9[/A9/]
+A10[[A10]]
+A11([A11])
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A4 -- Yes --> A6
+A5 --> A6
+A6 --> SECURITY_DB
+SECURITY_DB --> A7
+A7 -- No --> A10
+A7 -- Yes --> A8
+A8 --> A9
+A9 --> PRISON_DB
+A10 -- Approved --> A8
+A10 -- Rejected --> ABORT
+A9 --> A11
+end
+
+subgraph Arrival and Security Screening
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4{B4}
+B5[B5]
+B6[B6]
+B7{B7}
+B8[B8]
+B9[B9]
+B10[B10]
+B11{B11}
+B12[B12]
+B13{B13}
+B14([B14])
+
+A11 --> B1
+B1 --> B2
+B2 --> B3
+B3 --> PRISON_DB
+PRISON_DB --> B4
+B4 -- No --> ABORT
+B4 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 -- Yes --> B8
+B7 -- No --> B9
+B8 --> B9
+B9 --> B10
+B10 --> B11
+B11 -- Yes --> B12
+B11 -- No --> C1
+B12 --> B13
+B13 -- No --> ABORT
+B13 -- Yes --> C1
+end
+
+subgraph Visit Execution and Monitoring
+C1[C1]
+C2[/C2/]
+C3[C3]
+C4[[C4]]
+C5[C5]
+C6{C6}
+C7[C7]
+C8{C8}
+C9[C9]
+C10[C10]
+C11[C11]
+C12{C12}
+C13[C13]
+C14[C14]
+C15([C15])
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 --> C5
+C5 --> C6
+C6 -- Yes --> C7
+C6 -- No --> C11
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C11
+C9 --> C10
+C10 --> LOG
+C9 --> ABORT
+C11 --> C12
+C12 -- No --> C5
+C12 -- Yes --> C13
+C13 --> C14
+C14 --> C15
+end
+
+C15 --> D1
+subgraph Exit and Post-Visit Processing
+D1[D1]
+D2[/D2/]
+D3[D3]
+D4[D4]
+D5{D5}
+D6[D6]
+D7([D7])
+
+D1 --> D2
+D2 --> D3
+D3 --> D4
+D4 --> PRISON_DB
+D4 --> D5
+D5 -- Yes --> D6
+D5 -- No --> END
+D6 --> NOTIFY
+NOTIFY --> END
+D2 --> D7
+end

@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Start])
+ExtAlert[/ExtAlert/]
+SIEM[(SIEM)]
+ForensicsDB[(ForensicsDB)]
+Lessons[(Lessons)]
+End([End])
+Abort([Abort])
+
+Start -->|e| Triage
+ExtAlert -->|e| Triage
+SIEM -->|e| Triage
+
+subgraph Identification and Triage
+Triage[Triage]
+Validate{Validate}
+Scope[Scope]
+Classify[Classify]
+NotifyStakeholders[NotifyStakeholders]
+LogCase[/LogCase/]
+UpdateSIEM[UpdateSIEM]
+Escalate[[Escalate]]
+Triage --> Validate
+Validate -- No --> CloseFalsePositive
+Validate -- Yes --> Scope
+Scope --> Classify
+Classify --> LogCase
+LogCase --> UpdateSIEM
+UpdateSIEM --> Escalate
+Escalate --> NotifyStakeholders
+end
+
+CloseFalsePositive[CloseFalsePositive]
+CloseFalsePositive --> End
+
+subgraph Containment
+Isolate[Isolate]
+DisableAccounts[DisableAccounts]
+BlockIPs[BlockIPs]
+ApplyFirewall[ApplyFirewall]
+ContainCheck{ContainCheck}
+ShortTerm[ShortTerm]
+LongTerm[LongTerm]
+EscalateMgmt[[EscalateMgmt]]
+NotifyStakeholders --> Isolate
+Isolate --> DisableAccounts
+DisableAccounts --> BlockIPs
+BlockIPs --> ApplyFirewall
+ApplyFirewall --> ContainCheck
+ContainCheck -- Yes --> ShortTerm
+ContainCheck -- No --> EscalateMgmt
+EscalateMgmt --> LongTerm
+ShortTerm --> LongTerm
+end
+
+subgraph Eradication and Recovery
+RootCause[RootCause]
+RemoveMalware[RemoveMalware]
+PatchSystems[PatchSystems]
+ResetCreds[ResetCreds]
+RestoreData[/RestoreData/]
+RecoveryCheck{RecoveryCheck}
+Monitor[Monitor]
+ValidateBusiness[ValidateBusiness]
+RootCause --> RemoveMalware
+RemoveMalware --> PatchSystems
+PatchSystems --> ResetCreds
+ResetCreds --> RestoreData
+RestoreData --> RecoveryCheck
+RecoveryCheck -- No --> RootCause
+RecoveryCheck -- Yes --> Monitor
+Monitor --> ValidateBusiness
+end
+
+subgraph Post Incident Activities
+CollectEvidence[CollectEvidence]
+ForensicAnalysis[[ForensicAnalysis]]
+Regulatory{Regulatory}
+NotifyAuthorities[NotifyAuthorities]
+CustomerNotice[CustomerNotice]
+InternalReport[InternalReport]
+LessonsReview[LessonsReview]
+UpdateControls[UpdateControls]
+CollectEvidence --> ForensicAnalysis
+ForensicAnalysis --> Regulatory
+Regulatory -- Yes --> NotifyAuthorities
+Regulatory -- No --> InternalReport
+NotifyAuthorities --> CustomerNotice
+CustomerNotice --> InternalReport
+InternalReport --> LessonsReview
+LessonsReview --> UpdateControls
+end
+
+LongTerm --> RootCause
+ValidateBusiness --> CollectEvidence
+ForensicAnalysis --> ForensicsDB
+UpdateControls --> Lessons
+LessonsReview --> Lessons
+UpdateControls --> End
+End --> Abort

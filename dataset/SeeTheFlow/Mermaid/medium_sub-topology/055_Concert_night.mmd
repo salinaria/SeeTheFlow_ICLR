@@ -1,0 +1,100 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+CentralDB[(CentralDB)]
+TicketDB[(TicketDB)]
+SecurityLog[(SecurityLog)]
+
+Start --> Transition1
+Transition1 --> A1
+End --> Transition2
+
+subgraph PreEvent_Preparation [PreEvent_Preparation]
+A1[A1]
+A2[/A2/]
+A3[[A3]]
+A4[A4]
+A5{A5}
+A6[A6]
+A7[A7]
+A8[/A8/]
+A9[[A9]]
+A10{A10}
+A11[A11]
+end
+
+subgraph Guest_Arrival_and_Entry [Guest_Arrival_and_Entry]
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[[B6]]
+B7[B7]
+B8{B8}
+B9[B9]
+B10[B10]
+B11[/B11/]
+end
+
+subgraph Live_Event_Operations [Live_Event_Operations]
+C1[C1]
+C2[[C2]]
+C3[C3]
+C4{C4}
+C5[C5]
+C6[C6]
+C7[/C7/]
+C8{C8}
+C9[C9]
+C10[C10]
+C11[C11]
+end
+
+A1 --> A2
+A2 -->|e| TicketDB
+TicketDB --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A6 --> A4
+A5 -- Yes --> A7
+A7 --> A8
+A8 --> A9
+A9 --> A10
+A10 -- No --> A11
+A10 -- Yes --> B1
+A11 -->|e| B1
+
+B1 --> B2
+B2 --> B3
+B3 -- Yes --> B4
+B3 -- No --> B5
+B5 --> B6
+B6 -->|e| B4
+B4 --> B7
+B7 --> B8
+B8 -- Yes --> B9
+B8 -- No --> B10
+B9 -->|e| B10
+B10 --> B11
+B11 -->|e| CentralDB
+CentralDB --> C1
+
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C5
+C4 -- No --> C6
+C5 -->|e| SecurityLog
+SecurityLog --> C6
+C6 --> C7
+C7 --> C8
+C8 -- Yes --> C9
+C8 -- No --> C10
+C9 --> C10
+C10 --> C11
+C11 -->|e| End

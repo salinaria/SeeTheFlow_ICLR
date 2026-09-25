@@ -1,0 +1,89 @@
+flowchart TD
+
+Start([Start])
+CalendarCheck[/CalendarCheck/]
+BreakLog[(BreakLog)]
+End([End])
+EmptyEnd([EmptyEnd])
+
+Start --> CalendarCheck
+CalendarCheck -- Available --> DecideLocation
+CalendarCheck -- Busy --> RescheduleBreak
+RescheduleBreak[RescheduleBreak]
+RescheduleBreak --> End
+
+subgraph Preparation Phase
+DecideLocation{DecideLocation}
+SelectSupplies[SelectSupplies]
+CheckMachine{CheckMachine}
+RefillWater[/RefillWater/]
+GrindBeans[GrindBeans]
+UsePods[UsePods]
+BoilWater[BoilWater]
+PrepareMug[PrepareMug]
+end
+
+subgraph Brewing Phase
+StartMachine[StartMachine]
+MonitorBrew[MonitorBrew]
+BrewReady{BrewReady}
+PourCoffee[PourCoffee]
+AddExtras{AddExtras}
+AddMilk[AddMilk]
+AddSugar[AddSugar]
+StirCoffee[StirCoffee]
+end
+
+subgraph Break Experience
+ChooseSpot[ChooseSpot]
+EnjoyCoffee[EnjoyCoffee]
+Socialize{Socialize}
+ChatPeers[ChatPeers]
+QuietTime[QuietTime]
+CheckTime{CheckTime}
+CleanUp[CleanUp]
+LogBreak[[LogBreak]]
+end
+
+DecideLocation -- Workplace --> SelectSupplies
+DecideLocation -- Cafe --> OrderCoffee
+OrderCoffee[OrderCoffee]
+OrderCoffee --> WaitOrder
+WaitOrder[WaitOrder]
+WaitOrder --> ReceiveOrder
+ReceiveOrder[/ReceiveOrder/]
+ReceiveOrder --> ChooseSpot
+
+SelectSupplies --> CheckMachine
+CheckMachine -- No --> RefillWater
+CheckMachine -- Yes --> GrindBeans
+RefillWater --> GrindBeans
+GrindBeans --> BoilWater
+BoilWater --> PrepareMug
+PrepareMug --> StartMachine
+UsePods --> StartMachine
+
+StartMachine --> MonitorBrew
+MonitorBrew --> BrewReady
+BrewReady -- Yes --> PourCoffee
+BrewReady -- No --> MonitorBrew
+PourCoffee --> AddExtras
+AddExtras -- Milk --> AddMilk
+AddExtras -- Sugar --> AddSugar
+AddExtras -- None --> ChooseSpot
+AddMilk --> StirCoffee
+AddSugar --> StirCoffee
+StirCoffee --> ChooseSpot
+
+ChooseSpot --> EnjoyCoffee
+EnjoyCoffee --> Socialize
+Socialize -- Yes --> ChatPeers
+Socialize -- No --> QuietTime
+ChatPeers --> CheckTime
+QuietTime --> CheckTime
+CheckTime -- No --> EnjoyCoffee
+CheckTime -- Yes --> CleanUp
+CleanUp --> LogBreak
+LogBreak --> BreakLog
+BreakLog --> End
+End --> EmptyEnd

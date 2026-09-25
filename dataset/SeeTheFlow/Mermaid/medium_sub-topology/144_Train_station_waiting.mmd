@@ -1,0 +1,71 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Idle([Idle])
+ScheduleDB[(ScheduleDB)]
+AlertSystem[(AlertSystem)]
+
+Start --> EntranceCheck
+Start --> ScheduleBoard
+
+subgraph Entry and Ticketing
+EntranceCheck{EntranceCheck}
+BuyTicket[/BuyTicket/]
+TicketMachine[[TicketMachine]]
+SecurityCheck[SecurityCheck]
+BagScan[/BagScan/]
+AccessGate{AccessGate}
+ResolveIssue[ResolveIssue]
+TicketStored[(TicketStored)]
+EntranceCheck -- No --> BuyTicket
+EntranceCheck -- Yes --> SecurityCheck
+BuyTicket --> TicketMachine
+TicketMachine -- Ticket issued --> TicketStored
+SecurityCheck --> BagScan
+BagScan --> AccessGate
+AccessGate -- No --> ResolveIssue
+AccessGate -- Yes --> ConcourseEntry[ConcourseEntry]
+ResolveIssue --> AccessGate
+end
+
+subgraph Information and Planning
+ScheduleBoard[/ScheduleBoard/]
+MobileApp[[MobileApp]]
+CheckPlatform[CheckPlatform]
+DelayCheck{DelayCheck}
+ServiceAlert[/ServiceAlert/]
+UpdateFromDB[[UpdateFromDB]]
+ScheduleBoard --> CheckPlatform
+MobileApp --> UpdateFromDB
+UpdateFromDB --> CheckPlatform
+CheckPlatform --> DelayCheck
+DelayCheck -- Yes --> ServiceAlert
+DelayCheck -- No --> PlatformProceed[PlatformProceed]
+ServiceAlert --> PlatformProceed
+end
+
+subgraph Waiting and Amenities
+PlatformProceed --> FindSeat[FindSeat]
+FindSeat --> WaitLoop{WaitLoop}
+WaitLoop -- No --> TimeUse[TimeUse]
+TimeUse --> CoffeeShop[/CoffeeShop/]
+TimeUse --> Restroom[Restroom]
+TimeUse --> ShopBrowse[ShopBrowse]
+CoffeeShop --> WaitLoop
+Restroom --> WaitLoop
+ShopBrowse --> WaitLoop
+Announcement[[Announcement]]
+WaitLoop -- Announcement heard --> Announcement
+Announcement --> PrepareBoarding[PrepareBoarding]
+end
+
+ConcourseEntry --> ScheduleBoard
+ScheduleBoard --> ScheduleDB
+ServiceAlert --> AlertSystem
+PlatformProceed --> Announcement
+PrepareBoarding --> BoardingCheck{BoardingCheck}
+BoardingCheck -- Yes --> BoardTrain[BoardTrain]
+BoardingCheck -- No --> WaitLoop
+BoardTrain --> End
+BoardTrain --> Idle

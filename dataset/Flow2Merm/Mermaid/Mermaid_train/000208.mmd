@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input: arr, arr_size"/]
+    B --> C["Initialize 'i' to 0"]
+    C --> D{"i < arr_size?"}
+    D -->|"Yes"| E["Set count to 0 for 'arr[i]'"]
+    E --> F["Initialize 'j' to 0"]
+    F --> G{"j < arr_size?"}
+    G -->|"Yes"| H{"Is arr[i] equal to arr[j]?"}
+    H -->|"Yes"| I["Increment count by 1"]
+    I --> J["Increment 'j' by 1"]
+    J --> G
+    H -->|"No"| K["Continue to next iteration of inner loop"]
+    K --> J
+    G -->|"No"| L{"Is count odd (count % 2 != 0)?"}
+    L -->|"Yes"| M[/"Return arr[i]"/]
+    M --> N(["End"])
+    L -->|"No"| O["Increment 'i' by 1"]
+    O --> D
+    D -->|"No"| P[/"Return -1"/]
+    P --> N

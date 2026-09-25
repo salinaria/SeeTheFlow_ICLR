@@ -1,0 +1,42 @@
+flowchart TD
+    A([Start Lawsuit Process])
+    B[Identify legal dispute and desired outcome]
+    C{Is there a valid legal claim?}
+    D[[Consult with an attorney]]
+    E[/Collect evidence and documentation/]
+    F[(Evidence Repository)]
+    G[Draft complaint]
+    H[/Calculate filing fees/]
+    I{Can filing fees be paid?}
+    J[Submit fee waiver request]
+    K[File complaint with court clerk]
+    L[(Court Case Management System)]
+    M[/Receive case number and summons/]
+    N[Serve defendant with complaint and summons]
+    O{Was service successful?}
+    P[File proof of service]
+    Q[[Amend service method]]
+    R([Case Proceeds to Pretrial Phase])
+    S([ ])
+
+    A --> B
+    B --> C
+    C -- No --> D
+    C -- Yes --> E
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I -- No --> J
+    I -- Yes --> K
+    J -- Approved --> K
+    J -- Denied --> S
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    O -- Yes --> P
+    O -- No --> Q
+    Q --> N
+    P --> R

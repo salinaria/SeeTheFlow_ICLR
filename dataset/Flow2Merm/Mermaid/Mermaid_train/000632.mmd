@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive miles to convert"/]
+    B --> C["Multiply miles by 1.6"]
+    C --> D[/"Provide result in km"/]
+    D --> E{"Is precise conversion needed?"}
+    E --> |"Yes"| F["Multiply miles by 1.609347218694"]
+    E --> |"No"| H(["End"])
+    F --> G[/"Provide precise result in km"/]
+    G --> I{"Is conversion back to miles needed?"}
+    I --> |"Yes"| J["Divide km by conversion factor"]
+    I --> |"No"| H
+    J --> K[/"Provide result in miles"/]
+    K --> H

@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Start"]) --> B["Decide to ask a mutual friend for the guy's number"]
+    B --> C{"Is the mutual friend willing?"}
+    C -->|"Yes"| D[/"Receive the guy's number from the mutual friend"/]
+    C -->|"No"| E["Provide an explanation to the mutual friend"]
+    E --> F{"Is the mutual friend convinced?"}
+    F -->|"Yes"| D
+    F -->|"No"| G(["End - Unable to obtain number from friend"])
+    D --> H["Create opportunities to exchange numbers with the guy"]
+    H --> I{"Opportunity to study together?"}
+    I -->|"Yes"| J["Express interest in studying together and exchange numbers"]
+    I -->|"No"| K{"Opportunity to make plans?"}
+    J --> L[/"Exchange numbers for a study session"/] --> M(["End - Process complete"])
+    K -->|"Yes"| N["Invite him to hang out and exchange numbers if interested"]
+    K -->|"No"| O{"Access to his phone?"}
+    N --> P[/"Exchange numbers to hang out"/] --> M
+    O -->|"Yes"| Q{"Permission to use his phone?"}
+    O -->|"No"| G
+    Q -->|"Yes"| R["Use his phone to call or text yourself"]
+    Q -->|"No"| G
+    R --> S[/"Save his contact information in your phone"/]
+    S --> T[/"Acquire his number through his phone"/] --> M

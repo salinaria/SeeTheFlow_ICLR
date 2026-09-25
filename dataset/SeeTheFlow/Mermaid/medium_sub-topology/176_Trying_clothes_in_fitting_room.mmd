@@ -1,0 +1,83 @@
+flowchart TD
+
+%% Independent Nodes
+Start([Start])
+Browse[/Browse/]
+InventoryDB[(InventoryDB)]
+End([End])
+Exit([Exit])
+Empty([Empty])
+
+Start --> Browse
+Browse --> CheckItem{CheckItem}
+CheckItem -- No --> Exit
+CheckItem -- Yes --> RequestRoom
+
+subgraph Preparation Phase
+    RequestRoom[RequestRoom]
+    WaitQueue{WaitQueue}
+    WaitArea[WaitArea]
+    AssignRoom[AssignRoom]
+    ProvideTag[/ProvideTag/]
+    LogItems[[LogItems]]
+end
+
+RequestRoom --> WaitQueue
+WaitQueue -- No --> WaitArea
+WaitArea --> WaitQueue
+WaitQueue -- Yes --> AssignRoom
+AssignRoom --> ProvideTag
+ProvideTag --> LogItems
+LogItems --> InventoryDB
+
+subgraph Fitting Room Activities
+    EnterRoom[EnterRoom]
+    HangItems[HangItems]
+    TryGarment[TryGarment]
+    MirrorCheck[MirrorCheck]
+    FitDecision{FitDecision}
+    ComfortCheck{ComfortCheck}
+    KeepItem[KeepItem]
+    RejectItem[RejectItem]
+    RequestAlt{RequestAlt}
+    CallAssociate[/CallAssociate/]
+    ReceiveAlt[ReceiveAlt]
+end
+
+LogItems --> EnterRoom
+EnterRoom --> HangItems
+HangItems --> TryGarment
+TryGarment --> MirrorCheck
+MirrorCheck --> FitDecision
+FitDecision -- No --> RequestAlt
+FitDecision -- Yes --> ComfortCheck
+ComfortCheck -- Yes --> KeepItem
+ComfortCheck -- No --> RejectItem
+RequestAlt -- Yes --> CallAssociate
+RequestAlt -- No --> RejectItem
+CallAssociate --> ReceiveAlt
+ReceiveAlt --> TryGarment
+
+subgraph Post Fitting Evaluation
+    FinalDecision{FinalDecision}
+    DressBack[DressBack]
+    OrganizeItems[OrganizeItems]
+    ExitRoom[ExitRoom]
+    ReturnItems[/ReturnItems/]
+    UpdateInventory[[UpdateInventory]]
+    ProceedCheckout[ProceedCheckout]
+end
+
+KeepItem --> FinalDecision
+RejectItem --> FinalDecision
+FinalDecision -- No --> DressBack
+FinalDecision -- Yes --> DressBack
+DressBack --> OrganizeItems
+OrganizeItems --> ExitRoom
+ExitRoom --> ReturnItems
+ReturnItems --> UpdateInventory
+UpdateInventory --> InventoryDB
+FinalDecision -- Purchase --> ProceedCheckout
+ProceedCheckout --> End
+FinalDecision -- Cancel --> Exit
+Exit --> Empty

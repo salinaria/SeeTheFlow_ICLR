@@ -1,0 +1,70 @@
+flowchart TD
+
+Start([Start])
+EmotionalState[(EmotionalState)]
+PastAttempts[(PastAttempts)]
+EndProcess([EndProcess])
+Abort([Abort])
+PauseNode([PauseNode])
+
+Start --> EmotionalState
+Start --> PastAttempts
+EmotionalState -- Review feelings --> SelfReflect[SelfReflect]
+PastAttempts --> SelfReflect
+SelfReflect --> DecideIntent{DecideIntent}
+DecideIntent -- No --> Abort
+DecideIntent -- Yes --> PrepareTalk[PrepareTalk]
+
+subgraph Preparation Phase
+    PrepareTalk --> ChooseSetting[ChooseSetting]
+    ChooseSetting --> TimingCheck{TimingCheck}
+    TimingCheck -- No --> Reschedule[Reschedule]
+    TimingCheck -- Yes --> PlanMessage[PlanMessage]
+    Reschedule --> PlanMessage
+    PlanMessage --> AnticipateReaction[AnticipateReaction]
+    AnticipateReaction --> SafetyAssess{SafetyAssess}
+    SafetyAssess -- Yes --> SafetyPlan[[SafetyPlan]]
+    SafetyAssess -- No --> EmotionalPrep[EmotionalPrep]
+    SafetyPlan --> EmotionalPrep
+    EmotionalPrep --> ConfirmMeeting[/ConfirmMeeting/]
+end
+
+ConfirmMeeting --> PauseNode
+PauseNode --> BeginConversation([BeginConversation])
+
+subgraph Opening Dialogue
+    BeginConversation --> StateIntent[StateIntent]
+    StateIntent --> UseILanguage[UseILanguage]
+    UseILanguage --> ObserveReaction{ObserveReaction}
+    ObserveReaction -- Calm --> ContinueExplain[ContinueExplain]
+    ObserveReaction -- Angry --> Deescalate[Deescalate]
+    ObserveReaction -- Sad --> OfferEmpathy[OfferEmpathy]
+    Deescalate --> ContinueExplain
+    OfferEmpathy --> ContinueExplain
+    ContinueExplain --> AvoidBlame[AvoidBlame]
+    AvoidBlame --> CheckUnderstanding{CheckUnderstanding}
+    CheckUnderstanding -- No --> ClarifyMessage[ClarifyMessage]
+    CheckUnderstanding -- Yes --> AcknowledgeFeelings[AcknowledgeFeelings]
+    ClarifyMessage --> AcknowledgeFeelings
+end
+
+AcknowledgeFeelings --> DecisionPoint{DecisionPoint}
+
+subgraph Boundary Setting
+    DecisionPoint -- Yes --> ReaffirmDecision[ReaffirmDecision]
+    DecisionPoint -- No --> DiscussLogistics[DiscussLogistics]
+    ReaffirmDecision --> SetBoundaries[SetBoundaries]
+    DiscussLogistics --> SetBoundaries
+    SetBoundaries --> PropertyReturn[PropertyReturn]
+    PropertyReturn --> SocialCircle[SocialCircle]
+    SocialCircle --> DigitalUpdate[/DigitalUpdate/]
+    DigitalUpdate --> SupportSuggest[SupportSuggest]
+end
+
+SupportSuggest --> EmotionalState
+SupportSuggest --> ClosingWords[ClosingWords]
+ClosingWords --> EndConversation([EndConversation])
+
+EndConversation --> SelfCare[[SelfCare]]
+SelfCare --> ReflectLearn[ReflectLearn]
+ReflectLearn --> EndProcess

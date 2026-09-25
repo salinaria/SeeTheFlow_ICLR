@@ -1,0 +1,115 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+WeatherDB[(WeatherDB)]
+SurfLog[(SurfLog)]
+Transition([Transition])
+
+Start --> CheckForecast
+Start --> PackGear
+
+CheckForecast[/CheckForecast/]
+CheckForecast -->|e| WeatherDB
+WeatherDB --> AnalyzeConditions
+
+AnalyzeConditions[AnalyzeConditions]
+AnalyzeConditions --> GoDecision
+
+GoDecision{GoDecision}
+GoDecision -->|e| End
+GoDecision -->|e| DriveToBeach
+
+PackGear[PackGear]
+PackGear --> InspectBoard
+
+InspectBoard{InspectBoard}
+InspectBoard -->|e| RepairBoard
+InspectBoard -->|e| LoadVehicle
+
+RepairBoard[[RepairBoard]]
+RepairBoard --> LoadVehicle
+
+LoadVehicle[LoadVehicle]
+LoadVehicle --> DriveToBeach
+
+DriveToBeach[DriveToBeach]
+DriveToBeach --> ArriveBeach
+
+ArriveBeach([ArriveBeach])
+
+subgraph Pre-Surf Preparation
+ArriveBeach --> ObserveOcean
+ObserveOcean[ObserveOcean]
+ObserveOcean --> ChooseEntry
+
+ChooseEntry{ChooseEntry}
+ChooseEntry -->|e| Reposition
+ChooseEntry -->|e| WarmUp
+
+Reposition[Reposition]
+Reposition --> WarmUp
+
+WarmUp[WarmUp]
+WarmUp --> SuitUp
+
+SuitUp[SuitUp]
+SuitUp --> EnterWater
+end
+
+subgraph Active Surfing Phase
+EnterWater[EnterWater]
+EnterWater --> PaddleOut
+
+PaddleOut[PaddleOut]
+PaddleOut --> OutsideBreak
+
+OutsideBreak{OutsideBreak}
+OutsideBreak -->|e| PaddleOut
+OutsideBreak -->|e| WaitWave
+
+WaitWave[WaitWave]
+WaitWave --> CatchDecision
+
+CatchDecision{CatchDecision}
+CatchDecision -->|e| WaitWave
+CatchDecision -->|e| PaddleHard
+
+PaddleHard[PaddleHard]
+PaddleHard --> PopUp
+
+PopUp[[PopUp]]
+PopUp --> RideWave
+
+RideWave[RideWave]
+RideWave --> RideOutcome
+
+RideOutcome{RideOutcome}
+RideOutcome -->|e| Recover
+RideOutcome -->|e| KickOut
+
+Recover[Recover]
+Recover --> PaddleOut
+
+KickOut[KickOut]
+KickOut --> PaddleOut
+end
+
+subgraph Post-Surf Wrap-Up
+SessionEndDecision{SessionEndDecision}
+PaddleOut -->|e| SessionEndDecision
+SessionEndDecision -->|e| ExitWater
+SessionEndDecision -->|e| WaitWave
+
+ExitWater[ExitWater]
+ExitWater --> RinseGear
+
+RinseGear[/RinseGear/]
+RinseGear --> LogSession
+
+LogSession[LogSession]
+LogSession -->|e| SurfLog
+SurfLog --> Transition
+Transition --> End
+end

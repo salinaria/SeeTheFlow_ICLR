@@ -1,0 +1,72 @@
+{
+  "index": 55,
+  "context": "Concert night",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Concert planning and scheduling begins]\nD[Confirm artist lineup]\nE[/Ticket sales platform/]\nF[(Ticketing Database)]\nG{Are tickets sold out?}\nH[Launch marketing campaigns]\nI[[Coordinate vendors and partners]] \nJ[Set up stage and sound systems]\nK[/Security briefing documents/]\nL{Security clearance approved?}\nM[Adjust security plan]\nN[Open stadium gates]\nO[/Scan digital tickets/]\nP{Valid ticket?}\nQ[Allow audience entry]\nR[Redirect to support desk]\nS[[Live performance execution]] \nT[Manage crowd and logistics]\nU{Any incidents reported?}\nV[Activate emergency response]\nW[Concert closing and audience exit]\nX[(Event Reports Database)]\nY([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- No --> H\nG -- Yes --> I\nH --> I\nI --> J\nJ --> K\nK --> L\nL -- No --> M\nL -- Yes --> N\nM --> N\nN --> O\nO --> P\nP -- Yes --> Q\nP -- No --> R\nQ --> S\nS --> T\nT --> U\nU -- Yes --> V\nU -- No --> W\nV --> W\nW --> X\nX --> Y",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 27,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nA([Stadiums])\nZ([Stadiums])\nT1([ ])\nDB[(Ticketing Database)]\nLOG[(Event Log Archive)]\n\nA -->|Gates Open| B\nB[/Guests present digital or printed tickets/] --> C{Is ticket valid?}\nC -- No --> R[Redirect guest to support desk]\nC -- Yes --> D\n\nsubgraph Pre-Event Preparation\n    D[Security screening and bag check]\n    E{Prohibited items detected?}\n    F[Confiscate item and document incident]\n    G[Allow guest to enter concourse]\n    H[/Scan ticket QR code/]\n    I[[Validate Ticket Service]]\nend\n\nD --> E\nE -- Yes --> F\nE -- No --> H\nH --> I\nI -- Verified --> G\nI -- Rejected --> R\nF --> G\n\nsubgraph Guest Experience\n    J[Guests find assigned seats]\n    K[/Display seat information screens/]\n    L{Need assistance?}\n    M[Usher guides guest to correct section]\n    N[Purchase food and merchandise]\n    O[[Process Payment]]\n    P{Payment approved?}\n    Q[Issue receipt and serve order]\nend\n\nG --> J\nJ --> K\nJ --> L\nL -- Yes --> M\nL -- No --> N\nM --> N\nN --> O\nO --> P\nP -- Approved --> Q\nP -- Declined --> N\n\nsubgraph Live Performance Management\n    S[Performers take the stage]\n    U[/Control lights and sound systems/]\n    V{Technical issue detected?}\n    W[Activate technical response protocol]\n    X[Continue scheduled setlist]\nend\n\nQ --> S\nS --> U\nU --> V\nV -- Yes --> W\nV -- No --> X\nW -->|Issue resolved| X\nX --> T1\nT1 -->|Encore finished| Y[Audience exits venue in phases]\n\nR --> LOG\nY --> DB\nY --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 32,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Concert Night Begins])\nB([ ])\nC[/Online ticket sales data/]\nD[(Ticket Database)]\nE[Review event schedule and contracts]\nF[[Security Planning Procedure]]\nG[Deploy security staff]\nH{Weather conditions acceptable?}\nI[Activate weather contingency plan]\nJ[Open stadium gates]\nK{Valid ticket presented?}\nL[Scan QR code]\nM[(Access Control System)]\nN[Grant entry wristband]\nO[Redirect to support desk]\nP[[Customer Support Handling]]\nQ[/Customer identification details/]\nR{Issue resolved?}\nS[Escalate to supervisor]\nT[Audience enters seating area]\nU[Concession stands open]\nV[(Inventory System)]\nW[Process merchandise sales]\nX[/Payment confirmation/]\nY{Payment approved?}\nZ[Issue receipt and products]\nAA[Decline transaction]\nAB[Backstage preparation]\nAC[[Artist Performance Routine]]\nAD[Live performance on stage]\nAE[Monitor crowd behavior]\nAF{Security incident detected?}\nAG[Dispatch response team]\nAH[Stabilize situation]\nAI[Encore performance]\nAJ[Close concessions]\nAK[Secure exits and clear venue]\nAL[Update financial records]\nAM[(Financial Database)]\nAN([Concert Night Ends])\n\nA --> B\nB --> C\nC -->|Store data| D\nD --> E\nE --> F\nF --> G\nG --> H\nH -->|No| I\nH -->|Yes| J\nI --> J\nJ --> K\nK -->|Yes| L\nK -->|No| O\nL --> M\nM -->|Access granted| N\nN --> T\nO --> P\nP --> Q\nQ --> R\nR -->|Yes| T\nR -->|No| S\nS --> T\nT --> U\nU --> V\nV --> W\nW --> X\nX --> Y\nY -->|Approved| Z\nY -->|Declined| AA\nZ --> AB\nAA --> U\nAB --> AC\nAC --> AD\nAD --> AE\nAE --> AF\nAF -->|Yes| AG\nAF -->|No| AI\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL -->|Record update| AM\nAM --> AN",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 44,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadium Gates Open])\nEnd([Concert Night Closed])\nTransition1([ ])\nTransition2([ ])\nCentralDB[(Event Management Database)]\nTicketDB[(Ticketing Database)]\nSecurityLog[(Security Log Repository)]\n\nStart --> Transition1\nTransition1 --> A1\nEnd --> Transition2\n\nsubgraph PreEvent_Preparation [Pre-Event Preparation]\nA1[Load production schedule and staffing plan]\nA2[/Import ticket sales data/]\nA3[[Coordinate with production crew]]\nA4[Inspect stage, lighting, and sound systems]\nA5{All equipment functional?}\nA6[Resolve technical issues immediately]\nA7[Approve venue readiness]\nA8[/Distribute final event brief to teams/]\nA9[[Artist arrival coordination]]\nA10{Artist arrived on time?}\nA11[Adjust performance timeline]\nend\n\nsubgraph Guest_Arrival_and_Entry [Guest Arrival and Entry]\nB1[Open parking areas and access roads]\nB2[/Scan digital and printed tickets/]\nB3{Valid ticket?}\nB4[Grant wristband and entry access]\nB5[Redirect guest to support desk]\nB6[[Handle ticket exceptions]]\nB7[Conduct security screening]\nB8{Security issue detected?}\nB9[Escalate to security supervisor]\nB10[Allow guest into main concourse]\nB11[/Log attendance in system/]\nend\n\nsubgraph Live_Event_Operations [Live Event Operations]\nC1[House lights dim and intro music starts]\nC2[[Launch opening act]]\nC3[Monitor crowd engagement and safety]\nC4{Medical incident reported?}\nC5[Dispatch medical response team]\nC6[Headline performance begins]\nC7[/Adjust audio and lighting in real time/]\nC8{Weather disruption?}\nC9[Activate contingency plan]\nC10[Encore performance]\nC11[Announce event conclusion]\nend\n\nA1 --> A2\nA2 -->|Sync data| TicketDB\nTicketDB --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A6\nA6 --> A4\nA5 -- Yes --> A7\nA7 --> A8\nA8 --> A9\nA9 --> A10\nA10 -- No --> A11\nA10 -- Yes --> B1\nA11 -->|Updated schedule| B1\n\nB1 --> B2\nB2 --> B3\nB3 -- Yes --> B4\nB3 -- No --> B5\nB5 --> B6\nB6 -->|Resolved| B4\nB4 --> B7\nB7 --> B8\nB8 -- Yes --> B9\nB8 -- No --> B10\nB9 -->|Cleared| B10\nB10 --> B11\nB11 -->|Store attendance| CentralDB\nCentralDB --> C1\n\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C6\nC5 -->|Incident logged| SecurityLog\nSecurityLog --> C6\nC6 --> C7\nC7 --> C8\nC8 -- Yes --> C9\nC8 -- No --> C10\nC9 --> C10\nC10 --> C11\nC11 -->|Crowd exits venue| End",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 45,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Define concert vision and objectives]\nD[Concept Brief]\nE[/Collect artist requirements/]\nF{Artist confirmed?}\nG[Negotiate contract terms]\nH[[Legal Review]]\nI[(Contract Repository)]\nJ[Secure venue booking]\nK{Venue available?}\nL[Select alternate date]\nM[Confirm production budget]\nN[(Budget Database)]\nO{Budget approved?}\nP[Revise cost structure]\nQ[Hire production manager]\nR[[Technical Planning]]\nS[Design stage and lighting layout]\nT[/Issue vendor requests/]\nU{Vendors selected?}\nV[Sign vendor agreements]\nW[(Vendor Records)]\nX[Launch marketing campaign]\nY[/Open ticket sales/]\nZ[(Ticketing System)]\nAA{Ticket sales on target?}\nAB[Adjust promotional strategy]\nAC[Coordinate security planning]\nAD[[Safety Compliance Check]]\nAE[Arrange artist travel and hospitality]\nAF[/Publish event schedule/]\nAG{Weather forecast acceptable?}\nAH[Prepare weather contingency plan]\nAI[Conduct final rehearsal]\nAJ{All systems operational?}\nAK[Resolve technical issues]\nAL[Open stadium gates]\nAM[/Scan tickets at entry/]\nAN{Capacity reached?}\nAO[Manage crowd overflow]\nAP[Start live performance]\nAQ[Monitor sound and lighting live]\nAR{Incident reported?}\nAS[Activate emergency response]\nAT[Conclude performance and encore]\nAU[/Process post-event payments/]\nAV[(Financial Records)]\nAW[Collect attendee feedback]\nAX[[Post-Event Review]]\nAY([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF -- Yes --> G\nF -- No --> C\nG --> H\nH -- Approved --> I\nH -- Revisions --> G\nI --> J\nJ --> K\nK -- Yes --> M\nK -- No --> L\nL --> J\nM --> N\nN --> O\nO -- Approved --> Q\nO -- Rework --> P\nP --> M\nQ --> R\nR --> S\nS --> T\nT --> U\nU -- Yes --> V\nU -- No --> T\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- Yes --> AC\nAA -- No --> AB\nAB --> X\nAC --> AD\nAD -- Compliant --> AE\nAD -- Issues --> AC\nAE --> AF\nAF --> AG\nAG -- Clear --> AI\nAG -- Risky --> AH\nAH --> AI\nAI --> AJ\nAJ -- Yes --> AL\nAJ -- No --> AK\nAK --> AI\nAL --> AM\nAM --> AN\nAN -- Yes --> AO\nAN -- No --> AP\nAO --> AP\nAP --> AQ\nAQ --> AR\nAR -- Yes --> AS\nAR -- No --> AT\nAS --> AT\nAT --> AU\nAU --> AV\nAV --> AW\nAW --> AX\nAX --> AY",
+      "validation": {
+        "ok": true,
+        "nodes": 51,
+        "edges": 61,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Concert Night Begins])\nEnd([Concert Night Concludes])\nTransition([ ])\n\nTicketDB[(Ticket Database)]\nArtistDB[(Artist Contracts DB)]\nInventoryDB[(Merch Inventory DB)]\nSalesDB[(Sales Records DB)]\n\nStart --> Arrival\nArrival[Guests arrive at venue entrances]\nArrival --> SecurityCheck\n\nsubgraph Pre-Event Preparation\n    Prep1[Stage equipment unloaded]\n    Prep2[Lighting and sound systems configured]\n    Prep3[[Perform soundcheck routine]] \n    Prep4{Is sound quality acceptable?}\n    Prep5[Adjust audio levels and speaker alignment]\n    Prep6[Confirm stage readiness]\n    Prep7[/Receive artist arrival confirmation/]\n    Prep8{All artists present?}\n    Prep9[Coordinate transport for delayed artist]\n    Prep10[Backstage hospitality prepared]\nend\n\nsubgraph Guest Entry and Validation\n    SecurityCheck[Security screening at gates]\n    ScanTicket[/Scan digital or paper ticket/]\n    ValidateTicket{Ticket valid?}\n    DenyEntry[Politely deny entry]\n    AllowEntry[Grant wristband and entry]\n    UpdateDB[Log entry in ticket system]\n    CrowdControl[Direct guests to seating sections]\nend\n\nsubgraph Live Performance Management\n    Intro[Play opening announcement]\n    Performer1[Opening act performs]\n    TransitionAct[Stage reset for headliner]\n    Performer2[Headliner performance begins]\n    MonitorCrowd[Monitor audience energy and safety]\n    IssueDetected{Technical issue detected?}\n    TechFix[[Execute technical recovery procedure]]\n    ContinueShow[Resume performance seamlessly]\n    Encore{Encore requested?}\n    EncorePlay[Perform encore set]\nend\n\nsubgraph Operations and Sales\n    MerchOpen[Open merchandise booths]\n    FoodOpen[Activate food and beverage stands]\n    ProcessSale[/Process customer purchase/]\n    UpdateInventory[Deduct item from inventory]\n    Restock{Inventory below threshold?}\n    RefillStock[Restock from storage]\n    RecordSale[Record transaction details]\nend\n\nsubgraph Post-Event Closure\n    Outro[Play closing announcement]\n    GuideExit[Guide audience to exits safely]\n    ClearVenue[Ensure venue is cleared]\n    Dismantle[Disassemble stage and equipment]\n    FinalReport[[Generate event performance report]]\n    ArchiveData[Archive financial and attendance data]\nend\n\nArrival --> Prep1\nPrep1 --> Prep2\nPrep2 --> Prep3\nPrep3 --> Prep4\nPrep4 -- No --> Prep5\nPrep5 --> Prep3\nPrep4 -- Yes --> Prep6\nPrep6 --> Prep7\nPrep7 --> Prep8\nPrep8 -- No --> Prep9\nPrep9 --> Prep8\nPrep8 -- Yes --> Prep10\nPrep10 --> SecurityCheck\n\nSecurityCheck --> ScanTicket\nScanTicket --> ValidateTicket\nValidateTicket -- No --> DenyEntry\nValidateTicket -- Yes --> AllowEntry\nAllowEntry --> UpdateDB\nUpdateDB --> TicketDB\nAllowEntry --> CrowdControl\nDenyEntry --> Transition\n\nCrowdControl --> Intro\nIntro --> Performer1\nPerformer1 --> TransitionAct\nTransitionAct --> Performer2\nPerformer2 --> MonitorCrowd\nMonitorCrowd --> IssueDetected\nIssueDetected -- Yes --> TechFix\nTechFix --> ContinueShow\nIssueDetected -- No --> ContinueShow\nContinueShow --> Encore\nEncore -- Yes --> EncorePlay\nEncore -- No --> Outro\nEncorePlay --> Outro\n\nMerchOpen --> ProcessSale\nFoodOpen --> ProcessSale\nProcessSale --> UpdateInventory\nUpdateInventory --> InventoryDB\nUpdateInventory --> Restock\nRestock -- Yes --> RefillStock\nRestock -- No --> RecordSale\nRefillStock --> RecordSale\nRecordSale --> SalesDB\n\nArrival -- Gates open --> MerchOpen\nArrival -- Concessions ready --> FoodOpen\n\nOutro --> GuideExit\nGuideExit --> ClearVenue\nClearVenue --> Dismantle\nDismantle --> FinalReport\nFinalReport --> ArchiveData\nArchiveData --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 53,
+        "subgraphs": 5,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

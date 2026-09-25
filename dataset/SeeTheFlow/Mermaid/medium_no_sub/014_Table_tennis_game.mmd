@@ -1,0 +1,73 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Players register for the table tennis match]
+D[(Player Database)]
+E[Inspect rackets and balls for compliance]
+F{Rackets compliant?}
+G[Replace or adjust racket]
+H[Select approved match ball]
+I{Determine match format}
+J{Best of five sets?}
+K[Initialize set and score counters]
+L[Prepare for first serve]
+M[Conduct coin toss]
+N{Player A serves first?}
+O[Execute serve according to rules]
+P{Valid serve?}
+Q[Record fault and award point]
+R[Players engage in rally exchange]
+S{Point won by server?}
+T[Update scoreboard and announce score]
+U[(Score Database)]
+V{Game point reached?}
+W[Conclude current set and switch ends]
+X{Match point reached?}
+Y[Declare match winner]
+Z([Stadiums])
+AA([ ])
+AB[[Umpire review procedure]]
+AC{Dispute raised?}
+AD[Replay the point]
+AE[/Generate official match report/]
+AF[(Match Archive Database)]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> H
+G --> H
+H --> I
+I --> J
+J -- Yes --> K
+J -- No --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> O
+O --> P
+P -- No --> Q
+P -- Yes --> R
+Q --> T
+R --> S
+S -- Yes --> T
+S -- No --> T
+T --> U
+U --> AC
+AC -- Yes --> AB
+AC -- No --> V
+AB --> AD
+AD --> R
+V -- Yes --> W
+V -- No --> L
+W --> X
+X -- Yes --> Y
+X -- No --> L
+Y --> AE
+AE --> AF
+AF --> AA
+AA --> Z

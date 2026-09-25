@@ -1,0 +1,42 @@
+flowchart TD
+    A(["Determine proximity to black"]) --> B["Hair is warm toned"]
+    B --> C{"Compare hair color to the listed tones"}
+    C -->|"No"| D[/"Match warm tones (e.g., golden blond, brown-gold)?"/]
+    C -->|"Yes"| E{"Overall coloring is warm"}
+    E -->|"No"| F[/"Use overall coloring to determine suitable colors"/]
+    E -->|"Yes"| G[/"Skin undertone yellow or peach?"/]
+    H["More cool tones present?"] --> I{"Recommended colors include silver, black, rose-brown, etc."}
+    I -->|"No"| J["Overall coloring is cool"]
+    J --> K[/"Determine if eyes are more blue-green or yellow-green"/]
+    I -->|"Yes"| L{"The closer to gray, the warmer the eye color; otherwise, it's cool"}
+    L -->|"No"| M["Combine assessments of skin, eye, and hair tones"]
+    M --> N[/"Match cool tones (e.g., strawberry blond, platinum, blue-black)?"/]
+    L -->|"Yes"| O{"Start"}
+    O -->|"No"| P["Overall coloring warm?"]
+    P --> Q[/"Are the eyes blue?"/]
+    O -->|"Yes"| R(["Recommended colors include gold, copper, camel, etc."])
+    S["Extremely dark browns are cool toned; other browns are warm"] --> T{"End"}
+    T -->|"No"| U[/"Determine proximity to pale blue-gray"/]
+    T -->|"Yes"| V{"Skin undertone pink or blue?"}
+    V -->|"No"| W[/"Skin tone may be 'olive'"/]
+    V -->|"Yes"| X(["Recommended colors include gold, copper, camel, etc."])
+    Y["Observe your eye color"] --> Z{"Skin tone is 'cool'"}
+    Z -->|"No"| AA[/"Overall coloring cool?"/]
+    Z -->|"Yes"| AB{"Hair is cool toned"}
+    AB -->|"No"| AC[/"Blue-green shades are cool toned; yellow-green shades are warm"/]
+    AB -->|"Yes"| AD(["Recommended colors include gold, copper, camel, etc."])
+    AE["Observe your skin undertone"] --> AF{"Skin tone is 'warm'"}
+    AF -->|"No"| AG[/"Are the eyes brown?"/]
+    AF -->|"Yes"| AH{"More warm tones present?"}
+    AH -->|"No"| AI[/"Are the eyes green?"/]
+    AH -->|"Yes"| AJ(["Recommended colors include gold, copper, camel, etc."])
+    D --> H
+    F --> H
+    G --> H
+    K --> S
+    N --> S
+    Q --> S
+    U --> Y
+    W --> Y
+    AC --> AE
+    AA --> AE

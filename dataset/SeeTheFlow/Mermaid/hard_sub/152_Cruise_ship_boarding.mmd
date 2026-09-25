@@ -1,0 +1,118 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Cruise Boarding Begins])
+END([Passenger Successfully Onboard])
+VOID([ ])
+CentralDB[(Passenger Manifest Database)]
+WeatherCheck[/Weather and Port Status Feed/]
+SecurityAlert[[Activate Port Security Protocol]]
+FinalizeRecord[[Sync Final Boarding Status]]
+
+START --> WeatherCheck
+WeatherCheck -- Port Open --> START
+WeatherCheck -- Port Closed --> VOID
+START --> CentralDB
+FinalizeRecord --> CentralDB
+END --> FinalizeRecord
+
+%% Subgraph 1: Pre-Arrival Planning
+subgraph Pre-Arrival Planning
+A1[Online check-in completed by guest]
+A2[/Upload travel documents/]
+A3{Documents valid?}
+A4[Send correction request email]
+A5[Issue digital boarding pass]
+A6[(Payment Processing System)]
+A7{Outstanding balance?}
+A8[Settle invoice online]
+A9[[Pre-cruise health questionnaire]]
+A10{Health clearance approved?}
+A11[Flag booking for medical review]
+A12[Generate luggage tags]
+end
+
+START --> A1
+A1 --> A2
+A2 --> A3
+A3 -- No --> A4
+A4 --> A2
+A3 -- Yes --> A5
+A5 --> A7
+A7 -- Yes --> A8
+A8 --> A6
+A6 --> A7
+A7 -- No --> A9
+A9 --> A10
+A10 -- No --> A11
+A10 -- Yes --> A12
+A12 --> CentralDB
+
+%% Subgraph 2: Terminal Processing
+subgraph Terminal Processing
+B1([Passenger arrives at cruise terminal])
+B2[Verify boarding time window]
+B3{Arrival within slot?}
+B4[Direct guest to waiting area]
+B5[/Scan passport and boarding pass/]
+B6{Identity match confirmed?}
+B7[Escalate to manual verification desk]
+B8[Capture security photo]
+B9[[Run security screening]]
+B10{Security cleared?}
+B11[Secondary inspection required]
+B12[Tag and drop checked luggage]
+B13[(Baggage Tracking System)]
+B14[Issue physical key card]
+B15[/Provide ship orientation leaflet/]
+end
+
+A12 --> B1
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B4 --> B2
+B3 -- Yes --> B5
+B5 --> B6
+B6 -- No --> B7
+B7 --> B6
+B6 -- Yes --> B8
+B8 --> B9
+B9 -- Cleared --> B12
+B9 -- Issue Found --> B11
+B11 --> SecurityAlert
+B12 --> B13
+B13 --> B14
+B14 --> B15
+
+%% Subgraph 3: Onboard Activation
+subgraph Onboard Activation
+C1([Proceed up gangway])
+C2[/Scan key card at ship entry/]
+C3{System validation successful?}
+C4[Redirect to guest services]
+C5[Activate onboard spending account]
+C6[(Onboard Account Database)]
+C7[Register for muster drill]
+C8[[Safety briefing acknowledgment]]
+C9{Special assistance required?}
+C10[Escort guest to accessible cabin]
+C11[Standard cabin access granted]
+C12([Guest free to enjoy cruise])
+end
+
+B15 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C2
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 -- Yes --> C10
+C9 -- No --> C11
+C10 --> C12
+C11 --> C12
+C12 --> END

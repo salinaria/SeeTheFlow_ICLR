@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"Determine Legal Drinking Age"/]
+    B --> C{"Passenger of Legal Drinking Age?"}
+    C -->|Yes| D["Check Alcohol Packaging"]
+    C -->|No| Z(["End - Cannot carry alcohol"])
+    D --> E{"Alcohol Unopened and in Original Container?"}
+    E -->|Yes| F[/"Check Alcohol Content"/]
+    E -->|No| Z
+    F --> G{"Alcohol Content Within Legal Limit?"}
+    G -->|Yes| H[/"Determine Quantity of Alcohol"/]
+    G -->|No| Z
+    H --> I{"Quantity of Alcohol Within Allowable Limit?"}
+    I -->|Yes| J["Confirm Compliance"]
+    I -->|No| Z
+    J --> K["Contact Airline for Guidelines"]
+    K --> L[/"Obtain Airline/Country-Specific Guidelines"/]
+    L --> M(["End - All Conditions Met"])

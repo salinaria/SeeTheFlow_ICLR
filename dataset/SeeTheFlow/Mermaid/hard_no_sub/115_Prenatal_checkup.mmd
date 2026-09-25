@@ -1,0 +1,99 @@
+flowchart TD
+A([Prenatal Care Begins])
+B[/Patient schedules prenatal appointment/]
+C[Register patient demographics]
+D[(Electronic Medical Record)]
+E{Is this the first prenatal visit?}
+F[Review medical and surgical history in detail]
+G[Update interim history since last visit]
+H[/Collect insurance and consent forms/]
+I[[Verify insurance eligibility]]
+J{Insurance valid?}
+K[Provide financial counseling]
+L([ ])
+M[Measure weight and height]
+N[Calculate BMI]
+O[Record vital signs]
+P{Blood pressure elevated?}
+Q[Initiate hypertension protocol]
+R[Obtain urine sample]
+S[/Perform urine dipstick test/]
+T{Protein or glucose detected?}
+U[Order laboratory investigations]
+V[(Laboratory Information System)]
+W[Draw blood samples]
+X[/Send specimens to laboratory/]
+Y{Abnormal lab results?}
+Z[Notify obstetric provider]
+AA[[Conduct obstetric physical examination]]
+AB[Assess gestational age]
+AC{Gestational age confirmed?}
+AD[Adjust estimated due date]
+AE[Provide prenatal education and counseling]
+AF[/Discuss nutrition, supplements, and lifestyle/]
+AG{High-risk pregnancy identified?}
+AH[[Refer to maternal fetal medicine specialist]]
+AI[(Referral Registry)]
+AJ[Administer recommended vaccinations]
+AK{Ultrasound required today?}
+AL[[Perform obstetric ultrasound]]
+AM[/Document fetal heart rate/]
+AN{Fetal heart rate normal?}
+AO[Initiate fetal assessment protocol]
+AP[Update care plan]
+AQ[/Schedule next appointment/]
+AR[(Appointment System)]
+AS[Provide patient with visit summary]
+AT([Prenatal Visit Completed])
+
+A --> B
+B --> C
+C --> D
+C --> H
+H --> I
+I --> J
+J -- Yes --> M
+J -- No --> K
+K --> L
+L --> M
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> R
+R --> S
+S --> T
+T -- Yes --> U
+T -- No --> F
+U --> W
+W --> X
+X --> V
+V --> Y
+Y -- Abnormal --> Z
+Y -- Normal --> F
+Z --> AA
+F --> AA
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AC -- Yes --> AE
+AD --> AE
+AE --> AF
+AF --> AG
+AG -- Yes --> AH
+AG -- No --> AJ
+AH --> AI
+AI --> AJ
+AJ --> AK
+AK -- Yes --> AL
+AK -- No --> AM
+AL --> AM
+AM --> AN
+AN -- No --> AO
+AN -- Yes --> AP
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR --> AS
+AS --> AT

@@ -1,0 +1,72 @@
+flowchart TD
+
+A([Stadiums])
+Z([Stadiums])
+T1([ ])
+DB[(Ticketing Database)]
+LOG[(Event Log Archive)]
+
+A -->|Gates Open| B
+B[/Guests present digital or printed tickets/] --> C{Is ticket valid?}
+C -- No --> R[Redirect guest to support desk]
+C -- Yes --> D
+
+subgraph Pre-Event Preparation
+    D[Security screening and bag check]
+    E{Prohibited items detected?}
+    F[Confiscate item and document incident]
+    G[Allow guest to enter concourse]
+    H[/Scan ticket QR code/]
+    I[[Validate Ticket Service]]
+end
+
+D --> E
+E -- Yes --> F
+E -- No --> H
+H --> I
+I -- Verified --> G
+I -- Rejected --> R
+F --> G
+
+subgraph Guest Experience
+    J[Guests find assigned seats]
+    K[/Display seat information screens/]
+    L{Need assistance?}
+    M[Usher guides guest to correct section]
+    N[Purchase food and merchandise]
+    O[[Process Payment]]
+    P{Payment approved?}
+    Q[Issue receipt and serve order]
+end
+
+G --> J
+J --> K
+J --> L
+L -- Yes --> M
+L -- No --> N
+M --> N
+N --> O
+O --> P
+P -- Approved --> Q
+P -- Declined --> N
+
+subgraph Live Performance Management
+    S[Performers take the stage]
+    U[/Control lights and sound systems/]
+    V{Technical issue detected?}
+    W[Activate technical response protocol]
+    X[Continue scheduled setlist]
+end
+
+Q --> S
+S --> U
+U --> V
+V -- Yes --> W
+V -- No --> X
+W -->|Issue resolved| X
+X --> T1
+T1 -->|Encore finished| Y[Audience exits venue in phases]
+
+R --> LOG
+Y --> DB
+Y --> Z

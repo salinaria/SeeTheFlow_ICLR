@@ -1,0 +1,102 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+LogDB[(LogDB)]
+ConfigDB[(ConfigDB)]
+ArtifactRepo[(ArtifactRepo)]
+NotifyOps[/NotifyOps/]
+
+Start --> CheckTrigger
+Start --> LogInit
+
+LogInit[LogInit] --> LogDB
+CheckTrigger{CheckTrigger}
+CheckTrigger -- Scheduled --> ValidateWindow
+CheckTrigger -- Manual --> ValidateAuth
+
+ValidateAuth[ValidateAuth] --> AuthDecision
+AuthDecision{AuthDecision}
+AuthDecision -- No --> Abort
+AuthDecision -- Yes --> ValidateWindow
+
+ValidateWindow[ValidateWindow] --> WindowDecision
+WindowDecision{WindowDecision}
+WindowDecision -- No --> Reschedule
+WindowDecision -- Yes --> PreBackup
+
+Reschedule[Reschedule] --> NotifyOps
+
+subgraph Pre_Update_Assessment
+PreBackup[PreBackup]
+BackupData[/BackupData/]
+VerifyBackup{VerifyBackup}
+Inventory[Inventory]
+CheckDeps[CheckDeps]
+RiskReview[[RiskReview]]
+Approval{Approval}
+end
+
+ValidateWindow --> PreBackup
+PreBackup --> BackupData
+BackupData --> VerifyBackup
+VerifyBackup -- Failed --> Abort
+VerifyBackup -- Success --> Inventory
+Inventory --> CheckDeps
+CheckDeps --> RiskReview
+RiskReview --> Approval
+Approval -- Rejected --> Abort
+Approval -- Approved --> DownloadPkg
+
+subgraph Package_Preparation
+DownloadPkg[DownloadPkg]
+PkgSource[/PkgSource/]
+ValidateChecksum{ValidateChecksum}
+ExtractPkg[ExtractPkg]
+StageFiles[StageFiles]
+end
+
+DownloadPkg --> PkgSource
+PkgSource --> ArtifactRepo
+DownloadPkg --> ValidateChecksum
+ValidateChecksum -- No --> Abort
+ValidateChecksum -- Yes --> ExtractPkg
+ExtractPkg --> StageFiles
+StageFiles --> PreInstallCheck
+
+subgraph Installation_Process
+PreInstallCheck[PreInstallCheck]
+ServiceStop[ServiceStop]
+InstallCore[[InstallCore]]
+InstallDecision{InstallDecision}
+Rollback[[Rollback]]
+ServiceStart[ServiceStart]
+PostConfig[PostConfig]
+end
+
+PreInstallCheck --> ServiceStop
+ServiceStop --> InstallCore
+InstallCore --> InstallDecision
+InstallDecision -- Failure --> Rollback
+Rollback --> Abort
+InstallDecision -- Success --> ServiceStart
+ServiceStart --> PostConfig
+PostConfig --> PostValidation
+
+subgraph Post_Update_Validation
+PostValidation[PostValidation]
+PerfTest[PerfTest]
+ValidateResult{ValidateResult}
+UpdateDocs[UpdateDocs]
+CloseChange[CloseChange]
+end
+
+PostValidation --> PerfTest
+PerfTest --> ValidateResult
+ValidateResult -- No --> Rollback
+ValidateResult -- Yes --> UpdateDocs
+UpdateDocs --> ConfigDB
+UpdateDocs --> CloseChange
+CloseChange --> NotifyOps
+NotifyOps --> End

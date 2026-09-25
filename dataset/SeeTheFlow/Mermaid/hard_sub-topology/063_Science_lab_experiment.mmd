@@ -1,0 +1,138 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+Transition1([Transition1])
+Transition2([Transition2])
+
+ResearchDB[(ResearchDB)]
+InventoryDB[(InventoryDB)]
+ResultsDB[(ResultsDB)]
+
+Start --> Transition1
+Transition1 --> RQ
+ResultsDB --> End
+SafetyReview -- Critical issue --> Abort
+DataValidation -- Failed --> Abort
+
+subgraph Planning Phase
+RQ[RQ]
+LiteratureReview[LiteratureReview]
+Hypothesis[Hypothesis]
+Variables[Variables]
+RiskAssessment[RiskAssessment]
+SafetyReview{SafetyReview}
+ProtocolDraft[ProtocolDraft]
+PeerApproval[[PeerApproval]]
+PlanApproved{PlanApproved}
+RevisePlan[RevisePlan]
+MaterialList[MaterialList]
+BudgetCheck{BudgetCheck}
+FundingRequest[/FundingRequest/]
+FundingApproved{FundingApproved}
+Schedule[Schedule]
+end
+
+subgraph Preparation Phase
+InventoryCheck[InventoryCheck]
+StockAvailable{StockAvailable}
+OrderSupplies[/OrderSupplies/]
+ReceiveSupplies[/ReceiveSupplies/]
+EquipmentSetup[EquipmentSetup]
+Calibration[[Calibration]]
+CalibrationOK{CalibrationOK}
+FixEquipment[FixEquipment]
+SafetyBriefing[SafetyBriefing]
+AssignRoles[AssignRoles]
+end
+
+subgraph Execution Phase
+CollectBaseline[/CollectBaseline/]
+RunExperiment[RunExperiment]
+MonitorConditions[MonitorConditions]
+DeviationCheck{DeviationCheck}
+CorrectProcedure[CorrectProcedure]
+CollectData[/CollectData/]
+RepeatTrial{RepeatTrial}
+StoreSamples[StoreSamples]
+end
+
+subgraph Analysis and Reporting Phase
+DataCleaning[DataCleaning]
+DataValidation{DataValidation}
+StatAnalysis[[StatAnalysis]]
+InterpretResults[InterpretResults]
+HypothesisSupported{HypothesisSupported}
+DocumentResults[DocumentResults]
+GenerateReport[[GenerateReport]]
+PeerReviewResults[[PeerReviewResults]]
+PublishDecision{PublishDecision}
+SubmitPublication[/SubmitPublication/]
+ArchiveData[/ArchiveData/]
+end
+
+RQ --> LiteratureReview
+LiteratureReview --> Hypothesis
+Hypothesis --> Variables
+Variables --> RiskAssessment
+RiskAssessment --> SafetyReview
+SafetyReview -- Yes --> ProtocolDraft
+SafetyReview -- No --> RevisePlan
+ProtocolDraft --> PeerApproval
+PeerApproval --> PlanApproved
+PlanApproved -- No --> RevisePlan
+RevisePlan --> ProtocolDraft
+PlanApproved -- Yes --> MaterialList
+MaterialList --> BudgetCheck
+BudgetCheck -- No --> FundingRequest
+FundingRequest --> FundingApproved
+FundingApproved -- Yes --> Schedule
+FundingApproved -- No --> Abort
+BudgetCheck -- Yes --> Schedule
+
+Schedule --> InventoryCheck
+InventoryCheck --> StockAvailable
+StockAvailable -- No --> OrderSupplies
+OrderSupplies --> ReceiveSupplies
+ReceiveSupplies --> EquipmentSetup
+StockAvailable -- Yes --> EquipmentSetup
+EquipmentSetup --> Calibration
+Calibration --> CalibrationOK
+CalibrationOK -- No --> FixEquipment
+FixEquipment --> Calibration
+CalibrationOK -- Yes --> SafetyBriefing
+SafetyBriefing --> AssignRoles
+
+AssignRoles --> CollectBaseline
+CollectBaseline --> RunExperiment
+RunExperiment --> MonitorConditions
+MonitorConditions --> DeviationCheck
+DeviationCheck -- Yes --> CorrectProcedure
+CorrectProcedure --> RunExperiment
+DeviationCheck -- No --> CollectData
+CollectData --> RepeatTrial
+RepeatTrial -- Yes --> RunExperiment
+RepeatTrial -- No --> StoreSamples
+
+StoreSamples --> DataCleaning
+DataCleaning --> DataValidation
+DataValidation -- Valid --> StatAnalysis
+DataValidation -- Failed --> DataCleaning
+StatAnalysis --> InterpretResults
+InterpretResults --> HypothesisSupported
+HypothesisSupported -- No --> DocumentResults
+HypothesisSupported -- Yes --> DocumentResults
+DocumentResults --> GenerateReport
+GenerateReport --> PeerReviewResults
+PeerReviewResults --> PublishDecision
+PublishDecision -- Yes --> SubmitPublication
+PublishDecision -- No --> ArchiveData
+SubmitPublication --> ArchiveData
+ArchiveData --> ResultsDB
+ResultsDB --> Transition2
+Transition2 --> End
+
+InventoryCheck --> InventoryDB
+LiteratureReview --> ResearchDB
+CollectData --> ResultsDB

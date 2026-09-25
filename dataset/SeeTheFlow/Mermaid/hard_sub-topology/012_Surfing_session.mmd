@@ -1,0 +1,123 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition1([Transition1])
+Transition2([Transition2])
+LogDB[(LogDB)]
+WeatherAPI[/WeatherAPI/]
+
+Start --> CheckForecast
+Start --> WeatherAPI
+
+CheckForecast{CheckForecast}
+WeatherAPI --> CheckForecast
+CheckForecast -- No --> Reschedule
+CheckForecast -- Yes --> PrepareGear
+
+Reschedule[Reschedule]
+Reschedule --> End
+
+subgraph Pre_Session_Preparation [Pre_Session_Preparation]
+PrepareGear[PrepareGear]
+InspectBoard{InspectBoard}
+RepairBoard[[RepairBoard]]
+PackSupplies[PackSupplies]
+ApplySunscreen[ApplySunscreen]
+Hydrate[Hydrate]
+TravelToBeach[TravelToBeach]
+ArriveBeach([ArriveBeach])
+CheckSpot[/CheckSpot/]
+EvaluateHazards{EvaluateHazards}
+SelectEntryPoint[SelectEntryPoint]
+WarmUp[[WarmUp]]
+StoreBelongings[StoreBelongings]
+
+PrepareGear --> InspectBoard
+InspectBoard -- No --> RepairBoard
+InspectBoard -- Yes --> PackSupplies
+RepairBoard --> PackSupplies
+PackSupplies --> ApplySunscreen
+ApplySunscreen --> Hydrate
+Hydrate --> TravelToBeach
+TravelToBeach --> ArriveBeach
+ArriveBeach --> CheckSpot
+CheckSpot --> EvaluateHazards
+EvaluateHazards -- Yes --> SelectEntryPoint
+EvaluateHazards -- No --> SelectEntryPoint
+SelectEntryPoint --> WarmUp
+WarmUp --> StoreBelongings
+end
+
+StoreBelongings --> Transition1
+Transition1 --> EnterWater
+
+subgraph In_Water_Activities [In_Water_Activities]
+EnterWater[EnterWater]
+AttachLeash[AttachLeash]
+PaddleOut[PaddleOut]
+ReachLineup{ReachLineup}
+DuckDive[[DuckDive]]
+PositionBoard[PositionBoard]
+ScanHorizon[/ScanHorizon/]
+WaveComing{WaveComing}
+CommitTakeoff[CommitTakeoff]
+PopUp[[PopUp]]
+RideWave[RideWave]
+MaintainBalance{MaintainBalance}
+AdjustStance[AdjustStance]
+Wipeout[Wipeout]
+SurfaceCheck[/SurfaceCheck/]
+ClearImpactZone[ClearImpactZone]
+EndRide{EndRide}
+ReturnToLineup[ReturnToLineup]
+
+EnterWater --> AttachLeash
+AttachLeash --> PaddleOut
+PaddleOut --> ReachLineup
+ReachLineup -- No --> DuckDive
+DuckDive --> PaddleOut
+ReachLineup -- Yes --> PositionBoard
+PositionBoard --> ScanHorizon
+ScanHorizon --> WaveComing
+WaveComing -- No --> ScanHorizon
+WaveComing -- Yes --> CommitTakeoff
+CommitTakeoff --> PopUp
+PopUp --> RideWave
+RideWave --> MaintainBalance
+MaintainBalance -- Yes --> EndRide
+MaintainBalance -- No --> Wipeout
+Wipeout --> SurfaceCheck
+SurfaceCheck --> ClearImpactZone
+ClearImpactZone --> ReturnToLineup
+EndRide -- Yes --> ReturnToLineup
+ReturnToLineup --> ScanHorizon
+end
+
+ScanHorizon --> FatigueCheck
+ReturnToLineup --> FatigueCheck
+
+FatigueCheck{FatigueCheck}
+FatigueCheck -- Yes --> ScanHorizon
+FatigueCheck -- No --> ExitWater
+
+subgraph Post_Session [Post_Session]
+ExitWater[ExitWater]
+RinseGear[[RinseGear]]
+DryEquipment[DryEquipment]
+HydrateAgain[HydrateAgain]
+LogSession[/LogSession/]
+ReviewPerformance[[ReviewPerformance]]
+PlanNextSession[PlanNextSession]
+
+ExitWater --> RinseGear
+RinseGear --> DryEquipment
+DryEquipment --> HydrateAgain
+HydrateAgain --> LogSession
+LogSession --> ReviewPerformance
+ReviewPerformance --> PlanNextSession
+end
+
+LogSession --> LogDB
+PlanNextSession --> Transition2
+Transition2 --> End

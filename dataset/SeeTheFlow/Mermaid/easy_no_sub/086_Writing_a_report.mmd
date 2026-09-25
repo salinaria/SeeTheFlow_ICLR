@@ -1,0 +1,55 @@
+flowchart TD
+    Start([Start Report Writing])
+    DefinePurpose[Clarify the purpose and objectives of the report]
+    IdentifyAudience[Audience Analysis]
+    ScopeDecision{Is the scope clearly defined?}
+    AdjustScope[Refine scope and boundaries]
+    ResearchData[/Gather relevant information and data/]
+    SourceDB[(Research Repository)]
+    EvaluateSources{Are the sources credible and current?}
+    CollectNotes[Document key findings and references]
+    OutlineReport[Create a structured outline]
+    OutlineApproved{Is the outline approved?}
+    ReviseOutline[Revise outline based on feedback]
+    DraftSections[Draft report sections]
+    DataAnalysis[[Perform Data Analysis]]
+    InsertVisuals[Add charts, tables, and visuals]
+    ReviewDraft{Does the draft meet quality standards?}
+    EditContent[Edit for clarity and coherence]
+    FormatDocument[Apply formatting and style guidelines]
+    ComplianceCheck{Meets compliance requirements?}
+    FinalApproval{Is final approval granted?}
+    PublishReport[/Publish and distribute the report/]
+    ArchiveDB[(Document Archive)]
+    End([Report Completed])
+    Empty([ ])
+
+    Start --> DefinePurpose
+    DefinePurpose -- aligns with goals --> IdentifyAudience
+    IdentifyAudience --> ScopeDecision
+    ScopeDecision -- Too broad --> AdjustScope
+    ScopeDecision -- Appropriate --> ResearchData
+    AdjustScope --> ResearchData
+    ResearchData --> SourceDB
+    SourceDB -- Retrieve records --> EvaluateSources
+    EvaluateSources -- Credible --> CollectNotes
+    EvaluateSources -- Not credible --> ResearchData
+    CollectNotes --> OutlineReport
+    OutlineReport --> OutlineApproved
+    OutlineApproved -- No --> ReviseOutline
+    ReviseOutline --> OutlineReport
+    OutlineApproved -- Yes --> DraftSections
+    DraftSections --> DataAnalysis
+    DataAnalysis -- Insights generated --> InsertVisuals
+    InsertVisuals --> ReviewDraft
+    ReviewDraft -- Major issues --> EditContent
+    ReviewDraft -- Minor issues --> FormatDocument
+    EditContent --> FormatDocument
+    FormatDocument --> ComplianceCheck
+    ComplianceCheck -- Non compliant --> EditContent
+    ComplianceCheck --> FinalApproval
+    FinalApproval -- Approved --> PublishReport
+    FinalApproval -- Rejected --> EditContent
+    PublishReport -- Distribute to stakeholders --> ArchiveDB
+    ArchiveDB --> End
+    End --> Empty

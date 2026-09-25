@@ -1,0 +1,77 @@
+flowchart TD
+
+START([Stadiums])
+TRANSITION([ ])
+END([Stadiums])
+DB[(Membership and Sales Database)]
+
+START --> TRANSITION
+TRANSITION --> ENTRY
+
+subgraph Customer Entry and Access
+    ENTRY[Guests arrive at the ice skating rink]
+    TICKET[/Purchase ticket or scan membership/]
+    VERIFY{Valid ticket or membership?}
+    CREATE_ACC[Create new customer profile]
+    ISSUE_PASS[Issue wristband or entry pass]
+end
+
+ENTRY --> TICKET
+TICKET --> VERIFY
+VERIFY -- No --> CREATE_ACC
+CREATE_ACC --> DB
+VERIFY -- Yes --> ISSUE_PASS
+CREATE_ACC --> ISSUE_PASS
+ISSUE_PASS --> GEAR
+
+subgraph Equipment Rental
+    GEAR[Select rental equipment]
+    AVAIL_CHECK{Skate size available?}
+    ASSIGN[Assign skates and locker]
+    PAYMENT[/Process rental payment/]
+    UPDATE_INV[[Update inventory system]]
+end
+
+GEAR --> AVAIL_CHECK
+AVAIL_CHECK -- No --> GEAR
+AVAIL_CHECK -- Yes --> ASSIGN
+ASSIGN --> PAYMENT
+PAYMENT --> UPDATE_INV
+UPDATE_INV --> DB
+UPDATE_INV --> SAFETY
+
+subgraph Ice Rink Operations
+    SAFETY[Review safety guidelines with guests]
+    READY{Ready to enter rink?}
+    ACCESS[Open gate to ice surface]
+    SKATE[Customers skate and enjoy session]
+    INCIDENT{Accident or issue reported?}
+    RESPOND[[Initiate emergency response procedure]]
+end
+
+SAFETY --> READY
+READY -- Yes --> ACCESS
+READY -- No --> SAFETY
+ACCESS --> SKATE
+SKATE --> INCIDENT
+INCIDENT -- Yes --> RESPOND
+RESPOND --> DB
+INCIDENT -- No --> SESSION_END
+
+SESSION_END[Session time completed]
+SESSION_END --> RETURN
+
+subgraph Exit and Closure
+    RETURN[Return skates and equipment]
+    INSPECT[Inspect equipment condition]
+    DAMAGE{Any damage detected?}
+    CHARGE[/Apply damage fee/]
+    FEEDBACK[/Collect customer feedback/]
+end
+
+RETURN --> INSPECT
+INSPECT --> DAMAGE
+DAMAGE -- Yes --> CHARGE
+CHARGE --> DB
+DAMAGE -- No --> FEEDBACK
+FEEDBACK --> END

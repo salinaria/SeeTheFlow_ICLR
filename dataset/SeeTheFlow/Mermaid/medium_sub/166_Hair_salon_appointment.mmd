@@ -1,0 +1,73 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Client Needs Hair Service])
+End([Appointment Completed])
+CancelEnd([ ])
+SystemDB[(Salon Database)]
+CalendarDB[(Stylist Calendar)]
+PaymentGateway[(Payment System)]
+
+Start --> CheckChannel{Select booking channel}
+
+CheckChannel -- Online --> OnlineRequest[/Submit online booking form/]
+CheckChannel -- Phone --> PhoneCall[/Call salon receptionist/]
+CheckChannel -- Walk-in --> WalkIn[/Visit salon in person/]
+
+OnlineRequest --> CaptureDetails[Enter service, date, stylist preference]
+PhoneCall --> CaptureDetails
+WalkIn --> CaptureDetails
+
+CaptureDetails --> SystemDB
+SystemDB --> CheckAvailability[[Check stylist availability]]
+
+subgraph Booking and Scheduling
+    CheckAvailability --> SlotAvailable{Is slot available?}
+    SlotAvailable -- Yes --> ReserveSlot[Reserve selected time slot]
+    SlotAvailable -- No --> OfferAlternative[Propose alternative times]
+    OfferAlternative --> ClientDecision{Client accepts alternative?}
+    ClientDecision -- Yes --> ReserveSlot
+    ClientDecision -- No --> CancelProcess[Cancel booking request]
+    ReserveSlot --> UpdateCalendar[Update stylist calendar]
+    UpdateCalendar --> CalendarDB
+    CancelProcess --> CancelEnd
+end
+
+ReserveSlot --> ConfirmDetails[/Send booking confirmation/]
+
+subgraph Pre Appointment Preparation
+    ConfirmDetails --> ReminderSchedule[Schedule appointment reminder]
+    ReminderSchedule --> SendReminder[/Send SMS or email reminder/]
+    SendReminder --> ClientConfirm{Client confirms attendance?}
+    ClientConfirm -- Yes --> PrepareStation[Prepare tools and products]
+    ClientConfirm -- No --> RescheduleOption{Reschedule appointment?}
+    RescheduleOption -- Yes --> CheckAvailability
+    RescheduleOption -- No --> CancelProcess2[Release reserved slot]
+    CancelProcess2 --> CalendarDB
+end
+
+PrepareStation --> ClientArrival([Client Arrives at Salon])
+
+subgraph Service Execution
+    ClientArrival --> CheckIn[/Check in at reception/]
+    CheckIn --> Consultation[[Conduct hair consultation]]
+    Consultation --> ServicePlan[Define agreed service plan]
+    ServicePlan --> PerformService[Cut, color, or style hair]
+    PerformService --> QualityCheck{Client satisfied with result?}
+    QualityCheck -- Yes --> ProceedPayment
+    QualityCheck -- No --> AdjustService[Refine or correct hairstyle]
+    AdjustService --> QualityCheck
+end
+
+ProceedPayment[/Process payment/] --> PaymentGateway
+PaymentGateway -- Approved --> IssueReceipt[/Provide receipt to client/]
+PaymentGateway -- Declined --> RetryPayment{Retry payment method?}
+RetryPayment -- Yes --> ProceedPayment
+RetryPayment -- No --> HoldExit[Resolve payment issue at desk]
+
+IssueReceipt --> RebookOffer{Schedule next appointment?}
+RebookOffer -- Yes --> CheckAvailability
+RebookOffer -- No --> ThankClient[Thank client and close visit]
+
+HoldExit --> ThankClient
+ThankClient --> End

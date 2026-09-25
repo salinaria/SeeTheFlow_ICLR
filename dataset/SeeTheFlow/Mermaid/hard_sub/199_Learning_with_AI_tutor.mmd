@@ -1,0 +1,108 @@
+flowchart TD
+
+Start([Start Learning Session])
+End([Session Completed])
+Idle([ ])
+UserDB[(User Profile Database)]
+ContentDB[(Learning Content Repository)]
+ProgressDB[(Progress Database)]
+ModelAPI[[AI Tutor Engine]]
+
+Start --> Login
+Login[/Enter credentials/]
+Login -->|Submit| AuthCheck
+AuthCheck{Valid credentials?}
+AuthCheck -- Yes --> LoadProfile
+AuthCheck -- No --> AuthError
+AuthError[Display login error]
+AuthError --> Login
+
+LoadProfile[Retrieve learner profile]
+LoadProfile --> UserDB
+UserDB -->|Profile data| InitSession
+InitSession[Initialize session context]
+InitSession --> GoalInput
+
+subgraph Onboarding and Goal Setting
+GoalInput[/Describe learning goal/]
+GoalInput --> AnalyzeGoal
+AnalyzeGoal[[Interpret goal with AI]]
+AnalyzeGoal --> GoalClear
+GoalClear{Goal clearly defined?}
+GoalClear -- No --> ClarifyPrompt
+ClarifyPrompt[Ask clarifying questions]
+ClarifyPrompt --> GoalInput
+GoalClear -- Yes --> SetObjectives
+SetObjectives[Generate learning objectives]
+SetObjectives --> SelectLevel
+SelectLevel{Assess current level?}
+SelectLevel -- Yes --> Diagnostic
+SelectLevel -- No --> PlanPath
+Diagnostic[[Run diagnostic quiz]]
+Diagnostic --> EvaluateDiagnostic
+EvaluateDiagnostic[Score diagnostic results]
+EvaluateDiagnostic --> PlanPath
+PlanPath[Create personalized learning path]
+end
+
+PlanPath --> ContentDB
+ContentDB -->|Fetch modules| PresentPlan
+PresentPlan[/Show roadmap to learner/]
+PresentPlan -->|Approve plan| BeginModule
+
+subgraph Learning Cycle
+BeginModule([Begin Module])
+BeginModule --> PresentContent
+PresentContent[/Deliver lesson content/]
+PresentContent --> CheckUnderstanding
+CheckUnderstanding{Learner understands?}
+CheckUnderstanding -- No --> ProvideExplanation
+ProvideExplanation[[Generate alternative explanation]]
+ProvideExplanation --> PresentContent
+CheckUnderstanding -- Yes --> PracticeTask
+PracticeTask[Assign practice activity]
+PracticeTask --> SubmitWork
+SubmitWork[/Submit answers/]
+SubmitWork --> EvaluateWork
+EvaluateWork[[AI evaluates responses]]
+EvaluateWork --> FeedbackDecision
+FeedbackDecision{Meets mastery threshold?}
+FeedbackDecision -- No --> TargetedFeedback
+TargetedFeedback[Provide corrective feedback]
+TargetedFeedback --> RetryTask
+RetryTask[Retry practice]
+RetryTask --> SubmitWork
+FeedbackDecision -- Yes --> RecordProgress
+RecordProgress[Update mastery status]
+end
+
+RecordProgress --> ProgressDB
+ProgressDB -->|Store results| ModuleComplete
+ModuleComplete{More modules remaining?}
+ModuleComplete -- Yes --> BeginModule
+ModuleComplete -- No --> FinalAssessment
+
+subgraph Assessment and Reflection
+FinalAssessment[[Generate final assessment]]
+FinalAssessment --> TakeAssessment
+TakeAssessment[/Complete final test/]
+TakeAssessment --> GradeAssessment
+GradeAssessment[[Grade and analyze performance]]
+GradeAssessment --> PassedCheck
+PassedCheck{Overall goal achieved?}
+PassedCheck -- No --> RecommendReview
+RecommendReview[Recommend review modules]
+RecommendReview --> BeginModule
+PassedCheck -- Yes --> GenerateSummary
+GenerateSummary[Create learning summary report]
+GenerateSummary --> ReflectPrompt
+ReflectPrompt[/Prompt learner reflection/]
+ReflectPrompt --> CaptureReflection
+CaptureReflection[Store reflection notes]
+end
+
+CaptureReflection --> ProgressDB
+GenerateSummary --> PresentSummary
+PresentSummary[/Display completion report/]
+PresentSummary --> End
+End --> Idle

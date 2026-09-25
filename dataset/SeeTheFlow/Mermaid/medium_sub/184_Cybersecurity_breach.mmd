@@ -1,0 +1,77 @@
+flowchart TD
+
+Start([Security Event Detected])
+ExtAlert[/External Threat Intelligence Alert/]
+End([Incident Closed])
+PostReview([ ])
+
+RiskDB[(Risk Register Database)]
+EvidenceDB[(Forensic Evidence Repository)]
+LogDB[(Central Log Database)]
+
+Start --> SIEMAlert
+ExtAlert --> SIEMAlert
+SIEMAlert --> LogDB
+
+subgraph Detection and Analysis
+SIEMAlert[/SIEM generates high severity alert/]
+UserReport[/Employee reports suspicious activity/]
+CollectLogs[Collect system and application logs]
+AnalyzeTraffic[Analyze network traffic patterns]
+CorrelateEvents[Correlate events across systems]
+InitialAssessment{Is this a confirmed breach?}
+ClassifySeverity[Determine incident severity level]
+FalsePositive[Close as false positive]
+NotifySOC[Notify SOC manager immediately]
+UserReport --> CollectLogs
+CollectLogs --> AnalyzeTraffic
+AnalyzeTraffic --> CorrelateEvents
+CorrelateEvents --> InitialAssessment
+InitialAssessment -- No --> FalsePositive
+InitialAssessment -- Yes --> ClassifySeverity
+ClassifySeverity --> NotifySOC
+FalsePositive --> End
+end
+
+subgraph Containment
+ActivateIRP[[Activate Incident Response Plan]]
+IsolateHosts[Isolate affected endpoints]
+DisableAccounts[Disable compromised accounts]
+BlockIPs[Block malicious IP addresses]
+ContainmentCheck{Is threat contained?}
+EscalateMgmt[Inform executive management]
+NotifyLegal[Engage legal counsel]
+NotifySOC --> ActivateIRP
+ActivateIRP --> IsolateHosts
+IsolateHosts --> DisableAccounts
+DisableAccounts --> BlockIPs
+BlockIPs --> ContainmentCheck
+ContainmentCheck -- No --> IsolateHosts
+ContainmentCheck -- Yes --> EscalateMgmt
+EscalateMgmt --> NotifyLegal
+end
+
+subgraph Eradication and Recovery
+RootCause[Identify root cause of breach]
+RemoveMalware[Eradicate malware artifacts]
+PatchSystems[Apply security patches]
+ResetCreds[Force credential reset]
+RestoreSystems[Restore systems from clean backups]
+ValidateIntegrity{Systems fully restored?}
+MonitorSystems[Enhanced monitoring for recurrence]
+LessonsLearned[Conduct lessons learned session]
+NotifyLegal --> RootCause
+RootCause --> EvidenceDB
+RootCause --> RemoveMalware
+RemoveMalware --> PatchSystems
+PatchSystems --> ResetCreds
+ResetCreds --> RestoreSystems
+RestoreSystems --> ValidateIntegrity
+ValidateIntegrity -- No --> RestoreSystems
+ValidateIntegrity -- Yes --> MonitorSystems
+MonitorSystems --> LessonsLearned
+end
+
+LessonsLearned --> RiskDB
+LessonsLearned --> PostReview
+PostReview --> End

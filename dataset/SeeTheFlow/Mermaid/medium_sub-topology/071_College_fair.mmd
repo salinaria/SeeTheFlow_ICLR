@@ -1,0 +1,105 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+CentralDB[(CentralDB)]
+FeedbackDB[(FeedbackDB)]
+
+Start --> Transition
+Transition --> Vision
+
+subgraph Strategic_Planning_Phase [Strategic_Planning_Phase]
+Vision[Vision]
+Budget[Budget]
+ApproveBudget{ApproveBudget}
+ReviseBudget[ReviseBudget]
+SecureVenue[SecureVenue]
+SetDate[SetDate]
+RiskPlan[[RiskPlan]]
+Vision --> Budget
+Budget --> ApproveBudget
+ApproveBudget -- No --> ReviseBudget
+ReviseBudget --> Budget
+ApproveBudget -- Yes --> SecureVenue
+SecureVenue --> SetDate
+SetDate --> RiskPlan
+end
+
+RiskPlan --> CentralDB
+
+subgraph Exhibitor_and_Partner_Coordination [Exhibitor_and_Partner_Coordination]
+IdentifyColleges[IdentifyColleges]
+SendInvites[/SendInvites/]
+TrackResponses[/TrackResponses/]
+ConfirmParticipation{ConfirmParticipation}
+RecruitMore[RecruitMore]
+SignAgreements[[SignAgreements]]
+AssignBooths[AssignBooths]
+IdentifyColleges --> SendInvites
+SendInvites --> TrackResponses
+TrackResponses --> ConfirmParticipation
+ConfirmParticipation -- No --> RecruitMore
+RecruitMore --> SendInvites
+ConfirmParticipation -- Yes --> SignAgreements
+SignAgreements --> AssignBooths
+end
+
+AssignBooths --> CentralDB
+
+subgraph Marketing_and_Registration [Marketing_and_Registration]
+LaunchCampaign[LaunchCampaign]
+OpenRegistration[/OpenRegistration/]
+RegistrationDB[(RegistrationDB)]
+MonitorSignups[/MonitorSignups/]
+TargetMet{TargetMet}
+BoostMarketing[BoostMarketing]
+SendReminders[/SendReminders/]
+PrepareMaterials[PrepareMaterials]
+LaunchCampaign --> OpenRegistration
+OpenRegistration --> RegistrationDB
+RegistrationDB --> MonitorSignups
+MonitorSignups --> TargetMet
+TargetMet -- No --> BoostMarketing
+BoostMarketing --> LaunchCampaign
+TargetMet -- Yes --> SendReminders
+SendReminders --> PrepareMaterials
+end
+
+PrepareMaterials --> CentralDB
+
+subgraph Event_Day_Operations [Event_Day_Operations]
+SetupBooths[SetupBooths]
+CheckIn[/CheckIn/]
+InfoDesk[InfoDesk]
+HandleIssues{HandleIssues}
+ResolveIssues[[ResolveIssues]]
+RunSessions[RunSessions]
+CollectFeedback[/CollectFeedback/]
+LiveUpdates[/LiveUpdates/]
+SetupBooths --> CheckIn
+CheckIn --> InfoDesk
+InfoDesk --> HandleIssues
+HandleIssues -- Yes --> ResolveIssues
+ResolveIssues --> InfoDesk
+HandleIssues -- No --> RunSessions
+RunSessions --> CollectFeedback
+RunSessions --> LiveUpdates
+end
+
+CollectFeedback --> FeedbackDB
+LiveUpdates --> CentralDB
+FeedbackDB --> AnalyzeData
+CentralDB --> AnalyzeData
+
+AnalyzeData[AnalyzeData]
+SuccessReview{SuccessReview}
+ReportResults[/ReportResults/]
+PlanImprovements[PlanImprovements]
+
+AnalyzeData --> SuccessReview
+SuccessReview -- Yes --> ReportResults
+SuccessReview -- No --> PlanImprovements
+PlanImprovements --> ReportResults
+ReportResults --> End

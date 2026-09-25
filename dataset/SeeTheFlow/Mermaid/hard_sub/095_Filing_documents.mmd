@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Start Filing Request])
+End([Filing Completed])
+Abort([Process Terminated])
+ArchiveDB[(Records Archive Database)]
+UserDB[(User Database)]
+AuditLog[(Audit Log Store)]
+NotificationSys[[Notification Service]]
+RetentionEngine[[Retention Policy Engine]]
+EmptyNode([ ])
+
+Start --> IntakeForm
+
+%% Independent Nodes Connections
+NotificationSys --> AuditLog
+RetentionEngine --> ArchiveDB
+UserDB --> IntakeReview
+ArchiveDB --> Retrieval
+End --> EmptyNode
+
+subgraph Submission Phase
+IntakeForm[/Receive documents from user/]
+VerifyIdentity[Verify submitter credentials]
+IdentityCheck{Is identity valid?}
+RejectAccess[Reject unauthorized access]
+ProvideGuidance[Send correction instructions]
+DocChecklist[Document checklist validation]
+ChecklistOK{All required files present?}
+RequestMissing[/Request missing documents/]
+ReceiveAdditional[/Receive additional files/]
+FormatValidation[Validate file formats]
+FormatOK{Formats compliant?}
+RejectFormat[Reject invalid formats]
+MalwareScan[[Run security scan]]
+ScanClean{Files clean?}
+QuarantineFiles[Quarantine suspicious files]
+EndSubmission([Submission Closed])
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity --> IdentityCheck
+IdentityCheck -- No --> RejectAccess
+RejectAccess --> EndSubmission
+IdentityCheck -- Yes --> DocChecklist
+DocChecklist --> ChecklistOK
+ChecklistOK -- No --> RequestMissing
+RequestMissing --> ReceiveAdditional
+ReceiveAdditional --> DocChecklist
+ChecklistOK -- Yes --> FormatValidation
+FormatValidation --> FormatOK
+FormatOK -- No --> RejectFormat
+RejectFormat --> ProvideGuidance
+ProvideGuidance --> EndSubmission
+FormatOK -- Yes --> MalwareScan
+MalwareScan --> ScanClean
+ScanClean -- No --> QuarantineFiles
+QuarantineFiles --> EndSubmission
+ScanClean -- Yes --> IntakeReview
+end
+
+subgraph Review and Classification
+IntakeReview[Initial intake review]
+AssignOfficer[Assign records officer]
+ClassificationStep[Classify document type]
+PriorityCheck{High priority case?}
+ExpediteProcess[Mark for expedited handling]
+StandardProcess[Proceed with standard queue]
+MetadataEntry[/Enter metadata details/]
+MetadataComplete{Metadata complete?}
+RequestClarification[/Request clarification from submitter/]
+QualityAudit[[Quality assurance review]]
+QAApproved{QA approved?}
+ReturnForFix[Return file for correction]
+ApprovalNode([Approved for Filing])
+
+IntakeReview --> AssignOfficer
+AssignOfficer --> ClassificationStep
+ClassificationStep --> PriorityCheck
+PriorityCheck -- Yes --> ExpediteProcess
+PriorityCheck -- No --> StandardProcess
+ExpediteProcess --> MetadataEntry
+StandardProcess --> MetadataEntry
+MetadataEntry --> MetadataComplete
+MetadataComplete -- No --> RequestClarification
+RequestClarification --> MetadataEntry
+MetadataComplete -- Yes --> QualityAudit
+QualityAudit --> QAApproved
+QAApproved -- No --> ReturnForFix
+ReturnForFix --> MetadataEntry
+QAApproved -- Yes --> ApprovalNode
+end
+
+subgraph Storage and Archiving
+StoreFiles[Store documents in repository]
+GenerateIndex[Generate search index]
+IndexSuccess{Index created successfully?}
+ReindexProcess[[Rebuild index]]
+ApplyRetention[Apply retention schedule]
+EncryptFiles[Encrypt stored files]
+BackupFiles[Perform secure backup]
+BackupOK{Backup successful?}
+RetryBackup[Retry backup operation]
+LogCompletion[Record completion in audit log]
+FinalizeNotice[/Send confirmation to submitter/]
+CloseCase([Case Closed])
+
+ApprovalNode --> StoreFiles
+StoreFiles --> GenerateIndex
+GenerateIndex --> IndexSuccess
+IndexSuccess -- No --> ReindexProcess
+ReindexProcess --> GenerateIndex
+IndexSuccess -- Yes --> ApplyRetention
+ApplyRetention --> EncryptFiles
+EncryptFiles --> BackupFiles
+BackupFiles --> BackupOK
+BackupOK -- No --> RetryBackup
+RetryBackup --> BackupFiles
+BackupOK -- Yes --> LogCompletion
+LogCompletion --> FinalizeNotice
+FinalizeNotice --> CloseCase
+CloseCase --> End
+end
+
+Retrieval[Future retrieval request]
+Retrieval --> ArchiveDB

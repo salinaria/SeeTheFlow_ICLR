@@ -1,0 +1,82 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+SleepDB[(SleepDB)]
+ExternalNoise[/ExternalNoise/]
+
+Start --> Transition
+Transition --> PreCheck
+
+subgraph Pre-Sleep Preparation
+PreCheck[PreCheck]
+LightCheck{LightCheck}
+TurnOffLights[TurnOffLights]
+SetAlarm[/SetAlarm/]
+Hygiene[[Hygiene]]
+Hydrate[Hydrate]
+PreCheck --> LightCheck
+LightCheck -- No --> TurnOffLights
+LightCheck -- Yes --> SetAlarm
+TurnOffLights --> SetAlarm
+SetAlarm --> Hygiene
+Hygiene --> Hydrate
+end
+
+Hydrate --> BedroomEntry
+
+subgraph Bedroom Environment Setup
+BedroomEntry[BedroomEntry]
+TempCheck{TempCheck}
+AdjustTemp[AdjustTemp]
+CurtainCheck{CurtainCheck}
+CloseCurtains[CloseCurtains]
+PrepareBed[PrepareBed]
+BedroomEntry --> TempCheck
+TempCheck -- No --> AdjustTemp
+TempCheck -- Yes --> CurtainCheck
+AdjustTemp --> CurtainCheck
+CurtainCheck -- No --> CloseCurtains
+CurtainCheck -- Yes --> PrepareBed
+CloseCurtains --> PrepareBed
+end
+
+PrepareBed --> SleepRoutine
+
+subgraph Sleep Initiation
+SleepRoutine[[SleepRoutine]]
+MindState{MindState}
+Meditate[Meditate]
+LieDown[LieDown]
+LightsOut[/LightsOut/]
+SleepRoutine --> MindState
+MindState -- No --> Meditate
+MindState -- Yes --> LieDown
+Meditate --> LieDown
+LieDown --> LightsOut
+end
+
+LightsOut --> Drift
+
+Drift[Drift]
+Drift --> SleepCycle
+
+subgraph Sleep Cycle Management
+SleepCycle[SleepCycle]
+Disturbance{Disturbance}
+MinorAdjust[MinorAdjust]
+DeepSleep[DeepSleep]
+RecordData[/RecordData/]
+SleepCycle --> Disturbance
+Disturbance -- Yes --> MinorAdjust
+Disturbance -- No --> DeepSleep
+MinorAdjust --> SleepCycle
+DeepSleep --> RecordData
+end
+
+RecordData --> SleepDB
+ExternalNoise -- Interrupt --> Disturbance
+SleepCycle -- Morning alarm --> End
+RecordData --> End

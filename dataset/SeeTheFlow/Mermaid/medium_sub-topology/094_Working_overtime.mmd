@@ -1,0 +1,90 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Empty([Empty])
+PayrollDB[(PayrollDB)]
+TimeDB[(TimeDB)]
+
+Start --> A1
+
+subgraph Request_and_Approval_Phase [Request_and_Approval_Phase]
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+A7[A7]
+A8[A8]
+A9[/A9/]
+A10[[A10]]
+end
+
+subgraph Planning_and_Execution_Phase [Planning_and_Execution_Phase]
+B1[B1]
+B2[/B2/]
+B3[B3]
+B4[B4]
+B5{B5}
+B6[B6]
+B7[B7]
+B8[B8]
+B9[[B9]]
+end
+
+subgraph Compensation_and_Closure_Phase [Compensation_and_Closure_Phase]
+C1[/C1/]
+C2[C2]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[/C6/]
+C7[C7]
+C8[/C8/]
+C9[C9]
+end
+
+%% Flow Connections
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A8
+A4 -- Yes --> A7
+A4 -- Need details --> A5
+A5 --> A6
+A6 --> A3
+A7 --> A9
+A8 --> A9
+A9 -- Approved --> B1
+A9 -- Rejected --> End
+A7 -- Escalation required --> A10
+A10 --> A7
+
+B1 --> B2
+B2 --> TimeDB
+B1 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- No --> B6
+B6 --> B7
+B7 --> B3
+B5 -- Yes --> B8
+B8 --> B9
+B9 -- Passed --> C1
+B9 -- Failed --> B6
+
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C1
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> PayrollDB
+C6 --> C7
+C7 --> C8
+C8 --> C9
+C9 --> End
+
+End --> Empty

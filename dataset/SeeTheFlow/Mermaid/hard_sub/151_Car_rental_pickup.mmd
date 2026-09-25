@@ -1,0 +1,119 @@
+flowchart TD
+
+Start([Customer arrives at rental location])
+OnlineCheckin[/Online check-in confirmation/]
+KioskOption{Is self-service kiosk selected?}
+EndProcess([Vehicle pickup completed])
+EmptyEnd([ ])
+
+CustomerDB[(Customer Database)]
+ReservationDB[(Reservation System)]
+VehicleDB[(Fleet Database)]
+PaymentGateway[(Payment Gateway)]
+
+Start --> OnlineCheckin
+OnlineCheckin --> KioskOption
+KioskOption -- Yes --> KioskStart
+KioskOption -- No --> CounterQueue
+
+subgraph Customer_Verification_Phase [Customer Verification Phase]
+
+KioskStart[[Launch self-service kiosk]]
+CounterQueue[Wait in service queue]
+AgentGreeting[Rental agent welcomes customer]
+CollectDocs[/Collect driver license and credit card/]
+ScanLicense[Scan driver license]
+ValidateLicense{Is license valid?}
+CheckAge{Meets minimum age requirement?}
+PullReservation[Retrieve reservation details]
+VerifyIdentity{Identity match confirmed?}
+FraudCheck[[Run fraud screening]]
+VerificationComplete[Customer verification completed]
+
+KioskStart --> CollectDocs
+CounterQueue --> AgentGreeting
+AgentGreeting --> CollectDocs
+CollectDocs --> ScanLicense
+ScanLicense --> ValidateLicense
+ValidateLicense -- No --> RejectCustomer
+ValidateLicense -- Yes --> CheckAge
+CheckAge -- No --> RejectCustomer
+CheckAge -- Yes --> PullReservation
+PullReservation --> VerifyIdentity
+VerifyIdentity -- No --> RejectCustomer
+VerifyIdentity -- Yes --> FraudCheck
+FraudCheck --> VerificationComplete
+
+end
+
+subgraph Rental_Agreement_and_Payment [Rental Agreement and Payment]
+
+DisplayAgreement[/Display rental terms and conditions/]
+AcceptTerms{Customer accepts terms?}
+SelectExtras[Choose insurance and add-ons]
+UpdateReservation[Update reservation with extras]
+CalculateTotal[Calculate total rental cost]
+PreAuthorize[[Pre-authorize security deposit]]
+PaymentApproved{Payment authorization successful?}
+IssueReceipt[/Send digital receipt/]
+AgreementFinalized[Rental agreement finalized]
+
+VerificationComplete --> DisplayAgreement
+DisplayAgreement --> AcceptTerms
+AcceptTerms -- No --> CancelProcess
+AcceptTerms -- Yes --> SelectExtras
+SelectExtras --> UpdateReservation
+UpdateReservation --> CalculateTotal
+CalculateTotal --> PreAuthorize
+PreAuthorize --> PaymentApproved
+PaymentApproved -- No --> PaymentFailure
+PaymentApproved -- Yes --> IssueReceipt
+IssueReceipt --> AgreementFinalized
+
+end
+
+subgraph Vehicle_Assignment_and_Handover [Vehicle Assignment and Handover]
+
+AssignVehicle[Assign available vehicle]
+CheckAvailability{Vehicle available?}
+UpgradeOffer[თავაზOffer upgrade option]
+ConfirmVehicle[Confirm vehicle selection]
+PrepareVehicle[[Prepare vehicle for pickup]]
+PrintContract[/Print rental contract/]
+ExplainFeatures[Explain key vehicle features]
+CaptureSignature[/Capture customer signature/]
+HandOverKeys[Hand over keys to customer]
+InspectVehicle{Customer reports damage?}
+LogDamage[Record pre-existing damage]
+HandoverComplete[Vehicle handover completed]
+
+AgreementFinalized --> AssignVehicle
+AssignVehicle --> CheckAvailability
+CheckAvailability -- No --> UpgradeOffer
+CheckAvailability -- Yes --> ConfirmVehicle
+UpgradeOffer --> ConfirmVehicle
+ConfirmVehicle --> PrepareVehicle
+PrepareVehicle --> PrintContract
+PrintContract --> ExplainFeatures
+ExplainFeatures --> CaptureSignature
+CaptureSignature --> HandOverKeys
+HandOverKeys --> InspectVehicle
+InspectVehicle -- Yes --> LogDamage
+InspectVehicle -- No --> HandoverComplete
+LogDamage --> HandoverComplete
+
+end
+
+RejectCustomer[Decline rental request]
+CancelProcess[Cancel reservation]
+PaymentFailure[Request alternate payment method]
+
+HandoverComplete --> EndProcess
+RejectCustomer --> EmptyEnd
+CancelProcess --> EmptyEnd
+PaymentFailure --> PreAuthorize
+
+ScanLicense -- Query --> CustomerDB
+PullReservation -- Fetch --> ReservationDB
+AssignVehicle -- Check --> VehicleDB
+PreAuthorize -- Connect --> PaymentGateway

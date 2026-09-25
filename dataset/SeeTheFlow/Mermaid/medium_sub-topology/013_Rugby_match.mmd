@@ -1,0 +1,89 @@
+flowchart TD
+
+%% Global Nodes
+A([A])
+B[/B/]
+C[(C)]
+D[[D]]
+E([E])
+F([F])
+G([G])
+
+A --> B
+B -- Entry Confirmed --> H
+B -- Issue Detected --> I
+
+%% Pre-Match Phase
+subgraph Pre-Match Preparation
+H[H]
+I[I]
+J[J]
+K[K]
+L{L}
+M[M]
+N[N]
+O[/O/]
+P{P}
+Q[Q]
+R[R]
+end
+
+H --> J
+J --> K
+K --> L
+L -- No --> M
+M --> N
+L -- Yes --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+Q --> F
+R --> F
+
+%% First Half
+subgraph First Half Play
+F --> S[S]
+S --> T[T]
+T --> U{U}
+U -- Yes --> V[V]
+U -- No --> W{W}
+V --> X[X]
+X --> T
+W -- Yes --> Y[Y]
+W -- No --> Z{Z}
+Y --> AA[/AA/]
+AA --> AB[AB]
+AB --> C
+Z -- Yes --> AC[AC]
+Z -- No --> AD{AD}
+AC --> T
+AD -- Yes --> AE[AE]
+AD -- No --> T
+AE --> T
+end
+
+%% Second Half
+subgraph Second Half Play
+AB --> AF[AF]
+AF --> AG[AG]
+AG --> AH[AH]
+AH --> AI[AI]
+AI --> AJ{AJ}
+AJ -- Yes --> AK[AK]
+AJ -- No --> AL{AL}
+AK --> C
+AL -- Yes --> D
+AL -- No --> AM{AM}
+D -- Decision --> AN[AN]
+AN --> C
+AM -- Yes --> AO[AO]
+AM -- No --> AI
+AO --> AP[AP]
+AP --> C
+AP --> AI
+end
+
+C --> E
+E --> G
+G --> ([Match Concluded])

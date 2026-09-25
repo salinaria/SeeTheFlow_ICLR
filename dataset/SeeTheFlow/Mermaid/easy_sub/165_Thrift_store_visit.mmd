@@ -1,0 +1,67 @@
+flowchart TD
+
+Start([Start Visit])
+End([End Visit])
+Exit([ ])
+InventoryDB[(Inventory Database)]
+PaymentGateway[(Payment System)]
+
+Start --> PlanTrip
+PlanTrip[Plan thrift store visit and budget] --> ArriveStore
+ArriveStore --> EnterStore
+
+subgraph Preparation and Arrival
+EnterStore([Enter Store])
+GrabCart[Take cart or basket]
+ReviewPromotions[/Check discounts and daily deals/]
+EnterStore --> GrabCart
+GrabCart --> ReviewPromotions
+end
+
+ReviewPromotions -- View offers --> BrowseSections
+
+subgraph Browsing and Selection
+BrowseSections[Browse sections]
+SearchItems[Search racks for desired items]
+InspectItem[Inspect item condition carefully]
+CheckPrice[/Review price tag/]
+FitDecision{Does item fit and meet expectations?}
+AddToCart[Add item to cart]
+ReturnRack[Return item to rack]
+BrowseSections --> SearchItems
+SearchItems --> InspectItem
+InspectItem --> CheckPrice
+CheckPrice --> FitDecision
+FitDecision -- Yes --> AddToCart
+FitDecision -- No --> ReturnRack
+ReturnRack --> BrowseSections
+AddToCart --> ContinueShopping
+ContinueShopping{Continue shopping?}
+ContinueShopping -- Yes --> BrowseSections
+end
+
+ContinueShopping -- No --> ProceedCheckout
+
+subgraph Checkout Process
+ProceedCheckout[Proceed to checkout counter]
+Queue[Wait in line]
+CashierScan[[Scan and total items]]
+ApplyDiscount[/Apply coupon or loyalty points/]
+MembershipCheck{Member account available?}
+ProcessPayment[Complete payment]
+PrintReceipt[/Issue receipt/]
+ProceedCheckout --> Queue
+Queue --> CashierScan
+CashierScan --> ApplyDiscount
+ApplyDiscount --> MembershipCheck
+MembershipCheck -- Yes --> ValidateMember
+MembershipCheck -- No --> ProcessPayment
+ValidateMember[[Authenticate Membership]]
+ValidateMember --> InventoryDB
+InventoryDB --> ProcessPayment
+ProcessPayment --> PaymentGateway
+PaymentGateway --> PrintReceipt
+end
+
+PrintReceipt -- Payment success --> Exit
+Exit --> End

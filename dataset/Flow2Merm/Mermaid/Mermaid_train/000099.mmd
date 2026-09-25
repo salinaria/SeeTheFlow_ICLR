@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B[/"Define function `count_duplic(lists)`"/]
+    B --> C["Initialize empty lists `element` and `frequency`"]
+    C --> D{"Is `lists` empty?"}
+    D -->|Yes| E[/"Return empty `element`"/]
+    E --> F(["End"])
+    D -->|No| G["Initialize `running_count` to 1"]
+    G --> H{"For each `i` in `lists` except last"}
+    H -->|Yes| I{"Is `lists[i]` equal to `lists[i + 1]`?"}
+    I -->|Yes| J["Increment `running_count` by 1"]
+    J --> H
+    I -->|No| K["Append `running_count` to `frequency`"]
+    K --> L["Append `lists[i]` to `element`"]
+    L --> M["Reset `running_count` to 1"]
+    M --> H
+    H -->|No| N["Append last `running_count` to `frequency`"]
+    N --> O["Append last element of `lists` to `element`"]
+    O --> P[/"Return `element` and `frequency`"/]
+    P --> F

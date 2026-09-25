@@ -1,0 +1,103 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+
+NationalDB[(NationalDB)]
+BallotDB[(BallotDB)]
+IncidentLog[(IncidentLog)]
+
+Start --> SetupNotice[SetupNotice]
+SetupNotice --> OpenDoors[OpenDoors]
+OpenDoors -- Station ready --> VoterArrival[/VoterArrival/]
+
+subgraph PreVoting_Preparation
+    A1[A1]
+    A2{A2}
+    A3[A3]
+    A4[/A4/]
+    A5[[A5]]
+    A6[A6]
+    A7[A7]
+    A8{A8}
+    A9[A9]
+    A10[/A10/]
+end
+
+SetupNotice --> A1
+A1 --> A2
+A2 -- Yes --> A3
+A2 -- No --> A1
+A3 --> A4
+A4 --> A5
+A5 --> A6
+A6 --> A7
+A7 --> A8
+A8 -- No --> A9
+A8 -- Yes --> A10
+A9 --> A8
+
+subgraph Voter_Processing
+    B1[/B1/]
+    B2{B2}
+    B3[B3]
+    B4{B4}
+    B5{B5}
+    B6[B6]
+    B7[/B7/]
+    B8[B8]
+    B9[[B9]]
+    B10{B10}
+    B11[B11]
+end
+
+VoterArrival --> B1
+B1 --> B2
+B2 -- No --> IncidentEntry[IncidentEntry]
+B2 -- Yes --> B3
+B3 --> NationalDB
+NationalDB --> B4
+B4 -- No --> IncidentEntry
+B4 -- Yes --> B5
+B5 -- Yes --> IncidentEntry
+B5 -- No --> B6
+B6 --> BallotDB
+B6 --> B7
+B7 --> B8
+B8 --> B10
+B10 -- Yes --> B9
+B10 -- No --> B11
+B9 --> B11
+
+subgraph Ballot_Casting
+    C1[C1]
+    C2{C2}
+    C3[C3]
+    C4[C4]
+    C5[/C5/]
+    C6[C6]
+    C7[C7]
+end
+
+B11 --> C1
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C5
+C3 --> C4
+C4 --> C1
+C5 --> C6
+C6 --> C7
+C7 --> Void
+
+IncidentEntry --> IncidentLog
+IncidentEntry[IncidentEntry]
+IncidentEntry --> VoterArrival
+
+OpenDoors --> CloseCheck{CloseCheck}
+CloseCheck -- No --> VoterArrival
+CloseCheck -- Yes --> CloseStation[CloseStation]
+CloseStation --> SealBox[SealBox]
+SealBox --> FinalCountPrep[FinalCountPrep]
+FinalCountPrep --> A4
+FinalCountPrep --> End

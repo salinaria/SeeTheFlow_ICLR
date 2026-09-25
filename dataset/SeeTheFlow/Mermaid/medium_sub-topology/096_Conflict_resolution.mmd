@@ -1,0 +1,78 @@
+flowchart TD
+
+Start([Start])
+LogDB[(LogDB)]
+ArchiveDB[(ArchiveDB)]
+EndSuccess([EndSuccess])
+EndUnresolved([EndUnresolved])
+Void([Void])
+
+Start --> LogCase
+LogCase[LogCase] --> LogDB
+LogDB --> NotifyParties
+NotifyParties[NotifyParties]
+
+subgraph Assessment Phase
+A1[A1]
+A2[/A2/]
+A3[A3]
+A4{A4}
+A5[A5]
+A6[A6]
+A7[[A7]]
+end
+
+NotifyParties --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A7
+A7 --> A4
+A4 -- Yes --> A6
+A4 -- No --> A5
+A6 --> MediationPrep
+A5 --> MediationPrep
+
+subgraph Mediation Phase
+M1[M1]
+M2[M2]
+M3[M3]
+M4{M4}
+M5[M5]
+M6[/M6/]
+M7[[M7]]
+end
+
+MediationPrep[MediationPrep] --> M1
+M1 --> M2
+M2 --> M7
+M7 --> M3
+M3 --> M4
+M4 -- Yes --> M5
+M4 -- No --> EscalationReview
+M5 --> M6
+M6 --> ArchiveDB
+
+subgraph Escalation and Review
+E1[E1]
+E2{E2}
+E3[E3]
+E4[E4]
+E5[/E5/]
+end
+
+EscalationReview[EscalationReview] --> E1
+E1 --> E2
+E2 -- Yes --> M1
+E2 -- No --> E3
+E3 --> E4
+E4 --> E5
+E5 --> ArchiveDB
+
+ArchiveDB --> VerifyClosure
+VerifyClosure{VerifyClosure}
+VerifyClosure -- Yes --> EndSuccess
+VerifyClosure -- No --> FollowUp
+FollowUp[FollowUp] --> VerifyClosure
+EndSuccess --> Void
+E4 -- Policy breach --> EndUnresolved
+EndUnresolved --> Void

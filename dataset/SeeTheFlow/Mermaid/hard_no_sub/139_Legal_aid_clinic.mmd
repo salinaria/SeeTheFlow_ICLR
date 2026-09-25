@@ -1,0 +1,93 @@
+flowchart TD
+
+A([Client Seeks Legal Help])
+B[/Client Intake Form/]
+C[Receive walk-in, phone, or online request]
+D{Is the request within service scope?}
+E[Provide referral to external organization]
+F([ ])
+
+G[Open Case File]
+H[(Case Management Database)]
+I[/Collect identification and documents/]
+J{Are documents complete?}
+K[Request missing documents]
+L[Schedule intake interview]
+M[[Conduct Eligibility Assessment]]
+N{Income within threshold?}
+O{Conflict of interest found?}
+P[Decline representation with explanation letter]
+Q[Approve client for services]
+R[(Conflict Check Database)]
+S[Assign case to attorney]
+T[[Perform Legal Research]]
+U[Develop case strategy and action plan]
+V[/Client Agreement and Consent/]
+W{Client signs agreement?}
+X[Close inquiry without representation]
+Y([ ])
+
+Z[Prepare legal documents]
+AA[/File documents with court or agency/]
+AB[(Court Filing System)]
+AC{Court accepts filing?}
+AD[Correct and resubmit filing]
+AE[Represent client in hearing or negotiation]
+AF{Settlement achieved?}
+AG[Draft settlement agreement]
+AH{Judgment favorable?}
+AI[Discuss appeal options]
+AJ{Client wants to appeal?}
+AK[File appeal notice]
+AL[Close case and archive records]
+AM[(Document Archive Database)]
+AN[[Provide Post-Case Counseling]]
+AO([Case Closed])
+
+A --> C
+C --> B
+B --> D
+D -- No --> E
+E --> F
+D -- Yes --> G
+G --> H
+G --> I
+I --> J
+J -- No --> K
+K --> I
+J -- Yes --> L
+L --> M
+M --> N
+N -- No --> P
+N -- Yes --> O
+O -- Yes --> P
+O -- No --> Q
+P --> Y
+Q --> R
+R --> S
+S --> T
+T --> U
+U --> V
+V --> W
+W -- No --> X
+X --> Y
+W -- Yes --> Z
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- No --> AD
+AD --> AA
+AC -- Yes --> AE
+AE --> AF
+AF -- Yes --> AG
+AG --> AL
+AF -- No --> AH
+AH -- No --> AI
+AI --> AJ
+AJ -- Yes --> AK
+AK --> AL
+AJ -- No --> AL
+AH -- Yes --> AL
+AL --> AM
+AM --> AN
+AN --> AO

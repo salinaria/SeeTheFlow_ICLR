@@ -1,0 +1,102 @@
+flowchart TD
+A([Customer arrives at jewelry store])
+B([ ])
+C[Observe storefront display]
+D{Attracted by window items?}
+E[Enter the store]
+F[Walk away from store]
+G([End visit])
+H[Greeter welcomes customer]
+I[/Provide promotional brochure/]
+J[Customer states browsing intent]
+K{Looking for specific item?}
+L[Describe desired jewelry piece]
+M[Casual browsing through showcases]
+N[[Assign sales associate]]
+O[Discuss budget range]
+P[/Capture customer preferences/]
+Q{Budget defined?}
+R[Suggest items within budget]
+S[Show premium collection]
+T[Display item details and pricing]
+U[/Retrieve inventory data/]
+V[(Inventory database)]
+W{Item available in stock?}
+X[Offer similar alternatives]
+Y[[Arrange custom design consultation]]
+Z[/Record custom requirements/]
+AA[(Customer records)]
+AB[Customer tries on jewelry]
+AC{Customer satisfied with fit and style?}
+AD[Provide mirror and styling advice]
+AE[Return item to display]
+AF{Ready to purchase?}
+AG[Proceed to billing counter]
+AH[/Scan item barcode/]
+AI[(Sales system)]
+AJ{Payment method selected?}
+AK[/Process card payment/]
+AL[/Accept cash payment/]
+AM{Payment approved?}
+AN[Issue receipt and warranty]
+AO[/Update inventory levels/]
+AP[(Transaction log)]
+AQ[Offer gift wrapping service]
+AR{Gift wrap requested?}
+AS[Wrap jewelry package]
+AT[Thank customer and invite return]
+AU([Visit completed])
+
+A --> B
+B --> C
+C --> D
+D -- Yes --> E
+D -- No --> F
+F --> G
+E --> H
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> N
+M --> N
+N --> O
+O --> P
+P --> Q
+Q -- Yes --> R
+Q -- No --> S
+R --> T
+S --> T
+T --> U
+U --> V
+V --> W
+W -- In stock --> AB
+W -- Out of stock --> X
+X --> Y
+Y --> Z
+Z --> AA
+AB --> AC
+AC -- Yes --> AF
+AC -- No --> AD
+AD --> AE
+AE --> M
+AF -- Yes --> AG
+AF -- No --> M
+AG --> AH
+AH --> AI
+AI --> AJ
+AJ -- Card --> AK
+AJ -- Cash --> AL
+AK --> AM
+AL --> AM
+AM -- Approved --> AN
+AM -- Declined --> AJ
+AN --> AO
+AO --> AP
+AP --> AQ
+AQ --> AR
+AR -- Yes --> AS
+AR -- No --> AT
+AS --> AT
+AT --> AU

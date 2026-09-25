@@ -1,0 +1,83 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+FeedbackDB[(FeedbackDB)]
+InventoryDB[(InventoryDB)]
+CleanExit([CleanExit])
+
+Start --> BrowseArea
+
+%% Subgraph 1: Customer Journey
+subgraph Customer_Experience_Phase
+BrowseArea[BrowseArea]
+MenuView[/MenuView/]
+DecisionChoice{DecisionChoice}
+QueueJoin[QueueJoin]
+AltBrowse[AltBrowse]
+OrderPlace[OrderPlace]
+PaymentProcess[/PaymentProcess/]
+PaymentDecision{PaymentDecision}
+ReceiveBuzzer[ReceiveBuzzer]
+FindSeat[FindSeat]
+SeatDecision{SeatDecision}
+ShareTable[ShareTable]
+EnjoyMeal[EnjoyMeal]
+DisposeWaste[DisposeWaste]
+ProvideFeedback[/ProvideFeedback/]
+end
+
+BrowseArea --> MenuView
+MenuView --> DecisionChoice
+DecisionChoice -- Yes --> QueueJoin
+DecisionChoice -- No --> AltBrowse
+AltBrowse --> BrowseArea
+QueueJoin --> OrderPlace
+OrderPlace --> PaymentProcess
+PaymentProcess --> PaymentDecision
+PaymentDecision -- Approved --> ReceiveBuzzer
+PaymentDecision -- Declined --> OrderPlace
+ReceiveBuzzer --> FindSeat
+FindSeat --> SeatDecision
+SeatDecision -- Available --> EnjoyMeal
+SeatDecision -- Not available --> ShareTable
+ShareTable --> EnjoyMeal
+EnjoyMeal --> DisposeWaste
+DisposeWaste --> ProvideFeedback
+ProvideFeedback -->|e| FeedbackDB
+DisposeWaste --> CleanExit
+
+%% Subgraph 2: Vendor Operations
+subgraph Vendor_Operations_Phase
+OrderReceive[OrderReceive]
+CheckInventory[[CheckInventory]]
+InventoryDecision{InventoryDecision}
+PrepareFood[PrepareFood]
+ReadyNotify[/ReadyNotify/]
+RestockRequest[RestockRequest]
+end
+
+OrderPlace -->|e| OrderReceive
+OrderReceive --> CheckInventory
+CheckInventory --> InventoryDecision
+InventoryDecision -- Yes --> PrepareFood
+InventoryDecision -- No --> RestockRequest
+RestockRequest -->|e| InventoryDB
+PrepareFood --> ReadyNotify
+ReadyNotify -->|e| ReceiveBuzzer
+
+%% Subgraph 3: Facility Management
+subgraph Facility_Management
+CleanTables[CleanTables]
+WasteCollect[WasteCollect]
+MonitorSeating[[MonitorSeating]]
+end
+
+DisposeWaste --> WasteCollect
+EnjoyMeal -->|e| CleanTables
+FindSeat --> MonitorSeating
+MonitorSeating --> SeatDecision
+
+ProvideFeedback --> End
+CleanExit --> End

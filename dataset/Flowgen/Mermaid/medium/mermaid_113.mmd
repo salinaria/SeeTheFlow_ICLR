@@ -1,0 +1,71 @@
+graph RL
+    N0([start])
+    N1(Marine Insurance)
+    N2(Inland Waterway Transport)
+    N3[Vessel Maintenance]
+    N4[(Terminal Management)]
+    N5{Hydrographic Surveying}
+    N6(Salvage Operations)
+    N7[[Freight Forwarding]]
+    N8([end])
+    S0(( ))
+    S1(( ))
+    M0(( ))
+    subgraph Navigation
+        nest0_0(Ship Design)
+        nest0_1[(Pilotage)]
+        nest0_2[Customs Clearance]
+        nest0_3(Route Planning)
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 -.-> N3
+    N3 --> |yes| N4
+    N4 --> N5
+    N5 -.-> |no| N6
+    N6 --> N7
+    N7 --> N8
+    nest0_0 --> nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 -.-> nest0_3
+    N1 -.-> nest0_0
+    nest0_3 --> |no| N6
+    N2 --> S0
+    S0 --> |yes| N8
+    S0 -.-> |no| N4
+    S0 --> N6
+    N0 --> S1
+    S1 --> N4
+    S1 --> N3
+    S1 --> N6
+    N1 -.-> M0
+    N0 --> M0
+    M0 --> N4
+    style S0 fill:#E6EE9C,stroke:#CDDC39
+    style S1 fill:#D0EFEE,stroke:#73C6BC
+    style M0 fill:#FFF0CC,stroke:#FFCC80
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#73C6BC,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#CDDC39,stroke-width:2px,fill:none;
+    linkStyle 16 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 17 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 18 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 19 stroke:#FFCC80,stroke-width:2px,fill:none;
+    linkStyle 20 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 21 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 22 stroke:#73C6BC,stroke-width:2px,fill:none;
+    linkStyle 23 stroke:#73C6BC,stroke-width:2px,fill:none;

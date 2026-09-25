@@ -1,0 +1,75 @@
+flowchart TD
+
+Start([Stadium Gates Open])
+TicketDB[(Ticketing System)]
+StatsDB[(Match Statistics Database)]
+Transition([ ])
+End([Match Concludes])
+
+Start --> TicketCheck
+Start --> TicketDB
+TicketCheck -->|Valid| Entry
+TicketCheck -->|Invalid| DenyEntry
+DenyEntry --> End
+
+subgraph Pre_Match_Preparation [Pre-Match Preparation]
+    TicketCheck[/Scan tickets at entry gates/]
+    Entry[Allow spectators into stadium]
+    WarmUp[Teams warm up on field]
+    CoinToss[[Conduct coin toss]]
+    Anthem[National anthems performed]
+    TossDecision{Kick or Receive?}
+end
+
+Entry --> WarmUp
+WarmUp --> Anthem
+Anthem --> CoinToss
+CoinToss --> TossDecision
+TossDecision -->|Kick| KickOff
+TossDecision -->|Receive| KickOff
+
+subgraph First_Half_Play [First Half Play]
+    KickOff([Kick-off])
+    OpenPlay[Open play phase]
+    Advantage{Foul committed?}
+    Scrum[[Set scrum]]
+    Lineout[[Execute lineout]]
+    Try[/Ball grounded in in-goal area/]
+    Conversion[[Attempt conversion kick]]
+    PenaltyKick[[Penalty kick attempt]]
+end
+
+KickOff --> OpenPlay
+OpenPlay --> Advantage
+Advantage -->|Yes| Scrum
+Advantage -->|No| ContinuePlay
+ContinuePlay[Maintain possession]
+Scrum --> OpenPlay
+OpenPlay --> Try
+Try -->|Successful| Conversion
+Conversion --> StatsUpdate
+Advantage -->|Serious foul| PenaltyKick
+PenaltyKick --> StatsUpdate
+
+subgraph Second_Half_and_Closure [Second Half and Closure]
+    HalfTime([Half-time break])
+    StrategyReview[Coaches adjust tactics]
+    SecondHalfKick([Second-half kick-off])
+    FinalWhistle([Full-time whistle])
+    ScoreReview{Is score tied?}
+    ExtraTime[[Play extra time]]
+end
+
+StatsUpdate[/Update score and player stats/]
+StatsUpdate --> StatsDB
+Conversion --> HalfTime
+PenaltyKick --> HalfTime
+HalfTime --> StrategyReview
+StrategyReview --> SecondHalfKick
+SecondHalfKick --> OpenPlay
+OpenPlay -->|After 80 minutes| FinalWhistle
+FinalWhistle --> ScoreReview
+ScoreReview -->|Yes| ExtraTime
+ScoreReview -->|No| Transition
+ExtraTime --> FinalWhistle
+Transition --> End

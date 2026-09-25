@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Start"]) --> B["Define a function called 'find_closest' with parameters 'A', 'B', 'C', 'p', 'q', 'r'"]
+    B --> C["Initialize 'diff' to the maximum possible integer value"]
+    C --> D["Initialize 'res_i', 'res_j', 'res_k' to 0"]
+    D --> E["Initialize 'i', 'j', 'k' to 0"]
+    E --> F{"i < p AND j < q AND k < r"}
+    F -->|"Yes"| G{"Compare difference with 'diff'"}
+    G -->|"Yes"| H["Update 'res_i', 'res_j', 'res_k'"]
+    H --> I["Update 'diff'"]
+    I --> J{"diff == 0"}
+    J -->|"Yes"| K["Break the loop"]
+    J -->|"No"| L{"A[i] is the minimum"}
+    L -->|"Yes"| M["Increment 'i'"]
+    L -->|"No"| N{"B[j] is the minimum"}
+    N -->|"Yes"| O["Increment 'j'"]
+    N -->|"No"| P["Increment 'k'"]
+    M --> F
+    O --> F
+    P --> F
+    K --> Q["Return elements at 'res_i', 'res_j', 'res_k'"]
+    F -->|"No"| Q
+    Q --> R[/"Output the three closest elements from A, B, and C"/]
+    R --> S(["End"])

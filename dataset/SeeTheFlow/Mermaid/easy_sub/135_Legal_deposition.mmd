@@ -1,0 +1,73 @@
+flowchart TD
+
+Start([Deposition Process Begins])
+Trigger[/Notice of deposition received/]
+CaseDB[(Case Management Database)]
+Archive[(Evidence Repository)]
+End([Deposition Closed])
+Empty([ ])
+
+Start --> Trigger
+Trigger -- Logged notice --> CaseDB
+CaseDB --> PrepDecision
+
+PrepDecision{Is witness represented by counsel?}
+
+subgraph Pre_Deposition_Preparation ["Pre-Deposition Preparation"]
+    A1[Review pleadings and discovery materials]
+    A2[[Prepare deposition outline]]
+    A3[/Send deposition notice to all parties/]
+    A4[Coordinate date, time, and location]
+    A5{Are documents requested?}
+    A6[/Collect and produce requested documents/]
+    A7[(Exhibit List Database)]
+end
+
+PrepDecision -- Yes --> A1
+PrepDecision -- No --> A3
+A1 --> A2
+A2 --> A4
+A3 --> A4
+A4 --> A5
+A5 -- Yes --> A6
+A5 -- No --> B1
+A6 --> A7
+A7 --> B1
+
+subgraph Deposition_Session ["Deposition Session"]
+    B1([Witness sworn in])
+    B2[Explain deposition procedures on record]
+    B3[/Court reporter records testimony/]
+    B4[Conduct direct examination]
+    B5{Objection raised?}
+    B6[State objection for the record]
+    B7[Witness answers question]
+    B8[[Mark and introduce exhibits]]
+end
+
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 --> B5
+B5 -- Yes --> B6
+B5 -- No --> B7
+B6 --> B7
+B7 --> B8
+B8 --> C1
+
+subgraph Post_Deposition_Processing ["Post-Deposition Processing"]
+    C1[/Prepare official transcript/]
+    C2{Transcript review required?}
+    C3[Witness reviews and signs transcript]
+    C4[/Distribute certified copies to parties/]
+    C5[[Summarize key testimony]]
+end
+
+C1 --> C2
+C2 -- Yes --> C3
+C2 -- No --> C4
+C3 --> C4
+C4 --> C5
+C5 -- Archive evidence --> Archive
+Archive --> End
+End --> Empty

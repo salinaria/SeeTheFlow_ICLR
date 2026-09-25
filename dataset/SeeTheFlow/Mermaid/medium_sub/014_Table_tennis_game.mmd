@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([Stadiums])
+RegistrationDB[(Player Registry Database)]
+MatchLogDB[(Match History Database)]
+TransitionA([ ])
+End([Stadiums])
+
+Start --> RegistrationDB
+RegistrationDB --> TransitionA
+
+subgraph PreMatchPhase [Pre-Match Preparation]
+    Arrival[Players arrive at the venue]
+    CheckIn[/Verify player identity and eligibility/]
+    AssignTable[Assign match table]
+    EquipmentCheck[Inspect rackets and balls]
+    WarmUp[Players perform warm up rally]
+    CoinToss{Coin toss completed?}
+    SelectSide[Winner selects serve or side]
+    RefereeBrief[Referee explains rules and scoring]
+end
+
+TransitionA --> Arrival
+Arrival --> CheckIn
+CheckIn -- Verified --> AssignTable
+CheckIn -- Not eligible --> End
+AssignTable --> EquipmentCheck
+EquipmentCheck -- Approved --> WarmUp
+EquipmentCheck -- Issue found --> AssignTable
+WarmUp --> CoinToss
+CoinToss -- Yes --> SelectSide
+CoinToss -- No --> CoinToss
+SelectSide --> RefereeBrief
+RefereeBrief --> RallyStart
+
+subgraph GameplayPhase [Active Gameplay]
+    RallyStart([ ])
+    ServeAction[Player performs serve]
+    LegalServe{Is serve legal?}
+    PointAward[Update score for rally winner]
+    FaultCall[Call service fault]
+    LongRally[Players exchange shots rapidly]
+    BallInPlay{Ball lands on table?}
+    NetTouch{Ball touches net?}
+    ContinueRally[Continue rally]
+    GamePoint{Game point reached?}
+    ChangeServe[Alternate serve every two points]
+    TimeoutCheck{Timeout requested?}
+    TimeoutBreak[[Timeout procedure]]
+end
+
+RallyStart --> ServeAction
+ServeAction --> LegalServe
+LegalServe -- Legal --> LongRally
+LegalServe -- Fault --> FaultCall
+FaultCall --> PointAward
+LongRally --> BallInPlay
+BallInPlay -- Yes --> NetTouch
+BallInPlay -- No --> PointAward
+NetTouch -- Valid net --> ContinueRally
+NetTouch -- Invalid --> PointAward
+ContinueRally --> LongRally
+PointAward --> ChangeServe
+ChangeServe --> TimeoutCheck
+TimeoutCheck -- Yes --> TimeoutBreak
+TimeoutCheck -- No --> GamePoint
+TimeoutBreak --> GamePoint
+GamePoint -- No --> ServeAction
+GamePoint -- Yes --> GameEnd
+
+subgraph PostMatchPhase [Post Match and Reporting]
+    GameEnd([ ])
+    Handshake[Players shake hands]
+    RecordResult[/Enter final score into system/]
+    UpdateRanking[[Update ranking subroutine]]
+    StoreMatch[(Match Archive Database)]
+    AnnounceWinner[Announce match winner to audience]
+    CloseSession[Close officiating session]
+end
+
+GameEnd --> Handshake
+Handshake --> RecordResult
+RecordResult --> UpdateRanking
+UpdateRanking --> StoreMatch
+StoreMatch --> MatchLogDB
+MatchLogDB --> AnnounceWinner
+AnnounceWinner --> CloseSession
+CloseSession --> End

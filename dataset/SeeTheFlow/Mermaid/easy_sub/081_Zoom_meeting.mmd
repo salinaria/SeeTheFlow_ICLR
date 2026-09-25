@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([User decides to host or join a Zoom meeting])
+End([Meeting session closed])
+Empty([ ])
+
+AccountDB[(User Account Database)]
+MeetingDB[(Meeting Metadata Store)]
+
+Start --> LaunchApp
+LaunchApp[Open Zoom application or web client] --> AuthCheck{Authenticated?}
+
+AuthCheck -- No --> Login[/Enter email and password/]
+Login --> VerifyCreds[[Validate credentials]]
+VerifyCreds -- Success --> Dashboard
+VerifyCreds -- Failure --> AuthError[Display authentication error]
+AuthError --> End
+
+AuthCheck -- Yes --> Dashboard[Zoom Dashboard]
+
+subgraph Meeting_Setup_Phase [Meeting Setup Phase]
+CreateChoice{Host or Join meeting?}
+Schedule[/Enter topic, date, and settings/]
+SaveMeeting[[Generate meeting ID and link]]
+JoinInput[/Enter meeting ID or link/]
+ValidateMeeting[[Check meeting existence]]
+InvalidMeeting[Notify invalid or expired meeting ID]
+end
+
+Dashboard --> CreateChoice
+
+CreateChoice -- Host --> Schedule
+Schedule --> SaveMeeting
+SaveMeeting --> MeetingDB
+SaveMeeting --> WaitingRoom
+
+CreateChoice -- Join --> JoinInput
+JoinInput --> ValidateMeeting
+ValidateMeeting -- Valid --> WaitingRoom
+ValidateMeeting -- Invalid --> InvalidMeeting
+InvalidMeeting --> End
+
+subgraph Pre_Meeting_Configuration [Pre-Meeting Configuration]
+WaitingRoom[Participant enters waiting room]
+AdmitDecision{Host admits participant?}
+DeviceSetup[/Configure camera and microphone/]
+PermissionCheck{Devices accessible?}
+FixDevices[Adjust system device permissions]
+end
+
+WaitingRoom --> AdmitDecision
+AdmitDecision -- Approved --> DeviceSetup
+AdmitDecision -- Denied --> End
+
+DeviceSetup --> PermissionCheck
+PermissionCheck -- Yes --> LiveSession
+PermissionCheck -- No --> FixDevices
+FixDevices --> DeviceSetup
+
+subgraph Live_Meeting_Session [Live Meeting Session]
+LiveSession[Meeting is live]
+RecordOption{Record session?}
+StartRecording[[Start cloud or local recording]]
+ScreenShare[Share screen with participants]
+ChatFeature[Exchange messages in chat]
+EndDecision{End meeting for all?}
+end
+
+LiveSession --> RecordOption
+RecordOption -- Yes --> StartRecording
+RecordOption -- No --> ScreenShare
+StartRecording --> ScreenShare
+
+ScreenShare --> ChatFeature
+ChatFeature --> EndDecision
+
+EndDecision -- Yes --> SaveRecording
+EndDecision -- No --> LiveSession
+
+SaveRecording[/Store recording file/]
+SaveRecording --> AccountDB
+SaveRecording --> End
+End --> Empty

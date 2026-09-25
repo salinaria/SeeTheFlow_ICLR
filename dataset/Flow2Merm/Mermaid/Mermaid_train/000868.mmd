@@ -1,0 +1,24 @@
+flowchart TD
+    A(["Start"]) --> B["Ensure the aircraft is level with the horizon"]
+    B --> C{"Has the loop meter appeared?"}
+    C -->|"Yes"| D["Pull back on the left analog stick to increase pitch"]
+    C -->|"No"| B
+    D --> E{"Is the stick being pulled back vertically without slipping sideways?"}
+    E -->|"Yes"| F["Aircraft begins the Vertical Inside Loop"]
+    E -->|"No"| D
+    F --> G{"Is it time to perform the second loop?"}
+    G -->|"Yes"| H["Wait for the second loop meter to appear"]
+    G -->|"No"| F
+    H --> I["Begin the second loop"]
+    I --> J{"Have you reached the upside-down position at the horizon?"}
+    J -->|"Yes"| K["Perform the necessary actions to cancel the loop"]
+    J -->|"No"| I
+    K --> L["Aircraft is now upside down at the horizon"]
+    L --> M["Perform the roll maneuver"]
+    M --> N["Aircraft completes the roll"]
+    N --> O["Make adjustments to level off the aircraft"]
+    O --> P["Aircraft is now leveled off"]
+    P --> Q{"Do you need more practice with the controls?"}
+    Q -->|"Yes"| D
+    Q -->|"No"| R["Aim for the Gold rating by performing the loops quickly and leveling off promptly"]
+    R --> S(["End"])

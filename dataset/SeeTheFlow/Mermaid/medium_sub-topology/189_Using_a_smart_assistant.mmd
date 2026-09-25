@@ -1,0 +1,82 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+Abort([Abort])
+CloudDB[(CloudDB)]
+LogDB[(LogDB)]
+
+Start --> UI
+
+subgraph Access and Authentication
+UI[UI]
+Input[/Input/]
+AuthCheck{AuthCheck}
+Login[Login]
+Verify[[Verify]]
+AuthFail[AuthFail]
+Session[Session]
+
+UI --> Input
+Input --> AuthCheck
+AuthCheck -- No --> Login
+Login --> Verify
+Verify -- Success --> Session
+Verify -- Failure --> AuthFail
+AuthFail --> Abort
+AuthCheck -- Yes --> Session
+end
+
+subgraph Request Processing
+Parse[[Parse]]
+Intent[Intent]
+Context[Context]
+Ambiguity{Ambiguity}
+Clarify[/Clarify/]
+ReInput[/ReInput/]
+TaskRoute{TaskRoute}
+SimpleTask[SimpleTask]
+ComplexTask[[ComplexTask]]
+ErrorHandle[ErrorHandle]
+
+Session --> Parse
+Parse --> Intent
+Intent --> Context
+Context --> Ambiguity
+Ambiguity -- No --> TaskRoute
+Ambiguity -- Yes --> Clarify
+Clarify --> ReInput
+ReInput --> Parse
+TaskRoute -- Simple --> SimpleTask
+TaskRoute -- Complex --> ComplexTask
+Parse -- Error --> ErrorHandle
+ErrorHandle --> Abort
+end
+
+subgraph Response Generation
+FetchData[FetchData]
+Analyze[Analyze]
+Generate[Generate]
+Review{Review}
+Refine[Refine]
+Output[/Output/]
+Feedback{Feedback}
+CollectFB[/CollectFB/]
+
+SimpleTask --> Generate
+ComplexTask --> FetchData
+FetchData --> CloudDB
+CloudDB --> Analyze
+Analyze --> Generate
+Generate --> Review
+Review -- No --> Refine
+Refine --> Generate
+Review -- Yes --> Output
+Output --> Feedback
+Feedback -- Yes --> CollectFB
+Feedback -- No --> Clarify
+CollectFB --> LogDB
+end
+
+CollectFB --> End

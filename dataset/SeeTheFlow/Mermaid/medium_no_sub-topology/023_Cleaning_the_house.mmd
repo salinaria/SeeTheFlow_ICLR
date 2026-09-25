@@ -1,0 +1,65 @@
+flowchart TD
+    Start([Start])
+    Empty1([Empty1])
+    GatherSupplies[GatherSupplies]
+    CheckInventory[/CheckInventory/]
+    SuppliesEnough{SuppliesEnough}
+    PurchaseSupplies[PurchaseSupplies]
+    UpdateInventory[(UpdateInventory)]
+    PrepareEquipment[[PrepareEquipment]]
+    Empty2([Empty2])
+    DeclutterRooms[DeclutterRooms]
+    SortItems[SortItems]
+    ItemsToDiscard{ItemsToDiscard}
+    TrashBin[/TrashBin/]
+    DonateBox[/DonateBox/]
+    OrganizeStorage[OrganizeStorage]
+    DustSurfaces[DustSurfaces]
+    CleanWindows[CleanWindows]
+    VacuumCarpets[VacuumCarpets]
+    MopFloors[MopFloors]
+    KitchenClean[KitchenClean]
+    BathroomClean[BathroomClean]
+    BedroomsClean[BedroomsClean]
+    LivingAreasClean[LivingAreasClean]
+    InspectWork{InspectWork}
+    RecleanAreas[RecleanAreas]
+    LaundryProcess[[LaundryProcess]]
+    WashingMachine[(WashingMachine)]
+    DisposeWaste[DisposeWaste]
+    FinalWalkthrough[/FinalWalkthrough/]
+    End([End])
+
+    Start --> Empty1
+    Empty1 --> GatherSupplies
+    GatherSupplies --> CheckInventory
+    CheckInventory --> SuppliesEnough
+    SuppliesEnough -- No --> PurchaseSupplies
+    PurchaseSupplies --> UpdateInventory
+    UpdateInventory -- Recorded --> PrepareEquipment
+    SuppliesEnough -- Yes --> PrepareEquipment
+    PrepareEquipment --> Empty2
+    Empty2 --> DeclutterRooms
+    DeclutterRooms --> SortItems
+    SortItems --> ItemsToDiscard
+    ItemsToDiscard -- Yes --> TrashBin
+    ItemsToDiscard -- Donate --> DonateBox
+    ItemsToDiscard -- No --> OrganizeStorage
+    TrashBin --> OrganizeStorage
+    DonateBox --> OrganizeStorage
+    OrganizeStorage --> DustSurfaces
+    DustSurfaces --> CleanWindows
+    CleanWindows --> VacuumCarpets
+    VacuumCarpets --> MopFloors
+    MopFloors --> KitchenClean
+    KitchenClean --> BathroomClean
+    BathroomClean --> BedroomsClean
+    BedroomsClean --> LivingAreasClean
+    LivingAreasClean --> LaundryProcess
+    LaundryProcess -- Start Cycle --> WashingMachine
+    WashingMachine -- Finished --> DisposeWaste
+    DisposeWaste --> FinalWalkthrough
+    FinalWalkthrough --> InspectWork
+    InspectWork -- No --> RecleanAreas
+    RecleanAreas --> FinalWalkthrough
+    InspectWork -- Yes --> End

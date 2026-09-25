@@ -1,0 +1,101 @@
+flowchart TD
+    A([Passenger arrives at cruise terminal])
+    B[/Present booking confirmation and ID/]
+    C[Enter terminal building]
+    D{Valid travel documents?}
+    E[Direct passenger to assistance desk]
+    F[[Resolve documentation issues]]
+    G{Issue resolved?}
+    H([ ])
+    I[Proceed to security screening]
+    J[/Place luggage on conveyor belt/]
+    K[Security scan in progress]
+    L{Prohibited items detected?}
+    M[Confiscate or return restricted items]
+    N[Clear passenger for check-in]
+    O[Walk to check-in counter]
+    P[/Provide passport and booking number/]
+    Q[(Reservation Database)]
+    R[[Verify booking details]]
+    S{Booking valid?}
+    T[Escalate to customer service supervisor]
+    U[[Amend or recreate reservation]]
+    V{Payment outstanding?}
+    W[/Collect outstanding payment/]
+    X[(Payment System)]
+    Y{Payment approved?}
+    Z[Issue boarding pass and cabin key]
+    AA[/Capture security photo/]
+    AB[(Passenger Manifest Database)]
+    AC[Print luggage tags]
+    AD[Attach luggage tags to bags]
+    AE[Transfer luggage to ship loading area]
+    AF[Passenger proceeds to embarkation lounge]
+    AG{Boarding group called?}
+    AH[Wait in seating area]
+    AI[Announce boarding group]
+    AJ[Scan boarding pass at gate]
+    AK{Boarding pass valid?}
+    AL[Redirect to check-in counter]
+    AM[Walk through gangway]
+    AN[/Final ID verification scan/]
+    AO{Identity match confirmed?}
+    AP[Secondary identity inspection]
+    AQ{Cleared by security officer?}
+    AR[Grant access to ship]
+    AS([Passenger officially boarded])
+    AT([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F --> G
+    G -- No --> H
+    G -- Yes --> I
+    D -- Yes --> I
+    I --> J
+    J --> K
+    K --> L
+    L -- Yes --> M
+    M --> N
+    L -- No --> N
+    N --> O
+    O --> P
+    P --> R
+    R --> Q
+    Q --> S
+    S -- No --> T
+    T --> U
+    U --> V
+    S -- Yes --> V
+    V -- Yes --> W
+    W --> X
+    X --> Y
+    Y -- Approved --> Z
+    Y -- Declined --> W
+    V -- No --> Z
+    Z --> AA
+    AA --> AB
+    AB --> AC
+    AC --> AD
+    AD --> AE
+    AE --> AF
+    AF --> AG
+    AG -- No --> AH
+    AH --> AI
+    AI --> AG
+    AG -- Yes --> AJ
+    AJ --> AK
+    AK -- No --> AL
+    AL --> O
+    AK -- Yes --> AM
+    AM --> AN
+    AN --> AO
+    AO -- No --> AP
+    AP --> AQ
+    AQ -- No --> AT
+    AQ -- Yes --> AR
+    AO -- Yes --> AR
+    AR --> AS

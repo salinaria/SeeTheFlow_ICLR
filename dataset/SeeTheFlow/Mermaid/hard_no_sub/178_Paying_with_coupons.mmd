@@ -1,0 +1,99 @@
+flowchart TD
+
+START([Customer initiates checkout])
+BROWSE[Review cart items and totals]
+SELECTPAY[Select payment method]
+CHOOSECOUPON[Choose to pay with coupon]
+INPUTCODE[/Enter coupon code/]
+UPLOADCOUPON[/Upload digital coupon file/]
+SCANSTORE[/Scan coupon barcode at POS/]
+VALIDATE[[Validate coupon format]]
+FORMATOK{Is coupon format valid?}
+ERRORFORMAT[Display invalid format message]
+REENTER[/Re-enter coupon information/]
+CHECKDB[[Check coupon database]]
+COUPONDB[(Coupon Repository)]
+EXIST{Does coupon exist?}
+NOTFOUND[Notify coupon not found]
+CHECKEXP[[Verify expiration date]]
+EXPIRED{Is coupon expired?}
+EXPIREMSG[Inform customer about expiration]
+CHECKELIG[[Validate eligibility rules]]
+MINPURCHASE{Meets minimum purchase?}
+CATEGORY{Applies to selected items?}
+LIMITCHECK{Usage limit reached?}
+INELIGIBLE[Explain eligibility failure]
+CALCULATE[Calculate discount amount]
+STACKCHECK{Can coupon be combined?}
+STACKMSG[Display stacking restriction]
+APPLYDISC[Apply discount to order]
+UPDATEDTOTAL[/Show updated order total/]
+CONFIRMUSE{Customer confirms usage?}
+CANCELCOUPON[Remove coupon from order]
+RESTORETOTAL[Restore original total]
+RESERVE[[Reserve coupon usage]]
+LOGDB[(Redemption Log Database)]
+PROCESSPAY[Process remaining balance]
+PAYMENTGATE[[Payment gateway processing]]
+PAYSUCCESS{Payment successful?}
+PAYFAIL[Handle payment failure]
+RETRY[/Prompt for another payment method/]
+ISSUERECEIPT[/Generate receipt with coupon details/]
+SENDCONFIRM[/Send confirmation email/]
+COMPLETE([Order completed successfully])
+ABORT([ ])
+ENDFAIL([ ])
+
+START --> BROWSE
+BROWSE --> SELECTPAY
+SELECTPAY --> CHOOSECOUPON -- Coupon selected -->
+SELECTPAY --> PROCESSPAY -- No coupon -->
+CHOOSECOUPON --> INPUTCODE -- Online entry -->
+CHOOSECOUPON --> UPLOADCOUPON -- File upload -->
+CHOOSECOUPON --> SCANSTORE -- In-store scan -->
+INPUTCODE --> VALIDATE
+UPLOADCOUPON --> VALIDATE
+SCANSTORE --> VALIDATE
+VALIDATE --> FORMATOK
+FORMATOK -- No --> ERRORFORMAT
+ERRORFORMAT --> REENTER
+REENTER --> INPUTCODE
+FORMATOK -- Yes --> CHECKDB
+CHECKDB --> COUPONDB
+CHECKDB --> EXIST
+EXIST -- No --> NOTFOUND
+NOTFOUND --> ABORT
+EXIST -- Yes --> CHECKEXP
+CHECKEXP --> EXPIRED
+EXPIRED -- Yes --> EXPIREMSG
+EXPIREMSG --> ABORT
+EXPIRED -- No --> CHECKELIG
+CHECKELIG --> MINPURCHASE
+MINPURCHASE -- No --> INELIGIBLE
+MINPURCHASE -- Yes --> CATEGORY
+CATEGORY -- No --> INELIGIBLE
+CATEGORY -- Yes --> LIMITCHECK
+LIMITCHECK -- Yes --> INELIGIBLE
+LIMITCHECK -- No --> CALCULATE
+INELIGIBLE --> ABORT
+CALCULATE --> STACKCHECK
+STACKCHECK -- No --> STACKMSG
+STACKMSG --> ABORT
+STACKCHECK -- Yes --> APPLYDISC
+APPLYDISC --> UPDATEDTOTAL
+UPDATEDTOTAL --> CONFIRMUSE
+CONFIRMUSE -- No --> CANCELCOUPON
+CANCELCOUPON --> RESTORETOTAL
+RESTORETOTAL --> PROCESSPAY
+CONFIRMUSE -- Yes --> RESERVE
+RESERVE --> LOGDB
+RESERVE --> PROCESSPAY
+PROCESSPAY --> PAYMENTGATE
+PAYMENTGATE --> PAYSUCCESS
+PAYSUCCESS -- No --> PAYFAIL
+PAYFAIL --> RETRY
+RETRY --> PROCESSPAY
+PAYSUCCESS -- Yes --> ISSUERECEIPT
+ISSUERECEIPT --> SENDCONFIRM
+SENDCONFIRM --> COMPLETE
+PAYFAIL --> ENDFAIL

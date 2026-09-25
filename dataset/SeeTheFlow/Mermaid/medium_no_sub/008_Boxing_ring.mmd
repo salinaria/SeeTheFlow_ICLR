@@ -1,0 +1,74 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Boxing ring event is scheduled]
+D[/Event booking details/]
+E[(Event Database)]
+F[Assign certified referee]
+G[Inspect ring structure and ropes]
+H{Ring compliant with regulations?}
+I[Repair or reinforce ring components]
+J[[Safety Compliance Check]]
+K[Install corner pads and ropes]
+L[Set up lighting and sound systems]
+M[/Equipment checklist/]
+N[(Equipment Inventory)]
+O[Conduct fighter weigh-in]
+P[/Weigh-in results/]
+Q{Weight within class limit?}
+R[Adjust weight or reschedule bout]
+S[[Medical Examination]]
+T{Fighters medically cleared?}
+U[Cancel or postpone match]
+V[Announce fighters to audience]
+W[Pre-fight instructions delivered]
+X([ ])
+Y[Start boxing match]
+Z{Knockout or technical knockout?}
+AA{Decision after final round?}
+AB[Declare winner by knockout]
+AC[Collect judges scorecards]
+AD[(Score Database)]
+AE[Declare winner by decision]
+AF[Update official records]
+AG[/Match report/]
+AH([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D -->|Store details| E
+E --> F
+F --> G
+G --> H
+H -->|No| I
+I --> J
+J -->|Recheck| H
+H -->|Yes| K
+K --> L
+L --> M
+M -->|Verify| N
+N --> O
+O --> P
+P --> Q
+Q -->|No| R
+R --> S
+Q -->|Yes| S
+S --> T
+T -->|No| U
+T -->|Yes| V
+U --> AF
+V --> W
+W --> X
+X --> Y
+Y --> Z
+Z -->|Yes| AB
+Z -->|No| AA
+AA -->|Yes| AC
+AA -->|No| Y
+AC --> AD
+AD --> AE
+AB --> AF
+AE --> AF
+AF --> AG
+AG --> AH

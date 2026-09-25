@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Start])
+Research[Research]
+BudgetCheck[/BudgetCheck/]
+BudgetDecision{BudgetDecision}
+AdjustPlan[AdjustPlan]
+BookTransport[BookTransport]
+TransportDB[(TransportDB)]
+BookStay[BookStay]
+HotelDB[(HotelDB)]
+CreateItinerary[CreateItinerary]
+WeatherCheck[/WeatherCheck/]
+WeatherDecision{WeatherDecision}
+ModifyItinerary[ModifyItinerary]
+PackBags[PackBags]
+TravelToDestination[TravelToDestination]
+Arrival([Arrival])
+CheckInHotel[CheckInHotel]
+StoreLuggage[StoreLuggage]
+VisitAttraction[VisitAttraction]
+AttractionDB[(AttractionDB)]
+BuyTickets[/BuyTickets/]
+TicketDecision{TicketDecision}
+ExploreSite[ExploreSite]
+TakePhotos[TakePhotos]
+EatLocalFood[EatLocalFood]
+ReviewBudget[ReviewBudget]
+BudgetExceededDecision{BudgetExceededDecision}
+AdjustSpending[AdjustSpending]
+EveningActivity[EveningActivity]
+ReturnHotel[ReturnHotel]
+ReflectDay[ReflectDay]
+ShareExperience[[ShareExperience]]
+FeedbackForm[/FeedbackForm/]
+SaveMemoriesDB[(SaveMemoriesDB)]
+EmergencyIssue{EmergencyIssue}
+HandleEmergency[[HandleEmergency]]
+ContactSupport[/ContactSupport/]
+End([End])
+
+Start --> Research
+Research --> BudgetCheck
+BudgetCheck --> BudgetDecision
+BudgetDecision -- No --> AdjustPlan
+BudgetDecision -- Yes --> BookTransport
+AdjustPlan --> BookTransport
+BookTransport --> TransportDB
+TransportDB --> BookStay
+BookStay --> HotelDB
+HotelDB --> CreateItinerary
+CreateItinerary --> WeatherCheck
+WeatherCheck --> WeatherDecision
+WeatherDecision -- No --> ModifyItinerary
+WeatherDecision -- Yes --> PackBags
+ModifyItinerary --> PackBags
+PackBags --> TravelToDestination
+TravelToDestination --> Arrival
+Arrival --> CheckInHotel
+CheckInHotel --> StoreLuggage
+StoreLuggage --> EmergencyIssue
+EmergencyIssue -- Yes --> HandleEmergency
+HandleEmergency --> ContactSupport
+ContactSupport --> VisitAttraction
+EmergencyIssue -- No --> VisitAttraction
+VisitAttraction --> AttractionDB
+AttractionDB --> BuyTickets
+BuyTickets --> TicketDecision
+TicketDecision -- No --> ModifyItinerary
+TicketDecision -- Yes --> ExploreSite
+ExploreSite --> TakePhotos
+TakePhotos --> EatLocalFood
+EatLocalFood --> ReviewBudget
+ReviewBudget --> BudgetExceededDecision
+BudgetExceededDecision -- Yes --> AdjustSpending
+BudgetExceededDecision -- No --> EveningActivity
+AdjustSpending --> EveningActivity
+EveningActivity --> ReturnHotel
+ReturnHotel --> ReflectDay
+ReflectDay --> ShareExperience
+ShareExperience --> FeedbackForm
+FeedbackForm --> SaveMemoriesDB
+SaveMemoriesDB --> End

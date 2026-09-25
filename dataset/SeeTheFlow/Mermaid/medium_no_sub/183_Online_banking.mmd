@@ -1,0 +1,75 @@
+flowchart TD
+    A([Start])
+    B[Open online banking portal]
+    C[/Enter username and password/]
+    D[(User Credentials DB)]
+    E[Validate submitted credentials]
+    F{Are credentials valid?}
+    G[Initiate multi-factor authentication]
+    H[/Send one-time passcode/]
+    I[/Enter OTP code/]
+    J{Is OTP correct?}
+    K[Create authenticated session]
+    L[Load user dashboard]
+    M{Select banking service}
+    N[View account balances]
+    O[(Accounts Database)]
+    P[Fetch account data]
+    Q[/Display balance information/]
+    R[Transfer funds]
+    S[/Enter transfer details/]
+    T[Validate transfer request]
+    U{Sufficient funds available?}
+    V[Execute fund transfer]
+    W[(Transaction Database)]
+    X[Log transaction activity]
+    Y[(Audit Log DB)]
+    Z[Send transaction notification]
+    AA{User chooses to logout?}
+    BB[Terminate user session]
+    CC([End])
+    DD[Display authentication error message]
+    EE[Lock user account after repeated failures]
+    FF[[Run compliance and fraud checks]]
+    GG{Compliance check passed?}
+    HH([ ])
+
+    A --> B
+    B --> C
+    C --> E
+    E --> D
+    D --> F
+    F -- Yes --> G
+    F -- No --> DD
+    DD -->|Retry| C
+    DD -->|Too many attempts| EE
+    EE --> HH
+    G --> H
+    H --> I
+    I --> J
+    J -- Valid --> K
+    J -- Invalid --> DD
+    K --> L
+    L --> M
+    M -- View Balance --> N
+    M -- Transfer Funds --> R
+    N --> P
+    P --> O
+    O --> Q
+    Q --> AA
+    R --> S
+    S --> T
+    T --> U
+    U -- Yes --> FF
+    U -- No --> DD
+    FF --> GG
+    GG -- Approved --> V
+    GG -- Rejected --> DD
+    V --> W
+    W --> X
+    X --> Y
+    V --> Z
+    Z --> AA
+    AA -- Yes --> BB
+    AA -- No --> M
+    BB --> CC

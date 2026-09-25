@@ -1,0 +1,51 @@
+flowchart TD
+    A([Customer enters store])
+    B[Browse clothing racks and displays]
+    C[Select items to try]
+    D{Items available in desired size?}
+    E[Request assistance from sales associate]
+    F[(Inventory database)]
+    G[/Associate provides selected items/]
+    H[Assign fitting room]
+    I([ ])
+    J[Enter fitting room and close door]
+    K[Try on first garment]
+    L{Does the item fit properly?}
+    M[Check appearance in mirror]
+    N{Is the item comfortable and flattering?}
+    O[/Review price and promotions/]
+    P{Within budget?}
+    Q[Place item in keep pile]
+    R[Remove item and set aside]
+    S[[Request different size or color]]
+    T[(Update stock records)]
+    U[Proceed to checkout with selected items]
+    V[/Return unwanted items to associate/]
+    W([Shopping decision completed])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> F
+    F -- Stock confirmed --> G
+    D -- Yes --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L -- No --> R
+    L -- Yes --> M
+    M --> N
+    N -- No --> R
+    N -- Yes --> O
+    O --> P
+    P -- No --> R
+    P -- Yes --> Q
+    R --> S
+    S -- New size received --> K
+    Q --> U
+    R --> V
+    V --> T
+    U --> W

@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start Upshifting Process"]) --> B{"Check RPM"}
+    B --> |"Above 2500-3000?"| C["Proceed to Upshift"]
+    B --> |"Below 2500-3000"| D["Continue Normal Driving"]
+    C --> E{"Assess Driving Conditions"}
+    E --> |"Accelerating or Climbing?"| F["Allow Higher Revs"]
+    E --> |"Normal Conditions"| G["Prepare to Upshift"]
+    F --> H["Prepare to Shift Gears"]
+    G --> H
+    H --> I{"Clutch Fully Depressed?"}
+    I --> |"Yes"| J["Manage Clutch and Throttle"]
+    I --> |"No"| K["Fully Depress Clutch"]
+    K --> J
+    J --> L{"Car Moving?"}
+    L --> |"Yes"| M["Release Clutch Quickly"]
+    L --> |"No"| N["Release Clutch Slowly"]
+    M --> O[/"Successful Upshift"/]
+    N --> O
+    D --> P(["End Continue Driving"])
+    O --> P

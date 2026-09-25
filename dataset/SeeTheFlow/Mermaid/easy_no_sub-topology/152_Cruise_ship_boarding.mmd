@@ -1,0 +1,56 @@
+flowchart TD
+    Start([Start])
+    Arrival[Arrival]
+    LuggageDrop[LuggageDrop]
+    CheckInCounter[CheckInCounter]
+    BookingDB[(BookingDB)]
+    VerifyBooking[[VerifyBooking]]
+    BookingValid{BookingValid}
+    ResolveIssue[ResolveIssue]
+    SecurityScreen[SecurityScreen]
+    SecurityClear{SecurityClear}
+    CustomsForm[/CustomsForm/]
+    ImmigrationDesk[ImmigrationDesk]
+    ImmigrationClear{ImmigrationClear}
+    BoardingPass[/BoardingPass/]
+    CabinAssignment[(CabinAssignment)]
+    CabinReady{CabinReady}
+    WaitingLounge[WaitingLounge]
+    AnnounceBoarding[AnnounceBoarding]
+    BoardingGate[BoardingGate]
+    ScanCard[ScanCard]
+    CardValid{CardValid}
+    ManualAssist[[ManualAssist]]
+    OnboardWelcome[OnboardWelcome]
+    End([End])
+    Empty([Empty])
+
+    Start --> Arrival
+    Arrival --> LuggageDrop
+    LuggageDrop --> CheckInCounter
+    CheckInCounter --> VerifyBooking
+    VerifyBooking --> BookingDB
+    BookingDB --> BookingValid
+    BookingValid -- No --> ResolveIssue
+    ResolveIssue -- Resolved --> VerifyBooking
+    BookingValid -- Yes --> SecurityScreen
+    SecurityScreen --> SecurityClear
+    SecurityClear -- No --> ResolveIssue
+    SecurityClear -- Yes --> CustomsForm
+    CustomsForm --> ImmigrationDesk
+    ImmigrationDesk --> ImmigrationClear
+    ImmigrationClear -- No --> ResolveIssue
+    ImmigrationClear -- Yes --> BoardingPass
+    BoardingPass --> CabinAssignment
+    CabinAssignment --> CabinReady
+    CabinReady -- No --> WaitingLounge
+    WaitingLounge --> AnnounceBoarding
+    CabinReady -- Yes --> BoardingGate
+    AnnounceBoarding --> BoardingGate
+    BoardingGate --> ScanCard
+    ScanCard --> CardValid
+    CardValid -- No --> ManualAssist
+    ManualAssist -- Approved --> OnboardWelcome
+    CardValid -- Yes --> OnboardWelcome
+    OnboardWelcome --> End
+    End --> Empty

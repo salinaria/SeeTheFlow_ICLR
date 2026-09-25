@@ -1,0 +1,35 @@
+flowchart TD
+    A(["Are the eyes red and itchy?"]) --> B["Dust might be the cause"]
+    B --> C{"Gather information on parents' allergy history"}
+    C -->|No| D["Do symptoms worsen in winter with closed windows?"]
+    D --> E{"Is the nasal drainage watery and clear?"}
+    E -->|No| F1[/"Consider the duration of the symptoms and when they occur"/]
+    E -->|Yes| G{"Itchiness is indicative of allergies"}
+    G -->|No| F2[/"Consider the duration of the symptoms and when they occur"/]
+    G -->|Yes| H["Pollen or mold might be the cause"]
+    C -->|Yes| H
+    H --> I{"Symptoms suggest allergies"}
+    I -->|No| J[/"Is the nasal drainage thicker and colored?"/]
+    I -->|Yes| K["Do symptoms worsen after being outside in spring or summer?"]
+    K --> L{"The child might still have allergies; other factors should be considered"}
+    L -->|No| M[/"Consider the duration of the symptoms and when they occur"/]
+    L -->|Yes| N["Evaluate cold symptoms"]
+    N --> O{"End"}
+    O -->|No| P[/"Other allergens might be responsible; further investigation needed"/]
+    O -->|Yes| Q{"Do one or both parents have seasonal allergies?"}
+    Q -->|No| R[/"Symptoms suggest a cold"/]
+    Q -->|Yes| S{"Start"}
+    S -->|No| T[/"Analyze the timing of symptoms"/]
+    S -->|Yes| U[/"Mold and fungi might be the cause"/]
+    U --> V["Observe the child's symptoms"]
+    P --> V
+    R --> V
+    T --> V
+    V --> W{"There is a higher likelihood of the child having allergies"}
+    W -->|No| X[/"Have symptoms lasted over 10 days or worsen after being outside?"/]
+    W -->|Yes| Y[/"Do symptoms worsen after exposure to dead leaves or in late summer?"/]
+    X --> Z(["Is there itchiness present?"])
+    Y --> Z
+    F1 --> Z
+    F2 --> Z
+    J --> Z

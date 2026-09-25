@@ -1,0 +1,44 @@
+flowchart TD
+A([Patient Arrives]) --> B[/Collect patient demographics/]
+B --> C[(Patient Records Database)]
+C --> D[Verify identity and appointment details]
+D --> E{Existing patient?}
+E -- Yes --> F[Retrieve previous exam history]
+E -- No --> G[Create new patient record]
+F --> H[/Record chief complaint/]
+G --> H
+H --> I[Measure visual acuity]
+I --> J{Vision below normal?}
+J -- Yes --> K[Perform refraction assessment]
+J -- No --> L[Proceed to routine screening]
+K --> M[Determine corrective prescription]
+L --> N[Screen for ocular abnormalities]
+M --> O[/Document prescription results/]
+N --> P{Signs of pathology?}
+P -- Yes --> Q[Conduct slit lamp examination]
+P -- No --> R[Perform intraocular pressure test]
+Q --> S[Evaluate anterior and posterior segments]
+R --> T{Pressure elevated?}
+T -- Yes --> U[Order glaucoma workup]
+T -- No --> V[Continue comprehensive exam]
+S --> W{Abnormal findings detected?}
+W -- Yes --> X[Request diagnostic imaging]
+W -- No --> V
+U --> Y[[Specialist referral process]]
+X --> Z[/Capture retinal images/]
+Z --> AA[(Imaging Archive)]
+AA --> AB[Review imaging results]
+AB --> AC{Serious condition identified?}
+AC -- Yes --> Y
+AC -- No --> V
+V --> AD[Discuss findings with patient]
+AD --> AE[/Provide treatment plan/]
+AE --> AF{Patient agrees to plan?}
+AF -- Yes --> AG[Schedule follow-up visit]
+AF -- No --> AH[Address concerns and adjust plan]
+AH --> AG
+AG --> AI[(Appointment System)]
+AI --> AJ[Update medical records]
+AJ --> AK[[Billing and insurance processing]]
+AK --> AL([Exam Completed])
+AL --> AM([ ])

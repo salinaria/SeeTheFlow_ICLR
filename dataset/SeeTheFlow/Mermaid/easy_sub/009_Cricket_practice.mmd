@@ -1,0 +1,71 @@
+flowchart TD
+
+    Start([Stadiums])
+    Transition([ ])
+    End([Stadiums])
+    DB[(Practice Database)]
+    Report[/Share session summary with team/]
+
+    Start --> Transition
+    Transition --> A1
+
+    subgraph Preparation Phase
+        A1[Players arrive and change into training gear]
+        A2[/Register Attendance/]
+        A3[Inspect pitch and training equipment]
+        A4{Is equipment safe and complete?}
+        A5[Replace or repair faulty gear]
+        A6[Set up cones, nets, and markers]
+    end
+
+    subgraph Warm Up Routine
+        B1[Dynamic stretching and mobility drills]
+        B2[Light jogging around the boundary]
+        B3[Short sprint intervals]
+        B4{Are players fully warmed up?}
+        B5[Provide additional mobility exercises]
+    end
+
+    subgraph Skill Development
+        C1[Net batting practice]
+        C2[Focused bowling spells]
+        C3[Slip and outfield catching drills]
+        C4[[Analyze Performance Metrics]]
+        C5{Is technique meeting standards?}
+        C6[Provide corrective coaching feedback]
+    end
+
+    A1 --> A2
+    A2 --> A3
+    A3 --> A4
+    A4 -- No --> A5
+    A5 --> A6
+    A4 -- Yes --> A6
+    A6 --> B1
+
+    B1 --> B2
+    B2 --> B3
+    B3 --> B4
+    B4 -- No --> B5
+    B5 --> B1
+    B4 -- Yes --> C1
+
+    C1 --> C2
+    C2 --> C3
+    C3 --> C4
+    C4 --> DB
+    DB --> C5
+    C5 -- No --> C6
+    C6 --> C1
+    C5 -- Yes --> D1
+
+    D1[Simulated match scenario]
+    D2[/Collect individual performance data/]
+    D3[Team cool down and stretching]
+
+    C3 --> D1
+    D1 --> D2
+    D2 --> DB
+    D1 --> D3
+    D3 --> Report
+    Report --> End

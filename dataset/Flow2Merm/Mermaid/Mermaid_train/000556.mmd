@@ -1,0 +1,17 @@
+flowchart TD
+    A(["Start"]) --> B[/"Initialize the function `get_unique(test_list)`"/]
+    B --> C[/"Receive the `test_list` which is a list of tuples"/]
+    C --> D["Create an empty defaultdict of lists, named `res`"]
+    D --> E["Iterate over each tuple `sub` in `test_list`"]
+    E --> F{"Check if `sub[1]` is a key in `res`"}
+    F -->|Yes| G["Append `sub[0]` to the list corresponding to the key `sub[1]` in `res`"]
+    F -->|No| H["Initialize a new list with `sub[0]` and assign it to the key `sub[1]` in `res`"]
+    G --> I["Convert the `res` defaultdict to a regular dictionary"]
+    H --> I
+    I --> J["Create an empty dictionary named `res_dict`"]
+    J --> K["Iterate over each key-value pair in `res`"]
+    K --> L["Convert the list of keys to a set to remove duplicates"]
+    L --> M["Count the unique elements in the set"]
+    M --> N["Assign the count to the corresponding key in `res_dict`"]
+    N --> O[/"Return the `res_dict` as a string"/]
+    O --> P(["End"])

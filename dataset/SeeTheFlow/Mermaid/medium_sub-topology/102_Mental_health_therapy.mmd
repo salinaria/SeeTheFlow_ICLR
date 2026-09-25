@@ -1,0 +1,108 @@
+flowchart TD
+
+%% Independent Nodes
+A([A])
+B{B}
+C([C])
+D[(D)]
+E([E])
+F([F])
+
+A --> B
+B -- Yes --> C
+B -- No --> G
+C --> F
+
+subgraph Intake and Assessment
+G[G]
+H[/H/]
+I[I]
+J{J}
+K[K]
+L[(L)]
+M[M]
+N[/N/]
+O[O]
+P{P}
+Q[Q]
+R[[R]]
+end
+
+G --> H
+H --> I
+I --> J
+J -- Yes --> K
+J -- No --> F
+K --> L
+K --> M
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> S
+Q --> R
+R --> D
+
+subgraph Treatment Planning
+S[S]
+T[T]
+U[[U]]
+V[/V/]
+W{W}
+X[X]
+Y[Y]
+end
+
+S --> T
+T --> U
+U --> V
+V --> W
+W -- No --> X
+X --> T
+W -- Yes --> Y
+Y --> Z
+
+subgraph Ongoing Therapy Process
+Z[Z]
+AA[/AA/]
+AB[AB]
+AC{AC}
+AD[AD]
+AE[AE]
+AF[/AF/]
+AG{AG}
+AH[AH]
+AI[[AI]]
+end
+
+Z --> AA
+AA --> D
+Z --> AB
+AB --> AC
+AC -- No --> AD
+AD --> AI
+AI --> AB
+AC -- Yes --> AE
+AE --> AF
+AF --> AG
+AG -- No --> AH
+AH --> Z
+AG -- Yes --> AJ
+
+subgraph Review and Termination
+AJ[AJ]
+AK{AK}
+AL[AL]
+AM[/AM/]
+AN[AN]
+AO[AO]
+end
+
+AJ --> AK
+AK -- No --> Z
+AK -- Yes --> AL
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> E
+E --> F

@@ -1,0 +1,83 @@
+flowchart TD
+Start([Start Beach Vacation Planning])
+Dream[Imagine relaxing days by the ocean]
+DecideDestination[Select destination]
+ResearchOptions[Research beaches, resorts, and local culture]
+CompareBudget[Budget analysis]
+BudgetOK{Is the estimated budget acceptable?}
+AdjustPlan[Revise scope or choose a more affordable option]
+SelectDates[Choose travel dates]
+RequestTimeOff[/Submit vacation request to employer/]
+TimeApproved{Is time off approved?}
+SearchFlights[Flight search]
+FlightAvailable{Seats available?}
+BookFlights[Confirm flight booking details]
+PaymentProcess[[Process payment securely]] 
+PaymentSuccess{Payment successful?}
+ReserveHotel[Reserve accommodation]
+StoreBookingDB[(Booking database)]
+PlanActivities[Outline activities and excursions]
+CheckPassport[Passport check]
+PassportValid{Passport valid?}
+RenewPassport[Initiate passport renewal process]
+BuyInsurance[Purchase travel insurance]
+PreparePackingList[Create comprehensive packing list]
+PackBags[Pack luggage efficiently]
+ArrangeTransportAirport[Schedule airport transfer]
+TravelToAirport[Travel to departure airport]
+BoardFlight[Board plane]
+ArriveDestination[Arrive at beach destination]
+CheckInHotel[Complete hotel check-in]
+WeatherCheck[Review local weather forecast]
+WeatherGood{Favorable weather?}
+BackupPlan[Activate indoor or alternative plans]
+EnjoyBeach[Relax on the beach and enjoy activities]
+HandleIssues{Any travel issues?}
+ReturnHome[Travel back home]
+End([End Vacation])
+Empty([ ])
+
+Start -- Begin --> Dream
+Dream -- Increases motivation --> DecideDestination
+DecideDestination -- Explore options --> ResearchOptions
+ResearchOptions -- Estimate costs --> CompareBudget
+CompareBudget --> BudgetOK
+BudgetOK -- No --> AdjustPlan
+AdjustPlan --> ResearchOptions
+BudgetOK -- Yes --> SelectDates
+SelectDates -- Submit request --> RequestTimeOff
+RequestTimeOff --> TimeApproved
+TimeApproved -- Denied --> SelectDates
+TimeApproved -- Approved --> SearchFlights
+SearchFlights --> FlightAvailable
+FlightAvailable -- No seats --> SelectDates
+FlightAvailable -- Available --> BookFlights
+BookFlights --> PaymentProcess
+PaymentProcess --> PaymentSuccess
+PaymentSuccess -- Failure --> SearchFlights
+PaymentSuccess -- Success --> ReserveHotel
+ReserveHotel --> StoreBookingDB
+StoreBookingDB -- Confirm reservations --> PlanActivities
+PlanActivities --> CheckPassport
+CheckPassport --> PassportValid
+PassportValid -- Expired --> RenewPassport
+RenewPassport --> BuyInsurance
+PassportValid -- Valid --> BuyInsurance
+BuyInsurance --> PreparePackingList
+PreparePackingList --> PackBags
+PackBags --> ArrangeTransportAirport
+ArrangeTransportAirport --> TravelToAirport
+TravelToAirport --> BoardFlight
+BoardFlight --> ArriveDestination
+ArriveDestination -- Landed safely --> CheckInHotel
+CheckInHotel --> WeatherCheck
+WeatherCheck --> WeatherGood
+WeatherGood -- Storm --> BackupPlan
+WeatherGood -- Clear skies --> EnjoyBeach
+BackupPlan --> EnjoyBeach
+EnjoyBeach --> HandleIssues
+HandleIssues -- Minor --> EnjoyBeach
+HandleIssues -- Serious --> ReturnHome
+EnjoyBeach -- Vacation complete --> ReturnHome
+ReturnHome --> End
+End --> Empty

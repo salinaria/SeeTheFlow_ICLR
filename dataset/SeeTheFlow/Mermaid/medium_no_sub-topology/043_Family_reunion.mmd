@@ -1,0 +1,74 @@
+flowchart TD
+    Start([Start])
+    VisionAlign[VisionAlign]
+    DefineBudget[DefineBudget]
+    BudgetDB[(BudgetDB)]
+    GuestList[GuestList]
+    RSVPData[/RSVPData/]
+    VenueSearch[VenueSearch]
+    VenueDecision{VenueDecision}
+    ContractSign[ContractSign]
+    CateringPlan[CateringPlan]
+    MenuDecision{MenuDecision}
+    TravelPlan[TravelPlan]
+    TravelNeededDecision{TravelNeededDecision}
+    BookTravel[[BookTravel]] 
+    AccommodationPlan[AccommodationPlan]
+    HotelDB[(HotelDB)]
+    SendInvites[SendInvites]
+    RSVPDecision{RSVPDecision}
+    ReminderSend[ReminderSend]
+    ActivityPlan[ActivityPlan]
+    ProgramDraft[ProgramDraft]
+    VendorCoord[[VendorCoord]]
+    RiskAssess[RiskAssess]
+    RiskDecision{RiskDecision}
+    ContingencyPlan[ContingencyPlan]
+    FinalConfirm[FinalConfirm]
+    PrepareWelcomeKits[PrepareWelcomeKits]
+    ReunionDay([ReunionDay])
+    OnsiteCheck[OnsiteCheck]
+    FeedbackCollect[/FeedbackCollect/]
+    FeedbackDB[(FeedbackDB)]
+    CloseEvent[CloseEvent]
+    Empty1([Empty1])
+    End([End])
+
+    Start --> VisionAlign
+    VisionAlign -- Alignment reached --> DefineBudget
+    DefineBudget --> BudgetDB
+    BudgetDB -- Budget approved --> GuestList
+    GuestList --> RSVPData
+    RSVPData -- Headcount estimated --> VenueSearch
+    VenueSearch --> VenueDecision
+    VenueDecision -- Suitable found --> ContractSign
+    VenueDecision -- None available --> VenueSearch
+    ContractSign --> CateringPlan
+    CateringPlan --> MenuDecision
+    MenuDecision -- Approved menu --> TravelPlan
+    MenuDecision -- Revise options --> CateringPlan
+    TravelPlan --> TravelNeededDecision
+    TravelNeededDecision -- Yes --> BookTravel
+    TravelNeededDecision -- No --> AccommodationPlan
+    BookTravel --> AccommodationPlan
+    AccommodationPlan --> HotelDB
+    HotelDB -- Rooms secured --> SendInvites
+    SendInvites --> RSVPDecision
+    RSVPDecision -- Low response --> ReminderSend
+    RSVPDecision -- Target met --> ActivityPlan
+    ReminderSend -- Responses updated --> ActivityPlan
+    ActivityPlan --> ProgramDraft
+    ProgramDraft -- Agenda approved --> VendorCoord
+    VendorCoord --> RiskAssess
+    RiskAssess --> RiskDecision
+    RiskDecision -- High risk --> ContingencyPlan
+    RiskDecision -- Acceptable risk --> FinalConfirm
+    ContingencyPlan -- Backup ready --> FinalConfirm
+    FinalConfirm --> PrepareWelcomeKits
+    PrepareWelcomeKits --> ReunionDay
+    ReunionDay -- Event live --> OnsiteCheck
+    OnsiteCheck --> FeedbackCollect
+    FeedbackCollect --> FeedbackDB
+    FeedbackDB -- Insights stored --> CloseEvent
+    CloseEvent --> Empty1
+    Empty1 --> End

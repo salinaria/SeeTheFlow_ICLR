@@ -1,0 +1,121 @@
+flowchart TD
+
+Start([Visa Process Initiated])
+End([Visa Issued and Closed])
+RejectEnd([Application Refused])
+Withdrawn([ ])
+VisaDB[(Visa Application Database)]
+PaymentGateway[(Payment Gateway)]
+NotificationSystem[[Send Notification Service]]
+
+Start --> ApplicantIntent{Determine travel purpose?}
+
+ApplicantIntent -- Tourism --> SelectTourist[Select tourist visa type]
+ApplicantIntent -- Business --> SelectBusiness[Select business visa type]
+ApplicantIntent -- Study --> SelectStudy[Select study visa type]
+ApplicantIntent -- Other --> SelectOther[Select appropriate visa category]
+
+SelectTourist --> CreateAccount
+SelectBusiness --> CreateAccount
+SelectStudy --> CreateAccount
+SelectOther --> CreateAccount
+
+subgraph Phase 1 - Account and Application Setup
+CreateAccount[Create online account]
+VerifyEmail[/Confirm email address/]
+LoginPortal[Access visa portal]
+StartForm[Begin application form]
+FillPersonal[Enter personal information]
+FillTravel[Provide travel details]
+UploadDocs[/Upload required documents/]
+SaveDraft[Save draft application]
+ReviewForm[Review entered data carefully]
+SubmitForm[Submit completed application]
+IncompleteCheck{Is application complete?}
+ReturnToEdit[Return to edit missing data]
+EndSub1([ ])
+end
+
+CreateAccount --> VerifyEmail -- Verified --> LoginPortal
+LoginPortal --> StartForm
+StartForm --> FillPersonal
+FillPersonal --> FillTravel
+FillTravel --> UploadDocs
+UploadDocs --> SaveDraft
+SaveDraft --> ReviewForm
+ReviewForm --> SubmitForm
+SubmitForm --> IncompleteCheck
+IncompleteCheck -- No --> ReturnToEdit
+ReturnToEdit --> FillPersonal
+IncompleteCheck -- Yes --> VisaDB
+EndSub1 --> VisaDB
+
+subgraph Phase 2 - Payment and Biometrics
+FeeCalculation[Calculate visa fee]
+DisplayFee[/Display payable amount/]
+MakePayment[Process payment]
+PaymentStatus{Payment successful?}
+RetryPayment[Retry transaction]
+ScheduleBiometrics[Schedule biometrics appointment]
+AttendBiometrics[Attend biometrics center]
+CaptureBiometrics[/Capture fingerprints and photo/]
+BiometricCheck{Biometrics valid?}
+Reschedule[Reschedule appointment]
+EndSub2([ ])
+end
+
+VisaDB --> FeeCalculation
+FeeCalculation --> DisplayFee
+DisplayFee --> MakePayment
+MakePayment --> PaymentGateway
+PaymentGateway -- Response --> PaymentStatus
+PaymentStatus -- No --> RetryPayment
+RetryPayment --> MakePayment
+PaymentStatus -- Yes --> ScheduleBiometrics
+ScheduleBiometrics --> AttendBiometrics
+AttendBiometrics --> CaptureBiometrics
+CaptureBiometrics --> BiometricCheck
+BiometricCheck -- No --> Reschedule
+Reschedule --> ScheduleBiometrics
+BiometricCheck -- Yes --> VisaDB
+EndSub2 --> VisaDB
+
+subgraph Phase 3 - Review and Decision
+AssignOfficer[Assign case officer]
+PreliminaryReview[Conduct preliminary review]
+BackgroundCheck[[Run background verification]]
+SecurityDB[(Security Database)]
+EligibilityCheck{Meets eligibility criteria?}
+RequestMoreInfo[Request additional documents]
+ReceiveInfo[/Receive additional information/]
+FinalAssessment[Perform final assessment]
+DecisionNode{Approve visa?}
+GenerateVisa[Generate visa vignette]
+RecordRefusal[Record refusal reasons]
+ArchiveCase[Archive case file]
+EndSub3([ ])
+end
+
+VisaDB --> AssignOfficer
+AssignOfficer --> PreliminaryReview
+PreliminaryReview --> BackgroundCheck
+BackgroundCheck --> SecurityDB
+SecurityDB -- Report --> EligibilityCheck
+EligibilityCheck -- No --> RequestMoreInfo
+RequestMoreInfo --> NotificationSystem
+NotificationSystem -- Applicant responds --> ReceiveInfo
+ReceiveInfo --> PreliminaryReview
+EligibilityCheck -- Yes --> FinalAssessment
+FinalAssessment --> DecisionNode
+DecisionNode -- Approved --> GenerateVisa
+DecisionNode -- Refused --> RecordRefusal
+GenerateVisa --> ArchiveCase
+RecordRefusal --> ArchiveCase
+ArchiveCase --> VisaDB
+
+GenerateVisa -- Notify approval --> NotificationSystem
+RecordRefusal -- Notify refusal --> NotificationSystem
+NotificationSystem --> End
+RecordRefusal --> RejectEnd
+Start -- Applicant withdraws --> Withdrawn
+Withdrawn --> ArchiveCase

@@ -1,0 +1,48 @@
+flowchart TD
+
+Start([Stadiums])
+A[Form an organizing committee of alumni volunteers]
+B[Define vision, goals, and success metrics]
+C[/Collect alumni contact information and updates/]
+D[Revise proposal based on stakeholder feedback]
+E[Select date and shortlist potential venues]
+F[/Request venue availability and pricing/]
+G{Is venue available on preferred date?}
+H[Confirm venue booking and sign agreement]
+I[(Alumni Database)]
+J[Launch registration portal and invitation campaign]
+K{Does registration meet budget target?}
+L[Secure catering, entertainment, and logistics vendors]
+M[/Seek sponsorships and additional funding/]
+N[[Coordinate program agenda and speaker lineup]] 
+O{Are all preparations on schedule?}
+P[Execute event day operations and guest reception]
+Q[Implement contingency plans and adjust timeline]
+R[Conduct post-event feedback survey and financial reconciliation]
+Empty([ ])
+End([Stadiums])
+
+Start --> A
+A -- Proposal ready --> B
+B -- Approved --> C
+B -- Rejected --> D
+D --> End
+C -- Data compiled --> E
+E --> F
+F -- Availability request sent --> G
+G -- Confirmed --> H
+G -- Changes needed --> E
+H --> I
+I --> J
+J --> K
+K -- Enough funds --> L
+K -- Shortfall --> M
+M --> K
+L -- Vendors secured --> N
+N --> O
+O -- On schedule --> P
+O -- Delays --> Q
+Q --> O
+P --> Empty
+Empty --> R
+R --> End

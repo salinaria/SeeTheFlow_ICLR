@@ -1,0 +1,69 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+SuppliesDB[(SuppliesDB)]
+
+Start --> Plan
+Start -- Check availability --> SuppliesDB
+SuppliesDB -- In stock --> Gather
+SuppliesDB -- Low stock --> Restock
+Restock[/Restock/] --> Gather
+
+Plan[Plan]
+Plan -->|e| Checklist[/Checklist/]
+Checklist --> Gather[Gather]
+
+Gather --> Transition
+Transition --> DeclutterStart
+
+subgraph Preparation Phase
+DeclutterStart[DeclutterStart]
+SortItems{SortItems}
+Trash[/Trash/]
+Organize[Organize]
+DeclutterStart --> SortItems
+SortItems -- Yes --> Trash
+SortItems -- No --> Organize
+Trash --> Organize
+Organize --> PrepComplete[[PrepComplete]]
+end
+
+PrepComplete --> RoomClean
+
+subgraph Room Cleaning Phase
+RoomClean[RoomClean]
+Dust[Dust]
+Vacuum[Vacuum]
+Mop[Mop]
+Sanitize[/Sanitize/]
+Inspect{Inspect}
+Reclean[Reclean]
+
+RoomClean --> Dust
+Dust --> Vacuum
+Vacuum --> Mop
+Mop --> Sanitize
+Sanitize --> Inspect
+Inspect -- No --> Reclean
+Reclean --> Dust
+Inspect -- Yes --> RoomDone[[RoomDone]]
+end
+
+RoomDone --> WasteCheck
+
+subgraph Finishing Phase
+WasteCheck{WasteCheck}
+EmptyBin[EmptyBin]
+AirOut[AirOut]
+FinalReview[FinalReview]
+
+WasteCheck -- Yes --> EmptyBin
+WasteCheck -- No --> AirOut
+EmptyBin --> AirOut
+AirOut --> FinalReview
+FinalReview -->|e| FinishTransition([FinishTransition])
+end
+
+FinishTransition --> End

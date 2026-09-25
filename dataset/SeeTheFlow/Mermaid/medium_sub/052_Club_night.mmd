@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Club Night Announced])
+Trigger[/Event Date and Theme Confirmed/]
+Budget[(Event Budget Database)]
+End([Night Closed Successfully])
+Void([ ])
+
+Start --> Trigger
+Trigger -- Store details --> Budget
+Budget --> Void
+
+subgraph Planning and Promotion
+    A1[Define target audience and music genre]
+    A2[Book headline DJ]
+    A3[[Negotiate performance contract]]
+    A4{Is contract signed?}
+    A5[Confirm supporting DJs]
+    A6[Design promotional campaign]
+    A7[/Publish event on social media/]
+    A8[/Open online ticket sales/]
+    A9[(Ticketing System)]
+    A10{Are early sales strong?}
+    A11[Increase marketing spend]
+    A12[Maintain current strategy]
+
+    A1 --> A2
+    A2 --> A3
+    A3 --> A4
+    A4 -- Yes --> A5
+    A4 -- No --> A2
+    A5 --> A6
+    A6 --> A7
+    A7 --> A8
+    A8 -- Sync --> A9
+    A9 --> A10
+    A10 -- No --> A11
+    A10 -- Yes --> A12
+end
+
+subgraph Venue Preparation
+    B1[Inspect venue layout]
+    B2[Arrange stage and lighting]
+    B3[[Install sound system]]
+    B4{Sound check passed?}
+    B5[Fix audio issues]
+    B6[Hire security staff]
+    B7[Set up bar stations]
+    B8[/Receive beverage inventory/]
+    B9[(Inventory Database)]
+    B10[Brief staff on schedule]
+
+    B1 --> B2
+    B2 --> B3
+    B3 --> B4
+    B4 -- No --> B5
+    B5 --> B3
+    B4 -- Yes --> B6
+    B6 --> B7
+    B7 --> B8
+    B8 -- Update stock --> B9
+    B9 --> B10
+end
+
+subgraph Event Night Operations
+    C1([Doors Open])
+    C2[/Scan tickets at entrance/]
+    C3{Valid ticket?}
+    C4[Grant entry wristband]
+    C5[Redirect to ticket desk]
+    C6[/Process on-site ticket purchase/]
+    C7[(Guest List Database)]
+    C8[DJ performance begins]
+    C9[Monitor crowd energy]
+    C10{Any incidents reported?}
+    C11[Security intervenes]
+    C12[Adjust music or lighting]
+    C13([Last Call Announced])
+    C14[Close bar and clear floor]
+
+    C1 --> C2
+    C2 --> C3
+    C3 -- Yes --> C4
+    C3 -- No --> C5
+    C5 --> C6
+    C6 -- Record sale --> C7
+    C4 --> C8
+    C8 --> C9
+    C9 --> C10
+    C10 -- Yes --> C11
+    C10 -- No --> C12
+    C11 --> C9
+    C12 --> C13
+    C13 --> C14
+end
+
+A11 --> B1
+A12 --> B1
+B10 --> C1
+C14 --> Void
+Void --> End

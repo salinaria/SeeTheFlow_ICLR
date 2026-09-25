@@ -1,0 +1,48 @@
+flowchart TD
+Start([Start])
+Browse[Browse]
+Assist{Assist}
+Associate[Associate]
+Needs[/Needs/]
+CheckInv[[CheckInv]]
+InventoryDB[(InventoryDB)]
+Available{Available}
+OfferAlt[OfferAlt]
+Fitting[[Fitting]]
+FitDecision{FitDecision}
+Adjustments[Adjustments]
+Cart[Cart]
+CheckoutChoice{CheckoutChoice}
+POS[/POS/]
+PaymentOK{PaymentOK}
+Receipt[/Receipt/]
+UpdateDB[(UpdateDB)]
+Loyalty[[Loyalty]]
+End([End])
+Empty([Empty])
+
+Start -- Entry --> Browse
+Browse -- Explore --> Assist
+Assist -- Yes --> Associate
+Assist -- No --> Cart
+Associate -- Engagement --> Needs
+Needs --> CheckInv
+CheckInv --> InventoryDB
+InventoryDB --> Available
+Available -- In stock --> Fitting
+Available -- Out of stock --> OfferAlt
+OfferAlt --> Assist
+Fitting --> FitDecision
+FitDecision -- No --> Adjustments
+Adjustments --> CheckInv
+FitDecision -- Yes --> Cart
+Cart --> CheckoutChoice
+CheckoutChoice -- Yes --> POS
+CheckoutChoice -- No --> Browse
+POS --> PaymentOK
+PaymentOK -- Approved --> Receipt
+PaymentOK -- Declined --> POS
+Receipt --> UpdateDB
+UpdateDB --> Loyalty
+Loyalty --> End
+End --> Empty

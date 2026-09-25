@@ -1,0 +1,47 @@
+flowchart TD
+    A([Start Streaming Session])
+    B[Define streaming goals and audience]
+    C[Check hardware specifications]
+    D{System meets minimum requirements?}
+    E[Upgrade CPU, GPU, or RAM]
+    F[Install streaming software]
+    G[Configure video, audio, and bitrate settings]
+    H[[Optimize bitrate profile]]
+    I[Perform a private test stream]
+    J{Is stream quality acceptable?}
+    K[Adjust encoder and resolution settings]
+    L[Create or access streaming platform account]
+    M[/Enter stream key and authentication details/]
+    N[(Streaming Platform Servers)]
+    O[(Local Media Assets)]
+    P[/Capture gameplay and microphone input/]
+    Q[Encode video and audio feed]
+    R[/Upload live stream to platform/]
+    S[(Content Delivery Network)]
+    T[/Viewers receive live stream on devices/]
+    U([End Streaming Session])
+    V([ ])
+
+    A --> B
+    B --> C
+    C --> D
+    D -- No --> E
+    E --> C
+    D -- Yes --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J -- No --> K
+    K --> G
+    J -- Yes --> L
+    L --> M
+    M -- Authenticated --> N
+    N --> R
+    O -- Provides assets --> P
+    P --> Q
+    Q --> R
+    R -- Stream data --> S
+    S --> T
+    T -- Session ended by user --> U
+    U --> V

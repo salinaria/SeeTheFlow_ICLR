@@ -1,0 +1,63 @@
+flowchart TD
+
+START([Start Safety Drill])
+END([Drill Complete])
+VOID([ ])
+DB[(Safety Records Database)]
+
+START --> A1
+END --> VOID
+
+subgraph Planning Phase
+    A1[Define drill objectives and scope]
+    A2[Review emergency procedures]
+    A3[/Notify employees and contractors/]
+    A4{Are all departments informed?}
+    A5[Update communication list]
+    A6[[Coordinate with external responders]]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 -- No --> A5
+A5 --> A3
+A4 -- Yes --> A6
+
+subgraph Preparation Phase
+    B1[Assign safety wardens]
+    B2[Inspect emergency exits and alarms]
+    B3[/Distribute safety instructions/]
+    B4{Equipment operational?}
+    B5[Fix identified issues]
+    B6[[Activate alarm system test]]
+end
+
+A6 --> B1
+B1 --> B2
+B2 --> B4
+B4 -- No --> B5
+B5 --> B2
+B4 -- Yes --> B3
+B3 --> B6
+
+subgraph Execution and Evaluation
+    C1[Initiate evacuation drill]
+    C2[/Employees move to assembly points/]
+    C3{Any incidents reported?}
+    C4[Provide first aid if required]
+    C5[Account for all personnel]
+    C6[[Conduct post-drill debrief]]
+    C7[/Collect participant feedback/]
+end
+
+B6 -- System ready --> C1
+C1 --> C2
+C2 --> C3
+C3 -- Yes --> C4
+C3 -- No --> C5
+C4 --> C5
+C5 -- সবাই accounted --> C6
+C6 --> C7
+C7 --> DB
+DB -- Record saved --> END

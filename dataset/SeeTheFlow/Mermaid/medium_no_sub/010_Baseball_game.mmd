@@ -1,0 +1,86 @@
+flowchart TD
+A([Stadiums])
+B([ ])
+C[Teams arrive and prepare in locker rooms]
+D[/Collect lineup cards/]
+E[(Official Lineup Database)]
+F[Ground crew prepares the field]
+G[[Pre-game Ceremony]]
+H{Weather conditions safe?}
+I[Delay game until conditions improve]
+J([ ])
+K[Play national anthem]
+L[Umpires and managers meet at home plate]
+M{Coin toss for home team dugout?}
+N[Confirm home and away teams]
+O[Start Game]
+P{Top or Bottom of inning?}
+Q[Pitcher throws ball]
+R{Ball put into play?}
+S[Record pitch outcome]
+T{Strike three?}
+U{Ball four?}
+V[Batter becomes runner]
+W[Defensive play attempt]
+X{Out recorded?}
+Y[Update outs count]
+Z{Three outs?}
+AA[Switch offensive and defensive sides]
+AB[Advance runners on bases]
+AC{Run scored?}
+AD[/Update scoreboard/]
+AE[(Game Statistics Database)]
+AF{Nine innings completed?}
+AG{Score tied?}
+AH[Play extra innings]
+AI[[Post-game Review]]
+AJ[/Publish final score/]
+AK([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+C --> F
+F --> G
+G --> H
+H -- No --> I
+I --> J
+J --> H
+H -- Yes --> K
+K --> L
+L --> M
+M -- Confirmed --> N
+M -- Skip --> N
+N --> O
+O --> P
+P -- Top --> Q
+P -- Bottom --> Q
+Q --> R
+R -- No --> S
+R -- Yes --> W
+S --> T
+T -- Yes --> Y
+T -- No --> U
+U -- Yes --> V
+U -- No --> Q
+V --> AB
+AB --> AC
+AC -- Yes --> AD
+AC -- No --> W
+W --> X
+X -- Yes --> Y
+X -- No --> AB
+Y --> Z
+Z -- Yes --> AA
+Z -- No --> Q
+AA --> P
+AD --> AE
+AE --> AF
+AF -- No --> P
+AF -- Yes --> AG
+AG -- Yes --> AH
+AG -- No --> AI
+AH --> P
+AI --> AJ
+AJ --> AK

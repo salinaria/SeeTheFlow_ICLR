@@ -1,0 +1,109 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Void([Void])
+CentralDB[(CentralDB)]
+SecurityOffice[[SecurityOffice]]
+UtilityGrid[(UtilityGrid)]
+
+Start --> EntranceCheck
+Start --> VendorPrep
+
+subgraph Customer_Journey[Customer_Journey]
+EntranceCheck[EntranceCheck]
+FootTraffic[/FootTraffic/]
+BrowseOptions[BrowseOptions]
+MenuDisplay[/MenuDisplay/]
+SelectVendor{SelectVendor}
+QueueLine[QueueLine]
+MobileOrder[MobileOrder]
+CounterOrder[CounterOrder]
+PaymentProcess[PaymentProcess]
+PaymentMethod{PaymentMethod}
+IssueReceipt[/IssueReceipt/]
+PickupNotify[PickupNotify]
+FindSeating[FindSeating]
+SeatAvailable{SeatAvailable}
+ShareTable[ShareTable]
+EnjoyMeal[EnjoyMeal]
+WasteDisposal[WasteDisposal]
+Feedback[/Feedback/]
+ExitGate[ExitGate]
+end
+
+subgraph Vendor_Operations[Vendor_Operations]
+VendorPrep[VendorPrep]
+InventoryCheck{InventoryCheck}
+Restock[[Restock]]
+FoodPrep[FoodPrep]
+QualityCheck{QualityCheck}
+Reprepare[Reprepare]
+OrderReady[/OrderReady/]
+SalesLog[/SalesLog/]
+VendorClean[VendorClean]
+CloseRegister[CloseRegister]
+end
+
+subgraph Facilities_Support[Facilities_Support]
+CleanSeating[CleanSeating]
+WasteCollect[WasteCollect]
+MaintenanceCheck[MaintenanceCheck]
+IssueFound{IssueFound}
+RepairProcess[[RepairProcess]]
+SecurityPatrol[SecurityPatrol]
+PeakMonitor[/PeakMonitor/]
+end
+
+EntranceCheck --> FootTraffic
+FootTraffic --> BrowseOptions
+BrowseOptions --> MenuDisplay
+MenuDisplay --> SelectVendor
+SelectVendor -- Yes --> QueueLine
+SelectVendor -- Mobile App --> MobileOrder
+SelectVendor -- No --> ExitGate
+QueueLine --> CounterOrder
+MobileOrder --> PaymentProcess
+CounterOrder --> PaymentProcess
+PaymentProcess --> PaymentMethod
+PaymentMethod -- Approved --> IssueReceipt
+PaymentMethod -- Declined --> CounterOrder
+IssueReceipt --> PickupNotify
+PickupNotify --> FoodPrep
+FoodPrep --> QualityCheck
+QualityCheck -- Yes --> OrderReady
+QualityCheck -- No --> Reprepare
+Reprepare --> FoodPrep
+OrderReady --> FindSeating
+FindSeating --> SeatAvailable
+SeatAvailable -- Yes --> EnjoyMeal
+SeatAvailable -- No --> ShareTable
+ShareTable --> EnjoyMeal
+EnjoyMeal --> WasteDisposal
+WasteDisposal --> CleanSeating
+WasteDisposal --> WasteCollect
+EnjoyMeal --> Feedback
+Feedback --> ExitGate
+ExitGate --> Void
+
+VendorPrep --> InventoryCheck
+InventoryCheck -- No --> Restock
+InventoryCheck -- Yes --> FoodPrep
+Restock --> InventoryCheck
+IssueReceipt --> SalesLog
+SalesLog --> CentralDB
+CloseRegister --> CentralDB
+
+CleanSeating --> SecurityPatrol
+WasteCollect --> MaintenanceCheck
+MaintenanceCheck --> IssueFound
+IssueFound -- Yes --> RepairProcess
+IssueFound -- No --> UtilityGrid
+RepairProcess --> UtilityGrid
+SecurityPatrol --> SecurityOffice
+PeakMonitor --> SecurityPatrol
+
+ExitGate --> End
+CentralDB --> End
+UtilityGrid --> End
+SecurityOffice --> End

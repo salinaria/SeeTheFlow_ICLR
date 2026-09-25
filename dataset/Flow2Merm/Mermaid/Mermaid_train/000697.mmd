@@ -1,0 +1,9 @@
+flowchart TD
+    A(["Start"]) --> B[/"Receive `daemon` and `port` as inputs"/]
+    B --> C["Initialize the command string with 'mongod --port {0}'"]
+    C --> D{"Check if the `daemon` flag is set to True"}
+    D -->|"Yes"| E["Append ' --fork' to the command string"]
+    E --> F["Execute the command using the `run` function"]
+    D -->|"No"| F
+    F --> G[/"The `run` function will execute the MongoDB command"/]
+    G --> H(["End"])

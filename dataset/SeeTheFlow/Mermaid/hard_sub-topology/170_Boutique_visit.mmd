@@ -1,0 +1,124 @@
+flowchart TD
+
+%% Independent Global Nodes
+Start([Start])
+End([End])
+FeedbackDB[(FeedbackDB)]
+InventoryDB[(InventoryDB)]
+CRM[(CRM)]
+PaymentGateway[(PaymentGateway)]
+ExitEmpty([ExitEmpty])
+
+Start --> EntryDecision
+
+EntryDecision{EntryDecision}
+EntryDecision -- No --> ExitEmpty
+EntryDecision -- Yes --> Welcome
+
+%% Subgraph 1: Entry & Orientation
+subgraph Entry_and_Orientation [Entry_and_Orientation]
+Welcome[Welcome]
+OfferHelp{OfferHelp}
+BrowseAlone[BrowseAlone]
+ExplainLayout[ExplainLayout]
+ProvideBasket[ProvideBasket]
+CheckProfile[/CheckProfile/]
+UpdateCRM[[UpdateCRM]]
+
+Welcome --> OfferHelp
+OfferHelp -- Yes --> ExplainLayout
+OfferHelp -- No --> BrowseAlone
+ExplainLayout --> ProvideBasket
+ProvideBasket --> CheckProfile
+CheckProfile --> UpdateCRM
+end
+
+EntryDecision -->|e| Welcome
+
+%% Subgraph 2: Product Discovery
+subgraph Product_Discovery [Product_Discovery]
+ExploreSections[ExploreSections]
+AskQuestions[AskQuestions]
+RecommendItems[[RecommendItems]]
+ShowProduct[ShowProduct]
+CheckStock[/CheckStock/]
+StockDecision{StockDecision}
+OfferAlternative[OfferAlternative]
+ReserveItem[ReserveItem]
+UpdateInventory[[UpdateInventory]]
+
+ExploreSections --> AskQuestions
+AskQuestions --> RecommendItems
+RecommendItems --> ShowProduct
+ShowProduct --> CheckStock
+CheckStock --> StockDecision
+StockDecision -- No --> OfferAlternative
+StockDecision -- Yes --> ReserveItem
+ReserveItem --> UpdateInventory
+OfferAlternative --> RecommendItems
+end
+
+BrowseAlone --> ExploreSections
+UpdateCRM --> ExploreSections
+
+%% Subgraph 3: Fitting & Evaluation
+subgraph Fitting_and_Evaluation [Fitting_and_Evaluation]
+DirectToFitting[DirectToFitting]
+TryOn[TryOn]
+FitDecision{FitDecision}
+RequestSize[RequestSize]
+CheckAltStock[/CheckAltStock/]
+MirrorFeedback[MirrorFeedback]
+ConsultCompanion[ConsultCompanion]
+ConfirmChoice[ConfirmChoice]
+
+DirectToFitting --> TryOn
+TryOn --> FitDecision
+FitDecision -- No --> RequestSize
+FitDecision -- Yes --> MirrorFeedback
+RequestSize --> CheckAltStock
+CheckAltStock -->|e| TryOn
+CheckAltStock -->|e| OfferAlternative
+MirrorFeedback --> ConsultCompanion
+ConsultCompanion --> ConfirmChoice
+end
+
+UpdateInventory --> DirectToFitting
+OfferAlternative --> DirectToFitting
+
+%% Subgraph 4: Checkout & Payment
+subgraph Checkout_and_Payment [Checkout_and_Payment]
+ProceedCheckout[ProceedCheckout]
+ScanItems[/ScanItems/]
+CalculateTotal[CalculateTotal]
+ApplyDiscount{ApplyDiscount}
+ApplyPromo[ApplyPromo]
+SelectPayment{SelectPayment}
+ProcessPayment[[ProcessPayment]]
+PaymentStatus{PaymentStatus}
+PrintReceipt[/PrintReceipt/]
+PackageItems[PackageItems]
+ThankCustomer[ThankCustomer]
+RequestFeedback[RequestFeedback]
+
+ProceedCheckout --> ScanItems
+ScanItems --> CalculateTotal
+CalculateTotal --> ApplyDiscount
+ApplyDiscount -- Yes --> ApplyPromo
+ApplyDiscount -- No --> SelectPayment
+ApplyPromo --> SelectPayment
+SelectPayment --> ProcessPayment
+ProcessPayment --> PaymentGateway
+PaymentGateway --> PaymentStatus
+PaymentStatus -- Success --> PrintReceipt
+PaymentStatus -- Failure --> SelectPayment
+PrintReceipt --> PackageItems
+PackageItems --> ThankCustomer
+ThankCustomer --> RequestFeedback
+end
+
+ConfirmChoice -->|e| ProceedCheckout
+ConfirmChoice -- Not buying --> End
+RequestFeedback --> FeedbackDB
+RequestFeedback --> End
+End --> ExitEmpty

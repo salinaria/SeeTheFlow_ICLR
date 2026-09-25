@@ -1,0 +1,64 @@
+flowchart TD
+
+Start([Charity Event Idea Initiated])
+End([Event Closed and Impact Reported])
+Transition1([ ])
+
+DonorDB[(Donor Database)]
+FinanceDB[(Financial Records)]
+
+Start --> Transition1
+Transition1 --> Vision
+
+Vision[Define the purpose and social impact goals]
+
+subgraph Planning Phase
+    BudgetPlan[Prepare preliminary budget]
+    SelectDate[Confirm event date and venue]
+    FormTeam[Assign organizing committee roles]
+    RiskPlan[[Conduct risk assessment]]
+    ApproveBudget{Is budget approved?}
+end
+
+subgraph Fundraising and Marketing
+    SponsorOutreach[Contact potential sponsors]
+    SponsorDecision{Sponsorship secured?}
+    MarketingLaunch[Launch promotional campaign]
+    TicketSales[/Sell tickets online and offline/]
+    TrackDonations[/Record incoming donations/]
+end
+
+subgraph Event Execution
+    SetupVenue[Arrange venue logistics and equipment]
+    VolunteerBrief[Brief volunteers and staff]
+    RunProgram[Execute event program]
+    CollectFunds[/Collect on-site donations/]
+    IssueResolution{Any critical issues?}
+end
+
+Vision --> BudgetPlan
+BudgetPlan --> ApproveBudget
+ApproveBudget -- Yes --> SelectDate
+ApproveBudget -- No --> BudgetPlan
+SelectDate --> FormTeam
+FormTeam --> RiskPlan
+RiskPlan --> SponsorOutreach
+
+SponsorOutreach --> SponsorDecision
+SponsorDecision -- Yes --> MarketingLaunch
+SponsorDecision -- No --> SponsorOutreach
+MarketingLaunch --> TicketSales
+TicketSales --> TrackDonations
+TrackDonations --> DonorDB
+TrackDonations --> SetupVenue
+
+SetupVenue --> VolunteerBrief
+VolunteerBrief --> RunProgram
+RunProgram --> IssueResolution
+IssueResolution -- No --> CollectFunds
+IssueResolution -- Yes --> RiskPlan
+CollectFunds --> FinanceDB
+
+FinanceDB --> Report[Prepare financial and impact report]
+DonorDB --> Report
+Report --> End

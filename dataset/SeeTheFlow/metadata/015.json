@@ -1,0 +1,72 @@
+{
+  "index": 15,
+  "context": "Badminton competition",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Define competition format and categories]\nD[Event Setup]\nE[/Collect player registrations/]\nF[(Player Database)]\nG[Validate eligibility and rankings]\nH{Eligible?}\nI[Notify rejection with reasons]\nJ[Confirm participation and fees]\nK[(Match Schedule DB)]\nL[Generate tournament bracket]\nM[[Assign referees and courts]] \nN[Publish match schedule to participants]\nO{Player check-in complete?}\nP[Update walkover status]\nQ[Conduct matches according to rules]\nR[/Record match scores/]\nS[(Results Database)]\nT{Match dispute raised?}\nU[[Review dispute and apply decision]]\nV[Advance winners to next round]\nW{Final match completed?}\nX[Announce champions and distribute awards]\nY([Stadiums])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE -- Store data --> F\nF --> G\nG --> H\nH -- No --> I\nH -- Yes --> J\nJ --> K\nK --> L\nL --> M\nM --> N\nN --> O\nO -- No --> P\nO -- Yes --> Q\nQ --> R\nR -- Save results --> S\nS --> T\nT -- Yes --> U\nT -- No --> V\nU --> V\nV --> W\nW -- No --> Q\nW -- Yes --> X\nX --> Y",
+      "validation": {
+        "ok": true,
+        "nodes": 25,
+        "edges": 26,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Competition Concluded])\nTransition([ ])\n\nRegistrationDB[(Player Registration Database)]\nResultsDB[(Match Results Database)]\n\nStart --> OpenReg[Open player registration portal]\nOpenReg -->|Store entries| RegistrationDB\nRegistrationDB --> VerifyDocs[Verify eligibility documents]\nVerifyDocs --> Eligibility{Eligible players?}\nEligibility -- No --> RejectEntry[Notify rejection and refund fees]\nEligibility -- Yes --> ConfirmEntry[Confirm participation]\nConfirmEntry --> Transition\n\nsubgraph Tournament_Planning\nDrawSetup[Create tournament draw]\nSeedPlayers[Seed top-ranked players]\nScheduleMatches[Prepare match schedule]\nAllocateCourts[Assign courts and officials]\nNotifyPlayers[/Send match schedule to players/]\nend\n\nTransition --> DrawSetup\nDrawSetup --> SeedPlayers\nSeedPlayers --> ScheduleMatches\nScheduleMatches --> AllocateCourts\nAllocateCourts --> NotifyPlayers\n\nsubgraph Match_Execution\nCallMatch[Call players to court]\nEquipmentCheck[[Inspect rackets and shuttlecocks]]\nWarmUp[Allow warm-up session]\nStartMatch[Start match play]\nScorePoint[Update score after each rally]\nGameEnd{Game finished?}\nRecordScore[/Enter score into system/]\nUploadResults[[Publish live results online]]\nend\n\nNotifyPlayers -->|Match day arrives| CallMatch\nCallMatch --> EquipmentCheck\nEquipmentCheck --> WarmUp\nWarmUp --> StartMatch\nStartMatch --> ScorePoint\nScorePoint --> GameEnd\nGameEnd -- No -->|Continue rally| ScorePoint\nGameEnd -- Yes --> RecordScore\nRecordScore -->|Save| ResultsDB\nResultsDB --> UploadResults\n\nsubgraph Finals_and_Awards\nCheckBracket[Evaluate tournament bracket]\nFinalMatch{Final match reached?}\nConductFinal[Conduct championship match]\nPrepareCeremony[Organize award ceremony]\nAwardPrizes[Present medals and trophies]\nend\n\nUploadResults --> CheckBracket\nCheckBracket --> FinalMatch\nFinalMatch -- No --> CallMatch\nFinalMatch -- Yes --> ConductFinal\nConductFinal --> PrepareCeremony\nPrepareCeremony --> AwardPrizes\nAwardPrizes --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\nA([Stadiums])\nB([ ])\nC[Organizing committee defines competition scope and objectives]\nD[/Player registration forms are submitted online/]\nE[(Player Database)]\nF[Verify eligibility and ranking points]\nG{Are players eligible?}\nH[Publish provisional player list]\nI[Notify applicant about rejection reason]\nJ[(Match Draw Repository)]\nK[Seed players based on official rankings]\nL{Referee approval granted?}\nM[Finalize tournament brackets]\nN[Revise seeding and documentation]\nO([ ])\nP[Allocate courts and match time slots]\nQ{Any scheduling conflicts detected?}\nR[Adjust timetable to resolve overlap]\nS[Conduct matches according to official rules]\nT[(Match Results Database)]\nU[[Umpire scoring and line judge coordination]]\nV[Update live scoreboard for audience]\nW{Player injury reported?}\nX[Initiate medical timeout procedure]\nY[/Announce match winner to media desk/]\nAB[Organize award ceremony and distribute prizes]\nZ([Stadiums])\n\nA -- Opening --> B\nB --> C\nC -- Collect data --> D\nD --> E\nE -- Verified --> F\nF -- Screen players --> G\nG -- Eligible --> H\nG -- Not eligible --> I\nI --> Z\nH --> J\nJ -- Prepare draw --> K\nK --> L\nL -- Approved --> M\nL -- Rejected --> N\nN --> Z\nM --> O\nO --> P\nP --> Q\nQ -- Schedule conflict --> R\nR --> P\nQ -- No conflict --> S\nS -- Record results --> T\nT --> U\nU --> V\nV --> W\nW -- Injury --> X\nW -- Fit to play --> Y\nX --> S\nY --> AB\nAB -- Champion decided --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 30,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nTransition1([ ])\nCentralDB[(Player Database)]\nResultsDB[(Results Archive)]\nEnd([Stadiums])\n\nStart --> Transition1\nTransition1 --> CentralDB\n\nsubgraph Registration Phase\nR1[Announce badminton competition]\nR2[/Receive player registrations/]\nR3[Verify eligibility documents]\nR4{Eligibility valid?}\nR5[Reject application]\nR6[Confirm participation]\nR7[[Generate player ID]]\nR8[/Collect entry fees/]\nend\n\nCentralDB --> R1\nR1 --> R2\nR2 --> R3\nR3 --> R4\nR4 -- No --> R5\nR4 -- Yes --> R6\nR6 --> R7\nR7 --> R8\nR8 -- Payment confirmed --> CentralDB\n\nsubgraph Scheduling and Preparation\nS1[Close registration window]\nS2[[Create tournament bracket]]\nS3{Number of players even?}\nS4[Add bye positions]\nS5[Publish match schedule]\nS6[/Notify players and officials/]\nS7[Prepare courts and equipment]\nS8[/Assign referees/]\nend\n\nCentralDB --> S1\nS1 --> S2\nS2 --> S3\nS3 -- No --> S4\nS3 -- Yes --> S5\nS4 --> S5\nS5 --> S6\nS6 --> S7\nS7 --> S8\n\nsubgraph Match Day Operations\nM1([ ])\nM2[Player check-in at venue]\nM3{Player present?}\nM4[Declare walkover]\nM5[Conduct warm-up session]\nM6[[Start match procedure]]\nM7[Track score rally by rally]\nM8{Match finished?}\nM9[Announce match winner]\nM10[/Record match results/]\nM11[Update tournament bracket]\nM12{Final match completed?}\nend\n\nS8 --> M1\nM1 --> M2\nM2 --> M3\nM3 -- No --> M4\nM3 -- Yes --> M5\nM5 --> M6\nM6 --> M7\nM7 --> M8\nM8 -- No --> M7\nM8 -- Yes --> M9\nM9 --> M10\nM10 --> ResultsDB\nM10 --> M11\nM11 --> M12\nM12 -- No --> M2\nM12 -- Yes --> End\n\nResultsDB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 33,
+        "edges": 37,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nStart([Stadiums])\nT1([ ])\nPlan[Define competition vision and objectives]\nBudget[Budget Planning]\nSponsors[/Collect sponsorship proposals/]\nSponsorDB[(Sponsor Records)]\nApproveBudget{Budget approved?}\nSecureVenue[Secure suitable indoor arena]\nVenueDB[(Venue Database)]\nSchedule[Create match schedule and timelines]\nAnnounce[/Public announcement and invitations/]\nRegPortal[Open registration portal]\nPlayerDB[(Player Database)]\nEligibility{Players eligible?}\nConfirmEntry[Confirm player entries]\nRejectEntry[Notify rejection with reasons]\nDrawSeeding[[Conduct seeding and draw procedure]]\nPublishDraw[/Publish official draw sheets/]\nUmpireAssign[Assign certified umpires]\nEquipmentCheck[Inspect rackets and shuttlecocks]\nCourtSetup[Prepare courts and branding]\nMedicalPrep[Arrange medical and safety teams]\nBriefing[Conduct technical meeting with teams]\nMatchReady{All courts ready?}\nConductMatch[Run scheduled matches]\nScoreIO[/Record live scores/]\nUpdateBracket[Update tournament bracket]\nInjury{Player injured?}\nMedicalAssist[Provide medical assistance]\nResumeMatch[Resume suspended match]\nWalkoverProcess[Process walkover decision]\nUpdateRankingDB[(Ranking Database)]\nAntiDoping[Perform anti-doping tests]\nDopingResult{Test result negative?}\nDisciplinaryPanel[[Review case and decide sanctions]]\nAwardCeremony[Host award ceremony]\nMediaCoverage[/Distribute media releases and highlights/]\nFeedbackIO[/Collect stakeholder feedback/]\nAnalyzeReport[[Analyze performance and financial report]]\nArchiveDB[(Event Archive)]\nCloseEvent[Formally close competition]\nT2([ ])\nEnd([Stadiums])\n\nStart --> T1\nT1 --> Plan\nPlan --> Budget\nBudget --> Sponsors\nSponsors --> SponsorDB\nSponsorDB --> ApproveBudget\nApproveBudget -- Yes --> SecureVenue\nApproveBudget -- No --> Budget\nSecureVenue --> VenueDB\nVenueDB --> Schedule\nSchedule --> Announce\nAnnounce --> RegPortal\nRegPortal --> PlayerDB\nPlayerDB --> Eligibility\nEligibility -- Yes --> ConfirmEntry\nEligibility -- No --> RejectEntry\nConfirmEntry --> DrawSeeding\nRejectEntry --> RegPortal\nDrawSeeding --> PublishDraw\nPublishDraw --> UmpireAssign\nUmpireAssign --> EquipmentCheck\nEquipmentCheck --> CourtSetup\nCourtSetup --> MedicalPrep\nMedicalPrep --> Briefing\nBriefing --> MatchReady\nMatchReady -- Yes --> ConductMatch\nMatchReady -- No --> CourtSetup\nConductMatch --> ScoreIO\nScoreIO --> UpdateBracket\nUpdateBracket --> Injury\nInjury -- No --> AntiDoping\nInjury -- Yes --> MedicalAssist\nMedicalAssist --> ResumeMatch\nResumeMatch -- Fit to play --> ConductMatch\nResumeMatch -- Not fit --> WalkoverProcess\nWalkoverProcess --> UpdateBracket\nUpdateBracket --> UpdateRankingDB\nAntiDoping --> DopingResult\nDopingResult -- Yes --> AwardCeremony\nDopingResult -- No --> DisciplinaryPanel\nDisciplinaryPanel --> UpdateRankingDB\nUpdateRankingDB --> AwardCeremony\nAwardCeremony --> MediaCoverage\nMediaCoverage --> FeedbackIO\nFeedbackIO --> AnalyzeReport\nAnalyzeReport --> ArchiveDB\nArchiveDB --> CloseEvent\nCloseEvent --> T2\nT2 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 43,
+        "edges": 49,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Stadiums])\nEnd([Stadiums])\nTransition1([ ])\nTransition2([ ])\n\nDBPlayers[(Player Database)]\nDBResults[(Match Results Database)]\nDBRankings[(Ranking Database)]\n\nStart --> Transition1\nTransition1 --> RegOpen\nDBResults --> End\n\nsubgraph Registration and Eligibility\nRegOpen[Open tournament registration portal]\nPlayerApply[/Submit player application form/]\nUploadDocs[/Upload identification and ranking proof/]\nFeePayment[/Process entry fee payment/]\nCheckEligibility{Is player eligible?}\nApprovePlayer[Confirm player participation]\nRejectPlayer[Send rejection notice]\nUpdateDB[Update player records]\nCloseReg[Close registration window]\nGenerateList[[Generate official player list]]\nEndReg([ ])\n\nRegOpen --> PlayerApply\nPlayerApply --> UploadDocs\nUploadDocs --> FeePayment\nFeePayment -- Payment success --> CheckEligibility\nFeePayment -- Payment failure --> RejectPlayer\nCheckEligibility -- Yes --> ApprovePlayer\nCheckEligibility -- No --> RejectPlayer\nApprovePlayer --> UpdateDB\nRejectPlayer --> EndReg\nUpdateDB --> DBPlayers\nDBPlayers --> CloseReg\nCloseReg --> GenerateList\nGenerateList --> EndReg\nend\n\nEndReg --> Transition2\n\nsubgraph Tournament Planning\nCreateDraw[[Create tournament draw]]\nSeedPlayers[Seed top-ranked players]\nScheduleMatches[Develop match schedule]\nAssignCourts[Allocate courts and time slots]\nPublishSchedule[/Publish official schedule/]\nNotifyPlayers[/Send match notifications/]\nPrepareVenue[Prepare courts and equipment]\nUmpireAssign[Assign umpires and referees]\nReadyCheck{Is venue ready?}\nFixIssues[Resolve logistical issues]\nPlanningComplete([ ])\n\nTransition2 --> CreateDraw\nCreateDraw --> SeedPlayers\nSeedPlayers --> ScheduleMatches\nScheduleMatches --> AssignCourts\nAssignCourts --> PublishSchedule\nPublishSchedule --> NotifyPlayers\nNotifyPlayers --> PrepareVenue\nPrepareVenue --> UmpireAssign\nUmpireAssign --> ReadyCheck\nReadyCheck -- Yes --> PlanningComplete\nReadyCheck -- No --> FixIssues\nFixIssues --> PrepareVenue\nend\n\nPlanningComplete --> MatchStart\n\nsubgraph Match Execution\nMatchStart[Start scheduled match]\nPlayerCheckIn[/Players check in at court/]\nVerifyIdentity{Identity verified?}\nWarmUp[Allow pre-match warm-up]\nCoinToss[Conduct coin toss]\nPlayGame[Players compete in rally scoring games]\nRecordScore[/Record points and sets/]\nInjuryCheck{Any injury?}\nMedicalTimeout[Provide medical assistance]\nResumeMatch[Resume match play]\nDetermineWinner{Match completed?}\nAnnounceWinner[Announce match winner]\nUpdateResults[Enter results into system]\nAdvancePlayer[Advance winner to next round]\nEliminatePlayer[Eliminate losing player]\nMatchEnd([ ])\n\nMatchStart --> PlayerCheckIn\nPlayerCheckIn --> VerifyIdentity\nVerifyIdentity -- Yes --> WarmUp\nVerifyIdentity -- No --> EliminatePlayer\nWarmUp --> CoinToss\nCoinToss --> PlayGame\nPlayGame --> RecordScore\nRecordScore --> InjuryCheck\nInjuryCheck -- Yes --> MedicalTimeout\nInjuryCheck -- No --> DetermineWinner\nMedicalTimeout --> ResumeMatch\nResumeMatch --> PlayGame\nDetermineWinner -- No --> PlayGame\nDetermineWinner -- Yes --> AnnounceWinner\nAnnounceWinner --> UpdateResults\nUpdateResults --> DBResults\nUpdateResults --> AdvancePlayer\nUpdateResults --> EliminatePlayer\nAdvancePlayer --> MatchEnd\nEliminatePlayer --> MatchEnd\nend\n\nMatchEnd --> RankingUpdate\n\nRankingUpdate[[Update player rankings]]\nRankingUpdate --> DBRankings\nDBRankings --> PublishFinal[/Publish final standings/]\nPublishFinal --> AwardCeremony[Conduct award ceremony]\nAwardCeremony --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 55,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

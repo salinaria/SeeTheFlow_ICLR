@@ -1,0 +1,125 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+ArchiveDB[(ArchiveDB)]
+UserDB[(UserDB)]
+AuditLog[(AuditLog)]
+NotificationSys[[NotificationSys]]
+RetentionEngine[[RetentionEngine]]
+EmptyNode([EmptyNode])
+
+Start --> IntakeForm
+
+%% Independent Nodes Connections
+NotificationSys --> AuditLog
+RetentionEngine --> ArchiveDB
+UserDB --> IntakeReview
+ArchiveDB --> Retrieval
+End --> EmptyNode
+
+subgraph Submission Phase
+IntakeForm[/IntakeForm/]
+VerifyIdentity[VerifyIdentity]
+IdentityCheck{IdentityCheck}
+RejectAccess[RejectAccess]
+ProvideGuidance[ProvideGuidance]
+DocChecklist[DocChecklist]
+ChecklistOK{ChecklistOK}
+RequestMissing[/RequestMissing/]
+ReceiveAdditional[/ReceiveAdditional/]
+FormatValidation[FormatValidation]
+FormatOK{FormatOK}
+RejectFormat[RejectFormat]
+MalwareScan[[MalwareScan]]
+ScanClean{ScanClean}
+QuarantineFiles[QuarantineFiles]
+EndSubmission([EndSubmission])
+
+IntakeForm --> VerifyIdentity
+VerifyIdentity --> IdentityCheck
+IdentityCheck -- No --> RejectAccess
+RejectAccess --> EndSubmission
+IdentityCheck -- Yes --> DocChecklist
+DocChecklist --> ChecklistOK
+ChecklistOK -- No --> RequestMissing
+RequestMissing --> ReceiveAdditional
+ReceiveAdditional --> DocChecklist
+ChecklistOK -- Yes --> FormatValidation
+FormatValidation --> FormatOK
+FormatOK -- No --> RejectFormat
+RejectFormat --> ProvideGuidance
+ProvideGuidance --> EndSubmission
+FormatOK -- Yes --> MalwareScan
+MalwareScan --> ScanClean
+ScanClean -- No --> QuarantineFiles
+QuarantineFiles --> EndSubmission
+ScanClean -- Yes --> IntakeReview
+end
+
+subgraph Review and Classification
+IntakeReview[IntakeReview]
+AssignOfficer[AssignOfficer]
+ClassificationStep[ClassificationStep]
+PriorityCheck{PriorityCheck}
+ExpediteProcess[ExpediteProcess]
+StandardProcess[StandardProcess]
+MetadataEntry[/MetadataEntry/]
+MetadataComplete{MetadataComplete}
+RequestClarification[/RequestClarification/]
+QualityAudit[[QualityAudit]]
+QAApproved{QAApproved}
+ReturnForFix[ReturnForFix]
+ApprovalNode([ApprovalNode])
+
+IntakeReview --> AssignOfficer
+AssignOfficer --> ClassificationStep
+ClassificationStep --> PriorityCheck
+PriorityCheck -- Yes --> ExpediteProcess
+PriorityCheck -- No --> StandardProcess
+ExpediteProcess --> MetadataEntry
+StandardProcess --> MetadataEntry
+MetadataEntry --> MetadataComplete
+MetadataComplete -- No --> RequestClarification
+RequestClarification --> MetadataEntry
+MetadataComplete -- Yes --> QualityAudit
+QualityAudit --> QAApproved
+QAApproved -- No --> ReturnForFix
+ReturnForFix --> MetadataEntry
+QAApproved -- Yes --> ApprovalNode
+end
+
+subgraph Storage and Archiving
+StoreFiles[StoreFiles]
+GenerateIndex[GenerateIndex]
+IndexSuccess{IndexSuccess}
+ReindexProcess[[ReindexProcess]]
+ApplyRetention[ApplyRetention]
+EncryptFiles[EncryptFiles]
+BackupFiles[BackupFiles]
+BackupOK{BackupOK}
+RetryBackup[RetryBackup]
+LogCompletion[LogCompletion]
+FinalizeNotice[/FinalizeNotice/]
+CloseCase([CloseCase])
+
+ApprovalNode --> StoreFiles
+StoreFiles --> GenerateIndex
+GenerateIndex --> IndexSuccess
+IndexSuccess -- No --> ReindexProcess
+ReindexProcess --> GenerateIndex
+IndexSuccess -- Yes --> ApplyRetention
+ApplyRetention --> EncryptFiles
+EncryptFiles --> BackupFiles
+BackupFiles --> BackupOK
+BackupOK -- No --> RetryBackup
+RetryBackup --> BackupFiles
+BackupOK -- Yes --> LogCompletion
+LogCompletion --> FinalizeNotice
+FinalizeNotice --> CloseCase
+CloseCase --> End
+end
+
+Retrieval[Retrieval]
+Retrieval --> ArchiveDB

@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Start"]) --> B["Define function 'Repeat' with list 'x'"]
+    B --> C["Receive list 'x' as input"]
+    C --> D["Assign length of 'x' to '_size'"]
+    D --> E["Initialize empty list 'repeated'"]
+    E --> F{"For 'i' from 0 to '_size - 1'"}
+    F -->|"Loop"| G{"For 'j' from 'i + 1' to '_size'"}
+    G -->|"Loop"| H{"Is 'x[i] == x[j]'?"}
+    H -->|"Yes"| I{"Is 'x[i]' not in 'repeated'?"}
+    I -->|"Yes"| J["Append 'x[i]' to 'repeated'"]
+    J --> K["Continue to next iteration of 'j'"]
+    I -->|"No"| K
+    H -->|"No"| K
+    K --> G
+    G -->|"End Loop"| L["End of nested loop"]
+    L --> F
+    F -->|"End Loop"| M["End of first loop"]
+    M --> N["Return list 'repeated'"]
+    N --> O(["End"])

@@ -1,0 +1,86 @@
+flowchart TD
+
+A([Stadiums])
+B([ ])
+C[Players arrive at the venue and check equipment]
+D[/Match schedule and player list/]
+E[(Tournament Database)]
+F[Umpire verifies player eligibility]
+G{Players registered?}
+H[Resolve registration issues]
+I[Warm-up session begins]
+J[Coin toss]
+K{Who serves first?}
+L[Player A serves]
+M[Player B serves]
+N[Ball toss]
+O{Legal serve?}
+P[Award point to opponent]
+Q[Receive serve]
+R{Return successful?}
+S[Continue rally]
+T{Fault detected?}
+U[Assign point to winner of rally]
+V[(Scoreboard)]
+W[/Display updated score/]
+X{Game point reached?}
+Y[Declare game winner]
+Z{Match over?}
+AA[Switch ends]
+AB[Short break]
+AC[Next game setup]
+AD[[Enforce official ITTF rules]]
+AE[[Review disputed point]]
+AF{Dispute raised?}
+AG[Video replay review]
+AH{Decision overturned?}
+AI[Update corrected score]
+AJ[Handshake at net]
+AK([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G -- No --> H
+G -- Yes --> I
+H --> I
+I --> J
+J --> K
+K -- Player A --> L
+K -- Player B --> M
+L --> N
+M --> N
+N --> O
+O -- No --> P
+O -- Yes --> Q
+P --> V
+Q --> R
+R -- No --> U
+R -- Yes --> S
+S --> T
+T -- Yes --> U
+T -- No --> S
+U --> V
+V --> W
+W --> X
+X -- No --> K
+X -- Yes --> Y
+Y --> Z
+Z -- No --> AA
+Z -- Yes --> AJ
+AA --> AB
+AB --> AC
+AC --> AD
+AD --> K
+U --> AF
+AF -- Yes --> AE
+AF -- No --> V
+AE --> AG
+AG --> AH
+AH -- Yes --> AI
+AH -- No --> V
+AI --> V
+AJ --> AK

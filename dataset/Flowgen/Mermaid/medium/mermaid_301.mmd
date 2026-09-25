@@ -1,0 +1,50 @@
+graph RL
+    N0([start])
+    N1[Laboratory Analysis]
+    N2[(Forensic Interviewing)]
+    N3(Cyber Crime Investigation)
+    N4(Vehicle Forensics)
+    N5{Toolmark Analysis}
+    N6[Cloud Forensics]
+    N7([end])
+    S0(( ))
+    M1(( ))
+    subgraph Chain of Custody Management
+        nest0_0[/Forensic Psychology/]
+        nest0_1[[Evidence Preservation]]
+    end
+    N0 --> N1
+    N1 -.-> N2
+    N2 -.-> N3
+    N3 --> |yes| N4
+    N4 -.-> N5
+    N5 -.-> |yes| N6
+    N6 -.-> |yes| N7
+    nest0_0 -.-> nest0_1
+    N1 --> nest0_0
+    nest0_1 --> N3
+    N4 -.-> S0
+    S0 --> N7
+    S0 --> N6
+    N1 -.-> |no| M1
+    N0 --> M1
+    M1 -.-> N4
+    style S0 fill:#F1F8FF,stroke:#42A5F5
+    style M1 fill:#FBE9E7,stroke:#FF8A65
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#42A5F5,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#42A5F5,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#42A5F5,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#42A5F5,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#FF8A65,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#42A5F5,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#BDAFA8,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#42A5F5,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#42A5F5,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#42A5F5,stroke-width:2px,fill:none;

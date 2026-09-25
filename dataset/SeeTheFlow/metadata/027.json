@@ -1,0 +1,72 @@
+{
+  "index": 27,
+  "context": "Hosting a dinner party",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Dinner Party Idea Sparks]) --> B[Define vision and desired atmosphere]\n    B --> C[/Set budget and preferred date/]\n    C --> D{Is the date feasible?}\n    D -- No --> E[Adjust date or budget constraints]\n    E --> C\n    D -- Yes --> F[Create Guest List]\n    F --> G[/Send Invitations/]\n    G --> H{RSVPs received?}\n    H -- No --> I[Send friendly reminders to guests]\n    I --> H\n    H -- Yes --> J[(Guest Responses Database)]\n    J --> K[Finalize headcount and seating plan]\n    K --> L{Any dietary restrictions?}\n    L -- Yes --> M[Plan alternative dishes for specific needs]\n    L -- No --> N[Design Menu]\n    M --> N\n    N --> O[[Coordinate Catering or Cooking Plan]]\n    O --> P[/Create Shopping List/]\n    P --> Q[Purchase Ingredients and Supplies]\n    Q --> R{All items available?}\n    R -- No --> S[Select suitable substitutions]\n    S --> Q\n    R -- Yes --> T([ ])\n    T --> U[Prepare dishes and set up dining area]\n    U --> V[/Welcome Guests and Serve Dinner/]\n    V --> W[Facilitate engaging conversation and activities]\n    W --> X{Guests satisfied?}\n    X -- Yes --> Y[Send thank-you messages and gather feedback]\n    X -- No --> Z[Document lessons learned for improvement]\n    Y --> AA([Successful Dinner Party Concludes])\n    Z --> AA",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 31,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Dinner Party Idea Sparks])\nEnd([Guests Depart and Event Closes])\nTransition([ ])\n\nGuestDB[(Guest List Database)]\nRecipeDB[(Recipe Collection)]\nBudgetFile[(Budget Tracker)]\n\nStart --> Transition\nTransition --> GuestDB\n\nsubgraph Planning Phase\n    A1[Define party vision and theme]\n    A2{Is the date suitable for key guests?}\n    A3[/Send invitations to selected guests/]\n    A4[/Track RSVPs as they arrive/]\n    A5{Enough confirmations received?}\n    A6[Adjust guest list or date]\nend\n\nsubgraph Preparation Phase\n    B1[Design menu]\n    B2{Dietary restrictions present?}\n    B3[Customize dishes for restrictions]\n    B4[/Create detailed shopping list/]\n    B5[Purchase ingredients and supplies]\n    B6[[Prepare dishes and beverages]]\n    B7[Set up dining area and ambiance]\nend\n\nsubgraph Hosting Phase\n    C1[Welcome guests warmly]\n    C2[/Serve appetizers and drinks/]\n    C3[Coordinate timing of courses]\n    C4{Any issues during service?}\n    C5[Resolve issues discreetly]\n    C6[Facilitate conversation and activities]\n    C7[Serve dessert and closing drinks]\nend\n\nGuestDB --> A1\nA1 --> A2\nA2 -- No --> A6\nA6 --> A3\nA2 -- Yes --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A6\nA5 -- Yes --> B1\n\nB1 --> RecipeDB\nRecipeDB --> B2\nB2 -- Yes --> B3\nB2 -- No --> B4\nB3 --> B4\nB4 --> BudgetFile\nB4 --> B5\nB5 --> B6\nB6 --> B7\n\nB7 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 -- Yes --> C5\nC4 -- No --> C6\nC5 --> C6\nC6 --> C7\nC7 --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 29,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Dinner Party Idea]) \n    T1([ ])\n    B[Clarify the purpose and desired atmosphere for the evening]\n    C[Guest List]\n    D[(Budget Tracker)]\n    E[Review estimated costs against available funds]\n    F{Budget sufficient?}\n    G[Adjust scope or increase contributions]\n    H[Select Date]\n    I{Venue available on chosen date?}\n    J[Confirm and book the venue]\n    K[Search Alternative Venue]\n    L[Design a balanced and seasonal menu for guests]\n    M[/Collect dietary restrictions from guests/]\n    N[(Recipe Repository)]\n    O[Generate Shopping List]\n    P[[Send Invitations]]\n    Q[Track RSVPs and guest communications]\n    R[(RSVP Database)]\n    S{RSVP deadline reached?}\n    T[Finalize headcount and seating plan]\n    U[[Create detailed preparation schedule]]\n    V[Purchase Groceries]\n    W[Prepare and cook dishes according to timeline]\n    X[Set the dining table with care]\n    Y[Arrange decor, lighting, and music]\n    Z([ ])\n    AA[Welcome guests and offer drinks]\n    AB[Serve Dinner]\n    AC[/Collect feedback and note improvement ideas/]\n    AD[Clean and store equipment]\n    AE([Dinner Party Completed])\n\n    A --> T1\n    T1 --> B\n    B -- Guest criteria defined --> C\n    C --> D\n    D --> E\n    E --> F\n    F -- No --> G\n    G --> D\n    F -- Yes --> H\n    H --> I\n    I -- Yes --> J\n    I -- No --> K\n    K --> I\n    J --> L\n    L --> M\n    M --> N\n    N -- Recipe selected --> O\n    O --> P\n    P -- Invitations sent --> Q\n    Q --> R\n    R --> S\n    S -- No --> Q\n    S -- Yes --> T\n    T --> U\n    U -- Schedule approved --> V\n    V --> W\n    W --> X\n    X --> Y\n    Y --> Z\n    Z --> AA\n    AA -- Guests seated --> AB\n    AB --> AC\n    AC --> AD\n    AD --> AE",
+      "validation": {
+        "ok": true,
+        "nodes": 32,
+        "edges": 34,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Dinner Party Idea Sparked])\nEnd([Guests Depart and Event Closed])\nTransition1([ ])\nGuestDB[(Guest Preferences Database)]\nBudgetDB[(Budget Tracker)]\n\nStart --> Transition1\nTransition1 --> Vision[Define the purpose and vibe of the evening]\nVision --> GuestDB\nGuestDB -->|Review preferences| GuestList[Draft Guest List]\n\nsubgraph Planning Phase\n    GuestList --> CheckBudget{Is budget sufficient?}\n    CheckBudget -- No --> AdjustBudget[Revise budget allocations]\n    AdjustBudget --> BudgetDB\n    BudgetDB --> CheckBudget\n    CheckBudget -- Yes --> SelectDate[Choose date and time]\n    SelectDate --> VenueDecision{Host at home?}\n    VenueDecision -- Yes --> PrepareHome[Inspect and prepare home space]\n    VenueDecision -- No --> BookVenue[Book external venue]\n    BookVenue --> ConfirmVenue[/Receive venue confirmation/]\n    PrepareHome --> LayoutPlan[Design seating and table layout]\n    ConfirmVenue --> LayoutPlan\nend\n\nLayoutPlan --> MenuPlanning\n\nsubgraph Menu and Supplies\n    MenuPlanning[Plan balanced menu courses] --> DietaryCheck{Any dietary restrictions?}\n    DietaryCheck -- Yes --> CustomizeMenu[Adjust menu for restrictions]\n    DietaryCheck -- No --> FinalizeMenu[Finalize menu selection]\n    CustomizeMenu --> FinalizeMenu\n    FinalizeMenu --> ShoppingList[/Create detailed shopping list/]\n    ShoppingList --> PurchaseGroceries[Buy groceries and beverages]\n    PurchaseGroceries --> InventoryUpdate[(Update inventory records)]\n    InventoryUpdate --> PrepSchedule[Create food preparation timeline]\nend\n\nPrepSchedule --> Invitations\n\nsubgraph Invitations and Communication\n    Invitations[Design invitations] --> SendInvites[/Send invitations to guests/]\n    SendInvites --> RSVPTrack[[Track RSVPs]]\n    RSVPTrack --> RSVPDecision{All responses received?}\n    RSVPDecision -- No --> Reminder[Send friendly reminders]\n    Reminder --> RSVPTrack\n    RSVPDecision -- Yes --> ConfirmHeadcount[Confirm final guest count]\nend\n\nConfirmHeadcount --> CookingPrep\n\nsubgraph Event Execution\n    CookingPrep[Begin food preparation] --> SetupAmbience[Arrange lighting and music]\n    SetupAmbience --> TableSetup[Set table and serving stations]\n    TableSetup --> GuestArrival([Guests Arrive])\n    GuestArrival --> WelcomeDrinks[/Serve welcome drinks/]\n    WelcomeDrinks --> ServeCourses[Serve courses according to timeline]\n    ServeCourses --> MonitorFlow{Is timing on track?}\n    MonitorFlow -- No --> AdjustPace[Adjust serving pace]\n    AdjustPace --> ServeCourses\n    MonitorFlow -- Yes --> DessertService[Serve dessert and coffee]\n    DessertService --> Socializing[Facilitate conversation and activities]\nend\n\nSocializing --> Closing\nClosing[Thank guests and provide takeaways] --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 40,
+        "edges": 44,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Dinner Party Idea]) \nB([ ]) \nC[Define purpose and theme for the evening]\nD[/Capture guest preferences and dietary needs/]\nE[(Guest List Database)]\nF[Draft preliminary guest list]\nG{Is the guest count manageable?}\nH[Adjust guest list]\nI[Confirm final guest list]\nJ[/Send invitations via email or message/]\nK{RSVP responses received?}\nL[Track responses]\nM[(RSVP Tracker)]\nN{Any dietary restrictions?}\nO[Plan inclusive menu options]\nP[Design menu]\nQ[[Develop detailed cooking plan]]\nR[/Create shopping list/]\nS[Review pantry inventory]\nT[(Pantry Inventory)]\nU{Missing key ingredients?}\nV[Purchase groceries]\nW[/Collect receipts and confirmations/]\nX[Set budget estimate]\nY{Within budget?}\nZ[Revise menu or guest count]\nAA[Clean and organize dining area]\nAB[Arrange seating plan]\nAC{Formal seating required?}\nAD[Prepare place cards]\nAE[Set tableware and decorations]\nAF[[Prepare dishes according to schedule]]\nAG{Food ready on time?}\nAH[Adjust cooking sequence]\nAI[Chill beverages]\nAJ[/Prepare background music playlist/]\nAK[Create welcoming ambiance]\nAL([ ])\nAM[Welcome guests warmly]\nAN[/Offer drinks and appetizers/]\nAO{Guests comfortable?}\nAP[Facilitate introductions]\nAQ[Serve main course]\nAR[Monitor food levels]\nAS{Need replenishment?}\nAT[Refill dishes]\nAU[Serve dessert and coffee]\nAV[Engage in group activity or conversation]\nAW[Handle unexpected issues calmly]\nAX[[Coordinate cleanup process]]\nAY[(Expense Log)]\nAZ[/Record final expenses/]\nBA{Stay within budget?}\nBB[Document lessons learned]\nBC([Dinner Party Successfully Concluded])\n\nA --> B\nB --> C\nC --> D\nD --> E\nE --> F\nF --> G\nG -- No --> H\nH --> I\nG -- Yes --> I\nI --> J\nJ --> K\nK -- No --> L\nL --> M\nM --> K\nK -- Yes --> N\nN -- Yes --> O\nN -- No --> P\nO --> P\nP --> Q\nQ --> R\nR --> S\nS --> T\nT --> U\nU -- Yes --> V\nU -- No --> X\nV --> W\nW --> X\nX --> Y\nY -- No --> Z\nZ --> P\nY -- Yes --> AA\nAA --> AB\nAB --> AC\nAC -- Yes --> AD\nAC -- No --> AE\nAD --> AE\nAE --> AF\nAF --> AG\nAG -- No --> AH\nAH --> AF\nAG -- Yes --> AI\nAI --> AJ\nAJ --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AO\nAO -- No --> AP\nAO -- Yes --> AQ\nAP --> AQ\nAQ --> AR\nAR --> AS\nAS -- Yes --> AT\nAS -- No --> AU\nAT --> AR\nAU --> AV\nAV --> AW\nAW --> AX\nAX --> AZ\nAZ --> AY\nAY --> BA\nBA -- No --> BB\nBA -- Yes --> BB\nBB --> BC",
+      "validation": {
+        "ok": true,
+        "nodes": 55,
+        "edges": 64,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Dinner Party Idea Arises])\nEND([Memorable Evening Concludes])\nTRANSITION1([ ])\nGUESTDB[(Guest Preferences Database)]\nRECIPEDB[(Recipe Collection Database)]\nBUDGETFILE[(Budget Tracker)]\nFEEDBACK[/Guest Feedback Forms/]\n\nSTART --> TRANSITION1\nTRANSITION1 --> VISION\n\n%% Planning Phase\nsubgraph Planning Phase\nVISION[Define the purpose and desired atmosphere for the dinner]\nDATE[Select Date]\nTIME[Set Time]\nBUDGET[Estimate Budget]\nTHEME{Is there a theme?}\nTHEMEDECIDE[Choose Theme]\nGUESTLIST[Draft Guest List]\nDIETCHECK[Review dietary restrictions]\nINVITES[/Send Invitations/]\nRSVP[/Track RSVPs/]\nHEADCOUNT{Enough confirmations?}\nPLANOK[[Finalize Event Plan]]\nend\n\nVISION --> DATE\nDATE --> TIME\nTIME --> BUDGET\nBUDGET -->|Log expenses| BUDGETFILE\nBUDGET --> THEME\nTHEME -- Yes --> THEMEDECIDE\nTHEME -- No --> GUESTLIST\nTHEMEDECIDE --> GUESTLIST\nGUESTLIST -->|Store names| GUESTDB\nGUESTLIST --> DIETCHECK\nDIETCHECK --> INVITES\nINVITES --> RSVP\nRSVP --> HEADCOUNT\nHEADCOUNT -- No --> GUESTLIST\nHEADCOUNT -- Yes --> PLANOK\n\nPLANOK --> MENU\n\n%% Preparation Phase\nsubgraph Preparation Phase\nMENU[Design the full dinner menu]\nRECIPECHECK{New recipes required?}\nRESEARCH[Research and test recipes]\nSHOPLIST[Create Shopping List]\nPANTRYCHECK[Check Pantry Inventory]\nGROCERY[/Purchase Groceries/]\nCLEAN[Deep Clean Home]\nTABLESET[Set Table Arrangement]\nDECORATE[Arrange Decorations]\nMUSIC[Prepare Music Playlist]\nCOOKPREP[Pre-cook and marinate ingredients]\nEQUIPCHECK{All equipment available?}\nRENT[[Arrange Equipment Rental]]\nPREPREADY[[Preparation Complete]]\nend\n\nMENU -->|Consult| RECIPEDB\nMENU --> RECIPECHECK\nRECIPECHECK -- Yes --> RESEARCH\nRECIPECHECK -- No --> SHOPLIST\nRESEARCH --> SHOPLIST\nSHOPLIST --> PANTRYCHECK\nPANTRYCHECK --> GROCERY\nGROCERY -->|Update costs| BUDGETFILE\nGROCERY --> CLEAN\nCLEAN --> TABLESET\nTABLESET --> DECORATE\nDECORATE --> MUSIC\nMUSIC --> COOKPREP\nCOOKPREP --> EQUIPCHECK\nEQUIPCHECK -- No --> RENT\nEQUIPCHECK -- Yes --> PREPREADY\nRENT --> PREPREADY\n\nPREPREADY --> EVENTSTART\n\n%% Event Execution Phase\nsubgraph Event Execution\nEVENTSTART([Guests Begin to Arrive])\nWELCOME[Welcome Guests Warmly]\nDRINKS[/Serve Welcome Drinks/]\nAPPETIZER[Serve Appetizers]\nMAINCOURSE[Serve Main Course]\nDESSERT[Present Dessert]\nCONVERSE[Engage in meaningful conversation]\nISSUE{Any issues arise?}\nRESOLVE[Handle issues discreetly]\nENTERTAIN[[Facilitate Entertainment or Activities]]\nCLOSING[Thank Guests for Attending]\nend\n\nEVENTSTART --> WELCOME\nWELCOME --> DRINKS\nDRINKS --> APPETIZER\nAPPETIZER --> MAINCOURSE\nMAINCOURSE --> DESSERT\nDESSERT --> CONVERSE\nCONVERSE --> ISSUE\nISSUE -- Yes --> RESOLVE\nISSUE -- No --> ENTERTAIN\nRESOLVE --> ENTERTAIN\nENTERTAIN --> CLOSING\n\nCLOSING --> FEEDBACK\nFEEDBACK -->|Collect insights| GUESTDB\nFEEDBACK --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 44,
+        "edges": 50,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

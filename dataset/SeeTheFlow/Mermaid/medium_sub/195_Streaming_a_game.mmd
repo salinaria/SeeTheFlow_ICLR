@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Start Streaming])
+End([End Broadcast])
+Abort([ ])
+AuthDB[(User Database)]
+StreamDB[(Stream Metadata DB)]
+CDN[(CDN Network)]
+
+Start --> CheckAccount
+CheckAccount -->|Valid user| LoadProfile
+CheckAccount -->|Invalid user| Abort
+Abort --> End
+
+subgraph Pre-Production Setup
+CheckAccount[Verify streaming account status]
+LoadProfile[Load creator profile]
+SelectGame[/Select game title/]
+ConfigureStream[Configure stream settings]
+ChooseResolution{Use recommended settings?}
+ApplyRecommended[Apply optimized configuration]
+ManualConfig[Adjust bitrate and resolution manually]
+TestAudio[/Test microphone input/]
+TestVideo[/Test camera and capture card/]
+Assets[[Prepare overlays and alerts]] 
+SaveSettings[Save configuration to profile]
+end
+
+CheckAccount --> SelectGame
+SelectGame --> ConfigureStream
+ConfigureStream --> ChooseResolution
+ChooseResolution -->|Yes| ApplyRecommended
+ChooseResolution -->|No| ManualConfig
+ApplyRecommended --> TestAudio
+ManualConfig --> TestAudio
+TestAudio -->|Audio OK| TestVideo
+TestAudio -->|Issue detected| ConfigureStream
+TestVideo -->|Video OK| Assets
+TestVideo -->|Failure| ConfigureStream
+Assets --> SaveSettings
+SaveSettings --> StreamDB
+
+subgraph Going Live Process
+InitializeEncoder[Initialize streaming encoder]
+ConnectPlatform[Connect to streaming platform]
+ConnectionStatus{Connection successful?}
+RetryConnection[Retry connection]
+StartBroadcast([Go Live])
+NotifyFollowers[Send live notifications]
+UpdateStatus[/Update stream title and category/]
+end
+
+StreamDB --> InitializeEncoder
+InitializeEncoder --> ConnectPlatform
+ConnectPlatform --> ConnectionStatus
+ConnectionStatus -->|Yes| StartBroadcast
+ConnectionStatus -->|No| RetryConnection
+RetryConnection --> ConnectPlatform
+StartBroadcast --> NotifyFollowers
+NotifyFollowers --> UpdateStatus
+UpdateStatus --> CDN
+
+subgraph Live Stream Management
+CaptureGameplay[Capture gameplay feed]
+MixAudio[Mix game and microphone audio]
+EncodeStream[[Encode video stream]]
+MonitorHealth{Stream health stable?}
+AdjustBitrate[Adjust bitrate dynamically]
+EngageChat[/Respond to chat messages/]
+ModerateChat[Moderate inappropriate content]
+TrackMetrics[/Track viewer metrics/]
+SaveHighlights[Mark highlight moments]
+end
+
+CDN --> CaptureGameplay
+CaptureGameplay --> MixAudio
+MixAudio --> EncodeStream
+EncodeStream --> MonitorHealth
+MonitorHealth -->|Stable| EngageChat
+MonitorHealth -->|Unstable| AdjustBitrate
+AdjustBitrate --> EncodeStream
+EngageChat --> ModerateChat
+ModerateChat --> TrackMetrics
+TrackMetrics --> SaveHighlights
+SaveHighlights --> StreamDB
+
+subgraph Post-Stream Wrap Up
+StopBroadcast[Stop live transmission]
+GenerateVOD[[Generate video on demand]]
+ReviewAnalytics[/Review performance analytics/]
+ArchiveContent[Archive recorded content]
+PublishClips[Publish selected clips]
+end
+
+SaveHighlights --> StopBroadcast
+StopBroadcast --> GenerateVOD
+GenerateVOD -->|VOD ready| ReviewAnalytics
+GenerateVOD -->|Processing error| StreamDB
+ReviewAnalytics --> ArchiveContent
+ArchiveContent --> PublishClips
+PublishClips --> End

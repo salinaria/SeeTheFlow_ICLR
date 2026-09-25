@@ -1,0 +1,113 @@
+flowchart TD
+
+Start([Start])
+End([End])
+ExitNoBuy([ExitNoBuy])
+Idle([Idle])
+InventoryDB[(InventoryDB)]
+CustomerDB[(CustomerDB)]
+PaymentGateway[(PaymentGateway)]
+
+Start --> EntranceScan
+EntranceScan[/EntranceScan/]
+EntranceScan --> BrowseIntent{BrowseIntent}
+
+BrowseIntent -- Browsing --> DisplayExplore
+BrowseIntent -- Needs assistance --> AssignAssociate
+
+subgraph Store_Browsing_Phase [Store_Browsing_Phase]
+DisplayExplore[DisplayExplore]
+CategorySelect{CategorySelect}
+NecklaceSection[NecklaceSection]
+RingSection[RingSection]
+BraceletSection[BraceletSection]
+WatchSection[WatchSection]
+FilterOptions[/FilterOptions/]
+ViewItem[ViewItem]
+CheckAvailability[[CheckAvailability]]
+StockLookup[/StockLookup/]
+DisplayDetails[DisplayDetails]
+CompareItems[CompareItems]
+SaveWishlist[SaveWishlist]
+DisplayExplore --> CategorySelect
+CategorySelect -- Necklaces --> NecklaceSection
+CategorySelect -- Rings --> RingSection
+CategorySelect -- Bracelets --> BraceletSection
+CategorySelect -- Watches --> WatchSection
+NecklaceSection --> FilterOptions
+RingSection --> FilterOptions
+BraceletSection --> FilterOptions
+WatchSection --> FilterOptions
+FilterOptions --> ViewItem
+ViewItem --> CheckAvailability
+CheckAvailability --> StockLookup
+StockLookup --> InventoryDB
+StockLookup --> DisplayDetails
+DisplayDetails --> CompareItems
+CompareItems --> SaveWishlist
+SaveWishlist --> DecisionInterest
+end
+
+subgraph Assisted_Sales_Process [Assisted_Sales_Process]
+AssignAssociate[AssignAssociate]
+UnderstandNeeds[/UnderstandNeeds/]
+RecommendItems[RecommendItems]
+TryOnJewelry[TryOnJewelry]
+MirrorReview[/MirrorReview/]
+AdjustSize[[AdjustSize]]
+OfferCustomization{OfferCustomization}
+CustomizationForm[/CustomizationForm/]
+QuotePrice[QuotePrice]
+AssignAssociate --> UnderstandNeeds
+UnderstandNeeds --> RecommendItems
+RecommendItems --> TryOnJewelry
+TryOnJewelry --> MirrorReview
+MirrorReview --> DecisionInterest
+MirrorReview --> AdjustSize
+AdjustSize --> DecisionInterest
+OfferCustomization -- Yes --> CustomizationForm
+OfferCustomization -- No --> QuotePrice
+CustomizationForm --> QuotePrice
+QuotePrice --> DecisionInterest
+end
+
+subgraph Checkout_Process [Checkout_Process]
+DecisionInterest{DecisionInterest}
+AddToCart[AddToCart]
+CollectDetails[/CollectDetails/]
+LoyaltyCheck{LoyaltyCheck}
+RetrieveProfile[[RetrieveProfile]]
+CreateProfile[CreateProfile]
+ApplyDiscount[/ApplyDiscount/]
+SelectPayment{SelectPayment}
+ProcessPayment[[ProcessPayment]]
+PaymentResult{PaymentResult}
+GenerateReceipt[/GenerateReceipt/]
+PackageItem[PackageItem]
+OfferWarranty[/OfferWarranty/]
+DecisionInterest -- Yes --> AddToCart
+DecisionInterest -- No --> ExitNoBuy
+AddToCart --> CollectDetails
+CollectDetails --> LoyaltyCheck
+LoyaltyCheck -- Existing --> RetrieveProfile
+RetrieveProfile --> CustomerDB
+LoyaltyCheck -- New --> CreateProfile
+CreateProfile --> CustomerDB
+RetrieveProfile --> ApplyDiscount
+CreateProfile --> ApplyDiscount
+ApplyDiscount --> SelectPayment
+SelectPayment --> ProcessPayment
+ProcessPayment --> PaymentGateway
+ProcessPayment --> PaymentResult
+PaymentResult -- Approved --> GenerateReceipt
+PaymentResult -- Declined --> SelectPayment
+GenerateReceipt --> PackageItem
+PackageItem --> OfferWarranty
+OfferWarranty --> End
+end
+
+DecisionInterest -- Wants customization --> OfferCustomization
+DecisionInterest -- Continue browsing --> DisplayExplore
+DisplayExplore --> Idle
+Idle --> ExitNoBuy
+ExitNoBuy --> End

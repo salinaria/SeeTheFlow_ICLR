@@ -1,0 +1,72 @@
+flowchart TD
+
+Start([Consultation Request Received])
+End([Nutrition Plan Implemented])
+Exit([ ])
+DB[(Client Records Database)]
+
+Start --> IntakeForm
+Start -- Existing client --> RetrieveData
+
+RetrieveData[/Retrieve client history/] --> DB
+DB --> PreReview
+
+subgraph Initial Assessment
+IntakeForm[/Complete health and lifestyle questionnaire/]
+Schedule[Schedule consultation session]
+PreReview[Review medical and dietary background]
+Consult[Conduct in-depth consultation]
+GoalCheck{Are goals clearly defined?}
+Clarify[Clarify expectations and outcomes]
+EndAssess([Assessment Complete])
+end
+
+IntakeForm --> Schedule
+Schedule --> Consult
+PreReview --> Consult
+Consult --> GoalCheck
+GoalCheck -- No --> Clarify
+Clarify --> Consult
+GoalCheck -- Yes --> EndAssess
+
+subgraph Analysis and Planning
+Analyze[Analyze nutritional status]
+RiskEval{Any medical or allergy risks?}
+Refer[[Refer to healthcare specialist]]
+PlanDesign[Design personalized nutrition plan]
+MacroCalc[Calculate calories and macros]
+PlanDraft[/Draft meal plan document/]
+Approval{Client approves plan?}
+end
+
+EndAssess --> Analyze
+Analyze --> RiskEval
+RiskEval -- Yes --> Refer
+RiskEval -- No --> PlanDesign
+Refer --> PlanDesign
+PlanDesign --> MacroCalc
+MacroCalc --> PlanDraft
+PlanDraft --> Approval
+
+subgraph Implementation and Monitoring
+Education[Provide nutrition education session]
+DeliverPlan[/Deliver final meal plan/]
+FollowUp[Schedule follow-up appointment]
+TrackProgress[Monitor adherence and progress]
+Adjust{Progress satisfactory?}
+Revise[[Revise nutrition strategy]]
+CloseCase([Consultation Closed])
+end
+
+Approval -- No --> PlanDesign
+Approval -- Yes --> Education
+Education --> DeliverPlan
+DeliverPlan --> FollowUp
+FollowUp --> TrackProgress
+TrackProgress --> Adjust
+Adjust -- No --> Revise
+Revise --> TrackProgress
+Adjust -- Yes --> CloseCase
+
+CloseCase --> End
+End --> Exit

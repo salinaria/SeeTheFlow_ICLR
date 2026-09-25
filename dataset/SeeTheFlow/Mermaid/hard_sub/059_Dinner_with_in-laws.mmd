@@ -1,0 +1,129 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Dinner Invitation Received])
+B{Accept invitation?}
+C([Decline Politely and Send Regards])
+D[/Confirm date and time/]
+E[(Family Preferences Database)]
+F([ ])
+G([Dinner Successfully Completed])
+H([Relationship Strengthened])
+I([ ])
+
+A --> B
+B -- No --> C
+B -- Yes --> D
+C --> I
+D --> E
+E -- Retrieve preferences --> F
+F --> J
+
+%% Planning Phase
+subgraph Planning Phase
+J[Review dietary restrictions and preferences]
+K{Any food allergies?}
+L[Select appropriate recipes]
+M[Plan balanced menu]
+N[/Create shopping list/]
+O[(Grocery Budget Tracker)]
+P{Budget sufficient?}
+Q[Adjust menu to fit budget]
+R[[Reserve restaurant table]]
+S{Host at home?}
+T[Confirm guest count]
+U[Schedule cooking timeline]
+end
+
+J --> K
+K -- Yes --> L
+K -- No --> M
+L --> M
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+P -- Yes --> S
+Q --> S
+S -- No --> R
+S -- Yes --> T
+R --> T
+T --> U
+U --> V
+
+%% Preparation Phase
+subgraph Preparation Phase
+V[Purchase ingredients]
+W{All items available?}
+X[Select suitable substitutions]
+Y[Organize kitchen workspace]
+Z[Begin meal preparation]
+AA[[Prepare signature dish]]
+AB{Dish tasting satisfactory?}
+AC[Adjust seasoning and presentation]
+AD[/Set the dining table elegantly/]
+AE[Choose appropriate attire]
+AF{Outfit appropriate?}
+AG[Select alternative outfit]
+AH[Wrap hostess gift]
+AI[(Gift Inventory)]
+end
+
+V --> W
+W -- No --> X
+W -- Yes --> Y
+X --> Y
+Y --> Z
+Z --> AA
+AA --> AB
+AB -- No --> AC
+AB -- Yes --> AD
+AC --> AD
+AD --> AE
+AE --> AF
+AF -- No --> AG
+AF -- Yes --> AH
+AG --> AH
+AH --> AI
+AI --> AJ
+
+%% Event Phase
+subgraph Dinner Event
+AJ([Arrive at venue])
+AK[Offer warm greetings]
+AL[/Present hostess gift/]
+AM{Engage in small talk?}
+AN[Discuss neutral topics]
+AO{Sensitive topic arises?}
+AP[Redirect conversation tactfully]
+AQ[Serve dinner courses]
+AR{Guests enjoying meal?}
+AS[Handle feedback gracefully]
+AT[[Share family stories]]
+AU[Offer dessert and coffee]
+AV{Time to leave?}
+AW[Express gratitude sincerely]
+AX([ ])
+end
+
+AJ --> AK
+AK --> AL
+AL --> AM
+AM -- Yes --> AN
+AM -- No --> AQ
+AN --> AO
+AO -- Yes --> AP
+AO -- No --> AQ
+AP --> AQ
+AQ --> AR
+AR -- No --> AS
+AR -- Yes --> AT
+AS --> AT
+AT --> AU
+AU --> AV
+AV -- Yes --> AW
+AV -- No --> AT
+AW --> AX
+AX --> G
+G --> H
+H --> I

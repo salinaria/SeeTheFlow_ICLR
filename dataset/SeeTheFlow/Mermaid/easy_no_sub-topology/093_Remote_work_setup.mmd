@@ -1,0 +1,50 @@
+flowchart TD
+    Start([Start])
+    AssessRole[AssessRole]
+    RoleEligible{RoleEligible}
+    ApproveRequest[ApproveRequest]
+    DeclineRequest[DeclineRequest]
+    EmptyEnd([EmptyEnd])
+    DefineRequirements[DefineRequirements]
+    HardwareInventory[(HardwareInventory)]
+    ProvisionHardware[ProvisionHardware]
+    ShipEquipment[ShipEquipment]
+    SetupWorkspace[SetupWorkspace]
+    InternetCheck{InternetCheck}
+    UpgradeInternet[UpgradeInternet]
+    InstallTools[InstallTools]
+    AccessSystems[/AccessSystems/]
+    SecurityConfig[[SecurityConfig]]
+    SecurityDB[(SecurityDB)]
+    TrainingSession[/TrainingSession/]
+    GoLive[GoLive]
+    MonitorPerformance[MonitorPerformance]
+    PerformanceOK{PerformanceOK}
+    OptimizeSetup[OptimizeSetup]
+    End([End])
+
+    Start -- Initiate --> AssessRole
+    AssessRole --> RoleEligible
+    RoleEligible -- Yes --> ApproveRequest
+    RoleEligible -- No --> DeclineRequest
+    DeclineRequest --> EmptyEnd
+    ApproveRequest -- Confirmed --> DefineRequirements
+    DefineRequirements --> HardwareInventory
+    HardwareInventory -- In Stock --> ProvisionHardware
+    HardwareInventory -- Out of Stock --> ProvisionHardware
+    ProvisionHardware -- Ready --> ShipEquipment
+    ShipEquipment -- Delivered --> SetupWorkspace
+    SetupWorkspace --> InternetCheck
+    InternetCheck -- Stable --> InstallTools
+    InternetCheck -- Unstable --> UpgradeInternet
+    UpgradeInternet --> InstallTools
+    InstallTools --> AccessSystems
+    AccessSystems --> SecurityConfig
+    SecurityConfig --> SecurityDB
+    SecurityDB -- Logged --> TrainingSession
+    TrainingSession --> GoLive
+    GoLive --> MonitorPerformance
+    MonitorPerformance --> PerformanceOK
+    PerformanceOK -- Meets Targets --> End
+    PerformanceOK -- Below Targets --> OptimizeSetup
+    OptimizeSetup --> MonitorPerformance

@@ -1,0 +1,96 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+
+ProfileDB[(ProfileDB)]
+BookingDB[(BookingDB)]
+ExtAPI[(ExtAPI)]
+
+Start --> A1
+
+subgraph Research and Requirements
+A1[/A1/]
+A2[A2]
+A3[A3]
+A4[A4]
+A5{A5}
+A6[A6]
+A7[[A7]]
+A8[/A8/]
+A9{A9}
+A10[A10]
+end
+
+A1 --> A2
+A2 --> A3
+A3 --> A4
+A4 --> A5
+A5 -- No --> A6
+A5 -- Yes --> A7
+A6 --> A7
+A7 --> A8
+A8 --> A9
+A9 -- Yes --> A10
+A9 -- No --> B1
+A10 --> B1
+
+subgraph Transportation and Accommodation
+B1[B1]
+B2[/B2/]
+B3{B3}
+B4[B4]
+B5[B5]
+B6[B6]
+B7[/B7/]
+B8{B8}
+B9[B9]
+B10[B10]
+end
+
+B1 --> B2
+B2 --> B3
+B3 -- No --> B4
+B4 --> B1
+B3 -- Yes --> B5
+B5 --> B6
+B6 --> B7
+B7 --> B8
+B8 -- No --> B9
+B9 --> B6
+B8 -- Yes --> B10
+
+subgraph Itinerary Finalization
+C1[[C1]]
+C2[/C2/]
+C3{C3}
+C4[C4]
+C5[C5]
+C6[/C6/]
+C7{C7}
+C8[C8]
+C9[C9]
+C10{C10}
+end
+
+B10 --> C1
+C1 --> C2
+C2 --> C3
+C3 -- No --> C4
+C4 --> C2
+C3 -- Yes --> C5
+C5 --> C6
+C6 --> C7
+C7 -- No --> C8
+C8 --> C1
+C7 -- Yes --> C9
+C9 --> C10
+C10 -- Failure --> Abort
+C10 -- Success --> End
+
+A1 -- Store data --> ProfileDB
+B5 -- Save reservation --> BookingDB
+C9 -- Record transaction --> BookingDB
+B1 -- Query --> ExtAPI
+B6 -- Query --> ExtAPI

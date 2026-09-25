@@ -1,0 +1,98 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Abort([Abort])
+MarketDB[(MarketDB)]
+
+Start --> Needs
+
+Needs[Needs]
+Needs --> Research
+
+Research[/Research/]
+Research --> MarketDB
+MarketDB --> Shortlist
+
+Shortlist[Shortlist]
+Shortlist --> DealerVisit
+
+subgraph Vehicle_Selection_Phase [Vehicle_Selection_Phase]
+
+DealerVisit[DealerVisit]
+DealerVisit --> TestDrive
+
+TestDrive[[TestDrive]]
+TestDrive --> ConditionCheck
+
+ConditionCheck{ConditionCheck}
+
+ConditionCheck -- No --> RejectCar
+RejectCar[RejectCar]
+RejectCar --> Research
+
+ConditionCheck -- Yes --> PriceEval
+
+PriceEval[PriceEval]
+PriceEval --> MarketCompare
+
+MarketCompare[/MarketCompare/]
+MarketCompare --> DecisionOffer
+
+DecisionOffer{DecisionOffer}
+
+DecisionOffer -- No --> Research
+DecisionOffer -- Yes --> Negotiate
+
+Negotiate[[Negotiate]]
+Negotiate --> Agreement
+
+Agreement{Agreement}
+
+Agreement -- No --> Research
+Agreement -- Yes --> FinancePrep
+
+end
+
+subgraph Financing_and_Payment [Financing_and_Payment]
+
+FinancePrep[FinancePrep]
+FinancePrep --> LoanCheck
+
+LoanCheck{LoanCheck}
+
+LoanCheck -- Yes --> LoanApply
+LoanApply[/LoanApply/]
+LoanApply --> LoanApproval
+
+LoanApproval{LoanApproval}
+LoanApproval -- No --> Abort
+LoanApproval -- Yes --> PaymentProcess
+
+LoanCheck -- No --> PaymentProcess
+
+PaymentProcess[[PaymentProcess]]
+PaymentProcess --> Receipt
+
+Receipt[/Receipt/]
+
+end
+
+subgraph Ownership_Transfer [Ownership_Transfer]
+
+OwnershipDocs[OwnershipDocs]
+Receipt --> OwnershipDocs
+
+OwnershipDocs --> Registration
+
+Registration[[Registration]]
+Registration --> Insurance
+
+Insurance[/Insurance/]
+Insurance --> Delivery
+
+Delivery[Delivery]
+
+end
+
+Delivery -- Completed --> End

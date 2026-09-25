@@ -1,0 +1,69 @@
+flowchart TD
+A([Start Bail Setting]) 
+B[/Arrest report and booking details received/]
+C[Create case file and docket entry]
+D[Charges filed]
+E[Schedule initial appearance]
+F[/Notify prosecutor, defense, and victim/]
+G[[Collect prosecutor recommendation]]
+H[[Collect defense argument for release]]
+I[[Receive victim impact statement]]
+J[(Criminal History Database)]
+K[Run prior record check]
+L[Assess flight risk factors]
+M[Risk score calculated]
+N[/Financial disclosure submitted/]
+O[(Bail Guidelines Database)]
+P[Evaluate statutory factors and guidelines]
+Q{Is defendant eligible for release?}
+R{Does risk threaten public safety?}
+S[Set non-monetary conditions]
+T{Is monetary bail required?}
+U[Determine preliminary bail amount]
+V{Can defendant reasonably pay?}
+W[Adjust amount to ability to pay]
+X[Finalize bail amount]
+Y[Issue release order with conditions]
+Z[Order pretrial detention]
+AA[Document judicial findings on record]
+AB[(Court Records System)]
+AC[/Transmit decision to jail/]
+AD([End of Hearing])
+AE([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+F --> H
+F --> I
+G -- Recommendation received --> P
+H -- Defense argument considered --> P
+I -- Victim input logged --> P
+C -- Query prior record --> J
+J -- Record found --> K
+K --> L
+L --> M
+N --> P
+O -- Guidelines retrieved --> P
+P --> Q
+Q -- No --> Z
+Q -- Yes --> R
+R -- High risk --> Z
+R -- Manageable risk --> S
+S --> T
+T -- No monetary bail --> Y
+T -- Monetary bail needed --> U
+U --> V
+V -- Cannot pay --> W
+V -- Can pay --> X
+W --> X
+X --> Y
+Y --> AA
+Z --> AA
+AA --> AB
+AB -- Record stored --> AC
+AC --> AD
+AD --> AE

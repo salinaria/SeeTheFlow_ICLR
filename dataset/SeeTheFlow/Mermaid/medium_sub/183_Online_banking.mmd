@@ -1,0 +1,88 @@
+flowchart TD
+
+Start([User opens online banking portal])
+End([Session terminated])
+Empty([ ])
+
+CoreDB[(Core Banking Database)]
+UserDB[(User Profile Database)]
+AuditDB[(Audit Log Database)]
+
+Start --> LP
+
+subgraph Authentication Phase
+LP[/Login page displayed to user/]
+EnterCreds[User enters username and password]
+ValidateInput[Validate input format]
+CheckUser[[Authenticate User Credentials]]
+AuthDecision{Are credentials valid?}
+SendOTP[/Send one time password/]
+VerifyOTP[User submits OTP]
+OTPDecision{Is OTP correct?}
+AuthSuccess[Grant secure access to dashboard]
+AuthFail[Display authentication error message]
+LockAccount[Temporarily lock account]
+end
+
+LP --> EnterCreds
+EnterCreds --> ValidateInput
+ValidateInput --> CheckUser
+CheckUser -->|Query| UserDB
+UserDB -->|User record| CheckUser
+CheckUser --> AuthDecision
+AuthDecision -- Yes --> SendOTP
+AuthDecision -- No --> AuthFail
+AuthFail -->|Too many attempts| LockAccount
+SendOTP --> VerifyOTP
+VerifyOTP --> OTPDecision
+OTPDecision -- Valid --> AuthSuccess
+OTPDecision -- Invalid --> AuthFail
+
+subgraph Account Management
+Dashboard[User dashboard overview]
+ViewAccounts[Retrieve account list]
+DisplayBalances[/Show balances and recent transactions/]
+SelectAccount{Select specific account?}
+AccountDetails[Display detailed account information]
+DownloadStatement[[Generate account statement]]
+LogoutRequest[User initiates logout]
+end
+
+AuthSuccess --> Dashboard
+Dashboard --> ViewAccounts
+ViewAccounts -->|Fetch data| CoreDB
+CoreDB -->|Account data| ViewAccounts
+ViewAccounts --> DisplayBalances
+DisplayBalances --> SelectAccount
+SelectAccount -- Yes --> AccountDetails
+SelectAccount -- No --> Dashboard
+AccountDetails --> DownloadStatement
+DownloadStatement -->|Store log| AuditDB
+Dashboard --> LogoutRequest
+
+subgraph Transaction Processing
+InitiateTransfer[User starts fund transfer]
+EnterTransferDetails[/Enter beneficiary and amount/]
+ValidateTransfer[Validate transfer details]
+SufficientFunds{Sufficient balance available?}
+ProcessTransfer[[Execute funds transfer]]
+UpdateBalances[Update account balances]
+TransferStatus[/Display transfer confirmation/]
+TransferFail[Show transfer failure notice]
+end
+
+Dashboard --> InitiateTransfer
+InitiateTransfer --> EnterTransferDetails
+EnterTransferDetails --> ValidateTransfer
+ValidateTransfer --> SufficientFunds
+SufficientFunds -- Yes --> ProcessTransfer
+SufficientFunds -- No --> TransferFail
+ProcessTransfer -->|Debit and credit| CoreDB
+ProcessTransfer --> UpdateBalances
+UpdateBalances --> TransferStatus
+TransferStatus -->|Write audit entry| AuditDB
+TransferFail -->|Log error| AuditDB
+
+LogoutRequest -->|User confirms| End
+LockAccount --> End
+End --> Empty

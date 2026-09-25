@@ -1,0 +1,68 @@
+flowchart TD
+A([Start Filing Process])
+B[Identify legal issue and desired outcome]
+C{Is there a valid legal claim?}
+D[Close matter without filing]
+E[Collect facts and supporting evidence]
+F[/Client information intake/]
+G[(Evidence Repository)]
+H[Research applicable laws and precedents]
+I[[Legal Research Module]]
+J{Is the claim within statute of limitations?}
+K[Claim barred by time limit]
+L[Draft complaint document]
+M[/Prepare exhibits and attachments/]
+N[[Document Review Procedure]]
+O{Does complaint meet court requirements?}
+P[Revise complaint]
+Q[Calculate filing fees]
+R[/Submit complaint to court clerk/]
+S[(Court Case Management System)]
+T{Was filing accepted by clerk?}
+U[Correct filing deficiencies]
+V[Receive case number and summons]
+W[/Arrange service of process/]
+X{Was defendant properly served?}
+Y[Attempt alternative service methods]
+Z[File proof of service]
+AA([Case officially commenced])
+AB([ ])
+AC[Monitor deadline for defendant response]
+AD{Did defendant respond on time?}
+AE[Request default judgment]
+AF[Proceed to pretrial phase]
+
+A --> B
+B --> C
+C -- No --> D
+C -- Yes --> E
+E --> F
+F --> G
+E --> H
+H --> I
+I --> J
+J -- No --> K
+J -- Yes --> L
+L --> M
+M --> N
+N --> O
+O -- No --> P
+P --> L
+O -- Yes --> Q
+Q --> R
+R --> S
+S --> T
+T -- Rejected --> U
+U --> R
+T -- Accepted --> V
+V --> W
+W --> X
+X -- No --> Y
+Y --> W
+X -- Yes --> Z
+Z --> AA
+AA --> AB
+AA --> AC
+AC --> AD
+AD -- No --> AE
+AD -- Yes --> AF

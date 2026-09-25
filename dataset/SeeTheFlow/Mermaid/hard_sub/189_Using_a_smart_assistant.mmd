@@ -1,0 +1,101 @@
+flowchart TD
+
+%% Independent Global Nodes
+START([Start Smart Assistant])
+END([End Session])
+ABORT([ ])
+CLOUD[(Cloud Services)]
+USERDATA[(User Data Store)]
+KNOWLEDGE[(Knowledge Base)]
+LOGS[(Interaction Logs)]
+THIRDPARTY[(Third Party APIs)]
+
+START --> TRIGGER
+TRIGGER[/User opens assistant/]
+TRIGGER --> AUTHCHECK
+AUTHCHECK{User authenticated?}
+AUTHCHECK -- No --> LOGIN
+AUTHCHECK -- Yes --> DASHBOARD
+LOGIN[Prompt for login credentials]
+LOGIN --> VALIDATE
+VALIDATE[[Validate Identity]]
+VALIDATE -- Success --> DASHBOARD
+VALIDATE -- Failure --> RETRY
+RETRY{Retry login?}
+RETRY -- Yes --> LOGIN
+RETRY -- No --> ABORT
+ABORT --> END
+
+subgraph Session Initialization
+DASHBOARD[Display assistant dashboard]
+LOADPROFILE[Load user profile]
+SYNC[Sync preferences]
+INITCTX[[Initialize Context Engine]]
+READY[/Assistant ready notification/]
+DASHBOARD --> LOADPROFILE
+LOADPROFILE --> USERDATA
+LOADPROFILE --> SYNC
+SYNC --> INITCTX
+INITCTX --> READY
+end
+
+READY --> INPUT
+
+subgraph User Interaction Cycle
+INPUT[/User provides input/]
+CAPTURE[Capture query]
+PREPROCESS[Clean and normalize text]
+INTENT[[Intent Recognition]]
+DECIDE{Intent identified?}
+CLARIFY[Ask clarifying question]
+REINPUT[/User clarification/]
+ENTITY[Entity extraction]
+CONTEXT[Update session context]
+INPUT --> CAPTURE
+CAPTURE --> PREPROCESS
+PREPROCESS --> INTENT
+INTENT --> DECIDE
+DECIDE -- No --> CLARIFY
+CLARIFY --> REINPUT
+REINPUT --> CAPTURE
+DECIDE -- Yes --> ENTITY
+ENTITY --> CONTEXT
+end
+
+CONTEXT --> ROUTE
+
+subgraph Task Processing
+ROUTE{Request type?}
+INFO[Information retrieval]
+ACTION[Execute task]
+CHAT[Conversational response]
+SEARCH[[Semantic Search]]
+CALLAPI[[Call External API]]
+COMPOSE[Generate response draft]
+VALIDATEOUT{Output valid?}
+ERROR[Handle processing error]
+ROUTE -- Information --> INFO
+ROUTE -- Action --> ACTION
+ROUTE -- Conversation --> CHAT
+INFO --> SEARCH
+SEARCH --> KNOWLEDGE
+SEARCH --> COMPOSE
+ACTION --> CALLAPI
+CALLAPI --> THIRDPARTY
+CALLAPI --> COMPOSE
+CHAT --> COMPOSE
+COMPOSE --> VALIDATEOUT
+VALIDATEOUT -- No --> ERROR
+ERROR --> LOGS
+ERROR --> COMPOSE
+VALIDATEOUT -- Yes --> OUTPUT
+end
+
+OUTPUT[/Deliver response to user/]
+OUTPUT --> FEEDBACK
+FEEDBACK{User satisfied?}
+FEEDBACK -- Yes --> LOGS
+FEEDBACK -- No --> INPUT
+LOGS --> CLOUD
+OUTPUT --> USERDATA
+FEEDBACK -- Exit --> END

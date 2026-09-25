@@ -1,0 +1,74 @@
+flowchart TD
+
+A([Stadiums])
+B([ ])
+C[Players arrive at venue]
+D[/Player registration data/]
+E[(Tournament Database)]
+F[Verify player eligibility]
+G{Eligibility confirmed?}
+H[Resolve documentation issues]
+I[Assign match court]
+J[/Match schedule/]
+K[Warm up on court]
+L{Coin toss completed?}
+M[Determine server and receiver]
+N[Start first set]
+O[Serve ball]
+P{Valid serve?}
+Q[Call fault]
+R{Second serve valid?}
+S[Double fault point awarded]
+T[Rally in progress]
+U{Point won?}
+V[Update point score]
+W{Game won?}
+X[Update game score]
+Y{Set won?}
+Z[Record set result]
+AA{Match won?}
+AB[[Hawk Eye Challenge Review]]
+AC[/Challenge result/]
+AD[(Scoreboard System)]
+AE[Announce winner and finalize match]
+AF([Stadiums])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G -- No --> H
+H --> F
+G -- Yes --> I
+I --> J
+J --> K
+K --> L
+L -- Yes --> M
+L -- No --> K
+M --> N
+N --> O
+O --> P
+P -- No --> Q
+Q --> R
+P -- Yes --> T
+R -- No --> S
+S --> V
+R -- Yes --> T
+T --> U
+U -- Yes --> V
+U -- No --> O
+V --> AD
+AD --> W
+W -- No --> O
+W -- Yes --> X
+X --> Y
+Y -- No --> O
+Y -- Yes --> Z
+Z --> AA
+AA -- No --> N
+AA -- Yes --> AB
+AB --> AC
+AC --> AE
+AE --> AF

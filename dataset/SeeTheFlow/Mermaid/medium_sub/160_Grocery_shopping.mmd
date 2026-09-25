@@ -1,0 +1,92 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Start Grocery Shopping])
+B([End Shopping Process])
+DB1[(Store Inventory Database)]
+DB2[(Loyalty Program Database)]
+EXT1([ ])
+R1[[Handle Payment Processing]]
+R2[[Update Inventory Records]]
+
+A --> C
+EXT1 -->|Trigger| C
+
+subgraph Planning Phase
+C[Identify household needs and meal plans]
+D[/Check pantry and fridge contents/]
+E[Create shopping list]
+F{Is budget defined?}
+G[Set spending limit]
+H[Review available coupons and offers]
+I[(Digital Coupon Database)]
+J[Finalize shopping list]
+end
+
+C --> D
+D --> E
+E --> F
+F -- No --> G
+F -- Yes --> H
+G --> H
+H --> I
+I --> J
+H --> J
+
+subgraph Store Visit Phase
+K[Travel to selected grocery store]
+L{Is store open?}
+M[Enter store]
+N[/Pick up cart or basket/]
+O[Browse store aisles]
+P{Item available?}
+Q[Place item in cart]
+R[Mark item as unavailable]
+S[/Consult store staff for assistance/]
+T[Select substitute product]
+U[Review cart contents]
+end
+
+J -->|List ready| K
+K --> L
+L -- Yes --> M
+L -- No --> B
+M --> N
+N --> O
+O --> P
+P -- Yes --> Q
+P -- No --> R
+R --> S
+S --> T
+T --> Q
+Q -->|More items| O
+O -->|List completed| U
+
+subgraph Checkout Phase
+V[Proceed to checkout counter]
+W{Self checkout or cashier?}
+X[/Scan items/]
+Y[/Provide loyalty number/]
+Z{Any payment issues?}
+AA[Confirm total amount]
+AB[/Select payment method/]
+AC[Print or email receipt]
+AD[[Apply discounts and coupons]]
+end
+
+U --> V
+V --> W
+W -- Self --> X
+W -- Cashier --> X
+X --> Y
+Y --> DB2
+DB2 -->|Validate| AD
+AD --> AA
+AA --> AB
+AB --> R1
+R1 --> Z
+Z -- Yes --> AB
+Z -- No --> AC
+AC --> R2
+R2 --> DB1
+DB1 -->|Update stock| B

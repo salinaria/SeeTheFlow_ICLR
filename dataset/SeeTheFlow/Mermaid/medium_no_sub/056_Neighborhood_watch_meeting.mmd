@@ -1,0 +1,65 @@
+flowchart TD
+    A([Neighborhood Watch Meeting Begins])
+    B([ ])
+    C[Residents arrive and sign in]
+    D[/Collect contact information/]
+    E[(Member Database)]
+    F[Confirm quorum]
+    G{Is quorum met?}
+    H[Delay start time]
+    I[Reschedule meeting]
+    J([ ])
+    K[Open meeting and welcome attendees]
+    L[Review agenda]
+    M{Agenda approved?}
+    N[Revise agenda items]
+    O[Present recent incident reports]
+    P[/Share crime statistics/]
+    Q[(Incident Records)]
+    R[[Invite local police representative]]
+    S[Discuss neighborhood concerns]
+    T{Urgent issue identified?}
+    U[Assign response team]
+    V[[Plan patrol schedule]]
+    W[/Update patrol calendar/]
+    X[(Patrol Log)]
+    Y[Review budget and funding]
+    Z{Budget sufficient?}
+    AA[Propose fundraising activity]
+    AB[Vote on proposals]
+    AC{Proposal approved?}
+    AD[Document decisions and action items]
+    AE[/Distribute meeting minutes/]
+    AF[(Archive Records)]
+    AG[Schedule next meeting date]
+    AH([Meeting Adjourned])
+
+    A --> B
+    B --> C -- Arrival --> D
+    D --> E -- Store data --> F
+    F --> G
+    G -- No --> H
+    H --> I -- Notified --> AH
+    G -- Yes --> J
+    J --> K
+    K --> L -- Agenda review --> M
+    M -- No --> N
+    N --> L -- Revised --> M
+    M -- Yes --> O
+    O --> P -- Present data --> Q
+    Q --> R
+    R --> S -- Community input --> T
+    T -- Yes --> U
+    U --> V -- Coordinate --> W
+    W --> X
+    T -- No --> Y
+    X --> Y
+    Y --> Z
+    Z -- No --> AA
+    AA --> AB -- Submit proposal --> AC
+    Z -- Yes --> AB
+    AC -- No --> AD
+    AC -- Yes --> AD
+    AD --> AE -- Share minutes --> AF
+    AF --> AG
+    AG --> AH -- Close session -->

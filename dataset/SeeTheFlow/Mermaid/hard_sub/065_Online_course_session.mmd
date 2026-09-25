@@ -1,0 +1,111 @@
+flowchart TD
+
+%% Independent Global Nodes
+A([Start Online Session])
+B[/Student opens course URL/]
+C{User authenticated?}
+D[[Authenticate User]]
+E[(User Database)]
+F([ ])
+G[(Session Logs Database)]
+H([End Session])
+
+A --> B
+B --> C
+C -- No --> D
+D -- Verify credentials --> E
+E -- Auth success --> F
+C -- Yes --> F
+F --> G
+
+%% Pre-Session Preparation
+subgraph Pre-Session Setup
+P1[Load course dashboard]
+P2[/Retrieve enrolled courses/]
+P3[(Course Catalog DB)]
+P4{Session available now?}
+P5[Display upcoming schedule]
+P6[Notify student about start time]
+P7[[Initialize session environment]]
+P8[Check device compatibility]
+P9{Compatibility issues detected?}
+P10[Provide troubleshooting guide]
+P11[Confirm readiness status]
+end
+
+F --> P1
+P1 --> P2
+P2 --> P3
+P3 -- Return course list --> P4
+P4 -- No --> P5
+P5 --> P6
+P4 -- Yes --> P7
+P7 --> P8
+P8 --> P9
+P9 -- Yes --> P10
+P10 --> P11
+P9 -- No --> P11
+P11 --> G
+
+%% Live Session Execution
+subgraph Live Session
+L1([Session Goes Live])
+L2[Join virtual classroom]
+L3[/Stream video and audio/]
+L4[(Media Server)]
+L5{Connection stable?}
+L6[Attempt reconnection]
+L7[[Engage live interaction tools]]
+L8[Participate in chat discussion]
+L9[Respond to live polls]
+L10[Access shared resources]
+L11[/Download session materials/]
+L12{Instructor launches breakout rooms?}
+L13[Join breakout group]
+L14[Collaborate on activity]
+L15[Return to main room]
+end
+
+P11 --> L1
+L1 --> L2
+L2 --> L3
+L3 --> L4
+L4 -- Streaming active --> L5
+L5 -- No --> L6
+L6 -- Retry --> L3
+L5 -- Yes --> L7
+L7 --> L8
+L7 --> L9
+L7 --> L10
+L10 --> L11
+L7 --> L12
+L12 -- Yes --> L13
+L13 --> L14
+L14 --> L15
+L12 -- No --> L15
+
+%% Post-Session Activities
+subgraph Post-Session
+S1[Conclude live stream]
+S2[/Upload attendance record/]
+S3[(Attendance Database)]
+S4[Provide session recording]
+S5{Feedback required?}
+S6[/Complete feedback form/]
+S7[(Feedback Repository)]
+S8[[Generate participation certificate]]
+S9[Update progress tracker]
+end
+
+L15 --> S1
+S1 --> S2
+S2 --> S3
+S1 --> S4
+S4 --> S5
+S5 -- Yes --> S6
+S6 --> S7
+S5 -- No --> S8
+S7 --> S8
+S8 --> S9
+S9 -- Log completion --> G
+S9 --> H

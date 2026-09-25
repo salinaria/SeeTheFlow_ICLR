@@ -1,0 +1,67 @@
+flowchart TD
+    Start([Start Window Shopping])
+    DefineIntent[Clarify browsing purpose and expectations]
+    CheckTime{Is there enough free time?}
+    ChooseLocation[Select mall or online platform]
+    BrowseOnline[Open shopping website or app]
+    TravelStore[Travel to selected store]
+    EnterStore[Enter the store environment]
+    NoticeDisplays[Observe window displays and promotions]
+    EvaluateMood{Interested in current theme?}
+    WindowBrowseLoop[Walk past shelves and displays]
+    ViewItem[Examine a specific product]
+    ReadTag[/Read price and product details/]
+    CompareItems[Compare alternatives mentally]
+    LikeItem{Attracted to the item?}
+    CapturePhoto[Take photo for reference]
+    SaveWishlist[/Add item to wishlist/]
+    CheckPrice[Assess perceived value]
+    BudgetDecision{Within budget range?}
+    AskStaff[Request additional information]
+    ReceiveInfo[/Receive product explanation/]
+    StoreDatabase[(Product Catalog Database)]
+    PromotionData[/Review current promotions/]
+    TrySample[[Experience demo or sample]]
+    SocialShare[Share find with friend]
+    ContinueBrowsing{Continue browsing?}
+    ExitStore[Leave the store or close website]
+    ReflectExperience[Reflect on overall impressions]
+    MarketingDB[(Customer Insight Database)]
+    End([End Window Shopping])
+    Empty([ ])
+
+    Start --> DefineIntent
+    DefineIntent --> CheckTime
+    CheckTime -- Yes --> ChooseLocation
+    CheckTime -- No --> End
+    ChooseLocation -- Online --> BrowseOnline
+    ChooseLocation -- Physical Store --> TravelStore
+    TravelStore --> EnterStore
+    BrowseOnline --> NoticeDisplays
+    EnterStore --> NoticeDisplays
+    NoticeDisplays --> EvaluateMood
+    EvaluateMood -- Engaged --> WindowBrowseLoop
+    EvaluateMood -- Not Interested --> ExitStore
+    WindowBrowseLoop --> ViewItem
+    ViewItem --> ReadTag
+    ReadTag --> CompareItems
+    CompareItems --> LikeItem
+    LikeItem -- Yes --> CheckPrice
+    LikeItem -- No --> ContinueBrowsing
+    CheckPrice --> BudgetDecision
+    BudgetDecision -- Affordable --> TrySample
+    BudgetDecision -- Too Expensive --> CapturePhoto
+    TrySample --> AskStaff
+    AskStaff --> ReceiveInfo
+    ReceiveInfo --> StoreDatabase
+    StoreDatabase --> PromotionData
+    PromotionData --> BudgetDecision
+    CapturePhoto --> SaveWishlist
+    SaveWishlist --> SocialShare
+    SocialShare --> ContinueBrowsing
+    ContinueBrowsing -- Yes --> WindowBrowseLoop
+    ContinueBrowsing -- No --> ExitStore
+    ExitStore --> ReflectExperience
+    ReflectExperience --> MarketingDB
+    MarketingDB --> End
+    End --> Empty

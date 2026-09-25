@@ -1,0 +1,72 @@
+{
+  "index": 189,
+  "context": "Using a smart assistant",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\nA([Start using smart assistant])\nB[/User submits request via text or voice/]\nC[Validate input format]\nD{Is input clear and complete?}\nE[Request clarification from user]\nF[/Receive additional details/]\nG[Preprocess query and detect intent]\nH[[Invoke language model reasoning]]\nI[(Knowledge Base)]\nJ{Is external data required?}\nK[[Call external API services]]\nL[/Fetch real-time data/]\nM[Compose contextual response]\nN{Does response meet quality and safety checks?}\nO[Refine answer and adjust tone]\nP[/Deliver response to user/]\nQ{User satisfied?}\nR[Log interaction for learning]\nS[(Conversation History Database)]\nT([End session])\nU([ ])\n\nA --> B\nB -- Valid format --> C\nC --> D\nD -- No --> E\nE --> F\nF -- Details provided --> C\nD -- Yes --> G\nG --> H\nH --> I\nI --> J\nJ -- Yes --> K\nK --> L\nL -- Data retrieved --> M\nJ -- No --> M\nM --> N\nN -- No --> O\nO --> M\nN -- Yes --> P\nP --> Q\nQ -- No --> E\nQ -- Yes --> R\nR --> S\nS --> T\nE -- No response --> U\nU --> T",
+      "validation": {
+        "ok": true,
+        "nodes": 21,
+        "edges": 25,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Start Using Assistant])\nEnd([End Session])\nIdle([ ])\n\nUserProfile[(User Profile Database)]\nKnowledgeBase[(Knowledge Base)]\nSessionLog[(Session Logs)]\n\nStart --> OpenApp[Launch smart assistant application]\nOpenApp --> AuthCheck{Is user authenticated?}\n\nAuthCheck -- No --> Login[/Enter credentials/]\nLogin --> VerifyAuth[Validate identity]\nVerifyAuth -- Success --> LoadProfile[Retrieve user profile]\nVerifyAuth -- Failure --> AuthError[Display authentication error]\nAuthError --> End\n\nAuthCheck -- Yes --> LoadProfile\n\nLoadProfile --> UserProfile\nUserProfile --> HomeScreen[Display personalized home screen]\n\nsubgraph Interaction Phase\nRequestInput[/User enters text or voice request/]\nPreprocess[Clean and structure input]\nIntentDetect{Identify user intent}\nClarify[/Ask clarifying question/]\nConfirmedIntent[Intent confirmed]\nRequestInput --> Preprocess\nPreprocess --> IntentDetect\nIntentDetect -- Unclear --> Clarify\nClarify --> RequestInput\nIntentDetect -- Clear --> ConfirmedIntent\nend\n\nHomeScreen --> RequestInput\n\nsubgraph Processing Phase\nRouteTask[Route task to proper module]\nCallEngine[[Invoke AI engine]]\nCheckData{External data required?}\nFetchData[/Query knowledge source/]\nGenerateResponse[Compose response]\nRouteTask --> CallEngine\nCallEngine --> CheckData\nCheckData -- Yes --> FetchData\nFetchData --> KnowledgeBase\nKnowledgeBase --> GenerateResponse\nCheckData -- No --> GenerateResponse\nend\n\nConfirmedIntent --> RouteTask\n\nsubgraph Response and Learning\nDeliver[/Present response to user/]\nFeedback{User satisfied?}\nCollectFeedback[/Capture rating or comment/]\nUpdateProfile[Update preferences and history]\nLogSession[Record interaction details]\nDeliver --> Feedback\nFeedback -- No --> RequestInput\nFeedback -- Yes --> CollectFeedback\nCollectFeedback --> UpdateProfile\nUpdateProfile --> LogSession\nend\n\nGenerateResponse --> Deliver\nLogSession --> SessionLog\nSessionLog --> End\nEnd --> Idle",
+      "validation": {
+        "ok": true,
+        "nodes": 28,
+        "edges": 32,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    Start([Start])\n    UserIntent[/User submits request to the smart assistant/]\n    InputData[/Raw input data/]\n    ValidateInput[Validate structure and content]\n    InputValid{Is input valid?}\n    RequestClarify[Ask user for clarification]\n    ClarifiedInput[/Receive clarified details/]\n    CheckAuth[Verify user authentication status]\n    AuthValid{Authenticated?}\n    LoginProcess[[Execute login procedure]]\n    AuthDB[(Authentication database)]\n    LoadProfile[Load user preferences and history]\n    ProfileDB[(User profile store)]\n    SelectMode[Determine optimal assistance mode]\n    ModeDecision{Select processing mode}\n    ChatMode[Conversational guidance]\n    TaskMode[Task automation flow]\n    CreativeMode[Creative generation path]\n    RetrieveKnowledge[Query relevant knowledge sources]\n    KnowledgeDB[(Knowledge base)]\n    GenerateResponse[Compose contextual response]\n    CallTools[[Invoke external tools or APIs]]\n    ToolAPI[(External service endpoints)]\n    AnalyzeResults[Analyze tool results]\n    DraftOutput[Draft assistant output]\n    QualityCheck[Perform quality validation]\n    QualityOK{Meets quality standards?}\n    ReviseOutput[Refine and improve response]\n    SafetyCheck[Run safety and compliance screening]\n    SafeDecision{Content safe?}\n    LogInteraction[Record interaction details]\n    InteractionDB[(Interaction logs database)]\n    DeliverResponse[/Send response to user/]\n    FeedbackInput[/Collect user feedback/]\n    FeedbackDecision{Feedback provided?}\n    StoreFeedback[Store feedback for learning]\n    End([End])\n    EmptyEnd([ ])\n\n    Start --> UserIntent\n    UserIntent --> InputData\n    InputData --> ValidateInput\n    ValidateInput --> InputValid\n    InputValid -- No --> RequestClarify\n    RequestClarify --> ClarifiedInput\n    ClarifiedInput -- Resubmit --> ValidateInput\n    InputValid -- Yes --> CheckAuth\n    CheckAuth --> AuthValid\n    AuthValid -- No --> LoginProcess\n    LoginProcess --> AuthDB\n    AuthDB -- Verified --> LoadProfile\n    AuthValid -- Yes --> LoadProfile\n    LoadProfile --> ProfileDB\n    ProfileDB --> SelectMode\n    SelectMode --> ModeDecision\n    ModeDecision -- Chat --> ChatMode\n    ModeDecision -- Task --> TaskMode\n    ModeDecision -- Creative --> CreativeMode\n    ChatMode --> RetrieveKnowledge\n    TaskMode --> CallTools\n    CreativeMode --> RetrieveKnowledge\n    RetrieveKnowledge --> KnowledgeDB\n    KnowledgeDB -- Data retrieved --> GenerateResponse\n    CallTools --> ToolAPI\n    ToolAPI -- Results --> AnalyzeResults\n    AnalyzeResults --> GenerateResponse\n    GenerateResponse --> DraftOutput\n    DraftOutput --> QualityCheck\n    QualityCheck --> QualityOK\n    QualityOK -- No --> ReviseOutput\n    ReviseOutput --> DraftOutput\n    QualityOK -- Yes --> SafetyCheck\n    SafetyCheck --> SafeDecision\n    SafeDecision -- No --> ReviseOutput\n    SafeDecision -- Yes --> LogInteraction\n    LogInteraction --> InteractionDB\n    InteractionDB --> DeliverResponse\n    DeliverResponse --> FeedbackInput\n    FeedbackInput --> FeedbackDecision\n    FeedbackDecision -- Yes --> StoreFeedback\n    StoreFeedback --> InteractionDB\n    FeedbackDecision -- No --> End\n    InteractionDB --> End\n    End --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 45,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nStart([User decides to use smart assistant])\nEnd([Task completed successfully])\nAbort([ ])\nCloudDB[(Cloud Knowledge Base)]\nLogDB[(Interaction Logs Database)]\n\nStart --> UI\n\nsubgraph Access and Authentication\nUI[Open assistant interface]\nInput[/Enter voice or text request/]\nAuthCheck{User authenticated?}\nLogin[Provide credentials]\nVerify[[Validate identity service]]\nAuthFail[Access denied message]\nSession[Session initialized]\n\nUI --> Input\nInput --> AuthCheck\nAuthCheck -- No --> Login\nLogin --> Verify\nVerify -- Success --> Session\nVerify -- Failure --> AuthFail\nAuthFail --> Abort\nAuthCheck -- Yes --> Session\nend\n\nsubgraph Request Processing\nParse[[Natural language understanding]]\nIntent[Identify user intent]\nContext[Retrieve conversation context]\nAmbiguity{Is request clear?}\nClarify[/Ask user for clarification/]\nReInput[/User provides more details/]\nTaskRoute{Simple or complex task?}\nSimpleTask[Execute direct response]\nComplexTask[[Invoke advanced workflow]]\nErrorHandle[Handle processing error]\n\nSession --> Parse\nParse --> Intent\nIntent --> Context\nContext --> Ambiguity\nAmbiguity -- No --> TaskRoute\nAmbiguity -- Yes --> Clarify\nClarify --> ReInput\nReInput --> Parse\nTaskRoute -- Simple --> SimpleTask\nTaskRoute -- Complex --> ComplexTask\nParse -- Error --> ErrorHandle\nErrorHandle --> Abort\nend\n\nsubgraph Response Generation\nFetchData[Query external knowledge]\nAnalyze[Analyze gathered information]\nGenerate[Compose natural language reply]\nReview{Quality acceptable?}\nRefine[Improve response clarity]\nOutput[/Deliver response to user/]\nFeedback{User satisfied?}\nCollectFB[/Capture user feedback/]\n\nSimpleTask --> Generate\nComplexTask --> FetchData\nFetchData --> CloudDB\nCloudDB --> Analyze\nAnalyze --> Generate\nGenerate --> Review\nReview -- No --> Refine\nRefine --> Generate\nReview -- Yes --> Output\nOutput --> Feedback\nFeedback -- Yes --> CollectFB\nFeedback -- No --> Clarify\nCollectFB --> LogDB\nend\n\nCollectFB --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 30,
+        "edges": 35,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\nA([Start Smart Assistant Session])\nB[/User provides input via text or voice/]\nC[Capture user request]\nD{Is the input clear and complete?}\nE[Ask clarifying questions]\nF[/Receive additional details from user/]\nG[Normalize and preprocess input]\nH[Detect language and intent]\nI{Is authentication required?}\nJ[/Request login credentials/]\nK[Validate user identity]\nL{Authentication successful?}\nM[Grant secure access]\nN[Notify user of authentication failure]\nO([ ])\nP[[Load user profile service]]\nQ[(User Profile Database)]\nR[Retrieve preferences and history]\nS[[Intent classification engine]]\nT{Intent recognized?}\nU[Route to fallback handler]\nV[Provide general guidance response]\nW[[Knowledge retrieval module]]\nX[(Knowledge Base)]\nY[Fetch relevant data]\nZ[[Task execution module]]\nAA{Is external API required?}\nAB[/Send API request/]\nAC[(External Service Database)]\nAD{API response successful?}\nAE[Process API response]\nAF[Handle API error gracefully]\nAG[[Response generation engine]]\nAH[Compose personalized reply]\nAI[/Deliver response to user/]\nAJ{Does user request follow up?}\nAK[Log interaction details]\nAL[(Conversation Log Database)]\nAM[Update learning signals]\nAN[[Model improvement pipeline]]\nAO([End Session])\n\nA --> B\nB --> C\nC --> D\nD -- No --> E\nE --> F\nF --> G\nD -- Yes --> G\nG --> H\nH --> I\nI -- Yes --> J\nJ --> K\nK --> L\nL -- Yes --> M\nL -- No --> N\nN --> O\nM --> P\nP --> Q\nQ --> R\nR --> S\nI -- No --> S\nS --> T\nT -- No --> U\nU --> V\nV --> AG\nT -- Yes --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- Yes --> AB\nAB --> AC\nAC --> AD\nAD -- Success --> AE\nAD -- Error --> AF\nAE --> AG\nAF --> AG\nAA -- No --> AG\nAG --> AH\nAH --> AI\nAI --> AJ\nAJ -- Yes --> B\nAJ -- No --> AK\nAK --> AL\nAL --> AM\nAM --> AN\nAN --> AO",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 46,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\n%% Independent Global Nodes\nSTART([Start Smart Assistant])\nEND([End Session])\nABORT([ ])\nCLOUD[(Cloud Services)]\nUSERDATA[(User Data Store)]\nKNOWLEDGE[(Knowledge Base)]\nLOGS[(Interaction Logs)]\nTHIRDPARTY[(Third Party APIs)]\n\nSTART --> TRIGGER\nTRIGGER[/User opens assistant/]\nTRIGGER --> AUTHCHECK\nAUTHCHECK{User authenticated?}\nAUTHCHECK -- No --> LOGIN\nAUTHCHECK -- Yes --> DASHBOARD\nLOGIN[Prompt for login credentials]\nLOGIN --> VALIDATE\nVALIDATE[[Validate Identity]]\nVALIDATE -- Success --> DASHBOARD\nVALIDATE -- Failure --> RETRY\nRETRY{Retry login?}\nRETRY -- Yes --> LOGIN\nRETRY -- No --> ABORT\nABORT --> END\n\nsubgraph Session Initialization\nDASHBOARD[Display assistant dashboard]\nLOADPROFILE[Load user profile]\nSYNC[Sync preferences]\nINITCTX[[Initialize Context Engine]]\nREADY[/Assistant ready notification/]\nDASHBOARD --> LOADPROFILE\nLOADPROFILE --> USERDATA\nLOADPROFILE --> SYNC\nSYNC --> INITCTX\nINITCTX --> READY\nend\n\nREADY --> INPUT\n\nsubgraph User Interaction Cycle\nINPUT[/User provides input/]\nCAPTURE[Capture query]\nPREPROCESS[Clean and normalize text]\nINTENT[[Intent Recognition]]\nDECIDE{Intent identified?}\nCLARIFY[Ask clarifying question]\nREINPUT[/User clarification/]\nENTITY[Entity extraction]\nCONTEXT[Update session context]\nINPUT --> CAPTURE\nCAPTURE --> PREPROCESS\nPREPROCESS --> INTENT\nINTENT --> DECIDE\nDECIDE -- No --> CLARIFY\nCLARIFY --> REINPUT\nREINPUT --> CAPTURE\nDECIDE -- Yes --> ENTITY\nENTITY --> CONTEXT\nend\n\nCONTEXT --> ROUTE\n\nsubgraph Task Processing\nROUTE{Request type?}\nINFO[Information retrieval]\nACTION[Execute task]\nCHAT[Conversational response]\nSEARCH[[Semantic Search]]\nCALLAPI[[Call External API]]\nCOMPOSE[Generate response draft]\nVALIDATEOUT{Output valid?}\nERROR[Handle processing error]\nROUTE -- Information --> INFO\nROUTE -- Action --> ACTION\nROUTE -- Conversation --> CHAT\nINFO --> SEARCH\nSEARCH --> KNOWLEDGE\nSEARCH --> COMPOSE\nACTION --> CALLAPI\nCALLAPI --> THIRDPARTY\nCALLAPI --> COMPOSE\nCHAT --> COMPOSE\nCOMPOSE --> VALIDATEOUT\nVALIDATEOUT -- No --> ERROR\nERROR --> LOGS\nERROR --> COMPOSE\nVALIDATEOUT -- Yes --> OUTPUT\nend\n\nOUTPUT[/Deliver response to user/]\nOUTPUT --> FEEDBACK\nFEEDBACK{User satisfied?}\nFEEDBACK -- Yes --> LOGS\nFEEDBACK -- No --> INPUT\nLOGS --> CLOUD\nOUTPUT --> USERDATA\nFEEDBACK -- Exit --> END",
+      "validation": {
+        "ok": true,
+        "nodes": 38,
+        "edges": 47,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

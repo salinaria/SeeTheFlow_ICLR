@@ -1,0 +1,72 @@
+flowchart TD
+
+A([Passenger reports missing baggage]) 
+B[/Collect passenger identification and flight details/]
+C[Verify travel documents and baggage tag]
+D{Are documents valid?}
+E[Request additional identification]
+F([ ])
+G[Create claim record in system]
+H[(Claims Database)]
+I[Issue claim reference number]
+J[/Provide claim receipt to passenger/]
+K{Was baggage scanned on arrival?}
+L[Search baggage tracking system]
+M[(Baggage Tracking Database)]
+N{Is baggage located?}
+O[Notify baggage handling team]
+P[[Arrange baggage delivery service]]
+Q[/Confirm delivery address with passenger/]
+R[Dispatch baggage to passenger address]
+S([Baggage delivered successfully])
+T[Initiate lost baggage investigation]
+U[[Coordinate with origin and transit airports]]
+V{Baggage found during investigation?}
+W[Update claim status to recovered]
+X[Calculate compensation eligibility]
+Y{Is passenger eligible for compensation?}
+Z[/Collect supporting expense documents/]
+AA[Review policy and liability limits]
+AB[(Compensation Records)]
+AC[Approve compensation payment]
+AD[/Notify passenger of claim outcome/]
+AE([Claim closed])
+AF([ ])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+F --> B
+D -- Yes --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K -- Yes --> L
+K -- No --> T
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> T
+O --> P
+P --> Q
+Q --> R
+R --> S
+S --> AD
+AD --> AE
+T --> U
+U --> V
+V -- Yes --> W
+W --> O
+V -- No --> X
+X --> Y
+Y -- Yes --> Z
+Y -- No --> AD
+Z --> AA
+AA --> AB
+AB --> AC
+AC -- Payment processed --> AD
+AD -- Notification sent --> AF
+AF --> AE

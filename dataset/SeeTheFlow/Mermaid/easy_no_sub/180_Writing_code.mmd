@@ -1,0 +1,46 @@
+flowchart TD
+    Start([Start Writing Code])
+    GatherReq[Clarify project goals and constraints with stakeholders]
+    AnalyzeReq[Analyze requirements]
+    RequirementsDoc[/Document functional and non-functional requirements/]
+    Feasible{Is the scope technically feasible?}
+    DesignArch[Design system architecture and components]
+    ReviewArch[[Architecture Review]]
+    ArchApproved{Architecture approved?}
+    SetupEnv[Prepare development environment and toolchain]
+    Repo[(Source Code Repository)]
+    ImplementFeature[Implement feature logic]
+    CodeModule[[Reusable Module]]
+    RunTests[Execute automated and manual tests]
+    TestsPass{Do all tests pass?}
+    DebugIssue[Investigate and fix defects]
+    RefactorCode[Refactor for clarity and performance]
+    CodeReview[[Peer Code Review]]
+    ReviewApproved{Review approved?}
+    DeployBuild[/Deploy build to staging environment/]
+    EndSuccess([Code Ready for Release])
+    EndAbort([ ])
+
+    Start --> GatherReq
+    GatherReq -- Requirements captured --> AnalyzeReq
+    AnalyzeReq --> RequirementsDoc
+    RequirementsDoc -- Reviewed --> Feasible
+    Feasible -- Yes --> DesignArch
+    Feasible -- No --> EndAbort
+    DesignArch --> ReviewArch
+    ReviewArch --> ArchApproved
+    ArchApproved -- Approved --> SetupEnv
+    ArchApproved -- Rework needed --> DesignArch
+    SetupEnv --> Repo
+    Repo -- Branch created --> ImplementFeature
+    ImplementFeature --> CodeModule
+    CodeModule --> RunTests
+    RunTests --> TestsPass
+    TestsPass -- No --> DebugIssue
+    DebugIssue --> RefactorCode
+    RefactorCode -- Improved --> RunTests
+    TestsPass -- Yes --> CodeReview
+    CodeReview --> ReviewApproved
+    ReviewApproved -- Changes requested --> RefactorCode
+    ReviewApproved -- Approved --> DeployBuild
+    DeployBuild --> EndSuccess

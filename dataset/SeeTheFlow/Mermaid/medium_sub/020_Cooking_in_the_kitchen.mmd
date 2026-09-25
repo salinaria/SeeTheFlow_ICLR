@@ -1,0 +1,56 @@
+flowchart TD
+
+Start([Start Cooking Process])
+End([Meal Completed])
+EmptyA([ ])
+EmptyB([ ])
+RecipeDB[(Recipe Database)]
+InventoryDB[(Inventory Storage)]
+
+Start --> EmptyA
+EmptyA --> MenuPlan[Plan the desired meal based on preferences]
+MenuPlan -- Retrieve recipe --> RecipeDB
+MenuPlan --> CheckInventory[Verify ingredient availability]
+CheckInventory -- Query stock --> InventoryDB
+CheckInventory --> IngredientsAvailable{All ingredients available?}
+
+IngredientsAvailable -- No --> CreateShoppingList[Create missing ingredient list]
+CreateShoppingList --> GoShopping[[Procure ingredients from store]]
+GoShopping -- Items purchased --> UpdateInventory[Update pantry records]
+UpdateInventory --> InventoryDB
+IngredientsAvailable -- Yes --> WashHands[Wash hands thoroughly before handling food]
+UpdateInventory --> WashHands
+
+subgraph Preparation Phase
+WashHands --> PreheatOven[Preheat oven to required temperature]
+PreheatOven --> PrepareIngredients[Prepare all ingredients carefully]
+PrepareIngredients --> ChopVegetables[Chop vegetables evenly]
+PrepareIngredients --> MarinateProtein[Marinate protein with spices]
+PrepareIngredients --> MeasureSpices[Measure spices accurately]
+ChopVegetables --> CleanAsYouGo[Maintain a clean workspace]
+MarinateProtein --> CleanAsYouGo
+MeasureSpices --> CleanAsYouGo
+end
+
+subgraph Cooking Phase
+CleanAsYouGo --> HeatPan[Heat pan to cooking temperature]
+HeatPan --> CookProtein[Cook protein until safe internal temperature]
+CookProtein --> StirIngredients[Combine and stir all components]
+StirIngredients --> TasteDish{Is seasoning balanced?}
+TasteDish -- No --> AdjustSeasoning[Adjust seasoning and flavor profile]
+AdjustSeasoning --> StirIngredients
+TasteDish -- Yes --> PlateDish[Plate the dish attractively]
+end
+
+subgraph Post Cooking and Cleanup
+PlateDish --> ServeMeal[Serve meal while hot]
+ServeMeal --> StoreLeftovers{Are there leftovers?}
+StoreLeftovers -- Yes --> StoreFood[Store leftovers in containers]
+StoreLeftovers -- No --> DiscardWaste[Discard food scraps responsibly]
+StoreFood --> TurnOffAppliances[Turn off stove and appliances]
+DiscardWaste --> TurnOffAppliances
+TurnOffAppliances --> FinalClean[Perform final kitchen cleaning]
+FinalClean --> EmptyB
+end
+
+EmptyB --> End

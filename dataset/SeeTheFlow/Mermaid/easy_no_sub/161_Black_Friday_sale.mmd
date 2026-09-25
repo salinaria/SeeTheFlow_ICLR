@@ -1,0 +1,48 @@
+flowchart TD
+    A([Black Friday Campaign Initiation])
+    B[Define sales objectives and revenue targets]
+    C[Set KPIs]
+    D[/Collect historical sales data/]
+    E[(Sales Database)]
+    F[Analyze trends and forecast demand]
+    G{Inventory sufficient?}
+    H[Replenish stock and confirm supplier capacity]
+    I[Lock inventory]
+    J[[Configure eCommerce Platform]]
+    K[Update pricing rules and discount engine]
+    L[/Publish marketing emails and ads/]
+    M[Launch Campaign]
+    N{Customer places order?}
+    O[/Capture order details/]
+    P[(Order Database)]
+    Q{Payment approved?}
+    R[[Process Payment Gateway]]
+    S[Send confirmation and fulfillment request]
+    T[Arrange shipping and notify customer]
+    U([Sale Completed])
+    V([ ])
+    W[Log payment failure and notify customer]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G -- No --> H
+    G -- Yes --> I
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N -- Yes --> O
+    N -- No --> V
+    O --> P
+    P --> Q
+    Q -- Approved --> R
+    Q -- Declined --> W
+    R --> S
+    S --> T
+    T --> U

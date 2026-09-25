@@ -1,0 +1,95 @@
+flowchart TD
+Start([Start])
+Empty1([Empty1])
+DefineAgenda[DefineAgenda]
+ShareDocs[ShareDocs]
+ProjectRepo[(ProjectRepo)]
+ReviewPrevious[ReviewPrevious]
+DecisionQuorum{DecisionQuorum}
+Reschedule[Reschedule]
+ConfirmObjectives[ConfirmObjectives]
+ClarifyScope[ClarifyScope]
+DecisionScopeClear{DecisionScopeClear}
+RefineScope[RefineScope]
+AssignRoles[AssignRoles]
+RoleMatrix[(RoleMatrix)]
+DiscussMilestones[DiscussMilestones]
+TimelineDoc[/TimelineDoc/]
+DecisionFeasible{DecisionFeasible}
+AdjustTimeline[AdjustTimeline]
+RiskReview[RiskReview]
+RiskLog[(RiskLog)]
+DecisionHighRisk{DecisionHighRisk}
+MitigationPlan[MitigationPlan]
+BudgetReview[BudgetReview]
+BudgetSheet[/BudgetSheet/]
+DecisionBudgetOk{DecisionBudgetOk}
+ReviseBudget[ReviseBudget]
+TechDiscussion[TechDiscussion]
+PrototypeDemo[/PrototypeDemo/]
+DecisionTechApproved{DecisionTechApproved}
+ResearchTask[ResearchTask]
+ActionItems[ActionItems]
+TaskBoard[(TaskBoard)]
+CommunicationPlan[CommunicationPlan]
+ChannelsList[/ChannelsList/]
+DecisionConflicts{DecisionConflicts}
+ConflictResolution[[ConflictResolution]]
+FeedbackRound[FeedbackRound]
+DecisionConsensus{DecisionConsensus}
+VotingProcess[[VotingProcess]]
+FinalizeMinutes[FinalizeMinutes]
+MinutesDoc[/MinutesDoc/]
+EndEmpty([EndEmpty])
+End([End])
+
+Start --> Empty1
+Empty1 --> DefineAgenda
+DefineAgenda --> ShareDocs
+ShareDocs --> ProjectRepo
+ProjectRepo --> ReviewPrevious
+ReviewPrevious --> DecisionQuorum
+DecisionQuorum -- No --> Reschedule
+Reschedule --> End
+DecisionQuorum -- Yes --> ConfirmObjectives
+ConfirmObjectives --> ClarifyScope
+ClarifyScope --> DecisionScopeClear
+DecisionScopeClear -- No --> RefineScope
+RefineScope --> ClarifyScope
+DecisionScopeClear -- Yes --> AssignRoles
+AssignRoles --> RoleMatrix
+RoleMatrix --> DiscussMilestones
+DiscussMilestones --> TimelineDoc
+TimelineDoc --> DecisionFeasible
+DecisionFeasible -- No --> AdjustTimeline
+AdjustTimeline --> DiscussMilestones
+DecisionFeasible -- Yes --> RiskReview
+RiskReview --> RiskLog
+RiskLog --> DecisionHighRisk
+DecisionHighRisk -- Yes --> MitigationPlan
+MitigationPlan --> BudgetReview
+DecisionHighRisk -- No --> BudgetReview
+BudgetReview --> BudgetSheet
+BudgetSheet --> DecisionBudgetOk
+DecisionBudgetOk -- No --> ReviseBudget
+ReviseBudget --> BudgetReview
+DecisionBudgetOk -- Yes --> TechDiscussion
+TechDiscussion --> PrototypeDemo
+PrototypeDemo --> DecisionTechApproved
+DecisionTechApproved -- No --> ResearchTask
+ResearchTask --> TechDiscussion
+DecisionTechApproved -- Yes --> ActionItems
+ActionItems --> TaskBoard
+TaskBoard --> CommunicationPlan
+CommunicationPlan --> ChannelsList
+ChannelsList --> DecisionConflicts
+DecisionConflicts -- Yes --> ConflictResolution
+ConflictResolution --> FeedbackRound
+DecisionConflicts -- No --> FeedbackRound
+FeedbackRound --> DecisionConsensus
+DecisionConsensus -- No --> VotingProcess
+VotingProcess --> FinalizeMinutes
+DecisionConsensus -- Yes --> FinalizeMinutes
+FinalizeMinutes --> MinutesDoc
+MinutesDoc --> EndEmpty
+EndEmpty --> End

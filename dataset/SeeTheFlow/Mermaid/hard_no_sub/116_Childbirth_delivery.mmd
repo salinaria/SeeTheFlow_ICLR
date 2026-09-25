@@ -1,0 +1,121 @@
+flowchart TD
+A([Labor Begins]) 
+B[/Patient arrival and registration/]
+C[Initial maternal assessment]
+D{Is this true labor?}
+E[Provide discharge education]
+F([ ])
+G[Admit to labor and delivery unit]
+H[/Collect maternal vital signs/]
+I[/Review prenatal records/]
+J[Establish IV access]
+K[Draw baseline labs]
+L[(Electronic Health Record)]
+M[[Initiate fetal monitoring]]
+N{Fetal heart rate reassuring?}
+O[Continue routine monitoring]
+P[Initiate intrauterine resuscitation]
+Q{Response adequate?}
+R[Prepare for emergency delivery]
+S[Assess cervical dilation]
+T{Active labor established?}
+U[Encourage ambulation and hydration]
+V[Provide pain management options]
+W{Epidural requested?}
+X[[Administer epidural anesthesia]]
+Y[Nonpharmacologic pain relief]
+Z[Monitor labor progression]
+AA{Labor progressing adequately?}
+AB[Augment with oxytocin]
+AC[Reassess contraction pattern]
+AD{Full dilation reached?}
+AE[Begin pushing phase]
+AF{Effective pushing?}
+AG[Provide coaching and position changes]
+AH{Signs of fetal distress?}
+AI[Prepare for operative vaginal delivery]
+AJ[Perform assisted delivery]
+AK[Prepare for cesarean section]
+AL[[Surgical cesarean procedure]]
+AM[Deliver newborn]
+AN[/Record time of birth/]
+AO[Immediate newborn assessment]
+AP{Newborn stable?}
+AQ[[Initiate neonatal resuscitation]]
+AR[(Neonatal Record)]
+AS[Deliver placenta]
+AT{Placenta delivered intact?}
+AU[Manage retained placenta]
+AV[Inspect and repair lacerations]
+AW[Monitor postpartum bleeding]
+AX{Hemorrhage detected?}
+AY[Initiate hemorrhage protocol]
+AZ[[Administer uterotonics]]
+BA[Stabilize mother]
+BB[/Document delivery summary/]
+BC([Postpartum Care])
+
+A --> B
+B --> C
+C --> D
+D -- No --> E
+E --> F
+D -- Yes --> G
+G --> H
+H --> I
+I --> J
+J --> K
+K --> L
+L --> M
+M --> N
+N -- Yes --> O
+N -- No --> P
+P --> Q
+Q -- No improvement --> R
+Q -- Improved --> S
+O --> S
+S --> T
+T -- No --> U
+U --> Z
+T -- Yes --> V
+V --> W
+W -- Yes --> X
+W -- No --> Y
+X --> Z
+Y --> Z
+Z --> AA
+AA -- No --> AB
+AB --> AC
+AC --> AD
+AA -- Yes --> AD
+AD -- No --> Z
+AD -- Yes --> AE
+AE --> AF
+AF -- No --> AG
+AG --> AH
+AF -- Yes --> AH
+AH -- Yes --> AI
+AI --> AJ
+AH -- Severe distress --> AK
+AK --> AL
+AJ --> AM
+AL --> AM
+AM --> AN
+AN --> AO
+AO --> AP
+AP -- No --> AQ
+AQ --> AR
+AP -- Yes --> AR
+AM --> AS
+AS --> AT
+AT -- No --> AU
+AT -- Yes --> AV
+AU --> AV
+AV --> AW
+AW --> AX
+AX -- Yes --> AY
+AY --> AZ
+AZ --> BA
+AX -- No --> BA
+BA --> BB
+BB --> BC

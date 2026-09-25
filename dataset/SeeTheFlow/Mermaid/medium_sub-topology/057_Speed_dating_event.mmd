@@ -1,0 +1,83 @@
+flowchart TD
+
+Start([Start])
+End([End])
+Transition([Transition])
+
+GlobalDB[(GlobalDB)]
+MatchDB[(MatchDB)]
+
+Start --> Transition
+Transition --> PromoLaunch[PromoLaunch]
+PromoLaunch --> RegOpen[/RegOpen/]
+RegOpen --> GlobalDB
+
+subgraph Registration and Preparation
+    A1[A1]
+    A2{A2}
+    A3[/A3/]
+    A4[A4]
+    A5[A5]
+    A6[(A6)]
+    A7[[A7]]
+    A8{A8}
+    A9[/A9/]
+end
+
+GlobalDB --> A1
+A1 --> A2
+A2 -- No --> A3
+A3 --> A1
+A2 -- Yes --> A7
+A7 --> A8
+A8 -- No --> A9
+A9 --> A7
+A8 -- Yes --> A4
+A4 --> A5
+A5 --> A6
+A6 --> PreEventBrief[PreEventBrief]
+
+subgraph Event Setup
+    B1[B1]
+    B2[B2]
+    B3[/B3/]
+    B4{B4}
+    B5[B5]
+    B6[[B6]]
+end
+
+PreEventBrief --> B1
+B1 --> B2
+B2 --> B3
+B3 --> B4
+B4 -- No --> B5
+B5 --> B4
+B4 -- Yes --> B6
+B6 --> SessionStart([SessionStart])
+
+subgraph Speed Dating Rounds
+    C1[C1]
+    C2[/C2/]
+    C3[C3]
+    C4{C4}
+    C5[C5]
+    C6[(C6)]
+end
+
+SessionStart --> C1
+C1 --> C2
+C2 --> C3
+C3 --> C4
+C4 -- Yes --> C1
+C4 -- No --> C5
+C5 --> C6
+C6 --> MatchProcess[[MatchProcess]]
+
+MatchProcess --> MatchDB
+MatchDB --> Notify[/Notify/]
+Notify --> Feedback{Feedback}
+Feedback -- Yes --> Survey[/Survey/]
+Survey --> Analyze[Analyze]
+Feedback -- No --> CloseEvent[CloseEvent]
+Analyze --> CloseEvent
+CloseEvent --> End

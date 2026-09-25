@@ -1,0 +1,101 @@
+flowchart TD
+
+Start([Cybersecurity Incident Detected])
+ExtAlert[/External threat intelligence alert/]
+SIEM[(SIEM Database)]
+ForensicsDB[(Forensic Evidence Repository)]
+Lessons[(Lessons Learned Archive)]
+End([Incident Closed])
+Abort([ ])
+
+Start -->|Trigger| Triage
+ExtAlert -->|Alert received| Triage
+SIEM -->|Log correlation| Triage
+
+subgraph Identification and Triage
+Triage[Initiate incident triage and assign severity]
+Validate{Is this a real security incident?}
+Scope[Determine affected systems and data]
+Classify[Classify incident type]
+NotifyStakeholders[Notify executive and legal stakeholders]
+LogCase[/Create incident ticket/]
+UpdateSIEM[Update SIEM case notes]
+Escalate[[Escalate to Incident Response Team]]
+Triage --> Validate
+Validate -- No --> CloseFalsePositive
+Validate -- Yes --> Scope
+Scope --> Classify
+Classify --> LogCase
+LogCase --> UpdateSIEM
+UpdateSIEM --> Escalate
+Escalate --> NotifyStakeholders
+end
+
+CloseFalsePositive[Document and close as false positive]
+CloseFalsePositive --> End
+
+subgraph Containment
+Isolate[Isolate affected endpoints]
+DisableAccounts[Disable compromised accounts]
+BlockIPs[Block malicious IP addresses]
+ApplyFirewall[Update firewall rules]
+ContainCheck{Is containment successful?}
+ShortTerm[Short term containment actions]
+LongTerm[Long term containment strategy]
+EscalateMgmt[[Escalate to crisis management]]
+NotifyStakeholders --> Isolate
+Isolate --> DisableAccounts
+DisableAccounts --> BlockIPs
+BlockIPs --> ApplyFirewall
+ApplyFirewall --> ContainCheck
+ContainCheck -- Yes --> ShortTerm
+ContainCheck -- No --> EscalateMgmt
+EscalateMgmt --> LongTerm
+ShortTerm --> LongTerm
+end
+
+subgraph Eradication and Recovery
+RootCause[Perform root cause analysis]
+RemoveMalware[Remove malware artifacts]
+PatchSystems[Apply security patches]
+ResetCreds[Reset credentials]
+RestoreData[/Restore data from backups/]
+RecoveryCheck{Are systems stable and clean?}
+Monitor[Increase monitoring level]
+ValidateBusiness[Validate business functionality]
+RootCause --> RemoveMalware
+RemoveMalware --> PatchSystems
+PatchSystems --> ResetCreds
+ResetCreds --> RestoreData
+RestoreData --> RecoveryCheck
+RecoveryCheck -- No --> RootCause
+RecoveryCheck -- Yes --> Monitor
+Monitor --> ValidateBusiness
+end
+
+subgraph Post Incident Activities
+CollectEvidence[Collect and preserve evidence]
+ForensicAnalysis[[Conduct detailed forensic analysis]]
+Regulatory{Is regulatory notification required?}
+NotifyAuthorities[Notify regulatory authorities]
+CustomerNotice[Notify affected customers]
+InternalReport[Prepare internal incident report]
+LessonsReview[Conduct lessons learned meeting]
+UpdateControls[Improve security controls]
+CollectEvidence --> ForensicAnalysis
+ForensicAnalysis --> Regulatory
+Regulatory -- Yes --> NotifyAuthorities
+Regulatory -- No --> InternalReport
+NotifyAuthorities --> CustomerNotice
+CustomerNotice --> InternalReport
+InternalReport --> LessonsReview
+LessonsReview --> UpdateControls
+end
+
+LongTerm --> RootCause
+ValidateBusiness --> CollectEvidence
+ForensicAnalysis --> ForensicsDB
+UpdateControls --> Lessons
+LessonsReview --> Lessons
+UpdateControls --> End
+End --> Abort

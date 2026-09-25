@@ -1,0 +1,38 @@
+flowchart TD
+    A(["Format USB to FAT32"]) --> B[/"Select Windows version"/]
+    B --> C["Click GO to write boot app"]
+    C --> D{"Organize personal files?"}
+    D -->|No| E["Input: Copy files to USB drive"]
+    D -->|Yes| E
+    E --> F[/"Select USB 3.0 or 3.1 drive"/]
+    F --> G["Start"]
+    G --> H["Proceed with drive"]
+    H --> I["Select boot application option"]
+    I --> J["Create root folder with sub-folders"]
+    J --> K["Boot from internal drive?"]
+    K --> L{"Additional boot apps?"}
+    L -->|No| M["End"]
+    L -->|Yes| N["UEFI boot system?"]
+    M --> O["USB drive with write protect?"]
+    N --> O
+    O --> P["Output: Multi-boot USB drive ready"]
+    P --> Q[/"Proceed with default organization"/]
+    Q --> R["Select last option on menu"]
+    R --> S[/"Make PC boot from USB"/]
+    S --> T{"Input: USB drive capacity (e.g., 32GB)"}
+    T -->|No| U["Input: USB boot drive requirements."]
+    T -->|Yes| V[/"Output: NTFS warning message (click OK)"/]
+    U --> P
+    V --> W[/"Plug in USB drive"/]
+    W --> X{"Output: Blue background menu appears"}
+    X -->|No| Y["Tick checkboxes for apps"]
+    X -->|Yes| Z["Select 'Auto format it with FBinst'"]
+    Y --> AA["Output: Autoformat unchecked after first app"]
+    Z --> AA
+    AA --> AB[/"Download WinSetupFromUSB"/]
+    AB --> AC{"Open WinSetupFromUSB exe"}
+    AC -->|No| AD["Browse and select Windows ISO"]
+    AC -->|Yes| AE["Format USB using NTFS"]
+    AD --> AF[/"Output: Message boxes (click YES, YES, YES, OK)"/]
+    AE --> AF
+    AF --> AG(["Extract WinSetupFromUSB file"])

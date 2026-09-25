@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Start"]) --> B[/"Input 'x'"/]
+    B --> C["Initialize 'parity' to 0"]
+    D{"x != 0"} --> |"Yes"| E["x = x & (x - 1)"]
+    E --> F["Increment 'parity'"]
+    F --> D
+    D --> |"No"| G{"parity % 2 == 0"}
+    G --> |"Yes"| H[/"Output: True (Even Parity)"/]
+    H --> I(["End"])
+    G --> |"No"| J[/"Output: False (Odd Parity)"/]
+    J --> I

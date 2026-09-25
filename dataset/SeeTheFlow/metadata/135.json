@@ -1,0 +1,72 @@
+{
+  "index": 135,
+  "context": "Legal deposition",
+  "charts": {
+    "easy_no_sub": {
+      "mermaid": "flowchart TD\n    A([Start Deposition Process])\n    B[Schedule deposition date with all parties]\n    C[/Send formal notice of deposition/]\n    D[(Discovery Database)]\n    E[Prepare attorney strategy and outline]\n    F[Prepare witness for testimony]\n    G[Review relevant documents and evidence]\n    H[[Develop objection strategy]]\n    I[Conduct deposition session]\n    J[Administer oath to witness]\n    K[/Record audio and stenographic transcript/]\n    L[(Court Reporter Repository)]\n    M[Questioning Phase]\n    N{Objection needed?}\n    O[State objection on record]\n    P{Witness requires clarification?}\n    Q[Clarify or rephrase question]\n    R{Request break?}\n    S[Pause proceedings temporarily]\n    T[Conclude deposition session]\n    U[Prepare official transcript]\n    V[Review transcript for accuracy]\n    W{Errata changes submitted?}\n    X[File finalized transcript with court]\n    Y([End Deposition Process])\n    Z([ ])\n\n    A --> B\n    B -- Confirmation received --> C\n    C --> D\n    D -- Documents retrieved --> G\n    G --> E\n    E --> H\n    F -- Witness briefed --> I\n    H --> I\n    I --> J\n    J -- Oath completed --> K\n    K --> L\n    L --> M\n    M --> N\n    N -- Yes --> O\n    N -- No --> P\n    O --> P\n    P -- Yes --> Q\n    P -- No --> R\n    Q --> R\n    R -- Yes --> S\n    R -- No --> T\n    S --> M\n    T --> U\n    U -- Transcript drafted --> V\n    V --> W\n    W -- Yes --> X\n    W -- No --> X\n    X --> Y\n    Y --> Z",
+      "validation": {
+        "ok": true,
+        "nodes": 26,
+        "edges": 29,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "easy_sub": {
+      "mermaid": "flowchart TD\n\nStart([Deposition Process Begins])\nTrigger[/Notice of deposition received/]\nCaseDB[(Case Management Database)]\nArchive[(Evidence Repository)]\nEnd([Deposition Closed])\nEmpty([ ])\n\nStart --> Trigger\nTrigger -- Logged notice --> CaseDB\nCaseDB --> PrepDecision\n\nPrepDecision{Is witness represented by counsel?}\n\nsubgraph Pre_Deposition_Preparation [\"Pre-Deposition Preparation\"]\n    A1[Review pleadings and discovery materials]\n    A2[[Prepare deposition outline]]\n    A3[/Send deposition notice to all parties/]\n    A4[Coordinate date, time, and location]\n    A5{Are documents requested?}\n    A6[/Collect and produce requested documents/]\n    A7[(Exhibit List Database)]\nend\n\nPrepDecision -- Yes --> A1\nPrepDecision -- No --> A3\nA1 --> A2\nA2 --> A4\nA3 --> A4\nA4 --> A5\nA5 -- Yes --> A6\nA5 -- No --> B1\nA6 --> A7\nA7 --> B1\n\nsubgraph Deposition_Session [\"Deposition Session\"]\n    B1([Witness sworn in])\n    B2[Explain deposition procedures on record]\n    B3[/Court reporter records testimony/]\n    B4[Conduct direct examination]\n    B5{Objection raised?}\n    B6[State objection for the record]\n    B7[Witness answers question]\n    B8[[Mark and introduce exhibits]]\nend\n\nB1 --> B2\nB2 --> B3\nB3 --> B4\nB4 --> B5\nB5 -- Yes --> B6\nB5 -- No --> B7\nB6 --> B7\nB7 --> B8\nB8 --> C1\n\nsubgraph Post_Deposition_Processing [\"Post-Deposition Processing\"]\n    C1[/Prepare official transcript/]\n    C2{Transcript review required?}\n    C3[Witness reviews and signs transcript]\n    C4[/Distribute certified copies to parties/]\n    C5[[Summarize key testimony]]\nend\n\nC1 --> C2\nC2 -- Yes --> C3\nC2 -- No --> C4\nC3 --> C4\nC4 --> C5\nC5 -- Archive evidence --> Archive\nArchive --> End\nEnd --> Empty",
+      "validation": {
+        "ok": true,
+        "nodes": 27,
+        "edges": 30,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_no_sub": {
+      "mermaid": "flowchart TD\n    A([Deposition Process Initiated])\n    B[Case preparation and strategy alignment]\n    C[/Notice of deposition drafted/]\n    D{Is deposition mandatory?}\n    E[Coordinate with opposing counsel]\n    F[/Select date, time, and location/]\n    G[(Case Management Database)]\n    H[Issue formal deposition notice]\n    I{Witness available?}\n    J[Reschedule deposition session]\n    K[Confirm logistics and attendance]\n    L[[Prepare witness outline]]\n    M[[Review relevant documents]]\n    N[(Evidence Repository)]\n    O[Arrange court reporter services]\n    P[Arrange interpreter if required]\n    Q{Interpreter needed?}\n    R([Deposition session begins])\n    S[Administer oath to witness]\n    T[/Record testimony transcript/]\n    U[Conduct direct examination]\n    V[Conduct cross examination]\n    W{Objections raised?}\n    X[State objection for the record]\n    Y[Provide clarification on question]\n    Z[Mark exhibits for identification]\n    AA[(Exhibit Archive)]\n    AB{Need follow up questions?}\n    AC[Conclude questioning phase]\n    AD[/Review transcript for accuracy/]\n    AE{Corrections requested?}\n    AF[Submit errata sheet]\n    AG[Finalize certified transcript]\n    AH[(Transcript Database)]\n    AI[Distribute transcript to parties]\n    AJ([Deposition closed])\n    AK([ ])\n\n    A --> B\n    B --> C\n    C -- Filed --> G\n    C --> D\n    D -- Yes --> E\n    D -- No --> AK\n    E --> F\n    F --> H\n    H -- Notice served --> I\n    I -- No --> J\n    J --> F\n    I -- Yes --> K\n    K --> L\n    L --> M\n    M -- Retrieve evidence --> N\n    K --> O\n    O --> Q\n    Q -- Yes --> P\n    Q -- No --> R\n    P --> R\n    R --> S\n    S --> T\n    T -- Transcript captured --> U\n    U --> V\n    V --> W\n    W -- Yes --> X\n    W -- No --> Z\n    X --> Y\n    Y --> Z\n    Z -- Store exhibit --> AA\n    Z --> AB\n    AB -- Yes --> U\n    AB -- No --> AC\n    AC --> AD\n    AD --> AE\n    AE -- Yes --> AF\n    AE -- No --> AG\n    AF --> AG\n    AG -- Archive transcript --> AH\n    AH --> AI\n    AI --> AJ",
+      "validation": {
+        "ok": true,
+        "nodes": 37,
+        "edges": 41,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "medium_sub": {
+      "mermaid": "flowchart TD\n\nStart([Deposition Requested])\nCourtOrder[/Court order or notice received/]\nCaseDB[(Case Management Database)]\nArchiveDB[(Evidence Repository)]\nEnd([Deposition Closed])\nEmptyEnd([ ])\n\nStart --> CourtOrder\nCourtOrder -- Logged --> CaseDB\n\nsubgraph Preparation Phase\n    A1[Review case pleadings and claims]\n    A2[Identify deponent]\n    A3{Is deponent represented by counsel?}\n    A4[Notify opposing counsel]\n    A5[Contact unrepresented deponent]\n    A6[/Schedule date and location/]\n    A7{Is remote deposition required?}\n    A8[Arrange conference room]\n    A9[Configure video platform]\n    A10[[Issue subpoena]]\n    A11[/Send deposition notice/]\n    A12[Confirm attendance]\nend\n\nCaseDB --> A1\nA1 --> A2\nA2 --> A3\nA3 -- Yes --> A4\nA3 -- No --> A5\nA4 --> A6\nA5 --> A6\nA6 --> A7\nA7 -- No --> A8\nA7 -- Yes --> A9\nA2 -- If non-party --> A10\nA10 --> A11\nA6 --> A11\nA11 -- Delivered --> A12\n\nsubgraph Pre-Deposition Review\n    B1[Collect relevant documents]\n    B2[(Document Database)]\n    B3[Prepare exhibit list]\n    B4{Are there objections to notice?}\n    B5[Resolve scheduling disputes]\n    B6[[File motion to compel]]\n    B7[Finalize deposition outline]\nend\n\nA12 -- Confirmed --> B1\nB1 --> B2\nB2 --> B3\nA11 --> B4\nB4 -- Yes --> B5\nB5 --> B6\nB6 -- Court ruling --> B7\nB4 -- No --> B7\nB3 --> B7\n\nsubgraph Deposition Session\n    C1([Deposition Begins])\n    C2[Swear in witness]\n    C3[/Court reporter records testimony/]\n    C4[Conduct direct examination]\n    C5[Cross examination]\n    C6{Objection raised?}\n    C7[State objection on record]\n    C8[Instruct witness to answer]\n    C9[Mark exhibits]\n    C10[Clarify testimony]\n    C11([Deposition Concludes])\nend\n\nB7 --> C1\nC1 --> C2\nC2 --> C3\nC3 --> C4\nC4 --> C6\nC6 -- Yes --> C7\nC7 --> C8\nC6 -- No --> C5\nC5 --> C9\nC9 --> C10\nC10 --> C11\n\nsubgraph Post-Deposition\n    D1[/Receive transcript from reporter/]\n    D2{Errata sheet requested?}\n    D3[Review and sign transcript]\n    D4[File transcript with court]\n    D5[Update litigation strategy]\nend\n\nC11 --> D1\nD1 --> D2\nD2 -- Yes --> D3\nD2 -- No --> D4\nD3 --> D4\nD4 --> ArchiveDB\nD4 --> D5\nD5 --> CaseDB\nArchiveDB --> End\nEnd --> EmptyEnd",
+      "validation": {
+        "ok": true,
+        "nodes": 41,
+        "edges": 46,
+        "subgraphs": 4,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_no_sub": {
+      "mermaid": "flowchart TD\n\nA([Deposition Process Initiated])\nB[Receive notice of deposition]\nC{Is deposition court-ordered?}\nD[Confirm compliance requirements]\nE[Coordinate voluntary appearance]\nF[/Send deposition notice to parties/]\nG[/Record service confirmation/]\nH{Was notice properly served?}\nI[Reschedule deposition date]\nJ[Confirm date, time, and location]\nK[Select court reporter]\nL[Arrange videographer if required]\nM[[Prepare witness outline]]\nN[[Review case file and exhibits]]\nO[(Evidence Repository)]\nP[/Retrieve relevant documents/]\nQ[Prepare exhibit copies]\nR{Are protective orders required?}\nS[Draft protective order motion]\nT[File motion with court]\nU{Motion approved?}\nV[Implement confidentiality measures]\nW[Notify parties of restrictions]\nX([ ])\nY([Witness sworn in])\nZ[Explain deposition procedures]\nAA{Any objections to proceeding?}\nAB[Address objections on record]\nAC[Proceed with questioning]\nAD[Attorney conducts direct examination]\nAE[Opposing counsel cross-examines]\nAF{Is clarification needed?}\nAG[Rephrase or clarify question]\nAH[/Mark exhibits for identification/]\nAI[Witness reviews exhibit]\nAJ{Does witness request break?}\nAK[Pause deposition]\nAL[Resume deposition]\nAM[Conclude questioning]\nAN[/Court reporter prepares transcript/]\nAO[(Transcript Archive)]\nAP[Distribute transcript to parties]\nAQ{Are corrections requested?}\nAR[Witness reviews transcript]\nAS[/Submit errata sheet/]\nAT[Finalize certified transcript]\nAU[Use deposition in litigation strategy]\nAV([Deposition Closed])\n\nA --> B\nB --> C\nC -- Yes --> D\nC -- No --> E\nD --> F\nE --> F\nF --> G\nG --> H\nH -- No --> I\nH -- Yes --> J\nI --> F\nJ --> K\nK --> L\nL --> M\nM --> N\nN --> P\nP --> O\nP --> Q\nQ --> R\nR -- Yes --> S\nR -- No --> Y\nS --> T\nT --> U\nU -- Approved --> V\nU -- Denied --> Y\nV --> W\nW --> X\nX --> Y\nY --> Z\nZ --> AA\nAA -- Yes --> AB\nAA -- No --> AC\nAB --> AC\nAC --> AD\nAD --> AH\nAH --> AI\nAI --> AE\nAE --> AF\nAF -- Yes --> AG\nAF -- No --> AJ\nAG --> AE\nAJ -- Yes --> AK\nAJ -- No --> AM\nAK --> AL\nAL --> AE\nAM --> AN\nAN --> AO\nAO --> AP\nAP --> AQ\nAQ -- Yes --> AR\nAQ -- No --> AT\nAR --> AS\nAS --> AT\nAT --> AU\nAU --> AV",
+      "validation": {
+        "ok": true,
+        "nodes": 48,
+        "edges": 55,
+        "subgraphs": 0,
+        "issues": []
+      },
+      "attempt": 1
+    },
+    "hard_sub": {
+      "mermaid": "flowchart TD\n\nStart([Deposition Process Initiated])\nEnd([Deposition Closed])\nArchive[(Case Records Database)]\nTranscriptDB[(Transcript Repository)]\nNoticeTrigger([ ])\nComplianceGate{Court order required?}\n\nStart --> NoticeTrigger\nNoticeTrigger --> ComplianceGate\nComplianceGate -- Yes --> CourtOrder[/Issue court order/]\nComplianceGate -- No --> VoluntaryPath[/Proceed by agreement/]\nCourtOrder --> Archive\nVoluntaryPath --> Archive\n\nsubgraph Pre_Deposition_Preparation [Pre-Deposition Preparation]\nA1[Identify deponent]\nA2[Confirm legal representation]\nA3[/Draft deposition notice/]\nA4[Serve notice to parties]\nA5{Was notice properly served?}\nA6[Reschedule deposition date]\nA7[/Coordinate logistics and venue/]\nA8[Arrange court reporter]\nA9[Arrange videographer if required]\nA10{Remote deposition?}\nA11[Set up secure video platform]\nA12[[Subpoena issuance procedure]]\nA13[/Deliver subpoena/]\nA14{Subpoena compliance confirmed?}\nA15[File proof of service]\nend\n\nArchive --> A1\nA1 --> A2\nA2 --> A3\nA3 --> A4\nA4 --> A5\nA5 -- No --> A6\nA6 --> A3\nA5 -- Yes --> A7\nA7 --> A8\nA8 --> A9\nA9 --> A10\nA10 -- Yes --> A11\nA10 -- No --> A12\nA11 --> A12\nA12 --> A13\nA13 --> A14\nA14 -- No --> A6\nA14 -- Yes --> A15\nA15 --> TranscriptDB\n\nsubgraph Deposition_Proceeding [Deposition Proceeding]\nB1([Deposition session begins])\nB2[/Swear in the witness/]\nB3[Explain deposition rules]\nB4{Objection raised?}\nB5[Record objection]\nB6[Instruct witness not to answer]\nB7{Privilege asserted?}\nB8[Mark exhibit]\nB9[/Question witness under oath/]\nB10[Clarify ambiguous response]\nB11{Need break?}\nB12([ ])\nB13[Resume questioning]\nB14[[Real-time transcript review]]\nB15[Conclude testimony]\nend\n\nTranscriptDB --> B1\nB1 --> B2\nB2 --> B3\nB3 --> B9\nB9 --> B4\nB4 -- Yes --> B5\nB5 --> B7\nB7 -- Yes --> B6\nB7 -- No --> B8\nB4 -- No --> B8\nB8 --> B10\nB10 --> B11\nB11 -- Yes --> B12\nB12 --> B13\nB11 -- No --> B14\nB13 --> B9\nB14 --> B15\n\nsubgraph Post_Deposition_Process [Post-Deposition Process]\nC1[/Prepare official transcript/]\nC2{Transcript accuracy confirmed?}\nC3[Send transcript to deponent]\nC4[/Review and sign transcript/]\nC5{Errata sheet submitted?}\nC6[Incorporate corrections]\nC7[Certify transcript]\nC8[Distribute certified copies]\nC9[[Motion to compel review]]\nC10{Deposition admissible?}\nC11[File deposition with court]\nC12[Use testimony in trial preparation]\nend\n\nB15 --> C1\nC1 --> C2\nC2 -- No --> C1\nC2 -- Yes --> C3\nC3 --> C4\nC4 --> C5\nC5 -- Yes --> C6\nC6 --> C7\nC5 -- No --> C7\nC7 --> C8\nC8 --> C10\nC10 -- No --> C9\nC9 --> C11\nC10 -- Yes --> C11\nC11 --> C12\nC12 --> Archive\nArchive --> End",
+      "validation": {
+        "ok": true,
+        "nodes": 50,
+        "edges": 59,
+        "subgraphs": 3,
+        "issues": []
+      },
+      "attempt": 1
+    }
+  }
+}

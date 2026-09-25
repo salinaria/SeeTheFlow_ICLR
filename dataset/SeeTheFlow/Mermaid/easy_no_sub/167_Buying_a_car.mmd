@@ -1,0 +1,56 @@
+flowchart TD
+A([Start Car Purchase Journey])
+B[Define budget and ownership goals]
+C[/Collect financial information/]
+D[Check credit score]
+E{Is financing required?}
+F[[Apply for auto loan preapproval]] 
+G[(Lender Database)]
+H{Loan approved?}
+I[Adjust budget or improve credit]
+J[Research vehicle options]
+K[/Compare models and prices/]
+L{New or used vehicle?}
+M[Visit dealerships or sellers]
+N[[Schedule test drive]]
+O{Satisfied with vehicle condition?}
+P[/Review vehicle history report/]
+Q[(Vehicle History Database)]
+R{Price within budget?}
+S[Negotiate purchase price]
+T[Review and sign purchase agreement]
+U[/Arrange insurance coverage/]
+V[[Process payment]]
+W([Complete registration and title transfer])
+X([End Purchase Process])
+Y([ ])
+
+A --> B
+B --> C
+C --> D
+D --> E
+E -- Yes --> F
+E -- No --> J
+F --> G
+G --> H
+H -- Approved --> J
+H -- Denied --> I
+I --> F
+J --> K
+K --> L
+L -- New --> M
+L -- Used --> P
+P --> Q
+Q --> M
+M --> N
+N --> O
+O -- No --> J
+O -- Yes --> R
+R -- No --> S
+R -- Yes --> T
+S --> T
+T --> U
+U --> V
+V --> W
+W --> X
+X --> Y

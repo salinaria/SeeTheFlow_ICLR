@@ -1,0 +1,49 @@
+graph LR
+    N0([start])
+    N1[(Tunneling)]
+    N2[[Roofing Installation]]
+    N3[(Bridge Building)]
+    N4[[Site Decontamination]]
+    N5[(HVAC Installation)]
+    N6([end])
+    S0(( ))
+    subgraph Safety Inspection
+        nest0_0[[Equipment Mobilization]]
+        nest0_1[Budget Tracking]
+        nest0_2[/Excavation/]
+        nest0_3[[Change Order Management]]
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> |yes| N3
+    N3 --> N4
+    N4 -.-> |yes| N5
+    N5 -.-> N6
+    nest0_0 -.-> nest0_1
+    nest0_1 -.-> nest0_2
+    nest0_2 -.-> |yes| nest0_3
+    N4 --> |yes| nest0_0
+    nest0_3 --> |no| N1
+    N3 --> S0
+    S0 -.-> N6
+    S0 --> |yes| N5
+    nest0_0 --> N0
+    nest0_1 -.-> N5
+    style S0 fill:#D6D9F0,stroke:#9FA9E1
+    classDef handwritten font-family:Comic Sans MS,font-size:14px,color:#2b2b2b;
+    linkStyle 0 stroke:#9FA9E1,stroke-width:2px,fill:none;
+    linkStyle 1 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 2 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 3 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 4 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 5 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 6 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 7 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 8 stroke:#AB47BC,stroke-width:2px,fill:none;
+    linkStyle 9 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 10 stroke:#5C6BC0,stroke-width:2px,fill:none;
+    linkStyle 11 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 12 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 13 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 14 stroke:#000000,stroke-width:2px,fill:none;
+    linkStyle 15 stroke:#9FA9E1,stroke-width:2px,fill:none;
